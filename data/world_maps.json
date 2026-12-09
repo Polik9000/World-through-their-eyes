@@ -264,5 +264,252 @@
     "checkedOn": "2026-12-09"
    }
   ]
+ },
+ {
+  "id": "wm-babylonian",
+  "mapId": "babylonian-world-map",
+  "title": "Babylonian Map of the World (c. 700-500 BCE)",
+  "altText": "A photograph of a broken clay tablet. The upper part carries lines of cuneiform text. Below it a round map is incised: two concentric circles form a ring, inside which are parallel lines, a long rectangle and small circles; wedge-shaped triangles radiate outside the ring.",
+  "summary": "A schematic Babylonian picture of the world: a circular continent with Babylon at its heart, an encircling ocean and outer triangular regions. Explored in the photograph's own space only; the tablet is cosmological, not a survey.",
+  "coordinateSpace": {
+   "kind": "image",
+   "width": 1920,
+   "height": 2538,
+   "orientation": "north_up",
+   "orientationNote": "The photograph is upright as displayed. The map's own compass orientation is not stated on the tablet and is not asserted here.",
+   "symbolic": true,
+   "transformPolicy": "none",
+   "transformNote": "A symbolic Mesopotamian map: relative sizes and positions are not geographic (Horowitz notes that Der is drawn as large as Assyria). No warping or georeferencing is offered."
+  },
+  "annotations": [
+   {
+    "id": "bab-ocean",
+    "x": 0.74,
+    "y": 0.585,
+    "label": "Encircling ring: the marratu, 'ocean' (cuneiform not legible in this photograph)",
+    "labelLegible": false,
+    "featureId": null,
+    "modernEquivalent": "Cosmic ocean ringing the known continent; no modern equivalent.",
+    "identification": "no_modern_equivalent",
+    "identificationNote": "Identified from the ring between two concentric circles; Horowitz reads it as marratu, identified four times in the captions. The cuneiform cannot be read from this photograph.",
+    "commentary": "Horowitz describes the area inside the inner circle as the central continent and the band between the two circles as the marratu 'ocean', which circles the continent. The band is drawn not much wider than a river, so the ocean is not a boundless sea here. Pin placed by visual inspection of the Commons photograph; approximate.",
+    "citations": [
+     {
+      "sourceId": "horowitz-1998",
+      "locator": "ch. 1, 'The Map' and 'The marratu Ocean' (printed pp. 27-28)"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "bab-babylon",
+    "x": 0.472,
+    "y": 0.549,
+    "label": "Large rectangle across the river lines (Babylon)",
+    "labelLegible": false,
+    "featureId": "babylon",
+    "modernEquivalent": "Babylon (Babylonia).",
+    "identification": "inferred_from_position",
+    "identificationNote": "Identified from Horowitz's description of Babylon as a large rectangle covering almost half the width of the central continent, crossed by the parallel lines; the caption was not read from the photograph.",
+    "commentary": "Babylon is drawn as a long rectangle, far larger than Assyria's small oval, which is one sign that the map was composed in Babylonia. Placed by visual inspection; the match to Horowitz's numbered copy was made by shape and position, not by reading the label.",
+    "citations": [
+     {
+      "sourceId": "horowitz-1998",
+      "locator": "ch. 1, 'The Captions' (no. 13) and discussion of provenance"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "bab-river",
+    "x": 0.442,
+    "y": 0.497,
+    "label": "Two parallel lines running down the continent (river: probably the Euphrates)",
+    "labelLegible": false,
+    "featureId": null,
+    "modernEquivalent": "Euphrates (possibly with the Tigris).",
+    "identification": "disputed",
+    "identificationNote": "Horowitz says parallel lines on cuneiform maps mean river banks and discusses whether they represent the Euphrates alone or both rivers; the label was not read here.",
+    "commentary": "The lines run from the region marked 'mountain' toward the 'channel' and 'swamp' near the ocean. Which line or lines is which river is not settled in the source. Pin on one line, approximate.",
+    "citations": [
+     {
+      "sourceId": "horowitz-1998",
+      "locator": "ch. 1, 'The Continent' (parallel lines as river banks)"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "bab-nagu",
+    "x": 0.239,
+    "y": 0.452,
+    "label": "Triangular wedge outside the ring (a nagu, 'region')",
+    "labelLegible": false,
+    "featureId": null,
+    "modernEquivalent": "No modern equivalent: remote regions beyond the encircling ocean.",
+    "identification": "no_modern_equivalent",
+    "identificationNote": "Identified by shape and position: triangles radiating from the outer circle; Horowitz identifies these as nagu. The caption is not legible in this photograph, and he cautions that surviving nagu cannot be matched with those described on the reverse.",
+    "commentary": "Beyond the ocean the map shows triangular 'regions' and otherwise uncharted space; when complete the map may have had as many as eight. Placed by visual inspection; approximate.",
+    "citations": [
+     {
+      "sourceId": "horowitz-1998",
+      "locator": "ch. 1, 'The Map' (nagu 'regions'; 'as many as eight such nagu')"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "bab-text",
+    "x": 0.418,
+    "y": 0.235,
+    "label": "Cuneiform text block above the map",
+    "labelLegible": false,
+    "featureId": null,
+    "modernEquivalent": "No modern equivalent: Akkadian cuneiform text.",
+    "identification": "no_modern_equivalent",
+    "identificationNote": "Identified as the text on the upper obverse; the signs cannot be read in this photograph and no reading is offered.",
+    "commentary": "Horowitz states that the map occupies the upper half of the obverse with related text on the remaining obverse and the reverse; the obverse text may have been composed separately and attached to the map by a later editor. Note: the orientation of this photograph shows the text block above the map.",
+    "citations": [
+     {
+      "sourceId": "horowitz-1998",
+      "locator": "ch. 1, opening paragraphs and discussion of the obverse and reverse text"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "id": "wm-tupaia",
+  "mapId": "tupaia-chart-1769",
+  "title": "Tupaia's chart (c. 1769)",
+  "altText": "A hand-drawn manuscript chart of many small brown islands with handwritten names, inside a ruled rectangle marked N, S, E and W. A vertical and horizontal line cross at the centre. Two tiny sailing ships are drawn near the middle, and Otaheite lies just right of centre.",
+  "summary": "A map of the Pacific drawn from the navigational knowledge of Tupaia, a Ra'iatea priest-navigator, and recorded by Endeavour's officers. It is explored in its own space, where bearings are taken from each island rather than from a fixed frame; no modern projection is applied.",
+  "coordinateSpace": {
+   "kind": "image",
+   "width": 1920,
+   "height": 1290,
+   "orientation": "north_up",
+   "orientationNote": "The frame is labelled N (top), S, E and W. Eckstein and Schwarz argue that the central 'avatea' point marks north in Tupaia's system, i.e. the noon sun, and that bearings are read relative to it, so the frame's compass letters are not a modern graticule.",
+   "symbolic": true,
+   "transformPolicy": "none",
+   "transformNote": "Island sizes and outlines are not to scale and distances are compressed; the chart encodes voyaging routes. No warping or georeferencing is offered."
+  },
+  "annotations": [
+   {
+    "id": "tup-otaheite",
+    "x": 0.574,
+    "y": 0.504,
+    "label": "Otaheite (legible label; shown with the two ships just left of it)",
+    "labelLegible": true,
+    "featureId": null,
+    "modernEquivalent": "Tahiti.",
+    "identification": "label_legible",
+    "identificationNote": "The label 'Otaheite' was read in the image; Eckstein and Schwarz list Tahiti as T2/T3: Otaheite among the islands drawn first by European hands.",
+    "commentary": "Tahiti sits just right of the centre, with Imao (Moorea) to its left. The surrounding Society Islands were pre-drawn from Endeavour surveys before Tupaia added the farther islands, so the near islands reflect European survey and the far ones Tupaia's knowledge.",
+    "citations": [
+     {
+      "sourceId": "eckstein-schwarz-2018",
+      "locator": "section 'The Society Islands and Rurutu' (list of pre-drafted islands)"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "tup-avatea",
+    "x": 0.48,
+    "y": 0.462,
+    "label": "'Eavatea', where the two axes cross at the centre",
+    "labelLegible": true,
+    "featureId": null,
+    "modernEquivalent": "No modern equivalent: the noon-sun (north) reference point of Tupaia's system.",
+    "identification": "no_modern_equivalent",
+    "identificationNote": "The label 'Eavatea' was read in the image; the authors interpret avatea as 'noon', marking the sun's northern position from which bearings are taken.",
+    "commentary": "The authors argue that Tupaia overrode the European fixed-north layout: each island is a point from which a pahi sets a course relative to the avatea bearing. This is their interpretation of how the chart was made, not a statement on the chart itself.",
+    "citations": [
+     {
+      "sourceId": "eckstein-schwarz-2018",
+      "locator": "section 'Avatea, or: Tupaia's ingenious cartographic system'"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "tup-oahu",
+    "x": 0.096,
+    "y": 0.16,
+    "label": "Oahourou (legible label, large island at the upper-left corner)",
+    "labelLegible": true,
+    "featureId": null,
+    "modernEquivalent": "O'ahu, Hawaiian Islands (distant island in the far north).",
+    "identification": "label_legible",
+    "identificationNote": "The label 'Oahourou' was read in the image; Eckstein and Schwarz are 'very confident' it is O'ahu on the basis of the bearings from the Marquesas and the Molyneux list, and they stress that Tupaia is reported not to have visited it.",
+    "commentary": "Placing the Hawaiian archipelago at the far end of the chart shows reach of Polynesian voyaging knowledge, but the authors do not claim that Tupaia had sailed there.",
+    "citations": [
+     {
+      "sourceId": "eckstein-schwarz-2018",
+      "locator": "section 'From the Marquesas to Hawai'i'"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "tup-hivaoa",
+    "x": 0.832,
+    "y": 0.578,
+    "label": "Oirotah (legible label, east side)",
+    "labelLegible": true,
+    "featureId": null,
+    "modernEquivalent": "Hiva 'Oa, southern Marquesas.",
+    "identification": "label_legible",
+    "identificationNote": "The label 'Oirotah' was read; the authors identify T1/T3 Oirotah as Hiva 'Oa from the bearing from Nuku Hiva and the Molyneux list.",
+    "commentary": "One of the Marquesas islands drawn on the far east of the chart, a long way from the Society Islands.",
+    "citations": [
+     {
+      "sourceId": "eckstein-schwarz-2018",
+      "locator": "section on Nuku Hiva identification (Marquesas, 'Hiva 'Oa (T1: Oirotah')"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "tup-uapou",
+    "x": 0.847,
+    "y": 0.787,
+    "label": "Ouropoe (legible label, lower right)",
+    "labelLegible": true,
+    "featureId": null,
+    "modernEquivalent": "'Ua Pou, northern Marquesas.",
+    "identification": "label_legible",
+    "identificationNote": "The label 'Ouropoe' was read (T2/T3 spelling); the authors identify it as 'Ua Pou, due south of Nuku Hiva.",
+    "commentary": "An identification argued from the avatea bearings within the Marquesas; not independently secure.",
+    "citations": [
+     {
+      "sourceId": "eckstein-schwarz-2018",
+      "locator": "section on Nuku Hiva identification ('Ua Pou (T1: Ouropoi; T2/T3: Ouropoe)"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "tup-savaii",
+    "x": 0.406,
+    "y": 0.587,
+    "label": "Oheavie (legible label, west of centre)",
+    "labelLegible": true,
+    "featureId": null,
+    "modernEquivalent": "Savai'i, Samoa.",
+    "identification": "label_legible",
+    "identificationNote": "The label 'Oheavie' was read (T2/T3 spelling); the authors identify it as Savai'i, with Opooroo ('Upolu) nearby.",
+    "commentary": "Savai'i is reported to have been called by Tupaia 'the father of all the rest', reflecting its status in Polynesian creation traditions. The same text notes this is relayed in an annotation on the Forster copy.",
+    "citations": [
+     {
+      "sourceId": "eckstein-schwarz-2018",
+      "locator": "section 'Island shape and size'; Samoa route list (Savai'i (M15)"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   }
+  ]
  }
 ]

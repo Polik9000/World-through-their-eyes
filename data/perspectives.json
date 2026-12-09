@@ -178,5 +178,35 @@
   "communityIds": [
    "han-china"
   ]
+ },
+ {
+  "id": "mexica",
+  "type": "civilization",
+  "name": "Mexica (Tenochtitlan and the Triple Alliance)",
+  "shortName": "Mexica",
+  "existsFrom": 1325,
+  "existsTo": 1521,
+  "existenceNote": "Modelled from the traditional founding of Tenochtitlan (1325 in the Codex Mendoza, itself partly legend) to the Spanish-led conquest of 1521. Nahua-language and pictorial evidence survives only in colonial-period copies and testimony (Codex Mendoza c. 1541; Florentine Codex 1550s-70s) made for or through Spaniards; it records what the Mexica elite, court scribes and merchants wished or were asked to tell, not the knowledge of every Mexica. Imperial administrative geography is the knowledge of tribute officials and court painters, not of commoners.",
+  "description": "The Nahuatl-speaking people of Tenochtitlan and Tlatelolco, leaders of the Triple Alliance (Tenochtitlan, Texcoco, Tlacopan). Claims here rest on Mexica-authored or Mexica-informant sources: tribute provinces from the Codex Mendoza, and what Nahua elders told Sahagún about neighbours. Merchants are modelled separately (pochteca)."
+ },
+ {
+  "id": "inca",
+  "type": "civilization",
+  "name": "Inca (Tawantinsuyu)",
+  "shortName": "Inca",
+  "existsFrom": 1438,
+  "existsTo": 1572,
+  "existenceNote": "Modelled from Pachacuti's expansion (c. 1438, a conventional date) to the fall of the last Inca stronghold at Vilcabamba (1572). The Inca had no alphabetic writing (quipus recorded numbers and perhaps more), so every claim rests on Spanish-language sources written after 1532: Cieza (1540s-50, a Spanish traveller) and Garcilaso (1609, a Cuzco-born mestizo writing in Spain). Both are retrospective and filtered through Spanish categories and, for Garcilaso, through an idealising purpose. Statements about administration are the knowledge of Inca officials and quipucamayus, not of all subjects.",
+  "description": "The Quechua-speaking empire centred on Cuzco, called Tawantinsuyu ('the four quarters'). The perspective records how the Inca state and its informants described its own space as reported to Spanish writers: the four suyus, the royal roads, the relay runners (chasqui) and the state's record-keeping."
+ },
+ {
+  "id": "pochteca",
+  "type": "social_group",
+  "name": "Pochteca (long-distance merchants of Tlatelolco and Tenochtitlan)",
+  "shortName": "Pochteca",
+  "existsFrom": 1428,
+  "existsTo": 1521,
+  "existenceNote": "Modelled from the Triple Alliance period (1428) to 1521. The only direct testimony is Nahua merchant elders of Tlatelolco speaking to Sahagún in c. 1559-61 about the reign of Ahuitzotl (1486-1502); it is retrospective, partisan (the merchants stress their own role in conquests) and colonial-era. As a social group, claims are marked scholarly_generalization even where Sahagun's informants speak for themselves: they are the elders of one guild, not every merchant.",
+  "description": "Hereditary guild merchants of Tlatelolco, Tenochtitlan and allied towns who carried goods to trading enclaves beyond the empire and, by their own account, gathered information in 'warlike' lands. Their routes show what the group knew, not what Mexica rulers or commoners knew."
  }
 ]

@@ -1,0 +1,653 @@
+[
+ {
+  "id": "inca-tawantinsuyu-reliable-1532",
+  "perspectiveId": "inca",
+  "featureId": "tawantinsuyu",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "garcilaso-comentarios",
+    "locator": "Book II, ch. XI (Markham vol. 1, pp. 142-143); Book I, ch. IV"
+   }
+  ],
+  "description": "The Inca realm is described as divided into four parts, Tawantinsuyu ('the four quarters of the world'), with Cuzco at the centre. Garcilaso says the Inca had no single name for the kingdom as a whole other than this.",
+  "howKnown": "Garcilaso, retrospective account from a Cuzco-born mestizo, composed in Spain",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "extent",
+   "politics",
+   "cosmology"
+  ],
+  "earliestPossibleYear": 1438,
+  "retrospective": true,
+  "evidenceYear": 1609,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/firstpartofroyal01vega/firstpartofroyal01vega_djvu.txt",
+   "edition": "C. R. Markham (tr.), First Part of the Royal Commentaries of the Yncas by the Ynca Garcilasso de la Vega, 2 vols (Hakluyt Society, London 1869 [vol. 1], 1871 [vol. 2]), via Internet Archive firstpartofroyal01vega / firstpartofroyal02vega",
+   "passageNote": "Book II ch. XI: the Yncas divided their empire into four parts called Ttahuantin-suyu, 'the four quarters of the world', with Cuzco in the centre; Book I (before ch. V): they had no word for the whole kingdom other than Ttahuantin-suyu.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Garcilaso writes c. 1600-09 about the pre-1532 state; the name's antiquity and exact meaning are his and Markham's rendering. The 1532 start marks the state the Spaniards found, not the origin of the concept."
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "Inca court and Cuzco elite informants (as relayed by Garcilaso)",
+  "interpretationNotes": "Garcilaso's Quechua orthography and glosses are 17th-century Spanish ones. 'Four quarters' as an organising idea is credible but its date of origin within 1438-1532 is not shown by the text."
+ },
+ {
+  "id": "inca-cusco-reliable-1532",
+  "perspectiveId": "inca",
+  "featureId": "cusco",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "garcilaso-comentarios",
+    "locator": "Book II, ch. XI (Markham vol. 1, p. 142)"
+   },
+   {
+    "sourceId": "cieza-travels",
+    "locator": "Part 1, ch. XCII (Markham's numbering)"
+   }
+  ],
+  "description": "Cuzco is described as placed at the centre of the four quarters because, in the Incas' own language, the word means 'the navel of the earth'; Garcilaso adds that Peru is long and narrow like a body and the city almost in the middle. Cieza reports that four royal roads led out of Cuzco's central square, Chinchasuyu (to the coast and to Quito and Pasto), Cuntisuyu (to the subject provinces and Arequipa), Antisuyu (to the Andean foothills and beyond) and Collasuyu (to the provinces as far as Chile), and that the Indians knew the districts by the names of the roads. Cieza says Cuzco had two parts, Hanan-Cuzco and Hurin-Cuzco, where the most noble and ancient families lived, and describes it as the only nobly ordered city of the kingdom, the royal seat of the Incas.",
+  "howKnown": "Garcilaso, retrospective Inca-descended informant; Cieza's description of Cuzco in the 1540s, with Inca-period information from informants; Cieza, from informants and observation in the 1540s",
+  "coverage": "point",
+  "dimensions": [
+   "connectivity",
+   "cosmology",
+   "culture",
+   "direction",
+   "existence",
+   "location",
+   "politics"
+  ],
+  "earliestPossibleYear": 1438,
+  "retrospective": true,
+  "evidenceYear": 1609,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/firstpartofroyal01vega/firstpartofroyal01vega_djvu.txt",
+   "edition": "C. R. Markham (tr.), First Part of the Royal Commentaries of the Yncas by the Ynca Garcilasso de la Vega, 2 vols (Hakluyt Society, London 1869 [vol. 1], 1871 [vol. 2]), via Internet Archive firstpartofroyal01vega / firstpartofroyal02vega",
+   "passageNote": "Book II ch. XI: the Yncas placed Cuzco in the centre, for in their language the word means the navel of the earth, appropriate because the whole of Peru is long and narrow like a human body. | Ch. XCII: from the square four royal roads led; Chincha-suyu toward the coast and Quito and Pasto, Cunti-suyu toward Arequipa, Anti-suyu to the skirts of the Andes, Colla-suyu toward Chile; the Indians knew districts by the names of the roads. | Ch. XCII: one part of the city was called Hanan-Cuzco, another Hurin-Cuzco, where the most noble and ancient families lived; no other city in the kingdom was nobly adorned, Cuzco being the capital and royal seat.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The etymology is Garcilaso's own as a native speaker; modern linguists debate it, and the 'body' image is his gloss. | Cieza saw Cuzco after the conquest; the Inca-period statements come from informants and are in Spanish categories. Markham's footnote 453 on 'four regions' is the translator's. | Cieza's claim that 'no other part' had planned cities is a Spanish judgment; Inca provincial centres existed."
+  },
+  "attribution": "collective_tradition",
+  "subgroup": "Cuzco elite tradition (via Garcilaso); Spanish traveller reporting Inca informants; Spanish traveller reporting Inca informants",
+  "interpretationNotes": "Cosmological centrality is the Inca elite's view of Cuzco, not a claim about commoners elsewhere in the empire. External (Spanish) observer; the road-quarter correspondence agrees with Garcilaso, whose account is partly dependent on Cieza and similar writers."
+ },
+ {
+  "id": "inca-chinchasuyu-reliable-1532",
+  "perspectiveId": "inca",
+  "featureId": "chinchasuyu",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "garcilaso-comentarios",
+    "locator": "Book II, ch. XI (Markham vol. 1, p. 143)"
+   }
+  ],
+  "description": "The northern quarter, Chinchasuyu, was named from the great province of Chincha; Garcilaso says Quitu (Quito) belonged to this division even though it lay more than four hundred leagues north of Chincha, so that the quarter-name worked as a direction as much as a place.",
+  "howKnown": "Garcilaso",
+  "coverage": "partial",
+  "dimensions": [
+   "extent",
+   "direction",
+   "politics"
+  ],
+  "earliestPossibleYear": 1438,
+  "retrospective": true,
+  "evidenceYear": 1609,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/firstpartofroyal01vega/firstpartofroyal01vega_djvu.txt",
+   "edition": "C. R. Markham (tr.), First Part of the Royal Commentaries of the Yncas by the Ynca Garcilasso de la Vega, 2 vols (Hakluyt Society, London 1869 [vol. 1], 1871 [vol. 2]), via Internet Archive firstpartofroyal01vega / firstpartofroyal02vega",
+   "passageNote": "Book II ch. XI: the northern part was known as Chincha-suyu, from a great province Chincha to the northward of the city; the kingdom of Quitu belonged to it although over four hundred leagues north of Chincha, so using a division was like saying 'to the east or west'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "OCR shows the quarter name garbled in the Quitu sentence; the reading is from the context. League counts are Garcilaso's estimates."
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "Inca administrators (via Garcilaso)"
+ },
+ {
+  "id": "inca-collasuyu-reliable-1532",
+  "perspectiveId": "inca",
+  "featureId": "collasuyu",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "garcilaso-comentarios",
+    "locator": "Book II, ch. XI (Markham vol. 1, p. 143)"
+   }
+  ],
+  "description": "The southern quarter, Collasuyu, was named from the very large country Colla in the south; Garcilaso says Chile, more than six hundred leagues beyond Colla, counted as part of this division.",
+  "howKnown": "Garcilaso",
+  "coverage": "partial",
+  "dimensions": [
+   "extent",
+   "direction",
+   "politics"
+  ],
+  "earliestPossibleYear": 1438,
+  "retrospective": true,
+  "evidenceYear": 1609,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/firstpartofroyal01vega/firstpartofroyal01vega_djvu.txt",
+   "edition": "C. R. Markham (tr.), First Part of the Royal Commentaries of the Yncas by the Ynca Garcilasso de la Vega, 2 vols (Hakluyt Society, London 1869 [vol. 1], 1871 [vol. 2]), via Internet Archive firstpartofroyal01vega / firstpartofroyal02vega",
+   "passageNote": "Book II ch. XI: the southern province was Colla-suyu, named from a very large country Colla; Chile, more than six hundred leagues beyond the province of Colla, was within the Colla-suyu division.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "League figures are Garcilaso's estimates; the text says the empire extended beyond the limits of the districts first so named."
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "Inca administrators (via Garcilaso)"
+ },
+ {
+  "id": "inca-antisuyu-reliable-1532",
+  "perspectiveId": "inca",
+  "featureId": "antisuyu",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "garcilaso-comentarios",
+    "locator": "Book II, ch. XI (Markham vol. 1, pp. 142-143)"
+   }
+  ],
+  "description": "The eastern quarter, Antisuyu, was named from a province called Anti to the eastward; the whole snowy cordillera along the eastern side of Peru was also called Anti, which Garcilaso explains as simply meaning 'eastward'.",
+  "howKnown": "Garcilaso",
+  "coverage": "partial",
+  "dimensions": [
+   "direction",
+   "environment"
+  ],
+  "earliestPossibleYear": 1438,
+  "retrospective": true,
+  "evidenceYear": 1609,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/firstpartofroyal01vega/firstpartofroyal01vega_djvu.txt",
+   "edition": "C. R. Markham (tr.), First Part of the Royal Commentaries of the Yncas by the Ynca Garcilasso de la Vega, 2 vols (Hakluyt Society, London 1869 [vol. 1], 1871 [vol. 2]), via Internet Archive firstpartofroyal01vega / firstpartofroyal02vega",
+   "passageNote": "Book II ch. XI: the eastern division was Anti-suyu from a province called Anti to the eastward, and the great eastern cordillera was likewise called Anti to indicate that it lay to the east.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The word 'Andes' is commonly derived from Anti; that derivation is a modern gloss not stated here."
+  },
+  "attribution": "collective_tradition",
+  "subgroup": "Cuzco informants (via Garcilaso)"
+ },
+ {
+  "id": "inca-cuntisuyu-reliable-1532",
+  "perspectiveId": "inca",
+  "featureId": "cuntisuyu",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "garcilaso-comentarios",
+    "locator": "Book II, ch. XI (Markham vol. 1, p. 143)"
+   }
+  ],
+  "description": "The western quarter, Cuntisuyu, was named from another very small province called Cunti; Garcilaso says the quarter names stood for directions, and the four high roads leaving Cuzco bore the same names.",
+  "howKnown": "Garcilaso",
+  "coverage": "partial",
+  "dimensions": [
+   "direction",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1438,
+  "retrospective": true,
+  "evidenceYear": 1609,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/firstpartofroyal01vega/firstpartofroyal01vega_djvu.txt",
+   "edition": "C. R. Markham (tr.), First Part of the Royal Commentaries of the Yncas by the Ynca Garcilasso de la Vega, 2 vols (Hakluyt Society, London 1869 [vol. 1], 1871 [vol. 2]), via Internet Archive firstpartofroyal01vega / firstpartofroyal02vega",
+   "passageNote": "Book II ch. XI: the western division Cunti-suyu was named from a very small province Cunti; the four high roads issuing from the city were also so called because they led to the four divisions.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Compare Cieza, who has the Cuntisuyu road lead toward Arequipa; the two writers agree on the road names."
+  },
+  "attribution": "collective_tradition",
+  "subgroup": "Cuzco informants (via Garcilaso)"
+ },
+ {
+  "id": "inca-inca-royal-road-network-reliable-1532",
+  "perspectiveId": "inca",
+  "featureId": "inca-royal-road-network",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cieza-travels",
+    "locator": "Part 1, ch. XL (Markham's numbering), near the end"
+   },
+   {
+    "sourceId": "cieza-travels",
+    "locator": "Part 1, ch. LXXV (Markham's numbering), on the coastal valleys"
+   }
+  ],
+  "description": "Cieza says that in the time of the Incas a royal road made by human labour began at Quito and ran to Cuzco, from which another road of equal grandeur led to Chile, a distance he gives as more than twelve hundred leagues from Quito, with lodgings and palaces every three or four leagues. Cieza notes that the great road of the Incas passed through the coastal valleys of southern Peru, with signs in parts of the desert to show the road to be taken, and that the tribute of the valleys went to storehouses and palaces there and in the highlands.",
+  "howKnown": "Cieza, observer of the roads in the 1540s; Cieza's journey through the coast valleys",
+  "coverage": "partial",
+  "dimensions": [
+   "accessibility",
+   "connectivity",
+   "distance",
+   "environment"
+  ],
+  "earliestPossibleYear": 1438,
+  "retrospective": true,
+  "evidenceYear": 1550,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/thetravelsofpedr48770gut/48770-0.txt",
+   "edition": "C. R. Markham (tr.), The Travels of Pedro de Cieza de León, A.D. 1532-50, contained in the first part of his Chronicle of Peru (Hakluyt Society, London 1864), Project Gutenberg #48770 via Internet Archive thetravelsofpedr48770gut",
+   "passageNote": "Ch. XL: a royal road made by the force and labour of men began at Quito and went as far as Cuzco, whence another of equal magnitude led to Chile (more than 1200 leagues from Quito), with lodgings and palaces every three or four leagues. | Ch. LXXV: the great road of the Yncas passes through all these valleys, and in parts of the desert signs may be seen to indicate the road that should be taken.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The 1200-league figure is Cieza's estimate and exceeds the real distance in leagues; 'every three or four leagues' is his general description, not an inventory. Written after the conquest from sites he saw and from informants. | The translation line says 'all these valleys', here the coastal valleys of Nasca and neighbours. Evidence for a coastal road complementing the highland road."
+  },
+  "attribution": "personally_documented",
+  "subgroup": "Spanish traveller observing the road system"
+ },
+ {
+  "id": "inca-paltas-province-reliable-1532",
+  "perspectiveId": "inca",
+  "featureId": "paltas-province",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cieza-travels",
+    "locator": "Part 1, ch. LVII (Markham's numbering)"
+   }
+  ],
+  "description": "Cieza reports that in the province of the Paltas, on the road between Tumebamba and Loxa, the Incas had extensive well-built tambos (way-stations) of cut stone, because the province was considered important, and that tribute due to the Inca king was collected there.",
+  "howKnown": "Cieza on the Inca road in the 1540s",
+  "coverage": "local",
+  "dimensions": [
+   "connectivity",
+   "accessibility",
+   "politics"
+  ],
+  "earliestPossibleYear": 1438,
+  "retrospective": true,
+  "evidenceYear": 1550,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/thetravelsofpedr48770gut/48770-0.txt",
+   "edition": "C. R. Markham (tr.), The Travels of Pedro de Cieza de León, A.D. 1532-50, contained in the first part of his Chronicle of Peru (Hakluyt Society, London 1864), Project Gutenberg #48770 via Internet Archive thetravelsofpedr48770gut",
+   "passageNote": "Ch. LVII: in the Paltas province were buildings known as 'the stones', tambos ordered built because the province was considered important; the tribute the natives owed to their king was collected here.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The chapter text names 'tampus' (tambos) and says tribute was collected there; Cieza describes what remained in the 1540s."
+  },
+  "attribution": "personally_documented",
+  "subgroup": "Spanish traveller observing the road system"
+ },
+ {
+  "id": "inca-tumbes-indirect-report-1520",
+  "perspectiveId": "inca",
+  "featureId": "tumbes",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1520,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cieza-travels",
+    "locator": "Part 1, ch. LIV (Markham's numbering)"
+   }
+  ],
+  "description": "Cieza says Huayna Ccapac, travelling from Cuzco, reached Tumbez, where a fortress was built by his order (though some Indians said it was older), with a temple of the sun, mitimaes and stores for passing troops.",
+  "howKnown": "Told to Cieza by Andean informants",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1493,
+  "retrospective": true,
+  "evidenceYear": 1550,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/thetravelsofpedr48770gut/48770-0.txt",
+   "edition": "C. R. Markham (tr.), The Travels of Pedro de Cieza de León, A.D. 1532-50, contained in the first part of his Chronicle of Peru (Hakluyt Society, London 1864), Project Gutenberg #48770 via Internet Archive thetravelsofpedr48770gut",
+   "passageNote": "Ch. LIV: Huayna Ccapac reached Tumbez, where a fortress was built by his order, although some Indians say it was more ancient; he kept a delegate there with mitimaes and stores for troops that passed that way; a temple of the sun was built.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Informant testimony recorded by a Spaniard; Cieza himself flags dispute over the fortress' age. The date is Huayna Capac's reign (c. 1493-1527) approximated to 1520."
+  },
+  "attribution": "collective_tradition",
+  "subgroup": "Andean informants (via Cieza)",
+  "interpretationNotes": "Reliable as testimony of what Cieza was told, not as independent proof of a fortress in the 1490s-1520s."
+ },
+ {
+  "id": "inca-cajamarca-indirect-report-1520",
+  "perspectiveId": "inca",
+  "featureId": "cajamarca",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1520,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cieza-travels",
+    "locator": "Part 1, ch. LIV (Markham's numbering)"
+   }
+  ],
+  "description": "Cieza says that on his way north Huayna Ccapac visited the sanctuary of Pachacamac and the garrisons he had stationed in the provinces of Xauxa and Caxamarca (Cajamarca) and elsewhere, in both mountains and coastal valleys.",
+  "howKnown": "Told to Cieza by Andean informants",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": 1493,
+  "retrospective": true,
+  "evidenceYear": 1550,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/thetravelsofpedr48770gut/48770-0.txt",
+   "edition": "C. R. Markham (tr.), The Travels of Pedro de Cieza de León, A.D. 1532-50, contained in the first part of his Chronicle of Peru (Hakluyt Society, London 1864), Project Gutenberg #48770 via Internet Archive thetravelsofpedr48770gut",
+   "passageNote": "Ch. LIV: after visiting Pachacamac and the garrisons stationed by his order in the provinces of Xauxa and Caxamarca, Huayna Ccapac reached Tumbez.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Cajamarca is one stop in a narrative of a royal journey told retrospectively; it does not describe the city's layout or tell us who held the information within the empire."
+  },
+  "attribution": "collective_tradition",
+  "subgroup": "Andean informants (via Cieza)"
+ },
+ {
+  "id": "inca-quito-reliable-road-terminus-1532",
+  "perspectiveId": "inca",
+  "featureId": "quito",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cieza-travels",
+    "locator": "Part 1, ch. XL (Markham's numbering)"
+   }
+  ],
+  "description": "In Cieza's account Quito stood at the northern end of the Inca royal road to Cuzco, and he calls it the principal place in that part of Peru, long esteemed.",
+  "howKnown": "Cieza's observation of Quito in the 1540s",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1493,
+  "retrospective": true,
+  "evidenceYear": 1550,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/thetravelsofpedr48770gut/48770-0.txt",
+   "edition": "C. R. Markham (tr.), The Travels of Pedro de Cieza de León, A.D. 1532-50, contained in the first part of his Chronicle of Peru (Hakluyt Society, London 1864), Project Gutenberg #48770 via Internet Archive thetravelsofpedr48770gut",
+   "passageNote": "Ch. XL: the royal road began at the city of Quito and went as far as Cuzco; Quito is the principal place in this part of Peru and has always been much esteemed.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The Spanish city (founded 1534 by Belalcazar) lies over the earlier settlement; Cieza's statement about 'always esteemed' is his, not an Inca source."
+  },
+  "attribution": "personally_documented",
+  "subgroup": "Spanish traveller reporting local information"
+ },
+ {
+  "id": "inca-inca-state-administration-reliable-1532",
+  "perspectiveId": "inca",
+  "featureId": "inca-state-administration",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "garcilaso-comentarios",
+    "locator": "Book VI, ch. VIII (Markham vol. 2, pp. 122-123)"
+   },
+   {
+    "sourceId": "garcilaso-comentarios",
+    "locator": "Book II, ch. XI (Markham vol. 1, pp. 143-144)"
+   }
+  ],
+  "description": "Garcilaso says the state's records were kept on quipus (coloured knotted cords) in the charge of specialists called quipucamayus, whose number was set by each village's population; knots and colours stood for gold, silver, soldiers, goods and other counted things. Garcilaso says the inhabitants of every town were registered in decades of ten under a decurion, and these were grouped under chiefs of fifty, a hundred, five hundred and a thousand, so that administration reached each household.",
+  "howKnown": "Garcilaso, retrospective, on Inca administrative knowledge",
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity",
+   "culture",
+   "extent",
+   "politics"
+  ],
+  "earliestPossibleYear": 1438,
+  "retrospective": true,
+  "evidenceYear": 1609,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/firstpartofroyal02vega/firstpartofroyal02vega_djvu.txt",
+   "edition": "C. R. Markham (tr.), First Part of the Royal Commentaries of the Yncas by the Ynca Garcilasso de la Vega, 2 vols (Hakluyt Society, London 1869 [vol. 1], 1871 [vol. 2]), via Internet Archive firstpartofroyal01vega / firstpartofroyal02vega",
+   "passageNote": "Book VI ch. VIII: strings of various colours with knots in decimal positions; the knots were in the charge of Indians called Quipu-camayu, 'he who has charge of the accounts'; yellow for gold, white for silver, red for soldiers. | Book II ch. XI: in all towns the inhabitants were registered by decades of ten, with one chosen as decurion; groupings of 50, 100, 500 and 1000 under successive officers.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Garcilaso says the quipucamayus' honesty was exemplary, an idealisation. The claim concerns administrative record-keeping, i.e. the knowledge of a specialist group, not general literacy. | This is Garcilaso's description of the decimal system of administration as the Incas' fundamental law; its uniform application across a diverse empire is not verified by the source."
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "quipucamayus, Inca state accountants (as described by Garcilaso)"
+ },
+ {
+  "id": "inca-cajamarca-reliable-tribute-1532",
+  "perspectiveId": "inca",
+  "featureId": "cajamarca",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cieza-travels",
+    "locator": "Part 1, ch. LXXV (Markham's numbering), end"
+   }
+  ],
+  "description": "Cieza says that in the coastal valleys of the south there were palaces and storehouses in all the valleys, and the tribute rendered to the Inca kings was conveyed partly to Cuzco, partly to Hatuncolla, partly to Vilcas and partly to Caxamalca (Cajamarca).",
+  "howKnown": "Cieza, from his journey and informants",
+  "coverage": "partial",
+  "dimensions": [
+   "politics",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1438,
+  "retrospective": true,
+  "evidenceYear": 1550,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/thetravelsofpedr48770gut/48770-0.txt",
+   "edition": "C. R. Markham (tr.), The Travels of Pedro de Cieza de León, A.D. 1532-50, contained in the first part of his Chronicle of Peru (Hakluyt Society, London 1864), Project Gutenberg #48770 via Internet Archive thetravelsofpedr48770gut",
+   "passageNote": "Ch. LXXV, end: in ancient times there were palaces and store-houses in all the valleys, the tribute being conveyed partly to Cuzco, Hatuncolla, Vilcas and Caxamalca.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The Markham text names 'Caxamalca' without comment; identification with the northern highland Cajamarca is conventional here and the same chapter also gives 'Caxamalca' as another name for the Nasca valley, so identification is uncertain."
+  },
+  "attribution": "personally_documented",
+  "subgroup": "Spanish traveller reporting local information"
+ },
+ {
+  "id": "inca-inca-chasqui-relay-system-reliable-1532",
+  "perspectiveId": "inca",
+  "featureId": "inca-chasqui-relay-system",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1532,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "garcilaso-comentarios",
+    "locator": "Book VI, ch. VII (Markham vol. 2, pp. 119-121)"
+   },
+   {
+    "sourceId": "garcilaso-comentarios",
+    "locator": "Book VI, ch. VII (Markham vol. 2, p. 121)"
+   }
+  ],
+  "description": "Garcilaso describes the chasqui, relay runners posted along the roads: four or six youths at stations a quarter-league apart, two huts per station on high ground in sight of the next, passing verbal messages from one to the next, so that the Inca received orders and news from the provinces rapidly. Garcilaso adds that in a great rebellion fires or smoke at the runners' stations could carry the news to the Inca within two or three hours, even from 500 or 600 leagues from the court.",
+  "howKnown": "Garcilaso's account of Inca post-runners, retrospective",
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity",
+   "distance"
+  ],
+  "earliestPossibleYear": 1438,
+  "retrospective": true,
+  "evidenceYear": 1609,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/firstpartofroyal02vega/firstpartofroyal02vega_djvu.txt",
+   "edition": "C. R. Markham (tr.), First Part of the Royal Commentaries of the Yncas by the Ynca Garcilasso de la Vega, 2 vols (Hakluyt Society, London 1869 [vol. 1], 1871 [vol. 2]), via Internet Archive firstpartofroyal01vega / firstpartofroyal02vega",
+   "passageNote": "Book VI ch. VII: runners posted along the roads were called Chasqui; four or six swift lads at every quarter of a league, two huts per station; messages were verbal and passed along; extra runners (eight to twelve per hut) when messages were many. | Book VI ch. VII: messages by smoke by day or flame by night at each station, used only for rebellion in a great province, so the Inca knew within two or three hours even at 500-600 leagues' distance.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Garcilaso describes the system as an Inca-descended insider writing from memory and earlier authors; the quarter-league spacing and numbers are his, and may be idealised. 'Post-runner' translates the Quechua chaski. | The speed claim is physically implausible as stated and may reflect either wishful retrospective praise or a signalling system limited to part of the road; no other source here confirms it."
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "Inca administrators and chasqui (as relayed by Garcilaso)",
+  "interpretationNotes": "Chasqui spacing and the claim that fire signals could cross 500-600 leagues in hours (below) are Garcilaso's; treat numbers as retrospective and possibly exaggerated. The 2-3 hour fire-signal figure is physically implausible and uncorroborated; treat as retrospective idealisation."
+ }
+]

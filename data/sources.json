@@ -845,8 +845,21 @@
   "kind": "primary_text",
   "dateFrom": 1520,
   "dateTo": 1520,
-  "verification": "unreviewed",
-  "suggestedEdition": "A. Pagden (tr.), Letters from Mexico (Yale 1986)"
+  "verification": "source_located",
+  "suggestedEdition": "Letters of Cortes: the five letters of relation to the Emperor Charles V, tr. and ed. F. A. MacNutt, 2 vols (New York/London: Putnam, 1908), vol. 1, via Internet Archive lettersofcorts01cortuoft; A. Pagden (tr.), Letters from Mexico (Yale 1986)",
+  "note": "Second letter read in MacNutt's 1908 translation (vol. 1). Spanish conqueror's own report to the Emperor; describes Tenochtitlan from outside.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1908 translation)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/lettersofcorts01cortuoft"
+   ],
+   "identifiers": {
+    "internet_archive": "lettersofcorts01cortuoft"
+   }
+  }
  },
  {
   "id": "hereford",
@@ -924,5 +937,142 @@
     "gutenberg": "74723"
    }
   }
+ },
+ {
+  "id": "garcilaso-comentarios",
+  "author": "Inca Garcilaso de la Vega",
+  "title": "Comentarios reales de los Incas (Part 1, Lisbon 1609)",
+  "kind": "primary_text",
+  "dateFrom": 1609,
+  "dateTo": 1609,
+  "verification": "source_located",
+  "suggestedEdition": "C. R. Markham (tr.), First Part of the Royal Commentaries of the Yncas by the Ynca Garcilasso de la Vega, 2 vols (Hakluyt Society, London 1869 [vol. 1], 1871 [vol. 2]), via Internet Archive firstpartofroyal01vega / firstpartofroyal02vega",
+  "note": "Retrospective, Spanish-language account by a Cuzco-born mestizo (Inca mother, Spanish father) who left Peru in 1560 and wrote in Spain; he draws on childhood memories, relatives and correspondents, and on earlier Spanish writers (he copies passages of Zarate, Cieza and others word for word). It is not a pre-conquest Inca record and idealises Inca government.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/firstpartofroyal01vega",
+    "https://archive.org/details/firstpartofroyal02vega"
+   ],
+   "identifiers": {
+    "internet_archive": "firstpartofroyal01vega; firstpartofroyal02vega"
+   }
+  }
+ },
+ {
+  "id": "cieza-travels",
+  "author": "Pedro de Cieza de León",
+  "title": "Crónica del Perú, primera parte (Seville 1553; composed c. 1541-50)",
+  "kind": "primary_text",
+  "dateFrom": 1550,
+  "dateTo": 1553,
+  "verification": "source_located",
+  "suggestedEdition": "C. R. Markham (tr.), The Travels of Pedro de Cieza de León, A.D. 1532-50, contained in the first part of his Chronicle of Peru (Hakluyt Society, London 1864), Project Gutenberg #48770 via Internet Archive thetravelsofpedr48770gut",
+  "note": "Spanish soldier-chronicler who travelled the Inca road system in the 1540s and questioned Andean informants; the Inca-period material is what Cieza was told or inferred from ruins, expressed in Spanish categories. Markham's footnotes (e.g. on the four roads) are the translator's, not Cieza's.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/thetravelsofpedr48770gut",
+    "https://www.gutenberg.org/ebooks/48770"
+   ],
+   "identifiers": {
+    "internet_archive": "thetravelsofpedr48770gut",
+    "gutenberg": "48770"
+   }
+  }
+ },
+ {
+  "id": "florentine-codex",
+  "author": "Bernardino de Sahagún (with Nahua informants)",
+  "title": "Historia general de las cosas de Nueva España / Florentine Codex (Nahuatl text with Spanish; compiled c. 1555-77)",
+  "kind": "primary_text",
+  "dateFrom": 1559,
+  "dateTo": 1577,
+  "verification": "source_located",
+  "suggestedEdition": "Dibble & Anderson translation (Santa Fe 1950-82); Book 9 (1959) and Book 10 (1961) read via Internet Archive florentine-codex_202607",
+  "note": "Nahuatl-language testimony of elderly Nahua informants (Book 9: merchants of Tlatelolco, c. 1559-61) recorded and arranged under a Franciscan friar. It is colonial-era recollection of the late 15th-early 16th century, shaped by the friar's questionnaire, and the Dibble-Anderson English text is copyrighted (only short phrases are quoted here). The OCR is imperfect.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Copyrighted translation (read as an open scan on the Internet Archive; manuscript text itself is 16th-century)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/florentine-codex_202607"
+   ],
+   "identifiers": {
+    "internet_archive": "florentine-codex_202607"
+   }
+  }
+ },
+ {
+  "id": "codex-mendoza",
+  "author": "Nahua tlacuilos (painters) with Spanish glosses; commissioned in New Spain",
+  "title": "Codex Mendoza (Bodleian Library MS Arch. Selden A.1; c. 1541-42)",
+  "kind": "primary_text",
+  "dateFrom": 1541,
+  "dateTo": 1542,
+  "verification": "source_located",
+  "suggestedEdition": "F. F. Berdan & P. R. Anawalt, The Essential Codex Mendoza (University of California Press, Berkeley 1997): translation and commentary on the Codex Mendoza (Bodleian MS Arch. Selden A.1), via Internet Archive bub_gb_JQeAQZHev0IC (OCR text; copyrighted edition read, only short phrases quoted; folio numbers are the manuscript's). The 1541-42 manuscript itself was NOT read.",
+  "note": "Colonial pictorial manuscript painted by Nahua scribes and glossed in Spanish for the Spanish crown. Part 1 (conquest history) and Part 2 (tribute roll) are thought to follow pre-conquest records; Part 3 (daily life) is a post-conquest creation. Read here only through Berdan and Anawalt's translation and commentary.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Manuscript: public domain; Berdan & Anawalt 1997 edition is copyrighted (only short phrases quoted)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/bub_gb_JQeAQZHev0IC"
+   ],
+   "identifiers": {
+    "internet_archive": "bub_gb_JQeAQZHev0IC"
+   }
+  }
+ },
+ {
+  "id": "horowitz-1998",
+  "author": "W. Horowitz",
+  "title": "Mesopotamian Cosmic Geography (ch. 1, 'The Babylonian Map of the World')",
+  "kind": "secondary_academic",
+  "dateFrom": 1998,
+  "dateTo": 1998,
+  "verification": "source_located",
+  "suggestedEdition": "Eisenbrauns (Mesopotamian Civilizations 8)",
+  "note": "Edition and commentary on BM 92687 (earlier form: Iraq 50, 1988, 147-65). Read in the Internet Archive scan; chapter 1 (map, captions, ocean marratu, nagu).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Internet Archive scan; copyright held by publisher/author (read for citation only)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/HorowitzmesopotamianCosmicGeographyMesopotamianCivilizations"
+   ]
+  },
+  "url": "https://archive.org/details/HorowitzmesopotamianCosmicGeographyMesopotamianCivilizations"
+ },
+ {
+  "id": "eckstein-schwarz-2018",
+  "author": "L. Eckstein and A. Schwarz",
+  "title": "The Making of Tupaia's Map: A Story of the Extent and Mastery of Polynesian Navigation, Competing Systems of Wayfinding on James Cook's Endeavour, and the Invention of an Ingenious Cartographic System",
+  "kind": "secondary_academic",
+  "dateFrom": 2018,
+  "dateTo": 2018,
+  "verification": "source_located",
+  "suggestedEdition": "Journal of Pacific History (2018), DOI 10.1080/00223344.2018.1512369; read in the University of Potsdam postprint",
+  "note": "Island-by-island identification of the chart's three drafts (T1 Forster/Pickersgill copy, T2, T3 Banks copy).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Open-access postprint (Universitaet Potsdam repository)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://publishup.uni-potsdam.de/files/42309/ppr154.pdf"
+   ]
+  },
+  "url": "https://publishup.uni-potsdam.de/files/42309/ppr154.pdf"
  }
 ]

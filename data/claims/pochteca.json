@@ -1,0 +1,240 @@
+[
+ {
+  "id": "pochteca-tochtepec-reliable-1486",
+  "perspectiveId": "pochteca",
+  "featureId": "tochtepec",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1486,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "florentine-codex",
+    "locator": "Book 9, ch. 4 (Dibble & Anderson, Part X)"
+   },
+   {
+    "sourceId": "florentine-codex",
+    "locator": "Book 9, ch. 5 (Dibble & Anderson, Part X)"
+   }
+  ],
+  "description": "Sahagun's merchant informants say the Ahuitzotl-era traders from Tlatelolco, Tenochtitlan and allied towns travelled together to Tochtepec, where they divided into two parties, one for Anahuac Ayotlan (Pacific side) and one for Anahuac Xicalanco (Gulf side). On their return, the merchants say, they changed out of their travelling dress at Tochtepec, where they were well regarded, and there received their insignia of success from their guild before going on to the Valley of Mexico.",
+  "howKnown": "Testimony of Tlatelolco merchant elders recorded c. 1559-61; Testimony of Tlatelolco merchant elders recorded c. 1559-61",
+  "coverage": "partial",
+  "dimensions": [
+   "accessibility",
+   "connectivity",
+   "culture",
+   "direction"
+  ],
+  "earliestPossibleYear": 1486,
+  "retrospective": true,
+  "evidenceYear": 1560,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%209_djvu.txt",
+   "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex: General History of the Things of New Spain, Book 9 -- The Merchants (School of American Research / University of Utah, Santa Fe 1959; reprint 1976), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
+   "passageNote": "Book 9 ch. 4: the merchants of Auitzotzin set out for Anauac, divided at Tochtepec, one part to Anauac Ayotlan and one to Anauac Xicalanco; the Tlatelolcans and Tenochcans each in two parts, accompanied by merchants of Huitzilopochco, Azcapotzalco and Quauhtitlan. | Book 9 ch. 5: on arriving at Tochtepec, where they were well thought of, they left off their travelling array and hairdress and there received symbols of conquest (lip plugs, ear pendants, capes).",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The translators' note identifies Ayotlan with the Pacific coast near Tehuantepec and Xicalanco with the Gulf; Tochtepec is the junction. Described for Ahuitzotl's reign (1486-1502); the informants speak c. 1560. | Shows Tochtepec as the guild's frontier base; the order of ceremonies is from the informants' description."
+  },
+  "evidenceBasis": "scholarly_generalization",
+  "interpretationNotes": "Retrospective guild testimony shaped by Sahagun's questionnaire; routes are the groups' own account, not an independent map.",
+  "attribution": "profession_accessible",
+  "subgroup": "long-distance merchants of Tlatelolco and Tenochtitlan (Sahagun's merchant informants)"
+ },
+ {
+  "id": "pochteca-xicalanco-visited-1486",
+  "perspectiveId": "pochteca",
+  "featureId": "xicalanco",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1486,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "florentine-codex",
+    "locator": "Book 9, ch. 4 (Dibble & Anderson, Part X)"
+   }
+  ],
+  "description": "The merchant elders say Tlatelolco and Tenochtitlan traders entered Xicalanco carrying the ruler Ahuitzotl's goods (capes, skirts, gold ornaments, obsidian, cochineal, etc.) and were repaid by the rulers of Anahuac Xicalanco, Cimatlan and Coatzaqualco with green stones and feathers.",
+  "howKnown": "Testimony of Tlatelolco merchant elders recorded c. 1559-61",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "connectivity",
+   "culture"
+  ],
+  "earliestPossibleYear": 1486,
+  "retrospective": true,
+  "evidenceYear": 1560,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%209_djvu.txt",
+   "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex: General History of the Things of New Spain, Book 9 -- The Merchants (School of American Research / University of Utah, Santa Fe 1959; reprint 1976), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
+   "passageNote": "Book 9 ch. 4: when they entered Xicalanco they carried the goods of Auitzotzin; the rulers of Anauac, Xicalanco, Cimatlan and Coatzaqualco gave in return large green stones and feathers.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The group's own claim to have travelled there; Xicalanco was outside Mexica rule (the merchants went 'girt for war' past enemy lands). Group-level evidence: not every merchant went."
+  },
+  "evidenceBasis": "scholarly_generalization",
+  "attribution": "profession_accessible",
+  "subgroup": "long-distance merchants of Tlatelolco and Tenochtitlan (Sahagun's merchant informants)"
+ },
+ {
+  "id": "pochteca-tzinacantlan-visited-1486",
+  "perspectiveId": "pochteca",
+  "featureId": "tzinacantlan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1486,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "florentine-codex",
+    "locator": "Book 9, ch. 5 (Dibble & Anderson, Part X)"
+   }
+  ],
+  "description": "The merchants say that when they entered Tzinacantlan before it was conquered they cut their hair like the locals and learned the language to pass unnoticed: this is why they were called naualoztomeca, 'disguised merchants'. They sought quetzal feathers and other goods there.",
+  "howKnown": "Testimony of Tlatelolco merchant elders recorded c. 1559-61",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "culture",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1428,
+  "retrospective": true,
+  "evidenceYear": 1560,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%209_djvu.txt",
+   "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex: General History of the Things of New Spain, Book 9 -- The Merchants (School of American Research / University of Utah, Santa Fe 1959; reprint 1976), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
+   "passageNote": "Book 9 ch. 5: they entered Tzinacantlan before it was conquered, disguised as natives with their hair and language, and secured quetzal feathers, wild animal skins and other goods.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "not_supported",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year 1486 is assigned (not stated) from the chapter context in Ahuitzotl's reign; the passage is undated and could refer to earlier decades. Identification of Tzinacantlan with Zinacantan is conventional."
+  },
+  "evidenceBasis": "scholarly_generalization",
+  "interpretationNotes": "The disguise story is the guild's self-presentation; intelligence-gathering by merchants is asserted by the informants and echoed in secondary literature, not independently confirmed.",
+  "attribution": "profession_accessible",
+  "subgroup": "long-distance merchants of Tlatelolco and Tenochtitlan (Sahagun's merchant informants)"
+ },
+ {
+  "id": "pochteca-xoconochco-visited-1486",
+  "perspectiveId": "pochteca",
+  "featureId": "xoconochco",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1486,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "florentine-codex",
+    "locator": "Book 9, ch. 2 (Dibble & Anderson, Part X)"
+   }
+  ],
+  "description": "Merchant elders recalled that in Ahuitzotl's time the merchants entered Ayotlan and Anahuac and were besieged there for four years in Quauhtenanco by a coalition of towns, including Mapachtepec; the Mendoza commentary links the same events to the conquest of Xoconochco.",
+  "howKnown": "Testimony of Tlatelolco merchant elders recorded c. 1559-61",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": 1486,
+  "retrospective": true,
+  "evidenceYear": 1560,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%209_djvu.txt",
+   "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex: General History of the Things of New Spain, Book 9 -- The Merchants (School of American Research / University of Utah, Santa Fe 1959; reprint 1976), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
+   "passageNote": "Book 9 ch. 2: in Auitzotzin's time the merchants had entered Ayotlan and Anauac and were besieged; four years they remained encircled in Quauhtenanco; those who fought them included people of Mapachtepec.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The text names Quauhtenanco and Ayotlan; the link to Xoconochco is made by Berdan and Anawalt, citing this passage. The merchants' claim to have conquered the land for Huitzilopochtli is partisan."
+  },
+  "evidenceBasis": "scholarly_generalization",
+  "interpretationNotes": "Guild testimony; other chronicles credit Triple Alliance armies. The siege location Quauhtenanco is not placed.",
+  "attribution": "profession_accessible",
+  "subgroup": "long-distance merchants of Tlatelolco and Tenochtitlan (Sahagun's merchant informants)"
+ },
+ {
+  "id": "pochteca-tlatelolco-reliable-1428",
+  "perspectiveId": "pochteca",
+  "featureId": "tlatelolco",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1428,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "florentine-codex",
+    "locator": "Book 9, ch. 1 (Dibble & Anderson, Part X)"
+   }
+  ],
+  "description": "The merchant elders trace the origin of Tlatelolco's merchant guild to principal merchants who began trading in red and blue parrot feathers under ruler Quaquauhpitzahuac, and record that later rulers' reigns saw gold, jade, quetzal feathers and fine cloth enter the trade; they say Tlatelolco's rulership ended with Moquihuix.",
+  "howKnown": "Testimony of Tlatelolco merchant elders recorded c. 1559-61",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": 1428,
+  "retrospective": true,
+  "evidenceYear": 1560,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%209_djvu.txt",
+   "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex: General History of the Things of New Spain, Book 9 -- The Merchants (School of American Research / University of Utah, Santa Fe 1959; reprint 1976), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
+   "passageNote": "Book 9 ch. 1: the commerce began with the principal merchants Itzcoatzin and Tziuhtecatzin under Quaquauhpitzauac, selling parrot feathers; goods multiplied with later rulers; after Moquiuixtzin only military government remained at Tlatelolco.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "not_supported",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The chapter is a rhetorical history of the guild, tied to Tlatelolco rulers; dates are not given. 1428 is the perspective's start, not a documented date for these events."
+  },
+  "evidenceBasis": "scholarly_generalization",
+  "interpretationNotes": "A Tlatelolco view of its own past under Tenochtitlan's rule after 1473.",
+  "attribution": "profession_accessible",
+  "subgroup": "long-distance merchants of Tlatelolco and Tenochtitlan (Sahagun's merchant informants)"
+ }
+]

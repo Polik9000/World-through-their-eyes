@@ -4619,5 +4619,263 @@
    "type": "unlocated"
   },
   "geometryNotes": "A cosmological belief, not a place in modern geography. It is drawn only in Reconstruction mode as a schematic ring (data/historical_geometry.json: greek-okeanos-ring), never on the modern map."
+ },
+ {
+  "id": "cusco",
+  "modernName": "Cusco (Cuzco), Peru",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -71.97,
+     -13.52
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Inca capital; modern city occupies the Inca centre, so the point is reasonable at regional scale."
+ },
+ {
+  "id": "quito",
+  "modernName": "Quito, Ecuador",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -78.47,
+     -0.18
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Inca-period Quito (Quitu) is poorly known; the point is the modern city."
+ },
+ {
+  "id": "tumbes",
+  "modernName": "Tumbes, Peru",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -80.45,
+     -3.57
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Cieza's Tumbez fortress site lies near the modern town; exact position not verified."
+ },
+ {
+  "id": "cajamarca",
+  "modernName": "Cajamarca, Peru",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -78.51,
+     -7.16
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Cieza's 'Caxamarca'."
+ },
+ {
+  "id": "tlatelolco",
+  "modernName": "Tlatelolco (Mexico City)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -99.1355,
+     19.4514
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Twin city of Tenochtitlan on the same island; modern Plaza de las Tres Culturas."
+ },
+ {
+  "id": "tochtepec",
+  "modernName": "Tochtepec (modern Tuxtepec), Oaxaca",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -96.12,
+     18.09
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Conventional identification of Tochtepec, the Mexica provincial head town and merchant base, with modern Tuxtepec; not independently verified."
+ },
+ {
+  "id": "xicalanco",
+  "modernName": "Xicalanco (Gulf coast, Campeche/Tabasco)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A Gulf-coast trading town beyond the empire; its precise site is debated, so no point is drawn."
+ },
+ {
+  "id": "xoconochco",
+  "modernName": "Xoconochco (Soconusco), Pacific coast of Chiapas",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Province on the Pacific coast conquered late in Ahuitzotl's reign; boundaries are not given in the sources."
+ },
+ {
+  "id": "tzinacantlan",
+  "modernName": "Tzinacantlan (Zinacantan region, Chiapas?)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The identification with Zinacantan in Chiapas is conventional; Sahagun's text names a land of the quetzal and the 'mountain people'. No point drawn."
+ },
+ {
+  "id": "mexica-tribute-provinces",
+  "modernName": "Triple Alliance tribute provinces (the 38 provinces of Codex Mendoza part 2)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The provinces are listed with towns but the manuscript has no territorial map; provincial boundaries are modern reconstructions. Treated as an unlocated aggregate."
+ },
+ {
+  "id": "mexica-imperial-outposts",
+  "modernName": "Distant imperial garrison towns listed on Codex Mendoza folios 17v-18r",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Seven or more far-flung towns (e.g. Tetenanco, Huaxacac, Socolan, Oztoma, Atzacan, Atlan, Xoconochco) are shown with 'governors'; they are not one place."
+ },
+ {
+  "id": "michoacan-tarascan-state",
+  "modernName": "Michoacan (Tarascan state)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A state that was not subject to the Mexica; no boundary given in the source."
+ },
+ {
+  "id": "olmeca-uixtotin-gulf-coast",
+  "modernName": "Land of the Olmeca, Uixtotin and Mixteca (Nahua term)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A Nahua ethnic-geographic term for peoples of the Gulf coast and southern lands; not the archaeological Olmec of 1200-400 BCE. No boundary given."
+ },
+ {
+  "id": "tawantinsuyu",
+  "modernName": "Tawantinsuyu (Inca empire, the four quarters)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The empire's extent is only described by direction and distance in leagues; no defensible outline is drawn."
+ },
+ {
+  "id": "chinchasuyu",
+  "modernName": "Chinchasuyu (northern quarter)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Quarter named by direction from Cuzco; its limits are given only as far as Quito."
+ },
+ {
+  "id": "collasuyu",
+  "modernName": "Collasuyu (southern quarter)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Quarter named by direction from Cuzco; Garcilaso says it reached Chile."
+ },
+ {
+  "id": "antisuyu",
+  "modernName": "Antisuyu (eastern quarter)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Quarter named from the Anti province and the eastern cordillera."
+ },
+ {
+  "id": "cuntisuyu",
+  "modernName": "Cuntisuyu (western quarter)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Quarter named from the small province Cunti, west of Cuzco."
+ },
+ {
+  "id": "inca-royal-road-network",
+  "modernName": "Inca royal road network (Qhapaq Nan), as described by Spanish writers",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A road system spanning thousands of km; no polyline from the sources is drawn here."
+ },
+ {
+  "id": "paltas-province",
+  "modernName": "Province of the Paltas (southern Ecuador / northern Peru)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described by Cieza on the road between Tumebamba and Loxa; no boundary."
+ },
+ {
+  "id": "inca-chasqui-relay-system",
+  "modernName": "Inca chasqui relay-post system along the royal roads",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Stations a quarter-league apart are described only in general; no individual station is located here."
+ },
+ {
+  "id": "inca-state-administration",
+  "modernName": "Inca administrative system (quipu records and decimal registration)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "An institution, not a place; recorded as an unlocated feature so the knowledge of administrators can be attached without implying a mapped area."
  }
 ]

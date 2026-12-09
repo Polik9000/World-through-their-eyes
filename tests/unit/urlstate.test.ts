@@ -29,3 +29,13 @@ describe('URL state: historical world viewer', () => {
   })
   it('omits viewer parameters when closed', () => { expect(encodeState(DEFAULT_STATE)).not.toMatch(/wm=|wa=/) })
 })
+
+describe('URL state: persona', () => {
+  it('round-trips a persona and rejects malformed ones', async () => {
+    const { encodePersona, decodePersona } = await import('../../src/lib/urlstate')
+    const q = { perspectiveId: 'medieval-peasants', year: -50, includeCommunity: true, homeFeatureId: 'britain' }
+    expect(decodePersona(encodePersona(q))).toEqual(q)
+    expect(decodePersona('x,0,1,')).toBeNull(); expect(decodePersona('x,abc,1,')).toBeNull(); expect(decodePersona(null)).toBeNull()
+    expect(decodeState(encodeState({ ...DEFAULT_STATE, persona: 'a,10,0,', personaB: 'b,20,1,' }))).toMatchObject({ persona: 'a,10,0,', personaB: 'b,20,1,' })
+  })
+})

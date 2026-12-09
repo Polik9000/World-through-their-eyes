@@ -1,9 +1,11 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+// @ts-expect-error plain ESM script module
+import { loadRaw, normalise } from '../../scripts/lib/data.mjs'
 import type { Atlas, WorldMap } from '../../src/lib/types'
 
-const wms: WorldMap[] = JSON.parse(readFileSync('public/data/worldmaps.json', 'utf8'))
-const atlas: Atlas = JSON.parse(readFileSync('public/data/atlas.json', 'utf8'))
+const raw = normalise(loadRaw())
+const wms: WorldMap[] = raw.worldMaps
+const atlas: Atlas = raw
 
 describe('historical world representations', () => {
   it('offers at least three authentic maps, each backed by a gallery entry that is not a modern reconstruction', () => {

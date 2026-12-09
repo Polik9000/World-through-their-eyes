@@ -213,3 +213,13 @@ table.cov th[scope=row] { text-align: left; position: sticky; left: 0; backgroun
 .wm-list { columns: 2; font-size: .9em; padding-left: 20px; } .wm-list .on { font-weight: 700; }
 .wm-ann { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
 .badge.ident { background: transparent; border: 1px solid currentColor; padding: 1px 6px; border-radius: 10px; font-size: .8em; }
+
+/* Through Your Eyes */
+.persona-grid { display: grid; gap: 14px; grid-template-columns: 1fr; } .persona-grid.two { grid-template-columns: 1fr 1fr; }
+@media (max-width: 899px) { .persona-grid.two { grid-template-columns: 1fr; } }
+.persona-cats { display: grid; gap: 8px; }
+.persona-cat { border: 1px solid var(--line); border-left-width: 6px; border-radius: 4px; padding: 6px 10px; }
+.persona-cat.cat-direct { border-left-style: solid; } .persona-cat.cat-community { border-left-style: double; } .persona-cat.cat-scholarly { border-left-style: dashed; }
+.persona-cat.cat-estimate { border-left-style: dotted; } .persona-cat.cat-unknown { border-left-style: groove; opacity: 1; }
+.persona-cat h4 { margin: 0; } .persona-cat ul { margin: 4px 0; padding-left: 18px; max-height: 14em; overflow: auto; }
+.unavailable { font-style: italic; color: var(--muted, inherit); }

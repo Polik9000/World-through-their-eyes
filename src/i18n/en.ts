@@ -135,5 +135,17 @@ export const en = {
   wmModern: 'Modern equivalent', wmHowIdentified: 'How it was identified', wmCommentary: 'Commentary', wmChecked: 'Annotation placed and checked on',
   wmId_label_legible: 'Label legible', wmId_inferred_from_position: 'Inferred from position', wmId_disputed: 'Disputed identification', wmId_no_modern_equivalent: 'No modern equivalent',
   wmShowModern: 'Show on the modern map', wmShowModernNote: 'Opens the atlas feature; the historical map itself is not overlaid.',
+  peTitle: 'Through Your Eyes (prototype)', peButton: 'Through your eyes',
+  peIntro: 'Choose a group or person and a year. The atlas shows what the surviving evidence says they could know, sorted into five evidence categories. Where the evidence does not support the combination, it says so instead of guessing.',
+  peA: 'Persona A', peB: 'Persona B', peWho: 'Who', peYear: 'Year', peCommunity: 'Include the community’s knowledge', peHome: 'Home place',
+  peUnavailable: 'Unavailable.', peNoneInCat: 'nothing in the atlas falls into this category for this persona.', peTotal: '{n} places are documented for this persona in {y}.',
+  peHomeKnown: 'Your home, {name}, is documented for this persona as: {cls}.', peHomeUnknown: 'Nothing in the atlas shows that this persona knew {name}.', peCitations: 'citations',
+  peCat_direct: 'Direct evidence', peCatHint_direct: 'Documented in this persona’s own sources.',
+  peCat_community: 'Community knowledge', peCatHint_community: 'Known to the community the person belonged to, not necessarily to them.',
+  peCat_scholarly: 'Scholarly generalisation', peCatHint_scholarly: 'Modern scholars’ inference from indirect sources, not a record of one person.',
+  peCat_estimate: 'Plausible estimate', peCatHint_estimate: 'Reasonable but unproven; no source states it.',
+  peCat_unknown: 'Known to be unknown', peCatHint_unknown: 'The atlas records that the evidence cannot say.',
+  peCompare: 'Compare with another persona', peStopCompare: 'Stop comparing', peDiff: 'Comparison', peShared: 'Known to both', peOnlyA: 'Only persona A', peOnlyB: 'Only persona B', peDiffCat: 'Known to both, with different evidence quality',
+  peLimits: 'This is a prototype built only from claims already in the atlas. It does not simulate a life, and nothing here is a statement about one real person.',
 } as const
 export type Key = keyof typeof en

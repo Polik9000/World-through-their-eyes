@@ -127,6 +127,15 @@ try {
   await d.screenshot({ path: `${SHOTS}/worldmap.png` })
   await d.click('[data-testid="wm-show-modern"]'); check('viewer: show on modern map closes viewer and selects the feature', (await d.locator('[data-testid="wm-view"]').count()) === 0 && (await d.evaluate(() => location.hash)).includes('f=nile-sources'))
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
+  // Through Your Eyes persona
+  await d.goto(URL + '#pe=medieval-peasants,1250,0,britain'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })
+  check('persona: deep link opens with five evidence categories', (await d.locator('.persona-cat').count()) === 5)
+  check('persona: peasants have no direct evidence and say so', (await d.locator('.persona-cat.cat-direct.empty').count()) === 1)
+  check('persona: home place is reported', (await d.locator('[data-testid="persona-home"]').innerText()).length > 10)
+  await d.goto(URL + '#pe=medieval-peasants,-3000,0,'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]')
+  check('persona: unsupported combination is marked unavailable', (await d.locator('[data-testid="persona-unavailable"]').count()) === 1)
+  await d.click('[data-testid="persona-add-b"]'); check('persona: comparison renders', (await d.locator('[data-testid="persona-cmp"]').count()) === 1 && (await d.locator('[data-testid="persona-card"]').count()) === 2)
+  await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // gallery
   await d.click('text=Map gallery'); check('gallery opens', await d.locator('.modal').isVisible())
   for (const img of await d.locator('.modal img').all()) { await img.scrollIntoViewIfNeeded(); await d.waitForTimeout(1200) } // images are loading="lazy"

@@ -8,6 +8,7 @@ import Legend from './components/Legend'
 import SearchBox from './components/SearchBox'
 import Gallery from './components/Gallery'
 import { lazy, Suspense } from 'react'
+const PersonaPanel = lazy(() => import('./components/PersonaPanel'))
 const WorldMapViewer = lazy(() => import('./components/WorldMapViewer'))
 import About from './components/About'
 import CoveragePanel from './components/CoveragePanel'
@@ -235,6 +236,7 @@ export default function App() {
         <SearchBox t={t} atlas={atlas} perspectiveId={s.perspectiveId} onPick={(id) => { patch({ featureId: id }); setSheet('info') }} />
         <div className="actions">
           <button onClick={() => setGallery(true)}>{t('gallery')}</button>
+          <button onClick={() => patch({ persona: 'medieval-peasants,1250,0,' })} data-testid="open-persona">{t('peButton')}</button>
           <button onClick={() => patch({ worldMapId: data.atlas.worldMapIndex?.[0]?.id ?? null, worldMapAnn: null })} data-testid="open-wm">{t('wmButton')}</button>
           <button onClick={() => setCoverage(true)} data-testid="open-coverage">{t('coveragePanel')}</button>
           <button className="icon-btn" onClick={share} aria-label={t('share')} title={t('share')}>🔗</button>
@@ -320,6 +322,7 @@ export default function App() {
         <Timeline hideSpeed={s.mode === 'journey'} t={t} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed}
           onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} />
       </div>
+      {s.persona && <Suspense fallback={null}><PersonaPanel t={t} atlas={atlas} persona={s.persona} personaB={s.personaB} onChange={(p, b) => patch({ persona: p, personaB: b })} onClose={() => patch({ persona: null, personaB: null })} /></Suspense>}
       {s.worldMapId && <Suspense fallback={null}><WorldMapViewer t={t} atlas={atlas} mapId={s.worldMapId} annId={s.worldMapAnn} onChange={(m, an) => patch({ worldMapId: m, worldMapAnn: an })}
         onShowOnMap={(id) => { patch({ worldMapId: null, worldMapAnn: null, featureId: id }); setSheet('info') }} onClose={() => patch({ worldMapId: null, worldMapAnn: null })} /></Suspense>}
       {gallery && <Gallery t={t} atlas={atlas} perspectiveId={s.perspectiveId} onClose={() => setGallery(false)} />}

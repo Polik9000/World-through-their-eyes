@@ -367,9 +367,23 @@
   "kind": "primary_text",
   "dateFrom": 1298,
   "dateTo": 1300,
-  "verification": "unreviewed",
-  "suggestedEdition": "R. Latham (tr.), The Travels of Marco Polo (Penguin 1958)",
-  "note": "Transmitted in many divergent manuscripts; route and eyewitness status debated."
+  "verification": "source_located",
+  "suggestedEdition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903); R. Latham (Penguin 1958)",
+  "note": "Transmitted in many divergent manuscripts; route and eyewitness status debated. Book/chapter locators follow Yule's numbering; the Prologue chapters are cited as 'Prologue ch. n'.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (Yule/Cordier 1903); Project Gutenberg",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+    "https://www.gutenberg.org/cache/epub/12410/pg12410.txt"
+   ],
+   "identifiers": {
+    "gutenberg_vol1": "10636",
+    "gutenberg_vol2": "12410"
+   }
+  }
  },
  {
   "id": "otto-freising",
@@ -841,5 +855,26 @@
   "verification": "unreviewed",
   "suggestedEdition": "Routledge",
   "note": "Defends Polo's presence in China."
+ },
+ {
+  "id": "yule-polo-notes",
+  "author": "Henry Yule; Henri Cordier (editors)",
+  "title": "The Book of Ser Marco Polo: editorial notes and introduction (3rd ed., 1903)",
+  "kind": "secondary_academic",
+  "dateFrom": 1871,
+  "dateTo": 1920,
+  "verification": "source_located",
+  "suggestedEdition": "Project Gutenberg #10636 and #12410",
+  "note": "Nineteenth/early-twentieth-century scholarship; identifications and chronology have been revised by later work (e.g. Haw 2006, Wood 1995 on presence in China). Used here only for what the editors state about the text.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain; Project Gutenberg",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+    "https://www.gutenberg.org/cache/epub/12410/pg12410.txt"
+   ]
+  }
  }
 ]

@@ -1,0 +1,1460 @@
+[
+ {
+  "id": "marco-polo-venice-visited-1271",
+  "perspectiveId": "marco-polo",
+  "featureId": "venice",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1271,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Prologue ch. 10"
+   }
+  ],
+  "description": "Polo says his father and uncle set out from Venice for the Great Khan, taking Marco with them, and went straight back to Acre.",
+  "howKnown": "His own book (Prologue)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Prologue ch. 10: the two brothers set out from Venice taking Mark with them and went straight to Acre.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year 1271 is the editorial date of the departure (Yule's notes); the Prologue itself gives no year at this point."
+  },
+  "interpretationNotes": "Marco's presence is narrated in the third person ('Mark'); the Prologue is partly the work of the writer Rustichello."
+ },
+ {
+  "id": "marco-polo-acre-visited-1271",
+  "perspectiveId": "marco-polo",
+  "featureId": "acre",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1271,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Prologue ch. 10"
+   },
+   {
+    "sourceId": "polo",
+    "locator": "Prologue ch. 11"
+   }
+  ],
+  "description": "The party went to Acre, where they met the Papal Legate, and set out again from Acre.",
+  "howKnown": "His own book (Prologue)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Prologue ch. 10-11: they returned to Acre, met the Legate, and set forth from Acre with his letters.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  }
+ },
+ {
+  "id": "marco-polo-ayas-visited-1271",
+  "perspectiveId": "marco-polo",
+  "featureId": "ayas",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1271,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Prologue ch. 11"
+   }
+  ],
+  "description": "The party travelled as far as Layas (Ayas), then were recalled to Acre by the news that the Legate had become Pope.",
+  "howKnown": "His own book (Prologue)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Prologue ch. 11: they got as far as Layas, were summoned back by the new Pope, and the King of Hermenia sent them by galley to Acre.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  }
+ },
+ {
+  "id": "marco-polo-tabriz-reliable-1272",
+  "perspectiveId": "marco-polo",
+  "featureId": "tabriz",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1272,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. I ch. 11"
+   }
+  ],
+  "description": "Tabriz is described as a great trading city of silk and gold stuffs, with Latin (especially Genoese) merchants buying goods there.",
+  "howKnown": "Description in Book I; the passage does not say that Polo stayed in the city",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Bk. I ch. 11: Tabriz is a great and noble city in the province of Yrac; its people live by trade and weaving; merchandise comes from India and Baudas; Genoese merchants trade there.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  },
+  "interpretationNotes": "Presence is inferred from the position of the chapter in the route-like sequence of Book I, not asserted in the passage."
+ },
+ {
+  "id": "marco-polo-yazd-reliable-1272",
+  "perspectiveId": "marco-polo",
+  "featureId": "yazd",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1272,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. I ch. 16"
+   }
+  ],
+  "description": "Yazd is described as a good, noble trading city that weaves a silk tissue sold by merchants in many quarters; the road beyond runs seven days over plains.",
+  "howKnown": "Description in Book I",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Bk. I ch. 16: Yasdi is a good and noble city with much trade and a silk tissue called Yasdi; seven days' ride over plains beyond it.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  },
+  "interpretationNotes": "Presence is inferred from the sequence of chapters."
+ },
+ {
+  "id": "marco-polo-kerman-reliable-1272",
+  "perspectiveId": "marco-polo",
+  "featureId": "kerman",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1272,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. I ch. 17"
+   }
+  ],
+  "description": "Kerman is described as a kingdom of Persia ruled by an administrator sent by the Tartars, producing turquoises, steel and harness of war.",
+  "howKnown": "Description in Book I",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Bk. I ch. 17: Kerman is a kingdom properly in Persia, Tartar-appointed rulers, turquoises found in the mountains, steel and fine harness.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  },
+  "interpretationNotes": "Presence is inferred from the sequence of chapters."
+ },
+ {
+  "id": "marco-polo-hormuz-reliable-1272",
+  "perspectiveId": "marco-polo",
+  "featureId": "hormuz",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1272,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. I ch. 19"
+   },
+   {
+    "sourceId": "polo",
+    "locator": "Bk. III ch. 40"
+   }
+  ],
+  "description": "Hormos is described as a trading port on the Ocean Sea where merchants arrive from India with spices, pearls, cloths and ivory.",
+  "howKnown": "Description in Book I and again, from the sea side, in Book III",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Bk. I ch. 19: after the descent to the Plain of Formosa and two days' ride you come to the Ocean Sea and a harbour city called Hormos where merchants come from India. Bk. III ch. 40 describes Hormos again (ruled by a Melic under the Soldan of Kerman; extreme heat).",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  },
+  "interpretationNotes": "The text does not say how long the party stayed or whether they sailed from there."
+ },
+ {
+  "id": "marco-polo-bactra-reliable-1273",
+  "perspectiveId": "marco-polo",
+  "featureId": "bactra",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1273,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. I ch. 27"
+   }
+  ],
+  "description": "Balc (Balkh) is a once-great city ruined by the Tartars, said to be where Alexander married Darius's daughter, and the limit of the Tartar Lord of the Levant's empire towards the north-east.",
+  "howKnown": "Description in Book I",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Bk. I ch. 27: Balc is a noble city, much ruined by Tartars; local tradition of Alexander and Darius's daughter; the end of the empire of the Tartar Lord of the Levant and the limit of Persia between east and north-east.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  },
+  "interpretationNotes": "Presence is inferred from the sequence of chapters."
+ },
+ {
+  "id": "marco-polo-badakhshan-visited-1273",
+  "perspectiveId": "marco-polo",
+  "featureId": "badakhshan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1273,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. I ch. 29"
+   }
+  ],
+  "description": "Polo says he himself was ill for about a year in the mountain country of Badashan and recovered quickly in the mountain air; the chapter also describes the balas rubies and the claim of descent from Alexander.",
+  "howKnown": "His own statement in Book I",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Bk. I ch. 29: 'Messer Marco said he had proved this by experience: for when in those parts he had been ill for about a year' he recovered by going up into the mountains. The chapter also describes the ruby mine on Mount Syghinan and royal descent from Alexander and Darius's daughter.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Year placement (1273-74) is editorial. The illness anecdote is Polo's own statement; no independent confirmation."
+  }
+ },
+ {
+  "id": "marco-polo-kashgar-reliable-1274",
+  "perspectiveId": "marco-polo",
+  "featureId": "kashgar",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1274,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. I ch. 33"
+   }
+  ],
+  "description": "Cascar (Kashgar) is described as a formerly independent kingdom, now subject to the Great Khan, a trading centre with Muslim and Nestorian Christian communities.",
+  "howKnown": "Description in Book I",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Bk. I ch. 33: Cascar is a region subject to the Great Kaan; people worship Mahommet; merchants go forth from it to trade; many Nestorian Christians with their own churches.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  },
+  "interpretationNotes": "Presence is inferred from the sequence of chapters."
+ },
+ {
+  "id": "marco-polo-khotan-reliable-1274",
+  "perspectiveId": "marco-polo",
+  "featureId": "khotan",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1274,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. I ch. 36"
+   }
+  ],
+  "description": "Cotan (Khotan) is described as a province eight days long, subject to the Great Khan, Muslim, rich in cotton and vineyards, the capital giving its name to the kingdom.",
+  "howKnown": "Description in Book I",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Bk. I ch. 36: Cotan is eight days' journey in length, subject to the Great Kaan, worshippers of Mahommet, much cotton, vineyards and gardens, people live by trade and manufacture.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  },
+  "interpretationNotes": "Presence is inferred from the sequence of chapters."
+ },
+ {
+  "id": "marco-polo-lop-reliable-1275",
+  "perspectiveId": "marco-polo",
+  "featureId": "lop",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1275,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. I ch. 39"
+   }
+  ],
+  "description": "Lop is described as the town at the edge of the Desert of Lop where travellers rest a week and take a month's supplies before the crossing.",
+  "howKnown": "Description in Book I",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Bk. I ch. 39: Lop is a large town at the edge of the Desert; those who cross take a week's rest and a month's provisions; the desert is so long it would take a year and more to ride its length.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  },
+  "interpretationNotes": "Presence is inferred from the sequence of chapters."
+ },
+ {
+  "id": "marco-polo-ganzhou-visited-1275",
+  "perspectiveId": "marco-polo",
+  "featureId": "ganzhou",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1275,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. I ch. 44"
+   }
+  ],
+  "description": "Polo says his uncle Maffeo and he dwelt a whole year in Campichu (Ganzhou), the capital of Tangut, on a mission.",
+  "howKnown": "His own statement in Book I",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1274,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Bk. I ch. 44: Campichu is the capital of Tangut, with Christians' three fine churches and many idol temples; 'Messer Maffeo and Messer Marco Polo dwelt a whole year in this city when on a mission.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year of the stay is not stated; the claim is placed at 1275 only as the earliest date by which the party could have reached the region, and the stay may have been later."
+  }
+ },
+ {
+  "id": "marco-polo-shangdu-visited-1275",
+  "perspectiveId": "marco-polo",
+  "featureId": "shangdu",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1275,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Prologue ch. 13"
+   },
+   {
+    "sourceId": "polo",
+    "locator": "Bk. I ch. 61"
+   },
+   {
+    "sourceId": "yule-polo-notes",
+    "locator": "note to Prologue ch. 13 (Kemenfu)"
+   }
+  ],
+  "description": "After about three and a half years' travel the party reached the Great Khan, then at 'Kemenfu' (identified with Kaipingfu/Shangdu); Book I describes his palace at Chandu.",
+  "howKnown": "His own book (Prologue) and Book I",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Prologue ch. 13: after a journey of 'a good three years and a half' the three came to the Great Kaan at a rich city called Kemenfu. Bk. I ch. 61: Chandu, built by the reigning Kaan, has a marble palace with a 16-mile enclosure. The Kemenfu = Kaipingfu/Shangdu identification is from the edition's note.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "1275 is the editorial arrival date (Yule's notes give the king's residence 'took place in 1275'); the text itself says only 'three years and a half'."
+  }
+ },
+ {
+  "id": "marco-polo-khanbaliq-visited-1275",
+  "perspectiveId": "marco-polo",
+  "featureId": "khanbaliq",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1275,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. II ch. 35"
+   },
+   {
+    "sourceId": "polo",
+    "locator": "Bk. II ch. 11"
+   }
+  ],
+  "description": "Polo says the Emperor sent him on business from Cambaluc four months' journey to the west; Book II describes the Khan's new city beside the old.",
+  "howKnown": "His own statement in Book II",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636); Bk. II ch. 35 in H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. II ch. 35 (vol. 2): the Emperor sent Messer Marco Polo, 'author of this whole story', on business to the Western Provinces, a good four months' journey from Cambaluc. Bk. II ch. 11 (vol. 1): description of Cambaluc and the new city Taidu built beside it.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode. Cambaluc is where he was based for most of his service, but the passages do not give years."
+  }
+ },
+ {
+  "id": "marco-polo-xian-reliable-1277",
+  "perspectiveId": "marco-polo",
+  "featureId": "xian",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1277,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. II ch. 41"
+   }
+  ],
+  "description": "Kenjanfu (conventionally Xi'an) is described on the road west from Cachanfu, in a country of mulberry plantations and silk.",
+  "howKnown": "Description during the journey Polo says he made to the Western Provinces",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. II ch. 41: leaving Cachanfu and travelling eight days westward you meet cities abounding in trade, mulberry gardens for silkworms, plenty of game. Bk. II ch. 35 says the chapters that follow tell 'all that he saw on his travels as he went and returned'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode. The identification of Kenjanfu with Xi'an is conventional and not re-derived."
+  },
+  "interpretationNotes": "Placed on the Western Provinces mission described from Bk. II ch. 35."
+ },
+ {
+  "id": "marco-polo-chengdu-reliable-1277",
+  "perspectiveId": "marco-polo",
+  "featureId": "chengdu",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1277,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. II ch. 44"
+   }
+  ],
+  "description": "Sindafu (conventionally Chengdu) is described as a once rich and noble city, twenty miles in compass, on the confines of Manzi.",
+  "howKnown": "Description on the Western Provinces journey",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. II ch. 44: after twenty days' travel through mountains one reaches the plain of Sindafu, on the confines of Manzi; the city was rich and noble, twenty miles in compass.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode. The identification with Chengdu is conventional."
+  }
+ },
+ {
+  "id": "marco-polo-kunming-reliable-1278",
+  "perspectiveId": "marco-polo",
+  "featureId": "kunming",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1278,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. II ch. 48"
+   },
+   {
+    "sourceId": "polo",
+    "locator": "Bk. II ch. 49"
+   }
+  ],
+  "description": "Carajan is described as a province with seven kingdoms ruled by a son of the Great Khan, with gold dust in rivers; Yachi is its capital city.",
+  "howKnown": "Description on the Western Provinces journey",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. II ch. 48-49: Carajan includes seven kingdoms, subject to the Great Kaan and ruled by his son Essentimur; ten days west of Yachi another city is itself called Carajan, ruled by Cogachin, a son of the Great Kaan, with gold dust in rivers.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode. Yachi = Kunming is a conventional identification not re-derived here."
+  }
+ },
+ {
+  "id": "marco-polo-hangzhou-visited-1280",
+  "perspectiveId": "marco-polo",
+  "featureId": "hangzhou",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1280,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. II ch. 76"
+   },
+   {
+    "sourceId": "polo",
+    "locator": "Bk. II ch. 78"
+   }
+  ],
+  "description": "Polo says that he was able later to see for himself the grandeur of Kinsay (Hangzhou) and was several times sent by the Khan to inspect his revenue there.",
+  "howKnown": "His own statements in Book II",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. II ch. 76: the Queen's statement to Bayan was true, 'as the said Messer Marco Polo at a later date was able to witness with his own eyes'. Bk. II ch. 78 (revenue of Kinsay) narrated by Marco who was 'several times sent by the Great Kaan to inspect the amount of his customs' (second passage only partly re-read).",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "unchecked",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  },
+  "interpretationNotes": "The sentence about repeated customs inspections was seen in a keyword search of Bk. II ch. 78; its full context was not re-read."
+ },
+ {
+  "id": "marco-polo-yangzhou-visited-1282",
+  "perspectiveId": "marco-polo",
+  "featureId": "yangzhou",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1282,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. II ch. 68"
+   }
+  ],
+  "description": "Polo says he himself governed Yanju (Yangzhou) for three full years by the Great Khan's order; this is one of the disputed claims of his book.",
+  "howKnown": "His own statement in Book II",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. II ch. 68: 'Messer Marco Polo himself, of whom this book speaks, did govern this city for three full years, by the order of the Great Kaan.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Not independently confirmed; no Chinese source was consulted in this check. Whether Polo held such an office is part of the long debate over his presence in China (see Wood 1995; Haw 2006, cited elsewhere in this atlas but not read for this claim). Dates are editorial.",
+   "competingInterpretations": [
+    "Polo governed Yanju as he states",
+    "The statement is an embellishment or confusion; Polo may have held a lesser or different post"
+   ]
+  }
+ },
+ {
+  "id": "marco-polo-xiangyang-visited-1275",
+  "perspectiveId": "marco-polo",
+  "featureId": "xiangyang",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1275,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. II ch. 70"
+   },
+   {
+    "sourceId": "yule-polo-notes",
+    "locator": "note 5 to Bk. II ch. 70"
+   }
+  ],
+  "description": "The book says Polo, his father and his uncle advised the Khan to use mangonels to take Saianfu (Xiangyang); the edition's editor shows this cannot be reconciled with the dated siege.",
+  "howKnown": "His own account in Book II, and the editor's chronological note",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1274,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. II ch. 70: Saianfu held out three years after the rest of Manzi; Messer Nicolo, Maffeo and Marco proposed mangonels and had three built. Yule's note 5 says the siege lasted from late 1268 until March 1273, so on the book's own narrative the Polos could not have reached Kublai before the end of 1274.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "not_supported",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Chronological contradiction in the source; some manuscripts omit Marco's name here (editor's note). The place is attested; Polo's role is disputed.",
+   "competingInterpretations": [
+    "The Polos assisted at Saianfu as narrated, with a confused chronology",
+    "Marco's name was inserted later; the father and uncle may have advised on an earlier visit (an editor's suggestion rejected by Yule)",
+    "The passage reflects a later tradition and not Marco's own experience"
+   ]
+  }
+ },
+ {
+  "id": "marco-polo-quanzhou-reliable-1291",
+  "perspectiveId": "marco-polo",
+  "featureId": "quanzhou",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1291,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. II ch. 82"
+   }
+  ],
+  "description": "Zayton (Quanzhou) is described as a great haven frequented by merchants, five days beyond Fuju.",
+  "howKnown": "Description in Book II",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. II ch. 82: five days south-east of Fuju one comes to the very great and noble city of Zayton, with a haven frequented by merchant ships.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode. That the party sailed from Zayton is the editors' reconstruction; the Prologue passage read (ch. 18) names the sea voyage and Java but not the port."
+  },
+  "interpretationNotes": "Used in the journey as the conventional port of departure; the departure port is not stated in the passage read."
+ },
+ {
+  "id": "marco-polo-champa-visited-1285",
+  "perspectiveId": "marco-polo",
+  "featureId": "champa",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1285,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. III ch. 5"
+   }
+  ],
+  "description": "Polo says that in 1285 he himself was in the country of Chamba, whose king had 326 children, and that it paid tribute of elephants to the Great Khan.",
+  "howKnown": "His own statement with a year, in Book III",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. III ch. 5: sailing west-south-west 1500 miles from Zayton one comes to Chamba; 'In the year of Christ 1285, Messer Marco Polo was in that country', when the king had 326 children.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is given in the text; the voyage itself is not otherwise documented. The distance (1500 miles) is Polo's."
+  }
+ },
+ {
+  "id": "marco-polo-samudra-visited-1292",
+  "perspectiveId": "marco-polo",
+  "featureId": "samudra",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1292,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. III ch. 10"
+   },
+   {
+    "sourceId": "polo",
+    "locator": "Bk. III ch. 11"
+   }
+  ],
+  "description": "Polo says he was detained five months by contrary winds in the kingdom of Samara on 'Java the Less' (Sumatra), where neither the Pole Star nor the stars of the Maestro (Ursa Major) were visible.",
+  "howKnown": "His own statement in Book III",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. III ch. 10: in Samara Messer Marco Polo was detained five months by the weather; 'neither the Pole-star nor the stars of the Maestro were to be seen'. Bk. III ch. 11: he says he never visited the other two kingdoms at the other side of the island.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "1292 is an editorial placement (return voyage); the text says only 'five months'."
+  }
+ },
+ {
+  "id": "marco-polo-seilan-reliable-1293",
+  "perspectiveId": "marco-polo",
+  "featureId": "seilan",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1293,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. III ch. 14"
+   }
+  ],
+  "description": "Seilan (Sri Lanka) is described as the best island of its size, with a stated circuit of 2400 miles that Polo says was once 3600.",
+  "howKnown": "Description in Book III",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "extent"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. III ch. 14: sailing about a thousand miles a little south of west from Angamanain brings you to Seilan, 'the best Island of its size in the world', with a compass of 2400 miles, formerly 3600, according to mariners' charts.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode. The stated circuit is far larger than the island's real coast; the classification is 'reliable' for existence and rough position only."
+  },
+  "interpretationNotes": "Existence and rough position are sound; the size figure is not."
+ },
+ {
+  "id": "marco-polo-maabar-visited-1293",
+  "perspectiveId": "marco-polo",
+  "featureId": "maabar",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1293,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. III ch. 17"
+   }
+  ],
+  "description": "Polo says he himself witnessed an execution-by-self-sacrifice case in the kingdom of Maabar on his return home; the neighbouring chapter describes the shrine of St Thomas.",
+  "howKnown": "His own statement in Book III",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture"
+  ],
+  "earliestPossibleYear": 1271,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. III ch. 17: 'the said Messer Marco, when in this kingdom on his return home, did himself witness a case of this' (self-sacrifice before a judge). Bk. III ch. 18: the body of St Thomas lies in Maabar, in a small town few traders visit.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  }
+ },
+ {
+  "id": "marco-polo-trebizond-visited-1295",
+  "perspectiveId": "marco-polo",
+  "featureId": "trebizond",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1295,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Prologue ch. 18"
+   }
+  ],
+  "description": "The return party travelled to Trebizond, then Constantinople, Negropont and Venice, arriving in 1295.",
+  "howKnown": "His own book (Prologue)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1293,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Prologue ch. 18 (end): 'Having left Kiacatu they travelled day by day till they came to Trebizond, and thence to Constantinople, from Constantinople to Negropont, and from Negropont to Venice. And this was in the year 1295 of Christ's Incarnation.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Only the end year is stated; no date is given for Trebizond itself."
+  }
+ },
+ {
+  "id": "marco-polo-constantinople-visited-1295",
+  "perspectiveId": "marco-polo",
+  "featureId": "constantinople",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1295,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Prologue ch. 18"
+   }
+  ],
+  "description": "The return party passed through Constantinople on the way to Venice.",
+  "howKnown": "His own book (Prologue)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1293,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Prologue ch. 18 (end): from Trebizond to Constantinople, then Negropont, then Venice in 1295.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Only the end year is stated."
+  }
+ },
+ {
+  "id": "marco-polo-venice-visited-1295",
+  "perspectiveId": "marco-polo",
+  "featureId": "venice",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1295,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Prologue ch. 18"
+   }
+  ],
+  "description": "Polo says the party reached Venice in 1295 after about twenty-four years away.",
+  "howKnown": "His own book (Prologue)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1293,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 1 (Project Gutenberg #10636)",
+   "passageNote": "Prologue ch. 18 (end): the party came to Venice 'in the year 1295 of Christ's Incarnation'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The count of years away is an inference from the start year 1271."
+  }
+ },
+ {
+  "id": "marco-polo-chipangu-indirect-1291",
+  "perspectiveId": "marco-polo",
+  "featureId": "chipangu",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1291,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. III ch. 2"
+   }
+  ],
+  "description": "Chipangu is an island kingdom far east in the high seas, said to lie 1500 miles from the continent, whose people are white and civilised and whose gold is abundant, with a palace roofed in gold.",
+  "howKnown": "Reports gathered in China (Book III)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture"
+  ],
+  "earliestPossibleYear": 1275,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. III ch. 2: Chipangu is an island towards the east in the high seas, 1500 miles from the Continent; people white, civilised, idolaters, independent; gold in endless quantity; the lord's palace 'entirely roofed with fine gold'. The identification with Japan is the editors'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode. The identification with Japan is conventional; the claim is not drawn on the map."
+  }
+ },
+ {
+  "id": "marco-polo-madagascar-misconception-1291",
+  "perspectiveId": "marco-polo",
+  "featureId": "madagascar",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1291,
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. III ch. 33"
+   },
+   {
+    "sourceId": "yule-polo-notes",
+    "locator": "note 1 to Bk. III ch. 33"
+   }
+  ],
+  "description": "Polo's 'Madeigascar' is an island about 4000 miles round, a thousand miles south of Scotra, Muslim, with elephants and a trade in elephants' teeth; the editor argues that Polo mixed information about Madagascar with information about the Somali coast (Magadoxo).",
+  "howKnown": "Reports (Book III); the confusion is the editor's argument",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "extent",
+   "culture"
+  ],
+  "earliestPossibleYear": 1275,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. III ch. 33: Madeigascar is an island about 4000 miles in compass, people Saracens, many elephants, camel-eating. Yule's note: Polo's information was 'very incorrect'; he combined particulars of Makdashau (Magadoxo) with Madagascar; there are no elephants or camels on the island.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Classification as a misconception rests on the editor's note, not on the primary passage alone."
+  }
+ },
+ {
+  "id": "marco-polo-zanzibar-indirect-1291",
+  "perspectiveId": "marco-polo",
+  "featureId": "zanzibar",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1291,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. III ch. 34"
+   }
+  ],
+  "description": "Zanghibar is a great island of some 2000 miles' compass whose people are black idolaters under their own king.",
+  "howKnown": "Reports (Book III)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture"
+  ],
+  "earliestPossibleYear": 1275,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. III ch. 34: Zanghibar is a great and noble island with a compass of some 2000 miles; people idolaters, with their own king and language, black and powerfully built.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode. No source for the report is named in the passage."
+  }
+ },
+ {
+  "id": "marco-polo-land-of-darkness-legendary-1291",
+  "perspectiveId": "marco-polo",
+  "featureId": "land-of-darkness",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1291,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Bk. IV ch. 21"
+   }
+  ],
+  "description": "A northern region named Darkness, where neither sun nor moon nor stars appear, is reported; Tartars are said to enter it riding mares with foals.",
+  "howKnown": "Reports (Book IV)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "environment"
+  ],
+  "earliestPossibleYear": 1275,
+  "retrospective": true,
+  "evidenceYear": 1298,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "passageNote": "Bk. IV ch. 21: still further north is a region called Darkness, always like twilight; the people have no king; Tartars visit it riding foaled mares.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "unchecked",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+  },
+  "interpretationNotes": "Legendary region; not located."
+ }
+]

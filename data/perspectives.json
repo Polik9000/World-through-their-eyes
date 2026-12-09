@@ -139,5 +139,18 @@
   "communityIds": [
    "greek"
   ]
+ },
+ {
+  "id": "marco-polo",
+  "type": "individual",
+  "name": "Marco Polo",
+  "shortName": "Marco Polo",
+  "existsFrom": 1254,
+  "existsTo": 1324,
+  "communityIds": [
+   "latin-europe"
+  ],
+  "existenceNote": "c. 1254 – 1324. His knowledge is modelled only through his own book (dictated c. 1298, with Rustichello of Pisa) as read in Yule's English translation. Whether Polo reached China at all is debated; this perspective records what the book says, separating personal presence stated in the text, places described without a statement of presence, and reports from others.",
+  "description": "A Venetian merchant whose book is the main source for his journey to the Mongol court and back by sea. Personal presence, detailed descriptions, hearsay and legend are kept apart, and disputed episodes are marked."
  }
 ]

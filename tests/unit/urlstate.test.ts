@@ -21,3 +21,11 @@ describe('URL state', () => {
     expect(decodeState('#m=bogus').mode).toBeUndefined()
   })
 })
+
+describe('URL state: historical world viewer', () => {
+  it('round-trips the viewer map and annotation', () => {
+    const d = decodeState(encodeState({ ...DEFAULT_STATE, worldMapId: 'wm-idrisi', worldMapAnn: 'idr-moon' }))
+    expect(d.worldMapId).toBe('wm-idrisi'); expect(d.worldMapAnn).toBe('idr-moon')
+  })
+  it('omits viewer parameters when closed', () => { expect(encodeState(DEFAULT_STATE)).not.toMatch(/wm=|wa=/) })
+})

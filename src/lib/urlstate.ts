@@ -6,8 +6,9 @@ export interface AppState {
   perspectiveId: string; year: number; mode: Mode; featureId: string | null; includeCommunity: boolean; includePossible: boolean
   compareB: string; yearB: number; linkDates: boolean; layout: 'side' | 'overlay'
   journeyId: string | null; journeyT: number | null; journeyView: JourneyView; journeySeg: string | null
+  worldMapId: string | null; worldMapAnn: string | null
 }
-export const DEFAULT_STATE: AppState = { perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null }
+export const DEFAULT_STATE: AppState = { perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null, worldMapId: null, worldMapAnn: null }
 
 const MODES: Mode[] = ['known', 'recon', 'actual', 'transmission', 'compare', 'journey']
 const JVIEWS: JourneyView[] = ['both', 'location', 'knowledge']
@@ -24,6 +25,7 @@ export function encodeState(s: AppState): string {
     if (s.journeyView !== 'both') p.set('jv', s.journeyView)
     if (s.journeySeg) p.set('js', s.journeySeg)
   }
+  if (s.worldMapId) { p.set('wm', s.worldMapId); if (s.worldMapAnn) p.set('wa', s.worldMapAnn) }
   return p.toString()
 }
 export function decodeState(hash: string): Partial<AppState> {
@@ -45,5 +47,6 @@ export function decodeState(hash: string): Partial<AppState> {
   const jt = parseFloat(p.get('jt') ?? ''); if (Number.isFinite(jt)) out.journeyT = jt
   const jv = p.get('jv') as JourneyView; if (JVIEWS.includes(jv)) out.journeyView = jv
   if (p.get('js')) out.journeySeg = p.get('js')
+  if (p.get('wm')) out.worldMapId = p.get('wm'); if (p.get('wa')) out.worldMapAnn = p.get('wa')
   return out
 }

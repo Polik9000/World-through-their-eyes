@@ -127,4 +127,11 @@ export const cs: Partial<Record<Key, string>> = {
   jLegendTraveller: 'Poloha cestovatele',
   jLoading: 'Načítám cestu…',
   jPerspectiveLink: 'Otevřít svět tohoto cestovatele v režimu Známý svět',
+  wmTitle: 'Prohlížeč historických map', wmButton: 'Historické mapy',
+  wmIntro: 'Skutečné historické mapy ve vlastním souřadnicovém prostoru. Nikdy se nedeformují na moderní mapu; každá číslovaná značka je popsaná anotace s moderním ekvivalentem, způsobem určení a citací.',
+  wmMap: 'Mapa', wmCompareWith: 'Porovnat s', wmControls: 'Ovládání prohlížeče map', wmZoomIn: 'Přiblížit', wmZoomOut: 'Oddálit', wmReset: 'Obnovit pohled',
+  wmKeys: 'Šipky posouvají, plus a minus mění zvětšení, 0 obnoví pohled.', wmSpace: 'Souřadnicový prostor', wmSymbolic: 'Jde o symbolickou, kosmologickou mapu.',
+  wmModern: 'Moderní ekvivalent', wmHowIdentified: 'Jak bylo určeno', wmCommentary: 'Komentář', wmChecked: 'Anotace umístěna a ověřena dne',
+  wmId_label_legible: 'Čitelný popisek', wmId_inferred_from_position: 'Odvozeno z polohy', wmId_disputed: 'Sporné určení', wmId_no_modern_equivalent: 'Bez moderního ekvivalentu',
+  wmShowModern: 'Zobrazit na moderní mapě', wmShowModernNote: 'Otevře prvek atlasu; historická mapa se na moderní nepromítá.',
 }

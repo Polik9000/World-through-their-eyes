@@ -63,7 +63,19 @@ export interface JourneySegment {
 }
 export interface Journey { id: string; perspectiveId: string; title: string; summary: string; startYear: number; endYear: number; caveats: string[]; stops: JourneyStop[]; segments: JourneySegment[] }
 export interface JourneyIndexEntry { id: string; perspectiveId: string; title: string; startYear: number; endYear: number; segments: number; stops: number }
+export type Identification = 'label_legible' | 'inferred_from_position' | 'disputed' | 'no_modern_equivalent'
+export interface MapAnnotation {
+  id: string; x: number; y: number; label: string; labelLegible?: boolean; featureId?: string | null; modernEquivalent: string
+  identification: Identification; identificationNote: string; commentary: string; citations: Citation[]; checkedOn: string
+}
+export interface WorldMap {
+  id: string; mapId: string; title: string; altText: string; summary: string
+  coordinateSpace: { kind: 'image'; width: number; height: number; orientation: string; orientationNote: string; symbolic?: boolean; transformPolicy: 'none'; transformNote: string }
+  annotations: MapAnnotation[]
+}
+export interface WorldMapIndexEntry { id: string; mapId: string; title: string; annotations: number }
 export interface Atlas {
+  worldMapIndex?: WorldMapIndexEntry[]
   journeyIndex?: JourneyIndexEntry[]
   perspectives: Perspective[]; features: Feature[]; sources: Source[]; claims: Claim[]; events: HistoricalEvent[]
   transmissions: Transmission[]; maps: HistoricalMap[]; historicalGeometry: HistoricalGeometry[]

@@ -23,6 +23,7 @@ export function loadRaw(dataDir = path.join(ROOT, 'data'), geometryFile = path.j
     maps: readIf(path.join(dataDir, 'maps.json'), []),
     historicalGeometry: readIf(path.join(dataDir, 'historical_geometry.json'), []),
     journeys: readIf(path.join(dataDir, 'journeys.json'), []),
+    worldMaps: readIf(path.join(dataDir, 'world_maps.json'), []),
     modernGeometry: readIf(geometryFile, { type: 'FeatureCollection', features: [] }),
   }
 }

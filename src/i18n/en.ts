@@ -128,5 +128,12 @@ export const en = {
   jLegendTraveller: 'Traveller position',
   jLoading: 'Loading journey…',
   jPerspectiveLink: 'Open this traveller’s world in Known world mode',
+  wmTitle: 'Historical world viewer', wmButton: 'Historical maps',
+  wmIntro: 'Real historical maps in their own coordinate space. They are never warped onto a modern map; each numbered pin is a labelled annotation with its modern equivalent, how it was identified, and a citation.',
+  wmMap: 'Map', wmCompareWith: 'Compare with', wmControls: 'Map viewer controls', wmZoomIn: 'Zoom in', wmZoomOut: 'Zoom out', wmReset: 'Reset view',
+  wmKeys: 'Arrow keys pan, plus and minus zoom, 0 resets.', wmSpace: 'Coordinate space', wmSymbolic: 'This is a symbolic, cosmological map.',
+  wmModern: 'Modern equivalent', wmHowIdentified: 'How it was identified', wmCommentary: 'Commentary', wmChecked: 'Annotation placed and checked on',
+  wmId_label_legible: 'Label legible', wmId_inferred_from_position: 'Inferred from position', wmId_disputed: 'Disputed identification', wmId_no_modern_equivalent: 'No modern equivalent',
+  wmShowModern: 'Show on the modern map', wmShowModernNote: 'Opens the atlas feature; the historical map itself is not overlaid.',
 } as const
 export type Key = keyof typeof en

@@ -35,7 +35,7 @@ export function validateAtlas(data) {
   const err = (m) => errors.push(m), warn = (m) => warnings.push(m)
 
   // 1. Structure
-  const coll = [['perspectives', 'perspective'], ['features', 'feature'], ['sources', 'source'], ['claims', 'claim'], ['events', 'event'], ['transmissions', 'transmission'], ['maps', 'map'], ['historicalGeometry', 'historical_geometry'], ['journeys', 'journey']]
+  const coll = [['perspectives', 'perspective'], ['features', 'feature'], ['sources', 'source'], ['claims', 'claim'], ['events', 'event'], ['transmissions', 'transmission'], ['maps', 'map'], ['historicalGeometry', 'historical_geometry'], ['journeys', 'journey'], ['worldMaps', 'world_map']]
   for (const [key, sk] of coll) for (const item of data[key] || []) {
     const copy = { ...item }; delete copy._file
     if (key === 'journeys') copy.stops = (item.stops || []).map(({ name, coordinates, ...st }) => st) // derived by normalise()
@@ -250,6 +250,28 @@ export function validateAtlas(data) {
     if (segs.length && (segs[0].departYear !== j.startYear || segs[segs.length - 1].arriveYear !== j.endYear)) err(`${w}: journey period must equal the first departure and last arrival`)
     const used = new Set(segs.flatMap((s) => [s.from, s.to]))
     for (const st of stops.values()) if (st.onRoute && !used.has(st.id)) err(`${w}: on-route stop "${st.id}" is used by no segment`)
+  }
+
+  // 11. Historical world representations: image space only; every annotation is cited and honest about how it was identified.
+  const GM = new Map((data.maps || []).map((m) => [m.id, m]))
+  for (const w of data.worldMaps || []) {
+    const ww = `worldMap "${w.id}"`
+    const gm = GM.get(w.mapId)
+    if (!gm) err(`${ww}: unknown gallery map "${w.mapId}"`)
+    else if (gm.kind === 'modern_reconstruction') err(`${ww}: modern reconstructions are not historical representations`)
+    else if (gm.overlayPolicy !== 'none') err(`${ww}: gallery map "${gm.id}" must have overlayPolicy none (no warping is implemented)`)
+    const seen = new Set()
+    for (const a of w.annotations || []) {
+      const aw = `${ww}, annotation "${a.id}"`
+      if (seen.has(a.id)) err(`${aw}: duplicate id`)
+      seen.add(a.id)
+      if (a.featureId && !F.has(a.featureId)) err(`${aw}: unknown feature "${a.featureId}"`)
+      for (const ct of a.citations || []) { if (!S.has(ct.sourceId)) err(`${aw}: unknown source "${ct.sourceId}"`); if (!ct.locator || ct.locator.length < 2) err(`${aw}: citation needs a locator`) }
+      if (a.identification === 'label_legible' && a.labelLegible === false) err(`${aw}: identification says the label is legible but labelLegible is false`)
+      if (a.identification === 'inferred_from_position' && a.labelLegible === true) warn(`${aw}: inferred from position but the label is marked legible`)
+      if (a.identification === 'no_modern_equivalent' && /^(the )?modern equivalent:/i.test(a.modernEquivalent)) err(`${aw}: no_modern_equivalent must not state a modern equivalent`)
+    }
+    if (w.coordinateSpace?.symbolic && !/never|no |none|would invent|not offered/i.test(w.coordinateSpace.transformNote)) warn(`${ww}: symbolic map should explain why it is not georeferenced`)
   }
   return { errors, warnings }
 }

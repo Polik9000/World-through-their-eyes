@@ -116,6 +116,17 @@ try {
   await d.addScriptTag({ path: require.resolve('axe-core') })
   const axe = await d.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}(${v.nodes.length})`))
   check('axe: no serious/critical violations', axe.length === 0, axe.join(', '))
+  // historical world viewer
+  await d.goto(URL + '#wm=wm-idrisi&wa=idr-moon'); await d.reload(); await d.waitForSelector('[data-testid="wm-view"]', { timeout: 15000 })
+  check('viewer: deep link opens the map and annotation', (await d.locator('[data-testid="wm-annotation"]').innerText()).includes('Mountain of the Moon'))
+  check('viewer: disputed identification is labelled', (await d.locator('[data-testid="wm-annotation"] .badge.ident').innerText()).toLowerCase().includes('disputed'))
+  check('viewer: pins are named buttons', (await d.locator('button.wm-pin[aria-label]').count()) === 4)
+  const k0 = await d.locator('.wm-toolbar span').first().innerText(); await d.locator('[data-testid="wm-view"]').focus(); await d.keyboard.press('+'); await d.keyboard.press('+')
+  check('viewer: keyboard zoom works', k0 !== (await d.locator('.wm-toolbar span').first().innerText()))
+  await d.selectOption('[data-testid="wm-compare"]', 'wm-hereford'); check('viewer: side-by-side comparison shows two panes', (await d.locator('.wm-pane').count()) === 2)
+  await d.screenshot({ path: `${SHOTS}/worldmap.png` })
+  await d.click('[data-testid="wm-show-modern"]'); check('viewer: show on modern map closes viewer and selects the feature', (await d.locator('[data-testid="wm-view"]').count()) === 0 && (await d.evaluate(() => location.hash)).includes('f=nile-sources'))
+  await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // gallery
   await d.click('text=Map gallery'); check('gallery opens', await d.locator('.modal').isVisible())
   for (const img of await d.locator('.modal img').all()) { await img.scrollIntoViewIfNeeded(); await d.waitForTimeout(1200) } // images are loading="lazy"

@@ -13,8 +13,8 @@ Figures were taken from the build on 2026-12-09 (`node scripts/metrics.mjs`, `np
 | Features by geometry quality | 23 points, 31 modern outlines, 15 schematic circles | 59 points, 31 modern outlines, 15 schematic circles (unchanged) |
 | Sources | 77 (3 source_located) | 79 (6 source_located: + Polo, Pigafetta, Yule's notes) |
 | Journeys / segments | 0 / 0 | 1 / 30 |
-| Historical maps with annotations | 0 | 3 (12 annotations) |
-| Stories | 0 | 4 (19 steps) |
+| Historical maps with annotations | 0 | 3 (11 annotations) |
+| Stories | 0 | 4 (18 steps) |
 | Persona engine | none | pure engine, 8+2 unit tests |
 | Unit/data tests | 106 | 150 |
 | Browser checks | 40 | 74 |

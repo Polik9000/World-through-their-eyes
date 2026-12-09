@@ -11,7 +11,7 @@ Modern geometry is only a REFERENCE LAYER. It is never presented as historical g
 Requires: pip install shapely
 """
 import json, math, sys, pathlib
-from shapely.geometry import shape, mapping, Point, Polygon
+from shapely.geometry import shape, mapping, Point, Polygon, MultiPolygon, box
 from shapely.ops import unary_union
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -39,6 +39,32 @@ def circle(lon, lat, r_km, n=96):
         pts.append((((math.degrees(lo2) + 540) % 360) - 180, math.degrees(la2)))
     return Polygon(pts)
 
+def parts(g):
+    return list(g.geoms) if isinstance(g, MultiPolygon) else [g]
+
+def clip_home(fid, g, home):
+    """Keep only polygon components whose representative point lies in the declared `home` box [w,s,e,n].
+    Natural Earth country polygons include overseas departments, dependencies and remote islands; none of
+    those belong to a historical region such as Gaul or Iberia."""
+    b = box(*home)
+    kept = [q for q in parts(g) if b.contains(q.representative_point())]
+    if not kept:
+        problems.append(f"{fid}: home box keeps nothing"); return g
+    return unary_union(kept)
+
+def stray_components(g, deg=6.0):
+    """Components further than `deg` degrees from the largest component (candidate overseas territories)."""
+    ps = sorted(parts(g), key=lambda q: -q.area)
+    return [q for q in ps[1:] if q.distance(ps[0]) > deg]
+
+COAST_BAND_DEG = 0.7
+def coastal_band(g):
+    minx, miny, maxx, maxy = g.bounds
+    pad = COAST_BAND_DEG * 3
+    frame = box(minx - pad, miny - pad, maxx + pad, maxy + pad)
+    sea = frame.difference(land)
+    return g.intersection(sea.buffer(COAST_BAND_DEG))
+
 def rnd(g, nd=3):
     def r(c):
         return [round(c[0], nd), round(c[1], nd)] if isinstance(c[0], (int, float)) else [r(x) for x in c]
@@ -46,16 +72,45 @@ def rnd(g, nd=3):
     m["coordinates"] = r(m["coordinates"])
     return m
 
-features, problems = [], []
+def variants(f, g, spec):
+    """Claim-coverage variants. A claim with coverage coastal / local / point must not colour the whole shape,
+    so the map draws these narrower geometries instead (see src/lib/styles.ts)."""
+    out = []
+    rp = g.representative_point()
+    band = coastal_band(g)
+    if not band.is_empty and band.area > 0:
+        bp = band.representative_point()
+        out.append({"type": "Feature", "id": f["id"] + "~coastal", "properties": {"id": f["id"] + "~coastal", "base": f["id"], "variant": "coastal", "name": f["modernName"], "kind": f["kind"], "label": [round(bp.x, 3), round(bp.y, 3)], "area": round(band.area, 3)}, "geometry": rnd(band.simplify(0.03))})
+    anchor = Point(*spec["anchor"]) if spec.get("anchor") else rp
+    out.append({"type": "Feature", "id": f["id"] + "~point", "properties": {"id": f["id"] + "~point", "base": f["id"], "variant": "point", "name": f["modernName"], "kind": f["kind"], "label": [round(anchor.x, 3), round(anchor.y, 3)], "area": 0}, "geometry": rnd(anchor)})
+    return out
+
+features, problems, notes = [], [], []
 for f in json.load(open(root / "data" / "features.json")):
     spec = f["geometry"]; t = spec["type"]
     if t == "unlocated":
+        continue
+    if t == "inline":
+        # The shape itself is merged by scripts/lib/data.mjs; only coverage variants are derived here.
+        g = shape(f["geometry"]["geojson"]).buffer(0)
+        if g.geom_type in ("Polygon", "MultiPolygon") and not g.is_empty:
+            features.extend(variants(f, g, f["geometry"]))
         continue
     if t == "countries":
         missing = [c for c in spec["iso"] if c not in countries]
         if missing:
             problems.append(f"{f['id']}: unknown ISO codes {missing}"); continue
-        g = unary_union([countries[c] for c in spec["iso"]]).simplify(0.03)
+        g = unary_union([countries[c] for c in spec["iso"]])
+        for ex in spec.get("exclude", []):
+            eb = box(*ex); g = unary_union([q for q in parts(g) if not eb.contains(q.representative_point())])
+        if spec.get("home"):
+            g = clip_home(f["id"], g, spec["home"])
+        elif not spec.get("allowDisjoint"):
+            st = stray_components(g)
+            if st:
+                problems.append(f"{f['id']}: {len(st)} component(s) lie more than 6 degrees from the main body (overseas territories?) but no `home` box is declared in features.json")
+                continue
+        g = g.simplify(0.03)
     elif t == "circle":
         g = circle(*spec["center"], spec["radiusKm"])
         if spec.get("clipToLand"):
@@ -68,6 +123,8 @@ for f in json.load(open(root / "data" / "features.json")):
         problems.append(f"{f['id']}: unknown geometry type {t}"); continue
     rp = g.representative_point() if t != "point" else g
     features.append({"type": "Feature", "id": f["id"], "properties": {"id": f["id"], "name": f["modernName"], "kind": f["kind"], "label": [round(rp.x, 3), round(rp.y, 3)], "area": round(g.area, 3) if t != "point" else 0}, "geometry": rnd(g)})
+    if t in ("countries", "circle"):
+        features.extend(variants(f, g, spec))
 
 if problems:
     print("\n".join(problems), file=sys.stderr); sys.exit(1)

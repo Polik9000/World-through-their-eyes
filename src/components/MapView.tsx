@@ -43,6 +43,15 @@ function bboxOf(coords: unknown, acc: [number, number, number, number]) {
   else for (const c of coords as unknown[]) bboxOf(c, acc)
 }
 
+/** Which geometry a claim's coverage is allowed to colour. Coastal claims colour only a coastal band, point/local claims only a marker;
+ *  the variant shapes are generated in scripts/build_geometry.py (id~coastal, id~point). Falls back to the full shape if no variant exists. */
+export function coverageTarget(id: string, coverage: string | undefined, have: Set<string>): string {
+  if (coverage === 'coastal' && have.has(`${id}~coastal`)) return `${id}~coastal`
+  if ((coverage === 'point' || coverage === 'local') && have.has(`${id}~point`)) return `${id}~point`
+  return id
+}
+const baseId = (id: string) => id.split('~')[0]
+
 export default function MapView(p: Props) {
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
@@ -64,6 +73,8 @@ export default function MapView(p: Props) {
     }
     return m
   }, [p.data])
+  const have = useMemo(() => new Set(p.data.geometry.features.map((f) => String(f.id))), [p.data])
+  const targetOf = (id: string) => coverageTarget(id, live.current.styles.get(id)?.coverage, have)
 
   // ---- init (once) ----
   useEffect(() => {
@@ -125,10 +136,10 @@ export default function MapView(p: Props) {
       if (jr.length && L.journey) { L.onJourneySeg?.(String(jr[0].properties!.id)); return }
       const hits = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point'] })
       const ids = [...new Set(hits.map((h) => String(h.id ?? h.properties?.id)))]
-      const withState = ids.filter((i) => L.styles.has(i))
+      const withState = ids.filter((i) => applied.current.has(i))
       const pool = withState.length ? withState : ids
       pool.sort((a, b) => (meta.get(a)?.area ?? 0) - (meta.get(b)?.area ?? 0))
-      L.onSelect(pool.length ? pool[0] : null)
+      L.onSelect(pool.length ? baseId(pool[0]) : null)
     })
     map.on('mousemove', (e) => { const f = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point', 'tx-hit', 'jroute-hit'] }); map.getCanvas().style.cursor = f.length ? 'pointer' : '' })
     map.on('moveend', () => declutter())
@@ -188,13 +199,13 @@ export default function MapView(p: Props) {
     const map = mapRef.current
     if (!map || !ready) return
     const seen = new Set<string>()
-    for (const [id, s] of p.styles) {
+    for (const [bid, s] of p.styles) {
+      const id = coverageTarget(bid, s.coverage, have)
       seen.add(id)
-      map.setFeatureState({ source: SRC, id }, { color: s.color, line: s.line, opacity: s.opacity, pattern: s.pattern, dashed: s.dashed, on: true, selected: id === p.selectedId })
+      map.setFeatureState({ source: SRC, id }, { color: s.color, line: s.line, opacity: s.opacity, pattern: s.pattern, dashed: s.dashed || id !== bid, on: true, selected: bid === p.selectedId })
     }
     for (const id of applied.current) if (!seen.has(id)) map.removeFeatureState({ source: SRC, id })
-    if (p.selectedId && !seen.has(p.selectedId)) map.setFeatureState({ source: SRC, id: p.selectedId }, { selected: true })
-    if (p.selectedId && !seen.has(p.selectedId)) seen.add(p.selectedId)
+    if (p.selectedId && !p.styles.has(p.selectedId)) { map.setFeatureState({ source: SRC, id: p.selectedId }, { selected: true }); seen.add(p.selectedId) }
     applied.current = seen
   }, [p.styles, p.selectedId, ready])
 
@@ -205,7 +216,7 @@ export default function MapView(p: Props) {
     const want = new Set(p.labels.keys())
     for (const [id, m] of markers.current) if (!want.has(id)) { m.remove(); markers.current.delete(id) }
     for (const [id, text] of p.labels) {
-      const info = meta.get(id); if (!info) continue
+      const info = meta.get(targetOf(id)) ?? meta.get(id); if (!info) continue
       let m = markers.current.get(id)
       if (!m) {
         const el = document.createElement('div'); el.className = 'map-label'
@@ -326,7 +337,7 @@ export default function MapView(p: Props) {
     const map = mapRef.current
     if (!map || !ready || p.fitToken === 0 || live.current.journey) return
     const bb: [number, number, number, number] = [180, 90, -180, -90]
-    for (const id of live.current.styles.keys()) { const m = meta.get(id); if (m) { bb[0] = Math.min(bb[0], m.bbox[0]); bb[1] = Math.min(bb[1], m.bbox[1]); bb[2] = Math.max(bb[2], m.bbox[2]); bb[3] = Math.max(bb[3], m.bbox[3]) } }
+    for (const id of live.current.styles.keys()) { const m = meta.get(targetOf(id)) ?? meta.get(id); if (m) { bb[0] = Math.min(bb[0], m.bbox[0]); bb[1] = Math.min(bb[1], m.bbox[1]); bb[2] = Math.max(bb[2], m.bbox[2]); bb[3] = Math.max(bb[3], m.bbox[3]) } }
     if (bb[0] > bb[2]) return
     map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 48, maxZoom: 4.5, duration: reduced() ? 0 : 700 })
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -152,7 +152,10 @@ export function validateAtlas(data) {
     walkCoords(g.geometry.coordinates, (c) => { if (!lonLatOk(c)) err(`feature "${f.id}": invalid coordinate ${JSON.stringify(c)}`) })
     checkRings(g.geometry, `feature "${f.id}"`, err)
   }
-  for (const id of geoById.keys()) if (!F.has(id)) err(`modern_geometry.json: geometry for unknown feature "${id}"`)
+  for (const [id, g] of geoById) {
+    if (g.properties?.base) { if (!F.has(g.properties.base) || !/^[a-z0-9-]+~(coastal|point)$/.test(id)) err(`modern_geometry.json: invalid coverage variant "${id}"`); continue }
+    if (!F.has(id)) err(`modern_geometry.json: geometry for unknown feature "${id}"`)
+  }
   // Misleading-geometry report (aggregated so CI output stays readable)
   const modernUsed = [...new Set((data.claims || []).filter((c) => ['visited', 'reliable'].includes(c.knowledgeType) && F.get(c.featureId)?.geometryQuality === 'modern_reference').map((c) => c.featureId))]
   if (modernUsed.length) warn(`${modernUsed.length} feature(s) draw modern country outlines for visited/reliable knowledge (shown with a "modern reference outline" label): ${modernUsed.join(', ')}`)

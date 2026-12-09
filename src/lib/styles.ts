@@ -17,6 +17,7 @@ export function styleResolution(res: Resolution, theme: Theme, features?: Map<st
     const community = f.via === 'community'
     const factor = COVER_FACTOR[f.primary.claim.coverage] ?? 1
     out.set(id, {
+      coverage: f.primary.claim.coverage,
       color, line: color,
       opacity: possible ? 0.2 : fillOpacity(f.cls) * factor,
       pattern: f.cls === 'misconception' ? 'hatch' : f.cls === 'legendary' ? 'dots' : f.cls === 'documented_unknown' ? 'cross' : '',

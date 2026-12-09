@@ -6,3 +6,4 @@ public/data/atlas.json
 __pycache__
 data/reference/*.geojson
 test-results
+*.bundle

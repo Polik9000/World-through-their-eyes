@@ -6,6 +6,8 @@ const { chromium } = require('playwright')
 const PORT = 4179, URL = `http://localhost:${PORT}/`
 const srv = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' })
 await new Promise((r) => setTimeout(r, 2500))
+const SHOTS = process.env.SHOTS || 'test-results'
+import { mkdirSync } from 'node:fs'; mkdirSync(SHOTS, { recursive: true })
 const results = []
 const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? ' — ' + extra : ''}`) }
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
@@ -30,7 +32,8 @@ try {
   await d.getByText('Christopher Columbus').first().click({ trial: false }).catch(() => {})
   await d.waitForTimeout(400)
   const hash = await d.evaluate(() => location.hash)
-  check('url-hash state present', hash.length > 2, hash)
+  const yrNow = Number(/y=(-?\d+)/.exec(hash)?.[1])
+  check('selecting Columbus jumps into his lifetime (1451-1506)', /p=columbus/.test(hash) && yrNow >= 1451 && yrNow <= 1506, hash)
   // invalid year rejected
   await yi.fill('abc'); await yi.press('Enter'); check('invalid year shows error', (await d.locator('.err').count()) >= 1)
   // modes
@@ -45,18 +48,58 @@ try {
   await d.locator('.tl-range').first().focus(); await d.keyboard.press('ArrowRight'); await d.keyboard.press('ArrowRight')
   check('slider keyboard works', (await d.locator('.tl-readout').innerText()) !== before)
   // theme
-  await d.click('button[aria-label^="Theme"]'); check('theme toggles', (await d.evaluate(() => document.documentElement.dataset.theme)) !== undefined)
+  const th0 = await d.evaluate(() => document.documentElement.dataset.theme)
+  await d.click('button[aria-label^="Theme"]'); await d.waitForTimeout(300)
+  const th1 = await d.evaluate(() => document.documentElement.dataset.theme)
+  check('theme toggles', !!th1 && th1 !== th0, `${th0} -> ${th1}`)
+  await d.waitForTimeout(800); await d.screenshot({ path: `${SHOTS}/desktop-${th1}.png` })
   // a11y basics
   const unlabeled = await d.evaluate(() => [...document.querySelectorAll('button,select,input')].filter((e) => !(e.getAttribute('aria-label') || e.textContent?.trim() || e.labels?.length || e.getAttribute('title'))).map((e) => e.outerHTML.slice(0, 80)))
   check('all controls have accessible names', unlabeled.length === 0, unlabeled.join(' | '))
   check('html lang set', !!(await d.evaluate(() => document.documentElement.lang)))
+  // reconstruction: Ptolemy c.150 CE shows caveat panel
+  await d.goto(URL + '#p=ptolemy&y=150&m=recon'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2500)
+  const recon = d.locator('.recon-panel')
+  check('reconstruction panel with caveat', (await recon.count()) === 1 && /reconstruct|caveat|modern/i.test(await recon.innerText()), (await recon.innerText().catch(() => '')).slice(0, 70))
+  await d.screenshot({ path: `${SHOTS}/reconstruction.png` })
+  // transmission
+  await d.goto(URL + '#p=latin-europe&y=1400&m=transmission'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2500)
+  check('transmission legend entries', (await d.locator('.legend li').count()) > 0 && /transmi|route|knowledge/i.test(await d.locator('.legend').innerText()), (await d.locator('.legend').innerText()).slice(0, 60).replace(/\n/g, ' / '))
+  await d.screenshot({ path: `${SHOTS}/transmission.png` })
+  // feature -> info panel with citations (via search)
+  await d.goto(URL + '#p=ptolemy&y=150&m=known'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(1500)
+  await d.locator('.search input').fill('Taprobane'); await d.waitForTimeout(400)
+  const hit = d.locator('.search-list li').first(); const hits = await d.locator('.search-list li').count()
+  check('search finds Taprobane', hits > 0)
+  if (hits) { await hit.click(); await d.waitForTimeout(1200) }
+  const cites = await d.locator('.infopanel .srcs li').count()
+  check('info panel shows claims with sources', cites > 0, `${cites} source lines`)
+  check('citation has locator text', /\S/.test(await d.locator('.infopanel .srcs li').first().innerText().catch(() => '')))
+  await d.screenshot({ path: `${SHOTS}/feature-info.png` })
+  // axe
+  await d.addScriptTag({ path: require.resolve('axe-core') })
+  const axe = await d.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}(${v.nodes.length})`))
+  check('axe: no serious/critical violations', axe.length === 0, axe.join(', '))
   // gallery
-  await d.click('text=Map gallery'); check('gallery opens', await d.locator('.modal').isVisible()); await d.keyboard.press('Escape')
+  await d.click('text=Map gallery'); check('gallery opens', await d.locator('.modal').isVisible())
+  for (const img of await d.locator('.modal img').all()) { await img.scrollIntoViewIfNeeded(); await d.waitForTimeout(1200) } // images are loading="lazy"
+  await d.waitForTimeout(1500)
+  const broken = await d.evaluate(() => [...document.querySelectorAll('.modal img')].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.alt || i.src.slice(-40)))
+  check('gallery images all load', broken.length === 0, broken.join(', '))
+  await d.screenshot({ path: `${SHOTS}/gallery.png` })
+  await d.keyboard.press('Escape'); await d.waitForTimeout(300); check('Escape closes gallery', (await d.locator('.modal').count()) === 0)
+  // compare: B defaults to a perspective that exists at the date
+  await d.goto(URL + '#p=latin-europe&y=1491&m=compare'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2500)
+  check('compare: no "not modelled" pane by default', (await d.locator('.empty-state').count()) === 0)
+  await d.screenshot({ path: `${SHOTS}/compare.png` })
   // mobile
   const m = await open({ width: 390, height: 844 })
   check('mobile: no horizontal overflow', await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await m.getByRole('button', { name: 'Overview' }).click(); await m.waitForTimeout(400)
   check('mobile: info sheet opens', (await m.locator('.infopanel.open').count()) === 1)
+  await m.screenshot({ path: `${SHOTS}/mobile-sheet.png` })
+  await m.locator('.infopanel.open .sheet-close').click(); await m.waitForTimeout(400)
+  await m.click('button[aria-label^="Theme"]'); await m.waitForTimeout(800); await m.screenshot({ path: `${SHOTS}/mobile-${await m.evaluate(() => document.documentElement.dataset.theme)}.png` })
   check('console clean', errors.length === 0, errors.slice(0, 3).join(' | '))
 } finally { await browser.close(); srv.kill() }
 const failed = results.filter((r) => !r).length

@@ -179,7 +179,7 @@ export default function MapView(p: Props) {
       let m = markers.current.get(id)
       if (!m) {
         const el = document.createElement('div'); el.className = 'map-label'
-        m = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(info.label).addTo(map); markers.current.set(id, m)
+        m = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(info.label).addTo(map); el.removeAttribute('role'); el.removeAttribute('aria-label'); el.setAttribute('aria-hidden', 'true'); markers.current.set(id, m)
       }
       const el = m.getElement(); el.textContent = text; el.dataset.id = id; el.dataset.kind = info.kind
     }
@@ -211,7 +211,7 @@ export default function MapView(p: Props) {
     for (const h of p.hist) {
       const bb: [number, number, number, number] = [180, 90, -180, -90]; bboxOf((h.geometry as GeoJSON.Polygon).coordinates, bb)
       const el = document.createElement('div'); el.className = 'map-label hist-label'; el.textContent = `${h.title} — reconstruction`
-      histMarkers.current.push(new maplibregl.Marker({ element: el }).setLngLat([(bb[0] + bb[2]) / 2, bb[3]]).addTo(map))
+      histMarkers.current.push(new maplibregl.Marker({ element: el }).setLngLat([(bb[0] + bb[2]) / 2, bb[3]]).addTo(map)); el.removeAttribute('role'); el.removeAttribute('aria-label'); el.setAttribute('aria-hidden', 'true')
     }
   }, [p.hist, ready])
 

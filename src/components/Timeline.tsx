@@ -75,7 +75,7 @@ export default function Timeline(p: Props) {
           ))}
         </div>
       </div>
-      <div className="tl-ticks" aria-hidden>{ticks.map((y) => <span key={y} style={{ left: `${yearToSlider(y) * 100}%` }}>{formatYear(y)}</span>)}</div>
+      <div className="tl-ticks" aria-hidden>{ticks.map((y) => <span key={y} style={{ left: `${yearToSlider(y) * 100}%`, transform: yearToSlider(y) < 0.04 ? 'none' : yearToSlider(y) > 0.96 ? 'translateX(-100%)' : undefined }}>{formatYear(y)}</span>)}</div>
     </section>
   )
 }

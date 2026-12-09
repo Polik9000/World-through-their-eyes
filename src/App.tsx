@@ -55,6 +55,18 @@ export default function App() {
   const resB = useMemo(() => (index && s.mode === 'compare' ? resolveKnowledge(index, s.compareB, yearB, opts) : null), [index, s.mode, s.compareB, yearB, opts])
   const names = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f.modernName])), [data])
   const perspective = data?.atlas.perspectives.find((p) => p.id === s.perspectiveId)
+  const tlRef = useRef<HTMLDivElement>(null)
+  useEffect(() => { const el = tlRef.current; if (!el) return; const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--tl-h', el.offsetHeight + 'px')); ro.observe(el); return () => ro.disconnect() })
+  // Entering compare: collapse the legend, and never default pane B to a perspective that does not exist at that date.
+  useEffect(() => { if (s.mode === 'compare') setLegendOpen(false) }, [s.mode])
+  useEffect(() => {
+    if (!data || s.mode !== 'compare') return
+    const ok = (id: string) => { const q = data.atlas.perspectives.find((x) => x.id === id); return !!q && q.existsFrom <= yearB && yearB <= q.existsTo }
+    if (ok(s.compareB) && s.compareB !== s.perspectiveId) return
+    const alt = data.atlas.perspectives.find((x) => x.type !== 'aggregate' && x.id !== s.perspectiveId && ok(x.id))
+    if (alt) patch({ compareB: alt.id })
+    // deliberately only on entering compare: later explicit choices of B are respected (pane shows "not modelled")
+  }, [data, s.mode]) // eslint-disable-line
 
   // ---- selecting perspectives: out-of-range selections jump to a year inside the modelled period, and say so ----
   const goTo = useCallback((id: string, year?: number) => {
@@ -222,7 +234,7 @@ export default function App() {
         </aside>
       </main>
 
-      <div className="tl-wrap">
+      <div className="tl-wrap" ref={tlRef}>
         <div className="persp-line"><span className="pl-name">{perspective.name}</span>{!resA.exists && <span className="badge warn-b">{t('notExistTitle')}</span>}<span className="mobile-only"><button onClick={() => setSheet(sheet === 'info' ? 'none' : 'info')}>{t('overview')}</button><button onClick={() => setSheet('persp')}>{t('perspectives')}</button></span></div>
         <Timeline t={t} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed}
           onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} />

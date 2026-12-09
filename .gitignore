@@ -5,3 +5,4 @@ public/data/atlas.json
 .DS_Store
 __pycache__
 data/reference/*.geojson
+test-results

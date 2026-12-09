@@ -1,10 +1,10 @@
 # Roadmap
 
-Phase 2 status is in [docs/audits/PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md). Items below are **not done** unless stated.
+Phase 3 status is in [docs/audits/PHASE_3_REPORT.md](docs/audits/PHASE_3_REPORT.md) (Phase 2: [PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md)). Items below are **not done** unless stated.
 
 **Data trust (highest priority)**
-- Verify the remaining ~231 unreviewed claims against editions (queue: `data/research/queue.json`, ranked by risk). Start with interpretive classes and "secure" claims.
-- Expert review of the 32 passage-checked claims and all sources (none exist yet).
+- Verify the remaining 231 unreviewed claims against editions (queue: `data/research/queue.json`, ranked by risk). Start with interpretive classes and "secure" claims.
+- Expert review of the 75 passage-checked claims and all sources (none exist yet).
 - Han China: read the Shiji/Hanshu on Zhang Qian (ctext is reachable) before upgrading any Han claim.
 - Re-verify each Commons image licence on its file page.
 - Owner decision on the dataset licence ([docs/LICENSING.md](docs/LICENSING.md)).
@@ -20,9 +20,12 @@ Phase 2 status is in [docs/audits/PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.
 - Extend past 1600 CE and earlier than 800 BCE.
 
 **Product**
-- Social-group exploration mode; transmission-network upgrades; route/itinerary layer (Marco Polo, Ibn Battuta) with per-leg citations.
+- Journeys: add Ibn Battuta and Pigafetta/Magellan with sourced route geometry (Marco Polo exists, with straight connectors only); transmission-network upgrades; Evidence / Immersive / Historical display modes.
+- Historical viewer: more maps (Ptolemy, Fra Mauro, Catalan Atlas) and georeferencing from collected control points, with distortion shown.
+- Persona prototype: authored role templates once sourced claims exist (merchants, clergy, women).
+- Timeline extension toward 3000 BCE: only with data.
 - Browser-based claim editor (design in the expansion doc).
 - Offline PWA.
-- Axe-core accessibility audit in CI; screen-reader pass on the map.
+- Screen-reader pass on the map and viewer (axe-core runs in CI for the base map, journey mode, viewer, persona and story panels).
 - Further translations (Czech is complete).
 - World Historical Gazetteer sync once its API is reachable.

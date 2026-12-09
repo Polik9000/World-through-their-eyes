@@ -2,7 +2,7 @@
 
 An interactive atlas of **what people believed the world looked like** — not what it was. Pick a perspective (a civilization, a community, a social group, a single person, or all of them together), pick a year (BCE or CE), and see which parts of the world that perspective had documented knowledge of, and how.
 
-> **Status: working atlas with a partly verified draft dataset.** Every claim carries a source and a locator. Verification is recorded **per claim**: of 264 claims, 32 had their passage read in an accessible edition (`passage_supports`, an AI-assisted check, **not** expert review), 1 has a confirmed locator, and 231 are still `unreviewed`. No claim has been reviewed by a human expert. Treat unreviewed claims as leads to check, not settled fact. See [docs/audits/VERIFICATION_REPORT.md](docs/audits/VERIFICATION_REPORT.md) and [docs/audits/PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md).
+> **Status: working atlas with a partly verified draft dataset.** Every claim carries a source and a locator. Verification is recorded **per claim**: of 307 claims, 75 had their passage read in an accessible edition (`passage_supports`, an AI-assisted check, **not** expert review), 1 has a confirmed locator, and 231 are still `unreviewed`. No claim has been reviewed by a human expert. Treat unreviewed claims as leads to check, not settled fact. See [docs/audits/VERIFICATION_REPORT.md](docs/audits/VERIFICATION_REPORT.md) and [docs/audits/PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md).
 
 ## Run it
 
@@ -29,12 +29,15 @@ Requires Node 20+. No API keys, no tile servers: the map uses a blank MapLibre s
 | **Actual world** | Modern reference geometry only. |
 | **Transmission** | How knowledge moved between perspectives (e.g. Ptolemy → al-Idrisi → Latin Europe), with uncertainty. |
 | **Compare** | Two perspectives/years side by side (synced) or overlaid. |
+| **Journey** | A traveller's itinerary (Marco Polo, 1271–1295) as stops and dashed connectors, with presence and route certainty shown separately from what the source claims. No real route geometry is drawn. |
+
+Plus panels: **Historical maps** (Hereford, al-Idrisi, Waldseemüller in their own image space, with cited annotations; never warped onto a modern map), **Through your eyes** (a prototype that sorts what a persona could know into five evidence categories and says when the data cannot support a combination) and **Stories** (guided walks built only from verified data).
 
 Also: timeline with BCE/CE input, play/pause with speed, event markers and prev/next; a **map gallery** of real historical maps (public-domain Commons images, never forcibly overlaid); search; light/dark theme; keyboard navigation; mobile bottom sheets; shareable URL state; English and Czech UI (complete dictionaries, enforced by a test). New in Phase 2: per-claim verification badges, a coverage panel (documented features over time and a coarse grid, deliberately not a "% of the Earth known" figure), a fog-of-war toggle, a compare summary, a perspective filter, dashed outlines for approximate shapes, and an optional globe projection.
 
-## Perspectives (12)
+## Perspectives (14)
 
-Ancient Greece · Roman Republic/Empire · Han China · Abbasid Caliphate · Latin Christian Europe · Norse North Atlantic · Medieval Latin peasants (social group, with explicit evidence categories) · Ptolemy · al-Idrisi · Columbus · Herodotus · an aggregate of all community perspectives. 264 claims, 79 features, 77 sources, 33 events, 14 transmissions, 6 gallery maps, 3 reconstruction geometries.
+Ancient Greece · Roman Republic/Empire · Han China · Abbasid Caliphate · Latin Christian Europe · Norse North Atlantic · Medieval Latin peasants (social group, with explicit evidence categories) · individuals: Ptolemy, al-Idrisi, Columbus, Herodotus, Marco Polo, Antonio Pigafetta · Ptolemy · al-Idrisi · Columbus · Herodotus · an aggregate of all community perspectives. 264 claims, 79 features, 77 sources, 33 events, 14 transmissions, 6 gallery maps, 3 reconstruction geometries.
 
 Known limits: 31 features still draw a modern country outline and 15 are schematic circles (both labelled in the app and flagged by the validator); coverage is Eurasia-centred; no perspective for the Americas other than Columbus's view and no Indigenous or Southern-hemisphere civilisation yet. See [docs/audits/PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md).
 

@@ -117,10 +117,12 @@ try {
   await d.addScriptTag({ path: require.resolve('axe-core') })
   const axe = await d.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}(${v.nodes.length})`))
   check('axe: no serious/critical violations', axe.length === 0, axe.join(', '))
+  const axeNow = async () => { await d.addScriptTag({ path: require.resolve('axe-core') }); return d.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}(${v.nodes.length}): ${v.nodes.slice(0, 3).map((n) => n.target.join(' ') + ' ' + (n.any[0]?.message || '').slice(0, 90)).join(' | ')}`)) }
   // historical world viewer
   await d.goto(URL + '#wm=wm-idrisi&wa=idr-moon'); await d.reload(); await d.waitForSelector('[data-testid="wm-view"]', { timeout: 15000 })
   check('viewer: deep link opens the map and annotation', (await d.locator('[data-testid="wm-annotation"]').innerText()).includes('Mountain of the Moon'))
   check('viewer: disputed identification is labelled', (await d.locator('[data-testid="wm-annotation"] .badge.ident').innerText()).toLowerCase().includes('disputed'))
+  { const a = await axeNow(); check('axe (historical viewer): no serious/critical violations', a.length === 0, a.join(', ')) }
   check('viewer: pins are named buttons', (await d.locator('button.wm-pin[aria-label]').count()) === 4)
   const k0 = await d.locator('.wm-toolbar span').first().innerText(); await d.locator('[data-testid="wm-view"]').focus(); await d.keyboard.press('+'); await d.keyboard.press('+')
   check('viewer: keyboard zoom works', k0 !== (await d.locator('.wm-toolbar span').first().innerText()))
@@ -132,6 +134,7 @@ try {
   await d.goto(URL + '#pe=medieval-peasants,1250,0,britain'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })
   check('persona: deep link opens with five evidence categories', (await d.locator('.persona-cat').count()) === 5)
   check('persona: peasants have no direct evidence and say so', (await d.locator('.persona-cat.cat-direct.empty').count()) === 1)
+  { const a = await axeNow(); check('axe (persona): no serious/critical violations', a.length === 0, a.join(', ')) }
   check('persona: home place is reported', (await d.locator('[data-testid="persona-home"]').innerText()).length > 10)
   await d.goto(URL + '#pe=medieval-peasants,-3000,0,'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]')
   check('persona: unsupported combination is marked unavailable', (await d.locator('[data-testid="persona-unavailable"]').count()) === 1)
@@ -150,6 +153,7 @@ try {
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.click('[data-testid="open-stories"]'); await d.waitForSelector('.story-open')
   check('stories: menu lists the stories', (await d.locator('.story-open').count()) >= 4)
   await d.click('[data-story="polo-seen-and-heard"]'); await d.waitForSelector('[data-testid="story-card"]')
+  { const a = await axeNow(); check('axe (story): no serious/critical violations', a.length === 0, a.join(', ')) }
   check('stories: first step shows its claim and source', (await d.locator('.story-claim').count()) >= 1 && (await d.locator('.story-claim .src').count()) >= 1)
   await d.click('[data-testid="story-next"]'); await d.click('[data-testid="story-next"]'); await d.click('[data-testid="story-next"]')
   check('stories: disputed step carries a caution and updates the URL', (await d.locator('[data-testid="story-caution"]').count()) === 1 && (await d.evaluate(() => location.hash)).includes('ss=3'))

@@ -1,7 +1,7 @@
 # Roadmap
 
 **Next (data trust)**
-- Review every source against the cited edition and flip `verification` to `checked`; record reviewer and date.
+- Review every source against the cited edition and raise `verification` to `locator_checked` or `expert_reviewed`; record reviewer and date.
 - Re-verify each Commons image licence on its file page.
 - Add a repository licence.
 

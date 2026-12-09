@@ -7,7 +7,7 @@ Authoritative schemas: `schema/*.schema.json`. Files in `data/`:
 | `perspectives.json` | who is looking | `type` (civilization, community, social_group, individual, aggregate), `existsFrom`/`existsTo`, `communityIds` (individuals), `memberIds` (aggregates), `description`, `scopeNote` |
 | `features.json` | places | geometry spec: `country` / `circle` / `point` / `unlocated`; optional Pleiades id; `modernName` |
 | `claims/<perspective>.json` | what they knew | see below |
-| `sources.json` | bibliography | `author`, `title`, `kind`, dates, `verification` (`unreviewed`/`checked`), `suggestedEdition` |
+| `sources.json` | bibliography | `author`, `title`, `kind`, dates, `verification` (`unreviewed` / `locator_checked` / `expert_reviewed`), `suggestedEdition` |
 | `events.json` | timeline markers | year, label, perspectives, optional source |
 | `transmissions.json` | knowledge flows | from/to perspective, route, years, `confidence`, citations |
 | `maps.json` | gallery | image provider/file/licence, projection, `limitations`, `overlayPolicy` |

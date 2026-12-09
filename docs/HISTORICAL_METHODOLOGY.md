@@ -9,5 +9,5 @@
 7. **Social groups** (e.g. peasants) rest mostly on scholarly generalisation; each claim states whether it is direct evidence, generalisation, estimate, or unknown.
 8. **Individuals** are selectable only within their lifetimes; their knowledge builds on a community perspective (`communityIds`) plus personal claims.
 9. **Place names** are the perspective's own historical names, with modern equivalents shown separately.
-10. **Review status.** All sources except one are `unreviewed`: the citations were assembled from memory of standard works and have not been checked against the editions. Reviewing a source and flipping it to `checked` is the main contribution path.
+10. **Review status.** All sources except one are `unreviewed`: the citations were assembled from memory of standard works and have not been checked against the editions. Reviewing a source and raising its `verification` is the main contribution path.
 11. **Known weaknesses:** modern country shapes are poor stand-ins for ancient regions; cut-offs at 1600 CE are a scope limit; non-Western and oral traditions are under-represented.

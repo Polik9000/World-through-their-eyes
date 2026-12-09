@@ -818,10 +818,11 @@
     "locator": "Roteiro (Mozambique, Mombasa, Malindi)"
    }
   ],
-  "description": "The Swahili coast was visited for the first time by Portuguese ships.",
+  "description": "Portuguese ships under Vasco da Gama called at Mozambique, Mombasa and Malindi: the first documented visit by Latin Europeans.",
   "historicalName": "Terra dos Mouros",
   "earliestPossibleYear": 1498,
-  "coverage": "coastal"
+  "coverage": "coastal",
+  "interpretationNotes": "'First' is from the Latin-European perspective only. The coast was already part of Indian Ocean trade and known to its own Swahili towns, to Arab and Indian merchants, and had been visited by Ibn Battuta in the 1330s (see the ibn-battuta perspective); this atlas does not treat 1498 as a discovery."
  },
  {
   "id": "latin-europe-bahamas-visited-1493",

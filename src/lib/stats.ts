@@ -19,7 +19,7 @@ const astro = (y: number) => (y < 0 ? y + 1 : y)
  * property of history), in existence but without claims ('no_data': a limit of THIS dataset, not evidence of ignorance),
  * or documented ('data')? The two empty states are kept apart on purpose.
  */
-export function coverageGrid(atlas: Atlas, from = -800, to = 1600, step = 200): CoverageRow[] {
+export function coverageGrid(atlas: Atlas, from = -2800, to = 1600, step = 400): CoverageRow[] {
   const buckets: [number, number][] = []
   for (let a = astro(from); a < astro(to); a += step) buckets.push([a, a + step - 1])
   const back = (a: number) => (a <= 0 ? a - 1 : a)

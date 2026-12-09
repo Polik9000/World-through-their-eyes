@@ -250,5 +250,121 @@
     "caution": "Different people, different kinds of evidence: this is not a measure of how much each ‘really’ knew."
    }
   ]
+ },
+ {
+  "id": "east-african-coast-three-reports",
+  "title": "One coast, three reports",
+  "summary": "The East African coast as a travelling scholar, a Song-dynasty compiler and Portuguese sailors recorded it. Each account is a view from outside; none is the coast's own account of itself.",
+  "steps": [
+   {
+    "title": "A traveller on the coast, 1331",
+    "text": "Ibn Battuta, as translated in an abridged 1829 edition, says he sailed down the coast and stopped at Kilwa. This is a visit by an outsider to an already busy trading town.",
+    "claimIds": [
+     "ibn-battuta-kilwa-kisiwani-visited-1331"
+    ],
+    "state": {
+     "perspectiveId": "ibn-battuta",
+     "year": 1331,
+     "mode": "known",
+     "featureId": "kilwa-kisiwani"
+    },
+    "caution": "The edition used is a translation of an abridged epitome, and the date is an editorial placement."
+   },
+   {
+    "title": "A compiler who never went, 1225",
+    "text": "Zhao Rugua gathered reports from sea merchants at the Chinese port of Quanzhou. His account of Madagascar comes through that chain of hearsay and includes the legend of a giant bird.",
+    "claimIds": [
+     "zhao-rugua-madagascar-legendary-1225"
+    ],
+    "state": {
+     "perspectiveId": "zhao-rugua",
+     "year": 1225,
+     "mode": "known",
+     "featureId": "madagascar"
+    },
+    "caution": "The date is the conventional one; the translators place the work around 1242–1258."
+   },
+   {
+    "title": "Portuguese ships, 1498",
+    "text": "The Portuguese log records calls at Mozambique, Mombasa and Malindi. 'First' applies only to Latin Europe: the coast was long part of Indian Ocean trade.",
+    "claimIds": [
+     "latin-europe-east-africa-coast-visited-1498"
+    ],
+    "state": {
+     "perspectiveId": "latin-europe",
+     "year": 1498,
+     "mode": "known",
+     "featureId": "swahili-coast-portuguese-1498"
+    }
+   }
+  ]
+ },
+ {
+  "id": "inca-roads-and-records",
+  "title": "A realm known through its roads",
+  "summary": "What Spanish chroniclers wrote about how the Inca state was organised. All of it was written after the conquest.",
+  "steps": [
+   {
+    "title": "Records without writing",
+    "text": "Garcilaso says the state kept its records on quipus, bundles of coloured knotted cords, and registered the population in decimal units.",
+    "claimIds": [
+     "inca-inca-state-administration-reliable-1532"
+    ],
+    "state": {
+     "perspectiveId": "inca",
+     "year": 1532,
+     "mode": "known"
+    },
+    "caution": "Garcilaso wrote decades after the conquest, from memory and family tradition; colonial bias applies."
+   },
+   {
+    "title": "Runners on the roads",
+    "text": "He also describes the chasqui, relay runners posted along the royal roads, carrying messages between Cusco and the provinces.",
+    "claimIds": [
+     "inca-inca-chasqui-relay-system-reliable-1532"
+    ],
+    "state": {
+     "perspectiveId": "inca",
+     "year": 1532,
+     "mode": "known"
+    },
+    "caution": "His claim about how fast fire signals travelled is implausible and is recorded as uncertain."
+   }
+  ]
+ },
+ {
+  "id": "envoy-and-pilgrim-at-bactria",
+  "title": "An envoy and a pilgrim at Balkh",
+  "summary": "Zhang Qian (c. 128 BCE) and Xuanzang (630 CE) each report Bactria in their own words, about 750 years apart.",
+  "steps": [
+   {
+    "title": "The envoy, c. 128 BCE",
+    "text": "Zhang Qian says he reached Daxia (Bactria) after leaving the Yuezhi, and reports what he saw and was told there. The account was written down later, in Sima Qian's Shiji.",
+    "claimIds": [
+     "zhang-qian-bactra-visited--128"
+    ],
+    "state": {
+     "perspectiveId": "zhang-qian",
+     "year": -128,
+     "mode": "known",
+     "featureId": "bactra"
+    },
+    "caution": "Retrospective: the source was composed decades after the journey."
+   },
+   {
+    "title": "The pilgrim, 630 CE",
+    "text": "Xuanzang's record describes Balkh (Po-ho) with its monasteries. Beal's translation gives the description; presence is inferred from the route.",
+    "claimIds": [
+     "xuanzang-bactra-visited-630"
+    ],
+    "state": {
+     "perspectiveId": "xuanzang",
+     "year": 630,
+     "mode": "known",
+     "featureId": "bactra"
+    },
+    "caution": "Beal's note, not the main text, supplies the evidence of presence."
+   }
+  ]
  }
 ]

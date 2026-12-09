@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Perspective, PerspectiveType } from '../lib/types'
 import { formatYear } from '../lib/years'
 import { perspectiveExistsAt } from '../lib/resolve'
@@ -14,10 +15,15 @@ interface Props {
 }
 export default function PerspectivePanel(p: Props) {
   const sel = p.atlas.perspectives.find((x) => x.id === p.selected)
+  const [q, setQ] = useState('')
+  const match = (x: Perspective) => !q.trim() || `${x.name} ${x.shortName} ${x.description}`.toLowerCase().includes(q.trim().toLowerCase())
+  const any = p.atlas.perspectives.some(match)
   return (
     <nav className="persp" aria-label={p.label ?? p.t('perspectives')}>
+      <input className="persp-filter" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={p.t('filterPerspectives')} aria-label={p.t('filterPerspectives')} />
+      {!any && <p className="note">{p.t('noPerspectiveMatch')}</p>}
       {GROUPS.map((g) => {
-        const items = p.atlas.perspectives.filter((x) => x.type === g.type)
+        const items = p.atlas.perspectives.filter((x) => x.type === g.type && match(x)).sort((a, b) => a.existsFrom - b.existsFrom)
         if (!items.length) return null
         return (
           <div key={g.type} className="persp-group">

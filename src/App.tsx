@@ -7,8 +7,10 @@ import Legend from './components/Legend'
 import SearchBox from './components/SearchBox'
 import Gallery from './components/Gallery'
 import About from './components/About'
+import CoveragePanel from './components/CoveragePanel'
+import CompareSummary from './components/CompareSummary'
 import { loadAll, type Loaded } from './lib/data'
-import { buildIndex, changeYears, resolveKnowledge } from './lib/resolve'
+import { buildIndex, changeYears, compareResolutions, resolveKnowledge } from './lib/resolve'
 import { styleCompare, styleResolution, labelFor } from './lib/styles'
 import { DEFAULT_STATE, decodeState, encodeState, type AppState, type Mode } from './lib/urlstate'
 import type { Theme } from './lib/palette'
@@ -32,7 +34,8 @@ export default function App() {
   const [sheet, setSheet] = useState<'none' | 'persp' | 'info'>('none')
   const [sidebar, setSidebar] = useState(true)
   const [legendOpen, setLegendOpen] = useState(() => matchMedia('(min-width: 900px)').matches)
-  const [gallery, setGallery] = useState(false), [about, setAbout] = useState(false)
+  const [gallery, setGallery] = useState(false), [about, setAbout] = useState(false), [coverage, setCoverage] = useState(false)
+  const [fog, setFog] = useState(false), [globe, setGlobe] = useState(false)
   const [playing, setPlaying] = useState(false), [speed, setSpeed] = useState(50)
   const [txSel, setTxSel] = useState<string | null>(null)
   const [view, setView] = useState<MapViewState | undefined>()
@@ -54,6 +57,8 @@ export default function App() {
   const resA = useMemo(() => (index ? resolveKnowledge(index, s.perspectiveId, s.year, opts) : null), [index, s.perspectiveId, s.year, opts])
   const resB = useMemo(() => (index && s.mode === 'compare' ? resolveKnowledge(index, s.compareB, yearB, opts) : null), [index, s.mode, s.compareB, yearB, opts])
   const names = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f.modernName])), [data])
+  const featureMap = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f])), [data])
+  const cmp = useMemo(() => (resA && resB ? compareResolutions(resA, resB) : null), [resA, resB])
   const perspective = data?.atlas.perspectives.find((p) => p.id === s.perspectiveId)
   const tlRef = useRef<HTMLDivElement>(null)
   useEffect(() => { const el = tlRef.current; if (!el) return; const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--tl-h', el.offsetHeight + 'px')); ro.observe(el); return () => ro.disconnect() })
@@ -135,11 +140,11 @@ export default function App() {
   const compare = s.mode === 'compare'
   const overlay = compare && s.layout === 'overlay' && resB
   let stylesA = EMPTY, stylesB = EMPTY, labelsA = new Map<string, string>(), labelsB = new Map<string, string>()
-  if (s.mode === 'known' || s.mode === 'recon' || s.mode === 'transmission') { stylesA = styleResolution(resA, theme); labelsA = labelFor(resA, names) }
+  if (s.mode === 'known' || s.mode === 'recon' || s.mode === 'transmission') { stylesA = styleResolution(resA, theme, featureMap); labelsA = labelFor(resA, names) }
   if (s.mode === 'recon' || s.mode === 'transmission') stylesA = fade(stylesA, s.mode === 'recon' ? 0.55 : 0.4)
   if (compare && resB) {
     if (overlay) { const c = styleCompare(resA, resB, theme); stylesA = c.styles; labelsA = new Map([...c.styles.keys()].map((id) => [id, resA.features.get(id) ? labelFor(resA, names).get(id)! : labelFor(resB, names).get(id)!])) }
-    else { stylesA = styleResolution(resA, theme); labelsA = labelFor(resA, names); stylesB = styleResolution(resB, theme); labelsB = labelFor(resB, names) }
+    else { stylesA = styleResolution(resA, theme, featureMap); labelsA = labelFor(resA, names); stylesB = styleResolution(resB, theme, featureMap); labelsB = labelFor(resB, names) }
   }
   const memberIds = perspective.type === 'aggregate' ? perspective.members! : [perspective.id]
   const hist = s.mode === 'recon' ? atlas.historicalGeometry.filter((h) => memberIds.includes(h.perspectiveId) && s.year >= h.validFrom && s.year <= h.validTo) : []
@@ -147,7 +152,7 @@ export default function App() {
   const onSelect = (id: string | null) => { setTxSel(null); patch({ featureId: id }); if (id) setSheet('info') }
   const onSelectTx = (id: string) => { setTxSel(id); setSheet('info') }
   const changeMode = (m: Mode) => { setPlaying(false); setTxSel(null); patch({ mode: m }); setFit((n) => n + 1) }
-  const mapProps = { data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist, tx, view, onView: setView, fitToken: fit }
+  const mapProps = { fog, globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist, tx, view, onView: setView, fitToken: fit }
   const modeHint = t(MODES.find((m) => m.id === s.mode)!.hint)
   const jumpYear = (() => { const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return s.year < perspective.existsFrom ? cy[0] ?? perspective.existsFrom : cy[cy.length - 1] ?? perspective.existsTo })()
   const share = async () => { try { await navigator.clipboard.writeText(location.href); setToast(t('copied')) } catch { setToast(location.href) } }
@@ -165,6 +170,7 @@ export default function App() {
         <SearchBox t={t} atlas={atlas} perspectiveId={s.perspectiveId} onPick={(id) => { patch({ featureId: id }); setSheet('info') }} />
         <div className="actions">
           <button onClick={() => setGallery(true)}>{t('gallery')}</button>
+          <button onClick={() => setCoverage(true)} data-testid="open-coverage">{t('coveragePanel')}</button>
           <button className="icon-btn" onClick={share} aria-label={t('share')} title={t('share')}>🔗</button>
           <button className="icon-btn" onClick={() => setAbout(true)} aria-label={t('about')} title={t('about')}>ⓘ</button>
           <select aria-label={t('language')} value={lang} onChange={(e) => setLang(e.target.value as Lang)}>{LANGS.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}</select>
@@ -212,8 +218,11 @@ export default function App() {
               </div>
             )}
           </div>
+          {compare && cmp && <CompareSummary t={t} entries={cmp} names={names} />}
           <div className="map-tools">
             <button onClick={() => setFit((n) => n + 1)}>{t('fitKnown')}</button>
+            <button aria-pressed={fog} onClick={() => setFog((v) => !v)} title={t('fogHint')} data-testid="toggle-fog">{t('fog')}</button>
+            <button aria-pressed={globe} onClick={() => setGlobe((v) => !v)} title={t('globeHint')} data-testid="toggle-globe">{t('globe')}</button>
           </div>
           <Legend t={t} theme={theme} mode={s.mode} open={legendOpen} onToggle={() => setLegendOpen((v) => !v)} layout={s.layout} />
           {s.mode === 'recon' && (
@@ -240,6 +249,7 @@ export default function App() {
           onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} />
       </div>
       {gallery && <Gallery t={t} atlas={atlas} perspectiveId={s.perspectiveId} onClose={() => setGallery(false)} />}
+      {coverage && <CoveragePanel t={t} atlas={atlas} onClose={() => setCoverage(false)} />}
       {about && <About t={t} atlas={atlas} onClose={() => setAbout(false)} />}
     </div>
   )

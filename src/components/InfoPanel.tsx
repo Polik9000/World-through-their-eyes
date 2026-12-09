@@ -1,4 +1,5 @@
 import type { Atlas, Citation, Claim, Feature } from '../lib/types'
+import { isApproximate } from '../lib/styles'
 import { CLASS_ORDER, claimState, claimStart, coverageStats, type Index, type Resolution } from '../lib/resolve'
 import { PALETTE, type Theme } from '../lib/palette'
 import { formatYear } from '../lib/years'
@@ -7,8 +8,46 @@ import type { KnowledgeClass } from '../lib/types'
 
 const clsOf = (k: Claim['knowledgeType']): KnowledgeClass => (k === 'indirect_report' ? 'indirect' : k)
 
-function Badge({ cls, theme, t, possible }: { cls: KnowledgeClass; theme: Theme; t: T; possible?: boolean }) {
-  return <span className="badge cls" style={{ ['--c' as string]: PALETTE[theme][cls] }}><i aria-hidden />{t(`cls_${cls}` as Key)}{possible ? ' · ' + t('cls_possible') : ''}</span>
+function Badge({ cls, theme, t, possible, status }: { cls: KnowledgeClass; theme: Theme; t: T; possible?: boolean; status?: string }) {
+  const extra = status === 'inferred' ? t('st_inferred') : status === 'lapsed' ? t('st_lapsed') : possible || status === 'possible' ? t('cls_possible') : ''
+  return <span className="badge cls" style={{ ['--c' as string]: PALETTE[theme][cls] }}><i aria-hidden />{t(`cls_${cls}` as Key)}{extra ? ' · ' + extra : ''}</span>
+}
+
+const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''))
+
+/** Claim-level verification: a badge always visible, details on demand. AI checks are labelled as such. */
+function Verification({ c, t }: { c: Claim; t: T }) {
+  const v = c.verification
+  return (
+    <div className="verif" data-ver={v.level}>
+      <span className={`badge cver ${v.level}`} title={t('cverHint')}>{t(`cver_${v.level}` as Key)}</span>
+      {v.level !== 'unreviewed' && (
+        <details>
+          <summary>{t('verDetails')}</summary>
+          <dl>
+            {v.checkedBy && <><dt>{t('verBy')}</dt><dd>{v.checkedBy.replace(/_/g, ' ')}{v.reviewer ? ` (${v.reviewer})` : ''}{v.checkedOn ? ` · ${v.checkedOn}` : ''}</dd></>}
+            {v.edition && <><dt>{t('verEdition')}</dt><dd>{v.url ? <a href={v.url} target="_blank" rel="noreferrer">{v.edition}</a> : v.edition}</dd></>}
+            {v.passageNote && <><dt>{t('verPassage')}</dt><dd>{v.passageNote}</dd></>}
+            {v.checks && <><dt>Checks</dt><dd className="checks">{Object.entries(v.checks).map(([k, r]) => <span key={k} className={`badge chk ${r}`}>{t(`chk_${k}` as Key)}: {t(`chk_${r}` as Key)}</span>)}</dd></>}
+            {v.uncertainty && <><dt>{t('verUncertainty')}</dt><dd>{v.uncertainty}</dd></>}
+            {!!v.competingInterpretations?.length && <><dt>{t('verCompeting')}</dt><dd><ul>{v.competingInterpretations.map((x, i) => <li key={i}>{x}</li>)}</ul></dd></>}
+            {!!v.corrections?.length && <><dt>{t('verCorrections')}</dt><dd><ul>{v.corrections.map((x, i) => <li key={i}>{x}</li>)}</ul></dd></>}
+          </dl>
+        </details>
+      )}
+    </div>
+  )
+}
+
+function ClaimNotes({ c, year, t, state }: { c: Claim; year: number; t: T; state: string }) {
+  const cont = state === 'active' && c.persistence === 'assumed_continuous' && year > (c.lastAttestedYear ?? c.evidenceYear) ? (c.lastAttestedYear ?? c.evidenceYear) : null
+  return (
+    <>
+      {c.retrospective && <p className="note">{fill(t('retrospectiveNote'), { year: formatYear(c.evidenceYear) })}</p>}
+      {cont != null && <p className="note">{fill(t('continuityNote'), { year: formatYear(cont) })}</p>}
+      {c.subgroup && <p className="note"><strong>{t('subgroup')}:</strong> {c.subgroup}</p>}
+    </>
+  )
 }
 
 function SourceRef({ atlas, c, t }: { atlas: Atlas; c: Citation; t: T }) {
@@ -18,6 +57,7 @@ function SourceRef({ atlas, c, t }: { atlas: Atlas; c: Citation; t: T }) {
     <li className="src">
       <span className="src-main">{s.author}, <cite>{s.title}</cite> — {c.locator}</span>
       <span className={`badge ver ${s.verification}`}>{t(`ver_${s.verification}` as Key)}</span>
+      {s.access?.accessible && <small>{s.access.accessible.replace(/_/g, ' ')}{s.access.license ? ` · ${s.access.license}` : ''}</small>}
       {s.suggestedEdition && <small>Edition to consult: {s.suggestedEdition}</small>}
       {s.note && <small>{s.note}</small>}
       {s.url && <small><a href={s.url} target="_blank" rel="noreferrer">{s.url.replace(/^https?:\/\//, '')}</a></small>}
@@ -77,7 +117,7 @@ export default function InfoPanel(p: Props) {
         {f ? (
           <section>
             <p>
-              <Badge cls={f.cls} theme={p.theme} t={t} possible={f.status === 'possible'} />{' '}
+              <Badge cls={f.cls} theme={p.theme} t={t} status={f.status} />{' '}
               <span className="badge">{t(`basis_${f.primary.claim.evidenceBasis}` as Key)}</span>{' '}
               <span className={`badge conf ${f.primary.claim.confidence}`}>{t(`conf_${f.primary.claim.confidence}` as Key)}</span>{' '}
               <span className="badge">{t(`cov_${f.primary.claim.coverage}` as Key)}</span>
@@ -89,7 +129,11 @@ export default function InfoPanel(p: Props) {
             <p>{f.primary.claim.description}</p>
             {f.primary.claim.howKnown && <p><strong>{t('howKnown')}:</strong> {f.primary.claim.howKnown}</p>}
             {f.primary.claim.interpretationNotes && <p className="note"><strong>{t('notes')}:</strong> {f.primary.claim.interpretationNotes}</p>}
-            {f.multiple && <p className="note warn">{t('multipleClaims')}</p>}
+            <ClaimNotes c={f.primary.claim} year={p.year} t={t} state={f.status === 'documented' ? 'active' : f.status} />
+            <p className="chips"><span className="badge">{t(`attr_${f.primary.attribution}` as Key)}</span>{f.dimensions.length > 0 && <><span className="lbl">{t('dimensions')}:</span> {f.dimensions.map((d) => <span key={d} className="badge dim">{t(`dim_${d}` as Key)}</span>)}</>}</p>
+            <Verification c={f.primary.claim} t={t} />
+            {f.conflict && <p className="note warn" data-testid="conflict-note">{t('conflictNote')}</p>}
+            {f.multiple && !f.conflict && <p className="note warn">{t('multipleClaims')}</p>}
           </section>
         ) : (
           <section className="noev">
@@ -111,7 +155,7 @@ export default function InfoPanel(p: Props) {
                     <header>
                       <button className="yr" onClick={() => p.onYear(claimStart(c))} title="Go to this year">{formatYear(claimStart(c))}</button>
                       <Badge cls={clsOf(c.knowledgeType)} theme={p.theme} t={t} />
-                      <span className="state">{st === 'active' ? 'in effect now' : st === 'possible' ? 'possible, undocumented' : st === 'ended' ? `ended ${formatYear(c.validUntilYear!)}` : 'later'}</span>
+                      <span className="state">{st === 'active' ? 'in effect now' : st === 'possible' ? 'possible, undocumented' : st === 'inferred' ? t('stateInferred') : st === 'lapsed' ? t('stateLapsed') : st === 'ended' ? `ended ${formatYear(c.validUntilYear!)}${c.endKind ? ' (' + c.endKind.replace(/_/g, ' ') + ')' : ''}` : 'later'}</span>
                     </header>
                     <p>{c.historicalName ? <strong>{c.historicalName}. </strong> : null}{c.description}</p>
                     <p className="chips">
@@ -121,6 +165,8 @@ export default function InfoPanel(p: Props) {
                       {c.supersedes.length > 0 && <span className="badge">revises earlier belief</span>}
                       {per.type === 'aggregate' && <span className="badge">{atlas.perspectives.find((x) => x.id === c.perspectiveId)?.shortName}</span>}
                     </p>
+                    <ClaimNotes c={c} year={p.year} t={t} state={st} />
+                    <Verification c={c} t={t} />
                     <ul className="srcs">{c.citations.map((ct, i) => <SourceRef key={i} atlas={atlas} c={ct} t={t} />)}</ul>
                   </li>
                 )
@@ -148,7 +194,10 @@ export default function InfoPanel(p: Props) {
         {maps.length > 0 && <section><h3>{t('relatedMaps')}</h3><p><button className="linkish" onClick={p.onGallery}>{maps.map((m) => m.title).slice(0, 3).join(' · ')} →</button></p></section>}
         <section className="ref">
           <h3>{t('referenceShape')}</h3>
-          <p className="note">{t('referenceShapeNote')}{feature.geometryNotes ? ' ' + feature.geometryNotes : ''}</p>
+          {feature.geometryQuality && <p><span className={`badge gq ${feature.geometryQuality}${isApproximate(feature) ? ' approx' : ''}`} data-gq={feature.geometryQuality}>{t(`gq_${feature.geometryQuality}` as Key)}</span></p>}
+          <p className="note">{feature.geometryQuality ? t(`gqHint_${feature.geometryQuality}` as Key) : t('referenceShapeNote')}{feature.geometryNotes ? ' ' + feature.geometryNotes : ''}</p>
+          {feature.disputed && <p className="note warn">{t('disputedLocation')}</p>}
+          {feature.geometrySource && <p className="note"><strong>Source:</strong> {feature.geometrySource}. {feature.geometryMethod}</p>}
           {feature.pleiadesId && <p className="note"><a href={`https://pleiades.stoa.org/places/${feature.pleiadesId}`} target="_blank" rel="noreferrer">Pleiades record {feature.pleiadesId}</a> (CC BY 3.0)</p>}
         </section>
       </div>

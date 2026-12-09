@@ -58,4 +58,4 @@ Years are signed integers (`-44` = 44 BCE); there is no year 0.
 
 ## Licences
 
-Code: choose and add a licence before publishing (none set yet). Reference geometry: Natural Earth, public domain. Place coordinates: Pleiades, CC BY 3.0 (attributed in the map). Gallery images: Wikimedia Commons, reported public domain — licence names were read from the Commons API and should be confirmed on each file page before redistribution.
+Code: MIT (see `LICENSE`). The dataset under `data/` is covered by the same licence unless you decide on a separate data licence (e.g. CC BY 4.0) — not yet decided. Reference geometry: Natural Earth, public domain. Place coordinates: Pleiades, CC BY 3.0 (attributed in the map). Gallery images: Wikimedia Commons, reported public domain — licence names were read from the Commons API and should be confirmed on each file page before redistribution.

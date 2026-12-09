@@ -3,7 +3,7 @@
 **Next (data trust)**
 - Review every source against the cited edition and raise `verification` to `locator_checked` or `expert_reviewed`; record reviewer and date.
 - Re-verify each Commons image licence on its file page.
-- Add a repository licence.
+- Decide whether the dataset needs its own licence (code is MIT).
 
 **Next (coverage)**
 - More perspectives: Maya/Mesoamerica, Polynesian navigators, Inca, medieval India, Song China, Mongol Empire, Mali/West Africa, Indigenous Americas pre-contact.

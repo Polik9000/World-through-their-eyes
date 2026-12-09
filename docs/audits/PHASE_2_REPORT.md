@@ -16,7 +16,7 @@ Figures were taken from the build on 2026-12-09. "Tested" means covered by an au
 | Czech | partial | complete (test-enforced) |
 | JS | 1 chunk, ~1.3 MB | app 237 kB + MapLibre 1,056 kB (gzip 76 + 286 kB) |
 
-Features by geometry quality: 23 points, 3 coastlines, 3 approximate regions, 31 modern reference outlines, 15 schematic circles, 4 unlocated (the rest of the 79 are not graded, unlocated/mythical).
+Features by geometry quality: 23 points, 3 coastlines, 3 approximate regions, 31 modern reference outlines, 15 schematic circles, 4 with no geometry grade (unlocated or mythical places). Total 79.
 
 ## Implemented and tested
 - Claim-level verification model, validator rules, UI badges, AI-never-expert rule (unit + e2e).

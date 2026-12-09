@@ -1399,5 +1399,41 @@
   "geometryQuality": "approximate_region",
   "geometrySource": "Project-drawn: northern frontier along the Great Wall zone, coast from Liaodong to Guangxi, western edge near the Gansu corridor and eastern Tibetan plateau margin",
   "geometryMethod": "Hand-drawn by the project from modern coastline positions; vertices are approximate (error of tens of km) and the outline is NOT a historical boundary or a measured extent. It stands for the commandery zone of the Western/Eastern Han in outline only; frontier protectorates (Tarim Basin, Korea, Vietnam) and the actual boundaries at any given year are not represented."
+ },
+ {
+  "id": "tyre",
+  "modernName": "Tyre (Lebanon)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     35.195,
+     33.27
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Modern town position (approximate); Perseus place annotation for Tyre in the Godley edition gives 35.183, 33.266",
+  "geometryMethod": "Single point at the modern city; the ancient island city lay immediately offshore."
+ },
+ {
+  "id": "elephantine",
+  "modernName": "Elephantine (Aswan, Egypt)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     32.887,
+     24.087
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Modern position of Elephantine island, Aswan (approximate)",
+  "geometryMethod": "Single point at the island."
  }
 ]

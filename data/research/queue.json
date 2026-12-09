@@ -3,8 +3,8 @@
  "schema": "research-queue/1",
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
-  "total": 255,
-  "queued": 233,
+  "total": 264,
+  "queued": 232,
   "readableViaAutomatedRoute": 4
  },
  "sourcesByQueuedClaims": {
@@ -39,14 +39,13 @@
   "casson-1989": 3,
   "catalan-atlas": 3,
   "seneca-nq": 2,
-  "cunliffe-2001": 2,
   "hulsewe-loewe": 2,
   "almagest": 2,
   "hill-2009": 2,
   "sagas-vinland": 2,
+  "cunliffe-2001": 2,
   "carpine": 2,
   "bede": 2,
-  "cortes": 2,
   "cass-dio": 2,
   "ibn-hawqal": 2,
   "megasthenes": 2,
@@ -54,16 +53,15 @@
   "pliny-nh": 2,
   "jacopo-angeli": 1,
   "hoc3": 1,
-  "virgil-georgics": 1,
   "columbus-cuba-oath": 1,
   "hereford": 1,
   "hoc1": 1,
   "otto-freising": 1,
+  "virgil-georgics": 1,
   "landnamabok": 1,
   "jones-1986": 1,
   "ibn-fadlan": 1,
   "cadamosto": 1,
-  "caminha": 1,
   "wood-1995": 1,
   "haw-2006": 1,
   "alvares": 1,
@@ -75,11 +73,13 @@
   "dyer-2002": 1,
   "hdt": 1,
   "khwarizmi": 1,
-  "hoc2-2": 1,
   "cabot-records": 1,
   "dicuil": 1,
+  "caminha": 1,
+  "cortes": 1,
   "kuitems-2022": 1,
   "ingstad-2001": 1,
+  "hoc2-2": 1,
   "tacitus-germania": 1
  },
  "items": [
@@ -341,32 +341,6 @@
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "rome-thule-legendary-virgil",
-   "perspectiveId": "rome",
-   "featureId": "thule",
-   "knowledgeType": "legendary",
-   "currentLevel": "unreviewed",
-   "priority": 53,
-   "readable_now": true,
-   "reasons": [
-    "interpretive classification (legendary) needs a close reading",
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "virgil-georgics",
-     "locator": "1.30 ('ultima Thule')",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "match": {},
-     "route": "perseus_tei",
-     "urn": "urn:cts:latinLit:phi0690.phi002.perseus-lat2",
-     "automatable": true
     }
    ]
   },
@@ -663,41 +637,6 @@
    ]
   },
   {
-   "claimId": "greek-thule-mentioned--325",
-   "perspectiveId": "greek",
-   "featureId": "thule",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "drawn as a schematic circle",
-    "marked disputed: competing interpretations must be recorded"
-   ],
-   "citations": [
-    {
-     "sourceId": "strabo",
-     "locator": "2.4.1–2; 1.4.2–5 (Polybius and Strabo on Thule)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "cunliffe-2001",
-     "locator": "Chapters on Thule",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "han-china-penglai-legendary--110",
    "perspectiveId": "han-china",
    "featureId": "penglai",
@@ -969,28 +908,27 @@
    ]
   },
   {
-   "claimId": "al-idrisi-anatolia-visited-1115",
-   "perspectiveId": "al-idrisi",
-   "featureId": "anatolia",
-   "knowledgeType": "visited",
+   "claimId": "rome-thule-legendary-virgil",
+   "perspectiveId": "rome",
+   "featureId": "thule",
+   "knowledgeType": "legendary",
    "currentLevel": "unreviewed",
-   "priority": 42,
-   "readable_now": false,
+   "priority": 43,
+   "readable_now": true,
    "reasons": [
-    "drawn with a modern country outline",
-    "marked disputed: competing interpretations must be recorded",
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
+    "interpretive classification (legendary) needs a close reading",
+    "marked secure, so an error would be consequential"
    ],
    "citations": [
     {
-     "sourceId": "ahmad-1992",
-     "locator": "Biography and travels",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
+     "sourceId": "virgil-georgics",
+     "locator": "1.30 ('ultima Thule')",
+     "sourceKind": "primary_text",
+     "sourceVerification": "source_located",
+     "match": {},
+     "route": "perseus_tei",
+     "urn": "urn:cts:latinLit:phi0690.phi002.perseus-lat2",
+     "automatable": true
     }
    ]
   },
@@ -1212,93 +1150,6 @@
    ]
   },
   {
-   "claimId": "columbus-paria-visited",
-   "perspectiveId": "columbus",
-   "featureId": "venezuela-paria",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Letter on the third voyage (1498)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-veragua-visited",
-   "perspectiveId": "columbus",
-   "featureId": "central-america-coast",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Lettera rarissima (1503)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-anatolia-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "anatolia",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "Books 2–7 (regional coordinate tables)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "berggren-jones-2000",
-     "locator": "Chapters on Ptolemy's sources",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "ptolemy-arabia-reliable-150",
    "perspectiveId": "ptolemy",
    "featureId": "arabia",
@@ -1364,32 +1215,6 @@
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-cattigara-mentioned-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "cattigara",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "marked disputed: competing interpretations must be recorded",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "7.3 (Kattigara)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
      "automatable": false
     }
    ]
@@ -2088,6 +1913,65 @@
     {
      "sourceId": "cunliffe-2001",
      "locator": "Chapters on Pytheas's Britain",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "greek-thule-mentioned--325",
+   "perspectiveId": "greek",
+   "featureId": "thule",
+   "knowledgeType": "mentioned",
+   "currentLevel": "unreviewed",
+   "priority": 33,
+   "readable_now": false,
+   "reasons": [
+    "retrospective testimony: date and holder need checking",
+    "marked disputed: competing interpretations must be recorded"
+   ],
+   "citations": [
+    {
+     "sourceId": "strabo",
+     "locator": "2.4.1–2; 1.4.2–5 (Polybius and Strabo on Thule)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    },
+    {
+     "sourceId": "cunliffe-2001",
+     "locator": "Chapters on Thule",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "al-idrisi-anatolia-visited-1115",
+   "perspectiveId": "al-idrisi",
+   "featureId": "anatolia",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 32,
+   "readable_now": false,
+   "reasons": [
+    "marked disputed: competing interpretations must be recorded",
+    "cites only secondary scholarship",
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "ahmad-1992",
+     "locator": "Biography and travels",
      "sourceKind": "secondary_academic",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
@@ -2889,31 +2773,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-brazil-visited-1500",
-   "perspectiveId": "latin-europe",
-   "featureId": "brazil",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "caminha",
-     "locator": "Letter to King Manuel",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-britain-visited-731",
    "perspectiveId": "latin-europe",
    "featureId": "britain",
@@ -2929,31 +2788,6 @@
     {
      "sourceId": "bede",
      "locator": "Book 1, ch. 1 (geography of Britain and Ireland)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-central-america-coast-visited-1502",
-   "perspectiveId": "latin-europe",
-   "featureId": "central-america-coast",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Lettera rarissima (1503)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -3032,31 +2866,6 @@
     {
      "sourceId": "columbus-diario",
      "locator": "12 Oct – Dec 1492",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-east-africa-coast-visited-1498",
-   "perspectiveId": "latin-europe",
-   "featureId": "east-africa-coast",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "diaz-da-gama",
-     "locator": "Roteiro (Mozambique, Mombasa, Malindi)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -3400,31 +3209,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-mexico-visited-1519",
-   "perspectiveId": "latin-europe",
-   "featureId": "mexico",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "cortes",
-     "locator": "Second letter",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-mongolia-visited-1246",
    "perspectiveId": "latin-europe",
    "featureId": "mongolia",
@@ -3500,31 +3284,6 @@
     {
      "sourceId": "diaz-da-gama",
      "locator": "Dias's voyage past the Cape (1487–88), reported by João de Barros",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-venezuela-paria-visited-1498",
-   "perspectiveId": "latin-europe",
-   "featureId": "venezuela-paria",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Third voyage letter (1498)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -3821,56 +3580,6 @@
     {
      "sourceId": "ptolemy-geo",
      "locator": "1.11–12 (Marinus's report of Maës Titianus's traders and the Stone Tower); 6.16 (Serica); 7.3 (Sinae)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-thule-mentioned-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "thule",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "1.7 (the parallel of Thule)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "rome-anatolia-visited-20",
-   "perspectiveId": "rome",
-   "featureId": "anatolia",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "strabo",
-     "locator": "Books 12–14 (Asia Minor)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -4252,6 +3961,56 @@
    ]
   },
   {
+   "claimId": "columbus-paria-visited",
+   "perspectiveId": "columbus",
+   "featureId": "venezuela-paria",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 26,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential",
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "columbus-writings",
+     "locator": "Letter on the third voyage (1498)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "gutenberg_or_archive",
+     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "columbus-veragua-visited",
+   "perspectiveId": "columbus",
+   "featureId": "central-america-coast",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 26,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential",
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "columbus-writings",
+     "locator": "Lettera rarissima (1503)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "gutenberg_or_archive",
+     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
+     "automatable": false
+    }
+   ]
+  },
+  {
    "claimId": "medieval-peasants-britain-visited-1250",
    "perspectiveId": "medieval-peasants",
    "featureId": "britain",
@@ -4300,6 +4059,40 @@
    ]
   },
   {
+   "claimId": "ptolemy-anatolia-reliable-150",
+   "perspectiveId": "ptolemy",
+   "featureId": "anatolia",
+   "knowledgeType": "reliable",
+   "currentLevel": "unreviewed",
+   "priority": 26,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential",
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "ptolemy-geo",
+     "locator": "Books 2–7 (regional coordinate tables)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    },
+    {
+     "sourceId": "berggren-jones-2000",
+     "locator": "Chapters on Ptolemy's sources",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
    "claimId": "ptolemy-canary-islands-reliable-150",
    "perspectiveId": "ptolemy",
    "featureId": "canary-islands",
@@ -4315,6 +4108,31 @@
     {
      "sourceId": "ptolemy-geo",
      "locator": "1.12; 4.6 (the Fortunate Islands and the prime meridian)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "ptolemy-cattigara-mentioned-150",
+   "perspectiveId": "ptolemy",
+   "featureId": "cattigara",
+   "knowledgeType": "mentioned",
+   "currentLevel": "unreviewed",
+   "priority": 26,
+   "readable_now": false,
+   "reasons": [
+    "marked disputed: competing interpretations must be recorded",
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "ptolemy-geo",
+     "locator": "7.3 (Kattigara)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -4528,52 +4346,6 @@
    ]
   },
   {
-   "claimId": "abbasid-anatolia-reliable-885",
-   "perspectiveId": "abbasid",
-   "featureId": "anatolia",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Chapters on the Byzantine frontier and 'Rum'",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-east-africa-coast-visited-947",
-   "perspectiveId": "abbasid",
-   "featureId": "east-africa-coast",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "masudi",
-     "locator": "Muruj al-dhahab (the Zanj coast)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "abbasid-golden-chersonese-visited-851",
    "perspectiveId": "abbasid",
    "featureId": "golden-chersonese",
@@ -4718,39 +4490,6 @@
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "han-china-china-visited-80",
-   "perspectiveId": "han-china",
-   "featureId": "china",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "hanshu",
-     "locator": "Ch. 28 (geographical treatise, Dili zhi)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "ctext",
-     "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
-     "automatable": false
-    },
-    {
-     "sourceId": "hoc2-2",
-     "locator": "Chapter on Han-era maps (e.g. the Mawangdui finds)",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -5049,30 +4788,6 @@
    ]
   },
   {
-   "claimId": "rome-east-africa-coast-visited-60",
-   "perspectiveId": "rome",
-   "featureId": "east-africa-coast",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "periplus",
-     "locator": "15–18 (coast of Azania as far as Rhapta)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "rome-ethiopia-visited-60",
    "perspectiveId": "rome",
    "featureId": "ethiopia",
@@ -5116,29 +4831,6 @@
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "rome-thule-indirect_report-84",
-   "perspectiveId": "rome",
-   "featureId": "thule",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle"
-   ],
-   "citations": [
-    {
-     "sourceId": "tacitus-agricola",
-     "locator": "10 ('Thule was sighted')",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -5448,6 +5140,30 @@
    ]
   },
   {
+   "claimId": "latin-europe-brazil-visited-1500",
+   "perspectiveId": "latin-europe",
+   "featureId": "cabral-landfall",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 18,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential"
+   ],
+   "citations": [
+    {
+     "sourceId": "caminha",
+     "locator": "Letter to King Manuel",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "gutenberg_or_archive",
+     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
+     "automatable": false
+    }
+   ]
+  },
+  {
    "claimId": "latin-europe-cape-of-good-hope-visited-1488",
    "perspectiveId": "latin-europe",
    "featureId": "cape-of-good-hope",
@@ -5462,6 +5178,54 @@
     {
      "sourceId": "diaz-da-gama",
      "locator": "Dias's voyage",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "gutenberg_or_archive",
+     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "latin-europe-central-america-coast-visited-1502",
+   "perspectiveId": "latin-europe",
+   "featureId": "central-america-coast",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 18,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential"
+   ],
+   "citations": [
+    {
+     "sourceId": "columbus-writings",
+     "locator": "Lettera rarissima (1503)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "gutenberg_or_archive",
+     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "latin-europe-east-africa-coast-visited-1498",
+   "perspectiveId": "latin-europe",
+   "featureId": "swahili-coast-portuguese-1498",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 18,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential"
+   ],
+   "citations": [
+    {
+     "sourceId": "diaz-da-gama",
+     "locator": "Roteiro (Mozambique, Mombasa, Malindi)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -5534,6 +5298,30 @@
     {
      "sourceId": "cortes",
      "locator": "Second letter",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "gutenberg_or_archive",
+     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "latin-europe-venezuela-paria-visited-1498",
+   "perspectiveId": "latin-europe",
+   "featureId": "venezuela-paria",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 18,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential"
+   ],
+   "citations": [
+    {
+     "sourceId": "columbus-writings",
+     "locator": "Third voyage letter (1498)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -5662,6 +5450,54 @@
     {
      "sourceId": "ptolemy-geo",
      "locator": "1.9; 4.8 (Rhapta and Azania)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "ptolemy-thule-mentioned-150",
+   "perspectiveId": "ptolemy",
+   "featureId": "thule",
+   "knowledgeType": "mentioned",
+   "currentLevel": "unreviewed",
+   "priority": 18,
+   "readable_now": false,
+   "reasons": [
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "ptolemy-geo",
+     "locator": "1.7 (the parallel of Thule)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "rome-anatolia-visited-20",
+   "perspectiveId": "rome",
+   "featureId": "anatolia",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 18,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential"
+   ],
+   "citations": [
+    {
+     "sourceId": "strabo",
+     "locator": "Books 12–14 (Asia Minor)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -5831,6 +5667,48 @@
    ]
   },
   {
+   "claimId": "abbasid-anatolia-reliable-885",
+   "perspectiveId": "abbasid",
+   "featureId": "anatolia",
+   "knowledgeType": "reliable",
+   "currentLevel": "unreviewed",
+   "priority": 10,
+   "readable_now": false,
+   "reasons": [],
+   "citations": [
+    {
+     "sourceId": "ibn-khurradadhbih",
+     "locator": "Chapters on the Byzantine frontier and 'Rum'",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "abbasid-east-africa-coast-visited-947",
+   "perspectiveId": "abbasid",
+   "featureId": "east-africa-coast",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 10,
+   "readable_now": false,
+   "reasons": [],
+   "citations": [
+    {
+     "sourceId": "masudi",
+     "locator": "Muruj al-dhahab (the Zanj coast)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
    "claimId": "abbasid-gaul-indirect_report-947",
    "perspectiveId": "abbasid",
    "featureId": "gaul",
@@ -5932,6 +5810,37 @@
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "han-china-china-visited-80",
+   "perspectiveId": "han-china",
+   "featureId": "han-core",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 10,
+   "readable_now": false,
+   "reasons": [],
+   "citations": [
+    {
+     "sourceId": "hanshu",
+     "locator": "Ch. 28 (geographical treatise, Dili zhi)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "ctext",
+     "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
+     "automatable": false
+    },
+    {
+     "sourceId": "hoc2-2",
+     "locator": "Chapter on Han-era maps (e.g. the Mawangdui finds)",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -6058,6 +5967,28 @@
     {
      "sourceId": "periplus",
      "locator": "64 (Thina, source of silk, beyond Chryse)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "rome-east-africa-coast-visited-60",
+   "perspectiveId": "rome",
+   "featureId": "east-africa-coast",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 10,
+   "readable_now": false,
+   "reasons": [],
+   "citations": [
+    {
+     "sourceId": "periplus",
+     "locator": "15–18 (coast of Azania as far as Rhapta)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -6213,6 +6144,27 @@
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "rome-thule-indirect_report-84",
+   "perspectiveId": "rome",
+   "featureId": "thule",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "unreviewed",
+   "priority": 10,
+   "readable_now": false,
+   "reasons": [],
+   "citations": [
+    {
+     "sourceId": "tacitus-agricola",
+     "locator": "10 ('Thule was sighted')",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]

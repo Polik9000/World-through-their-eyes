@@ -25,7 +25,7 @@ export function YearField({ t, year, onYear, id }: { t: T; year: number; onYear:
       <input id={id} className="year-input" type="text" inputMode="numeric" value={text} aria-label={t('yearInput')} aria-invalid={bad} aria-describedby={bad ? `${id}-err` : undefined}
         onChange={(e) => setText(e.target.value)} onFocus={(e) => e.target.select()} onBlur={() => commit(text, era)}
         onKeyDown={(e) => { if (e.key === 'Enter') commit(text, era) }} />
-      <select aria-label={t('era')} className="era-select" value={era} onChange={(e) => { const n = Math.abs(year); const y = e.target.value === 'BCE' ? -n : n; onYear(Math.max(MIN_YEAR, Math.min(MAX_YEAR, y))) }}>
+      <select aria-label={t('era')} className="era-select" value={era} onChange={(e) => { const typed = Number(text); const n = Number.isInteger(typed) && typed > 0 ? typed : Math.abs(year); const y = e.target.value === 'BCE' ? -n : n; onYear(Math.max(MIN_YEAR, Math.min(MAX_YEAR, y))) }}>
         <option>BCE</option><option>CE</option>
       </select>
       {bad && <span id={`${id}-err`} className="err" role="alert">{t('invalidYear')}</span>}

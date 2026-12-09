@@ -2,7 +2,7 @@
  {
   "id": "han-china-china-visited-80",
   "perspectiveId": "han-china",
-  "featureId": "china",
+  "featureId": "han-core",
   "knowledgeType": "visited",
   "firstDocumentedYear": 80,
   "confidence": "probable",
@@ -21,7 +21,7 @@
   "historicalName": "Han (commanderies and kingdoms)",
   "earliestPossibleYear": -202,
   "coverage": "partial",
-  "interpretationNotes": "The modern outline of China is a coarse reference shape; Han control did not extend over all of it."
+  "interpretationNotes": "The modern outline of China is a coarse reference shape; Han control did not extend over all of it. Drawn as an approximate heartland outline; actual Han boundaries changed over time and included protectorates beyond it."
  },
  {
   "id": "han-china-mongolia-reliable--100",

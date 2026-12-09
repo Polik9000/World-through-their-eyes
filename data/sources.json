@@ -203,8 +203,21 @@
   "kind": "primary_text",
   "dateFrom": -100,
   "dateTo": -91,
-  "verification": "unreviewed",
-  "suggestedEdition": "B. Watson (tr.), Columbia UP; Nienhauser (ed.) The Grand Scribe's Records"
+  "verification": "source_located",
+  "suggestedEdition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911); B. Watson, Records of the Grand Historian (1961)",
+  "note": " Chapter 123 read in Hirth's 1917 translation; his paragraph numbers (§1–§…) are used as locators. Hirth judges paragraphs 1–79 to rest chiefly on Zhang Qian's own report; later paragraphs were written after Sima Tan's death (110 BCE).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1917 translation; JSTOR Early Journal Content)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/jstor-592911"
+   ],
+   "identifiers": {
+    "internet_archive": "jstor-592911"
+   }
+  }
  },
  {
   "id": "hanshu",
@@ -223,9 +236,21 @@
   "kind": "primary_text",
   "dateFrom": 430,
   "dateTo": 445,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. E. Hill, Through the Jade Gate to Rome (2009) for ch. 88 (Western Regions)",
-  "note": "Compiled c. 430s CE from Han-era sources (e.g. Ban Yong's report); the Daqin account is therefore a later compilation of earlier information."
+  "verification": "source_located",
+  "suggestedEdition": "F. Hirth, China and the Roman Orient (Leipzig/Munich/Shanghai/Hong Kong, 1885), pp. 38–42 (translations D and E of Hou Hanshu ch. 88)",
+  "note": "Compiled c. 430s CE from Han-era sources (e.g. Ban Yong's report); the Daqin account is therefore a later compilation of earlier information. Chapter 88 (Western Regions) read in Hirth's 1885 translation (sections D and E, bracketed numbers).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1885)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/chinaandromanor00hirtgoog"
+   ],
+   "identifiers": {
+    "internet_archive": "chinaandromanor00hirtgoog"
+   }
+  }
  },
  {
   "id": "ibn-khurradadhbih",

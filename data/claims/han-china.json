@@ -77,7 +77,7 @@
   "citations": [
    {
     "sourceId": "shiji",
-    "locator": "Ch. 123 (Dayuan liezhuan)"
+    "locator": "ch. 123, Hirth 1917 §7–§9, §17 (campaigns: later paragraphs)"
    },
    {
     "sourceId": "hulsewe-loewe",
@@ -88,12 +88,30 @@
   "historicalName": "Dayuan",
   "howKnown": "Zhang Qian's mission and later campaigns",
   "earliestPossibleYear": -128,
-  "transmissionId": "zhang-qian-mission"
+  "transmissionId": "zhang-qian-mission",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "Shiji 123 §7–§9 and §17: Zhang Qian reached Dayuan and lists it among countries he visited in person. The campaigns of c. 104–102 BCE named in the claim are in the later paragraphs of the same chapter (not read in detail here).",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates follow Hirth's table (138–126). The campaign dates were not checked in this pass; the claim's 'c. 104–102' is left as written but flagged."
+  },
+  "interpretationNotes": "Presence is Zhang Qian's own, as an envoy of the Han court. The campaign dates in the description were not checked against the passage."
  },
  {
   "id": "han-china-oxus-region-visited--126",
   "perspectiveId": "han-china",
-  "featureId": "oxus-region",
+  "featureId": "kangju",
   "knowledgeType": "visited",
   "firstDocumentedYear": -126,
   "confidence": "secure",
@@ -101,15 +119,33 @@
   "citations": [
    {
     "sourceId": "shiji",
-    "locator": "Ch. 123 (Daxia, Kangju)"
+    "locator": "ch. 123, Hirth §9, §17, §27"
    }
   ],
-  "description": "Zhang Qian reached Daxia (Bactria) and gathered reports on Kangju (Sogdiana) and others.",
+  "description": "Zhang Qian says he was sent on from Dayuan to Kangju (Sogdiana?) and lists it among the countries he visited in person; he describes it as a small nomad country about 2000 li north-west of Dayuan.",
   "historicalName": "Daxia / Kangju",
   "howKnown": "Zhang Qian's mission",
   "earliestPossibleYear": -128,
   "coverage": "partial",
-  "transmissionId": "zhang-qian-mission"
+  "transmissionId": "zhang-qian-mission",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "Shiji 123 §9, §17, §27: Zhang Qian was passed from Dayuan to Kangju and lists Kangju among countries he visited in person. The original claim wrongly attached this to the modern four-country outline 'oxus-region' and merged it with Bactria.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Correction: the claim is about Kangju (Sogdiana?), not the modern Oxus-region outline, and not Bactria (separate claim)."
+  },
+  "interpretationNotes": "Corrected in Phase 4: previously attached to the modern four-country outline 'oxus-region' with a description duplicating the Bactria claim; the evidence supports Kangju only."
  },
  {
   "id": "han-china-bactra-visited--126",
@@ -122,15 +158,33 @@
   "citations": [
    {
     "sourceId": "shiji",
-    "locator": "Ch. 123 (Daxia, Kangju)"
+    "locator": "ch. 123, Hirth §11–§12, §46–§53"
    }
   ],
-  "description": "Zhang Qian reached Daxia (Bactria) and gathered reports on Kangju (Sogdiana) and others.",
+  "description": "Zhang Qian reached Daxia (Bactria) and stayed about a year; there he heard of Shendu and saw Sichuan goods.",
   "historicalName": "Daxia",
   "howKnown": "Zhang Qian's mission",
   "earliestPossibleYear": -128,
   "coverage": "partial",
-  "transmissionId": "zhang-qian-mission"
+  "transmissionId": "zhang-qian-mission",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "Shiji 123 §11–§12, §46–§51: Zhang Qian reached Daxia (Bactria) and stayed about a year; §53 records what he learned there about Shendu.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates follow Hirth's table (128–127)."
+  },
+  "interpretationNotes": "Description narrowed in Phase 4: the Kangju reports now sit in their own claim."
  },
  {
   "id": "han-india-indirect-zq",
@@ -143,14 +197,31 @@
   "citations": [
    {
     "sourceId": "shiji",
-    "locator": "Ch. 123 (Shendu)"
+    "locator": "ch. 123, Hirth §52–§53"
    }
   ],
   "description": "In Bactria Zhang Qian saw goods from Sichuan said to have come via Shendu (India) and learned of the country.",
   "historicalName": "Shendu",
   "howKnown": "Reports in Bactria",
   "earliestPossibleYear": -128,
-  "transmissionId": "zhang-qian-mission"
+  "transmissionId": "zhang-qian-mission",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "Shiji 123 §52–§53: bamboo and cloth from Sichuan seen in Daxia, said to come via Shendu.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The inference of a route via Sichuan is Zhang Qian's own and the passage does not show it existed."
+  }
  },
  {
   "id": "han-china-india-indirect_report-1",
@@ -174,7 +245,7 @@
  {
   "id": "han-persia-indirect-zq",
   "perspectiveId": "han-china",
-  "featureId": "persia",
+  "featureId": "anxi-parthia",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": -126,
   "confidence": "secure",
@@ -182,18 +253,36 @@
   "citations": [
    {
     "sourceId": "shiji",
-    "locator": "Ch. 123 (Anxi)"
+    "locator": "ch. 123, Hirth §30–§38"
    }
   ],
-  "description": "Zhang Qian reported on Parthia (Anxi), several thousand li west of Daxia, with its walled towns and coins.",
+  "description": "Zhang Qian reported on Parthia (Anxi), several thousand li west of the Da Yuezhi, with its walled towns and silver coins bearing the king's face.",
   "historicalName": "Anxi",
   "earliestPossibleYear": -128,
-  "transmissionId": "zhang-qian-mission"
+  "transmissionId": "zhang-qian-mission",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "Shiji 123 §30–§38: Anxi is 'several thousand li west of the Da Yuezhi', not of Daxia. Walled towns, silver coins with the king's face and leather records are in §31–§37.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Correction of the description (direction reference) and of the feature: the claim concerns Anxi as described by the report, not the modern outline of Persia."
+  },
+  "interpretationNotes": "Corrected in Phase 4: the direction reference was 'west of Daxia' and the feature was the modern outline of Persia; the text says west of the Da Yuezhi."
  },
  {
   "id": "han-china-persia-visited--115",
   "perspectiveId": "han-china",
-  "featureId": "persia",
+  "featureId": "anxi-parthia",
   "knowledgeType": "visited",
   "firstDocumentedYear": -115,
   "confidence": "probable",
@@ -201,7 +290,7 @@
   "citations": [
    {
     "sourceId": "shiji",
-    "locator": "Ch. 123 (Han envoy received at the eastern border of Anxi)"
+    "locator": "ch. 123, Hirth §79, §92"
    }
   ],
   "description": "A Han embassy reached the eastern border of Parthia (c. 115 BCE).",
@@ -211,7 +300,25 @@
   "coverage": "partial",
   "supersedes": [
    "han-persia-indirect-zq"
-  ]
+  ],
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "Shiji 123 §92: when a Han ambassador came to Anxi the king sent 20,000 horsemen to meet him at the eastern frontier, several thousand li from the capital; he passed dozens of walled cities; Anxi sent envoys back with ostrich eggs and jugglers.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "not_supported",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The passage does not date the embassy; 115 BCE is a conventional round figure. The point of arrival is the eastern frontier of Anxi."
+  },
+  "interpretationNotes": "Re-pointed in Phase 4 from the modern outline of Persia to the unlocated Anxi region; the passage dates the embassy only by context."
  },
  {
   "id": "han-china-mesopotamia-visited-97",
@@ -224,7 +331,7 @@
   "citations": [
    {
     "sourceId": "hou-hanshu",
-    "locator": "Ch. 88 (Gan Ying, 97 CE)"
+    "locator": "ch. 88, Hirth 1885 translation D [19]–[20]"
    },
    {
     "sourceId": "hill-2009",
@@ -239,7 +346,24 @@
   "interpretationNotes": "Identification of Tiaozhi and of the 'Western Sea' is debated.",
   "transmissionId": "gan-ying-mission",
   "retrospective": true,
-  "evidenceYear": 430
+  "evidenceYear": 430,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chinaandromanor00hirtgoog/chinaandromanor00hirtgoog_djvu.txt",
+   "edition": "F. Hirth, China and the Roman Orient (Leipzig/Munich/Shanghai/Hong Kong, 1885), pp. 38–42 (translations D and E of Hou Hanshu ch. 88)",
+   "passageNote": "Hou Hanshu 88 (Hirth's translation D [19]–[20]): Pan Chao sent Gan Ying as an envoy to Daqin; he arrived at Tiaozhi on the coast of the great sea, where sailors on the western frontier of Anxi warned him the crossing could take three months or two years, and he gave up.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth places Tiaozhi on the Persian Gulf coast; the passage names a sea coast only. Other identifications exist."
+  }
  },
  {
   "id": "han-levant-indirect-97",
@@ -252,7 +376,7 @@
   "citations": [
    {
     "sourceId": "hou-hanshu",
-    "locator": "Ch. 88 (Daqin)"
+    "locator": "ch. 88, Hirth 1885 translation E [1]–[22]"
    },
    {
     "sourceId": "hill-2009",
@@ -263,10 +387,27 @@
   "historicalName": "Daqin (Lijian)",
   "howKnown": "Reports from Parthia and Tiaozhi",
   "earliestPossibleYear": 97,
-  "interpretationNotes": "Daqin is a Chinese name for the Roman Orient, not a modern country.",
+  "interpretationNotes": "Daqin is a Chinese name for the Roman Orient, not a modern country. The description is Hou Hanshu's (compiled in the 5th century CE); the link to Gan Ying's 97 CE mission is Hirth's inference.",
   "transmissionId": "gan-ying-mission",
   "retrospective": true,
-  "evidenceYear": 430
+  "evidenceYear": 430,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chinaandromanor00hirtgoog/chinaandromanor00hirtgoog_djvu.txt",
+   "edition": "F. Hirth, China and the Roman Orient (Leipzig/Munich/Shanghai/Hong Kong, 1885), pp. 38–42 (translations D and E of Hou Hanshu ch. 88)",
+   "passageNote": "Hou Hanshu 88 (Hirth E [1]–[8], [19]–[21]): Daqin is also called Lijian and lies on the western part of the sea, with over four hundred cities; kings are not permanent but appointed for merit and deposed after calamities.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The chapter does not say these details come from Gan Ying; Hirth argues the information reached Han China through Parthia and Tiaozhi. The date 97 is the date of Gan Ying's mission, not of the description."
+  }
  },
  {
   "id": "han-china-levant-indirect_report-166",
@@ -279,7 +420,7 @@
   "citations": [
    {
     "sourceId": "hou-hanshu",
-    "locator": "Ch. 88 (embassy of Andun, 166 CE)"
+    "locator": "ch. 88, Hirth 1885 translation E [33]"
    }
   ],
   "description": "An embassy claiming to come from the Daqin king 'Andun' (Marcus Aurelius Antoninus?) reached the Han court in 166 CE by the southern sea route.",
@@ -288,7 +429,25 @@
   "earliestPossibleYear": 166,
   "transmissionId": "roman-embassy-166",
   "retrospective": true,
-  "evidenceYear": 430
+  "evidenceYear": 430,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chinaandromanor00hirtgoog/chinaandromanor00hirtgoog_djvu.txt",
+   "edition": "F. Hirth, China and the Roman Orient (Leipzig/Munich/Shanghai/Hong Kong, 1885), pp. 38–42 (translations D and E of Hou Hanshu ch. 88)",
+   "passageNote": "Hou Hanshu 88 (Hirth E [33]): in the ninth year of Yanxi (166 CE) the king of Daqin, Andun, sent an embassy from the frontier of Rinan with ivory, rhinoceros horn and tortoiseshell; the text adds that the absence of jewels throws doubt on the tradition.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identification of Andun with Marcus Aurelius Antoninus is Hirth's. The Chinese source itself voices doubt about the embassy's origin."
+  },
+  "interpretationNotes": "Andun = Antoninus is Hirth's gloss. The source doubts the embassy's origin because no jewels were among the tribute."
  },
  {
   "id": "han-china-korea-visited--108",

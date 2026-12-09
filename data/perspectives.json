@@ -165,5 +165,18 @@
   ],
   "existenceNote": "c. 1491 – c. 1531; both years are approximate. His knowledge is modelled only through his own account of the Magellan–Elcano voyage (1519–1522), as read in Stanley's 1874 English translation. He was a member of Magellan's crew and wrote as an eyewitness; he also repeats what others told him.",
   "description": "An Italian who sailed with Magellan and survived the first circumnavigation. Places he says he reached are kept apart from marvels he repeats and from things he was told."
+ },
+ {
+  "id": "zhang-qian",
+  "type": "individual",
+  "name": "Zhang Qian (Chang K'ien)",
+  "shortName": "Zhang Qian",
+  "existsFrom": -140,
+  "existsTo": -114,
+  "existenceNote": "Modelled from the start of his mission (138 BCE in Hirth's table) to his death (114 BCE in the same table). His birth year is not given in Shiji 123. His knowledge is modelled only through Shiji chapter 123 (written c. 99 BCE or a little later), read in Hirth's 1917 translation. Hirth thinks the first 79 paragraphs rest largely on Zhang Qian's own report to the emperor; the text is nevertheless Sima Qian's retrospective compilation.",
+  "description": "A Han court official sent west to find the Yuezhi. Places he says he reached are kept apart from countries he reports on from what he was told, and from legends repeated in the same chapter.",
+  "communityIds": [
+   "han-china"
+  ]
  }
 ]

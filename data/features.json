@@ -2107,5 +2107,77 @@
   "geometryQuality": "point",
   "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
   "geometryMethod": "Single point on the island; the village Amaban is not securely located."
+ },
+ {
+  "id": "kangju",
+  "modernName": "Kangju (Sogdiana?) – region, identification conventional",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Shiji gives only direction and distance (about 2000 li north-west of Dayuan). Hirth's identification as Sogdiana is conventional; no defensible location is drawn."
+ },
+ {
+  "id": "yuezhi",
+  "modernName": "Da Yuezhi after their migration, north of the Oxus – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as living north of the Gui river (Hirth: Oxus). No site is given; no location is drawn."
+ },
+ {
+  "id": "wusun",
+  "modernName": "Wusun (Ili / Issyk-Kul region?) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as about 2000 li north-east of Dayuan. Modern identification with the Ili–Issyk-Kul area is conventional, not stated in the text."
+ },
+ {
+  "id": "anxi-parthia",
+  "modernName": "Anxi (Parthia) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as several thousand li west of the Da Yuezhi. Hirth equates Anxi with Parthia; the extent of the Chinese idea of 'Anxi' is not mapped."
+ },
+ {
+  "id": "tiaozhi",
+  "modernName": "Tiaozhi (Chaldea / head of the Persian Gulf?) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth reads Tiaozhi as Chaldea (Shiji) or the coast of the Persian Gulf (Hou Hanshu); other identifications exist. Not located."
+ },
+ {
+  "id": "shendu",
+  "modernName": "Shendu (India, north-west?) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as several thousand li south-east of Daxia, a hot, damp country with elephants. Not located."
+ },
+ {
+  "id": "yancai",
+  "modernName": "Yancai (Aorsi / Alans?) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as nomads 2000 li north-west of Kangju, near a 'great marsh'. Hirth's gloss: Sea of Azov. Not located."
+ },
+ {
+  "id": "xiongnu-steppe",
+  "modernName": "Xiongnu territory (steppe north of Han) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The Xiongnu confederation's lands shifted over time; the text gives no places for Zhang Qian's detention. Not located."
  }
 ]

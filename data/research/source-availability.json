@@ -52,7 +52,7 @@
    "checkedOn": "2026-12-09",
    "http": 200,
    "contentType": "application/json",
-   "bytes": 308,
+   "bytes": 319,
    "parsed": true,
    "status": "reachable"
   },
@@ -61,11 +61,8 @@
    "url": "https://gutendex.com/books/?search=herodotus",
    "note": "Unofficial JSON mirror of Project Gutenberg catalogue",
    "checkedOn": "2026-12-09",
-   "http": 200,
-   "contentType": "application/json",
-   "bytes": 24992,
-   "parsed": true,
-   "status": "reachable"
+   "status": "error",
+   "error": "The operation was aborted due to timeout"
   },
   {
    "id": "gutenberg",
@@ -116,8 +113,11 @@
    "url": "https://www.loc.gov/maps/?q=ptolemy&fo=json&c=2",
    "note": "loc.gov JSON API; rights statements per item",
    "checkedOn": "2026-12-09",
-   "status": "error",
-   "error": "The operation was aborted due to timeout"
+   "http": 200,
+   "contentType": "application/json",
+   "bytes": 64402,
+   "parsed": true,
+   "status": "reachable"
   },
   {
    "id": "gallica-sru",
@@ -126,7 +126,7 @@
    "checkedOn": "2026-12-09",
    "http": 403,
    "contentType": "text/html; charset=UTF-8",
-   "bytes": 5216,
+   "bytes": 5217,
    "parsed": true,
    "status": "unusable"
   },

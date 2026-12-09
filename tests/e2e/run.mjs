@@ -26,6 +26,7 @@ async function open(vp, hash = '#/') {
   // Gallery images are hot-linked from Wikimedia Commons. Stub them so the suite is deterministic and offline-safe;
   // the test still verifies that every gallery entry requests a Special:FilePath URL.
   await ctx.route(/commons\.wikimedia\.org|upload\.wikimedia\.org/, (route) => { commonsRequests.push(route.request().url()); return route.fulfill({ status: 200, contentType: 'image/png', body: PNG }) })
+  await ctx.addInitScript(() => { if (!sessionStorage.getItem('e2e-intro-test')) localStorage.setItem('wtte-intro', '1') })
   const p = await ctx.newPage()
   p.on('pageerror', (e) => errors.push(e.message))
   p.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
@@ -136,8 +137,17 @@ try {
   check('persona: unsupported combination is marked unavailable', (await d.locator('[data-testid="persona-unavailable"]').count()) === 1)
   await d.click('[data-testid="persona-add-b"]'); check('persona: comparison renders', (await d.locator('[data-testid="persona-cmp"]').count()) === 1 && (await d.locator('[data-testid="persona-card"]').count()) === 2)
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
+  // Landing intro and perspective filters
+  await d.evaluate(() => { localStorage.removeItem('wtte-intro'); sessionStorage.setItem('e2e-intro-test', '1') }); await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas')
+  check('intro: shown on first visit with three ways in', (await d.locator('[data-testid="intro"]').count()) === 1 && (await d.locator('.intro-actions button').count()) === 4)
+  await d.click('[data-testid="intro-skip"]'); await d.reload(); await d.waitForSelector('.maplibregl-canvas')
+  check('intro: dismissal is remembered', (await d.locator('[data-testid="intro"]').count()) === 0)
+  await d.evaluate(() => sessionStorage.removeItem('e2e-intro-test'))
+  await d.click('.persp-types [data-type="individual"]')
+  check('filters: individuals only', (await d.locator('.persp-item').count()) >= 5 && (await d.locator('.persp-group h3').allInnerTexts()).every((x) => /individuals/i.test(x)))
+  await d.click('.persp-types [data-type="all"]')
   // Explore History stories
-  await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.click('[data-testid="open-stories"]')
+  await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.click('[data-testid="open-stories"]'); await d.waitForSelector('.story-open')
   check('stories: menu lists the stories', (await d.locator('.story-open').count()) >= 4)
   await d.click('[data-story="polo-seen-and-heard"]'); await d.waitForSelector('[data-testid="story-card"]')
   check('stories: first step shows its claim and source', (await d.locator('.story-claim').count()) >= 1 && (await d.locator('.story-claim .src').count()) >= 1)

@@ -44,6 +44,7 @@ export default function App() {
   const [legendOpen, setLegendOpen] = useState(() => matchMedia('(min-width: 900px)').matches)
   const [gallery, setGallery] = useState(false), [about, setAbout] = useState(false), [coverage, setCoverage] = useState(false)
   const [storyMenu, setStoryMenu] = useState(false)
+  const [intro, setIntro] = useState(() => !localStorage.getItem('wtte-intro') && !location.hash.replace('#', '').replace('/', ''))
   const [fog, setFog] = useState(false), [globe, setGlobe] = useState(false)
   const [playing, setPlaying] = useState(false), [speed, setSpeed] = useState(50)
   const [txSel, setTxSel] = useState<string | null>(null)
@@ -325,6 +326,16 @@ export default function App() {
         <Timeline hideSpeed={s.mode === 'journey'} t={t} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed}
           onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} />
       </div>
+      {intro && !s.story && !s.persona && !s.worldMapId && !storyMenu && (
+        <aside className="intro-card" role="region" aria-label={t('introTitle')} data-testid="intro">
+          <h2>{t('introTitle')}</h2><p>{t('introText')}</p>
+          <div className="intro-actions">
+            <button onClick={() => { setIntro(false); setStoryMenu(true) }}>{t('introStories')}</button>
+            <button onClick={() => { setIntro(false); patch({ worldMapId: data.atlas.worldMapIndex?.[0]?.id ?? null }) }}>{t('introMaps')}</button>
+            <button onClick={() => { setIntro(false); patch({ persona: 'medieval-peasants,1250,0,' }) }}>{t('introPersona')}</button>
+            <button className="linkish" onClick={() => { setIntro(false); localStorage.setItem('wtte-intro', '1') }} data-testid="intro-skip">{t('introSkip')}</button>
+          </div>
+        </aside>)}
       {(storyMenu || s.story) && <Suspense fallback={null}><StoryPanel t={t} atlas={atlas} storyId={storyMenu ? null : s.story} step={s.storyStep}
         onOpen={(id) => { setStoryMenu(false); patch({ story: id, storyStep: 0 }) }}
         onStep={(story, n) => { const st = story.steps[n].state; setTxSel(null); setS((o) => ({ ...o, story: story.id, storyStep: n, mode: (st.mode as Mode) ?? 'known', perspectiveId: st.perspectiveId ?? o.perspectiveId, year: st.year ?? o.year, featureId: st.featureId ?? null,

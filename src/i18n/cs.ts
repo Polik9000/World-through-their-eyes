@@ -148,4 +148,7 @@ export const cs: Partial<Record<Key, string>> = {
   peLimits: 'Jde o prototyp postavený jen na tvrzeních, která už v atlasu jsou. Nesimuluje život a nic zde nevypovídá o jedné skutečné osobě.',
   stTitle: 'Objevte dějiny', stButton: 'Příběhy', stIntro: 'Krátké provázené procházky atlasem. Každý krok ukazuje tvrzení, anotace map nebo persony, na nichž stojí; příběh přidává jen úvodní text.',
   stSteps: 'kroků', stStep: 'Krok {n} z {m}', stPrev: '← Zpět', stNext: 'Další →', stExit: 'Opustit příběh',
+  filterByType: 'Filtrovat podle druhu', filterAll: 'Vše',
+  introTitle: 'Vítejte', introText: 'Tento atlas ukazuje, co lidé v minulosti mohli vědět o světě — ne jaký svět byl. Vyberte si cestu dovnitř, nebo prostě prozkoumejte mapu. Vše je zatím koncept: tvrzení jsou označena podle toho, jak dobře byly ověřeny jejich prameny.',
+  introStories: 'Provázené příběhy', introMaps: 'Historické mapy', introPersona: 'Tvýma očima', introSkip: 'Prozkoumám sám',
 }

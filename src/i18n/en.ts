@@ -149,5 +149,8 @@ export const en = {
   peLimits: 'This is a prototype built only from claims already in the atlas. It does not simulate a life, and nothing here is a statement about one real person.',
   stTitle: 'Explore History', stButton: 'Stories', stIntro: 'Short guided walks through the atlas. Each step shows the claims, map annotations or personas it is built on; the story adds framing text only.',
   stSteps: 'steps', stStep: 'Step {n} of {m}', stPrev: '← Previous', stNext: 'Next →', stExit: 'Exit story',
+  filterByType: 'Filter by kind', filterAll: 'All',
+  introTitle: 'Welcome', introText: 'This atlas shows what people in the past could know about the world — not what the world was like. Pick a way in, or just explore the map. Everything here is a draft: claims are marked by how well their sources have been checked.',
+  introStories: 'Guided stories', introMaps: 'Historical maps', introPersona: 'Through your eyes', introSkip: 'Explore on my own',
 } as const
 export type Key = keyof typeof en

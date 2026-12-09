@@ -27,7 +27,7 @@ Authoritative schemas: `schema/*.schema.json`. Files in `data/`:
 | `citations` | ≥1 `{sourceId, locator}`; locator must be specific (book/page/section) |
 | `supersedes`, `transmissionId` | replacement and provenance links |
 
-**Social groups** must use evidence categories `direct`, `scholarly_generalization`, `plausible_estimate` or `unknown` in `evidenceBasis`, so inference is never passed off as testimony.
+**Social groups** must use evidence categories `direct_evidence`, `scholarly_generalization`, `plausible_estimate` or `unknown` in `evidenceBasis`, so inference is never passed off as testimony.
 
 **Absence:** a feature with no claim is *no surviving evidence* (grey). Only an explicit `documented_unknown` claim says the perspective knew that it did not know.
 

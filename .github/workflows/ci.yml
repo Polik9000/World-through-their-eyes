@@ -1,0 +1,40 @@
+name: CI
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request: {}
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate dataset (schemas, references, chronology, geometry, verification rules)
+        run: npm run data:validate
+      - name: Unit tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests (includes axe accessibility scan)
+        run: npm run e2e
+      - name: Research queue and report are reproducible
+        run: |
+          npm run research:queue && npm run research:report
+          git diff --exit-code -- data/research/queue.json docs/audits/VERIFICATION_REPORT.md || (echo '::error::Run npm run research:queue && npm run research:report and commit the result' && exit 1)
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-screenshots
+          path: test-results

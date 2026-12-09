@@ -1,19 +1,32 @@
-// End-to-end smoke tests. Requires `npm run build` first; serves dist/ via vite preview.
+// End-to-end tests (Playwright + Chromium). Requires `npm run build` first; serves dist/ via `vite preview`.
+//   npm ci && npx playwright install --with-deps chromium   (once; CI does this)   then   npm run build && npm run e2e
+// Set CHROMIUM_PATH to use an already-installed Chromium instead of the Playwright-managed one.
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
+import { chromium } from 'playwright'
 const require = createRequire(import.meta.url)
-const { chromium } = require('playwright')
-const PORT = 4179, URL = `http://localhost:${PORT}/`
+const PORT = Number(process.env.E2E_PORT || 4179), URL = `http://localhost:${PORT}/`
 const srv = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' })
-await new Promise((r) => setTimeout(r, 2500))
+process.on('exit', () => srv.kill())
+for (let i = 0; ; i++) { // wait for the preview server instead of sleeping a fixed time
+  try { if ((await fetch(URL)).ok) break } catch { /* not up yet */ }
+  if (i > 60) { console.error('preview server did not start'); process.exit(1) }
+  await new Promise((r) => setTimeout(r, 500))
+}
 const SHOTS = process.env.SHOTS || 'test-results'
 import { mkdirSync } from 'node:fs'; mkdirSync(SHOTS, { recursive: true })
 const results = []
 const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? ' — ' + extra : ''}`) }
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const errors = []
+const commonsRequests = []
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64')
 async function open(vp, hash = '#/') {
-  const p = await browser.newPage({ viewport: vp })
+  const ctx = await browser.newContext({ viewport: vp })
+  // Gallery images are hot-linked from Wikimedia Commons. Stub them so the suite is deterministic and offline-safe;
+  // the test still verifies that every gallery entry requests a Special:FilePath URL.
+  await ctx.route(/commons\.wikimedia\.org|upload\.wikimedia\.org/, (route) => { commonsRequests.push(route.request().url()); return route.fulfill({ status: 200, contentType: 'image/png', body: PNG }) })
+  const p = await ctx.newPage()
   p.on('pageerror', (e) => errors.push(e.message))
   p.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   await p.goto(URL + hash); await p.waitForSelector('.maplibregl-canvas', { timeout: 15000 }); await p.waitForTimeout(1500)
@@ -86,6 +99,7 @@ try {
   await d.waitForTimeout(1500)
   const broken = await d.evaluate(() => [...document.querySelectorAll('.modal img')].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.alt || i.src.slice(-40)))
   check('gallery images all load', broken.length === 0, broken.join(', '))
+  check('gallery requests Commons via Special:FilePath', commonsRequests.some((u) => /Special:FilePath\//.test(u)), `${commonsRequests.length} requests`)
   await d.screenshot({ path: `${SHOTS}/gallery.png` })
   await d.keyboard.press('Escape'); await d.waitForTimeout(300); check('Escape closes gallery', (await d.locator('.modal').count()) === 0)
   // compare: B defaults to a perspective that exists at the date

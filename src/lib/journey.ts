@@ -23,7 +23,10 @@ const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x))
 export function segmentLine(j: Journey, s: JourneySegment): [number, number][] {
   if (s.geometry) return s.geometry.coordinates
   const m = stopById(j)
-  return [m.get(s.from)!.coordinates, m.get(s.to)!.coordinates]
+  const a = m.get(s.from)!.coordinates, b = m.get(s.to)!.coordinates
+  // A connector between two places on opposite sides of the antimeridian must take the short way round, not cross the whole map.
+  const lon = b[0] - a[0] > 180 ? b[0] - 360 : b[0] - a[0] < -180 ? b[0] + 360 : b[0]
+  return [a, [lon, b[1]]]
 }
 export const isConnector = (s: JourneySegment) => !s.geometry
 

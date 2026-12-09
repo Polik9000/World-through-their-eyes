@@ -1361,5 +1361,361 @@
     "note": "By Maskit, Shiah, Kelba and Telhan to Hormuz; he stays three days there."
    }
   ]
+ },
+ {
+  "id": "james-cook-1768-1770",
+  "perspectiveId": "james-cook",
+  "title": "James Cook's first voyage: Plymouth to Batavia (1768-1770)",
+  "summary": "The Endeavour's voyage as recorded in Cook's own journal (ed. Wharton, 1893): Madeira, Rio, Tierra del Fuego, Tahiti, Ra'iatea, the coasts of New Zealand and eastern Australia, and Batavia. Every stop is a place Cook says he anchored at or landed on; the coasts between are charted from the ship, not explored inland. Tupaia, a Ra'iatean priest and navigator, was aboard from July 1769.",
+  "startYear": 1768.652,
+  "endYear": 1770.772,
+  "caveats": [
+   "The source is Cook's own journal in the 1893 edition; dates are the ship's (noon-to-noon) days, and Cook's journal was one day behind the local calendar at Batavia.",
+   "Routes are dashed straight connectors, not tracks. The leg from Ra'iatea to Poverty Bay crosses the 180th meridian and the straight connector is drawn the long way across the map; the actual course was south-west and east of New Zealand's North Cape.",
+   "Stays are not modelled: each segment departs at the preceding arrival date (except the departure from Tahiti on 13 July 1769, which Cook dates).",
+   "The coasts of New Zealand and eastern Australia were charted from the sea. Cook went only short distances inland; the interiors, and the people who lived there, are not shown. Taking possession of a coast was a European act, not control.",
+   "The return voyage (Batavia to England via the Cape and St Helena, 1770-71) is not modelled."
+  ],
+  "stops": [
+   {
+    "id": "plymouth-sound",
+    "featureId": "plymouth-sound",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-plymouth-sound-visited-1768"
+    ],
+    "note": "Start of the voyage."
+   },
+   {
+    "id": "funchal-madeira",
+    "featureId": "funchal-madeira",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-funchal-madeira-visited-1768"
+    ]
+   },
+   {
+    "id": "brazil-rio-bay",
+    "featureId": "brazil-rio-bay",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-brazil-rio-bay-visited-1768"
+    ],
+    "note": "Cook's stay at Rio is not modelled."
+   },
+   {
+    "id": "success-bay-tierra-del-fuego",
+    "featureId": "success-bay-tierra-del-fuego",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-success-bay-tierra-del-fuego-visited-1769"
+    ],
+    "note": "The rounding of Cape Horn is not drawn."
+   },
+   {
+    "id": "matavai-bay-tahiti",
+    "featureId": "matavai-bay-tahiti",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-matavai-bay-tahiti-visited-1769"
+    ],
+    "note": "Stay of three months; Tupaia joined the ship on 13 July 1769."
+   },
+   {
+    "id": "raiatea",
+    "featureId": "raiatea",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-raiatea-visited-1769"
+    ],
+    "note": "Tupaia's home island; Cook also visited Huahine on the way (not a stop here)."
+   },
+   {
+    "id": "poverty-bay-nz",
+    "featureId": "poverty-bay-nz",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-poverty-bay-nz-visited-1769"
+    ],
+    "note": "First landfall of the New Zealand circuit. The leg from the Society Islands crosses the 180th meridian."
+   },
+   {
+    "id": "queen-charlotte-sound",
+    "featureId": "queen-charlotte-sound",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-queen-charlotte-sound-visited-1770"
+    ],
+    "note": "The circuit of the North Island and the passage of the strait between the islands are not drawn."
+   },
+   {
+    "id": "botany-bay",
+    "featureId": "botany-bay",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-botany-bay-visited-1770"
+    ]
+   },
+   {
+    "id": "endeavour-river",
+    "featureId": "endeavour-river",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-endeavour-river-visited-1770"
+    ],
+    "note": "The coast between Botany Bay and the river was charted from the ship; those stops are not shown."
+   },
+   {
+    "id": "possession-island-torres-strait",
+    "featureId": "possession-island-torres-strait",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-possession-island-torres-strait-visited-1770"
+    ]
+   },
+   {
+    "id": "batavia",
+    "featureId": "batavia",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "james-cook-batavia-visited-1770"
+    ],
+    "note": "End of the modelled voyage. The ship remained until December 1770; Tupaia died here. The return via the Cape and St Helena is not modelled."
+   }
+  ],
+  "segments": [
+   {
+    "id": "plymouth-madeira",
+    "from": "plymouth-sound",
+    "to": "funchal-madeira",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1768.652,
+    "arriveYear": 1768.701,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.02,
+    "citations": [
+     {
+      "sourceId": "cook-journal-1768",
+      "locator": "Entries of 26 Aug and 13 Sep 1768 ('[Sailed from Plymouth.]', '[September 1768. Plymouth to Madeira.]')"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is used; the app draws a dashed straight connector between the two places",
+    "note": "Plymouth to Funchal in 18 days. Arrival dates are Cook's ship's days (noon-to-noon), so a date can differ by a day from the civil date."
+   },
+   {
+    "id": "madeira-rio",
+    "from": "funchal-madeira",
+    "to": "brazil-rio-bay",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1768.701,
+    "arriveYear": 1768.871,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.02,
+    "citations": [
+     {
+      "sourceId": "cook-journal-1768",
+      "locator": "Entries of 13 Sep and 14 Nov 1768 ('[At Rio Janeiro.]')"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is used; the app draws a dashed straight connector between the two places",
+    "note": "Via the Cape Verde islands and the equator (section headings). Departure from Madeira is set at the arrival date; the stay is not modelled."
+   },
+   {
+    "id": "rio-success-bay",
+    "from": "brazil-rio-bay",
+    "to": "success-bay-tierra-del-fuego",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1768.871,
+    "arriveYear": 1769.041,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.02,
+    "citations": [
+     {
+      "sourceId": "cook-journal-1768",
+      "locator": "Entries of 14 Nov 1768 and 16 Jan 1769 ('[December 1768. Rio to Strait Le Maire.]')"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is used; the app draws a dashed straight connector between the two places",
+    "note": "Departure from Rio set at the arrival date; the stay is not modelled."
+   },
+   {
+    "id": "success-bay-tahiti",
+    "from": "success-bay-tierra-del-fuego",
+    "to": "matavai-bay-tahiti",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1769.041,
+    "arriveYear": 1769.279,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.02,
+    "citations": [
+     {
+      "sourceId": "cook-journal-1768",
+      "locator": "Entries of 16 Jan and 13 Apr 1769 ('[Cape Horn to Tahiti.]')"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is used; the app draws a dashed straight connector between the two places",
+    "note": "Through Cape Horn waters and across the south Pacific; departure from Success Bay set at the arrival date."
+   },
+   {
+    "id": "tahiti-raiatea",
+    "from": "matavai-bay-tahiti",
+    "to": "raiatea",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1769.528,
+    "arriveYear": 1769.548,
+    "timingKind": "documented",
+    "timingUncertaintyYears": 0.02,
+    "citations": [
+     {
+      "sourceId": "cook-journal-1768",
+      "locator": "Entries of 13 Jul and 20 Jul 1769 ('[Sail from Tahiti.]', '[At Raiatea.]')"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is used; the app draws a dashed straight connector between the two places",
+    "note": "Cook sailed on 13 July with Tupaia and called at Huahine (16-17 July) before Ra'iatea."
+   },
+   {
+    "id": "raiatea-poverty-bay",
+    "from": "raiatea",
+    "to": "poverty-bay-nz",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1769.548,
+    "arriveYear": 1769.769,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.02,
+    "citations": [
+     {
+      "sourceId": "cook-journal-1768",
+      "locator": "Entries of Aug-Oct 1769 ('[Society Islands to New Zealand.]', '[Make New Zealand.]')"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is used; the app draws a dashed straight connector between the two places",
+    "note": "ANTIMERIDIAN: Ra'iatea (about 151 deg W) to Poverty Bay (about 178 deg E) crosses 180 deg; the straight connector is drawn the long way across the map and is NOT the course sailed, which went south-west via Rurutu. Cook records New Zealand longitudes as degrees west (181 deg W)."
+   },
+   {
+    "id": "poverty-bay-queen-charlotte",
+    "from": "poverty-bay-nz",
+    "to": "queen-charlotte-sound",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1769.769,
+    "arriveYear": 1770.041,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.02,
+    "citations": [
+     {
+      "sourceId": "cook-journal-1768",
+      "locator": "Entries of 9 Oct 1769 to 16 Jan 1770 (section headings between '[Leave Poverty Bay.]' and '[January 1770. In Queen Charlotte's Sound]')"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is used; the app draws a dashed straight connector between the two places",
+    "note": "Cook sailed round the North Island, anticlockwise, before reaching Queen Charlotte Sound; the circuit is not drawn."
+   },
+   {
+    "id": "queen-charlotte-botany",
+    "from": "queen-charlotte-sound",
+    "to": "botany-bay",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1770.041,
+    "arriveYear": 1770.323,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.02,
+    "citations": [
+     {
+      "sourceId": "cook-journal-1768",
+      "locator": "Entries of Feb-Apr 1770 ('[In Cook's Strait]', '[April 1770. From New Zealand to Australia.]', '[At Anchor, Botany Bay]')"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is used; the app draws a dashed straight connector between the two places",
+    "note": "After circumnavigating the South Island (Feb-Mar 1770) Cook sailed west across the Tasman Sea."
+   },
+   {
+    "id": "botany-endeavour-river",
+    "from": "botany-bay",
+    "to": "endeavour-river",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1770.323,
+    "arriveYear": 1770.457,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.02,
+    "citations": [
+     {
+      "sourceId": "cook-journal-1768",
+      "locator": "Entries of 29 Apr to 17 Jun 1770 (sections '[Off Cape Hawke]' ... '[In Endeavour River]')"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is used; the app draws a dashed straight connector between the two places",
+    "note": "Northward along the east coast with the coast in view; the ship struck a reef on 11 June 1770 (section '[The Ship Aground on Endeavour Reef.]')."
+   },
+   {
+    "id": "endeavour-river-possession",
+    "from": "endeavour-river",
+    "to": "possession-island-torres-strait",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1770.457,
+    "arriveYear": 1770.638,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.02,
+    "citations": [
+     {
+      "sourceId": "cook-journal-1768",
+      "locator": "Entries of 17 Jun to 22 Aug 1770 (sections '[Ship Beached in Endeavour River.]' to '[Land upon Possession Island.]')"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is used; the app draws a dashed straight connector between the two places",
+    "note": "After repairs the ship sailed north inside the Barrier Reef."
+   },
+   {
+    "id": "possession-batavia",
+    "from": "possession-island-torres-strait",
+    "to": "batavia",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1770.638,
+    "arriveYear": 1770.772,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.02,
+    "citations": [
+     {
+      "sourceId": "cook-journal-1768",
+      "locator": "Entries of 22 Aug to 10/11 Oct 1770 ('[Arrival at Batavia.]')"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is used; the app draws a dashed straight connector between the two places",
+    "note": "Through Torres Strait, along the south coast of New Guinea and past Timor and Savu."
+   }
+  ]
  }
 ]

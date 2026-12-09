@@ -1,0 +1,554 @@
+[
+ {
+  "id": "tupaia-raiatea-visited-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "raiatea",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1769,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Section '[Description of Society Islands.]', paragraph on the Bolabola chief: 'Lands adjoining to the Harbours of Oraotanue'"
+   }
+  ],
+  "description": "Cook says the lands next to the harbours of Oraotanue on Ra'iatea belonged to Tupia, 'a Native of Ulietea' (Ra'iatea). On approaching the island Tupia told Cook of a good harbour inside the reef.",
+  "howKnown": "Cook's journal, entries of 20-21 July and the island description",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook says the lands next to the harbours of Oraotanue belonged to Tupia, a native of Ulietea; earlier, approaching Ulietea, Tupia said there was a good harbour behind an opening in the reef.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "'Oraotanue' is Cook's spelling and the harbour is not located. Residence is Cook's statement; Cook does not say how long Tupia lived there."
+  },
+  "interpretationNotes": "Presence here is Tupaia's residence as stated by Cook, not a visit in the European sense. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ },
+ {
+  "id": "tupaia-tupai-visited-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "tupai",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1769,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry for Wed 26-Thu 27 Jul 1769 ('[Off Bolabola.]') and 'Tupia's List of Islands' (asterisk)"
+   }
+  ],
+  "description": "Cook records that Tupia named a small low island north of Bora Bora 'Tubai', said it grew nothing but a few coconuts and had three families, to which people from the neighbouring islands came to fish. In Cook's list of Tupia's islands the name 'Tubai' is marked with an asterisk, meaning Tupia had been there.",
+  "howKnown": "Cook's journal and his list",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "environment",
+   "culture"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Tupia's description of the island (coconuts, three families, fishing visits) is in Cook's entry; in the list the asterisk means Tupia himself has been at the island.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The match with the modern Tupai atoll is the author's identification, not Cook's. Cook adds no source for the asterisk beyond Tupia's own account."
+  },
+  "interpretationNotes": "The identification (Tubai = Tupai atoll) is not made in the journal; the island is only 'north by west of Bolabola'. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ },
+ {
+  "id": "tupaia-maupiti-reliable-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "maupiti",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1769,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Sun 30 Jul 1769 ('[Off Bolabola.]'), Cook's sentence 'This Island Tupia calls Maurua'"
+   }
+  ],
+  "description": "As the ship stood in from Bora Bora, Tupia named an island to the north-west 'Maurua' and told Cook it was small, surrounded by a reef, inhabited, and without a harbour for ships.",
+  "howKnown": "Cook's journal, Tupia's information given to Cook at sea",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'This Island Tupia calls Maurua, and according to his account it is but small, and surrounded by a Reef of Rocks, and hath no Harbour fit for Shipping. It is inhabited'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Maurua = Maupiti is the author's modern identification. The entry is dated by the ship's day."
+  },
+  "interpretationNotes": "Cook relays Tupia's description from the sea; the journal does not say Tupia had been ashore there. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ },
+ {
+  "id": "tupaia-huahine-reliable-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "huahine",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1769,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Section '[July 1769.]', entry of Fri 14 Jul 1769; the day's-sail statement is in '[Winds at Tahiti.]'"
+   }
+  ],
+  "description": "Seeing land north-west of Tahiti, Cook was told by Tupia that it was Huahine; Cook adds that Huahine, Ulietea (Ra'iatea), Otaha (Taha'a) and Bolabola (Bora Bora) lay a day or two's sail west of Tahiti, as informants had told them.",
+  "howKnown": "Cook's journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "direction"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook records Tupia naming the land as Huahine; in the same days he writes that four islands lay one or two days' sail west of Tahiti, according to what they had been told.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Tupia's name for the island is Cook's report; the 'one or two days' sail' is attributed to Tupia and others together, not to Tupia alone."
+  },
+  "interpretationNotes": "The distances in days of sailing are Cook's record of what he and his officers were told. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ },
+ {
+  "id": "tupaia-rurutu-visited-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "rurutu",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1769,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Mon 14 Aug 1769 ('[Of the Austral Group.]') and Cook's list, asterisk on 'Ohiteroa'"
+   }
+  ],
+  "description": "South of Ra'iatea on 14 August 1769, Cook sighted land which Tupia called the island of 'Ohetiroa'; the list of Tupia's islands marks 'Ohiteroa' as one Tupia himself had been to. Wharton's footnote identifies it as Rurutu and says Tupia was right.",
+  "howKnown": "Cook's journal and list",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "direction",
+   "distance"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'saw land bearing South-East, which Tupia calls the Island of Ohetiroa.' A footnote by Wharton gives Rurutu, Austral group; the list gives 'Ohiteroa' with an asterisk.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Identification with Rurutu is Wharton's gloss; Cook's two spellings differ ('Ohetiroa' / 'Ohiteroa'). Cook later adds that Tupia said it was a day less from Ulietea than Manua."
+  },
+  "interpretationNotes": "Wharton's footnote (the editor's) identifies the island as Rurutu. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ },
+ {
+  "id": "tupaia-tubuai-indirect-report-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "tubuai",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1769,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Aug 1769 ('[Of the Austral Group.]'), paragraph beginning 'The farthest Island to the Southward that Tupia hath been at'"
+   }
+  ],
+  "description": "Cook writes that the farthest island south that Tupia has been at, or knows anything of, lies two days' sail from Ohetiroa and is called 'Moutou' (Wharton: Tubuai); Tupia said his father once told him there were islands still farther south.",
+  "howKnown": "Cook's journal; the 'father' report is hearsay inside Tupia's own account",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: the farthest island southward 'that Tupia hath been at, or knows anything of, lies but 2 days' Sail from Ohetiroa, and is called Moutou'; 'his father once told him that there was Islands to the Southward of it'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Cook's phrase 'been at, or knows anything of' does not separate visit from hearsay, so classified as an indirect report. Moutou = Tubuai is Wharton's gloss. Cook adds that he could not find Tupia knew of a continent; that is Cook's inference."
+  },
+  "interpretationNotes": "Cook's remark that Tupia had no notion of a continent is the diarist's inference and is not recorded as a claim of Tupaia. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ },
+ {
+  "id": "tupaia-manua-bird-island-mentioned-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "manua-bird-island",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 1769,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Aug 1769 ('[Of the Austral Group.]'), paragraph beginning 'Tupia says that their are several Islands'"
+   }
+  ],
+  "description": "Tupia told Cook of an island called Manua ('Bird Island'), three days' sail north-east of Ohetiroa and four days from Ra'iatea; Wharton's footnote says no island answers to this description. Cook says he will use the account to find it.",
+  "howKnown": "Cook's journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook records the name, the meaning 'Bird Island' and the days' sail; the footnote 'Tupia was right except with respect to Manua, as there is no island answering his description' is Wharton's.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Whether Tupia's island is misreported by Cook, misidentified by Wharton or a different island is not settled by the passage; kept as a mentioned island with uncertain status. Cook's list also asterisks 'Manua' as visited."
+  },
+  "interpretationNotes": "The record of failure to identify the island is the editor's; it should not be read as proving Tupaia's knowledge false. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ },
+ {
+  "id": "tupaia-boscawen-keppel-islands-visited-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "boscawen-keppel-islands",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1769,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Aug 1769 ('[Of the Austral Group.]'), paragraph beginning 'Since we have left Ulietea Tupia hath been very desirous'"
+   }
+  ],
+  "description": "Tupia urged Cook to steer west, saying the islands there were mostly ones he had been at; from his description of two of them Cook thought they were those Wallis had called Boscawen and Keppel, some 400 leagues west of Ra'iatea. Tupia said the voyage took 10 or 12 days out and 30 or more back in the large canoes.",
+  "howKnown": "Cook's journal",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: Tupia says 'the most of them he himself hath been at'; Cook identifies two of them with Wallis's Boscawen and Keppel's Islands, 'not less than 400 Leagues to the Westward of Ulietea'; sailing times as Tupia gave them.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Cook's identification with Wallis's islands is his inference; the modern names (Tafahi and Niuatoputapu) are the author's. The distance and days are Cook's relay of Tupia's account."
+  },
+  "interpretationNotes": "Cook's belief ('All this I believe to be true') is not independent confirmation. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ },
+ {
+  "id": "tupaia-tupaia-chart-islands-reliable-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "tupaia-chart-islands",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1769,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "'[Tupia's List of Islands.]' in the section 'Speculations on a Southern Continent' (end of the New Zealand chapters)"
+   }
+  ],
+  "description": "Cook lists islands that Tupia and others named, arranged by bearing from Tahiti, and says the list was taken from a chart Tupia drew with his own hand. Tupia first gave about 130 islands but laid down 74 on the chart; Cook marks 21 names with an asterisk as ones Tupia had himself been to. Cook adds that, before joining the ship, Tupia had hardly an idea of any land larger than Tahiti.",
+  "howKnown": "Cook's list and the chart it was copied from",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "direction",
+   "extent"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'The above list was taken from a Chart of the Islands drawn by Tupia's own hands'; 'He at one time gave us an account of near 130 Islands, but in his Chart he laid down only 74'; asterisked names are those Tupia 'himself has been at'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The chart itself (British Library) was not read here; the journal's list is a European copy with Cook's spellings. Wharton's footnote that 'this list is hopeless' and that most names cannot be recognised is the editor's opinion and is not adopted. Cook also warns that the bearings cannot be depended on."
+  },
+  "interpretationNotes": "Names that Wharton could not identify are kept off the map; the list is an unlocated record, not a set of positions. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ },
+ {
+  "id": "tupaia-society-islands-reliable-winds-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "society-islands",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1769,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Aug 1769 ('[August 1769. At Raiatea.]'), paragraph beginning 'Tupia tells us that during the months of November'"
+   }
+  ],
+  "description": "Cook records Tupia as saying that westerly winds with rain prevail in November, December and January; Cook adds (in the Admiralty copy) that the islanders know how to use the winds, so that east-west sailing between islands presents no difficulty.",
+  "howKnown": "Cook's journal",
+  "coverage": "partial",
+  "dimensions": [
+   "environment",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'Tupia tells us that during the months of November, December, and January Westerly winds, with rain, prevail'; a note says this paragraph is from the Admiralty copy.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The wind statement is Tupia's as relayed; the remark on navigational skill is Cook's."
+  },
+  "interpretationNotes": "Seasonal winds are part of the practical knowledge by which voyages were planned; the passage does not describe a navigation method. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ },
+ {
+  "id": "tupaia-poverty-bay-nz-visited-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "poverty-bay-nz",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1769,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Mon 9 Oct 1769 ('[October 1769. At Poverty Bay...]'), paragraph beginning 'We went again to the river side, having Tupia'"
+   }
+  ],
+  "description": "At Poverty Bay on New Zealand's North Island, Tupia spoke to Maori people on the far bank in his own language and, Cook says, they perfectly understood him, which surprised the Englishmen.",
+  "howKnown": "Cook's journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'Tupia spoke to them in his own Language, and it was an agreeable surprize to us to find that they perfectly understood him.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The passage shows mutual understanding, not that Tupaia knew New Zealand beforehand."
+  },
+  "interpretationNotes": "This is a language link recorded by Cook; it is not evidence of earlier contact, which the passage does not discuss. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ },
+ {
+  "id": "tupaia-nz-pa-fortified-villages-mentioned-1769",
+  "perspectiveId": "tupaia",
+  "featureId": "nz-pa-fortified-villages",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 1769,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Section '[Off Cape Runaway, North Island, New Zealand.]' (Nov 1769), paragraph on palisaded villages"
+   }
+  ],
+  "description": "Cook writes that Tupia had all along told them that the palisaded villages on hills along the coast were 'Mories' (places of worship); Cook himself thought they were places of retreat and defence.",
+  "howKnown": "Cook's journal",
+  "coverage": "point",
+  "dimensions": [
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'but Tupia had all along told us that they were Mories, or places of worship; but I rather think they are places of retreat or strong hold'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The two readings are not mutually exclusive and the passage does not say Tupia was wrong; only Cook disagreed."
+  },
+  "interpretationNotes": "Cook sets his own reading against Tupia's; the disagreement is Cook's. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook"
+ }
+]

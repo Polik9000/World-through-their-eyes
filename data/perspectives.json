@@ -288,5 +288,50 @@
   "existsTo": -609,
   "existenceNote": "The span runs from the accession of Tiglath-pileser I (c. 1114 BCE), the earliest royal inscriptions used here, to the fall of Harran/end of the Assyrian state (c. 609 BCE). Assyria as a polity is older; the span only reflects the period of the claims.",
   "description": "Geographical knowledge as recorded in Assyrian royal inscriptions (Tiglath-pileser I, Ashurnasirpal II, Shalmaneser III, Sargon II). The inscriptions are the king's own record of campaigns, tribute and conquests; 'lands' named are those the royal scribes listed as subdued, visited or tributary. They do not show what ordinary Assyrians, merchants or the army's scouts knew, and they exaggerate royal reach."
+ },
+ {
+  "id": "society-islands-navigators",
+  "type": "community",
+  "name": "Society Islands navigators and informants (as recorded in 1769-70)",
+  "shortName": "Society Islands navigators",
+  "existsFrom": 1769,
+  "existsTo": 1770,
+  "existenceNote": "Modelled only for the window 1769-70 because the only record read here is the diary evidence of Cook's first voyage. These dates are NOT a start for the knowledge: Pacific voyaging and geographical knowledge long predate any European record, and nothing here is a settlement chronology.",
+  "description": "Navigators, priests and other informants of Tahiti and the Leeward Society Islands (Ra'iatea, Huahine, Taha'a, Bora Bora) whom Cook, Banks and their shipmates questioned in 1769. What the atlas can show is mediated: a European diarist's report of what these people said and did, not their own words and not a complete picture of Polynesian geography. The claims name informants or navigators and do not attribute this knowledge to every islander."
+ },
+ {
+  "id": "tupaia",
+  "type": "individual",
+  "name": "Tupaia of Ra'iatea (Cook's 'Tupia')",
+  "shortName": "Tupaia",
+  "existsFrom": 1769,
+  "existsTo": 1770,
+  "existenceNote": "Modelled from 1769, when Cook's journal first records him on Tahiti, to 1770, when the journal records his death at Batavia (the exact date was not read). His birth year is not given in Cook's journal; the c. 1725 date often seen in the literature was not checked against any source read here. His knowledge existed before 1769; the model starts where the record starts.",
+  "description": "A priest and chief from Ra'iatea (Cook: 'a Native of Ulietea') who joined the Endeavour at Tahiti in July 1769 and guided and interpreted for Cook until his death at Batavia. Cook credits him with an extensive geographical knowledge of the island world and records a list of islands taken from a chart Tupaia drew. Everything here is Cook's report of Tupaia: his knowledge reaches us through a European diarist, with the diarist's spellings, identifications and doubts.",
+  "communityIds": [
+   "society-islands-navigators"
+  ]
+ },
+ {
+  "id": "james-cook",
+  "type": "individual",
+  "name": "James Cook",
+  "shortName": "James Cook",
+  "existsFrom": 1728,
+  "existsTo": 1779,
+  "existenceNote": "Born 1728, killed in Hawaii in February 1779. The claims used here start with the departure from Plymouth in 1768.",
+  "description": "Royal Navy officer and surveyor who commanded three Pacific voyages (1768-71, 1772-75, 1776-79). The atlas records what his journals and published narratives say he saw, charted and concluded. A charted coast is not knowledge of the interior, and a flag raised on a coast is a claim of possession, not control. The lands he reached were inhabited and known to their peoples.",
+  "communityIds": []
+ },
+ {
+  "id": "humboldt",
+  "type": "individual",
+  "name": "Alexander von Humboldt",
+  "shortName": "Alexander von Humboldt",
+  "existsFrom": 1769,
+  "existsTo": 1859,
+  "existenceNote": "Born 1769, died 1859. The claims used here come from his travels in the Orinoco basin in 1800 as narrated in the Personal Narrative.",
+  "description": "Prussian naturalist who travelled in Spanish America 1799-1804 with Aime Bonpland. The atlas records what the Personal Narrative (in the Ross translation) says about places he reached or learned of, and separates his own astronomical and measuring work from knowledge he took from missionaries, officials and Indigenous pilots.",
+  "communityIds": []
  }
 ]

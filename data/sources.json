@@ -1412,5 +1412,99 @@
     "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-2/ancient_records_assyria2_djvu.txt"
    ]
   }
+ },
+ {
+  "id": "cook-journal-1768",
+  "author": "James Cook",
+  "title": "Journal of the first voyage (Endeavour, 1768-71), ed. W. J. L. Wharton, Captain Cook's Journal During His First Voyage Round the World (London: Elliot Stock, 1893)",
+  "kind": "primary_text",
+  "dateFrom": 1768,
+  "dateTo": 1771,
+  "verification": "source_located",
+  "suggestedEdition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+  "note": "Entries are located by the date of the daily entry and the bracketed section heading of the 1893 edition (the e-text has no page numbers). Wharton's footnotes (modern identifications, comments) are the editor's, not Cook's, and are named as such. Some paragraphs are marked as added from the Admiralty copy. Dates are the ship's (noon-to-noon) dates.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1893 edition); Project Gutenberg",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/8106/pg8106.txt"
+   ],
+   "identifiers": {
+    "gutenberg": "8106"
+   }
+  }
+ },
+ {
+  "id": "cook-south-pole-1777",
+  "author": "James Cook",
+  "title": "A Voyage towards the South Pole, and Round the World (London, 1777), Project Gutenberg #15777 and #15869",
+  "kind": "primary_text",
+  "dateFrom": 1772,
+  "dateTo": 1775,
+  "verification": "source_located",
+  "suggestedEdition": "James Cook, A Voyage towards the South Pole and Round the World, 2 vols (London: Strahan & Cadell, 1777), Project Gutenberg #15777 (vol. 1) and #15869 (vol. 2)",
+  "note": "The published narrative of the second voyage, written up by Cook from his journal and prepared for the press (with editorial help) before the third voyage; it is not the raw log. Located by Book and Chapter.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1777); Project Gutenberg",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/15777/pg15777.txt",
+    "https://www.gutenberg.org/cache/epub/15869/pg15869.txt"
+   ],
+   "identifiers": {
+    "gutenberg": "15777; 15869"
+   }
+  }
+ },
+ {
+  "id": "cook-pacific-1784",
+  "author": "James Cook (and James King)",
+  "title": "A Voyage to the Pacific Ocean (1784), as reprinted in The Three Voyages of Captain Cook Round the World, vol. VI (London, 1821), Project Gutenberg #62507",
+  "kind": "primary_text",
+  "dateFrom": 1776,
+  "dateTo": 1780,
+  "verification": "source_located",
+  "suggestedEdition": "The Three Voyages of Captain Cook Round the World, 7 vols (London: Longman, 1821), vol. VI, Project Gutenberg #62507",
+  "note": "Third-voyage narrative as published in 1784 (Cook's journal to late 1779 was edited for the press after his death in February 1779; later parts are by King). Only chapters in Cook's own part, written before his death, are used here. Located by chapter heading.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1821 reprint); Project Gutenberg",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/62507/pg62507.txt"
+   ],
+   "identifiers": {
+    "gutenberg": "62507"
+   }
+  }
+ },
+ {
+  "id": "humboldt-narrative",
+  "author": "Alexander von Humboldt (with Aime Bonpland)",
+  "title": "Personal Narrative of Travels to the Equinoctial Regions of the New Continent, 1799-1804, tr. Thomasina Ross (London: George Bell, 1907), vols 1 and 2",
+  "kind": "primary_text",
+  "dateFrom": 1799,
+  "dateTo": 1804,
+  "verification": "source_located",
+  "suggestedEdition": "Thomasina Ross (tr.), Personal Narrative of Travels to the Equinoctial Regions of America during the Years 1799-1804 (George Bell & Sons, 1907), vol. 1 Project Gutenberg #6322, vol. 2 #7014",
+  "note": "Written up from his diaries and published in French from 1814 (the English volume dating of individual chapters was not checked). The Gutenberg volumes do not cover his Andean travel, so the Chimborazo ascent of 1802 is not narrated in the text read here. Located by the e-text chapter label (e.g. 2.23).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1907 reprint of the 19th-century translation); Project Gutenberg",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/6322/pg6322.txt",
+    "https://www.gutenberg.org/cache/epub/7014/pg7014.txt"
+   ],
+   "identifiers": {
+    "gutenberg": "6322; 7014"
+   }
+  }
  }
 ]

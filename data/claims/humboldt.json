@@ -1,0 +1,362 @@
+[
+ {
+  "id": "humboldt-casiquiare-rio-negro-junction-visited-1800",
+  "perspectiveId": "humboldt",
+  "featureId": "casiquiare-rio-negro-junction",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1800,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "humboldt-narrative",
+    "locator": "Vol. 2, Chapter 2.23 (entry beginning 'On the 10th of May, our canoe being ready')"
+   }
+  ],
+  "description": "Humboldt says that on 10 May he and Bonpland set out to go up the Rio Negro to the mouth of the Casiquiare, to fix its course and its entry into the Rio Negro by astronomical observation, and entered the Casiquiare eight miles from the small fort of San Carlos.",
+  "howKnown": "His own account of the voyage",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1800,
+  "retrospective": true,
+  "evidenceYear": 1814,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/7014/pg7014.txt",
+   "edition": "Thomasina Ross (tr.), Humboldt, Personal Narrative (George Bell & Sons, 1907), Project Gutenberg #6322 / #7014",
+   "passageNote": "Humboldt: 'we embarked to go up the Rio Negro as far as the mouth of the Cassiquiare'; 'we entered the Rio Cassiquiare at the distance of eight miles from the small fort of San Carlos.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The passage gives day and month; the year 1800 comes from the narrative's frame (travels 1799-1804), not from the sentence."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Presence is Humboldt's own; his route was shaped by an Indian pilot and missionaries named in the chapter. Published narrative (Personal Narrative, French 1814-31); the publication date of each chapter was not checked and 1814 is the first publication."
+ },
+ {
+  "id": "humboldt-orinoco-casiquiare-bifurcation-reliable-astronomical-1800",
+  "perspectiveId": "humboldt",
+  "featureId": "orinoco-casiquiare-bifurcation",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1800,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "humboldt-narrative",
+    "locator": "Vol. 2, Chapter 2.22 (paragraph beginning 'The Orinoco runs from its source')"
+   }
+  ],
+  "description": "Humboldt writes that the Orinoco, where it flows east to west, forms the celebrated bifurcation long disputed by geographers, and that he was the first to fix its situation by astronomical observation; one arm, the Casiquiare, runs north to south to the Rio Negro.",
+  "howKnown": "His own account",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1800,
+  "retrospective": true,
+  "evidenceYear": 1814,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/7014/pg7014.txt",
+   "edition": "Thomasina Ross (tr.), Humboldt, Personal Narrative (George Bell & Sons, 1907), Project Gutenberg #6322 / #7014",
+   "passageNote": "Humboldt: 'it forms that celebrated bifurcation so often disputed by geographers, of which I was the first enabled to determine the situation by astronomical observations.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The 'first' claim is Humboldt's own; the same narrative shows the link had long been accepted locally (separate claim)."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Humboldt's priority claim concerns astronomical positions, not the existence of the channel. Published narrative (Personal Narrative, French 1814-31); the publication date of each chapter was not checked and 1814 is the first publication."
+ },
+ {
+  "id": "humboldt-orinoco-casiquiare-bifurcation-indirect-report-prior-knowledge-1800",
+  "perspectiveId": "humboldt",
+  "featureId": "orinoco-casiquiare-bifurcation",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1800,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "humboldt-narrative",
+    "locator": "Vol. 2, Chapter 2.23 (paragraphs 'No one in these missions' and 'Since the year 1767')"
+   }
+  ],
+  "description": "Humboldt reports that for half a century no one in the missions had doubted the link between the Orinoco and Rio Negro river systems; he cites Spanish and Portuguese commissioners passing by it from 1756 and canoes making the trip yearly from 1767.",
+  "howKnown": "Humboldt's account of missionary, official and canoe-crew knowledge before his visit",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "connectivity",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1800,
+  "retrospective": true,
+  "evidenceYear": 1814,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/7014/pg7014.txt",
+   "edition": "Thomasina Ross (tr.), Humboldt, Personal Narrative (George Bell & Sons, 1907), Project Gutenberg #6322 / #7014",
+   "passageNote": "Humboldt: 'No one in these missions for half a century past had doubted the existence of communication between two great systems of rivers'; 'Since the year 1767, two or three canoes come annually'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The text dates Father Roman's voyage to both 1744 and 1774 in nearby paragraphs; the discrepancy is in the source. The knowledge is relayed by Humboldt; those people's own accounts are not read."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Local missionary and Indigenous-guided knowledge, as reported by a visitor. Published narrative (Personal Narrative, French 1814-31); the publication date of each chapter was not checked and 1814 is the first publication."
+ },
+ {
+  "id": "humboldt-amazon-rio-negro-basin-reliable-1800",
+  "perspectiveId": "humboldt",
+  "featureId": "amazon-rio-negro-basin",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1800,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "humboldt-narrative",
+    "locator": "Vol. 2, Chapter 2.22 (paragraph beginning 'The Orinoco runs from its source')"
+   }
+  ],
+  "description": "Humboldt states that an arm of the Orinoco, the Casiquiare, falls into the Guainia or Rio Negro, which in turn joins the Maranon (Amazon); the natural route from Angostura to Grand Para would therefore be up the Orinoco, down the Casiquiare, the Rio Negro and the Amazon.",
+  "howKnown": "His account, based on travel as far as San Carlos on the Rio Negro",
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity",
+   "extent"
+  ],
+  "earliestPossibleYear": 1800,
+  "retrospective": true,
+  "evidenceYear": 1814,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/7014/pg7014.txt",
+   "edition": "Thomasina Ross (tr.), Humboldt, Personal Narrative (George Bell & Sons, 1907), Project Gutenberg #6322 / #7014",
+   "passageNote": "Humboldt: 'One arm of the Orinoco, (the Cassiquiare,) running from north to south, falls into the Guainia, or Rio Negro, which, in its turn, joins the Maranon, or river Amazon.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "He travelled the Rio Negro only down to San Carlos; the Rio Negro's course to the Amazon is stated, not travelled. His route home was not through the Amazon."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "A statement of connectivity from a partly travelled and partly reported chain; the Amazon end is not covered by his own travel. Published narrative (Personal Narrative, French 1814-31); the publication date of each chapter was not checked and 1814 is the first publication."
+ },
+ {
+  "id": "humboldt-esmeralda-orinoco-visited-1800",
+  "perspectiveId": "humboldt",
+  "featureId": "esmeralda-orinoco",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1800,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "humboldt-narrative",
+    "locator": "Vol. 2, Chapter 2.24 (paragraph beginning 'We left the mission of Esmeralda on the 23rd of May')"
+   }
+  ],
+  "description": "Humboldt says he left Esmeralda on 23 May and did not go up the Orinoco beyond the mouth of the Rio Guapo; he reports that Indians posted armed at the cataract of the Guaharibos stopped white people advancing westward, so the sources of the river were not reached. Elsewhere he calls Esmeralda the place where 'ends the known world of the Spaniards'.",
+  "howKnown": "His own account",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "accessibility",
+   "politics"
+  ],
+  "earliestPossibleYear": 1800,
+  "retrospective": true,
+  "evidenceYear": 1814,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/7014/pg7014.txt",
+   "edition": "Thomasina Ross (tr.), Humboldt, Personal Narrative (George Bell & Sons, 1907), Project Gutenberg #6322 / #7014",
+   "passageNote": "Humboldt: 'We left the mission of Esmeralda on the 23rd of May'; 'We did not go up the Orinoco beyond the mouth of the Rio Guapo'; 'Indians are posted armed with bows and arrows to prevent the whites ... from advancing westward.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is from the narrative's frame. The Guaharibos passage describes what he was told about control of the upper river, not what he saw. The sources of the Orinoco were not reached by him."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Shows the limit of his journey and of Spanish reach, set by armed Indigenous communities according to his informants. Published narrative (Personal Narrative, French 1814-31); the publication date of each chapter was not checked and 1814 is the first publication."
+ },
+ {
+  "id": "humboldt-orinoco-river-course-reliable-1800",
+  "perspectiveId": "humboldt",
+  "featureId": "orinoco-river-course",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1800,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "humboldt-narrative",
+    "locator": "Vol. 2, Chapter 2.22 (paragraph beginning 'The Orinoco runs from its source')"
+   }
+  ],
+  "description": "Humboldt gives the Orinoco's course: from Esmeralda to San Fernando de Atabapo east to west, from San Fernando to the mouth of the Apure south to north through the Great Cataracts, and from the Apure to Angostura and the sea west to east.",
+  "howKnown": "His own account, from travel along most of the course",
+  "coverage": "partial",
+  "dimensions": [
+   "shape",
+   "direction",
+   "extent"
+  ],
+  "earliestPossibleYear": 1800,
+  "retrospective": true,
+  "evidenceYear": 1814,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/7014/pg7014.txt",
+   "edition": "Thomasina Ross (tr.), Humboldt, Personal Narrative (George Bell & Sons, 1907), Project Gutenberg #6322 / #7014",
+   "passageNote": "Humboldt: 'The Orinoco runs from its source, or at least from Esmeralda, as far as San Fernando de Atabapo, from east to west; ... from south to north, forming the Great Cataracts; ... from west to east.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "He did not reach the source; 'or at least from Esmeralda' marks that limit. The stretch from Angostura to the sea is described, not travelled in this passage."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "A description of direction by stretches, not a map. Published narrative (Personal Narrative, French 1814-31); the publication date of each chapter was not checked and 1814 is the first publication."
+ },
+ {
+  "id": "humboldt-tuamini-pimichin-portage-visited-1800",
+  "perspectiveId": "humboldt",
+  "featureId": "tuamini-pimichin-portage",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1800,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "humboldt-narrative",
+    "locator": "Vol. 2, Chapter 2.22 (paragraph beginning 'approaches very near the sources of some rivers')"
+   }
+  ],
+  "description": "Humboldt says that, to avoid the Orinoco between San Fernando and Esmeralda, travellers leave it near San Fernando, ascend the Atabapo, Temi and Tuamini, and have their boats carried across an isthmus of six thousand toises to the Cano Pimichin and the Rio Negro; he writes 'This was the course which we took.'",
+  "howKnown": "His own account; the portage was arranged through the missions",
+  "coverage": "point",
+  "dimensions": [
+   "connectivity",
+   "distance",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1800,
+  "retrospective": true,
+  "evidenceYear": 1814,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/7014/pg7014.txt",
+   "edition": "Thomasina Ross (tr.), Humboldt, Personal Narrative (George Bell & Sons, 1907), Project Gutenberg #6322 / #7014",
+   "passageNote": "Humboldt: 'the boats are carried across an isthmus six thousand toises broad, to the banks of a stream (the Cano Pimichin) which flows into the Rio Negro. This was the course which we took.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The portage exists as a regularly used route, known to missionaries; the sentence credits Humboldt only with travelling it. The year is from the narrative's frame."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "The route was already in use; his contribution was to travel and record it. Published narrative (Personal Narrative, French 1814-31); the publication date of each chapter was not checked and 1814 is the first publication."
+ },
+ {
+  "id": "humboldt-chimborazo-reliable-1803",
+  "perspectiveId": "humboldt",
+  "featureId": "chimborazo",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1803,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "humboldt-narrative",
+    "locator": "Vol. 1, Chapter 1.1 (the section on the visibility of high summits, 'The colossal summits of Quito and Peru')"
+   }
+  ],
+  "description": "Humboldt gives measurements he made at Riobamba of the dome of Chimborazo: 153 toises below the summit it is 673 toises in breadth, and that point is itself about 1300 toises higher than the peak of Teneriffe; he adds that its snows are seen from Guayaquil at the end of the rainy season.",
+  "howKnown": "His own account (measurements at Riobamba)",
+  "coverage": "partial",
+  "dimensions": [
+   "shape",
+   "extent",
+   "location"
+  ],
+  "earliestPossibleYear": 1802,
+  "retrospective": true,
+  "evidenceYear": 1814,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/6322/pg6322.txt",
+   "edition": "Thomasina Ross (tr.), Humboldt, Personal Narrative (George Bell & Sons, 1907), Project Gutenberg #6322 / #7014",
+   "passageNote": "Humboldt: 'According to the measures I made at Riobamba, in 1803, the dome of the Chimborazo, 153 toises below its summit ... is still 673 toises (1312 metres) in breadth.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The passage says 1803; other accounts of his Quito travels use 1802, which was not checked here (earliest year set accordingly). This is a measurement made at Riobamba, not an ascent: the 1802 ascent is not narrated in the volumes read, so no presence on the mountain is claimed."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "No claim about reaching the mountain is made; only the measurements the passage reports. Published narrative (Personal Narrative, French 1814-31); the publication date of each chapter was not checked and 1814 is the first publication."
+ }
+]

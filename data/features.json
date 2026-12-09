@@ -5960,5 +5960,560 @@
    "type": "unlocated"
   },
   "geometryNotes": "Deliberately not placed. The inscription gives ethnonyms (Ekwesh, Teresh, Luka, Sherden, Shekelesh) with no stated homelands; modern identifications (Achaeans, Lycians, Sardinians, Etruscans, Sicilians) are speculative and are NOT the Egyptian text."
+ },
+ {
+  "id": "plymouth-sound",
+  "modernName": "Plymouth, England",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -4.14,
+     50.37
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "funchal-madeira",
+  "modernName": "Funchal, Madeira",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -16.91,
+     32.65
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "success-bay-tierra-del-fuego",
+  "modernName": "Bahia Buen Suceso, Tierra del Fuego (Cook's Bay of Success)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -65.27,
+     -54.82
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "matavai-bay-tahiti",
+  "modernName": "Matavai Bay, Tahiti",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -149.37,
+     -17.5
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's anchorage ('Royal Bay'); the Tahitian district and chiefly centres are not mapped here."
+ },
+ {
+  "id": "poverty-bay-nz",
+  "modernName": "Poverty Bay (Turanganui), North Island, New Zealand",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     178.04,
+     -38.69
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's name; the Maori name is Turanganui-a-Kiwa. Cook's journal writes longitudes as degrees west (181 deg W); this point uses modern east longitude."
+ },
+ {
+  "id": "queen-charlotte-sound",
+  "modernName": "Queen Charlotte Sound / Totaranui, South Island, New Zealand",
+  "kind": "sea",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     174.0,
+     -41.2
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's anchorage was Ship Cove (editor's gloss)."
+ },
+ {
+  "id": "botany-bay",
+  "modernName": "Botany Bay, New South Wales",
+  "kind": "sea",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     151.19,
+     -34.0
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "endeavour-river",
+  "modernName": "Endeavour River (Cooktown), Queensland",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     145.25,
+     -15.46
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "possession-island-torres-strait",
+  "modernName": "Possession Island, Torres Strait",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     142.4,
+     -10.73
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's 'Possession Island' is identified here by name only; Wharton's footnote notes the recognised track lay farther north."
+ },
+ {
+  "id": "batavia",
+  "modernName": "Batavia (Jakarta)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     106.81,
+     -6.13
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "raiatea",
+  "modernName": "Ra'iatea (Ulietea), Society Islands",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -151.43,
+     -16.83
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Island centre; Cook's anchorage and Tupaia's family lands at 'Oraotanue' are not located."
+ },
+ {
+  "id": "huahine",
+  "modernName": "Huahine, Society Islands",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -151.0,
+     -16.73
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "maupiti",
+  "modernName": "Maupiti (Cook/Tupia: Maurua), Society Islands",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -152.25,
+     -16.45
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Identification (Maurua = Maupiti) is the author's own modern reading, not stated in the journal; the journal gives a bearing from Bolabola."
+ },
+ {
+  "id": "tupai",
+  "modernName": "Tupai atoll (Cook: Tubai), Society Islands",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -151.83,
+     -16.87
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook records Tupia's name 'Tubai' and a position north of Bolabola; the identification as Tupai atoll is a modern reading by the author of this data, not stated in the journal."
+ },
+ {
+  "id": "rurutu",
+  "modernName": "Rurutu, Austral Islands (Cook/Tupia: Ohetiroa)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -151.35,
+     -22.45
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Wharton's footnote identifies Ohetiroa as Rurutu."
+ },
+ {
+  "id": "tubuai",
+  "modernName": "Tubuai, Austral Islands (Cook/Tupia: Moutou)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -149.47,
+     -23.38
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Wharton's footnote identifies Moutou as Tubuai."
+ },
+ {
+  "id": "boscawen-keppel-islands",
+  "modernName": "Tafahi and Niuatoputapu, northern Tonga (Wallis's Boscawen and Keppel islands)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -173.75,
+     -15.9
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook identifies the islands Tupia described with Wallis's 'Boscawen and Keppel's Islands'; the modern names are the author's own identification, approximate."
+ },
+ {
+  "id": "society-islands",
+  "modernName": "Society Islands (Tahiti and the Leeward islands)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A European collective name (Cook's). Not drawn: a region outline would be a modern construct."
+ },
+ {
+  "id": "manua-bird-island",
+  "modernName": "Manua ('Bird Island') of Tupia's account",
+  "kind": "island",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Cook records Tupia's 'Manua' three days' sail north-east of Ohetiroa and four days from Ra'iatea; Cook's editor says no island answers the description. Not located."
+ },
+ {
+  "id": "tupaia-chart-islands",
+  "modernName": "Islands named on Tupaia's chart (Cook's list of 74)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A list of names with bearings from Tahiti; most names are not identified with certainty. Not located."
+ },
+ {
+  "id": "nz-pa-fortified-villages",
+  "modernName": "Fortified hilltop villages (pa) seen on the New Zealand coast",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A kind of site seen at many places on Cook's coastal track; not a single place."
+ },
+ {
+  "id": "new-zealand-coast",
+  "modernName": "Coasts of the two main islands of New Zealand (Cook's charted track)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The coastline Cook sailed and charted in 1769-70; the interior is not shown. The coast was not 'discovered' in the sense of first known: it was inhabited and known to its peoples. Not drawn as an outline."
+ },
+ {
+  "id": "east-coast-new-holland",
+  "modernName": "East coast of Australia from about 38 deg S to Cape York (Cook's charted track, 1770)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The coastline Cook sailed in 1770; the interior is not shown and the coast was inhabited and known to its peoples. Not drawn as an outline."
+ },
+ {
+  "id": "southern-continent",
+  "modernName": "Hypothesised southern continent (terra australis)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A speculative land mass in European geography. Not located; Cook argued against a habitable one."
+ },
+ {
+  "id": "southern-ocean-ice-islands",
+  "modernName": "Ice islands of the Southern Ocean met in December 1772",
+  "kind": "sea",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Floating ice met on the Resolution's track near 51-52 deg S, 21 deg E; positions are Cook's noon positions, not a place."
+ },
+ {
+  "id": "resolution-antarctic-circle-1773",
+  "modernName": "Resolution at the Antarctic Circle, 17 January 1773 (about 66 deg 36 min S, 39 deg 35 min E)",
+  "kind": "sea",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.58,
+     -66.61
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's noon position (66 deg 36' 30'' S, 39 deg 35' E). A point on the open sea, not a place on land."
+ },
+ {
+  "id": "resolution-71s-1774",
+  "modernName": "Resolution at 71 deg 10 min S, 106 deg 54 min W (30 January 1774)",
+  "kind": "sea",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -106.9,
+     -71.17
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's own position when ice stopped him. A point on the open sea, not a place on land."
+ },
+ {
+  "id": "hawaiian-islands",
+  "modernName": "Hawaiian Islands (Cook's Sandwich Islands), first sighting 18 January 1778",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Cook's first sighting position was about 21 deg 12' N, 200 deg 41' E (= 159 deg W); the islands were inhabited and known to their peoples. Not located here."
+ },
+ {
+  "id": "icy-cape-alaska",
+  "modernName": "Icy Cape, Alaska",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -161.88,
+     70.33
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's name; modern position approximate."
+ },
+ {
+  "id": "casiquiare-rio-negro-junction",
+  "modernName": "Mouth of the Casiquiare at the Rio Negro (near San Carlos), Venezuela",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -67.08,
+     2.02
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "orinoco-casiquiare-bifurcation",
+  "modernName": "Bifurcation of the Orinoco into the Casiquiare, Venezuela",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -65.8,
+     3.15
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Approximate; Humboldt's own astronomical position is not quoted here."
+ },
+ {
+  "id": "esmeralda-orinoco",
+  "modernName": "Esmeralda, Upper Orinoco, Venezuela",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -65.55,
+     3.17
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "chimborazo",
+  "modernName": "Chimborazo, Ecuador",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -78.82,
+     -1.47
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "A volcano summit, not a settlement; 'settlement' is the nearest allowed kind."
+ },
+ {
+  "id": "amazon-rio-negro-basin",
+  "modernName": "Orinoco-Rio Negro-Amazon river system",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A river network, not a single place."
+ },
+ {
+  "id": "tuamini-pimichin-portage",
+  "modernName": "Tuamini-Pimichin portage between the Orinoco and Rio Negro basins",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A portage across an isthmus of about six thousand toises; its exact line is not given. Not located."
+ },
+ {
+  "id": "orinoco-river-course",
+  "modernName": "Course of the Orinoco as described by Humboldt",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A river course; no line is drawn."
  }
 ]

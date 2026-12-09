@@ -4,10 +4,10 @@ Authoritative schemas: `schema/*.schema.json`. Files in `data/`:
 
 | File | Entity | Key fields |
 |---|---|---|
-| `perspectives.json` | who is looking | `type` (civilization, community, social_group, individual, aggregate), `existsFrom`/`existsTo`, `communityIds` (individuals), `memberIds` (aggregates), `description`, `scopeNote` |
-| `features.json` | places | geometry spec: `country` / `circle` / `point` / `unlocated`; optional Pleiades id; `modernName` |
+| `perspectives.json` | who is looking | `type` (civilization, community, social_group, individual, aggregate), `existsFrom`/`existsTo`, `communityIds` (individuals), `members` (aggregates), `description`, `existenceNote` |
+| `features.json` | places | geometry spec: `country` / `circle` / `point` / `inline` / `unlocated`; `geometryQuality`, `geometrySource`, `geometryMethod`, `disputed`; optional Pleiades id; `modernName` |
 | `claims/<perspective>.json` | what they knew | see below |
-| `sources.json` | bibliography | `author`, `title`, `kind`, dates, `verification` (`unreviewed` / `locator_checked` / `expert_reviewed`), `suggestedEdition` |
+| `sources.json` | bibliography | `author`, `title`, `kind`, dates, `verification` (`unreviewed` / `source_located` / `locator_checked` / `expert_reviewed`), `access` (observed availability, licence, URLs), `suggestedEdition` |
 | `events.json` | timeline markers | year, label, perspectives, optional source |
 | `transmissions.json` | knowledge flows | from/to perspective, route, years, `confidence`, citations |
 | `maps.json` | gallery | image provider/file/licence, projection, `limitations`, `overlayPolicy` |
@@ -21,9 +21,14 @@ Authoritative schemas: `schema/*.schema.json`. Files in `data/`:
 | `confidence` | secure · probable · uncertain · disputed (qualitative only — no fake percentages) |
 | `evidenceType` | primary_source · contemporary_map · secondary_academic · archaeological_evidence · modern_reconstruction · reasoned_inference · speculative_illustration · insufficient_evidence |
 | `coverage` | full · partial · coastal · point · local |
-| `firstDocumentedYear` | earliest year the knowledge is *attested* (what the engine uses) |
-| `earliestPossibleYear` | earliest year it *could* have been known — shown as "possibly known" before attestation |
-| `validUntilYear` | when it was lost/superseded, if so |
+| `firstDocumentedYear` | the one hard start: when the knowledge is attested (for retrospective testimony, the described period) |
+| `earliestPossibleYear` / `latestPossibleYear` | uncertainty bounds only; never a start. Between `latestPossibleYear` and the start a claim is "held, not yet documented" |
+| `retrospective`, `evidenceYear` | source describes an earlier period than its own composition |
+| `persistence`, `lastAttestedYear` | `assumed_continuous` (default) or `attested_period` |
+| `validUntilYear`, `endKind` | end of validity: corrected / superseded / attestation_ends / knowledge_lost (needs justification) |
+| `attribution`, `subgroup` | whose knowledge: personally_experienced … unsupported_assumption |
+| `dimensions` | existence, location, shape, extent, distance, direction, connectivity, accessibility, environment, culture, politics, cosmology |
+| `verification` | per-claim level (unreviewed → source_located → locator_confirmed → passage_supports → expert_reviewed), `checkedBy`, `checkedOn`, `url`, `edition`, `passageNote`, `checks`, `corrections`, `competingInterpretations` |
 | `citations` | ≥1 `{sourceId, locator}`; locator must be specific (book/page/section) |
 | `supersedes`, `transmissionId` | replacement and provenance links |
 
@@ -33,3 +38,5 @@ Authoritative schemas: `schema/*.schema.json`. Files in `data/`:
 
 ## Validation (`scripts/lib/checks.mjs`)
 JSON-schema; unique ids; referential integrity; claims inside the perspective's existence period; individuals only within lifetimes; citation presence and locators; evidence-kind vs `evidenceType`; anachronism (claim year before the source's date); supersession consistency; duplicate claims; geometry ring closure and coordinate ranges; aggregate membership; gallery-map licence fields. Errors fail the build; warnings are reported.
+
+Full semantics of the temporal, attribution, geometry and verification fields: [HISTORICAL_DATA_STANDARDS.md](HISTORICAL_DATA_STANDARDS.md). Generated, not hand-edited: `public/data/geometry.json` (inline + modern geometry merged by `build-data`), `data/research/queue.json`, `docs/audits/VERIFICATION_REPORT.md`.

@@ -2,16 +2,20 @@
 
 An interactive atlas of **what people believed the world looked like** — not what it was. Pick a perspective (a civilization, a community, a social group, a single person, or all of them together), pick a year (BCE or CE), and see which parts of the world that perspective had documented knowledge of, and how.
 
-> **Status: working MVP with a draft dataset.** Every claim carries a source and a locator, but source `verification` is `unreviewed` for all but one entry. Treat each claim as a lead to check against the cited work, not as settled fact. The app shows this in a banner.
+> **Status: working atlas with a partly verified draft dataset.** Every claim carries a source and a locator. Verification is recorded **per claim**: of 264 claims, 32 had their passage read in an accessible edition (`passage_supports`, an AI-assisted check, **not** expert review), 1 has a confirmed locator, and 231 are still `unreviewed`. No claim has been reviewed by a human expert. Treat unreviewed claims as leads to check, not settled fact. See [docs/audits/VERIFICATION_REPORT.md](docs/audits/VERIFICATION_REPORT.md) and [docs/audits/PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md).
 
 ## Run it
 
 ```bash
 npm install
 npm run dev          # builds data, serves http://localhost:5173
-npm test             # data build + 48 unit/data tests
+npm test             # data build + unit/data tests
+npm run e2e:install            # once: Chromium for Playwright
 npm run build && npm run e2e   # production build + browser tests (Playwright)
 npm run data:validate          # dataset validator only
+npm run research:queue         # regenerate the verification queue
+npm run research:report        # regenerate docs/audits/VERIFICATION_REPORT.md
+npm run research:probe         # which research sources are reachable today
 ```
 
 Requires Node 20+. No API keys, no tile servers: the map uses a blank MapLibre style over local GeoJSON. Rebuilding the reference geometry (`scripts/build_geometry.py`) needs Python 3 with `shapely` and the Natural Earth files from `scripts/fetch_reference.sh`; the generated files are committed, so you normally don't need to.
@@ -26,11 +30,13 @@ Requires Node 20+. No API keys, no tile servers: the map uses a blank MapLibre s
 | **Transmission** | How knowledge moved between perspectives (e.g. Ptolemy → al-Idrisi → Latin Europe), with uncertainty. |
 | **Compare** | Two perspectives/years side by side (synced) or overlaid. |
 
-Also: timeline with BCE/CE input, play/pause with speed, event markers and prev/next; a **map gallery** of real historical maps (public-domain Commons images, never forcibly overlaid); search; light/dark theme; keyboard navigation; mobile bottom sheets; shareable URL state; English UI with a partial Czech dictionary.
+Also: timeline with BCE/CE input, play/pause with speed, event markers and prev/next; a **map gallery** of real historical maps (public-domain Commons images, never forcibly overlaid); search; light/dark theme; keyboard navigation; mobile bottom sheets; shareable URL state; English and Czech UI (complete dictionaries, enforced by a test). New in Phase 2: per-claim verification badges, a coverage panel (documented features over time and a coarse grid, deliberately not a "% of the Earth known" figure), a fog-of-war toggle, a compare summary, a perspective filter, dashed outlines for approximate shapes, and an optional globe projection.
 
-## Perspectives in the MVP (11)
+## Perspectives (12)
 
-Ancient Greece · Roman Republic/Empire · Han China · Abbasid Caliphate · Latin Christian Europe · Norse North Atlantic · Medieval Latin peasants (social group, with explicit evidence categories) · Ptolemy · al-Idrisi · Columbus · an aggregate of all community perspectives. 255 claims, 76 features, 77 sources, 33 events, 14 transmissions, 6 gallery maps, 3 reconstruction geometries.
+Ancient Greece · Roman Republic/Empire · Han China · Abbasid Caliphate · Latin Christian Europe · Norse North Atlantic · Medieval Latin peasants (social group, with explicit evidence categories) · Ptolemy · al-Idrisi · Columbus · Herodotus · an aggregate of all community perspectives. 264 claims, 79 features, 77 sources, 33 events, 14 transmissions, 6 gallery maps, 3 reconstruction geometries.
+
+Known limits: 31 features still draw a modern country outline and 15 are schematic circles (both labelled in the app and flagged by the validator); coverage is Eurasia-centred; no perspective for the Americas other than Columbus's view and no Indigenous or Southern-hemisphere civilisation yet. See [docs/audits/PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md).
 
 ## Add data
 
@@ -54,8 +60,8 @@ Years are signed integers (`-44` = 44 BCE); there is no year 0.
 
 ## Documents
 
-[docs/RESEARCH.md](docs/RESEARCH.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATA_MODEL.md](docs/DATA_MODEL.md) · [docs/HISTORICAL_METHODOLOGY.md](docs/HISTORICAL_METHODOLOGY.md) · [ROADMAP.md](ROADMAP.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
+[docs/RESEARCH.md](docs/RESEARCH.md) · [docs/RESEARCH_WORKFLOW.md](docs/RESEARCH_WORKFLOW.md) · [docs/SOURCE_VERIFICATION_GUIDE.md](docs/SOURCE_VERIFICATION_GUIDE.md) · [docs/HISTORICAL_DATA_STANDARDS.md](docs/HISTORICAL_DATA_STANDARDS.md) · [docs/RESEARCH_SOURCES.md](docs/RESEARCH_SOURCES.md) · [docs/LICENSING.md](docs/LICENSING.md) · [docs/EXPANSION_RESEARCH.md](docs/EXPANSION_RESEARCH.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATA_MODEL.md](docs/DATA_MODEL.md) · [docs/HISTORICAL_METHODOLOGY.md](docs/HISTORICAL_METHODOLOGY.md) · [ROADMAP.md](ROADMAP.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Licences
 
-Code: MIT (see `LICENSE`). The dataset under `data/` is covered by the same licence unless you decide on a separate data licence (e.g. CC BY 4.0) — not yet decided. Reference geometry: Natural Earth, public domain. Place coordinates: Pleiades, CC BY 3.0 (attributed in the map). Gallery images: Wikimedia Commons, reported public domain — licence names were read from the Commons API and should be confirmed on each file page before redistribution.
+Code: MIT (see `LICENSE`). **Dataset licence: not yet decided** — see [docs/LICENSING.md](docs/LICENSING.md) for the recommendation. Reference geometry: Natural Earth, public domain. Place coordinates: Pleiades, CC BY 3.0 (attributed in the map). Gallery images: Wikimedia Commons, reported public domain — licence names were read from the Commons API and should be confirmed on each file page before redistribution.

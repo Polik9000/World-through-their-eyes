@@ -11,7 +11,13 @@ warnings.forEach((w) => console.warn('warning:', w))
 if (errors.length) { errors.forEach((e) => console.error('ERROR:  ', e)); console.error(`\nData build failed: ${errors.length} error(s).`); process.exit(1) }
 const { modernGeometry, ...atlas } = data
 atlas.claims = atlas.claims.map(({ _file, ...c }) => c)
-atlas.meta = { schemaVersion: 2, datasetStatus: 'draft', counts: Object.fromEntries(Object.entries(atlas).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length])) }
+atlas.meta = { schemaVersion: 2, datasetStatus: 'draft', builtFrom: 'data/*.json',
+  licensing: { code: 'MIT (LICENSE)', dataset: 'Not yet decided — see docs/LICENSING.md', thirdParty: [
+    { what: 'Reference outlines and land', licence: 'Natural Earth, public domain' },
+    { what: 'Place coordinates (where a Pleiades id is given)', licence: 'Pleiades, CC BY 3.0' },
+    { what: 'Gallery map images (hot-linked, not redistributed)', licence: 'Per file on Wikimedia Commons, recorded in data/maps.json' },
+    { what: 'Passages read for verification (not copied into the dataset)', licence: 'Perseus Digital Library texts, CC BY-SA; only paraphrases are stored' } ] },
+  counts: Object.fromEntries(Object.entries(atlas).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length])) }
 fs.mkdirSync(path.join(ROOT, 'public', 'data'), { recursive: true })
 fs.writeFileSync(path.join(ROOT, 'public', 'data', 'geometry.json'), JSON.stringify(modernGeometry))
 const out = path.join(ROOT, 'public', 'data', 'atlas.json')

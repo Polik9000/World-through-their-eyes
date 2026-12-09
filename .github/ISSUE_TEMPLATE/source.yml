@@ -1,0 +1,17 @@
+name: Source suggestion
+description: Suggest a source or an accessible edition
+labels: [source]
+body:
+  - type: input
+    id: work
+    attributes: {label: Author and title}
+    validations: {required: true}
+  - type: input
+    id: edition
+    attributes: {label: Edition / translation and where to read it}
+  - type: input
+    id: licence
+    attributes: {label: Licence or rights status of the scan or text, description: Only what you verified.}
+  - type: textarea
+    id: why
+    attributes: {label: Which perspective or claims would it support or correct?}

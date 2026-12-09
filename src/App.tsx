@@ -1,0 +1,234 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import MapView, { type MapViewState, type TxView } from './components/MapView'
+import Timeline, { YearField } from './components/Timeline'
+import PerspectivePanel from './components/PerspectivePanel'
+import InfoPanel from './components/InfoPanel'
+import Legend from './components/Legend'
+import SearchBox from './components/SearchBox'
+import Gallery from './components/Gallery'
+import About from './components/About'
+import { loadAll, type Loaded } from './lib/data'
+import { buildIndex, changeYears, resolveKnowledge } from './lib/resolve'
+import { styleCompare, styleResolution, labelFor } from './lib/styles'
+import { DEFAULT_STATE, decodeState, encodeState, type AppState, type Mode } from './lib/urlstate'
+import type { Theme } from './lib/palette'
+import { LANGS, makeT, type Lang } from './i18n'
+import { MAX_YEAR, MIN_YEAR, addYears, formatYear, fromAstronomical, toAstronomical } from './lib/years'
+import type { FeatureStyle } from './lib/palette'
+
+const MODES: { id: Mode; key: 'modeKnown' | 'modeReconstruction' | 'modeActual' | 'modeTransmission' | 'modeCompare'; hint: 'modeKnownHint' | 'modeReconHint' | 'modeActualHint' | 'modeTransHint' | 'modeCompareHint' }[] = [
+  { id: 'known', key: 'modeKnown', hint: 'modeKnownHint' }, { id: 'recon', key: 'modeReconstruction', hint: 'modeReconHint' }, { id: 'actual', key: 'modeActual', hint: 'modeActualHint' },
+  { id: 'transmission', key: 'modeTransmission', hint: 'modeTransHint' }, { id: 'compare', key: 'modeCompare', hint: 'modeCompareHint' },
+]
+const EMPTY = new Map<string, FeatureStyle>()
+const fade = (m: Map<string, FeatureStyle>, k: number) => new Map([...m].map(([id, s]) => [id, { ...s, opacity: s.opacity * k }]))
+
+export default function App() {
+  const [data, setData] = useState<Loaded | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [s, setS] = useState<AppState>(() => ({ ...DEFAULT_STATE, ...decodeState(location.hash) }))
+  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem('wtte-theme') as Theme) || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
+  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('wtte-lang') as Lang) || 'en')
+  const [sheet, setSheet] = useState<'none' | 'persp' | 'info'>('none')
+  const [sidebar, setSidebar] = useState(true)
+  const [legendOpen, setLegendOpen] = useState(() => matchMedia('(min-width: 900px)').matches)
+  const [gallery, setGallery] = useState(false), [about, setAbout] = useState(false)
+  const [playing, setPlaying] = useState(false), [speed, setSpeed] = useState(50)
+  const [txSel, setTxSel] = useState<string | null>(null)
+  const [view, setView] = useState<MapViewState | undefined>()
+  const [fit, setFit] = useState(0)
+  const [toast, setToast] = useState<string | null>(null)
+  const t = useMemo(() => makeT(lang), [lang])
+
+  useEffect(() => { loadAll().then(setData).catch((e) => setError(String(e))) }, [])
+  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('wtte-theme', theme) }, [theme])
+  useEffect(() => { document.documentElement.lang = lang; localStorage.setItem('wtte-lang', lang) }, [lang])
+  useEffect(() => { history.replaceState(null, '', '#' + encodeState(s)) }, [s])
+  useEffect(() => { if (!toast) return; const id = setTimeout(() => setToast(null), 4500); return () => clearTimeout(id) }, [toast])
+  const patch = useCallback((p: Partial<AppState>) => setS((o) => ({ ...o, ...p })), [])
+  const setYear = useCallback((y: number) => setS((o) => ({ ...o, year: Math.max(MIN_YEAR, Math.min(MAX_YEAR, y)), ...(o.linkDates ? { yearB: Math.max(MIN_YEAR, Math.min(MAX_YEAR, y)) } : {}) })), [])
+
+  const index = useMemo(() => (data ? buildIndex(data.atlas) : null), [data])
+  const opts = useMemo(() => ({ includeCommunity: s.includeCommunity, includePossible: s.includePossible }), [s.includeCommunity, s.includePossible])
+  const yearB = s.linkDates ? s.year : s.yearB
+  const resA = useMemo(() => (index ? resolveKnowledge(index, s.perspectiveId, s.year, opts) : null), [index, s.perspectiveId, s.year, opts])
+  const resB = useMemo(() => (index && s.mode === 'compare' ? resolveKnowledge(index, s.compareB, yearB, opts) : null), [index, s.mode, s.compareB, yearB, opts])
+  const names = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f.modernName])), [data])
+  const perspective = data?.atlas.perspectives.find((p) => p.id === s.perspectiveId)
+
+  // ---- selecting perspectives: out-of-range selections jump to a year inside the modelled period, and say so ----
+  const goTo = useCallback((id: string, year?: number) => {
+    if (!data || !index) return
+    const p = data.atlas.perspectives.find((x) => x.id === id)!
+    let y = year ?? s.year
+    if (y < p.existsFrom || y > p.existsTo) {
+      const cy = changeYears(index, id).filter((c) => c >= p.existsFrom && c <= p.existsTo)
+      const target = y < p.existsFrom ? (cy[0] ?? p.existsFrom) : (cy[cy.length - 1] ?? p.existsTo)
+      setToast(`${p.shortName} is modelled for ${formatYear(p.existsFrom)} – ${formatYear(p.existsTo)}; jumped to ${formatYear(target)}.`)
+      y = target
+    }
+    setTxSel(null)
+    setS((o) => ({ ...o, perspectiveId: id, year: y, ...(o.linkDates ? { yearB: y } : {}), featureId: null }))
+    setSheet('none'); setFit((n) => n + 1)
+  }, [data, index, s.year])
+
+  // ---- events ----
+  const relevantEvents = useMemo(() => {
+    if (!data || !perspective) return { rel: new Set<string>(), list: [] as typeof data extends null ? never : Loaded['atlas']['events'] }
+    const ids = perspective.type === 'aggregate' ? new Set(perspective.members) : new Set([perspective.id])
+    const rel = new Set(data.atlas.events.filter((e) => !e.perspectiveIds || e.perspectiveIds.some((x) => ids.has(x))).map((e) => e.id))
+    return { rel, list: [...data.atlas.events].sort((a, b) => a.year - b.year) }
+  }, [data, perspective])
+  const stepEvent = useCallback((dir: 1 | -1) => {
+    const pool = relevantEvents.list.filter((e) => relevantEvents.rel.has(e.id))
+    const cand = dir === 1 ? pool.filter((e) => e.year > s.year) : pool.filter((e) => e.year < s.year).reverse()
+    if (cand[0]) setYear(cand[0].year)
+  }, [relevantEvents, s.year, setYear])
+
+  // ---- playback ----
+  const yearRef = useRef(s.year); yearRef.current = s.year
+  useEffect(() => {
+    if (!playing || !perspective) return
+    const lo = Math.max(MIN_YEAR, perspective.existsFrom), hi = Math.min(MAX_YEAR, perspective.existsTo)
+    let acc = toAstronomical(yearRef.current < lo || yearRef.current >= hi ? lo : yearRef.current)
+    let last = performance.now(), raf = 0, shown = fromAstronomical(Math.floor(acc))
+    const tick = (now: number) => {
+      acc += speed * ((now - last) / 1000); last = now
+      const y = fromAstronomical(Math.floor(acc))
+      if (y >= hi) { setYear(hi); setPlaying(false); return }
+      if (y !== shown) { shown = y; setYear(y) }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [playing, speed, perspective, setYear])
+
+  // ---- keyboard shortcuts ----
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement
+      if (el.closest('input, select, textarea, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return
+      if (e.key === ',') stepEvent(-1)
+      else if (e.key === '.') stepEvent(1)
+      else if (e.key.toLowerCase() === 'p') setPlaying((v) => !v)
+      else if (e.key === 'Escape') { setSheet('none'); setTxSel(null) }
+    }
+    window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
+  }, [stepEvent])
+
+  if (error) return <div className="splash" role="alert">{t('loadError')} {error}</div>
+  if (!data || !index || !resA || !perspective) return <div className="splash" role="status">{t('loading')}</div>
+
+  const atlas = data.atlas
+  const compare = s.mode === 'compare'
+  const overlay = compare && s.layout === 'overlay' && resB
+  let stylesA = EMPTY, stylesB = EMPTY, labelsA = new Map<string, string>(), labelsB = new Map<string, string>()
+  if (s.mode === 'known' || s.mode === 'recon' || s.mode === 'transmission') { stylesA = styleResolution(resA, theme); labelsA = labelFor(resA, names) }
+  if (s.mode === 'recon' || s.mode === 'transmission') stylesA = fade(stylesA, s.mode === 'recon' ? 0.55 : 0.4)
+  if (compare && resB) {
+    if (overlay) { const c = styleCompare(resA, resB, theme); stylesA = c.styles; labelsA = new Map([...c.styles.keys()].map((id) => [id, resA.features.get(id) ? labelFor(resA, names).get(id)! : labelFor(resB, names).get(id)!])) }
+    else { stylesA = styleResolution(resA, theme); labelsA = labelFor(resA, names); stylesB = styleResolution(resB, theme); labelsB = labelFor(resB, names) }
+  }
+  const memberIds = perspective.type === 'aggregate' ? perspective.members! : [perspective.id]
+  const hist = s.mode === 'recon' ? atlas.historicalGeometry.filter((h) => memberIds.includes(h.perspectiveId) && s.year >= h.validFrom && s.year <= h.validTo) : []
+  const tx: TxView[] = s.mode === 'transmission' ? atlas.transmissions.filter((x) => x.perspectiveIds.some((id) => memberIds.includes(id))).map((x) => ({ t: x, year: s.year })) : []
+  const onSelect = (id: string | null) => { setTxSel(null); patch({ featureId: id }); if (id) setSheet('info') }
+  const onSelectTx = (id: string) => { setTxSel(id); setSheet('info') }
+  const changeMode = (m: Mode) => { setPlaying(false); setTxSel(null); patch({ mode: m }); setFit((n) => n + 1) }
+  const mapProps = { data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist, tx, view, onView: setView, fitToken: fit }
+  const modeHint = t(MODES.find((m) => m.id === s.mode)!.hint)
+  const jumpYear = (() => { const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return s.year < perspective.existsFrom ? cy[0] ?? perspective.existsFrom : cy[cy.length - 1] ?? perspective.existsTo })()
+  const share = async () => { try { await navigator.clipboard.writeText(location.href); setToast(t('copied')) } catch { setToast(location.href) } }
+  const perspB = atlas.perspectives.find((p) => p.id === s.compareB)!
+
+  return (
+    <div className={`app${sidebar ? '' : ' no-sidebar'}`} data-theme={theme}>
+      <a className="skip" href="#main-map">Skip to map</a>
+      <header className="topbar">
+        <button className="icon-btn sb-toggle" onClick={() => (matchMedia('(max-width: 899px)').matches ? setSheet(sheet === 'persp' ? 'none' : 'persp') : setSidebar((v) => !v))} aria-label={t('perspectives')} aria-expanded={sidebar} title={t('perspectives')}>☰</button>
+        <div className="brand"><h1>{t('appTitle')}</h1><span className="tag">{t('tagline')}</span></div>
+        <div className="modes" role="group" aria-label="Map mode">
+          {MODES.map((m) => <button key={m.id} className={s.mode === m.id ? 'on' : ''} aria-pressed={s.mode === m.id} onClick={() => changeMode(m.id)} title={t(m.hint)} data-mode={m.id}>{t(m.key)}</button>)}
+        </div>
+        <SearchBox t={t} atlas={atlas} perspectiveId={s.perspectiveId} onPick={(id) => { patch({ featureId: id }); setSheet('info') }} />
+        <div className="actions">
+          <button onClick={() => setGallery(true)}>{t('gallery')}</button>
+          <button className="icon-btn" onClick={share} aria-label={t('share')} title={t('share')}>🔗</button>
+          <button className="icon-btn" onClick={() => setAbout(true)} aria-label={t('about')} title={t('about')}>ⓘ</button>
+          <select aria-label={t('language')} value={lang} onChange={(e) => setLang(e.target.value as Lang)}>{LANGS.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}</select>
+          <button className="icon-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`${t('theme')}: ${theme === 'dark' ? t('light') : t('dark')}`} title={t('theme')}>{theme === 'dark' ? '☀' : '☾'}</button>
+        </div>
+      </header>
+      <div className="banner" role="note">{t('draftBanner')}</div>
+
+      <main className="main">
+        <aside className={`sidebar${sheet === 'persp' ? ' open' : ''}`} aria-label={t('perspectives')}>
+          <PerspectivePanel t={t} atlas={atlas} year={s.year} selected={s.perspectiveId} onSelect={(id) => goTo(id)} includeCommunity={s.includeCommunity} includePossible={s.includePossible}
+            onCommunity={(v) => patch({ includeCommunity: v })} onPossible={(v) => patch({ includePossible: v })} />
+          <button className="sheet-close" onClick={() => setSheet('none')}>{t('close')}</button>
+        </aside>
+
+        <section className="stage" id="main-map">
+          <div className="mode-hint" role="status">{s.mode === 'recon' ? t('reconBanner') : modeHint}</div>
+          {compare && (
+            <div className="compare-bar" role="group" aria-label={t('compare')}>
+              <label>{t('perspectiveB')}
+                <select value={s.compareB} onChange={(e) => patch({ compareB: e.target.value })} data-testid="compare-b">{atlas.perspectives.filter((p) => p.type !== 'aggregate').map((p) => <option key={p.id} value={p.id}>{p.shortName}</option>)}</select>
+              </label>
+              <label className="chk"><input type="checkbox" checked={s.linkDates} onChange={(e) => patch({ linkDates: e.target.checked, yearB: s.year })} /> {t('linkDates')}</label>
+              {!s.linkDates && <span><span className="lbl">B:</span> <YearField t={t} year={s.yearB} onYear={(y) => patch({ yearB: y })} id="year-b" /></span>}
+              <span className="seg" role="group" aria-label="Layout">
+                <button className={s.layout === 'side' ? 'on' : ''} aria-pressed={s.layout === 'side'} onClick={() => patch({ layout: 'side' })}>{t('sideBySide')}</button>
+                <button className={s.layout === 'overlay' ? 'on' : ''} aria-pressed={s.layout === 'overlay'} onClick={() => patch({ layout: 'overlay' })}>{t('overlay')}</button>
+              </span>
+              <span className="note">A = {perspective.shortName}, B = {perspB.shortName}</span>
+            </div>
+          )}
+          <div className={`maps${compare && !overlay ? ' two' : ''}`}>
+            <div className="pane">
+              {compare && !overlay && <div className="pane-title">A · {perspective.shortName} · {formatYear(s.year)}</div>}
+              <MapView {...mapProps} actual={s.mode === 'actual'} styles={stylesA} labels={labelsA} ariaLabel={`Map: ${perspective.name}, ${formatYear(s.year)}`} testId="map-a" />
+              {!resA.exists && s.mode !== 'actual' && (
+                <div className="empty-state" role="status"><h2>{t('notExistTitle')}</h2><p>{resA.reason}</p><button onClick={() => goTo(perspective.id, jumpYear)}>{t('jumpTo')} {formatYear(jumpYear)}</button></div>
+              )}
+            </div>
+            {compare && !overlay && resB && (
+              <div className="pane">
+                <div className="pane-title">B · {perspB.shortName} · {formatYear(yearB)}</div>
+                <MapView {...mapProps} actual={false} styles={stylesB} labels={labelsB} hist={[]} tx={[]} ariaLabel={`Map: ${perspB.name}, ${formatYear(yearB)}`} testId="map-b" />
+                {!resB.exists && <div className="empty-state" role="status"><h2>{t('notExistTitle')}</h2><p>{resB.reason}</p></div>}
+              </div>
+            )}
+          </div>
+          <div className="map-tools">
+            <button onClick={() => setFit((n) => n + 1)}>{t('fitKnown')}</button>
+          </div>
+          <Legend t={t} theme={theme} mode={s.mode} open={legendOpen} onToggle={() => setLegendOpen((v) => !v)} layout={s.layout} />
+          {s.mode === 'recon' && (
+            <div className="recon-panel" role="region" aria-label={t('modeReconstruction')}>
+              {hist.length === 0 ? <p>{t('reconNone')}</p> : hist.map((h) => (
+                <div key={h.id} className="recon-item"><strong>{h.title}</strong> <span className="badge">{h.kind.replace(/_/g, ' ')}</span><p>{h.basis}</p><p className="note warn">{h.caveat}</p></div>
+              ))}
+              <button className="linkish" onClick={() => setGallery(true)}>{t('gallery')} →</button>
+            </div>
+          )}
+          {toast && <div className="toast" role="status">{toast}</div>}
+        </section>
+
+        <aside className={`infopanel${sheet === 'info' ? ' open' : ''}`} aria-label="Information">
+          <button className="sheet-close" onClick={() => setSheet('none')}>{t('close')}</button>
+          <InfoPanel t={t} theme={theme} atlas={atlas} index={index} res={resA} year={s.year} perspectiveId={s.perspectiveId} featureId={s.featureId} txId={txSel}
+            onFeature={(id) => { setTxSel(null); patch({ featureId: id }) }} onTx={setTxSel} onYear={setYear} onPerspective={(id, y) => goTo(id, y)} onGallery={() => setGallery(true)} />
+        </aside>
+      </main>
+
+      <div className="tl-wrap">
+        <div className="persp-line"><span className="pl-name">{perspective.name}</span>{!resA.exists && <span className="badge warn-b">{t('notExistTitle')}</span>}<span className="mobile-only"><button onClick={() => setSheet(sheet === 'info' ? 'none' : 'info')}>{t('overview')}</button><button onClick={() => setSheet('persp')}>{t('perspectives')}</button></span></div>
+        <Timeline t={t} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed}
+          onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} />
+      </div>
+      {gallery && <Gallery t={t} atlas={atlas} perspectiveId={s.perspectiveId} onClose={() => setGallery(false)} />}
+      {about && <About t={t} atlas={atlas} onClose={() => setAbout(false)} />}
+    </div>
+  )
+}

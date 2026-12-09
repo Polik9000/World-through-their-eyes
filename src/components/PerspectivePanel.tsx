@@ -1,0 +1,51 @@
+import type { Perspective, PerspectiveType } from '../lib/types'
+import { formatYear } from '../lib/years'
+import { perspectiveExistsAt } from '../lib/resolve'
+import type { Atlas } from '../lib/types'
+import type { T } from '../i18n'
+
+const GROUPS: { type: PerspectiveType; label: string }[] = [
+  { type: 'aggregate', label: 'Aggregate' }, { type: 'civilization', label: 'Civilizations & political entities' }, { type: 'community', label: 'Cultural communities' },
+  { type: 'social_group', label: 'Social & professional groups' }, { type: 'individual', label: 'Historical individuals' },
+]
+interface Props {
+  t: T; atlas: Atlas; year: number; selected: string; onSelect: (id: string) => void; includeCommunity: boolean; includePossible: boolean
+  onCommunity: (v: boolean) => void; onPossible: (v: boolean) => void; label?: string; hideToggles?: boolean
+}
+export default function PerspectivePanel(p: Props) {
+  const sel = p.atlas.perspectives.find((x) => x.id === p.selected)
+  return (
+    <nav className="persp" aria-label={p.label ?? p.t('perspectives')}>
+      {GROUPS.map((g) => {
+        const items = p.atlas.perspectives.filter((x) => x.type === g.type)
+        if (!items.length) return null
+        return (
+          <div key={g.type} className="persp-group">
+            <h3>{g.label}</h3>
+            <ul>
+              {items.map((x: Perspective) => {
+                const here = perspectiveExistsAt(x, p.year, p.atlas)
+                return (
+                  <li key={x.id}>
+                    <button className={`persp-item${x.id === p.selected ? ' on' : ''}${here ? '' : ' away'}`} aria-pressed={x.id === p.selected} onClick={() => p.onSelect(x.id)} data-id={x.id}>
+                      <span className="pname">{x.name}</span>
+                      <span className="pyears">{formatYear(x.existsFrom)} – {formatYear(x.existsTo)}{here ? '' : ' · jump'}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        )
+      })}
+      {!p.hideToggles && (
+        <div className="persp-opts">
+          {!!sel?.communityIds?.length && (
+            <label title={p.t('includeCommunityHint')}><input type="checkbox" checked={p.includeCommunity} onChange={(e) => p.onCommunity(e.target.checked)} /> {p.t('includeCommunity')}<small>{p.t('includeCommunityHint')}</small></label>
+          )}
+          <label title={p.t('showPossibleHint')}><input type="checkbox" checked={p.includePossible} onChange={(e) => p.onPossible(e.target.checked)} /> {p.t('showPossible')}<small>{p.t('showPossibleHint')}</small></label>
+        </div>
+      )}
+    </nav>
+  )
+}

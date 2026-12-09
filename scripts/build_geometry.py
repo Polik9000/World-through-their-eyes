@@ -4,6 +4,7 @@
 Input : data/features.json (geometry specs) + data/reference/ne_50m_*.geojson (Natural Earth, public domain)
 Output: public/data/modern_geometry.json  (FeatureCollection, feature.id == featureId)
         public/data/land.json             (simplified land for the fog base layer)
+        public/data/borders.json          (MODERN country outlines for the 'actual world' view only)
 
 Modern geometry is only a REFERENCE LAYER. It is never presented as historical geometry
 (historical geometry lives in data/historical_geometry.json).
@@ -66,10 +67,12 @@ for f in json.load(open(root / "data" / "features.json")):
     else:
         problems.append(f"{f['id']}: unknown geometry type {t}"); continue
     rp = g.representative_point() if t != "point" else g
-    features.append({"type": "Feature", "id": f["id"], "properties": {"id": f["id"], "name": f["modernName"], "kind": f["kind"], "label": [round(rp.x, 3), round(rp.y, 3)]}, "geometry": rnd(g)})
+    features.append({"type": "Feature", "id": f["id"], "properties": {"id": f["id"], "name": f["modernName"], "kind": f["kind"], "label": [round(rp.x, 3), round(rp.y, 3)], "area": round(g.area, 3) if t != "point" else 0}, "geometry": rnd(g)})
 
 if problems:
     print("\n".join(problems), file=sys.stderr); sys.exit(1)
 json.dump({"type": "FeatureCollection", "features": features}, open(out / "modern_geometry.json", "w"), separators=(",", ":"))
 json.dump({"type": "Feature", "properties": {}, "geometry": rnd(land.simplify(0.06), 2)}, open(out / "land.json", "w"), separators=(",", ":"))
-print(f"wrote {len(features)} features")
+borders = [{"type": "Feature", "properties": {"a3": k}, "geometry": rnd(v.simplify(0.08), 2)} for k, v in countries.items() if not v.is_empty]
+json.dump({"type": "FeatureCollection", "features": borders}, open(out / "borders.json", "w"), separators=(",", ":"))
+print(f"wrote {len(features)} features and {len(borders)} border polygons")

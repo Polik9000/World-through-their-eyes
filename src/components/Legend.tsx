@@ -1,0 +1,50 @@
+import { CLASS_KEYS, PALETTE, fillOpacity, type Theme } from '../lib/palette'
+import type { Mode } from '../lib/urlstate'
+import type { KnowledgeClass } from '../lib/types'
+import type { Key, T } from '../i18n'
+
+function Swatch({ cls, theme }: { cls: KnowledgeClass | 'possible' | 'fog' | 'both' | 'onlyA' | 'onlyB' | 'recon'; theme: Theme }) {
+  const pal = PALETTE[theme]
+  const color = cls === 'fog' ? pal.land : cls === 'possible' ? pal.visited : cls === 'recon' ? pal.recon : pal[cls]
+  const op = cls === 'fog' ? 1 : cls === 'possible' ? 0.25 : cls === 'recon' ? 0.4 : (['both', 'onlyA', 'onlyB'].includes(cls) ? 0.8 : fillOpacity(cls as KnowledgeClass))
+  const pat = cls === 'misconception' ? 'repeating-linear-gradient(45deg,transparent 0 3px,var(--pat) 3px 4px)' : cls === 'documented_unknown' ? 'repeating-linear-gradient(45deg,transparent 0 3px,var(--pat) 3px 4px),repeating-linear-gradient(-45deg,transparent 0 3px,var(--pat) 3px 4px)'
+    : cls === 'legendary' ? 'radial-gradient(var(--pat) 1.2px,transparent 1.6px) 0 0/6px 6px' : cls === 'recon' ? 'repeating-linear-gradient(45deg,transparent 0 3px,var(--pat) 3px 4px)' : 'none'
+  return <span className="swatch" style={{ background: `${pat === 'none' ? '' : pat + ','}${color}`, opacity: op, borderStyle: cls === 'possible' ? 'dashed' : 'solid', borderColor: cls === 'fog' ? pal.border : color, ['--pat' as string]: pal.pattern }} aria-hidden />
+}
+
+export default function Legend({ t, theme, mode, open, onToggle, layout }: { t: T; theme: Theme; mode: Mode; open: boolean; onToggle: () => void; layout: 'side' | 'overlay' }) {
+  const compareOverlay = mode === 'compare' && layout === 'overlay'
+  return (
+    <aside className="legend" aria-label={t('legend')}>
+      <button className="legend-toggle" aria-expanded={open} onClick={onToggle}>{open ? t('hideLegend') : t('legend')}</button>
+      {open && (
+        <div className="legend-body">
+          {mode === 'actual' && <p className="legend-note">{t('modeActualHint')}</p>}
+          {mode === 'transmission' && (
+            <ul>
+              <li><span className="line solid" aria-hidden />Route with documented waypoints</li>
+              <li><span className="line dashed" aria-hidden />Schematic or uncertain route</li>
+              <li><span className="dot" aria-hidden />Documented place · <span className="dot hollow" aria-hidden />Plausible, not named in source</li>
+            </ul>
+          )}
+          {compareOverlay && (
+            <ul>
+              <li><Swatch cls="onlyA" theme={theme} />{t('onlyA')}</li><li><Swatch cls="onlyB" theme={theme} />{t('onlyB')}</li>
+              <li><Swatch cls="both" theme={theme} />{t('both')}</li><li><Swatch cls="misconception" theme={theme} /><span style={{ marginLeft: 0 }}>{t('bothDiffer')}</span></li>
+              <li><Swatch cls="fog" theme={theme} />{t('cls_no_evidence')}</li>
+            </ul>
+          )}
+          {(mode === 'known' || mode === 'recon' || mode === 'transmission' || (mode === 'compare' && !compareOverlay)) && (
+            <ul>
+              {CLASS_KEYS.map((c) => <li key={c} title={t(`clsHint_${c}` as Key) !== `clsHint_${c}` ? t(`clsHint_${c}` as Key) : undefined}><Swatch cls={c} theme={theme} />{t(`cls_${c}` as Key)}</li>)}
+              <li><Swatch cls="possible" theme={theme} />{t('cls_possible')}</li>
+              <li title={t('clsHint_no_evidence')}><Swatch cls="fog" theme={theme} />{t('cls_no_evidence')}</li>
+              {mode === 'recon' && <li><Swatch cls="recon" theme={theme} />Reconstruction (not an authentic map)</li>}
+            </ul>
+          )}
+          {mode !== 'actual' && <p className="legend-note">{t('clsHint_no_evidence')}</p>}
+        </div>
+      )}
+    </aside>
+  )
+}

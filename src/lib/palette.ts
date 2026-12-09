@@ -1,0 +1,17 @@
+import type { KnowledgeClass } from './types'
+
+export type Theme = 'dark' | 'light'
+export const CLASS_KEYS: KnowledgeClass[] = ['visited', 'reliable', 'indirect', 'mentioned', 'legendary', 'misconception', 'documented_unknown']
+
+// Hues differ in lightness as well as hue; legendary, misconception and documented-unknown also carry a pattern,
+// so the hierarchy never depends on colour alone.
+export const PALETTE: Record<Theme, Record<string, string>> = {
+  dark: { ocean: '#0b1626', land: '#1c2a40', landLine: '#2c3d58', border: '#3a4c6a', visited: '#f6c453', reliable: '#4cc9a4', indirect: '#5aa9f2', mentioned: '#a78bfa', legendary: '#f472b6', misconception: '#ff8a50', documented_unknown: '#05080f',
+    both: '#4cc9a4', onlyA: '#f6c453', onlyB: '#6aa8ff', route: '#f6c453', recon: '#c4a1ff', text: '#e8eef8', halo: '#0b1626', pattern: 'rgba(255,255,255,0.55)' },
+  light: { ocean: '#cfdbe6', land: '#b8b2a4', landLine: '#a49d8c', border: '#8f897a', visited: '#c98600', reliable: '#0f7f62', indirect: '#1d58c0', mentioned: '#6b3fc4', legendary: '#b5206f', misconception: '#c2410c', documented_unknown: '#1b2640',
+    both: '#0f7f62', onlyA: '#c98600', onlyB: '#1d58c0', route: '#9a5b00', recon: '#6b3fc4', text: '#1b2433', halo: '#f4efe4', pattern: 'rgba(0,0,0,0.5)' },
+}
+const FILL: Record<string, number> = { visited: 0.86, reliable: 0.8, indirect: 0.7, mentioned: 0.56, legendary: 0.46, misconception: 0.7, documented_unknown: 0.78 }
+export const fillOpacity = (cls: KnowledgeClass) => FILL[cls] ?? 0
+
+export interface FeatureStyle { color: string; opacity: number; pattern: '' | 'hatch' | 'dots' | 'cross'; dashed: boolean; line: string }

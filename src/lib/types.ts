@@ -5,6 +5,18 @@ export type Confidence = 'secure' | 'probable' | 'uncertain' | 'disputed'
 export type EvidenceType = 'primary_source' | 'contemporary_map' | 'secondary_academic' | 'archaeological_evidence' | 'modern_reconstruction' | 'reasoned_inference' | 'speculative_illustration' | 'insufficient_evidence'
 export type EvidenceBasis = 'direct_evidence' | 'scholarly_generalization' | 'plausible_estimate' | 'unknown'
 export type Coverage = 'full' | 'partial' | 'coastal' | 'point' | 'local'
+export type VerificationLevel = 'unreviewed' | 'source_located' | 'locator_confirmed' | 'passage_supports' | 'expert_reviewed'
+export type CheckResult = 'confirmed' | 'partial' | 'not_supported' | 'unchecked'
+export interface ClaimVerification {
+  level: VerificationLevel; checkedBy?: 'ai_assistant' | 'human_researcher' | 'qualified_expert'; reviewer?: string; checkedOn?: string
+  url?: string; edition?: string; passageNote?: string
+  checks?: Partial<Record<'locator' | 'passageSupportsClaim' | 'perspective' | 'date' | 'place' | 'classification', CheckResult>>
+  uncertainty?: string; competingInterpretations?: string[]; corrections?: string[]
+}
+export type Attribution = 'personally_experienced' | 'personally_documented' | 'community_accessible' | 'profession_accessible' | 'collective_tradition' | 'unsupported_assumption'
+export type Dimension = 'existence' | 'location' | 'shape' | 'extent' | 'distance' | 'direction' | 'connectivity' | 'accessibility' | 'environment' | 'culture' | 'politics' | 'cosmology'
+export type EndKind = 'knowledge_lost' | 'corrected' | 'superseded' | 'attestation_ends'
+export type GeometryQuality = 'point' | 'route' | 'coastline' | 'approximate_region' | 'schematic_circle' | 'modern_reference'
 export type PerspectiveType = 'civilization' | 'community' | 'individual' | 'social_group' | 'aggregate'
 
 export interface Citation { sourceId: string; locator: string; quote?: string }
@@ -15,13 +27,16 @@ export interface Claim {
   citations: Citation[]; sourceIds: string[]; historicalName: string | null; description: string; howKnown: string | null
   geometryId: string | null; isReconstruction: boolean; interpretationNotes: string | null; supersedes: string[]; transmissionId: string | null
   reviewStatus: 'draft' | 'citation_checked' | 'expert_reviewed'
+  /** Year the surviving evidence was composed; later than firstDocumentedYear for retrospective testimony. */
+  evidenceYear: number; retrospective: boolean; lastAttestedYear: number | null; persistence: 'assumed_continuous' | 'attested_period'; endKind: EndKind | null
+  attribution: Attribution; subgroup: string | null; dimensions: Dimension[]; verification: ClaimVerification
 }
 export interface Perspective {
   id: string; type: PerspectiveType; name: string; shortName: string; existsFrom: number; existsTo: number; existenceNote: string; description: string
   communityIds?: string[]; members?: string[]
 }
-export interface Feature { id: string; modernName: string; kind: 'region' | 'settlement' | 'island' | 'sea' | 'mythical'; geometry: { type: string }; pleiadesId?: string; geometryNotes?: string }
-export interface Source { id: string; author: string; title: string; kind: string; dateFrom: number; dateTo: number; suggestedEdition?: string; url?: string; note?: string; verification: 'unreviewed' | 'locator_checked' | 'expert_reviewed' }
+export interface Feature { id: string; modernName: string; kind: 'region' | 'settlement' | 'island' | 'sea' | 'mythical'; geometry: { type: string }; pleiadesId?: string; geometryNotes?: string; geometryQuality?: GeometryQuality; geometrySource?: string; geometryMethod?: string; disputed?: boolean }
+export interface Source { id: string; author: string; title: string; kind: string; dateFrom: number; dateTo: number; suggestedEdition?: string; url?: string; note?: string; verification: 'unreviewed' | 'source_located' | 'locator_checked' | 'expert_reviewed'; access?: { exists?: string; accessible?: string; license?: string; checkedOn?: string; urls?: string[]; identifiers?: Record<string, string> } }
 export interface Waypoint { name: string; coordinates: [number, number]; documented: boolean; featureId?: string; note?: string }
 export interface Transmission {
   id: string; name: string; type: string; perspectiveIds: string[]; startYear: number; endYear: number; timingUncertaintyYears: number

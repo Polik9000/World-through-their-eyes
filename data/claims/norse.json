@@ -71,7 +71,9 @@
   ],
   "description": "Settled from about 870.",
   "historicalName": "Ísland",
-  "earliestPossibleYear": 870
+  "earliestPossibleYear": 870,
+  "retrospective": true,
+  "evidenceYear": 1100
  },
  {
   "id": "norse-greenland-visited-985",
@@ -91,7 +93,9 @@
   "historicalName": "Grœnland",
   "earliestPossibleYear": 985,
   "coverage": "partial",
-  "transmissionId": "norse-westward"
+  "transmissionId": "norse-westward",
+  "retrospective": true,
+  "evidenceYear": 1200
  },
  {
   "id": "norse-northeast-north-america-visited-1000",
@@ -118,7 +122,9 @@
   "validUntilYear": 1347,
   "coverage": "partial",
   "interpretationNotes": "Valid until the last record of a Markland voyage (1347). After that, no surviving evidence.",
-  "transmissionId": "norse-westward"
+  "transmissionId": "norse-westward",
+  "retrospective": true,
+  "evidenceYear": 1200
  },
  {
   "id": "norse-lanse-aux-meadows-visited-1021",

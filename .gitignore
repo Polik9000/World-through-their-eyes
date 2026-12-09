@@ -7,3 +7,4 @@ __pycache__
 data/reference/*.geojson
 test-results
 *.bundle
+public/data/geometry.json

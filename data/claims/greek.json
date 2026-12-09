@@ -224,7 +224,9 @@
   "historicalName": "Assyria / Babylonia",
   "howKnown": "Alexander's campaign",
   "earliestPossibleYear": -331,
-  "transmissionId": "alexander-campaign"
+  "transmissionId": "alexander-campaign",
+  "retrospective": true,
+  "evidenceYear": 130
  },
  {
   "id": "greek-babylon-visited--331",
@@ -244,7 +246,9 @@
   "historicalName": "Babylon",
   "howKnown": "Alexander's campaign",
   "earliestPossibleYear": -331,
-  "transmissionId": "alexander-campaign"
+  "transmissionId": "alexander-campaign",
+  "retrospective": true,
+  "evidenceYear": 130
  },
  {
   "id": "greek-oxus-region-visited--329",
@@ -265,7 +269,9 @@
   "howKnown": "Alexander's campaign",
   "earliestPossibleYear": -329,
   "coverage": "partial",
-  "transmissionId": "alexander-campaign"
+  "transmissionId": "alexander-campaign",
+  "retrospective": true,
+  "evidenceYear": 130
  },
  {
   "id": "greek-bactra-visited--329",
@@ -286,7 +292,9 @@
   "howKnown": "Alexander's campaign",
   "earliestPossibleYear": -329,
   "coverage": "partial",
-  "transmissionId": "alexander-campaign"
+  "transmissionId": "alexander-campaign",
+  "retrospective": true,
+  "evidenceYear": 130
  },
  {
   "id": "greek-india-mentioned-hdt",
@@ -329,7 +337,9 @@
   "supersedes": [
    "greek-india-mentioned-hdt"
   ],
-  "transmissionId": "alexander-campaign"
+  "transmissionId": "alexander-campaign",
+  "retrospective": true,
+  "evidenceYear": 130
  },
  {
   "id": "greek-india-reliable--300",
@@ -390,7 +400,9 @@
   "description": "Alexander's companions reported a large island south of India. The sources disagree about its size (Onesicritus gives a very large figure).",
   "historicalName": "Taprobane",
   "howKnown": "Reports from Alexander's naval officers",
-  "earliestPossibleYear": -325
+  "earliestPossibleYear": -325,
+  "retrospective": true,
+  "evidenceYear": -10
  },
  {
   "id": "greek-nubia-sudan-indirect_report--440",
@@ -573,11 +585,13 @@
   "historicalName": "Pretannike / Albion",
   "howKnown": "Pytheas of Massalia (voyage c. 325 BCE)",
   "earliestPossibleYear": -330,
-  "latestPossibleYear": -320,
   "supersedes": [
    "greek-britain-mentioned-tin"
   ],
-  "transmissionId": "pytheas-voyage"
+  "transmissionId": "pytheas-voyage",
+  "retrospective": true,
+  "evidenceYear": -10,
+  "interpretationNotes": " The voyage is dated only to c. 330–320 BCE; −325 is a conventional midpoint, not a measured date. All surviving evidence is retrospective (Polybius, Strabo, Pliny); Pytheas's own text is lost."
  },
  {
   "id": "greek-thule-mentioned--325",
@@ -601,6 +615,8 @@
   "historicalName": "Thule",
   "howKnown": "Pytheas of Massalia (via later quotations)",
   "earliestPossibleYear": -330,
-  "transmissionId": "pytheas-voyage"
+  "transmissionId": "pytheas-voyage",
+  "retrospective": true,
+  "evidenceYear": -10
  }
 ]

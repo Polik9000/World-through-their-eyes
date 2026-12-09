@@ -11,7 +11,9 @@ warnings.forEach((w) => console.warn('warning:', w))
 if (errors.length) { errors.forEach((e) => console.error('ERROR:  ', e)); console.error(`\nData build failed: ${errors.length} error(s).`); process.exit(1) }
 const { modernGeometry, ...atlas } = data
 atlas.claims = atlas.claims.map(({ _file, ...c }) => c)
-atlas.meta = { schemaVersion: 1, datasetStatus: 'draft', counts: Object.fromEntries(Object.entries(atlas).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length])) }
+atlas.meta = { schemaVersion: 2, datasetStatus: 'draft', counts: Object.fromEntries(Object.entries(atlas).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length])) }
+fs.mkdirSync(path.join(ROOT, 'public', 'data'), { recursive: true })
+fs.writeFileSync(path.join(ROOT, 'public', 'data', 'geometry.json'), JSON.stringify(modernGeometry))
 const out = path.join(ROOT, 'public', 'data', 'atlas.json')
 fs.mkdirSync(path.dirname(out), { recursive: true })
 fs.writeFileSync(out, JSON.stringify(atlas))

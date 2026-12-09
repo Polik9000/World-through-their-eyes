@@ -1,24 +1,35 @@
-import type { Atlas, Claim, KnowledgeClass, Perspective } from './types'
+import type { Atlas, Attribution, Claim, Dimension, KnowledgeClass, Perspective } from './types'
 import { formatYear } from './years'
 
 /**
  * Core model: given a perspective and a year, decide for every geographic feature what the evidence says people
  * of that perspective knew or believed. The map only styles what this function returns.
  *
- * Rules (see docs/HISTORICAL_METHODOLOGY.md):
- *  - A claim is ACTIVE from its start year (first documented, else latest-possible) until validUntilYear.
- *  - Before that, but after earliestPossibleYear, it is POSSIBLE: knowledge may have existed without a surviving record.
- *  - A claim is dropped while another active claim lists it in `supersedes`.
- *  - Misconception beats positive claims (the belief is shown, the better evidence is listed) unless superseded.
- *  - Individual perspectives do NOT inherit community knowledge unless includeCommunity is on; those regions are tagged.
- *  - Aggregates are a union of civilisations/communities; positive knowledge wins over another group's misconception.
- *  - Absence of a claim is 'no_evidence'. 'documented_unknown' needs an explicit source statement.
+ * Temporal semantics (docs/HISTORICAL_DATA_STANDARDS.md):
+ *  - firstDocumentedYear is the one hard start. earliestPossibleYear / latestPossibleYear are UNCERTAINTY BOUNDS, never the start.
+ *  - year >= firstDocumentedYear           -> 'active'   (documented)
+ *  - latestPossibleYear <= year < start    -> 'inferred' (certainly acquired by latestPossibleYear, but no surviving record yet)
+ *  - earliestPossibleYear <= year < ...    -> 'possible' (could have been known; shown only when asked)
+ *  - persistence 'attested_period' after lastAttestedYear -> 'lapsed' ("attested earlier, no later evidence" — NOT lost knowledge)
+ *  - validUntilYear                        -> 'ended'    (endKind says why; loss is never assumed)
+ *  - retrospective claims date the knowledge to the described event; the source author's own era is evidenceYear.
+ *  - Absence of a claim is 'no_evidence'. Only an explicit documented_unknown claim records acknowledged ignorance.
+ *  - Different beliefs coexist: a misconception does not delete a positive claim; both stay listed and `conflict` is set.
+ *  - Individuals do not inherit community knowledge unless includeCommunity is on; such views are tagged community_accessible.
  */
 export interface ResolveOptions { includeCommunity?: boolean; includePossible?: boolean }
-export interface ClaimView { claim: Claim; state: 'active' | 'possible'; via: 'own' | 'community' | 'member'; viaPerspectiveId: string }
+export type ClaimTemporalState = 'active' | 'inferred' | 'possible' | 'lapsed' | 'ended' | 'future'
+export type FeatureStatus = 'documented' | 'inferred' | 'possible' | 'lapsed'
+export interface ClaimView {
+  claim: Claim; state: 'active' | 'inferred' | 'possible' | 'lapsed'; via: 'own' | 'community' | 'member'; viaPerspectiveId: string
+  /** Effective attribution: community-sourced views are always community_accessible, whatever the claim says. */
+  attribution: Attribution
+  /** Active only because continuity is assumed: no surviving evidence is later than this year. */
+  continuityAssumedSince: number | null
+}
 export interface ResolvedFeature {
-  featureId: string; cls: KnowledgeClass; status: 'documented' | 'possible'; via: 'own' | 'community' | 'member'
-  primary: ClaimView; claims: ClaimView[]; multiple: boolean; contributors: string[]
+  featureId: string; cls: KnowledgeClass; status: FeatureStatus; via: 'own' | 'community' | 'member'
+  primary: ClaimView; claims: ClaimView[]; multiple: boolean; conflict: boolean; contributors: string[]; dimensions: Dimension[]
 }
 export interface Resolution {
   perspectiveId: string; year: number; exists: boolean; reason?: string
@@ -26,15 +37,29 @@ export interface Resolution {
 }
 
 const RANK: Record<string, number> = { visited: 5, reliable: 4, indirect_report: 3, mentioned: 2, legendary: 1 }
+const STATE_RANK: Record<string, number> = { active: 4, inferred: 3, possible: 2, lapsed: 1 }
 export const CLASS_ORDER: KnowledgeClass[] = ['visited', 'reliable', 'indirect', 'mentioned', 'legendary', 'misconception', 'documented_unknown', 'no_evidence']
-export const claimStart = (c: Claim): number => c.firstDocumentedYear ?? c.latestPossibleYear ?? (c.earliestPossibleYear as number)
+/** The documented start of a claim. Never falls back to an uncertainty bound. */
+export const claimStart = (c: Claim): number => c.firstDocumentedYear
 const toClass = (t: Claim['knowledgeType']): KnowledgeClass => (t === 'indirect_report' ? 'indirect' : t)
+const toStatus = (s: ClaimView['state']): FeatureStatus => (s === 'active' ? 'documented' : s)
 
-export function claimState(c: Claim, year: number): 'active' | 'possible' | 'future' | 'ended' {
+export function claimState(c: Claim, year: number): ClaimTemporalState {
   const start = claimStart(c)
-  if (year < start) return c.earliestPossibleYear != null && year >= c.earliestPossibleYear ? 'possible' : 'future'
+  if (year < start) {
+    if (c.latestPossibleYear != null && year >= c.latestPossibleYear) return 'inferred'
+    return c.earliestPossibleYear != null && year >= c.earliestPossibleYear ? 'possible' : 'future'
+  }
   if (c.validUntilYear != null && year > c.validUntilYear) return 'ended'
+  if (c.persistence === 'attested_period' && c.lastAttestedYear != null && year > c.lastAttestedYear) return 'lapsed'
   return 'active'
+}
+
+/** Year after which no surviving evidence exists for a claim that is still shown as active (continuity is then an assumption). */
+export function continuityAssumedSince(c: Claim, year: number): number | null {
+  if (claimState(c, year) !== 'active' || c.persistence === 'attested_period') return null
+  const lastEvidence = c.lastAttestedYear ?? c.evidenceYear ?? c.firstDocumentedYear
+  return year > lastEvidence ? lastEvidence : null
 }
 
 export function perspectiveExistsAt(p: Perspective, year: number, atlas?: Atlas): boolean {
@@ -57,15 +82,16 @@ export function buildIndex(atlas: Atlas): Index {
 /** Views of the claims of one perspective at a year, with superseded claims removed. */
 function viewsOf(index: Index, pid: string, year: number, via: ClaimView['via'], includePossible: boolean): Map<string, ClaimView[]> {
   const claims = index.claimsByPerspective.get(pid) || []
-  const active: ClaimView[] = [], possible: ClaimView[] = []
+  const live: ClaimView[] = []
   for (const c of claims) {
     const s = claimState(c, year)
-    if (s === 'active') active.push({ claim: c, state: 'active', via, viaPerspectiveId: pid })
-    else if (s === 'possible' && includePossible) possible.push({ claim: c, state: 'possible', via, viaPerspectiveId: pid })
+    if (s === 'future' || s === 'ended') continue
+    if ((s === 'possible' || s === 'lapsed') && !includePossible) continue
+    live.push({ claim: c, state: s, via, viaPerspectiveId: pid, attribution: via === 'community' ? 'community_accessible' : c.attribution, continuityAssumedSince: continuityAssumedSince(c, year) })
   }
-  const superseded = new Set(active.flatMap((v) => v.claim.supersedes))
+  const superseded = new Set(live.filter((v) => v.state === 'active').flatMap((v) => v.claim.supersedes))
   const out = new Map<string, ClaimView[]>()
-  for (const v of [...active, ...possible]) {
+  for (const v of live) {
     if (superseded.has(v.claim.id)) continue
     const k = v.claim.featureId
     if (!out.has(k)) out.set(k, [])
@@ -74,17 +100,15 @@ function viewsOf(index: Index, pid: string, year: number, via: ClaimView['via'],
   return out
 }
 
-function choose(views: ClaimView[], aggregate: boolean): { cls: KnowledgeClass; primary: ClaimView; status: 'documented' | 'possible' } {
-  const act = views.filter((v) => v.state === 'active')
-  const pool = act.length ? act : views
-  const status = act.length ? 'documented' : 'possible'
+function choose(views: ClaimView[], aggregate: boolean): { cls: KnowledgeClass; primary: ClaimView; status: FeatureStatus } {
+  const best = Math.max(...views.map((v) => STATE_RANK[v.state]))
+  const pool = views.filter((v) => STATE_RANK[v.state] === best)
+  const status = toStatus(pool[0].state)
   const newest = (a: ClaimView, b: ClaimView) => claimStart(b.claim) - claimStart(a.claim)
   const pos = pool.filter((v) => RANK[v.claim.knowledgeType]).sort((a, b) => RANK[b.claim.knowledgeType] - RANK[a.claim.knowledgeType] || newest(a, b))
   const mis = pool.filter((v) => v.claim.knowledgeType === 'misconception').sort(newest)
   const unk = pool.filter((v) => v.claim.knowledgeType === 'documented_unknown').sort(newest)
-  let primary: ClaimView
-  if (aggregate) primary = pos[0] || mis[0] || unk[0]
-  else primary = mis[0] || pos[0] || unk[0]
+  const primary = aggregate ? pos[0] || mis[0] || unk[0] : mis[0] || pos[0] || unk[0]
   return { cls: toClass(primary.claim.knowledgeType), primary, status }
 }
 
@@ -107,9 +131,7 @@ export function resolveKnowledge(index: Index, perspectiveId: string, year: numb
       for (const cid of p.communityIds || []) {
         const cp = index.perspectives.get(cid)
         if (!cp || !perspectiveExistsAt(cp, year)) continue
-        for (const [k, v] of viewsOf(index, cid, year, 'community', includePossible)) {
-          perFeature.set(k, [...(perFeature.get(k) || []), ...v]) // choose() keeps the individual's own claims on top
-        }
+        push(viewsOf(index, cid, year, 'community', includePossible))
       }
     }
   }
@@ -119,41 +141,66 @@ export function resolveKnowledge(index: Index, perspectiveId: string, year: numb
     const ownActive = views.filter((v) => v.via === 'own' && v.state === 'active')
     const pickFrom = p.type !== 'aggregate' && ownActive.length ? views.filter((v) => v.via === 'own') : views
     const { cls, primary, status } = choose(pickFrom, p.type === 'aggregate')
-    const classes = new Set(views.filter((v) => v.state === 'active').map((v) => toClass(v.claim.knowledgeType)))
+    const live = views.filter((v) => v.state === 'active')
+    const classes = new Set(live.map((v) => toClass(v.claim.knowledgeType)))
+    const positive = live.some((v) => RANK[v.claim.knowledgeType]), mistaken = live.some((v) => v.claim.knowledgeType === 'misconception')
     features.set(fid, {
       featureId: fid, cls, status, via: primary.via, primary,
-      claims: [...views].sort((a, b) => claimStart(b.claim) - claimStart(a.claim)), multiple: classes.size > 1,
+      claims: [...views].sort((a, b) => claimStart(b.claim) - claimStart(a.claim)), multiple: classes.size > 1, conflict: positive && mistaken,
       contributors: [...new Set(views.map((v) => v.viaPerspectiveId))],
+      dimensions: [...new Set(views.flatMap((v) => v.claim.dimensions))].sort(),
     })
   }
   return { perspectiveId, year, exists: true, features }
 }
 
-/** Compare two resolutions: which features are known to both, only A, only B. */
+/**
+ * Comparison of two resolutions. `state` drives map colouring; `relation` is the precise statement for the side panel.
+ * Absence of evidence on one side is NEVER reported as ignorance — only an explicit documented_unknown claim is.
+ */
 export type CompareState = 'both' | 'onlyA' | 'onlyB'
-export function compareResolutions(a: Resolution, b: Resolution): Map<string, { state: CompareState; sameClass: boolean }> {
-  const knows = (r: Resolution, id: string) => { const f = r.features.get(id); return !!f && f.cls !== 'documented_unknown' && f.status === 'documented' }
-  const out = new Map<string, { state: CompareState; sameClass: boolean }>()
-  const ids = new Set([...a.features.keys(), ...b.features.keys()])
-  for (const id of ids) {
-    const ka = knows(a, id), kb = knows(b, id)
+export type CompareRelation =
+  | 'both_agree' | 'both_differ' | 'one_misconception_a' | 'one_misconception_b' | 'both_misconception'
+  | 'one_legendary_a' | 'one_legendary_b' | 'only_a' | 'only_b' | 'a_explicit_unknown' | 'b_explicit_unknown'
+export interface CompareEntry { state: CompareState; sameClass: boolean; relation: CompareRelation }
+const holds = (f: ResolvedFeature | undefined) => !!f && f.cls !== 'documented_unknown' && (f.status === 'documented' || f.status === 'inferred')
+
+export function compareResolutions(a: Resolution, b: Resolution): Map<string, CompareEntry> {
+  const out = new Map<string, CompareEntry>()
+  for (const id of new Set([...a.features.keys(), ...b.features.keys()])) {
+    const fa = a.features.get(id), fb = b.features.get(id), ka = holds(fa), kb = holds(fb)
     if (!ka && !kb) continue
-    out.set(id, { state: ka && kb ? 'both' : ka ? 'onlyA' : 'onlyB', sameClass: ka && kb ? a.features.get(id)!.cls === b.features.get(id)!.cls : false })
+    if (ka && kb) {
+      const ca = fa!.cls, cb = fb!.cls
+      let relation: CompareRelation = ca === cb ? 'both_agree' : 'both_differ'
+      if (ca === 'misconception' && cb === 'misconception') relation = 'both_misconception'
+      else if (ca === 'misconception') relation = 'one_misconception_a'
+      else if (cb === 'misconception') relation = 'one_misconception_b'
+      else if (ca === 'legendary' && cb !== 'legendary') relation = 'one_legendary_a'
+      else if (cb === 'legendary' && ca !== 'legendary') relation = 'one_legendary_b'
+      out.set(id, { state: 'both', sameClass: ca === cb, relation })
+    } else if (ka) out.set(id, { state: 'onlyA', sameClass: false, relation: fb?.cls === 'documented_unknown' && fb.status === 'documented' ? 'b_explicit_unknown' : 'only_a' })
+    else out.set(id, { state: 'onlyB', sameClass: false, relation: fa?.cls === 'documented_unknown' && fa.status === 'documented' ? 'a_explicit_unknown' : 'only_b' })
   }
   return out
 }
 
-/** Years at which the knowledge picture of a perspective changes (claim starts and ends) — used for timeline stepping. */
+/** Years at which the knowledge picture of a perspective changes (claim starts, inference points and ends) — used for timeline stepping. */
 export function changeYears(index: Index, perspectiveId: string): number[] {
   const p = index.perspectives.get(perspectiveId)
   if (!p) return []
   const ids = p.type === 'aggregate' ? p.members || [] : [p.id]
   const ys = new Set<number>()
-  for (const id of ids) for (const c of index.claimsByPerspective.get(id) || []) { ys.add(claimStart(c)); if (c.validUntilYear != null) ys.add(c.validUntilYear + 1) }
+  const next = (y: number) => (y === -1 ? 1 : y + 1) // no year 0
+  for (const id of ids) for (const c of index.claimsByPerspective.get(id) || []) {
+    ys.add(claimStart(c))
+    if (c.validUntilYear != null) ys.add(next(c.validUntilYear))
+    if (c.persistence === 'attested_period' && c.lastAttestedYear != null) ys.add(next(c.lastAttestedYear))
+  }
   return [...ys].filter((y) => y !== 0).sort((a, b) => a - b)
 }
 
-/** Share of the located features with documented knowledge, by class. A coverage statistic, not a measure of accuracy. */
+/** Count of located features with documented knowledge, by class. A coverage statistic of the dataset, not a measure of accuracy. */
 export function coverageStats(r: Resolution): Record<KnowledgeClass, number> {
   const out = Object.fromEntries(CLASS_ORDER.map((c) => [c, 0])) as Record<KnowledgeClass, number>
   for (const f of r.features.values()) if (f.status === 'documented') out[f.cls]++

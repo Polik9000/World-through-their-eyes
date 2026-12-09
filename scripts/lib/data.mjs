@@ -26,19 +26,45 @@ export function loadRaw(dataDir = path.join(ROOT, 'data'), geometryFile = path.j
   }
 }
 
+const QUALITY_BY_SPEC = { countries: 'modern_reference', circle: 'schematic_circle', point: 'point' }
+
+function ringArea(r) { let a = 0; for (let i = 0; i < r.length - 1; i++) a += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return a / 2 }
+function ringCentroid(r) { const A = ringArea(r) || 1e-9; let x = 0, y = 0; for (let i = 0; i < r.length - 1; i++) { const f = r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; x += (r[i][0] + r[i + 1][0]) * f; y += (r[i][1] + r[i + 1][1]) * f } return [x / (6 * A), y / (6 * A)] }
+const round3 = (n) => Math.round(n * 1000) / 1000
+/** Feature properties (label anchor, planar area) for a hand-authored GeoJSON geometry. */
+export function inlineProps(f, g) {
+  let label, area = 0
+  if (g.type === 'Point') label = g.coordinates
+  else if (g.type === 'MultiPoint') label = g.coordinates[0]
+  else if (g.type === 'LineString') label = g.coordinates[Math.floor(g.coordinates.length / 2)]
+  else if (g.type === 'MultiLineString') { const l = g.coordinates[0]; label = l[Math.floor(l.length / 2)] }
+  else { const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates; area = polys.reduce((a, p) => a + Math.abs(ringArea(p[0])), 0); label = ringCentroid(polys[0][0]) }
+  return { id: f.id, name: f.modernName, kind: f.kind, label: [round3(label[0]), round3(label[1])], area: round3(area) }
+}
+
 /** Fill defaults and derived fields (kept out of the authored files so contributors write less). */
 export function normalise(raw) {
   const persById = new Map(raw.perspectives.map((p) => [p.id, p]))
   const claims = raw.claims.map((c) => {
     const { _file, ...rest } = c
     const p = persById.get(c.perspectiveId)
+    const defaultAttribution = !p ? 'collective_tradition' : p.type === 'individual' ? (c.knowledgeType === 'visited' ? 'personally_experienced' : 'personally_documented') : p.type === 'social_group' ? 'community_accessible' : 'collective_tradition'
     return {
       earliestPossibleYear: null, latestPossibleYear: null, validUntilYear: null, historicalName: null, geometryId: null,
       interpretationNotes: null, isReconstruction: false, supersedes: [], coverage: 'full', howKnown: null, transmissionId: null,
       evidenceBasis: p && p.type === 'social_group' ? 'scholarly_generalization' : 'direct_evidence', reviewStatus: 'draft',
+      retrospective: false, lastAttestedYear: null, persistence: 'assumed_continuous', attribution: defaultAttribution, subgroup: null, dimensions: [],
+      verification: { level: 'unreviewed' },
       ...rest,
+      evidenceYear: c.evidenceYear ?? c.firstDocumentedYear,
+      endKind: c.endKind ?? (c.validUntilYear != null ? 'attestation_ends' : null),
       sourceIds: [...new Set((c.citations || []).map((x) => x.sourceId))],
     }
   })
-  return { ...raw, claims }
+  const features = raw.features.map((f) => ({ ...f, geometryQuality: f.geometryQuality ?? QUALITY_BY_SPEC[f.geometry?.type] ?? (f.geometry?.type === 'inline' ? 'approximate_region' : undefined) }))
+  // Hand-authored (inline) feature geometry joins the generated modern reference geometry.
+  const base = raw.modernGeometry?.features || []
+  const inline = features.filter((f) => f.geometry?.type === 'inline').map((f) => ({ type: 'Feature', id: f.id, properties: inlineProps(f, f.geometry.geojson), geometry: f.geometry.geojson }))
+  const inlineIds = new Set(inline.map((g) => g.id))
+  return { ...raw, claims, features, modernGeometry: { type: 'FeatureCollection', features: [...base.filter((g) => !inlineIds.has(g.id ?? g.properties?.id)), ...inline] } }
 }

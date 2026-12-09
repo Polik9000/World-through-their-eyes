@@ -126,7 +126,7 @@ describe('comparison', () => {
   ]))
   it('classifies both / only A / only B and flags differing interpretations', () => {
     const m = compareResolutions(resolveKnowledge(idx, E, 150), resolveKnowledge(idx, K, 150))
-    expect(m.get(A)).toEqual({ state: 'both', sameClass: false })
+    expect(m.get(A)).toMatchObject({ state: 'both', sameClass: false })
     expect(m.get(B)?.state).toBe('onlyA')
     expect(m.get(C)?.state).toBe('onlyB')
     expect(m.has(D)).toBe(false) // documented ignorance is not shared knowledge

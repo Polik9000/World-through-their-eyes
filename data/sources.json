@@ -6,8 +6,23 @@
   "kind": "primary_text",
   "dateFrom": -440,
   "dateTo": -420,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library (A. D. Godley tr.)"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library (A. D. Godley tr.)",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126",
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml"
+   ],
+   "identifiers": {
+    "perseus": "Perseus:text:1999.01.0126",
+    "cts": "urn:cts:greekLit:tlg0016.tlg001.perseus-eng2"
+   }
+  },
+  "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126"
  },
  {
   "id": "thuc",
@@ -79,8 +94,22 @@
   "kind": "primary_text",
   "dateFrom": 77,
   "dateTo": 79,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library (H. Rackham tr.)"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library (H. Rackham tr.)",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public-domain translation (Bostock & Riley 1855) as digitised by Perseus",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137"
+   ],
+   "identifiers": {
+    "perseus": "Perseus:text:1999.02.0137",
+    "cts": "urn:cts:latinLit:phi0978.phi001.perseus-eng1"
+   }
+  },
+  "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137"
  },
  {
   "id": "seneca-nq",
@@ -119,8 +148,22 @@
   "kind": "primary_text",
   "dateFrom": -37,
   "dateTo": -29,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0059"
+   ],
+   "identifiers": {
+    "perseus": "Perseus:text:1999.02.0059",
+    "cts": "urn:cts:latinLit:phi0690.phi002.perseus-lat2"
+   }
+  },
+  "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0059"
  },
  {
   "id": "periplus",

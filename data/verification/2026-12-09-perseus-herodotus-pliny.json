@@ -1,0 +1,561 @@
+{
+ "batch": "2026-12-09-perseus-herodotus-pliny",
+ "checkedOn": "2026-12-09",
+ "checkedBy": "ai_assistant",
+ "method": "Texts were downloaded from the Perseus canonical TEI repositories (Godley's Herodotus, Bostock–Riley's Pliny, Perseus Latin Virgil) and the cited passages read in full by an AI assistant. Perseus reader URLs were fetched and confirmed to contain the passage. NOT reviewed by a human expert. Anchors (ref + phrase) were matched against the local TEI before recording.",
+ "sources": {
+  "hdt": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126",
+     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml"
+    ],
+    "identifiers": {
+     "perseus": "Perseus:text:1999.01.0126",
+     "cts": "urn:cts:greekLit:tlg0016.tlg001.perseus-eng2"
+    }
+   },
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126"
+  },
+  "pliny-nh": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public-domain translation (Bostock & Riley 1855) as digitised by Perseus",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137"
+    ],
+    "identifiers": {
+     "perseus": "Perseus:text:1999.02.0137",
+     "cts": "urn:cts:latinLit:phi0978.phi001.perseus-eng1"
+    }
+   },
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137"
+  },
+  "virgil-georgics": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0059"
+    ],
+    "identifiers": {
+     "perseus": "Perseus:text:1999.02.0059",
+     "cts": "urn:cts:latinLit:phi0690.phi002.perseus-lat2"
+    }
+   },
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0059"
+  }
+ },
+ "claims": {
+  "greek-egypt-visited--440": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=178",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "2.178–179: Pharaoh Amasis gave Greeks Naucratis to live in and land for altars; the Hellenion was founded jointly by Ionian, Dorian and Aeolian cities. This supports a Greek settlement in Egypt. The claim's '7th century BCE' date and the 'mercenaries' are NOT in the passages read (mercenaries appear elsewhere in Book 2, not read).",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Earlier Greek presence at Naucratis rests on archaeology, not on Herodotus; this check did not consult it."
+   },
+   "set": {
+    "interpretationNotes": "Herodotus (2.178–179) attests the Greek settlement at Naucratis under Amasis (6th century BCE). The 7th-century foundation date and the presence of Greek mercenaries are not established by the cited passage."
+   }
+  },
+  "greek-anatolia-visited--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=1:chapter=142",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "1.142–143: Herodotus lists the twelve Ionian cities on the Anatolian coast (Miletus, Myous, …) and describes their climate and dialects. Chapters 1.144–148 were not read.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Supports Greek settlement of the Aegean coast only, not the interior; the map shape is a modern country outline (see feature geometry)."
+   }
+  },
+  "greek-iberia-visited--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=1:chapter=163",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "1.163: the Phocaeans were the first Greeks to make long sea voyages, reached Tartessus and made friends with its king Arganthonius. 4.152 adds that Samians reached Tartessus later.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The identification of Tartessus with the lower Guadalquivir is a modern scholarly identification (noted by the editor), not stated by Herodotus."
+   }
+  },
+  "greek-libya-visited--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=150",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "4.150–153: Theraeans, following a Delphic oracle, send colonists to Libya via the island of Platea and found a settlement; Cyrene's foundation story. 4.154–158 were not read. The date 'c. 631 BCE' is not given in the passages read.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The foundation date comes from other traditions; this check did not consult them."
+   }
+  },
+  "greek-black-sea-steppe-reliable--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=17",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "4.17: north of Olbia/Borysthenes live the Callippidae, Alazones, Scythian farmers, Neuri and others; this shows detailed tribal information about the inland steppe reached Herodotus via the Greek colonies. Chapters 4.18–20 not read.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "'reliable' is a project judgement about the quality of the information. This check confirms the information was detailed, not that it was accurate."
+   }
+  },
+  "greek-levant-visited--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=44",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "2.44: Herodotus says he sailed to Tyre to learn about the temple of Heracles (Melqart), saw it, and questioned the priests; he also visited Thasos. This is Herodotus's own testimony of a personal voyage. The extension 'well known to Greek traders' is not in the passage.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The passage documents one individual's visit to one city, not the knowledge of 'the Greek world' as a whole."
+   },
+   "set": {
+    "subgroup": "Herodotus of Halicarnassus (personal testimony)",
+    "attribution": "personally_documented",
+    "coverage": "point",
+    "interpretationNotes": "The cited passage documents Herodotus's own voyage to Tyre. It does not by itself show how widely the Phoenician coast was known to other Greeks."
+   }
+  },
+  "greek-persia-reliable--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=5:chapter=52",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "5.52–54: description of the Royal Road from Sardis with royal stations and 111 stages, distances in parasangs, and a three-month journey inland. Books 1–7 generally were not read.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "'reliable' is a project judgement; the passage shows precise, detailed information, not its accuracy."
+   }
+  },
+  "greek-mesopotamia-reliable-hdt": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=1:chapter=178",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "1.178 and 1.181: description of Babylon's size, walls, palace and the temple precinct of Bel with its stepped tower.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "Whether Herodotus saw Babylon is a historiographical dispute that the passage does not settle; no secondary source was checked for this claim.",
+    "competingInterpretations": [
+     "Herodotus may have visited Babylon",
+     "Herodotus may have relied on informants and earlier Greek accounts"
+    ]
+   }
+  },
+  "greek-india-mentioned-hdt": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=98",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "3.98: the Indians live nearest the sunrise of all Asian peoples known; east of India is sand. 3.102: the gold-digging 'ants' of the sandy desert.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    }
+   }
+  },
+  "greek-nubia-sudan-indirect_report--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=29",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "2.29: Herodotus says he went himself as far as Elephantine and learned what lies beyond by inquiry and hearsay; he then reports the river route south, including a great city called Meroe.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The visit to Elephantine is Herodotus's own assertion."
+   }
+  },
+  "greek-meroe-indirect_report--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=29",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "2.29: travelling twelve days beyond the Deserters' stretch one comes to 'a great city called Meroe', reported at second hand.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    }
+   }
+  },
+  "greek-sahara-interior-indirect_report--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=32",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "2.32: Cyrenaean informants relate that Nasamonian youths crossed the Libyan desert (report relayed via king Etearchus of the Ammonians). 4.181–185: the ridge of sand with salt hills, the Ammonians, Garamantes and others, ending at the Atlantes.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The translator's note says Herodotus's distances between identifiable places are 'nearly always incorrect'; the identification of his oasis chain with a specific modern route is uncertain."
+   }
+  },
+  "greek-southern-africa-indirect_report--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=42",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "4.42: Necho of Egypt sent Phoenicians from the Red Sea to return by the Pillars of Heracles; Herodotus reports they sailed round Libya and arrived after three years. The date 'c. 600 BCE' is a conventional date for Necho II, not stated in the passage.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The historicity of the voyage is debated; Herodotus himself expresses doubt about one detail. The map shape for 'southern Africa' is a schematic circle with no historical basis."
+   }
+  },
+  "greek-arabia-mentioned--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=107",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "3.107: Arabia as the most distant southern land, sole source of frankincense, myrrh, cassia and cinnamon; frankincense trees guarded by small winged snakes. 3.108–113 not read.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    }
+   }
+  },
+  "greek-atlantic-ocean-misconception--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=36",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "4.36: Herodotus laughs at mapmakers who draw the world circular as if by compasses, encircled by the Ocean river, with Asia and Europe of equal size. 2.21–23: he calls the Ocean river opinion 'grounded in obscurity' and says he knows of no such river, suspecting Homer or an older poet invented the name.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "The belief is attributed to unnamed earlier mapmakers; no archaic map was consulted. 'Misconception' is the project's label relative to modern geography; Herodotus himself treats it as unsupported opinion."
+   },
+   "set": {
+    "subgroup": "Archaic Greek mapmakers, as reported by Herodotus"
+   }
+  },
+  "greek-scandinavia-documented_unknown--430": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=115",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "3.115: Herodotus cannot speak with assurance about the westernmost parts of Europe, does not believe in a river Eridanus or know the Tin Islands, and has not been able to learn from an eyewitness that there is a sea beyond Europe. 4.45: no one has knowledge of Europe's eastern or northern regions or whether it is bounded by sea.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The statement is Herodotus's own, not a survey of Greek knowledge. He names no Scandinavian place; applying it to the 'Scandinavia' feature is the project's interpretation."
+   },
+   "set": {
+    "subgroup": "Herodotus (own statement of ignorance)",
+    "attribution": "personally_documented",
+    "interpretationNotes": "Herodotus's own admission (3.115, 4.45) that he lacks reliable information about Europe's far north and west. It is not evidence that no Greek knew more, and Herodotus names no Scandinavian place; the link to this feature is a modern projection."
+   }
+  },
+  "greek-britain-mentioned-tin": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=115",
+    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+    "passageNote": "3.115: Herodotus says he has no knowledge of the Tin Islands (Kassiterides) from which tin is said to come, only that tin and amber come from the farthest parts of Europe.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Herodotus does not mention Britain; linking the Tin Islands to Britain is a later and uncertain identification."
+   }
+  },
+  "rome-scandinavia-misconception-77": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=4:chapter=27",
+    "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+    "passageNote": "Book 4 ch. 27: the Codanian Gulf is full of islands, the most famous of which is Scandinavia, 'of a magnitude as yet unascertained', of which only the part inhabited by the Hilleviones is known. The Tacitus citation (Germania 44–45) was not checked.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "Pliny states the size is unascertained; the passage does not call it 'very large'. The translators' notes disagree on what island is meant (Funen vs Norway/Sweden).",
+    "competingInterpretations": [
+     "Scandinavia = the Scandinavian peninsula treated as an island",
+     "Scandinavia = a smaller Danish island such as Funen (translators' note)"
+    ],
+    "corrections": [
+     "Description changed: Pliny says the size was 'unascertained', not 'very large'.",
+     "Locator extended with the translation's chapter numbering."
+    ]
+   },
+   "set": {
+    "description": "Pliny names Scandinavia as the most famous island of the Codanian Gulf, of a magnitude as yet unascertained; he knows only the part inhabited by the Hilleviones. The Scandinavian peninsula is not recognised as such.",
+    "dimensions": [
+     "existence",
+     "extent"
+    ]
+   },
+   "citationLocators": {
+    "pliny-nh": "4.96–97 (Scatinavia, 'of unknown size'; Codanus bay) [Bostock–Riley: Book 4, ch. 27]"
+   }
+  },
+  "rome-china-misconception": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=6:chapter=20",
+    "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+    "passageNote": "Pliny Book 6 ch. 20 (Seres): the Seres 'comb off a white down that adheres to the leaves' of trees after steeping them in water. Virgil, Georgics 2.121 (Latin text checked): 'velleraque ut foliis depectant tenuia Seres' — the Seres comb fine fleeces from leaves.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "The start year -29 rests on the composition date of the Georgics (taken from the project's source record, not independently checked here). 'Misconception' is relative to modern knowledge of silk production; the passages show the belief, not that Romans lacked all other information."
+   },
+   "citationLocators": {
+    "pliny-nh": "6.54 (Seres) [Bostock–Riley: Book 6, ch. 20]"
+   }
+  },
+  "rome-sri-lanka-reliable-77": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=6:chapter=24",
+    "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+    "passageNote": "Book 6 ch. 24: a freedman of Annius Plocamus was blown to Hippuros in Taprobane, learned the language over six months, and the king sent an embassy of four to Rome during the reign of Claudius; Pliny relays their account. The translators warn that language barriers distorted details.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "'reliable' is a project judgement: the account mixes concrete detail with marvels (e.g. the description of the Seres met by the envoys)."
+   },
+   "citationLocators": {
+    "pliny-nh": "6.84–91 (Taprobane; the embassy under Claudius) [Bostock–Riley: Book 6, ch. 24]"
+   }
+  },
+  "rome-canary-islands-visited-77": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=6:chapter=37",
+    "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+    "passageNote": "Book 6 ch. 37: Pliny reports what Juba 'has ascertained' about the Fortunate Islands (position, sailing distances, island names, lake, trees). The passage does not say Juba sent an expedition.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Whether Juba's information came from a voyage of his own is an inference; the translators say the sailing directions are unclear.",
+    "corrections": [
+     "Reclassified from visited to indirect_report: the passage shows reported information, not a documented visit.",
+     "Description corrected: an expedition is not stated in the passage."
+    ]
+   },
+   "set": {
+    "knowledgeType": "indirect_report",
+    "description": "Pliny reports Juba II of Mauretania's information on the Fortunate Islands: their position, sailing distances and island names. The passage does not state that Juba sent an expedition."
+   },
+   "citationLocators": {
+    "pliny-nh": "6.201–205 (Juba II and the Fortunate Islands) [Bostock–Riley: Book 6, ch. 37]"
+   }
+  },
+  "rome-maghreb-visited-77": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=5:chapter=1",
+    "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+    "passageNote": "Book 5 ch. 1: Suetonius Paulinus, whom Pliny says he has seen as consul, was the first Roman general to advance some miles beyond Mount Atlas. The year 42 CE comes from the translators' note, not Pliny's text.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Pliny says 'advanced some miles beyond' the Atlas; 'crossed the Atlas range' overstates this slightly."
+   },
+   "citationLocators": {
+    "pliny-nh": "5.14–15 (Suetonius Paulinus crosses the Atlas, 42 CE) [Bostock–Riley: Book 5, ch. 1]"
+   },
+   "set": {
+    "description": "Suetonius Paulinus was the first Roman general to advance some miles beyond Mount Atlas (42 CE according to other evidence cited by the translators)."
+   }
+  },
+  "rome-sahara-interior-visited-77": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=5:chapter=5",
+    "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+    "passageNote": "Book 5 ch. 5: after the desert come Talgae, a city of the Garamantes, and Debris; Garama is the most famous capital of the Garamantes; all were 'subdued by the Roman arms', which earned Cornelius Balbus a triumph. The date 19 BCE comes from the translators' note.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Identification of the places with the central Sahara is the translators'/modern scholars' and not checked here."
+   },
+   "citationLocators": {
+    "pliny-nh": "5.36–38 (Cornelius Balbus, 19 BCE; Garamantes) [Bostock–Riley: Book 5, ch. 5]"
+   }
+  }
+ }
+}

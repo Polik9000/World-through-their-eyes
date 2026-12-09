@@ -34,7 +34,25 @@
   "description": "Greek merchants and mercenaries lived in Egypt (Naucratis from the 7th century BCE). Herodotus describes the Delta, Memphis and Thebes and reports travelling up the Nile as far as Elephantine.",
   "historicalName": "Aigyptos",
   "howKnown": "Merchants, mercenaries, the trading post of Naucratis, and personal travel",
-  "earliestPossibleYear": -650
+  "earliestPossibleYear": -650,
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=178",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "2.178–179: Pharaoh Amasis gave Greeks Naucratis to live in and land for altars; the Hellenion was founded jointly by Ionian, Dorian and Aeolian cities. This supports a Greek settlement in Egypt. The claim's '7th century BCE' date and the 'mercenaries' are NOT in the passages read (mercenaries appear elsewhere in Book 2, not read).",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Earlier Greek presence at Naucratis rests on archaeology, not on Herodotus; this check did not consult it."
+  },
+  "interpretationNotes": "Herodotus (2.178–179) attests the Greek settlement at Naucratis under Amasis (6th century BCE). The 7th-century foundation date and the presence of Greek mercenaries are not established by the cited passage."
  },
  {
   "id": "greek-anatolia-visited--440",
@@ -53,7 +71,24 @@
   "description": "The Aegean coast of Anatolia was part of the Greek world.",
   "historicalName": "Ionia / Asia",
   "earliestPossibleYear": -800,
-  "coverage": "coastal"
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=1:chapter=142",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "1.142–143: Herodotus lists the twelve Ionian cities on the Anatolian coast (Miletus, Myous, …) and describes their climate and dialects. Chapters 1.144–148 were not read.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Supports Greek settlement of the Aegean coast only, not the interior; the map shape is a modern country outline (see feature geometry)."
+  }
  },
  {
   "id": "greek-italy-visited--420",
@@ -110,7 +145,24 @@
   "description": "Phocaean sailors reached the far south-west Iberian coast and traded with the king of Tartessos.",
   "historicalName": "Tartessos / Iberia",
   "earliestPossibleYear": -600,
-  "coverage": "coastal"
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=1:chapter=163",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "1.163: the Phocaeans were the first Greeks to make long sea voyages, reached Tartessus and made friends with its king Arganthonius. 4.152 adds that Samians reached Tartessus later.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identification of Tartessus with the lower Guadalquivir is a modern scholarly identification (noted by the editor), not stated by Herodotus."
+  }
  },
  {
   "id": "greek-libya-visited--440",
@@ -129,7 +181,24 @@
   "description": "Cyrene (founded c. 631 BCE) gave the Greeks a permanent base on the African coast.",
   "historicalName": "Libye / Kyrene",
   "earliestPossibleYear": -631,
-  "coverage": "coastal"
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=150",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "4.150–153: Theraeans, following a Delphic oracle, send colonists to Libya via the island of Platea and found a settlement; Cyrene's foundation story. 4.154–158 were not read. The date 'c. 631 BCE' is not given in the passages read.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The foundation date comes from other traditions; this check did not consult them."
+  }
  },
  {
   "id": "greek-black-sea-steppe-reliable--440",
@@ -148,7 +217,24 @@
   "description": "Greek colonies on the northern Black Sea coast supplied detailed information on the Scythian steppe, far inland.",
   "historicalName": "Skythia",
   "earliestPossibleYear": -650,
-  "coverage": "partial"
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=17",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "4.17: north of Olbia/Borysthenes live the Callippidae, Alazones, Scythian farmers, Neuri and others; this shows detailed tribal information about the inland steppe reached Herodotus via the Greek colonies. Chapters 4.18–20 not read.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "'reliable' is a project judgement about the quality of the information. This check confirms the information was detailed, not that it was accurate."
+  }
  },
  {
   "id": "greek-levant-visited--440",
@@ -167,7 +253,27 @@
   "description": "Herodotus says he sailed to Tyre to inspect the temple of Heracles; the Phoenician coast was well known to Greek traders.",
   "historicalName": "Phoinike / Syrie",
   "earliestPossibleYear": -800,
-  "coverage": "coastal"
+  "coverage": "point",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=44",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "2.44: Herodotus says he sailed to Tyre to learn about the temple of Heracles (Melqart), saw it, and questioned the priests; he also visited Thasos. This is Herodotus's own testimony of a personal voyage. The extension 'well known to Greek traders' is not in the passage.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The passage documents one individual's visit to one city, not the knowledge of 'the Greek world' as a whole."
+  },
+  "subgroup": "Herodotus of Halicarnassus (personal testimony)",
+  "attribution": "personally_documented",
+  "interpretationNotes": "The cited passage documents Herodotus's own voyage to Tyre. It does not by itself show how widely the Phoenician coast was known to other Greeks."
  },
  {
   "id": "greek-persia-reliable--440",
@@ -185,7 +291,24 @@
   ],
   "description": "Herodotus gives a detailed account of the Persian empire, its satrapies and the Royal Road, from Greek informants in the empire.",
   "historicalName": "Persis / Persia",
-  "earliestPossibleYear": -540
+  "earliestPossibleYear": -540,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=5:chapter=52",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "5.52–54: description of the Royal Road from Sardis with royal stations and 111 stages, distances in parasangs, and a three-month journey inland. Books 1–7 generally were not read.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "'reliable' is a project judgement; the passage shows precise, detailed information, not its accuracy."
+  }
  },
  {
   "id": "greek-mesopotamia-reliable-hdt",
@@ -204,7 +327,28 @@
   "description": "Herodotus describes Babylon at length; whether he saw it himself is doubted.",
   "historicalName": "Assyria / Babylonia",
   "earliestPossibleYear": -540,
-  "coverage": "partial"
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=1:chapter=178",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "1.178 and 1.181: description of Babylon's size, walls, palace and the temple precinct of Bel with its stepped tower.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Whether Herodotus saw Babylon is a historiographical dispute that the passage does not settle; no secondary source was checked for this claim.",
+   "competingInterpretations": [
+    "Herodotus may have visited Babylon",
+    "Herodotus may have relied on informants and earlier Greek accounts"
+   ]
+  }
  },
  {
   "id": "greek-mesopotamia-visited--331",
@@ -313,7 +457,23 @@
   "description": "India is the easternmost inhabited land, beyond which lies sandy desert; the gold-digging ants of 3.102 show how little was reliably known.",
   "historicalName": "India",
   "howKnown": "Reports from Persian-empire informants",
-  "earliestPossibleYear": -500
+  "earliestPossibleYear": -500,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=98",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "3.98: the Indians live nearest the sunrise of all Asian peoples known; east of India is sand. 3.102: the gold-digging 'ants' of the sandy desert.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   }
+  }
  },
  {
   "id": "greek-india-visited-arrian",
@@ -421,7 +581,24 @@
   "description": "Herodotus travelled to Elephantine (Aswan) and reports on the upper Nile and the Ethiopians from informants.",
   "historicalName": "Aithiopia",
   "earliestPossibleYear": -500,
-  "coverage": "partial"
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=29",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "2.29: Herodotus says he went himself as far as Elephantine and learned what lies beyond by inquiry and hearsay; he then reports the river route south, including a great city called Meroe.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The visit to Elephantine is Herodotus's own assertion."
+  }
  },
  {
   "id": "greek-meroe-indirect_report--440",
@@ -439,7 +616,23 @@
   ],
   "description": "Named as the capital of the Ethiopians.",
   "historicalName": "Meroe",
-  "earliestPossibleYear": -500
+  "earliestPossibleYear": -500,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=29",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "2.29: travelling twelve days beyond the Deserters' stretch one comes to 'a great city called Meroe', reported at second hand.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   }
+  }
  },
  {
   "id": "greek-sahara-interior-indirect_report--440",
@@ -458,7 +651,24 @@
   "description": "A string of oases and peoples is described across the desert (Ammonians, Garamantes). Herodotus relays a story of young Nasamonians who crossed the desert to a great river.",
   "historicalName": "Libye (interior)",
   "earliestPossibleYear": -500,
-  "coverage": "partial"
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=32",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "2.32: Cyrenaean informants relate that Nasamonian youths crossed the Libyan desert (report relayed via king Etearchus of the Ammonians). 4.181–185: the ridge of sand with salt hills, the Ammonians, Garamantes and others, ending at the Atlantes.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The translator's note says Herodotus's distances between identifiable places are 'nearly always incorrect'; the identification of his oasis chain with a specific modern route is uncertain."
+  }
  },
  {
   "id": "greek-southern-africa-indirect_report--440",
@@ -479,7 +689,24 @@
   "howKnown": "Egyptian/Phoenician report",
   "earliestPossibleYear": -600,
   "coverage": "partial",
-  "interpretationNotes": "Used here only as a documented report; the voyage itself is not accepted as fact."
+  "interpretationNotes": "Used here only as a documented report; the voyage itself is not accepted as fact.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=42",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "4.42: Necho of Egypt sent Phoenicians from the Red Sea to return by the Pillars of Heracles; Herodotus reports they sailed round Libya and arrived after three years. The date 'c. 600 BCE' is a conventional date for Necho II, not stated in the passage.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The historicity of the voyage is debated; Herodotus himself expresses doubt about one detail. The map shape for 'southern Africa' is a schematic circle with no historical basis."
+  }
  },
  {
   "id": "greek-arabia-mentioned--440",
@@ -498,7 +725,23 @@
   "description": "Known as the source of incense; its interior is described with fabulous details.",
   "historicalName": "Arabia",
   "earliestPossibleYear": -500,
-  "coverage": "coastal"
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=107",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "3.107: Arabia as the most distant southern land, sole source of frankincense, myrrh, cassia and cinnamon; frankincense trees guarded by small winged snakes. 3.108–113 not read.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   }
+  }
  },
  {
   "id": "greek-atlantic-ocean-misconception--440",
@@ -520,7 +763,25 @@
   ],
   "description": "Archaic Greek world-maps drew the land encircled by a river Ocean. Herodotus ridicules this, noting that nobody had seen it.",
   "historicalName": "Okeanos",
-  "interpretationNotes": "Classified as a misconception because the source itself calls it unsupported, not merely in hindsight."
+  "interpretationNotes": "Classified as a misconception because the source itself calls it unsupported, not merely in hindsight.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=36",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "4.36: Herodotus laughs at mapmakers who draw the world circular as if by compasses, encircled by the Ocean river, with Asia and Europe of equal size. 2.21–23: he calls the Ocean river opinion 'grounded in obscurity' and says he knows of no such river, suspecting Homer or an older poet invented the name.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "The belief is attributed to unnamed earlier mapmakers; no archaic map was consulted. 'Misconception' is the project's label relative to modern geography; Herodotus himself treats it as unsupported opinion."
+  },
+  "subgroup": "Archaic Greek mapmakers, as reported by Herodotus"
  },
  {
   "id": "greek-scandinavia-documented_unknown--430",
@@ -542,7 +803,26 @@
   ],
   "description": "Herodotus explicitly states that he has no reliable information about the far north and west of Europe.",
   "howKnown": "Explicit statement of ignorance",
-  "interpretationNotes": "This is evidence of known ignorance, not a lack of evidence."
+  "interpretationNotes": "Herodotus's own admission (3.115, 4.45) that he lacks reliable information about Europe's far north and west. It is not evidence that no Greek knew more, and Herodotus names no Scandinavian place; the link to this feature is a modern projection.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=115",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "3.115: Herodotus cannot speak with assurance about the westernmost parts of Europe, does not believe in a river Eridanus or know the Tin Islands, and has not been able to learn from an eyewitness that there is a sea beyond Europe. 4.45: no one has knowledge of Europe's eastern or northern regions or whether it is bounded by sea.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The statement is Herodotus's own, not a survey of Greek knowledge. He names no Scandinavian place; applying it to the 'Scandinavia' feature is the project's interpretation."
+  },
+  "subgroup": "Herodotus (own statement of ignorance)",
+  "attribution": "personally_documented"
  },
  {
   "id": "greek-britain-mentioned-tin",
@@ -561,7 +841,24 @@
   "description": "The 'Tin Islands' are named, but Herodotus says he knows nothing about them. Their relation to Britain is uncertain.",
   "historicalName": "Kassiterides (Tin Islands)",
   "howKnown": "Tin trade, via intermediaries",
-  "interpretationNotes": "Identification with Britain, Brittany or Iberia is debated. Kept as 'mentioned' only."
+  "interpretationNotes": "Identification with Britain, Brittany or Iberia is debated. Kept as 'mentioned' only.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=115",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "3.115: Herodotus says he has no knowledge of the Tin Islands (Kassiterides) from which tin is said to come, only that tin and amber come from the farthest parts of Europe.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Herodotus does not mention Britain; linking the Tin Islands to Britain is a later and uncertain identification."
+  }
  },
  {
   "id": "greek-britain-indirect_report--325",

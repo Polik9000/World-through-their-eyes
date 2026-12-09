@@ -317,17 +317,46 @@
   "citations": [
    {
     "sourceId": "pliny-nh",
-    "locator": "4.96–97 (Scatinavia, 'of unknown size'; Codanus bay)"
+    "locator": "4.96–97 (Scatinavia, 'of unknown size'; Codanus bay) [Bostock–Riley: Book 4, ch. 27]"
    },
    {
     "sourceId": "tacitus-germania",
     "locator": "44–45 (Suiones 'in the Ocean itself')"
    }
   ],
-  "description": "Treated as a very large island, whose extent nobody knew. The Scandinavian peninsula was not recognised as such.",
+  "description": "Pliny names Scandinavia as the most famous island of the Codanian Gulf, of a magnitude as yet unascertained; he knows only the part inhabited by the Hilleviones. The Scandinavian peninsula is not recognised as such.",
   "historicalName": "Scatinavia",
   "howKnown": "Reports through Germanic intermediaries",
-  "earliestPossibleYear": 12
+  "earliestPossibleYear": 12,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=4:chapter=27",
+   "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+   "passageNote": "Book 4 ch. 27: the Codanian Gulf is full of islands, the most famous of which is Scandinavia, 'of a magnitude as yet unascertained', of which only the part inhabited by the Hilleviones is known. The Tacitus citation (Germania 44–45) was not checked.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Pliny states the size is unascertained; the passage does not call it 'very large'. The translators' notes disagree on what island is meant (Funen vs Norway/Sweden).",
+   "competingInterpretations": [
+    "Scandinavia = the Scandinavian peninsula treated as an island",
+    "Scandinavia = a smaller Danish island such as Funen (translators' note)"
+   ],
+   "corrections": [
+    "Description changed: Pliny says the size was 'unascertained', not 'very large'.",
+    "Locator extended with the translation's chapter numbering."
+   ]
+  },
+  "dimensions": [
+   "existence",
+   "extent"
+  ]
  },
  {
   "id": "rome-persia-indirect_report-77",
@@ -633,13 +662,30 @@
   "citations": [
    {
     "sourceId": "pliny-nh",
-    "locator": "6.84–91 (Taprobane; the embassy under Claudius)"
+    "locator": "6.84–91 (Taprobane; the embassy under Claudius) [Bostock–Riley: Book 6, ch. 24]"
    }
   ],
   "description": "A freedman was blown there and Sri Lankan envoys came to Rome under Claudius; Pliny reports their account.",
   "historicalName": "Taprobane",
   "howKnown": "Embassy and castaway",
-  "earliestPossibleYear": 41
+  "earliestPossibleYear": 41,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=6:chapter=24",
+   "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+   "passageNote": "Book 6 ch. 24: a freedman of Annius Plocamus was blown to Hippuros in Taprobane, learned the language over six months, and the king sent an embassy of four to Rome during the reign of Claudius; Pliny relays their account. The translators warn that language barriers distorted details.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "'reliable' is a project judgement: the account mixes concrete detail with marvels (e.g. the description of the Seres met by the envoys)."
+  }
  },
  {
   "id": "rome-golden-chersonese-mentioned-60",
@@ -674,13 +720,30 @@
    },
    {
     "sourceId": "pliny-nh",
-    "locator": "6.54 (Seres)"
+    "locator": "6.54 (Seres) [Bostock–Riley: Book 6, ch. 20]"
    }
   ],
   "description": "The Seres are known as silk-producers who comb it from tree leaves, an idea that persists in Pliny.",
   "historicalName": "Seres",
   "howKnown": "Silk trade through Parthian intermediaries",
-  "interpretationNotes": "Misconception persists in Pliny (77 CE) even after the Periplus-era information below."
+  "interpretationNotes": "Misconception persists in Pliny (77 CE) even after the Periplus-era information below.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=6:chapter=20",
+   "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+   "passageNote": "Pliny Book 6 ch. 20 (Seres): the Seres 'comb off a white down that adheres to the leaves' of trees after steeping them in water. Virgil, Georgics 2.121 (Latin text checked): 'velleraque ut foliis depectant tenuia Seres' — the Seres comb fine fleeces from leaves.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "The start year -29 rests on the composition date of the Georgics (taken from the project's source record, not independently checked here). 'Misconception' is relative to modern knowledge of silk production; the passages show the belief, not that Romans lacked all other information."
+  }
  },
  {
   "id": "rome-china-indirect_report-60",
@@ -730,13 +793,30 @@
   "citations": [
    {
     "sourceId": "pliny-nh",
-    "locator": "5.14–15 (Suetonius Paulinus crosses the Atlas, 42 CE)"
+    "locator": "5.14–15 (Suetonius Paulinus crosses the Atlas, 42 CE) [Bostock–Riley: Book 5, ch. 1]"
    }
   ],
-  "description": "Romans crossed the Atlas range in 42 CE.",
+  "description": "Suetonius Paulinus was the first Roman general to advance some miles beyond Mount Atlas (42 CE according to other evidence cited by the translators).",
   "historicalName": "Mauretania",
   "earliestPossibleYear": 42,
-  "coverage": "partial"
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=5:chapter=1",
+   "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+   "passageNote": "Book 5 ch. 1: Suetonius Paulinus, whom Pliny says he has seen as consul, was the first Roman general to advance some miles beyond Mount Atlas. The year 42 CE comes from the translators' note, not Pliny's text.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Pliny says 'advanced some miles beyond' the Atlas; 'crossed the Atlas range' overstates this slightly."
+  }
  },
  {
   "id": "rome-sahara-interior-visited-77",
@@ -749,14 +829,31 @@
   "citations": [
    {
     "sourceId": "pliny-nh",
-    "locator": "5.36–38 (Cornelius Balbus, 19 BCE; Garamantes)"
+    "locator": "5.36–38 (Cornelius Balbus, 19 BCE; Garamantes) [Bostock–Riley: Book 5, ch. 5]"
    }
   ],
   "description": "Cornelius Balbus campaigned against the Garamantes; Pliny lists the oases and towns.",
   "historicalName": "Libye interior",
   "howKnown": "Balbus's expedition",
   "earliestPossibleYear": -19,
-  "coverage": "partial"
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=5:chapter=5",
+   "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+   "passageNote": "Book 5 ch. 5: after the desert come Talgae, a city of the Garamantes, and Debris; Garama is the most famous capital of the Garamantes; all were 'subdued by the Roman arms', which earned Cornelius Balbus a triumph. The date 19 BCE comes from the translators' note.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Identification of the places with the central Sahara is the translators'/modern scholars' and not checked here."
+  }
  },
  {
   "id": "rome-black-sea-steppe-reliable-20",
@@ -781,18 +878,39 @@
   "id": "rome-canary-islands-visited-77",
   "perspectiveId": "rome",
   "featureId": "canary-islands",
-  "knowledgeType": "visited",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 77,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "pliny-nh",
-    "locator": "6.201–205 (Juba II and the Fortunate Islands)"
+    "locator": "6.201–205 (Juba II and the Fortunate Islands) [Bostock–Riley: Book 6, ch. 37]"
    }
   ],
-  "description": "King Juba II of Mauretania sent an expedition to the islands.",
+  "description": "Pliny reports Juba II of Mauretania's information on the Fortunate Islands: their position, sailing distances and island names. The passage does not state that Juba sent an expedition.",
   "historicalName": "Fortunatae Insulae",
-  "earliestPossibleYear": -25
+  "earliestPossibleYear": -25,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137:book=6:chapter=37",
+   "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (Perseus Digital Library). Chapter numbering differs from the Latin section numbering used in the claim locator.",
+   "passageNote": "Book 6 ch. 37: Pliny reports what Juba 'has ascertained' about the Fortunate Islands (position, sailing distances, island names, lake, trees). The passage does not say Juba sent an expedition.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Whether Juba's information came from a voyage of his own is an inference; the translators say the sailing directions are unclear.",
+   "corrections": [
+    "Reclassified from visited to indirect_report: the passage shows reported information, not a documented visit.",
+    "Description corrected: an expedition is not stated in the passage."
+   ]
+  }
  }
 ]

@@ -2,7 +2,7 @@
 
 An interactive atlas of **what people believed the world looked like** — not what it was. Pick a perspective (a civilization, a community, a social group, a single person, or all of them together), pick a year (BCE or CE), and see which parts of the world that perspective had documented knowledge of, and how.
 
-> **Status: working atlas with a partly verified draft dataset.** Every claim carries a source and a locator. Verification is recorded **per claim**: of 307 claims, 75 had their passage read in an accessible edition (`passage_supports`, an AI-assisted check, **not** expert review), 1 has a confirmed locator, and 231 are still `unreviewed`. No claim has been reviewed by a human expert. Treat unreviewed claims as leads to check, not settled fact. See [docs/audits/VERIFICATION_REPORT.md](docs/audits/VERIFICATION_REPORT.md) and [docs/audits/PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md).
+> **Status: working atlas with a partly verified draft dataset.** Every claim carries a source and a locator. Verification is recorded **per claim**: of 307 claims, 75 had their passage read in an accessible edition (`passage_supports`, an AI-assisted check, **not** expert review), 1 has a confirmed locator, and 231 are still `unreviewed`. No claim has been reviewed by a human expert. Treat unreviewed claims as leads to check, not settled fact. See [docs/audits/VERIFICATION_REPORT.md](docs/audits/VERIFICATION_REPORT.md) [docs/audits/PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md) and [docs/audits/PHASE_3_REPORT.md](docs/audits/PHASE_3_REPORT.md).
 
 ## Run it
 

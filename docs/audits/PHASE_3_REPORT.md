@@ -15,7 +15,7 @@ Figures were taken from the build on 2026-12-09 (`node scripts/metrics.mjs`, `np
 | Journeys / segments | 0 / 0 | 1 / 30 |
 | Historical maps with annotations | 0 | 3 (11 annotations) |
 | Stories | 0 | 4 (18 steps) |
-| Persona engine | none | pure engine, 8+2 unit tests |
+| Persona engine | none | pure engine, 8 unit tests (+1 URL test) |
 | Unit/data tests | 106 | 150 |
 | Browser checks | 40 | 74 |
 | JS | app 237 kB + MapLibre 1,056 kB | app 272 kB + MapLibre 1,056 kB; panels split out (Story 3 kB, Viewer 7 kB, Persona 7 kB); journeys, world maps and stories are separate lazy JSON files (25 / 10 / 7 kB) |
@@ -25,7 +25,7 @@ The app chunk grew by about 35 kB (about 11 kB gzip) because Journey mode is wir
 
 ## Implemented and tested
 - **Journey mode** with a structured route model: itinerary (stops, segments) kept apart from knowledge (claims); stop presence (attested present / route-inferred / reported / rumour); segment route certainty and timing kind; validator rules; playback with an `approximate` flag; deep links; lazy loading. Reference journey: **Marco Polo, 1271–1295**, 30 stops and 30 segments, 33 claims read against Yule's translation (Gutenberg #10636/#12410). **No segment has geometry**: legs are dashed straight connectors whose dash pattern encodes certainty, never presented as real routes. Disputed episodes (Yangzhou, Xiangyang) are off-route and marked disputed.
-- **Historical world viewer**: Hereford, al-Idrisi (south at top) and Waldseemüller (1507). Each is shown in its own normalised image space with pan, zoom (buttons, wheel, keyboard), cited annotations, a modern-equivalent field, and a four-way identification label (legible label / inferred from position / disputed / no modern equivalent). Side-by-side comparison of two maps. No warping or georeferencing: `transformPolicy` is `none` and the validator requires the gallery entry to say no overlay. Pin positions were checked visually against the images.
+- **Historical world viewer**: Hereford, al-Idrisi (south at top) and Waldseemüller (1507). Each is shown in its own normalised image space with pan, zoom (buttons, wheel, keyboard), cited annotations, a modern-equivalent field, and a four-way identification label (legible label / inferred from position / disputed / no modern equivalent). Side-by-side comparison of two maps. No warping or georeferencing: `transformPolicy` is `none` and the validator requires the gallery entry to say no overlay. Pin positions were checked visually against copies fetched from the same `Special:FilePath` URLs the app requests (same file sizes or aspect ratios as the declared dimensions: Hereford 600×678, Idrisi 1280×1395 ratio, Waldseemüller 1920×1063); they were not checked in the running app, because a sandbox browser could not load Commons images.
 - **Through Your Eyes persona prototype**: pure engine (`src/lib/persona.ts`), five evidence categories (direct, community, scholarly generalisation, plausible estimate, known unknown), unsupported combinations reported as unavailable with a reason (outside the period, aggregate, no evidence), home-place lookup, two-persona comparison, deep links.
 - **Explore History**: four stories built only from existing claims, annotations and personas. The validator rejects missing claims, claims of another perspective, claims that start after the step year and text-only steps.
 - **New individual: Antonio Pigafetta** (10 claims, 7 places, passage-checked against the 1874 translation). The Canary water-tree marvel is recorded as a report he repeats, not a visit.
@@ -37,10 +37,11 @@ The app chunk grew by about 35 kB (about 11 kB gzip) because Journey mode is wir
 
 ## Implemented, not (or only lightly) tested
 - Drag-panning and wheel-zooming in the viewer (pointer events) were not exercised in the browser tests; keyboard zoom and deep links were.
-- Image loading from Wikimedia in the viewer: the e2e suite stubs Commons with a 1 px image, so annotation alignment was checked by drawing the pins on locally downloaded copies, not in the app.
+- Image loading from Wikimedia in the viewer: the e2e suite stubs Commons with a 1 px image, so annotation alignment was checked by drawing the pins on downloaded copies, not in the app. In a one-off run without the stub, the images did not load in the sandbox browser (rate limiting or proxy), so in-app alignment is unverified.
 - Mobile layout of the story card and intro card was not screenshotted.
 
 ## Partial
+- **Continued claim verification.** All 43 new passage checks are on the new Polo and Pigafetta claims. The 231 previously unreviewed claims are untouched; the research queue was regenerated but not worked through.
 - **Content.** Two new individuals and 43 new claims, concentrated on Latin-European travellers. This is far short of the target of six collective perspectives and five individuals.
 - **Geometry.** New places are all points (59 of 117 features), but the 31 modern country outlines and 15 schematic circles that Phase 2 flagged are **unchanged**; the validator still warns about both. Positions of new points are approximate and not checked against Pleiades or GeoNames.
 - **Persona templates.** The engine regroups claims by evidence quality only. There are no authored templates for roles (merchant, woman, clergy) because the atlas holds no sourced claims for them.

@@ -52,9 +52,22 @@
   "kind": "primary_text",
   "dateFrom": -10,
   "dateTo": 23,
-  "verification": "unreviewed",
+  "verification": "source_located",
   "suggestedEdition": "Loeb Classical Library (H. L. Jones tr.)",
-  "note": "Quotes and criticises lost authors (Pytheas, Eratosthenes, Megasthenes, Onesicritus). Fragments reach us only through him."
+  "note": "Quotes and criticises lost authors (Pytheas, Eratosthenes, Megasthenes, Onesicritus). Fragments reach us only through him.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml"
+   ],
+   "identifiers": {
+    "cts": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4"
+   }
+  },
+  "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml"
  },
  {
   "id": "megasthenes",

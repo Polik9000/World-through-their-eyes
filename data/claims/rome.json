@@ -10,12 +10,30 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "Book 5 (Italy)"
+    "locator": "6.4.2 (Rome's possession of Italy); 17.3.24 (Rome's growth from the single city to Italy); book 5 describes the peninsula (not read)"
    }
   ],
   "description": "The Italian peninsula, home of the Roman state.",
   "historicalName": "Italia",
-  "earliestPossibleYear": -509
+  "earliestPossibleYear": -509,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+   "passageNote": "Strabo 6.4.2: the Romans possessed Italy and prepared it 'as a centre from whence to enforce their universal dominion'; the section runs through their conquest of the Latins, Tyrrheni, Gauls of the Po, Samnites and Tarentines to the rest of Italy, and describes Italy and Rome under Augustus and Tiberius. 17.3.24: Rome began from a single city and took Italy by war and prudent administration. This supports Italy as the heartland of the Roman state.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The editor's footnote dates book 6 to A.D. 18, so the c. 20 CE date is approximate. The locator was narrowed from 'Book 5' (Italy north/central) to 6.4.2 and 17.3.24, which speak of Rome and Italy as a whole; book 5 describes the geography, not read in full."
+  },
+  "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Locators: 6.4.2 and 17.3.24 (Rome's possession of Italy)."
  },
  {
   "id": "rome-greece-visited-20",
@@ -28,12 +46,30 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "Books 8–9 (Peloponnese, central Greece)"
+    "locator": "17.3.25 (Achaia as the seventh consular government); Books 8-9 describe the country (not read in detail)"
    }
   ],
-  "description": "Roman province of Achaea from 27 BCE; long familiar to Roman elites.",
+  "description": "Achaia, from the Peloponnese north to Thessaly, Aetolia, Acarnania and the Epirote peoples bordering Macedonia, was in Strabo's time one of the ten consular governments of Europe in Augustus's arrangement (Strabo 17.3.25).",
   "historicalName": "Achaea / Graecia",
-  "earliestPossibleYear": -146
+  "earliestPossibleYear": -146,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+   "passageNote": "Strabo 17.3.25: in Augustus's arrangement Achaia, 'extending to Thessaly, the Aetolians, Acarnanians, and the Epirotic nations who border upon Macedonia', is the seventh of ten consular governments in Europe and the adjacent islands, with Macedonia and Illyria the fifth and sixth. The claim's '27 BCE' and 'long familiar to Roman elites' are not in the passage; Books 8-9 (the descriptive books) were not read in detail.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Narrowed to what 17.3.25 says. The 27 BCE date and elite familiarity are not in the passage."
+  },
+  "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The earlier description gave 27 BCE and 'long familiar to Roman elites'; neither is in the passage cited here."
  },
  {
   "id": "rome-anatolia-visited-20",
@@ -46,12 +82,30 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "Books 12–14 (Asia Minor)"
+    "locator": "17.3.25; 12.1.4 (Cappadocia a Roman province); 12.3.1 (Pontus joined to Bithynia); Books 12-14 describe the region"
    }
   ],
-  "description": "Strabo, from Pontus, describes Anatolia in detail.",
+  "description": "Much of Anatolia was under Roman provincial rule in Strabo's time: Asia within the Halys and Taurus and Bithynia-Pontus were consular governments (17.3.25, 12.3.1), Cappadocia became a province after Archelaus's death (12.1.4), while Galatians and some peoples remained under native rulers.",
   "historicalName": "Asia / Pontus / Cappadocia",
-  "earliestPossibleYear": -133
+  "earliestPossibleYear": -133,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+   "passageNote": "Strabo 17.3.25: 'Asia within the Halys and Taurus' (except the Galatians and the nations under Amyntas) and Bithynia with the Propontis and parts of Pontus were consular governments. 12.1.4: on the death of King Archelaus 'Caesar and the senate decreed that it should be a Roman province' (Cappadocia). 12.3.1: Pontus lands were annexed to Bithynia 'so that out of both there was formed one province'. This supports Roman provincial rule over much of Anatolia. The original wording ('Strabo, from Pontus, describes Anatolia in detail') is true of books 12-14 but is not a claim about Roman knowledge.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Parts of the interior stayed under native rulers or tetrarchs in the passages, so rule was not uniform."
+  },
+  "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The earlier description only said that Strabo describes Anatolia in detail."
  },
  {
   "id": "rome-levant-visited-20",
@@ -64,12 +118,30 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "Book 16 (Syria, Phoenicia, Judaea, Arabia)"
+    "locator": "16.2.3, 16.2.18, 16.2.46 (Syria, Phoenicia, Judaea under Roman power)"
    }
   ],
-  "description": "Syria became a province in 64 BCE.",
+  "description": "Roman power in Syria, Phoenicia and Judaea as described by Strabo: Commagene was a Roman province, Pompey suppressed the Phoenician robber strongholds and reduced the Jewish state, and Herod was made king through Rome (Strabo 16.2.3, 16.2.18, 16.2.46).",
   "historicalName": "Syria / Iudaea",
-  "earliestPossibleYear": -64
+  "earliestPossibleYear": -64,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+   "passageNote": "Strabo 16.2.3: Commagene, with Samosata, 'at present is a (Roman) province'. 16.2.18: Pompey destroyed the robber strongholds above Byblos and Berytus in Phoenicia. 16.2.46: Pompey curtailed the territory the Jews had seized and gave Hyrcanus the priesthood; Herod later received the title of king from Antony and Augustus. This supports Roman power in Syria-Phoenicia-Judaea; Strabo does not state that Syria became a province in 64 BCE in the sections read, and the passages do not cover Arabia (the locator also listed 'Arabia').",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Narrowed. The 64 BCE date is not in the passages; a general statement that Syria was a province was not found in the sections read."
+  },
+  "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The 64 BCE provincial date is not in the passages read."
  },
  {
   "id": "rome-egypt-visited-14",
@@ -100,13 +172,31 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "17.3 (Libya and Mauretania; Cyrenaica)"
+    "locator": "17.3.24-25 (Africa and Cyrenaea; Mauretania under Juba's son Ptolemy)"
    }
   ],
-  "description": "The provinces of Africa (146 BCE) and Cyrene (74 BCE) put the North African coast under Roman administration.",
+  "description": "The Mediterranean coast of Africa was under Roman rule in Strabo's time: Africa was a consular government (except the kingdom of Juba and then Ptolemy in Mauretania), and Cyrenaea was joined to Crete as another (Strabo 17.3.24-25).",
   "historicalName": "Africa / Cyrenaica",
   "earliestPossibleYear": -146,
-  "coverage": "coastal"
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+   "passageNote": "Strabo 17.3.24: of Africa 'the whole sea-coast on the Mediterranean is in their power'; the rest is uninhabited or nomadic. 17.3.25: 'the whole of Africa in possession of the Romans', excepting the part under Juba and now his son Ptolemy, was a consular government; the eighth consular government was Crete 'with Cyrenaea'. This supports Roman administration of the Mediterranean coast including Cyrenaica, with Mauretania excepted. The dates 146 and 74 BCE are not in the passages (146 appears only in a translator's footnote).",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The dates in the original description are from outside the passage."
+  },
+  "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The earlier dates 146 and 74 BCE are not in the passages."
  },
  {
   "id": "rome-iberia-visited-14",
@@ -123,12 +213,30 @@
    },
    {
     "sourceId": "strabo",
-    "locator": "Book 3 (Iberia)"
+    "locator": "3.4.20 (provincial division and garrison of Iberia); 17.3.25 (Further Spain a consular government)"
    }
   ],
-  "description": "Roman provinces from 197 BCE; fully conquered under Augustus.",
+  "description": "Iberia was divided into Roman provinces in Strabo's time: Baetica under the people's praetor, Lusitania and the remaining majority of the peninsula under the emperor's legates, with a consul commanding about three legions (Strabo 3.4.20; 17.3.25).",
   "historicalName": "Hispania",
-  "earliestPossibleYear": -218
+  "earliestPossibleYear": -218,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+   "passageNote": "Strabo 3.4.20: in his own time the provinces are divided between people and emperor; Baetica belongs to the people (a praetor with quaestor and legate), Lusitania and the larger remainder of Iberia belong to the emperor, the latter governed by a consul with about three legions and three legates; the consul winters at Carthage (Nova) or Tarraco. 17.3.25: Further Spain around the Baetis was one of the two first consular governments. This supports Roman provincial administration of Iberia c. 20 CE. The claim's 197 BCE date and 'fully conquered under Augustus' are not in these passages (the passage notes Gallician, Asturian and Cantabrian peoples on the frontier, not read here); Res Gestae 26 was not checked.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Only the Strabo citation was checked; the Res Gestae citation was not read."
+  },
+  "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The earlier '197 BCE' and 'fully conquered' are not in Strabo 3.4.20."
  },
  {
   "id": "rome-gaul-visited--52",
@@ -280,13 +388,31 @@
    },
    {
     "sourceId": "strabo",
-    "locator": "7.1.3"
+    "locator": "7.1.3-4; 7.2.4"
    }
   ],
-  "description": "Augustan campaigns reached the Elbe; the conquest was abandoned after 9 CE.",
+  "description": "Roman campaigns in Germany reached the Rhine-Elbe region (Drusus beat the Bructeri on the Ems and died between the Sala and the Rhine); Augustus did not allow his generals to cross the Elbe, Varus's legions were destroyed by the Cherusci, and Germanicus triumphed over German captives (Strabo 7.1.3-4); the Romans had not sailed beyond the Elbe (7.2.4).",
   "historicalName": "Germania",
   "earliestPossibleYear": -12,
-  "coverage": "partial"
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+   "passageNote": "Strabo 7.1.3: Germans between the Rhine and the Elbe; some peoples 'transplanted by the Romans into Keltica'; Drusus Germanicus defeated the Bructeri in a naval engagement on the Ems, subdued most German tribes and the coastal islands, and died between the Sala and the Rhine. 7.1.4: these nations became known through wars with the Romans; knowledge would be greater 'if Augustus had permitted his generals to pass the Elbe'; Varus lost three legions by ambush among the Cherusci; Germanicus celebrated a triumph over German captives. 7.2.4: the Romans 'as yet' have not sailed coastwise beyond the Elbe. This supports Roman campaigns reaching the Elbe region and stopping there. Strabo does not say that the conquest was 'abandoned after 9 CE'; the Varus disaster is dated only by context, and the Res Gestae part of the claim was not checked.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. 'Visited' is again the atlas convention: the passage speaks of wars and knowledge from them."
+  },
+  "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The earlier phrase 'conquest abandoned after 9 CE' is not in Strabo; the passages give Augustus's decision not to cross the Elbe and the Varus disaster, without dates."
  },
  {
   "id": "rome-germania-indirect_report-98",
@@ -430,14 +556,32 @@
    },
    {
     "sourceId": "strabo",
-    "locator": "16.4.22–24 (Aelius Gallus)"
+    "locator": "16.4.22-24 (Aelius Gallus; Marsiaba, two days from the aromatic region)"
    }
   ],
-  "description": "Aelius Gallus's expedition (26–25 BCE) reached southern Arabia.",
+  "description": "Aelius Gallus's expedition for Augustus marched through Nabataean and Arabian lands to Marsiaba, a city of the Rhammanitae in southern Arabia, which he besieged for six days before giving up for lack of water, two days' march from the aromatic region; Strabo says the expedition added little to Roman knowledge (16.4.22-24).",
   "historicalName": "Arabia Felix",
   "howKnown": "Aelius Gallus's expedition",
   "earliestPossibleYear": -26,
-  "coverage": "partial"
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+   "passageNote": "Strabo 16.4.22: Augustus sent Aelius Gallus to explore Arabia and Ethiopia, intending to conciliate or subdue the Arabians. 16.4.23: Gallus built about 80 warships and 130 transports at Cleopatris and embarked about 10,000 men (Romans and allies, incl. 500 Jews and 1000 Nabataeans), reaching Leuce-Come after hardships through the treachery of Syllaeus. 16.4.24: he marched through the lands of Aretas and the nomad Ararene, took Negrani and other cities, besieged Marsiaba (Rhammanitae, subjects of Ilasarus) for six days and gave up for want of water, 'two days' march from the aromatic region'; the outward journey took six months, the return sixty days. Strabo concludes that the expedition contributed little to knowledge of the country. So Roman forces reached the interior of southern Arabia but not the incense land itself. The dates 26-25 BCE are not in these sections.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Marsiaba's location is debated (translator's note refers to modern discussion); 'reached Arabia Felix' is therefore narrowed to 'reached Marsiaba'. The Res Gestae 26 citation was not checked. Dates not in these sections."
+  },
+  "interpretationNotes": "Narrowed 2026-12-09: Strabo's account has the army stop at Marsiaba two days short of the incense country, and he judges the expedition of little use for knowledge. The 26-25 BCE date is not in the sections read."
  },
  {
   "id": "rome-nubia-sudan-visited-14",
@@ -866,13 +1010,31 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "Book 7 (Pontic coast and Scythia)"
+    "locator": "Book 7: 7.3.12-13 (Dacians and Romans), 7.4.3-4 (Chersonese subject to Rome); sampled"
    }
   ],
   "description": "Known from the Black Sea cities and Greek sources.",
   "historicalName": "Scythia / Sarmatia",
   "earliestPossibleYear": -100,
-  "coverage": "coastal"
+  "coverage": "coastal",
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+   "passageNote": "Strabo 7.4.3-4 (Tauric Chersonese): the Chersonesite city fell under Mithridates, then the Bosporan princes, and 'after him it became subject to the Romans'. 7.3.12-13 mentions the Dacians' conflict with the Romans and the Roman transport of stores on the Danube. The sections read confirm that Book 7 describes the Pontic coast and Scythia, and that parts were under or adjacent to Rome, but they do not say that Rome's knowledge came 'from the Black Sea cities and Greek sources'. The claim therefore remains only locator-confirmed.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "unchecked"
+   },
+   "uncertainty": "The sections were sampled, not read through; the source-of-knowledge assertion is an unsupported general statement. Strabo himself comes from the Pontic region, so his own local knowledge may differ from the Roman state's."
+  },
+  "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Strabo's own origin on the Pontic coast makes this a poor proxy for what the Roman state knew; the passages sampled (7.4.3-4, 7.3.12-13) show Roman wars and rule at the edge of the region, not the stated source of Roman knowledge."
  },
  {
   "id": "rome-canary-islands-visited-77",

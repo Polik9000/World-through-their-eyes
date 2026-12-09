@@ -1981,5 +1981,131 @@
    "type": "unlocated"
   },
   "geometryNotes": "A legendary region reported to Polo; deliberately not drawn."
+ },
+ {
+  "id": "seville",
+  "modernName": "Seville",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -5.99,
+     37.39
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; Pigafetta's own place may have lain nearby."
+ },
+ {
+  "id": "brazil-rio-bay",
+  "modernName": "Rio de Janeiro bay (Pigafetta’s ‘Verzin’)",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -43.17,
+     -22.91
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern bay; the text names a country, 'Verzin', not a harbour. The identification with Rio rests on the editors' chronology and Stanley's note."
+ },
+ {
+  "id": "port-san-julian",
+  "modernName": "Puerto San Julián",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -67.72,
+     -49.31
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; Pigafetta's own place may have lain nearby."
+ },
+ {
+  "id": "strait-of-magellan",
+  "modernName": "Strait of Magellan (entrance region)",
+  "kind": "sea",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -68.4,
+     -52.5
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point near the eastern entrance; the strait itself is several hundred kilometres long."
+ },
+ {
+  "id": "cebu",
+  "modernName": "Cebu",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     123.89,
+     10.31
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; Pigafetta's own place may have lain nearby."
+ },
+ {
+  "id": "tidore",
+  "modernName": "Tidore",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     127.4,
+     0.68
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the island's main town area."
+ },
+ {
+  "id": "timor",
+  "modernName": "Timor (village of Amaban area)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     124.0,
+     -9.9
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point on the island; the village Amaban is not securely located."
  }
 ]

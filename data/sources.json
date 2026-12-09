@@ -876,5 +876,28 @@
     "https://www.gutenberg.org/cache/epub/12410/pg12410.txt"
    ]
   }
+ },
+ {
+  "id": "pigafetta",
+  "author": "Antonio Pigafetta",
+  "title": "Relazione del primo viaggio intorno al mondo (account of Magellan's voyage), tr. Lord Stanley of Alderley, 'The First Voyage Round the World by Magellan' (Hakluyt Society, 1874)",
+  "kind": "primary_text",
+  "dateFrom": 1522,
+  "dateTo": 1525,
+  "verification": "source_located",
+  "suggestedEdition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan, Hakluyt Society 1874 (Project Gutenberg #74723); T. J. Cachey Jr. (ed.), The First Voyage Around the World, 2007",
+  "note": "The English translation used here is divided into unnumbered sections, so claims are located by the opening words of the passage rather than by chapter. Pigafetta wrote from notes after returning in 1522; surviving manuscripts differ.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1874 translation); Project Gutenberg",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/74723/pg74723.txt"
+   ],
+   "identifiers": {
+    "gutenberg": "74723"
+   }
+  }
  }
 ]

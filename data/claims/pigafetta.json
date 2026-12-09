@@ -1,0 +1,427 @@
+[
+ {
+  "id": "pigafetta-seville-visited-1519",
+  "perspectiveId": "pigafetta",
+  "featureId": "seville",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1519,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pigafetta",
+    "locator": "Account, opening: 'Now in order to decypher the commencement of my voyage'"
+   }
+  ],
+  "description": "Pigafetta says he travelled to Seville and waited there about three months while the fleet of five ships was made ready.",
+  "howKnown": "His own account of the start of the voyage",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1519,
+  "retrospective": true,
+  "evidenceYear": 1522,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+   "passageNote": "He says he came by sea to Malaga, then overland to Seville, and stayed three months waiting for the armada.",
+   "checks": {
+    "locator": "partial",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is that of the voyage (1519); the passage itself gives the year only for his earlier visit to the court."
+  }
+ },
+ {
+  "id": "pigafetta-canary-islands-visited-1519",
+  "perspectiveId": "pigafetta",
+  "featureId": "canary-islands",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1519,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pigafetta",
+    "locator": "Account: 'we arrived at an island of great Canaria, named Teneriphe'"
+   }
+  ],
+  "description": "The fleet reached Tenerife, where it stayed about three and a half days for supplies, then called at a port named Monterose.",
+  "howKnown": "His own account of the outward voyage",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1519,
+  "retrospective": true,
+  "evidenceYear": 1522,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+   "passageNote": "He names Teneriphe in 28° latitude and gives the stay as three days and a half; he does not date it at this point (the chronology table gives late September 1519).",
+   "checks": {
+    "locator": "partial",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage."
+  }
+ },
+ {
+  "id": "pigafetta-canary-islands-indirect-report-1519",
+  "perspectiveId": "pigafetta",
+  "featureId": "canary-islands",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1519,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pigafetta",
+    "locator": "Account: 'there is one, where not a drop of water is to be found'"
+   }
+  ],
+  "description": "Pigafetta reports a marvel told of one of the Canary islands: an island with no spring or river, where a daily cloud settles on a tree and its leaves drip enough water for the inhabitants.",
+  "howKnown": "Told to him; he does not say he saw it",
+  "coverage": "point",
+  "dimensions": [
+   "environment",
+   "existence"
+  ],
+  "earliestPossibleYear": 1519,
+  "retrospective": true,
+  "evidenceYear": 1522,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+   "passageNote": "He introduces it with 'It is to be known that among the other isles…' and does not claim to have visited that island.",
+   "checks": {
+    "locator": "partial",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Which island he means is not stated in the passage."
+  },
+  "interpretationNotes": "A traveller's marvel repeated as a report; the atlas records that he knew the tale, not that it is accurate."
+ },
+ {
+  "id": "pigafetta-brazil-rio-bay-visited-1519",
+  "perspectiveId": "pigafetta",
+  "featureId": "brazil-rio-bay",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1519,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pigafetta",
+    "locator": "Account: 'we remained thirteen days in this country of Verzin'"
+   }
+  ],
+  "description": "Pigafetta says the fleet reached a country he calls Verzin (Brazil) and stayed thirteen days, trading with the people for food.",
+  "howKnown": "His own account of the voyage south",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1519,
+  "retrospective": true,
+  "evidenceYear": 1522,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+   "passageNote": "He gives the country as Verzin, in 24½° south, and records trade for fowls, fruit and other food. He does not name Rio de Janeiro in his own text.",
+   "checks": {
+    "locator": "partial",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identification of his 'Verzin' stay with Rio de Janeiro bay comes from the editors' chronology (Rio reached 13 December 1519), not from Pigafetta's wording."
+  },
+  "geometryId": null
+ },
+ {
+  "id": "pigafetta-port-san-julian-visited-1520",
+  "perspectiveId": "pigafetta",
+  "featureId": "port-san-julian",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1520,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pigafetta",
+    "locator": "Account: 'We remained in this port, which was called the port of St. Julian'"
+   }
+  ],
+  "description": "Pigafetta says the fleet wintered at Port St Julian for about five months and met the tall people the captain named Pataghom.",
+  "howKnown": "His own account of the winter",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1520,
+  "retrospective": true,
+  "evidenceYear": 1522,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+   "passageNote": "He says they stayed in the port about five months and describes meeting giants there; the Patagonian 'devils' Setebos and Cheleule appear in the same section.",
+   "checks": {
+    "locator": "partial",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Pigafetta gives only the port name; its identification with Puerto San Julián follows the editors."
+  }
+ },
+ {
+  "id": "pigafetta-strait-of-magellan-visited-1520",
+  "perspectiveId": "pigafetta",
+  "featureId": "strait-of-magellan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1520,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pigafetta",
+    "locator": "Account: 'After having entered inside this strait we found that there were two mouths'"
+   }
+  ],
+  "description": "The fleet entered the strait at the southern end of the continent, found two mouths, and sent ships ahead to see which led to the other sea.",
+  "howKnown": "His own account, as a member of the fleet",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1520,
+  "retrospective": true,
+  "evidenceYear": 1522,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+   "passageNote": "He first reports how two scouting ships found the strait, then says 'we' entered it and found two mouths. The San Antonio then deserted, as the same section relates.",
+   "checks": {
+    "locator": "partial",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage."
+  }
+ },
+ {
+  "id": "pigafetta-cebu-visited-1521",
+  "perspectiveId": "pigafetta",
+  "featureId": "cebu",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1521,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pigafetta",
+    "locator": "Account: 'We set out from Zubu at midnight'"
+   }
+  ],
+  "description": "Pigafetta says the fleet stayed at the island of Zubu (Cebu), where the King of Zubu listened to the Spaniards, and that they left it at midnight; Magellan died on the nearby island of Matan.",
+  "howKnown": "His own account of the Philippine stay",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1521,
+  "retrospective": true,
+  "evidenceYear": 1522,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+   "passageNote": "He names Zubu, its king, and nearby Matan, and says 'before we lost our captain-general we had news of Maluco' there.",
+   "checks": {
+    "locator": "partial",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage."
+  }
+ },
+ {
+  "id": "pigafetta-tidore-visited-1521",
+  "perspectiveId": "pigafetta",
+  "featureId": "tidore",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1521,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pigafetta",
+    "locator": "Account: 'Friday, the 8th November of 1521'"
+   }
+  ],
+  "description": "Pigafetta gives the exact day the ships entered a port of the island he calls Tadore (Tidore) and the king came to meet them next day.",
+  "howKnown": "His own account of reaching the Spice Islands",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1521,
+  "retrospective": true,
+  "evidenceYear": 1522,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+   "passageNote": "The passage dates the arrival to Friday 8 November 1521, three hours before sunset, in a port of 'Tadore', which he identifies with Tidore.",
+   "checks": {
+    "locator": "partial",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The spelling is Pigafetta's 'Tadore'; the modern island is Tidore."
+  }
+ },
+ {
+  "id": "pigafetta-timor-visited-1522",
+  "perspectiveId": "pigafetta",
+  "featureId": "timor",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1522,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pigafetta",
+    "locator": "Account: 'we arrived at a large island called Timor'"
+   }
+  ],
+  "description": "Pigafetta says he went ashore alone on Timor to speak to the head man of a village named Amaban about supplies.",
+  "howKnown": "His own account of leaving the Spice Islands",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1522,
+  "retrospective": false,
+  "evidenceYear": 1522,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+   "passageNote": "He says 'I went ashore alone' to the headman of the village Amaban, who offered buffaloes, pigs and goats in return for goods.",
+   "checks": {
+    "locator": "partial",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The village's modern location is not secure."
+  }
+ },
+ {
+  "id": "pigafetta-cape-of-good-hope-visited-1522",
+  "perspectiveId": "pigafetta",
+  "featureId": "cape-of-good-hope",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1522,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pigafetta",
+    "locator": "Account: 'In order to double the Cape of Good Hope, we went as far as 42° South'"
+   }
+  ],
+  "description": "Pigafetta says the ship sailed down to 42° south and spent nine weeks off the Cape of Good Hope, struck by gales, before rounding it.",
+  "howKnown": "His own account of the homeward voyage",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1522,
+  "retrospective": false,
+  "evidenceYear": 1522,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+   "passageNote": "He gives the latitude of the cape as 34°30′ south and says the ship stayed nine weeks off it with sails struck.",
+   "checks": {
+    "locator": "partial",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage."
+  }
+ }
+]

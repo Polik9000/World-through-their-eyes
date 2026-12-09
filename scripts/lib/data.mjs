@@ -22,6 +22,7 @@ export function loadRaw(dataDir = path.join(ROOT, 'data'), geometryFile = path.j
     transmissions: readIf(path.join(dataDir, 'transmissions.json'), []),
     maps: readIf(path.join(dataDir, 'maps.json'), []),
     historicalGeometry: readIf(path.join(dataDir, 'historical_geometry.json'), []),
+    journeys: readIf(path.join(dataDir, 'journeys.json'), []),
     modernGeometry: readIf(geometryFile, { type: 'FeatureCollection', features: [] }),
   }
 }
@@ -66,5 +67,10 @@ export function normalise(raw) {
   const base = raw.modernGeometry?.features || []
   const inline = features.filter((f) => f.geometry?.type === 'inline').map((f) => ({ type: 'Feature', id: f.id, properties: inlineProps(f, f.geometry.geojson), geometry: f.geometry.geojson }))
   const inlineIds = new Set(inline.map((g) => g.id))
-  return { ...raw, claims, features, modernGeometry: { type: 'FeatureCollection', features: [...base.filter((g) => !inlineIds.has(g.id ?? g.properties?.id)), ...inline] } }
+  const featById = new Map(features.map((f) => [f.id, f]))
+  const journeys = (raw.journeys || []).map((j) => ({
+    ...j,
+    stops: j.stops.map((st) => { const g = featById.get(st.featureId)?.geometry; const c = g?.type === 'inline' && g.geojson.type === 'Point' ? g.geojson.coordinates : g?.type === 'point' ? g.coordinates : null; return { ...st, name: featById.get(st.featureId)?.modernName ?? st.featureId, coordinates: c } }),
+  }))
+  return { ...raw, claims, features, journeys, modernGeometry: { type: 'FeatureCollection', features: [...base.filter((g) => !inlineIds.has(g.id ?? g.properties?.id)), ...inline] } }
 }

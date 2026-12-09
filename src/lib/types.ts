@@ -52,7 +52,19 @@ export interface HistoricalMap {
   orientationProjection: string; historicalContext: string; limitations: string; kind: string; overlayPolicy: string; overlayNote?: string
   image: { provider: string; file: string; license: string; licenseCheck?: string; filePage: string }
 }
+export type StopPresence = 'attested_present' | 'route_inferred' | 'reported' | 'rumour'
+export type RouteCertainty = 'documented' | 'inferred' | 'illustrative'
+export type TimingKind = 'documented' | 'editorial' | 'interpolated'
+export interface JourneyStop { id: string; featureId: string; presence: StopPresence; onRoute: boolean; disputed?: boolean; claimIds: string[]; note?: string; name: string; coordinates: [number, number] }
+export interface JourneySegment {
+  id: string; from: string; to: string; method: 'land' | 'sea' | 'river' | 'mixed' | 'unknown'; routeCertainty: RouteCertainty
+  departYear: number; arriveYear: number; timingKind: TimingKind; timingUncertaintyYears: number; citations: Citation[]
+  geometry: { type: 'LineString'; coordinates: [number, number][] } | null; geometrySource: string; note: string; alternatives?: { label: string; note: string }[]
+}
+export interface Journey { id: string; perspectiveId: string; title: string; summary: string; startYear: number; endYear: number; caveats: string[]; stops: JourneyStop[]; segments: JourneySegment[] }
+export interface JourneyIndexEntry { id: string; perspectiveId: string; title: string; startYear: number; endYear: number; segments: number; stops: number }
 export interface Atlas {
+  journeyIndex?: JourneyIndexEntry[]
   perspectives: Perspective[]; features: Feature[]; sources: Source[]; claims: Claim[]; events: HistoricalEvent[]
   transmissions: Transmission[]; maps: HistoricalMap[]; historicalGeometry: HistoricalGeometry[]
   meta: { schemaVersion: number; datasetStatus: string; counts: Record<string, number> }

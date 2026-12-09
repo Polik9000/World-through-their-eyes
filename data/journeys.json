@@ -1,0 +1,1008 @@
+[
+ {
+  "id": "marco-polo-1271-1295",
+  "perspectiveId": "marco-polo",
+  "title": "Marco Polo: from Venice to the Great Khan and back (1271–1295)",
+  "summary": "The journey as told in Polo's own book: the overland road to the Mongol court, years of service across Yuan China, and the return by sea. Every place is tagged with what the book actually says about it. Where the book gives no route, only a dashed connector is drawn.",
+  "startYear": 1271.0,
+  "endYear": 1295.9,
+  "caveats": [
+   "The only source for this journey is Polo's own book, written c. 1298; the dates of most stages come from editors, not from the text.",
+   "Whether Polo reached China at all is debated (see Wood 1995 and Haw 2006 in the source list); this atlas shows what the book says and does not adjudicate.",
+   "Routes are drawn as dashed straight connectors because no route geometry is known. They are not roads.",
+   "Being at a place is not the same as knowing the surrounding country: each marker stands for the place only."
+  ],
+  "stops": [
+   {
+    "id": "venice",
+    "featureId": "venice",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-venice-visited-1271",
+     "marco-polo-venice-visited-1295"
+    ],
+    "note": "Start and end of the journey."
+   },
+   {
+    "id": "acre",
+    "featureId": "acre",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-acre-visited-1271"
+    ]
+   },
+   {
+    "id": "ayas",
+    "featureId": "ayas",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-ayas-visited-1271"
+    ],
+    "note": "The party was recalled from Layas to Acre when the Legate became Pope and then set out again; that return leg is not drawn."
+   },
+   {
+    "id": "tabriz",
+    "featureId": "tabriz",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-tabriz-reliable-1272"
+    ]
+   },
+   {
+    "id": "yazd",
+    "featureId": "yazd",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-yazd-reliable-1272"
+    ]
+   },
+   {
+    "id": "kerman",
+    "featureId": "kerman",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-kerman-reliable-1272"
+    ]
+   },
+   {
+    "id": "hormuz",
+    "featureId": "hormuz",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-hormuz-reliable-1272"
+    ],
+    "note": "Described twice (Book I and Book III). The text does not say whether the outward party stayed here."
+   },
+   {
+    "id": "bactra",
+    "featureId": "bactra",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-bactra-reliable-1273"
+    ]
+   },
+   {
+    "id": "badakhshan",
+    "featureId": "badakhshan",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-badakhshan-visited-1273"
+    ]
+   },
+   {
+    "id": "kashgar",
+    "featureId": "kashgar",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-kashgar-reliable-1274"
+    ]
+   },
+   {
+    "id": "khotan",
+    "featureId": "khotan",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-khotan-reliable-1274"
+    ]
+   },
+   {
+    "id": "lop",
+    "featureId": "lop",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-lop-reliable-1275"
+    ]
+   },
+   {
+    "id": "ganzhou",
+    "featureId": "ganzhou",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-ganzhou-visited-1275"
+    ]
+   },
+   {
+    "id": "shangdu",
+    "featureId": "shangdu",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-shangdu-visited-1275"
+    ]
+   },
+   {
+    "id": "khanbaliq",
+    "featureId": "khanbaliq",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-khanbaliq-visited-1275"
+    ]
+   },
+   {
+    "id": "xian",
+    "featureId": "xian",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-xian-reliable-1277"
+    ]
+   },
+   {
+    "id": "chengdu",
+    "featureId": "chengdu",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-chengdu-reliable-1277"
+    ]
+   },
+   {
+    "id": "kunming",
+    "featureId": "kunming",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-kunming-reliable-1278"
+    ]
+   },
+   {
+    "id": "hangzhou",
+    "featureId": "hangzhou",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-hangzhou-visited-1280"
+    ]
+   },
+   {
+    "id": "quanzhou",
+    "featureId": "quanzhou",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-quanzhou-reliable-1291"
+    ],
+    "note": "Conventional port of departure; the passage read does not name the port."
+   },
+   {
+    "id": "champa",
+    "featureId": "champa",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-champa-visited-1285"
+    ]
+   },
+   {
+    "id": "samudra",
+    "featureId": "samudra",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-samudra-visited-1292"
+    ]
+   },
+   {
+    "id": "seilan",
+    "featureId": "seilan",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-seilan-reliable-1293"
+    ]
+   },
+   {
+    "id": "maabar",
+    "featureId": "maabar",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-maabar-visited-1293"
+    ]
+   },
+   {
+    "id": "trebizond",
+    "featureId": "trebizond",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-trebizond-visited-1295"
+    ]
+   },
+   {
+    "id": "constantinople",
+    "featureId": "constantinople",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "marco-polo-constantinople-visited-1295"
+    ]
+   },
+   {
+    "id": "yangzhou",
+    "featureId": "yangzhou",
+    "presence": "attested_present",
+    "onRoute": false,
+    "claimIds": [
+     "marco-polo-yangzhou-visited-1282"
+    ],
+    "disputed": true,
+    "note": "Polo says he governed this city for three years. Disputed and undated, so it is shown off the route."
+   },
+   {
+    "id": "xiangyang",
+    "featureId": "xiangyang",
+    "presence": "attested_present",
+    "onRoute": false,
+    "claimIds": [
+     "marco-polo-xiangyang-visited-1275"
+    ],
+    "disputed": true,
+    "note": "The siege episode contradicts the dated siege of 1268-1273. Shown off the route."
+   },
+   {
+    "id": "madagascar",
+    "featureId": "madagascar",
+    "presence": "reported",
+    "onRoute": false,
+    "claimIds": [
+     "marco-polo-madagascar-misconception-1291"
+    ],
+    "note": "Reported to Polo; the editor argues it mixes Madagascar with the Somali coast."
+   },
+   {
+    "id": "zanzibar",
+    "featureId": "zanzibar",
+    "presence": "reported",
+    "onRoute": false,
+    "claimIds": [
+     "marco-polo-zanzibar-indirect-1291"
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "id": "venice-acre",
+    "from": "venice",
+    "to": "acre",
+    "method": "mixed",
+    "routeCertainty": "documented",
+    "departYear": 1271.0,
+    "arriveYear": 1271.3,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Prologue ch. 10"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "The Prologue says they set out from Venice and went straight back to Acre. The year 1271 is the editors' date."
+   },
+   {
+    "id": "acre-ayas",
+    "from": "acre",
+    "to": "ayas",
+    "method": "mixed",
+    "routeCertainty": "documented",
+    "departYear": 1271.3,
+    "arriveYear": 1271.5,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Prologue ch. 11"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "They went from Acre as far as Layas before being recalled."
+   },
+   {
+    "id": "ayas-tabriz",
+    "from": "ayas",
+    "to": "tabriz",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1271.6,
+    "arriveYear": 1272.0,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 11"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Movement inferred from the order of places in Polo's description; the text gives no itinerary. Book I describes Armenia, Georgia, Mosul and Baudas before Tauris; nothing says which of them the party passed.",
+    "alternatives": [
+     {
+      "label": "Via Mosul and Baghdad",
+      "note": "Book I places Mausul and Baudas before Tauris in its sequence; the text does not say the party went there."
+     },
+     {
+      "label": "More direct, through Armenia",
+      "note": "The Armenian chapters precede Tauris; a direct line to Tabriz is equally compatible with the text."
+     }
+    ]
+   },
+   {
+    "id": "tabriz-yazd",
+    "from": "tabriz",
+    "to": "yazd",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1272.0,
+    "arriveYear": 1272.3,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 13"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 16"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Movement inferred from the order of places in Polo's description; the text gives no itinerary."
+   },
+   {
+    "id": "yazd-kerman",
+    "from": "yazd",
+    "to": "kerman",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1272.3,
+    "arriveYear": 1272.5,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 16"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 17"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Bk. I ch. 16 gives seven days' ride from Yazd over plains."
+   },
+   {
+    "id": "kerman-hormuz",
+    "from": "kerman",
+    "to": "hormuz",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1272.5,
+    "arriveYear": 1272.7,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 17"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 19"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Movement inferred from the order of places in Polo's description; the text gives no itinerary. Bk. I ch. 19 describes the descent to the Plain of Formosa and two days' ride to Hormos."
+   },
+   {
+    "id": "hormuz-bactra",
+    "from": "hormuz",
+    "to": "bactra",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1272.8,
+    "arriveYear": 1273.3,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 20"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 27"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Movement inferred from the order of places in Polo's description; the text gives no itinerary. The chapters between Hormos and Balc cover the desert road, Cobinan, Mulehet and Sapurgan."
+   },
+   {
+    "id": "bactra-badakhshan",
+    "from": "bactra",
+    "to": "badakhshan",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1273.3,
+    "arriveYear": 1273.5,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 27"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 29"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Movement inferred from the order of places in Polo's description; the text gives no itinerary."
+   },
+   {
+    "id": "badakhshan-kashgar",
+    "from": "badakhshan",
+    "to": "kashgar",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1274.5,
+    "arriveYear": 1274.8,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.7,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 29"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 32"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 33"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Departure after the year-long illness reported in Bk. I ch. 29. Bk. I ch. 32 gives twelve days' ride between east and north-east beyond Badashan."
+   },
+   {
+    "id": "kashgar-khotan",
+    "from": "kashgar",
+    "to": "khotan",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1274.8,
+    "arriveYear": 1274.9,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.7,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 33"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 35"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 36"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Movement inferred from the order of places in Polo's description; the text gives no itinerary."
+   },
+   {
+    "id": "khotan-lop",
+    "from": "khotan",
+    "to": "lop",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1274.9,
+    "arriveYear": 1275.0,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.7,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 36"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 39"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Movement inferred from the order of places in Polo's description; the text gives no itinerary."
+   },
+   {
+    "id": "lop-ganzhou",
+    "from": "lop",
+    "to": "ganzhou",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1275.0,
+    "arriveYear": 1275.3,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.7,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 39"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 40"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 44"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Bk. I ch. 39 describes the Desert of Lop, about a month to cross. Movement inferred from the order of places in Polo's description; the text gives no itinerary."
+   },
+   {
+    "id": "ganzhou-shangdu",
+    "from": "ganzhou",
+    "to": "shangdu",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1275.3,
+    "arriveYear": 1275.6,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.7,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Prologue ch. 13"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. I ch. 61"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "The Prologue says the party reached the Great Kaan after a good three and a half years' travel; the editors date the arrival at the king's residence to 1275."
+   },
+   {
+    "id": "shangdu-khanbaliq",
+    "from": "shangdu",
+    "to": "khanbaliq",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1275.6,
+    "arriveYear": 1275.7,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 11"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 35"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Bk. II ch. 35 has the Emperor send Marco from Cambaluc, so the court base was there at that time."
+   },
+   {
+    "id": "khanbaliq-xian",
+    "from": "khanbaliq",
+    "to": "xian",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1277.0,
+    "arriveYear": 1277.3,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 35"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 41"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Mission to the Western Provinces (Bk. II ch. 35: 'a good four months' journey' west). Not dated in the text; placed here only so the journey can be played."
+   },
+   {
+    "id": "xian-chengdu",
+    "from": "xian",
+    "to": "chengdu",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1277.3,
+    "arriveYear": 1277.6,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 41"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 44"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Bk. II ch. 44: twenty days through mountains before the plain of Sindafu."
+   },
+   {
+    "id": "chengdu-kunming",
+    "from": "chengdu",
+    "to": "kunming",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1277.6,
+    "arriveYear": 1278.0,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 44"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 48"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Movement inferred from the order of places in Polo's description; the text gives no itinerary."
+   },
+   {
+    "id": "kunming-khanbaliq",
+    "from": "kunming",
+    "to": "khanbaliq",
+    "method": "land",
+    "routeCertainty": "illustrative",
+    "departYear": 1278.3,
+    "arriveYear": 1279.0,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 35"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Bk. II ch. 35 says the chapters tell what he saw 'as he went and returned', but no return route is described. This connector is illustrative."
+   },
+   {
+    "id": "khanbaliq-hangzhou",
+    "from": "khanbaliq",
+    "to": "hangzhou",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1280.0,
+    "arriveYear": 1280.4,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 4,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 76"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 78"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Polo says he later saw Kinsay himself and was several times sent to inspect customs there. No dates."
+   },
+   {
+    "id": "hangzhou-quanzhou",
+    "from": "hangzhou",
+    "to": "quanzhou",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1284.0,
+    "arriveYear": 1284.5,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 3,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 79"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. II ch. 82"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "The Kinsay chapters continue in sequence to Zayton."
+   },
+   {
+    "id": "quanzhou-champa",
+    "from": "quanzhou",
+    "to": "champa",
+    "method": "sea",
+    "routeCertainty": "inferred",
+    "departYear": 1285.0,
+    "arriveYear": 1285.3,
+    "timingKind": "documented",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. III ch. 5"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Polo says he was in Chamba in 1285; Bk. III ch. 5 describes sailing from Zayton. Why he went is not stated."
+   },
+   {
+    "id": "champa-quanzhou",
+    "from": "champa",
+    "to": "quanzhou",
+    "method": "sea",
+    "routeCertainty": "illustrative",
+    "departYear": 1285.4,
+    "arriveYear": 1285.7,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. III ch. 5"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "No return leg is documented. Bk. II ch. 55 puts Polo at the Great Khan's court in 1290. Illustrative."
+   },
+   {
+    "id": "quanzhou-samudra",
+    "from": "quanzhou",
+    "to": "samudra",
+    "method": "sea",
+    "routeCertainty": "inferred",
+    "departYear": 1291.3,
+    "arriveYear": 1292.0,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 1,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Prologue ch. 18"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. III ch. 10"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Prologue ch. 18: thirteen ships, supplies for two years, about three months to 'Java'. The port is the editors' reconstruction; Polo was detained five months at Samara."
+   },
+   {
+    "id": "samudra-seilan",
+    "from": "samudra",
+    "to": "seilan",
+    "method": "sea",
+    "routeCertainty": "inferred",
+    "departYear": 1292.9,
+    "arriveYear": 1293.0,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. III ch. 10"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. III ch. 14"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Book III's sequence of islands runs from Samara through Necuveran and Angamanain to Seilan."
+   },
+   {
+    "id": "seilan-maabar",
+    "from": "seilan",
+    "to": "maabar",
+    "method": "sea",
+    "routeCertainty": "inferred",
+    "departYear": 1293.0,
+    "arriveYear": 1293.2,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. III ch. 14"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. III ch. 17"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Movement inferred from the order of places in Polo's description; the text gives no itinerary."
+   },
+   {
+    "id": "maabar-hormuz",
+    "from": "maabar",
+    "to": "hormuz",
+    "method": "sea",
+    "routeCertainty": "inferred",
+    "departYear": 1293.4,
+    "arriveYear": 1293.8,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Bk. III ch. 17"
+     },
+     {
+      "sourceId": "polo",
+      "locator": "Bk. III ch. 40"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Book III runs from Maabar up the Indian coast and round to Calatu and Hormos; whether the party followed it is not stated."
+   },
+   {
+    "id": "hormuz-tabriz",
+    "from": "hormuz",
+    "to": "tabriz",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 1293.9,
+    "arriveYear": 1294.4,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 1,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Prologue ch. 18"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Prologue ch. 18 says the party delivered the princess in Persia and went to Kiacatu's court; Yule's note places that court probably at Tabriz."
+   },
+   {
+    "id": "tabriz-trebizond",
+    "from": "tabriz",
+    "to": "trebizond",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 1294.6,
+    "arriveYear": 1294.9,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Prologue ch. 18"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Stated: 'travelled day by day till they came to Trebizond'."
+   },
+   {
+    "id": "trebizond-constantinople",
+    "from": "trebizond",
+    "to": "constantinople",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1294.9,
+    "arriveYear": 1295.1,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Prologue ch. 18"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Stated, without the means of travel."
+   },
+   {
+    "id": "constantinople-venice",
+    "from": "constantinople",
+    "to": "venice",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1295.1,
+    "arriveYear": 1295.9,
+    "timingKind": "documented",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "Prologue ch. 18"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none: no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Stated: from Constantinople to Negropont and from Negropont to Venice, 'in the year 1295'.",
+    "alternatives": [
+     {
+      "label": "Stop at Negropont (Euboea)",
+      "note": "Named in the Prologue; not drawn because it has no feature in the atlas."
+     }
+    ]
+   }
+  ]
+ }
+]

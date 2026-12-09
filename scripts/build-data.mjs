@@ -9,7 +9,9 @@ const data = normalise(loadRaw())
 const { errors, warnings } = validateAtlas(data)
 warnings.forEach((w) => console.warn('warning:', w))
 if (errors.length) { errors.forEach((e) => console.error('ERROR:  ', e)); console.error(`\nData build failed: ${errors.length} error(s).`); process.exit(1) }
-const { modernGeometry, ...atlas } = data
+const { modernGeometry, journeys, ...atlas } = data
+// Journeys are written to their own file and loaded on demand; the atlas keeps only a small index.
+atlas.journeyIndex = journeys.map((j) => ({ id: j.id, perspectiveId: j.perspectiveId, title: j.title, startYear: j.startYear, endYear: j.endYear, segments: j.segments.length, stops: j.stops.length }))
 atlas.claims = atlas.claims.map(({ _file, ...c }) => c)
 atlas.meta = { schemaVersion: 2, datasetStatus: 'draft', builtFrom: 'data/*.json',
   licensing: { code: 'MIT (LICENSE)', dataset: 'Not yet decided — see docs/LICENSING.md', thirdParty: [
@@ -17,9 +19,10 @@ atlas.meta = { schemaVersion: 2, datasetStatus: 'draft', builtFrom: 'data/*.json
     { what: 'Place coordinates (where a Pleiades id is given)', licence: 'Pleiades, CC BY 3.0' },
     { what: 'Gallery map images (hot-linked, not redistributed)', licence: 'Per file on Wikimedia Commons, recorded in data/maps.json' },
     { what: 'Passages read for verification (not copied into the dataset)', licence: 'Perseus Digital Library texts, CC BY-SA; only paraphrases are stored' } ] },
-  counts: Object.fromEntries(Object.entries(atlas).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length])) }
+  counts: { ...Object.fromEntries(Object.entries(atlas).filter(([k, v]) => Array.isArray(v) && k !== 'journeyIndex').map(([k, v]) => [k, v.length])), journeys: journeys.length } }
 fs.mkdirSync(path.join(ROOT, 'public', 'data'), { recursive: true })
 fs.writeFileSync(path.join(ROOT, 'public', 'data', 'geometry.json'), JSON.stringify(modernGeometry))
+fs.writeFileSync(path.join(ROOT, 'public', 'data', 'journeys.json'), JSON.stringify(journeys))
 const out = path.join(ROOT, 'public', 'data', 'atlas.json')
 fs.mkdirSync(path.dirname(out), { recursive: true })
 fs.writeFileSync(out, JSON.stringify(atlas))

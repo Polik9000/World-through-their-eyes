@@ -7,7 +7,7 @@ export const SPEEDS = [10, 25, 50, 100, 250]
 interface Props {
   t: T; year: number; onYear: (y: number) => void; perspective?: Perspective; events: HistoricalEvent[]; relevant: Set<string>
   playing: boolean; onPlay: (p: boolean) => void; speed: number; onSpeed: (s: number) => void; onPrev: () => void; onNext: () => void
-  label?: string; compact?: boolean
+  label?: string; compact?: boolean; hideSpeed?: boolean
 }
 
 export function YearField({ t, year, onYear, id }: { t: T; year: number; onYear: (y: number) => void; id: string }) {
@@ -55,12 +55,12 @@ export default function Timeline(p: Props) {
         <button className="icon-btn play" onClick={() => p.onPlay(!p.playing)} aria-label={p.playing ? t('pause') : t('play')} aria-pressed={p.playing} title={`${p.playing ? t('pause') : t('play')} (P)`}>{p.playing ? '⏸' : '▶'}</button>
         <button className="icon-btn" onClick={p.onNext} aria-label={t('nextEvent')} title={`${t('nextEvent')} (.)`}>⏭</button>
         <YearField t={t} year={p.year} onYear={p.onYear} id={`year-${p.label ?? 'a'}`} />
-        <label className="speed">
+        {!p.hideSpeed && <label className="speed">
           <span className="sr">{t('speed')}</span>
           <select aria-label={t('speed')} value={p.speed} onChange={(e) => p.onSpeed(Number(e.target.value))}>
             {SPEEDS.map((s) => <option key={s} value={s}>{s} {t('yearsPerSecond')}</option>)}
           </select>
-        </label>
+        </label>}
         <span className="tl-readout" aria-live="polite">{formatYear(p.year)}</span>
       </div>
       <div className="tl-track">

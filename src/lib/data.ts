@@ -1,4 +1,4 @@
-import type { Atlas } from './types'
+import type { Atlas, Journey } from './types'
 
 export interface Loaded { atlas: Atlas; geometry: GeoJSON.FeatureCollection; land: GeoJSON.Feature; borders: GeoJSON.FeatureCollection }
 export async function loadAll(): Promise<Loaded> {
@@ -10,4 +10,11 @@ export async function loadAll(): Promise<Loaded> {
   }
   const [atlas, geometry, land, borders] = await Promise.all([get<Atlas>('atlas.json'), get<GeoJSON.FeatureCollection>('geometry.json'), get<GeoJSON.Feature>('land.json'), get<GeoJSON.FeatureCollection>('borders.json')])
   return { atlas, geometry, land, borders }
+}
+
+/** Journeys are loaded only when the Journey mode is first opened (they are not part of atlas.json). */
+let journeysPromise: Promise<Journey[]> | null = null
+export function loadJourneys(): Promise<Journey[]> {
+  journeysPromise ??= fetch(`${import.meta.env.BASE_URL}data/journeys.json`).then((r) => { if (!r.ok) throw new Error(`journeys.json: ${r.status}`); return r.json() })
+  return journeysPromise
 }

@@ -1,0 +1,23 @@
+import { describe, expect, it } from 'vitest'
+import { DEFAULT_STATE, decodeState, encodeState } from '../../src/lib/urlstate'
+
+describe('URL state', () => {
+  it('round-trips the journey state', () => {
+    const s = { ...DEFAULT_STATE, mode: 'journey' as const, perspectiveId: 'marco-polo', year: 1275, journeyId: 'marco-polo-1271-1295', journeyT: 1275.456, journeyView: 'location' as const, journeySeg: 'ganzhou-shangdu', featureId: 'shangdu' }
+    const d = decodeState(encodeState(s))
+    expect(d.mode).toBe('journey'); expect(d.journeyId).toBe(s.journeyId); expect(d.journeyT).toBeCloseTo(1275.46, 2); expect(d.journeyView).toBe('location'); expect(d.journeySeg).toBe('ganzhou-shangdu'); expect(d.featureId).toBe('shangdu')
+  })
+  it('omits journey parameters outside journey mode, so old links stay short and valid', () => {
+    expect(encodeState({ ...DEFAULT_STATE, journeyId: 'x', journeyT: 5 })).not.toMatch(/\bj=|jt=|jv=|js=/)
+  })
+  it('keeps Phase 2 links working', () => {
+    const d = decodeState('#p=ptolemy&y=150&m=compare&b=han-china&yb=100&lk=0&lay=overlay&f=india&c=1&pos=1')
+    expect(d).toMatchObject({ perspectiveId: 'ptolemy', year: 150, mode: 'compare', compareB: 'han-china', yearB: 100, linkDates: false, layout: 'overlay', featureId: 'india', includeCommunity: true, includePossible: true })
+    expect(d.journeyId).toBeUndefined()
+  })
+  it('ignores malformed journey values', () => {
+    const d = decodeState('#m=journey&jt=abc&jv=weird')
+    expect(d.journeyT).toBeUndefined(); expect(d.journeyView).toBeUndefined()
+    expect(decodeState('#m=bogus').mode).toBeUndefined()
+  })
+})

@@ -1,11 +1,11 @@
 :root { --tl-h: 132px; }
 :root, [data-theme='dark'] {
   --bg: #0a1220; --panel: #0f192b; --panel2: #15223a; --line: #25354f; --text: #e8eef8; --muted: #9aaac4; --accent: #f6c453; --accent-ink: #1a1405;
-  --focus: #8cc8ff; --warn: #ffb36b; --halo: #0b1626; --ok: #4cc9a4; --shadow: 0 6px 24px rgba(0,0,0,.45); color-scheme: dark;
+  --route: #f6c453; --focus: #8cc8ff; --warn: #ffb36b; --halo: #0b1626; --ok: #4cc9a4; --shadow: 0 6px 24px rgba(0,0,0,.45); color-scheme: dark;
 }
 [data-theme='light'] {
   --bg: #f1ece0; --panel: #faf6ec; --panel2: #efe8d7; --line: #d5ccb6; --text: #1b2433; --muted: #566075; --accent: #8a5200; --accent-ink: #fff8e6;
-  --focus: #1d58c0; --warn: #a14a00; --halo: #f4efe4; --ok: #0f7f62; --shadow: 0 6px 20px rgba(60,50,20,.2); color-scheme: light;
+  --route: #9a5b00; --focus: #1d58c0; --warn: #a14a00; --halo: #f4efe4; --ok: #0f7f62; --shadow: 0 6px 20px rgba(60,50,20,.2); color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
@@ -175,3 +175,26 @@ table.cov th[scope=row] { text-align: left; position: sticky; left: 0; backgroun
 .persp-filter { width: 100%; margin: 0 0 0.5rem; padding: 0.35rem 0.5rem; }
 .map-tools button[aria-pressed=true] { outline: 2px solid var(--accent, #1d58c0); }
 @media (max-width: 899px) { .cmp-summary { position: static; max-width: none; max-height: none; margin: 0.5rem; } }
+
+/* ---- Journey mode ---- */
+.journey-panel { padding: 12px 14px; display: grid; gap: 8px; align-content: start; } .journey-panel h2 { margin: 0; font-family: Georgia, serif; font-size: 18px; } .journey-panel h3 { margin: 10px 0 2px; font-size: 14px; } .journey-panel h4 { margin: 8px 0 2px; font-size: 13px; }
+.caveats ul { margin: 4px 0 0 16px; padding: 0; font-size: 12.5px; } .caveats summary { cursor: pointer; font-weight: 600; color: var(--warn); }
+.jcontrols { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .jrange { width: 100%; accent-color: var(--accent); }
+.jwhere { margin: 0; padding: 6px 8px; background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; font-size: 13px; }
+.jview { border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; } .jview legend { font-size: 12px; color: var(--muted); padding: 0 4px; } .jview label { display: block; padding: 2px 0; font-size: 13px; }
+.itinerary { list-style: none; margin: 0; padding: 0; max-height: 34dvh; overflow-y: auto; border: 1px solid var(--line); border-radius: 4px; }
+.itinerary li { border-bottom: 1px solid var(--line); } .itinerary li:last-child { border-bottom: 0; }
+.itinerary button { display: flex; width: 100%; gap: 8px; align-items: baseline; text-align: left; border: 0; border-radius: 0; padding: 5px 8px; font-size: 12.5px; }
+.itinerary li.done .it-main { color: var(--muted); } .itinerary li.now { background: color-mix(in srgb, var(--accent) 18%, transparent); } .itinerary li.sel button { outline: 2px solid var(--accent); outline-offset: -2px; }
+.it-time { width: 8.5em; flex: none; color: var(--muted); font-variant-numeric: tabular-nums; } .it-main { flex: 1; }
+.badge.rc { text-transform: lowercase; } .badge.rc.documented { border-style: solid; } .badge.rc.inferred { border-style: dashed; } .badge.rc.illustrative { border-style: dotted; color: var(--muted); }
+.jdetail { border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; background: var(--panel2); } .jdetail dl { display: grid; grid-template-columns: 8em 1fr; gap: 2px 8px; font-size: 12.5px; margin: 4px 0; } .jdetail dt { color: var(--muted); } .jdetail dd { margin: 0; }
+.jlegend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; }
+.jline { display: inline-block; width: 36px; height: 0; border-top: 3px dashed var(--route); vertical-align: middle; } .jline.inferred { border-top-style: dashed; border-top-width: 3px; width: 36px; background: none; } .jline.documented { border-top-style: dashed; border-top-width: 4px; } .jline.illustrative { border-top-style: dotted; border-top-width: 2px; }
+.jglyph { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--route); background: var(--route); border-radius: 50%; vertical-align: middle; text-align: center; font: 700 9px/9px sans-serif; color: var(--bg); }
+.jglyph.route_inferred { background: transparent; } .jglyph.reported { background: transparent; border-radius: 2px; transform: rotate(45deg); width: 10px; height: 10px; } .jglyph.disputed { border-style: dashed; background: var(--panel); color: var(--text); border-radius: 50%; transform: none; width: 14px; height: 14px; }
+.jstop { width: 16px; height: 16px; padding: 0; border: 2px solid var(--route); background: var(--route); border-radius: 50%; cursor: pointer; font: 700 10px/12px sans-serif; color: var(--bg); box-shadow: 0 0 0 1.5px var(--bg); }
+.jstop.route_inferred { background: var(--panel); } .jstop.reported, .jstop.rumour { background: var(--panel); border-radius: 2px; transform: rotate(45deg); width: 13px; height: 13px; } .jstop.disputed { border-style: dashed; background: var(--panel); color: var(--text); border-radius: 50%; transform: none; width: 18px; height: 18px; }
+.jstop.future { opacity: .45; } .jstop.sel { outline: 3px solid var(--text); outline-offset: 2px; } .jstop:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.jtraveller { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--accent), 0 0 12px var(--accent); pointer-events: none; } .jtraveller.approx { background: var(--panel); border-style: dashed; border-color: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+@media (prefers-reduced-motion: reduce) { .jtraveller { transition: none; } }

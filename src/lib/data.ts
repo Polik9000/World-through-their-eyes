@@ -1,4 +1,4 @@
-import type { Atlas, Journey, WorldMap } from './types'
+import type { Atlas, Journey, Story, WorldMap } from './types'
 
 export interface Loaded { atlas: Atlas; geometry: GeoJSON.FeatureCollection; land: GeoJSON.Feature; borders: GeoJSON.FeatureCollection }
 export async function loadAll(): Promise<Loaded> {
@@ -10,6 +10,13 @@ export async function loadAll(): Promise<Loaded> {
   }
   const [atlas, geometry, land, borders] = await Promise.all([get<Atlas>('atlas.json'), get<GeoJSON.FeatureCollection>('geometry.json'), get<GeoJSON.Feature>('land.json'), get<GeoJSON.FeatureCollection>('borders.json')])
   return { atlas, geometry, land, borders }
+}
+
+/** Story steps are loaded only when a story is opened. */
+let storiesPromise: Promise<Story[]> | null = null
+export function loadStories(): Promise<Story[]> {
+  storiesPromise ??= fetch(`${import.meta.env.BASE_URL}data/stories.json`).then((r) => { if (!r.ok) throw new Error(`stories.json: ${r.status}`); return r.json() })
+  return storiesPromise
 }
 
 /** Historical map annotations are loaded only when the viewer is opened. */

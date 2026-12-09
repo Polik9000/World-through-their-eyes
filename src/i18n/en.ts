@@ -147,5 +147,7 @@ export const en = {
   peCat_unknown: 'Known to be unknown', peCatHint_unknown: 'The atlas records that the evidence cannot say.',
   peCompare: 'Compare with another persona', peStopCompare: 'Stop comparing', peDiff: 'Comparison', peShared: 'Known to both', peOnlyA: 'Only persona A', peOnlyB: 'Only persona B', peDiffCat: 'Known to both, with different evidence quality',
   peLimits: 'This is a prototype built only from claims already in the atlas. It does not simulate a life, and nothing here is a statement about one real person.',
+  stTitle: 'Explore History', stButton: 'Stories', stIntro: 'Short guided walks through the atlas. Each step shows the claims, map annotations or personas it is built on; the story adds framing text only.',
+  stSteps: 'steps', stStep: 'Step {n} of {m}', stPrev: '← Previous', stNext: 'Next →', stExit: 'Exit story',
 } as const
 export type Key = keyof typeof en

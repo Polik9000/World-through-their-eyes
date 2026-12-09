@@ -146,4 +146,6 @@ export const cs: Partial<Record<Key, string>> = {
   peCat_unknown: 'Známá neznámá', peCatHint_unknown: 'Atlas zaznamenává, že doklady nemohou říci.',
   peCompare: 'Porovnat s další personou', peStopCompare: 'Ukončit srovnání', peDiff: 'Srovnání', peShared: 'Známo oběma', peOnlyA: 'Jen persona A', peOnlyB: 'Jen persona B', peDiffCat: 'Známo oběma, s odlišnou kvalitou dokladů',
   peLimits: 'Jde o prototyp postavený jen na tvrzeních, která už v atlasu jsou. Nesimuluje život a nic zde nevypovídá o jedné skutečné osobě.',
+  stTitle: 'Objevte dějiny', stButton: 'Příběhy', stIntro: 'Krátké provázené procházky atlasem. Každý krok ukazuje tvrzení, anotace map nebo persony, na nichž stojí; příběh přidává jen úvodní text.',
+  stSteps: 'kroků', stStep: 'Krok {n} z {m}', stPrev: '← Zpět', stNext: 'Další →', stExit: 'Opustit příběh',
 }

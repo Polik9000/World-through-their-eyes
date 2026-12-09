@@ -8,8 +8,9 @@ export interface AppState {
   journeyId: string | null; journeyT: number | null; journeyView: JourneyView; journeySeg: string | null
   worldMapId: string | null; worldMapAnn: string | null
   persona: string | null; personaB: string | null
+  story: string | null; storyStep: number
 }
-export const DEFAULT_STATE: AppState = { perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null, worldMapId: null, worldMapAnn: null, persona: null, personaB: null }
+export const DEFAULT_STATE: AppState = { perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null, worldMapId: null, worldMapAnn: null, persona: null, personaB: null, story: null, storyStep: 0 }
 
 const MODES: Mode[] = ['known', 'recon', 'actual', 'transmission', 'compare', 'journey']
 const JVIEWS: JourneyView[] = ['both', 'location', 'knowledge']
@@ -28,6 +29,7 @@ export function encodeState(s: AppState): string {
   }
   if (s.worldMapId) { p.set('wm', s.worldMapId); if (s.worldMapAnn) p.set('wa', s.worldMapAnn) }
   if (s.persona) { p.set('pe', s.persona); if (s.personaB) p.set('peb', s.personaB) }
+  if (s.story) { p.set('st', s.story); if (s.storyStep) p.set('ss', String(s.storyStep)) }
   return p.toString()
 }
 export function decodeState(hash: string): Partial<AppState> {
@@ -51,6 +53,7 @@ export function decodeState(hash: string): Partial<AppState> {
   if (p.get('js')) out.journeySeg = p.get('js')
   if (p.get('wm')) out.worldMapId = p.get('wm'); if (p.get('wa')) out.worldMapAnn = p.get('wa')
   if (p.get('pe')) out.persona = p.get('pe'); if (p.get('peb')) out.personaB = p.get('peb')
+  if (p.get('st')) { out.story = p.get('st'); const n = parseInt(p.get('ss') ?? '0', 10); out.storyStep = Number.isInteger(n) && n >= 0 ? n : 0 }
   return out
 }
 

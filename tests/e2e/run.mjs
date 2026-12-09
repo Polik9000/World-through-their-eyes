@@ -136,6 +136,17 @@ try {
   check('persona: unsupported combination is marked unavailable', (await d.locator('[data-testid="persona-unavailable"]').count()) === 1)
   await d.click('[data-testid="persona-add-b"]'); check('persona: comparison renders', (await d.locator('[data-testid="persona-cmp"]').count()) === 1 && (await d.locator('[data-testid="persona-card"]').count()) === 2)
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
+  // Explore History stories
+  await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.click('[data-testid="open-stories"]')
+  check('stories: menu lists the stories', (await d.locator('.story-open').count()) >= 4)
+  await d.click('[data-story="polo-seen-and-heard"]'); await d.waitForSelector('[data-testid="story-card"]')
+  check('stories: first step shows its claim and source', (await d.locator('.story-claim').count()) >= 1 && (await d.locator('.story-claim .src').count()) >= 1)
+  await d.click('[data-testid="story-next"]'); await d.click('[data-testid="story-next"]'); await d.click('[data-testid="story-next"]')
+  check('stories: disputed step carries a caution and updates the URL', (await d.locator('[data-testid="story-caution"]').count()) === 1 && (await d.evaluate(() => location.hash)).includes('ss=3'))
+  await d.goto(URL + '#st=three-maps-three-worlds&ss=1&wm=wm-idrisi&wa=idr-moon'); await d.reload(); await d.waitForSelector('[data-testid="wm-view"]', { timeout: 15000 })
+  check('stories: map step opens the viewer at its annotation, story card stays reachable', (await d.locator('[data-testid="story-card"]').isVisible()) && (await d.locator('[data-testid="wm-annotation"]').innerText()).includes('Mountain of the Moon'))
+  await d.click('[data-testid="story-next"]'); await d.waitForTimeout(300); check('stories: next step switches the map annotation', (await d.locator('[data-testid="wm-annotation"]').innerText()).includes('AMERICA'))
+  await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // gallery
   await d.click('text=Map gallery'); check('gallery opens', await d.locator('.modal').isVisible())
   for (const img of await d.locator('.modal img').all()) { await img.scrollIntoViewIfNeeded(); await d.waitForTimeout(1200) } // images are loading="lazy"

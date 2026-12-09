@@ -74,7 +74,11 @@ export interface WorldMap {
   annotations: MapAnnotation[]
 }
 export interface WorldMapIndexEntry { id: string; mapId: string; title: string; annotations: number }
+export interface StoryStep { title: string; text: string; caution?: string; claimIds?: string[]; state: { perspectiveId?: string; year?: number; mode?: string; featureId?: string | null; worldMapId?: string; worldMapAnn?: string; persona?: string; personaB?: string } }
+export interface Story { id: string; title: string; summary: string; steps: StoryStep[] }
+export interface StoryIndexEntry { id: string; title: string; summary: string; steps: number }
 export interface Atlas {
+  storyIndex?: StoryIndexEntry[]
   worldMapIndex?: WorldMapIndexEntry[]
   journeyIndex?: JourneyIndexEntry[]
   perspectives: Perspective[]; features: Feature[]; sources: Source[]; claims: Claim[]; events: HistoricalEvent[]

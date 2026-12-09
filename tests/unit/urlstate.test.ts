@@ -39,3 +39,11 @@ describe('URL state: persona', () => {
     expect(decodeState(encodeState({ ...DEFAULT_STATE, persona: 'a,10,0,', personaB: 'b,20,1,' }))).toMatchObject({ persona: 'a,10,0,', personaB: 'b,20,1,' })
   })
 })
+
+describe('URL state: stories', () => {
+  it('round-trips a story step and ignores bad steps', () => {
+    expect(decodeState(encodeState({ ...DEFAULT_STATE, story: 'polo-seen-and-heard', storyStep: 3 }))).toMatchObject({ story: 'polo-seen-and-heard', storyStep: 3 })
+    expect(decodeState('#st=x&ss=-4').storyStep).toBe(0); expect(decodeState('#st=x&ss=abc').storyStep).toBe(0)
+    expect(encodeState(DEFAULT_STATE)).not.toMatch(/st=|ss=/)
+  })
+})

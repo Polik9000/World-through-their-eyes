@@ -35,7 +35,7 @@ export function validateAtlas(data) {
   const err = (m) => errors.push(m), warn = (m) => warnings.push(m)
 
   // 1. Structure
-  const coll = [['perspectives', 'perspective'], ['features', 'feature'], ['sources', 'source'], ['claims', 'claim'], ['events', 'event'], ['transmissions', 'transmission'], ['maps', 'map'], ['historicalGeometry', 'historical_geometry'], ['journeys', 'journey'], ['worldMaps', 'world_map']]
+  const coll = [['perspectives', 'perspective'], ['features', 'feature'], ['sources', 'source'], ['claims', 'claim'], ['events', 'event'], ['transmissions', 'transmission'], ['maps', 'map'], ['historicalGeometry', 'historical_geometry'], ['journeys', 'journey'], ['worldMaps', 'world_map'], ['stories', 'story']]
   for (const [key, sk] of coll) for (const item of data[key] || []) {
     const copy = { ...item }; delete copy._file
     if (key === 'journeys') copy.stops = (item.stops || []).map(({ name, coordinates, ...st }) => st) // derived by normalise()
@@ -272,6 +272,32 @@ export function validateAtlas(data) {
       if (a.identification === 'no_modern_equivalent' && /^(the )?modern equivalent:/i.test(a.modernEquivalent)) err(`${aw}: no_modern_equivalent must not state a modern equivalent`)
     }
     if (w.coordinateSpace?.symbolic && !/never|no |none|would invent|not offered/i.test(w.coordinateSpace.transformNote)) warn(`${ww}: symbolic map should explain why it is not georeferenced`)
+  }
+
+  // 12. Stories: framing text only. Every step must point at existing, consistent data.
+  const WM = new Map((data.worldMaps || []).map((w) => [w.id, w]))
+  const personaOk = (v, w) => { const [pid, y] = String(v).split(','); const p = P.get(pid); if (!p) return err(`${w}: unknown persona perspective "${pid}"`); if (!Number.isInteger(+y)) err(`${w}: persona year is not an integer`) }
+  for (const s of data.stories || []) {
+    s.steps.forEach((st, i) => {
+      const w = `story "${s.id}", step ${i + 1}`
+      const sp = st.state.perspectiveId
+      if (sp && !P.has(sp)) err(`${w}: unknown perspective "${sp}"`)
+      if (st.state.featureId && !F.has(st.state.featureId)) err(`${w}: unknown feature "${st.state.featureId}"`)
+      if (sp && st.state.year != null) { const p = P.get(sp); if (p && (st.state.year < p.existsFrom || st.state.year > p.existsTo)) err(`${w}: year ${st.state.year} is outside "${sp}"`) }
+      for (const cid of st.claimIds || []) {
+        const c = C.get(cid)
+        if (!c) { err(`${w}: unknown claim "${cid}"`); continue }
+        if (sp && c.perspectiveId !== sp) err(`${w}: claim "${cid}" belongs to "${c.perspectiveId}", not "${sp}"`)
+        if (st.state.year != null && c.firstDocumentedYear > st.state.year) err(`${w}: claim "${cid}" starts in ${c.firstDocumentedYear}, after the step year ${st.state.year}`)
+      }
+      if (st.state.worldMapId) {
+        const wm = WM.get(st.state.worldMapId)
+        if (!wm) err(`${w}: unknown world map "${st.state.worldMapId}"`)
+        else if (st.state.worldMapAnn && !wm.annotations.some((a) => a.id === st.state.worldMapAnn)) err(`${w}: unknown annotation "${st.state.worldMapAnn}"`)
+      }
+      for (const k of ['persona', 'personaB']) if (st.state[k]) personaOk(st.state[k], `${w} ${k}`)
+      if (!(st.claimIds || []).length && !st.state.worldMapId && !st.state.persona) err(`${w}: a step must point at claims, a map annotation or a persona; text alone would be unsourced`)
+    })
   }
   return { errors, warnings }
 }

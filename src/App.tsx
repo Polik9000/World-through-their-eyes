@@ -8,6 +8,7 @@ import Legend from './components/Legend'
 import SearchBox from './components/SearchBox'
 import Gallery from './components/Gallery'
 import { lazy, Suspense } from 'react'
+const StoryPanel = lazy(() => import('./components/StoryPanel'))
 const PersonaPanel = lazy(() => import('./components/PersonaPanel'))
 const WorldMapViewer = lazy(() => import('./components/WorldMapViewer'))
 import About from './components/About'
@@ -42,6 +43,7 @@ export default function App() {
   const [sidebar, setSidebar] = useState(true)
   const [legendOpen, setLegendOpen] = useState(() => matchMedia('(min-width: 900px)').matches)
   const [gallery, setGallery] = useState(false), [about, setAbout] = useState(false), [coverage, setCoverage] = useState(false)
+  const [storyMenu, setStoryMenu] = useState(false)
   const [fog, setFog] = useState(false), [globe, setGlobe] = useState(false)
   const [playing, setPlaying] = useState(false), [speed, setSpeed] = useState(50)
   const [txSel, setTxSel] = useState<string | null>(null)
@@ -236,6 +238,7 @@ export default function App() {
         <SearchBox t={t} atlas={atlas} perspectiveId={s.perspectiveId} onPick={(id) => { patch({ featureId: id }); setSheet('info') }} />
         <div className="actions">
           <button onClick={() => setGallery(true)}>{t('gallery')}</button>
+          <button onClick={() => setStoryMenu(true)} data-testid="open-stories">{t('stButton')}</button>
           <button onClick={() => patch({ persona: 'medieval-peasants,1250,0,' })} data-testid="open-persona">{t('peButton')}</button>
           <button onClick={() => patch({ worldMapId: data.atlas.worldMapIndex?.[0]?.id ?? null, worldMapAnn: null })} data-testid="open-wm">{t('wmButton')}</button>
           <button onClick={() => setCoverage(true)} data-testid="open-coverage">{t('coveragePanel')}</button>
@@ -322,6 +325,11 @@ export default function App() {
         <Timeline hideSpeed={s.mode === 'journey'} t={t} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed}
           onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} />
       </div>
+      {(storyMenu || s.story) && <Suspense fallback={null}><StoryPanel t={t} atlas={atlas} storyId={storyMenu ? null : s.story} step={s.storyStep}
+        onOpen={(id) => { setStoryMenu(false); patch({ story: id, storyStep: 0 }) }}
+        onStep={(story, n) => { const st = story.steps[n].state; setTxSel(null); setS((o) => ({ ...o, story: story.id, storyStep: n, mode: (st.mode as Mode) ?? 'known', perspectiveId: st.perspectiveId ?? o.perspectiveId, year: st.year ?? o.year, featureId: st.featureId ?? null,
+          worldMapId: st.worldMapId ?? null, worldMapAnn: st.worldMapAnn ?? null, persona: st.persona ?? null, personaB: st.personaB ?? null })); setFit((x) => x + 1) }}
+        onClose={() => { setStoryMenu(false); patch({ story: null, storyStep: 0 }) }} /></Suspense>}
       {s.persona && <Suspense fallback={null}><PersonaPanel t={t} atlas={atlas} persona={s.persona} personaB={s.personaB} onChange={(p, b) => patch({ persona: p, personaB: b })} onClose={() => patch({ persona: null, personaB: null })} /></Suspense>}
       {s.worldMapId && <Suspense fallback={null}><WorldMapViewer t={t} atlas={atlas} mapId={s.worldMapId} annId={s.worldMapAnn} onChange={(m, an) => patch({ worldMapId: m, worldMapAnn: an })}
         onShowOnMap={(id) => { patch({ worldMapId: null, worldMapAnn: null, featureId: id }); setSheet('info') }} onClose={() => patch({ worldMapId: null, worldMapAnn: null })} /></Suspense>}

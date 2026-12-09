@@ -1074,5 +1074,40 @@
    ]
   },
   "url": "https://publishup.uni-potsdam.de/files/42309/ppr154.pdf"
+ },
+ {
+  "id": "zhufan-zhi",
+  "author": "Zhao Rugua (Chau Ju-kua)",
+  "title": "Zhufan zhi (Chu-fan-chï), \"Records of the Various Barbarians\", 2 juan",
+  "kind": "primary_text",
+  "dateFrom": 1225,
+  "dateTo": 1258,
+  "verification": "source_located",
+  "suggestedEdition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+  "note": "Compiled by a Song imperial clansman holding the post of Superintendent of Maritime Trade at Quanzhou (Ts'uan-chou) from merchants' reports and earlier books, above all Zhou Qufei's Lingwai daida (1178). Read only in Hirth & Rockhill's 1911 translation; chapter numbers (Part I ch. 1-46, Part II products) and printed page numbers are the translators'. Date: the notes' 1225 date is conventional and not stated in this edition; Hirth & Rockhill argue for c. 1242-1258. Their footnotes are the editors' glosses, not the source.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/chaujukuahiswork00chao",
+    "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt"
+   ],
+   "identifiers": {
+    "internet_archive": "chaujukuahiswork00chao"
+   }
+  }
+ },
+ {
+  "id": "lingwai-daida",
+  "author": "Zhou Qufei",
+  "title": "Lingwai daida (Ling-wai-tai-ta), 'Replies on the Lands beyond the Passes'",
+  "kind": "primary_text",
+  "dateFrom": 1178,
+  "dateTo": 1178,
+  "verification": "unreviewed",
+  "suggestedEdition": "Not read directly. Known here only from passages quoted and translated in Hirth & Rockhill 1911 (Introduction pp. 22-27 and footnotes passim); see source zhufan-zhi.",
+  "note": "Zhao Rugua's chief authority (Hirth & Rockhill, Intro p. 36). Claims citing it cite it AS QUOTED by Hirth & Rockhill; the original text and its numbering were not consulted."
  }
 ]

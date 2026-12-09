@@ -4877,5 +4877,374 @@
    "type": "unlocated"
   },
   "geometryNotes": "An institution, not a place; recorded as an unlocated feature so the knowledge of administrators can be attached without implying a mapped area."
+ },
+ {
+  "id": "sanfotsi-palembang",
+  "modernName": "San-fo-ts'i (Srivijaya) - Palembang, conventional identification",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     104.76,
+     -2.99
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Hirth & Rockhill head the chapter 'Palembang (Eastern Sumatra)'; other scholars place the Song-period centre at Jambi or elsewhere, so this is a conventional placement of the polity's centre, not of its fifteen dependencies."
+ },
+ {
+  "id": "sanfotsi-straits",
+  "modernName": "Straits controlled by San-fo-ts'i - unspecified",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The text says only that the country controls 'the gullet (straits) through which ship and cart traffic must pass'; Hirth & Rockhill do not name the strait (Malacca/Sunda?). Not located."
+ },
+ {
+  "id": "shapo-java",
+  "modernName": "Sho-p'o (Java) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill's identification of Sho-p'o with Java; some scholars (Schlegel, cited in their notes) argued otherwise. The kingdom's extent and capital are not located."
+ },
+ {
+  "id": "sunda-sinto",
+  "modernName": "Sin-t'o (Sunda, Western Java) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill head the chapter 'Sunda (Western Java)'. The text gives a harbour but no site. Not located."
+ },
+ {
+  "id": "brunei-poni",
+  "modernName": "P'o-ni (Borneo / Brunei) - Brunei, conventional identification",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     114.94,
+     4.89
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Hirth & Rockhill head the chapter 'Borneo'; they note P'o-ni's king sent an envoy in 977 and read the name as Brunei elsewhere in notes. Placement at modern Brunei is conventional."
+ },
+ {
+  "id": "mai-philippines",
+  "modernName": "Ma-i (Philippines: Mindoro/Luzon?) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill, following Blumentritt and Laufer, take Ma-i as Mindoro and probably Luzon or the whole group, because Babuyan and Polillo are listed as part of it. Not located."
+ },
+ {
+  "id": "pishoye-formosa",
+  "modernName": "Pi-sho-ye (placed by Hirth & Rockhill under Southern Formosa) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill file the chapter under 'Southern Formosa' (ch. 43); other scholars have proposed the Visayas. Not located."
+ },
+ {
+  "id": "penghu",
+  "modernName": "P'ong-hu (Penghu / Pescadores)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     119.57,
+     23.57
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Identification as the Pescadores is the translators'; the text says only that P'ong-hu belongs to Tsin-kiang district of Quanzhou prefecture."
+ },
+ {
+  "id": "chenla-cambodia",
+  "modernName": "Chen-la (Kamboja / Cambodia) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill head the chapter 'Kamboja'. The capital Lu-mi is not identified here. Not located."
+ },
+ {
+  "id": "chola-chulien",
+  "modernName": "Chu-lien (Chola, Coromandel coast) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill identify Chu-lien with the Chola country, Ma'bar of the Arabs, but state only that the capital lay 5 li from the sea, between Quilon and Pagan (p. 93-97 n.); Yule proposed Kaveripattanam as the port. No capital is located."
+ },
+ {
+  "id": "nanpi-malabar",
+  "modernName": "Nan-p'i (Malabar) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill read Nan-p'i as the Nairs/Malabar and its dependencies as stretching from Nellore to Cambay; they note the Chinese text's own geography is vague. Not located."
+ },
+ {
+  "id": "quilon",
+  "modernName": "Ku-lin (Quilon / Kollam)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     76.6,
+     8.89
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Identification of Ku-lin with Quilon is Hirth & Rockhill's (Cantonese Ko-lam)."
+ },
+ {
+  "id": "gujarat-huchala",
+  "modernName": "Hu-ch'a-la (Gujarat) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill: 'the earliest mention in Chinese works of the name Guzerat'. A region of 'a hundred cities'; not located."
+ },
+ {
+  "id": "lambri",
+  "modernName": "Lan-wu-li (Lambri, north-west Sumatra) - Aceh Head area",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     95.35,
+     5.55
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Hirth & Rockhill locate Lan-wu-li on the northern part of the west coast of Sumatra near Acheh Head; point is an approximate position of that area."
+ },
+ {
+  "id": "ta-tsin",
+  "modernName": "Ta-ts'in as used in the Zhufan zhi ('Baghdad' chapter heading) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill head ch. 20 'Baghdad (Ta-ts'in)' and read the king of Ta-ts'in as the Nestorian patriarch of Baghdad; the chapter also embeds older Chinese material on Ta-ts'in (Roman Orient/Syria). Deliberately NOT placed on a Baghdad point."
+ },
+ {
+  "id": "western-sea-xihai",
+  "modernName": "'Western Sea' / where the sun goes in - cosmological",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A Chinese cosmological name for the sea beyond Arab lands; not a locatable body of water."
+ },
+ {
+  "id": "tashi-arab-lands",
+  "modernName": "Ta-shi (Arab lands) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Chinese term for the Arabs and their countries (Hirth & Rockhill: 'Arabs'); extent not defined by the source. Not located."
+ },
+ {
+  "id": "mecca",
+  "modernName": "Ma-kia (Mecca)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.83,
+     21.42
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Identification as Mecca is Hirth & Rockhill's and rests on the Kaaba description."
+ },
+ {
+  "id": "baghdad",
+  "modernName": "Pai-ta (Baghdad)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     44.37,
+     33.31
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Hirth & Rockhill identify Pai-ta with Baghdad while doubting that the older Tang 'Po-ta' is the same."
+ },
+ {
+  "id": "wussili-misr",
+  "modernName": "Wu-ssi-li (Misr, Egypt) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill read ch. 36 Wu-ssi-li as Misr/Egypt; the same transcription is used for Mosul in ch. 33. Not located."
+ },
+ {
+  "id": "mulanpi-almoravid",
+  "modernName": "Mu-lan-p'i ('Murabit', Almoravid west) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill identify Mu-lan-p'i with the Almoravid (al-Murabitun) kingdom of north-west Africa and southern Spain; the text itself places it 100 days' sailing west of 'T'o-pan-ti' (their Damietta). Not located."
+ },
+ {
+  "id": "mokiela-maghrib",
+  "modernName": "Mo-k'ie-la (Maghrib al-Aqsa) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill read Mo-k'ie-la as the far west of the Arabs (Morocco); Zhou Qufei, they say, knew only its name. Not located."
+ },
+ {
+  "id": "mount-etna",
+  "modernName": "Etna (Sicily) - 'mountain in Ssi-kia-li-ye'",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     14.99,
+     37.75
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Volcano identified by Hirth & Rockhill as Etna; the island of Ssi-kia-li-ye is read by them as Sicily."
+ },
+ {
+  "id": "pipalo-coast",
+  "modernName": "Pi-p'a-lo (Berbera coast / Somali coast) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill identify Pi-p'a-lo with Berbera and the Somali coast generally and suggest four towns (Berbera, Zeila, Mogadishu, Brawa). Not located."
+ },
+ {
+  "id": "chungli-coast",
+  "modernName": "Chung-li (Somali coast with Socotra?) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill: no other Chinese text names it; the region is the Somali coast including perhaps Socotra. Not located."
+ },
+ {
+  "id": "tsengpa-zanj",
+  "modernName": "Ts'ong-pa (Zanj coast, 'Zanguebar') - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill identify Ts'ong-pa with the Zanj ('Blacks') coast of East Africa and guess a town such as Quiloa; they also ask whether the 'great mountain' is Kilimanjaro. Not an identification with the island of Unguja/Zanzibar, so the existing 'zanzibar' point is not reused."
+ },
+ {
+  "id": "kunlun-tsengqi",
+  "modernName": "K'un-lun-ts'ong-k'i (Pemba / Madagascar region?) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill head the section 'Islands of Pemba and Madagascar (?)' and read the name as 'Zanj of Kanbalu (Pemba)'. Identification is the editors' and doubtful; not located."
+ },
+ {
+  "id": "andaman-islands",
+  "modernName": "Yen-t'o-man (Andaman Islands)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     92.75,
+     12.0
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Identification as the Andamans is Hirth & Rockhill's; point is an approximate centre of the group."
+ },
+ {
+  "id": "weilu-eastern-abyss",
+  "modernName": "Wei-lu (the drain of the Eastern Sea) / kingdom of women - cosmological",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A Chinese mythic-geographic notion (a hole into which the ocean drains, Hirth & Rockhill Intro p. 26 n. 2); not a place."
+ },
+ {
+  "id": "mirbat",
+  "modernName": "Ma-li-pa / Ma-lo-pa (Mirbat, Hadramaut coast)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     54.69,
+     17.0
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Identification with Mirbat is Hirth & Rockhill's (Intro p. 25 n. 3); they say it may include Aden."
+ },
+ {
+  "id": "great-southern-ocean",
+  "modernName": "Great Southern Ocean-Sea beyond San-fo-ts'i",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Zhou Qufei's phrase for the sea south of Sumatra; not a locatable feature."
  }
 ]

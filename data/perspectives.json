@@ -208,5 +208,28 @@
   "existsTo": 1521,
   "existenceNote": "Modelled from the Triple Alliance period (1428) to 1521. The only direct testimony is Nahua merchant elders of Tlatelolco speaking to Sahagún in c. 1559-61 about the reign of Ahuitzotl (1486-1502); it is retrospective, partisan (the merchants stress their own role in conquests) and colonial-era. As a social group, claims are marked scholarly_generalization even where Sahagun's informants speak for themselves: they are the elders of one guild, not every merchant.",
   "description": "Hereditary guild merchants of Tlatelolco, Tenochtitlan and allied towns who carried goods to trading enclaves beyond the empire and, by their own account, gathered information in 'warlike' lands. Their routes show what the group knew, not what Mexica rulers or commoners knew."
+ },
+ {
+  "id": "zhao-rugua",
+  "type": "individual",
+  "name": "Zhao Rugua (Chau Ju-kua)",
+  "shortName": "Zhao Rugua",
+  "existsFrom": 1200,
+  "existsTo": 1260,
+  "existenceNote": "Hirth & Rockhill state 'we know nothing concerning him' beyond a thirteenth-century catalogue entry calling him Inspector of Foreign Trade in Fukien, an eighth-generation descendant of Emperor Taizong (Intro p. 35). No birth or death date exists; 1200-1260 is a modelling window for the compilation of the Zhufan zhi (conventionally c. 1225; Hirth & Rockhill argue c. 1242-1258), not a lifespan. He is modelled as a COMPILER: the Introduction says his chapters rest on oral reports of Chinese and foreign traders and on earlier books, chiefly Zhou Qufei, and that he knew the western countries 'from the information of others' (pp. 36-37); no passage claims he travelled to any foreign land. All claims are therefore reported or reliable knowledge, none 'visited'.",
+  "description": "Song imperial clansman and Quanzhou maritime-trade official who compiled the Zhufan zhi, a gazetteer of foreign lands and their products from East Asia to the Mediterranean and East Africa.",
+  "communityIds": [
+   "song-maritime-china"
+  ]
+ },
+ {
+  "id": "song-maritime-china",
+  "type": "community",
+  "name": "Song-era Chinese maritime officials and merchants",
+  "shortName": "Song maritime China",
+  "existsFrom": 960,
+  "existsTo": 1279,
+  "existenceNote": "The community of Southern Song port officials (the Superintendencies of Maritime Trade at Quanzhou and Canton) and the merchants they dealt with, as far as they appear in Zhou Qufei's Lingwai daida (1178) and Zhao Rugua's Zhufan zhi (c. 1225) read in Hirth & Rockhill 1911. Only claims that Zhou or Zhao attribute to traders' or officials' common knowledge are attached to it; it is not a model of Song society or of Song geographical learning at large (Hirth & Rockhill note that most Confucian scholars of the time despised foreign geography, Intro p. 38).",
+  "description": "Officials and merchants of the Song sea trade, whose route knowledge (sailing times, ports of call, trading centres) was gathered by Zhou Qufei and Zhao Rugua."
  }
 ]

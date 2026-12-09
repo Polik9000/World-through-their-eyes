@@ -114,7 +114,7 @@
   "type": "aggregate",
   "name": "Aggregate: all community perspectives",
   "shortName": "Aggregate",
-  "existsFrom": -800,
+  "existsFrom": -2686,
   "existsTo": 1600,
   "members": [
    "greek",
@@ -122,9 +122,12 @@
    "han-china",
    "abbasid",
    "latin-europe",
-   "norse"
+   "norse",
+   "egypt-old-kingdom",
+   "egypt-new-kingdom",
+   "assyria"
   ],
-  "existenceNote": "Union of the best-attested knowledge across the civilisation and community perspectives that exist in the chosen year. Individuals and social groups are excluded. Each region keeps a list of which perspectives contribute.",
+  "existenceNote": "Union of the best-attested knowledge across the civilisation and community perspectives that exist in the chosen year. Individuals and social groups are excluded. Each region keeps a list of which perspectives contribute. Extended to -2686 (start of the Old Kingdom perspective); the earliest claim in the dataset is -2480 and there is a long gap before -800 where only Egyptian and Assyrian royal/official records contribute.",
   "description": "Where was *anyone* in the dataset able to document knowledge? Not a perspective that ever existed: an analytical view."
  },
  {
@@ -242,5 +245,48 @@
   "existenceNote": "Born at Tangier in 1304 (24 February 1304 in the usual reckoning) and died in 1368 or 1369 (AH 770 or 779). The year range uses 1304-1368 so that all stated journeys fall inside it. His knowledge is modelled only through Lee's 1829 translation of an abridged epitome of the Rihla (dictated c. 1355 to Ibn Juzayy); dates and details are retrospective and some stages are summarised or reordered.",
   "description": "A Maghribi jurist who travelled for some thirty years through the Islamic world and beyond. Places he says he reached are separated from what he was told and from legends; everything about the Swahili coast, India, South-East Asia, China and the Sahel is an outsider's description by a Muslim traveller moving along Muslim merchant, ruler and scholar networks, not those places' own geography.",
   "communityIds": []
+ },
+ {
+  "id": "egypt-old-kingdom",
+  "type": "civilization",
+  "name": "Egypt in the Old Kingdom (Third-Sixth Dynasties)",
+  "shortName": "Old Kingdom Egypt",
+  "existsFrom": -2686,
+  "existsTo": -2181,
+  "existenceNote": "Conventional modern dates for the Old Kingdom (c. 2686-2181 BCE). Breasted (1906) uses an older, much higher chronology; dates in this atlas are the modern conventional ones and are approximate (decades, not years).",
+  "description": "Geographical knowledge attested in Egyptian royal annals and officials' tomb inscriptions of the Old Kingdom: caravan routes to Nubia and Yam, expeditions to Punt and Sinai, campaigns against the 'Sand-dwellers'. This is court and administrative knowledge, recorded by officials for their tombs or by the king; it is not the knowledge of all Egyptians, and the evidence is silent on what farmers, fishermen or soldiers knew."
+ },
+ {
+  "id": "harkhuf",
+  "type": "individual",
+  "name": "Harkhuf, caravan-conductor of Pepi I's successors (Sixth Dynasty)",
+  "shortName": "Harkhuf",
+  "existsFrom": -2290,
+  "existsTo": -2250,
+  "communityIds": [
+   "egypt-old-kingdom"
+  ],
+  "existenceNote": "Lifetime unknown. The window is a convention bracketing his four journeys to Yam under Mernere and the first years of Pepi II (modern conventional c. 2283-2276 BCE). His tomb is at Qubbet el-Hawa, Aswan.",
+  "description": "What Harkhuf says of his own journeys to the southern land of Yam, via the Elephantine road, Irthet and the highlands: first person claims from his tomb-facade autobiography, kept apart from what the king's letter and court said of the south."
+ },
+ {
+  "id": "egypt-new-kingdom",
+  "type": "civilization",
+  "name": "Egypt in the New Kingdom (Eighteenth-Twentieth Dynasties)",
+  "shortName": "New Kingdom Egypt",
+  "existsFrom": -1550,
+  "existsTo": -1070,
+  "existenceNote": "Conventional modern dates (c. 1550-1070 BCE); dates of individual reigns are approximate by up to a few decades (high vs low chronology).",
+  "description": "Geographical knowledge attested in royal monuments of the New Kingdom: the Deir el-Bahri Punt reliefs, the Annals of Thutmose III, the Kadesh poem of Ramesses II, the Karnak inscription of Merneptah. These are royal propaganda recording campaigns, tribute and expeditions. They show what the court and its scribes could name and claimed to have reached; they are not a map of what Egyptians generally knew. Foreign names in tribute lists are not evidence of presence."
+ },
+ {
+  "id": "assyria",
+  "type": "civilization",
+  "name": "Assyria (Middle and Neo-Assyrian royal record)",
+  "shortName": "Assyria",
+  "existsFrom": -1114,
+  "existsTo": -609,
+  "existenceNote": "The span runs from the accession of Tiglath-pileser I (c. 1114 BCE), the earliest royal inscriptions used here, to the fall of Harran/end of the Assyrian state (c. 609 BCE). Assyria as a polity is older; the span only reflects the period of the claims.",
+  "description": "Geographical knowledge as recorded in Assyrian royal inscriptions (Tiglath-pileser I, Ashurnasirpal II, Shalmaneser III, Sargon II). The inscriptions are the king's own record of campaigns, tribute and conquests; 'lands' named are those the royal scribes listed as subdued, visited or tributary. They do not show what ordinary Assyrians, merchants or the army's scouts knew, and they exaggerate royal reach."
  }
 ]

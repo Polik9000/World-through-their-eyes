@@ -1132,5 +1132,285 @@
     "internet_archive": "b28406084"
    }
   }
+ },
+ {
+  "id": "palermo-stone",
+  "author": "Egyptian royal annals (Palermo Stone)",
+  "title": "Royal annals inscribed on the Palermo Stone (First to mid-Fifth Dynasty entries)",
+  "kind": "primary_text",
+  "dateFrom": -2450,
+  "dateTo": -2350,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Date range is a conventional estimate for the inscribing of the annals (Breasted I §78: records continue 'to the middle of the Fifth Dynasty'). Entries are year-by-year royal records, compiled retrospectively. Cited via Breasted's translation (ARE I §§76-167).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "uni-autobiography",
+  "author": "Uni (Weni), official under Teti, Pepi I and Mernere",
+  "title": "Autobiographical inscription of Uni (Weni), tomb at Abydos",
+  "kind": "primary_text",
+  "dateFrom": -2290,
+  "dateTo": -2260,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Composed late in Uni's career under Mernere; narrates earlier campaigns under Pepi I. Cited via Breasted ARE I §§306-324. Dates follow modern conventional chronology, not Breasted's (older, higher) one.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "mernere-cataract-inscriptions",
+  "author": "Egyptian court (reign of Mernere)",
+  "title": "Rock inscriptions of Mernere at the First Cataract",
+  "kind": "primary_text",
+  "dateFrom": -2279,
+  "dateTo": -2278,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Royal rock reliefs, year 5 of Mernere (modern conventional date). Cited via Breasted ARE I §§316-318.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "harkhuf-tomb",
+  "author": "Harkhuf (caravan-conductor)",
+  "title": "Tomb-facade autobiography of Harkhuf, with the letter of Pepi II (Qubbet el-Hawa, Aswan)",
+  "kind": "primary_text",
+  "dateFrom": -2280,
+  "dateTo": -2250,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Includes Harkhuf's own account of three journeys to Yam (introduction, first, second, third journeys) and the letter of Pepi II (regnal year 2) answering his report of a fourth voyage. Cited via Breasted ARE I §§332-336, 350-354. Dates are modern conventional estimates.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "pepinakht-tomb",
+  "author": "Pepinakht (Heqaib), official under Pepi II",
+  "title": "Tomb inscription of Pepinakht, Qubbet el-Hawa",
+  "kind": "primary_text",
+  "dateFrom": -2250,
+  "dateTo": -2184,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Cited via Breasted ARE I §§356-360 (§360: expedition to the country of the Asiatics). Date range = reign of Pepi II, conventional.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "khui-tomb",
+  "author": "Khui (treasurer of the god) and his official Khnemhotep",
+  "title": "Inscription in the tomb of Khui, Qubbet el-Hawa",
+  "kind": "primary_text",
+  "dateFrom": -2250,
+  "dateTo": -2184,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Pillar text of Khnemhotep, official of Khui's household. Cited via Breasted ARE I §361. Date range = reign of Pepi II, conventional.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "deir-el-bahri-punt-reliefs",
+  "author": "Hatshepsut and her court (Deir el-Bahri temple)",
+  "title": "Punt reliefs and inscriptions, Deir el-Bahri temple of Hatshepsut",
+  "kind": "primary_text",
+  "dateFrom": -1471,
+  "dateTo": -1458,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+  "note": "Reliefs and texts of Hatshepsut's mortuary temple recording the Punt expedition completed just before her year 9. Royal monument: ideology (the queen's inscriptions were later hacked out; see Breasted II §248 n.). Cited via Breasted ARE II §§246-295.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "thutmose-iii-annals",
+  "author": "Thutmose III and his scribes (Karnak)",
+  "title": "Annals of Thutmose III, Karnak temple",
+  "kind": "primary_text",
+  "dateFrom": -1450,
+  "dateTo": -1425,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+  "note": "Royal annals engraved on Karnak walls, selecting from the campaign journals ('what was recorded on a roll of leather'); campaign narrative degenerates into tribute lists after Megiddo (Breasted II §408). Cited via Breasted ARE II §§391-540.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "ramesses-ii-kadesh-poem",
+  "author": "Ramesses II and his scribes",
+  "title": "Poem of the Battle of Kadesh (Ramesses II, year 5)",
+  "kind": "primary_text",
+  "dateFrom": -1274,
+  "dateTo": -1213,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. III: The Nineteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof03brea",
+  "note": "Literary royal poem (Sallier/Raifet papyri and temple wall copies); highly colored Egyptian propaganda. Cited via Breasted ARE III §§305-315 (translation of the poem's opening and narrative; the pictured account is §§328-349).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof03brea/ancientrecordsof03brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "merneptah-great-karnak-inscription",
+  "author": "Merneptah and his scribes",
+  "title": "Great Karnak Inscription of Merneptah (Libyan war, year 5)",
+  "kind": "primary_text",
+  "dateFrom": -1208,
+  "dateTo": -1203,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. III: The Nineteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof03brea",
+  "note": "Cited via Breasted ARE III §§569-576, esp. the title at §574. Names of 'Northerners' are Egyptian ethnonyms; the modern identifications in Breasted's notes (Achaeans, Sardinians, Etruscans, Sicilians) are superseded and are NOT the source.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof03brea/ancientrecordsof03brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "tiglath-pileser-i-inscriptions",
+  "author": "Tiglath-pileser I (king of Assyria)",
+  "title": "Royal inscriptions of Tiglath-pileser I (Anu-Adad temple texts, Prism)",
+  "kind": "primary_text",
+  "dateFrom": -1112,
+  "dateTo": -1076,
+  "verification": "source_located",
+  "suggestedEdition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+  "note": "Royal Assyrian inscriptions (Luckenbill ARA I, here §§301-302 from the Anu-Adad temple building inscription). These are the royal record of campaigns, not independent geography.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "ashurnasirpal-ii-annals",
+  "author": "Ashurnasirpal II (king of Assyria)",
+  "title": "Annals of Ashurnasirpal II (Calah/Nimrud)",
+  "kind": "primary_text",
+  "dateFrom": -879,
+  "dateTo": -859,
+  "verification": "source_located",
+  "suggestedEdition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+  "note": "Royal annals. Cited via Luckenbill ARA I §479 (the Lebanon/Mediterranean campaign). The royal record of campaign regions, not independent geography.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "shalmaneser-iii-inscriptions",
+  "author": "Shalmaneser III (king of Assyria)",
+  "title": "Royal inscriptions of Shalmaneser III (Kurkh Monolith; Black Obelisk)",
+  "kind": "primary_text",
+  "dateFrom": -853,
+  "dateTo": -824,
+  "verification": "source_located",
+  "suggestedEdition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+  "note": "Kurkh Monolith (campaigns to his sixth year, composed c. 853 BCE) and the Black Obelisk (reliefs and captions, composed c. 825 BCE). Cited via Luckenbill ARA I §§584-611 (§§589-591 obelisk captions; §611 Karkar). The royal record.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "sargon-ii-inscriptions",
+  "author": "Sargon II (king of Assyria)",
+  "title": "Royal inscriptions of Sargon II (Annals, Eighth Campaign, Cyprus Stele)",
+  "kind": "primary_text",
+  "dateFrom": -714,
+  "dateTo": -705,
+  "verification": "source_located",
+  "suggestedEdition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. II: Historical Records of Assyria from Sargon to the End (Chicago, 1927); archive.org ancient-records-of-assyria-and-babylonia-vol-2",
+  "note": "Luckenbill ARA II §§41-44, 168-172 (Eighth Campaign letter/records), 179-186 (Cyprus Stele, c. 707 BCE). The royal record of campaign regions.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-2/ancient_records_assyria2_djvu.txt"
+   ]
+  }
  }
 ]

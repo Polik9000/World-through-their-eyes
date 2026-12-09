@@ -1,0 +1,359 @@
+[
+ {
+  "id": "egypt-old-kingdom-punt-reliable--2480",
+  "perspectiveId": "egypt-old-kingdom",
+  "featureId": "punt",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -2480,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "palermo-stone",
+    "locator": "Breasted, ARE I §161 (Palermo Stone, reign of Sahure, items 'There were brought from ... Punt')"
+   }
+  ],
+  "description": "The royal annals of Sahure's reign list 80,000 measures of myrrh, electrum and staves as 'brought from' Punt. The court therefore knew Punt as a source of myrrh and gold by the mid-Fifth Dynasty; the entry gives no route, no location and no statement of who went.",
+  "howKnown": "Royal annals (Palermo Stone), entry for the reign of Sahure in Breasted's translation; Breasted II §247 reads it as evidence of a royal expedition to Punt.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "accessibility"
+  ],
+  "earliestPossibleYear": -2480,
+  "retrospective": true,
+  "evidenceYear": -2400,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court record-keepers",
+  "interpretationNotes": "Royal annal entry compiled retrospectively; location of Punt unresolved (see feature note).",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§161, line 8: the list of items brought from the Malachite-country and from Punt (80,000 measures of myrrh, 6,000 [electrum], 2,600 staves). The text names the source country and goods only.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "That Egyptians travelled to Punt (rather than receiving goods through intermediaries) is Breasted's inference (II §247), not stated here. Dates conventional."
+  }
+ },
+ {
+  "id": "egypt-old-kingdom-punt-reliable--2370-isesi",
+  "perspectiveId": "egypt-old-kingdom",
+  "featureId": "punt",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -2370,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "harkhuf-tomb",
+    "locator": "Breasted, ARE I §351 (letter of Pepi II, acknowledgment of Harkhuf's letter)"
+   }
+  ],
+  "description": "In the king's letter the dwarf Harkhuf brought is compared with the one that the treasurer of the god Burded brought from Punt 'in the time of Isesi'. The royal chancery of Pepi II thus remembered an earlier Punt voyage about a century before (conventional dates).",
+  "howKnown": "Royal letter of Pepi II (regnal year 2) quoted in Harkhuf's tomb, referring to an earlier reign.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "accessibility"
+  ],
+  "earliestPossibleYear": -2370,
+  "retrospective": true,
+  "evidenceYear": -2277,
+  "attribution": "profession_accessible",
+  "subgroup": "king and treasury officials",
+  "interpretationNotes": "Only the voyage is attested, not its destination's location.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§351: 'the dwarf which the treasurer of the god Burded brought from Punt in the time of Isesi'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Retrospective reference in a royal letter; no details of the Isesi voyage."
+  }
+ },
+ {
+  "id": "egypt-old-kingdom-punt-visited--2230",
+  "perspectiveId": "egypt-old-kingdom",
+  "featureId": "punt",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -2230,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "khui-tomb",
+    "locator": "Breasted, ARE I §361 (pillar text of Khnemhotep in the tomb of Khui)"
+   }
+  ],
+  "description": "Khnemhotep, an official of the treasurer of the god Khui, says he went to Punt with Khui, a number of times (the figure is lost in Breasted's rendering), and was brought back safely. This is a first-person claim of presence by a mid-ranking official.",
+  "howKnown": "First-person pillar text in an official's tomb chapel.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "accessibility"
+  ],
+  "earliestPossibleYear": -2230,
+  "retrospective": true,
+  "evidenceYear": -2210,
+  "attribution": "personally_documented",
+  "subgroup": "officials of the treasury",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§361: 'I went forth with my lord ... Khui, to Punt, [number lost] times. I was brought back in safety after I had visited these countries.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Number of voyages unreadable; dating within the reign of Pepi II is approximate. Khnemhotep also names Kush as a destination of another official."
+  }
+ },
+ {
+  "id": "egypt-old-kingdom-sand-dwellers-land-visited--2320",
+  "perspectiveId": "egypt-old-kingdom",
+  "featureId": "sand-dwellers-land",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -2320,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "uni-autobiography",
+    "locator": "Breasted, ARE I §§311-313 (Uni, first campaign against the Asiatic Sand-dwellers)"
+   }
+  ],
+  "description": "Uni says that under Pepi I the king made war on the Asiatic Sand-dwellers, raised a huge army from Egypt and from Nubian peoples, and that he led it; the army 'hacked up' the land, cut down its figs and vines and returned safely. The text names the target by people, not by a mapped place.",
+  "howKnown": "Autobiography of an official of the king (Pepi I) who commanded the campaign.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "environment"
+  ],
+  "earliestPossibleYear": -2320,
+  "retrospective": true,
+  "evidenceYear": -2280,
+  "attribution": "personally_documented",
+  "subgroup": "army commanders and officials",
+  "interpretationNotes": "First-person claim by the commander; one of the few Old Kingdom attestations of land campaign into Asia.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§311-313: the army leaves the 'Northern Isle ... Gate of Ihotep'; 'this army returned in safety (after) it had cut down its figs and its vines'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates follow modern conventional chronology (Breasted's own absolute dates are outdated); reign-year to BCE conversion is approximate. Exact region of the Sand-dwellers is not stated; Breasted's Sinai/Palestine gloss is his own."
+  }
+ },
+ {
+  "id": "egypt-old-kingdom-sand-dwellers-land-visited--2230",
+  "perspectiveId": "egypt-old-kingdom",
+  "featureId": "sand-dwellers-land",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -2230,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pepinakht-tomb",
+    "locator": "Breasted, ARE I §360 (Pepinakht, mission to the country of the Asiatics)"
+   }
+  ],
+  "description": "Pepinakht says the king sent him 'to the country of the Asiatics' to bring back the caravan-conductor Enenkhet, who was building a ship there for Punt when the Asiatic Sand-dwellers killed him with a troop of the army. The same text shows Egyptians building Punt ships in the Asiatic (Red Sea / Sinai) coastal zone.",
+  "howKnown": "Tomb autobiography of an official under Pepi II.",
+  "coverage": "partial",
+  "dimensions": [
+   "location",
+   "connectivity",
+   "politics"
+  ],
+  "earliestPossibleYear": -2230,
+  "retrospective": true,
+  "evidenceYear": -2210,
+  "attribution": "personally_documented",
+  "subgroup": "officials of the king",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§360: sent 'to the country of the Asiatics to bring ... the caravan-conductor, Enenkhet, who was building a ship there for Punt, when the Asiatics belonging to the Sand-dwellers slew him'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The location of the shipyard (northern Red Sea vs. Sinai coast) is Breasted's discussion (note e), not stated in the text. Text damaged."
+  }
+ },
+ {
+  "id": "egypt-old-kingdom-gazelle-nose-visited--2320",
+  "perspectiveId": "egypt-old-kingdom",
+  "featureId": "gazelle-nose",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -2320,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "uni-autobiography",
+    "locator": "Breasted, ARE I §315 (Uni, campaign in southern Palestine)"
+   }
+  ],
+  "description": "Uni reports a revolt among 'these barbarians in the land of Gazelle-nose', that he crossed over in troop-ships with the troops, landed at the back of the ridge north of the Sand-dwellers, and slew the rebels. This is an early attestation of Egyptian sea transport of an army to a coast of the Levant or Sinai.",
+  "howKnown": "Autobiography of the official who led the army.",
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity",
+   "direction"
+  ],
+  "earliestPossibleYear": -2320,
+  "retrospective": true,
+  "evidenceYear": -2280,
+  "attribution": "personally_documented",
+  "subgroup": "army commanders and officials",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§315: 'I crossed over in troop-ships ... and I voyaged to the back of the height of the ridge on the north of the Sand-dwellers.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "'Gazelle-nose' is not identified; 'highlands of southern Palestine' is Breasted's gloss. The reading 'troop-ships' has unclear nautical sense. Dates conventional."
+  }
+ },
+ {
+  "id": "egypt-old-kingdom-yam-reliable--2320",
+  "perspectiveId": "egypt-old-kingdom",
+  "featureId": "yam",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -2320,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "uni-autobiography",
+    "locator": "Breasted, ARE I §311 (Uni, composition of the army)"
+   }
+  ],
+  "description": "In listing the troops raised for the campaign, Uni names, among the peoples of the south that supplied levies, the Irthet, Mazoi, Yam, Wawat and Kau negroes, and the land of Temeh. Yam was thus a known Nubian source of soldiers for the court under Pepi I, before Harkhuf's journeys.",
+  "howKnown": "List of auxiliary peoples in an official's autobiography.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": -2320,
+  "retrospective": true,
+  "evidenceYear": -2280,
+  "attribution": "profession_accessible",
+  "subgroup": "court and army officials",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§311: 'in the entire South, southward to Elephantine ... among the Irthet negroes, the Mazoi negroes, the Yam negroes, among the Wawat negroes, among the Kau negroes, and in the land of Temeh'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Presence of Yam in the army list is clear; what 'Yam' meant geographically is not stated."
+  }
+ },
+ {
+  "id": "egypt-old-kingdom-lower-nubia-chiefdoms-reliable--2279",
+  "perspectiveId": "egypt-old-kingdom",
+  "featureId": "lower-nubia-chiefdoms",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -2279,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "mernere-cataract-inscriptions",
+    "locator": "Breasted, ARE I §§316-318 (Mernere at the First Cataract)"
+   }
+  ],
+  "description": "Rock inscriptions of Mernere above the First Cataract show the king 'appearing behind the hill-country' while the chiefs of the Mazoi, Irthet and Wawat do obeisance. They document the king's own visit to the frontier and his relation to named Nubian chiefs.",
+  "howKnown": "Royal rock inscription at the First Cataract.",
+  "coverage": "partial",
+  "dimensions": [
+   "politics",
+   "connectivity"
+  ],
+  "earliestPossibleYear": -2279,
+  "retrospective": false,
+  "evidenceYear": -2279,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§318: 'The coming of the king himself, appearing behind the hill-country ... while the chiefs of Mazoi, Irthet and Wawat did obeisance.' (§317 adds a year-5 date.)",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The scene is royal ideology; the chiefs' actual presence is claimed, not independently shown. Year-5 date converted from Breasted's regnal year."
+  }
+ }
+]

@@ -1,0 +1,860 @@
+[
+ {
+  "id": "egypt-new-kingdom-punt-indirect-report--1472",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "punt",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -1472,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "deir-el-bahri-punt-reliefs",
+    "locator": "Breasted, ARE II §§285-288 (the Oracle, Promises of Amon, 'Punt in former time')"
+   }
+  ],
+  "description": "Hatshepsut's text has the god say that no one had trodden the Myrrh-terraces ('which the people knew not'); they were known only 'from mouth to mouth by hearsay of the ancestors', with marvels brought from hand to hand as trade payments 'none reaching them except thy carriers'. This is the royal ideology of the Eighteenth Dynasty: Punt before Hatshepsut was a hearsay country at second hand.",
+  "howKnown": "Royal monumental text (Deir el-Bahri), dictated as an oracle of Amon.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "accessibility",
+   "cosmology"
+  ],
+  "earliestPossibleYear": -1472,
+  "retrospective": true,
+  "evidenceYear": -1470,
+  "attribution": "profession_accessible",
+  "subgroup": "queen and court",
+  "interpretationNotes": "Egyptian royal text; rhetorically denies earlier contact. Old Kingdom claims in this dataset show earlier Punt voyages.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§287: 'No one trod the Myrrh-terraces, which the people knew not; it was heard of from mouth to mouth by hearsay of the ancestors ... none reaching them except thy carriers.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The claim is a royal boast and is contradicted by Old Kingdom expeditions (Sahure, Isesi, Pepi II); treat as the queen's rhetoric. Punt is not located (Horn of Africa, southwest Arabia or both are proposed). Regnal year to BCE conversion uses the modern conventional (high) chronology for Thutmose III (accession 1479) and is uncertain by up to a few decades."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-punt-visited--1472",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "punt",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -1472,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "deir-el-bahri-punt-reliefs",
+    "locator": "Breasted, ARE II §253 (Departure of the fleet), §§254-258 (Reception in Punt) and §265 (loading of the ships)"
+   }
+  ],
+  "description": "The relief captions say the royal expedition sailed 'in the sea ... journeying in peace to the land of Punt' and landed, where the king's messenger and the army were received by the chiefs of Punt, named in the caption as Perehu. The loading caption lists the cargo: fragrant woods, myrrh resin, live myrrh trees, ebony, ivory, 'green gold of Emu', cinnamon wood, incense, apes, dogs, panther skins, natives and their children. The monument records the expedition's presence in Punt as a state act commanded by Amon.",
+  "howKnown": "Royal monument; the captions are the court's own description of a voyage completed shortly before Hatshepsut's year 9.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "accessibility",
+   "connectivity",
+   "environment",
+   "politics"
+  ],
+  "earliestPossibleYear": -1472,
+  "retrospective": true,
+  "evidenceYear": -1470,
+  "attribution": "profession_accessible",
+  "subgroup": "expedition members and court",
+  "interpretationNotes": "Egyptian official record; the expedition members (not named individuals) are the testifiers.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§253: 'Sailing in the sea ... journeying in peace to the land of Punt, by the army of the Lord of the Two Lands'. §255: 'The arrival of the king's-messenger in God's-Land, together with the army which is behind him, before the chiefs of Punt'. §258 names the chief Perehu; §265 lists the cargo.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Pile-dwelling and appearance details (not used here) come from the pictures, not the text; identification of the cargo items (e.g. Emu, cinnamon) is uncertain. Punt is not located (Horn of Africa, southwest Arabia or both are proposed). Who led the expedition is not stated (Breasted II §291 n.: Nehsi dispatched it, but there is no evidence he went). Regnal year to BCE conversion uses the modern conventional (high) chronology for Thutmose III (accession 1479) and is uncertain by up to a few decades."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-thebes-egypt-reliable--1471",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "thebes-egypt",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -1471,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "deir-el-bahri-punt-reliefs",
+    "locator": "Breasted, ARE II §266 (Return voyage)"
+   }
+  ],
+  "description": "The caption over the returning ships says they were 'sailing, arriving in peace, journeying to Thebes with joy of heart' with the chiefs of the Puntite country behind them. Thebes was the destination of the Punt fleet and the seat of Amon-Re.",
+  "howKnown": "Relief caption.",
+  "coverage": "point",
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "earliestPossibleYear": -1471,
+  "retrospective": true,
+  "evidenceYear": -1470,
+  "attribution": "profession_accessible",
+  "subgroup": "court",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§266: 'Sailing, arriving in peace, journeying to Thebes with joy of heart, by the army of the Lord of the Two Lands'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The route (Red Sea to the Koptos road to Thebes vs. a river route) is not stated."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-kadesh-orontes-visited--1450",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "kadesh-orontes",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -1450,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thutmose-iii-annals",
+    "locator": "Breasted, ARE II §§463-465 (Year 30: punishment of Kadesh and Arvad)"
+   }
+  ],
+  "description": "In his thirtieth year Thutmose III says he arrived at the city of Kadesh, overthrew it, cut down its groves and harvested its grain, then went to Simyra and Arvad doing likewise. Breasted adds that the landing was at Simyra, the port for Kadesh, but this is not in the Annals' text.",
+  "howKnown": "Royal annals (Karnak), summarizing the campaign journal.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "environment"
+  ],
+  "earliestPossibleYear": -1450,
+  "retrospective": true,
+  "evidenceYear": -1440,
+  "attribution": "profession_accessible",
+  "subgroup": "king and army",
+  "interpretationNotes": "Egyptian annals record the king's own actions.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§465: '(He) arrived at the city of Kadesh, overthrew it, cut down its groves, harvested its grain.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Regnal year to BCE conversion uses the modern conventional (high) chronology for Thutmose III (accession 1479) and is uncertain by up to a few decades. The record is the king's own and compresses a campaign; the destruction claimed is not independently confirmed here."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-simyra-visited--1450",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "simyra",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -1450,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thutmose-iii-annals",
+    "locator": "Breasted, ARE II §465 (and §463 editor's note on landing at Simyra)"
+   }
+  ],
+  "description": "The Annals for year 30 say the king arrived at the city of Simyra, between Kadesh and Arvad. The text does not say it was the landing port (Breasted's inference), only that he arrived there.",
+  "howKnown": "Royal annals.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "connectivity"
+  ],
+  "earliestPossibleYear": -1450,
+  "retrospective": true,
+  "evidenceYear": -1440,
+  "attribution": "profession_accessible",
+  "subgroup": "king and army",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§465: 'arrived at the city of Simyra, arrived at the city of Arvad, doing likewise to it.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Regnal year to BCE conversion uses the modern conventional (high) chronology for Thutmose III (accession 1479) and is uncertain by up to a few decades. Position along the coast is from the order in the list, not from stated distances."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-arwad-visited--1450",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "arwad",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -1450,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thutmose-iii-annals",
+    "locator": "Breasted, ARE II §465 (year 30) and §461 (year 29: overthrow of Arvad)"
+   }
+  ],
+  "description": "The king claims to have overthrown Arvad twice (years 29 and 30), the island city off the Phoenician coast; in year 30 he lists it after Simyra on the coastal march.",
+  "howKnown": "Royal annals.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": -1450,
+  "retrospective": true,
+  "evidenceYear": -1440,
+  "attribution": "profession_accessible",
+  "subgroup": "king and army",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§465: 'arrived at the city of Arvad, doing likewise to it' (§461 describes the overthrow of Arvad in year 29).",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Regnal year to BCE conversion uses the modern conventional (high) chronology for Thutmose III (accession 1479) and is uncertain by up to a few decades."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-megiddo-visited--1457",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "megiddo",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -1457,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thutmose-iii-annals",
+    "locator": "Breasted, ARE II §§427-431 (year 23: battle of Megiddo)"
+   }
+  ],
+  "description": "The Annals describe the king's army drawn up on a hill south of the brook of Kina with its northern wing northwest of Megiddo, the enemy fleeing into the city, and the king's army pausing to plunder. They name Megiddo and its approach road in detail.",
+  "howKnown": "Royal annals reflecting the campaign journal.",
+  "coverage": "point",
+  "dimensions": [
+   "location",
+   "distance",
+   "politics"
+  ],
+  "earliestPossibleYear": -1457,
+  "retrospective": true,
+  "evidenceYear": -1440,
+  "attribution": "profession_accessible",
+  "subgroup": "king and army",
+  "interpretationNotes": "Detailed local geography, from the king's army journal.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§430: 'they fled headlong to Megiddo in fear, abandoning their horses and their chariots'; the wings are placed 'south of the brook of Kina' and 'northwest of Megiddo'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Regnal year to BCE conversion uses the modern conventional (high) chronology for Thutmose III (accession 1479) and is uncertain by up to a few decades. Breasted notes problems in reading the topography of the Aruna/Megiddo road (II §§421-431 notes)."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-naharin-indirect-report--1457",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "naharin",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -1457,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thutmose-iii-annals",
+    "locator": "Breasted, ARE II §420 (year 23: report that the chief of Kadesh has entered Megiddo)"
+   }
+  ],
+  "description": "Before Megiddo the king says that the chief of Kadesh had entered Megiddo and 'gathered to himself the chiefs of all the countries on the water of Egypt, and as far as Naharin', consisting of the Kharu and Kode. The Egyptian court here reports a Syrian coalition reaching as far as Naharin; this is reported, not visited.",
+  "howKnown": "Report placed in the king's mouth in the Annals.",
+  "coverage": "partial",
+  "dimensions": [
+   "extent",
+   "politics",
+   "existence"
+  ],
+  "earliestPossibleYear": -1457,
+  "retrospective": true,
+  "evidenceYear": -1440,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court",
+  "interpretationNotes": "Hearsay of an opposing alliance; not evidence of Egyptian presence in Naharin.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§420: 'He has gathered to himself the chiefs of [all] the countries [which are] on the water of Egypt, and as far as Naharin'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Text restored in part; 'Naharin' as the northeastern limit of the coalition is the Egyptian record's claim. Regnal year to BCE conversion uses the modern conventional (high) chronology for Thutmose III (accession 1479) and is uncertain by up to a few decades."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-naharin-visited--1447",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "naharin",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -1447,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thutmose-iii-annals",
+    "locator": "Breasted, ARE II §§477-481 (year 33: Euphrates campaign)"
+   }
+  ],
+  "description": "In year 33 the king says he set up a boundary tablet 'east of this water' (the Euphrates) and another beside that of his father Thutmose I, went north capturing towns, and set 'his tablet in Naharin, extending the boundaries of Egypt'. The wording attributes presence on the Euphrates to the king.",
+  "howKnown": "Royal annals.",
+  "coverage": "partial",
+  "dimensions": [
+   "extent",
+   "politics",
+   "direction"
+  ],
+  "earliestPossibleYear": -1447,
+  "retrospective": true,
+  "evidenceYear": -1440,
+  "attribution": "profession_accessible",
+  "subgroup": "king and army",
+  "interpretationNotes": "Presence at the Euphrates is claimed; political control is not demonstrated by the tablet.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§478: 'he set up a tablet east of this water; he set up another beside the tablet of his father'. §481 'having set up his tablet in Naharin, extending the boundaries of Egypt'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Regnal year to BCE conversion uses the modern conventional (high) chronology for Thutmose III (accession 1479) and is uncertain by up to a few decades. The extent claimed ('boundaries of Egypt') is the king's, and political control beyond the tablets is not shown. Breasted supplies 'Euphrates' for 'this water'."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-babylon-mentioned--1447",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "babylon",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -1447,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thutmose-iii-annals",
+    "locator": "Breasted, ARE II §484 (year 33: tribute of Babylon)"
+   }
+  ],
+  "description": "After the Euphrates campaign the Annals list a 'tribute of the chief of Shinar' of lapis lazuli and 'lapis lazuli of Babylon', described by the court as tribute. This is a gift-exchange record: the Egyptian court names Shinar/Babylon as a source of lapis.",
+  "howKnown": "Royal annals, tribute list.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": -1447,
+  "retrospective": true,
+  "evidenceYear": -1440,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§484: 'The tribute of the chief of Shinar: real lapis lazuli ... lapis lazuli of Babylon of real lapis lazuli'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "'Babylon' is Breasted's transliteration/identification (B-b-r), and 'Shinar' with Babylonia is Brugsch's old identification (note b); both are uncertain. Presence in Babylonia is not claimed, and 'tribute' is Egyptian terminology for gifts."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-hatti-mentioned--1447",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "hatti",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -1447,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thutmose-iii-annals",
+    "locator": "Breasted, ARE II §485 (year 33: tribute of Kheta the Great)"
+   }
+  ],
+  "description": "The Annals list a 'tribute of Kheta the Great' (silver rings, a block of white stone, wood) in year 33. This is the first appearance of the Hittites in the Egyptian record, as Breasted notes (II §476).",
+  "howKnown": "Royal annals, tribute list.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": -1447,
+  "retrospective": true,
+  "evidenceYear": -1440,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§485: 'The tribute of Kheta the Great, in this year: 8 silver rings, making 401 deben'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Name of the land and ruler; its location is not given. 'Tribute' is Egyptian terminology for what may be an exchange of gifts."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-cyprus-mentioned--1446",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "cyprus",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -1446,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thutmose-iii-annals",
+    "locator": "Breasted, ARE II §493 (year 34: tribute of the chief of Isy)"
+   }
+  ],
+  "description": "The Annals for year 34 list 'tribute of the chief of Isy': copper blocks, lead, lapis lazuli, ivory and wooden staves. Breasted's marginal heading calls it 'Tribute of Cyprus'; the Egyptian text says only Isy. Isy as Cyprus (Alashiya) is the modern editor's identification.",
+  "howKnown": "Royal annals, tribute list.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": -1446,
+  "retrospective": true,
+  "evidenceYear": -1440,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court scribes",
+  "interpretationNotes": "The editor's gloss ('Cyprus') is not part of the source.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§493: 'Tribute of the chief of Isy in [this year]: 108 blocks of pure copper (or) 2,040 deben'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Isy = Cyprus is a modern identification (Breasted's heading is the editor's; the Egyptian word is Isy). Presence in Isy/Cyprus is not claimed."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-kush-land-reliable--1446",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "kush-land",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -1446,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thutmose-iii-annals",
+    "locator": "Breasted, ARE II §494 (year 34: impost of Kush the wretched)"
+   }
+  ],
+  "description": "The Annals for year 34 list an annual 'impost of Kush the wretched' (gold, negro slaves, oxen, ivory, ebony) and 'the son of the chief of Irem', next to the impost of Wawat. These recurrent entries treat Kush as an administered tribute district.",
+  "howKnown": "Royal annals, impost list.",
+  "coverage": "partial",
+  "dimensions": [
+   "politics",
+   "existence"
+  ],
+  "earliestPossibleYear": -1446,
+  "retrospective": true,
+  "evidenceYear": -1440,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§494: 'Impost of Kush the wretched: gold, 300 deben; 60 negroes; the son of the chief of Irem'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The extent of Kush is not given. Irem appears as a polity within the impost entry."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-punt-reliable--1447-annals",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "punt",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -1447,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thutmose-iii-annals",
+    "locator": "Breasted, ARE II §486 (year 33: products of Punt); §513 (year 38)"
+   }
+  ],
+  "description": "Year 33's entry lists 'marvels brought to his majesty in the land of Punt' (dried myrrh, gold, slaves, cattle, ivory, ebony, panther skins), and year 38 records marvels brought 'from Punt'. Breasted notes that the first entry uses 'in' and the second 'from', suggesting an expedition in year 33 but not in 38.",
+  "howKnown": "Royal annals, tribute list.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "accessibility",
+   "environment"
+  ],
+  "earliestPossibleYear": -1447,
+  "retrospective": true,
+  "evidenceYear": -1440,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+   "passageNote": "§486: 'Marvels brought to his majesty in the land of Punt in this year: dried myrrh, 1,685 heket'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Punt is not located (Horn of Africa, southwest Arabia or both are proposed). Whether the goods came by an Egyptian expedition or by Puntite delivery is not stated. Regnal year to BCE conversion uses the modern conventional (high) chronology for Thutmose III (accession 1479) and is uncertain by up to a few decades."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-kadesh-orontes-visited--1274-poem",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "kadesh-orontes",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -1274,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ramesses-ii-kadesh-poem",
+    "locator": "Breasted, ARE III §311 (Kadesh poem: Ramses halts on the north of Kadesh)"
+   }
+  ],
+  "description": "The Kadesh poem places the king's camp 'on the north of the city of Kadesh, on the western side of the Orontes', with the Hittite forces coming from the south of Kadesh. It shows Egypt's court in Ramesses II's year 5 describing Kadesh and the Orontes with local topography.",
+  "howKnown": "Royal poem recording the battle in year 5.",
+  "coverage": "point",
+  "dimensions": [
+   "location",
+   "direction",
+   "politics"
+  ],
+  "earliestPossibleYear": -1274,
+  "retrospective": true,
+  "evidenceYear": -1270,
+  "attribution": "profession_accessible",
+  "subgroup": "king and army",
+  "interpretationNotes": "Egyptian propaganda poem; the Hittite side is not represented here.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof03brea/ancientrecordsof03brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. III: The Nineteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof03brea",
+   "passageNote": "§311: 'his majesty had halted on the north of the city of Kadesh, on the western side of the Orontes'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Literary royal poem, written for celebration; the official record (§§317ff.) places the Egyptian camp south of Kadesh, an inconsistency visible between §311 (north) and §318 (camp 'on the highland south of Kadesh'). Dates conventional."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-hatti-reliable--1274",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "hatti",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -1274,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ramesses-ii-kadesh-poem",
+    "locator": "Breasted, ARE III §309 (Kadesh poem: coalition of the chief of Kheta)"
+   }
+  ],
+  "description": "The poem says the chief of Kheta had gathered 'all countries from the ends of the sea to the land of Kheta', listing Naharin, Arvad, Mesa, Keshkesh, Kelekesh, Luka, Kezweden, Carchemish, Ekereth, Kode, Nuges, Mesheneth and Kadesh. The Egyptian court names a wide Hittite alliance from the coast to Anatolia.",
+  "howKnown": "Royal poem.",
+  "coverage": "partial",
+  "dimensions": [
+   "extent",
+   "politics",
+   "existence"
+  ],
+  "earliestPossibleYear": -1274,
+  "retrospective": true,
+  "evidenceYear": -1270,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court",
+  "interpretationNotes": "The list is the poem's account of the enemy coalition; it names lands, not routes.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof03brea/ancientrecordsof03brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. III: The Nineteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof03brea",
+   "passageNote": "§309: 'having gathered together all countries from the ends of the sea to the land of Kheta'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Egyptian rhetoric of numerical and territorial scale; individual names are not located here and Breasted's identifications (Lycians, Mysians, Cilicians, Dardanians) are 1906 guesses."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-carchemish-mentioned--1274",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "carchemish",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -1274,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ramesses-ii-kadesh-poem",
+    "locator": "Breasted, ARE III §306 and §309 (lists of lands in the Kadesh coalition)"
+   }
+  ],
+  "description": "Carchemish is named in the poem's opening list of lands of the victory and in the list of lands the Hittite chief gathered for Kadesh. The poem names it only as a participant.",
+  "howKnown": "Royal poem, list of allies.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": -1274,
+  "retrospective": true,
+  "evidenceYear": -1270,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof03brea/ancientrecordsof03brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. III: The Nineteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof03brea",
+   "passageNote": "§306: the victory was achieved in the land of Kheta and Naharin, Arvad, Pedes, Derden, Mesa, Kelekesh, Carchemish, Kode, Kadesh, Ekereth; the name recurs in §309.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Presence of Egyptians at Carchemish is not claimed; Breasted's grouping of the names by region (note c) is his own."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-ugarit-mentioned--1274",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "ugarit",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -1274,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ramesses-ii-kadesh-poem",
+    "locator": "Breasted, ARE III §309 and §306 note c (Ekereth)"
+   }
+  ],
+  "description": "The poem's list of allies of the Hittite king includes Ekereth, which Breasted reads as the Ugarit of the Amarna letters. The Egyptian record only names a participant.",
+  "howKnown": "Royal poem, list of allies; the Ugarit identification is the editor's.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": -1274,
+  "retrospective": true,
+  "evidenceYear": -1270,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court",
+  "interpretationNotes": "Editor's gloss; kept as uncertain.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof03brea/ancientrecordsof03brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. III: The Nineteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof03brea",
+   "passageNote": "§306: the victory was achieved '... in the land of Ekereth, and Mesheneth' (Breasted's note c glosses Ekereth as Ugarit).",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Ekereth = Ugarit is Breasted's identification in a footnote, not stated by the source; Egyptian presence is not claimed."
+  }
+ },
+ {
+  "id": "egypt-new-kingdom-northerners-sea-peoples-mentioned--1208",
+  "perspectiveId": "egypt-new-kingdom",
+  "featureId": "northerners-sea-peoples",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -1208,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "merneptah-great-karnak-inscription",
+    "locator": "Breasted, ARE III §574 (title of the Great Karnak Inscription)"
+   }
+  ],
+  "description": "The inscription is headed 'Beginning of the victory which his majesty achieved in the land of Libya, Ekwesh, Teresh, Luka, Sherden, Shekelesh, Northerners coming from all lands.' The Egyptian court names these peoples as coming into the war, with no homeland stated; the text itself says 'Northerners coming from all lands'.",
+  "howKnown": "Royal victory inscription of Merneptah's year 5.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": -1208,
+  "retrospective": false,
+  "evidenceYear": -1208,
+  "attribution": "profession_accessible",
+  "subgroup": "king and court",
+  "interpretationNotes": "Names as an Egyptian categorisation of 'Northerners'; the term 'Sea Peoples' is a modern label, not in the text.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof03brea/ancientrecordsof03brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. III: The Nineteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof03brea",
+   "passageNote": "§574: 'Libya, Ekwesh, Teresh, Luka, Sherden, Shekelesh, Northerners coming from all lands.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "partial"
+   },
+   "uncertainty": "No geographic location is stated. Breasted's footnote identifies them with Achaeans, Lycians, Sardinians, Etruscans and Sicilians; these are not in the source and are generally treated as speculative. Date of year 5 conventional (c. 1208)."
+  }
+ }
+]

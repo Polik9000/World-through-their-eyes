@@ -1,0 +1,542 @@
+[
+ {
+  "id": "assyria-nairi-lands-visited--1110",
+  "perspectiveId": "assyria",
+  "featureId": "nairi-lands",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -1110,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "tiglath-pileser-i-inscriptions",
+    "locator": "Luckenbill, ARA I §301 (Tiglath-pileser I, Anu-Adad temple inscription No. 68)"
+   }
+  ],
+  "description": "Tiglath-pileser I says that on his third campaign he conquered the widespread Nairi-lands 'from Tumme to Daiaeni, the land of Himua even as far as Paiteru, and Kirhi', bringing 30 kings of the Nairi-lands into submission and taking hostages and horses.",
+  "howKnown": "Royal building inscription summarizing campaigns.",
+  "coverage": "partial",
+  "dimensions": [
+   "extent",
+   "politics"
+  ],
+  "earliestPossibleYear": -1110,
+  "retrospective": true,
+  "evidenceYear": -1080,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+   "passageNote": "§301: 'The Nairi-lands from Tumme to Daiaeni ... 30 kings of the Nairi-lands I brought in submission at my feet; I took hostages from them.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. Royal inscription: the king's own statement of what he did; subjects, extent and numbers are royal rhetoric. The names of the places are not located; 30 kings is a royal figure."
+  }
+ },
+ {
+  "id": "assyria-arwad-visited--1110",
+  "perspectiveId": "assyria",
+  "featureId": "arwad",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -1110,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "tiglath-pileser-i-inscriptions",
+    "locator": "Luckenbill, ARA I §302 (Tiglath-pileser I, campaign to Lebanon and Amurru)"
+   }
+  ],
+  "description": "Tiglath-pileser I says he went to Mount Lebanon, cut cedar logs, conquered Amurru, received the tribute of Byblos (Gubal), Sidon and Arvad, and 'crossed over in ships of Arvad, from Arvad, which is on the seashore, to Samuri of the land of Amurru, a journey of 3 beru by land', killing a sea-creature (nahiru) 'in the midst of the sea'. The king claims a sea passage from Arvad.",
+  "howKnown": "Royal building inscription.",
+  "coverage": "point",
+  "dimensions": [
+   "location",
+   "connectivity",
+   "distance"
+  ],
+  "earliestPossibleYear": -1110,
+  "retrospective": true,
+  "evidenceYear": -1080,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+   "passageNote": "§302: 'I crossed over in ships of Arvad, from Arvad, which is on the seashore, to Samuri of the land of Amurru'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. Royal inscription: the king's own statement of what he did; subjects, extent and numbers are royal rhetoric. The '3 beru ... by land' text sits oddly with the sea crossing (Luckenbill's translation). 'Samuri' is identified with Sumur by Luckenbill's footnote."
+  }
+ },
+ {
+  "id": "assyria-byblos-mentioned--1110",
+  "perspectiveId": "assyria",
+  "featureId": "byblos",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -1110,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "tiglath-pileser-i-inscriptions",
+    "locator": "Luckenbill, ARA I §302 (Tiglath-pileser I, tribute of Gubal)"
+   }
+  ],
+  "description": "Tiglath-pileser I lists Gubal (Byblos), Sidon and Arvad among those whose tribute he received. Presence at Byblos is not claimed; the city appears through its tribute.",
+  "howKnown": "Royal building inscription.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": -1110,
+  "retrospective": true,
+  "evidenceYear": -1080,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+   "passageNote": "§302: 'The tribute of Gubal (Gebail), Sidon and Arvad I received.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. Royal inscription: the king's own statement of what he did; subjects, extent and numbers are royal rhetoric."
+  }
+ },
+ {
+  "id": "assyria-amurru-visited--876",
+  "perspectiveId": "assyria",
+  "featureId": "amurru",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -876,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ashurnasirpal-ii-annals",
+    "locator": "Luckenbill, ARA I §479 (Ashurnasirpal II, march to the Great Sea)"
+   }
+  ],
+  "description": "Ashurnasirpal II says he marched along the side of Mount Lebanon and 'to the Great Sea of the land of Amurru', washed his weapons in the Great Sea, made offerings, and received tribute from Tyre, Sidon, Byblos (Gebail), Mahalata, Maisa, Kaisa, Amurru and Arvad 'in the midst of the sea'. The king claims presence at the Mediterranean coast.",
+  "howKnown": "Royal annals.",
+  "coverage": "coastal",
+  "dimensions": [
+   "extent",
+   "connectivity",
+   "culture"
+  ],
+  "earliestPossibleYear": -876,
+  "retrospective": true,
+  "evidenceYear": -866,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "interpretationNotes": "Washing weapons in the sea is a ritual claim of reaching the western sea.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+   "passageNote": "§479: 'In the Great Sea I washed my weapons, and I made offerings unto the gods.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. Royal inscription: the king's own statement of what he did; subjects, extent and numbers are royal rhetoric. 'Great Sea' = Mediterranean is the editor's gloss (Luckenbill adds the parenthesis elsewhere); the text names it 'Great Sea of the land of Amurru'."
+  }
+ },
+ {
+  "id": "assyria-arwad-reliable--876-island",
+  "perspectiveId": "assyria",
+  "featureId": "arwad",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -876,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ashurnasirpal-ii-annals",
+    "locator": "Luckenbill, ARA I §479 (Ashurnasirpal II, tribute of the seacoast)"
+   }
+  ],
+  "description": "In his list of tribute-paying coastal peoples the annals describe Arvad as 'which lies in the midst of the sea', i.e. as an island city, recognised in the record as a maritime state paying silver, gold, lead, copper, garments, boxwood, ivory and a 'sea-horse'.",
+  "howKnown": "Royal annals.",
+  "coverage": "point",
+  "dimensions": [
+   "environment",
+   "politics"
+  ],
+  "earliestPossibleYear": -876,
+  "retrospective": true,
+  "evidenceYear": -866,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+   "passageNote": "§479: 'and Arvad, which lies in the midst of the sea'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. Royal inscription: the king's own statement of what he did; subjects, extent and numbers are royal rhetoric."
+  }
+ },
+ {
+  "id": "assyria-qarqar-visited--853",
+  "perspectiveId": "assyria",
+  "featureId": "qarqar",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -853,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shalmaneser-iii-inscriptions",
+    "locator": "Luckenbill, ARA I §611 (Kurkh Monolith, sixth year: battle of Karkar)"
+   }
+  ],
+  "description": "Shalmaneser III says he marched from the Euphrates to Halman (Aleppo), to the cities of Irhuleni of Hamath, and 'to Karkar I drew near', where twelve kings (including Hadad-ezer of Aram, Irhuleni of Hamath, Ahab the Israelite, the Musreans, an Arabian with 1,000 camels) came against him; he claims to have routed them 'from Karkar as far as the city of Gilzau', spanning the Orontes with their bodies.",
+  "howKnown": "Royal monolith inscription composed near the event.",
+  "coverage": "point",
+  "dimensions": [
+   "location",
+   "politics",
+   "extent"
+  ],
+  "earliestPossibleYear": -853,
+  "retrospective": false,
+  "evidenceYear": -853,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+   "passageNote": "§611: 'To Karkar I drew near. Karkar, his royal city, I destroyed ... 10,000 soldiers of Ahab, the Israelite'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. Royal inscription: the king's own statement of what he did; subjects, extent and numbers are royal rhetoric. The coalition list is the Assyrian record of an opposing force; the battle's outcome is claimed victory, and other sources do not show a decisive result. Qarqar is not placed on the map here."
+  }
+ },
+ {
+  "id": "assyria-bit-humri-israel-mentioned--841",
+  "perspectiveId": "assyria",
+  "featureId": "bit-humri-israel",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -841,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shalmaneser-iii-inscriptions",
+    "locator": "Luckenbill, ARA I §590 (Black Obelisk, caption II: tribute of Jehu)"
+   }
+  ],
+  "description": "The Black Obelisk caption II reads 'Tribute of Iaua (Jehu), son of Omri (mar Humri)': silver, gold, golden bowls and goblets, lead, staves, javelins. The Assyrian court recognises 'the land/house of Omri' and its king by name.",
+  "howKnown": "Royal obelisk caption.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": -841,
+  "retrospective": true,
+  "evidenceYear": -825,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+   "passageNote": "§590: 'II. Tribute of Iaua (Jehu), son of Omri. Silver, gold, a golden bowl, a golden beaker'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. Royal inscription: the king's own statement of what he did; subjects, extent and numbers are royal rhetoric. 'Tribute' is the Assyrian term for what may have been submission or gift; the obelisk's date (c. 825) post-dates the event (year 18, c. 841)."
+  }
+ },
+ {
+  "id": "assyria-musri-mentioned--841",
+  "perspectiveId": "assyria",
+  "featureId": "musri",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -841,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shalmaneser-iii-inscriptions",
+    "locator": "Luckenbill, ARA I §591 (Black Obelisk, caption III: tribute of the land of Musri)"
+   }
+  ],
+  "description": "Caption III lists 'tribute of the land of Musri': camels with two humps, a river-ox (buffalo), a sakea, a susu, elephants, monkeys and apes. The list shows that exotic animals reached Assyria from a land named Musri; the text does not place the land.",
+  "howKnown": "Royal obelisk caption.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "environment",
+   "politics"
+  ],
+  "earliestPossibleYear": -841,
+  "retrospective": true,
+  "evidenceYear": -825,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+   "passageNote": "§591: 'Tribute of the land of Musri. Camels, whose backs are two humps, a river-ox (buffalo), a sakea, a susu, elephants, monkeys, apes'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "partial"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. Royal inscription: the king's own statement of what he did; subjects, extent and numbers are royal rhetoric. Musri's identification (Egypt or a land in northern Syria/Anatolia) is debated and the translation of the animal names is uncertain."
+  }
+ },
+ {
+  "id": "assyria-musasir-visited--714",
+  "perspectiveId": "assyria",
+  "featureId": "musasir",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -714,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sargon-ii-inscriptions",
+    "locator": "Luckenbill, ARA II §§170-172 (Sargon II, Eighth Campaign: Musasir)"
+   }
+  ],
+  "description": "Sargon II says that on his return from the Nairi/Hubushkia region he took the road to Musasir 'a difficult road' with a single chariot and 1,000 horsemen, crossed the Upper Zab ('called Elamunia by the people of Nairi and Kirhi'), entered Musasir, sat in the palace of Urzana, carried off the god Haldia and the treasures. The record gives the mountain route and the city's role as cult centre of Haldia, god of Urartu.",
+  "howKnown": "Royal account of the eighth campaign.",
+  "coverage": "point",
+  "dimensions": [
+   "location",
+   "accessibility",
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": -714,
+  "retrospective": false,
+  "evidenceYear": -714,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-2/ancient_records_assyria2_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. II: Historical Records of Assyria from Sargon to the End (Chicago, 1927); archive.org ancient-records-of-assyria-and-babylonia-vol-2",
+   "passageNote": "§172: 'Into Musasir, the dwelling place of Haldia, I entered in might; in the palace, the abode of Urzana, I took up my lordly abode.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. Royal inscription: the king's own statement of what he did; subjects, extent and numbers are royal rhetoric. The site's location is itself debated (feature marked disputed)."
+  }
+ },
+ {
+  "id": "assyria-dilmun-indirect-report--710",
+  "perspectiveId": "assyria",
+  "featureId": "dilmun",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -710,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sargon-ii-inscriptions",
+    "locator": "Luckenbill, ARA II §185 (Cyprus Stele; also §41 Annals)"
+   }
+  ],
+  "description": "Sargon II says Uperi, king of Dilmun, 'who lives like a fish 30 beru away in the midst of the sea of the rising sun', heard of the might of Assur, Nabu and Marduk and sent his gifts. Dilmun is known to Assyria as a distant island king, with a distance in double-hours, reached by messengers rather than visited.",
+  "howKnown": "Royal stele inscription; the annals (§41) repeat it.",
+  "coverage": "partial",
+  "dimensions": [
+   "distance",
+   "direction",
+   "politics"
+  ],
+  "earliestPossibleYear": -710,
+  "retrospective": true,
+  "evidenceYear": -707,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "interpretationNotes": "Report by messengers; no Assyrian presence in Dilmun is claimed.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-2/ancient_records_assyria2_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. II: Historical Records of Assyria from Sargon to the End (Chicago, 1927); archive.org ancient-records-of-assyria-and-babylonia-vol-2",
+   "passageNote": "§185: '[Uperi], king of Dilmun, who lives (lit., whose camp is situated) like a fish 30 beru away [in the midst] of the sea of the rising sun'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. 'Beru' (double-hour) as distance is stated; its conversion to km varies. Royal inscription: the king's own statement of what he did; subjects, extent and numbers are royal rhetoric."
+  }
+ },
+ {
+  "id": "assyria-cyprus-indirect-report--709",
+  "perspectiveId": "assyria",
+  "featureId": "cyprus",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -709,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sargon-ii-inscriptions",
+    "locator": "Luckenbill, ARA II §186 (Cyprus Stele; also §70 Annals)"
+   }
+  ],
+  "description": "Sargon II says that seven kings of Ia', 'a district of Iatnana (Cyprus), whose distant abodes are situated a seven days' journey in the sea of the setting sun', whose land's name no earlier Assyrian king had heard, sent gifts and submission. The text claims first knowledge of the island by the Assyrian court.",
+  "howKnown": "Royal stele erected at Kition and inscribed with the king's record.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "distance",
+   "direction"
+  ],
+  "earliestPossibleYear": -709,
+  "retrospective": true,
+  "evidenceYear": -707,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "interpretationNotes": "Assyrian knowledge by embassy; no Assyrian visit to Cyprus is claimed.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-2/ancient_records_assyria2_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. II: Historical Records of Assyria from Sargon to the End (Chicago, 1927); archive.org ancient-records-of-assyria-and-babylonia-vol-2",
+   "passageNote": "§186: 'seven kings of Ia', a district of Iatnana (Cyprus), whose distant abodes are situated a seven days' journey in the sea of the setting sun'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. 'Cyprus' in parentheses is Luckenbill's gloss; Iatnana/Yadnana is identified with Cyprus by modern editors. The claim of earlier ignorance is royal rhetoric and may be contradicted by Late Bronze Age contacts through Egypt, Hatti and Ugarit."
+  }
+ },
+ {
+  "id": "assyria-assur-reliable--857",
+  "perspectiveId": "assyria",
+  "featureId": "assur",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -857,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shalmaneser-iii-inscriptions",
+    "locator": "Luckenbill, ARA I §607 (Kurkh Monolith, year 3: return to Assur)"
+   }
+  ],
+  "description": "In his third year Shalmaneser III says that after the storming of Shilaia in Hubushkia he carried captives, cattle and horses 'to my city Assur' and then 'by the pass of the land of Kirruri, to the north of Arbela, I came out'. Assur appears as the king's home city and the destination of spoil, with Arbela named as a bearing for the return route.",
+  "howKnown": "Royal monolith inscription.",
+  "coverage": "point",
+  "dimensions": [
+   "connectivity",
+   "direction",
+   "politics"
+  ],
+  "earliestPossibleYear": -857,
+  "retrospective": true,
+  "evidenceYear": -853,
+  "attribution": "profession_accessible",
+  "subgroup": "king and royal scribes",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt",
+   "edition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+   "passageNote": "§607: 'I carried off, and brought them to my city Assur. Into the pass of the land of Enzite I entered. By the pass of the land of Kirruri, to the north of Arbela, I came out.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is a modern conventional date for the regnal event; royal inscriptions give regnal years or none. Royal inscription: the king's own statement of what he did; subjects, extent and numbers are royal rhetoric. Year 3 of the reign (accession 859) converted to a conventional BCE year."
+  }
+ }
+]

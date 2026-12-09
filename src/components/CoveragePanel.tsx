@@ -10,10 +10,9 @@ export default function CoveragePanel({ t, atlas, onClose }: { t: T; atlas: Atla
   useEffect(() => { ref.current?.focus(); const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [onClose])
   const head = rows[0]?.cells ?? []
   return (
-    <div className="modal-back" onClick={onClose}>
-      <div className="modal coverage" role="dialog" aria-modal="true" aria-label={t('coveragePanel')} tabIndex={-1} ref={ref} onClick={(e) => e.stopPropagation()} data-testid="coverage-panel">
-        <button className="sheet-close" onClick={onClose}>{t('close')}</button>
-        <h2>{t('coveragePanel')}</h2>
+    <div className="modal" role="dialog" aria-modal="true" aria-label={t('coveragePanel')} tabIndex={-1} ref={ref} onClick={onClose} data-testid="coverage-panel">
+      <div className="modal-body wide" onClick={(e) => e.stopPropagation()}>
+        <header><h2>{t('coveragePanel')}</h2><button className="close" onClick={onClose} aria-label={t('close')}>✕</button></header>
         <p>{t('coverageIntro')}</p>
         <div className="cov-scroll">
           <table className="cov">

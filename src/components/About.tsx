@@ -16,6 +16,8 @@ export default function About({ t, atlas, onClose }: { t: T; atlas: Atlas; onClo
           <li><strong>Colour and pattern</strong> show the strength and kind of documented knowledge: visited, reliable, indirect, mentioned, legendary, misconception.</li>
           <li><strong>Fog</strong> means <em>no surviving evidence in this dataset</em>. It does not mean ignorance. <strong>Dark cross-hatch</strong> means a source explicitly says the place was unknown.</li>
           <li><strong>Modern outlines</strong> (Natural Earth) are a reference layer. Ancient names rarely match modern borders; each place has interpretation notes.</li>
+          <li><strong>Shape reliability</strong>: dashed outlines mark approximate regions, coastline segments and schematic circles; “modern country outline” shapes only locate a place. Each place’s panel says which kind of shape it is.</li>
+          <li><strong>Verification</strong> is recorded per claim. “Passage read” means an AI assistant read the cited passage; it is not expert review. Unreviewed claims were assembled from general knowledge.</li>
           <li><strong>Reconstruction mode</strong> only shows geometry that is sourced and labelled. Nothing is invented to fill gaps.</li>
           <li><strong>Individuals</strong> are not assumed to share their community’s knowledge unless you switch on “community background”, which is tagged separately.</li>
         </ul>

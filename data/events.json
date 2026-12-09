@@ -1,0 +1,614 @@
+[
+ {
+  "id": "hdt-histories",
+  "year": -430,
+  "title": "Herodotus writes his Histories",
+  "description": "The first extended Greek account of the lands of the Persian empire and its neighbours; also a catalogue of what he admits he does not know.",
+  "approximate": true,
+  "perspectiveIds": [
+   "greek"
+  ],
+  "featureIds": [
+   "egypt",
+   "scandinavia"
+  ],
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "Books 2–4"
+   }
+  ]
+ },
+ {
+  "id": "alexander-indus",
+  "year": -326,
+  "title": "Alexander's army reaches the Indus",
+  "description": "Greek knowledge of Central Asia and north-west India expands abruptly.",
+  "perspectiveIds": [
+   "greek"
+  ],
+  "featureIds": [
+   "india",
+   "oxus-region"
+  ],
+  "citations": [
+   {
+    "sourceId": "arrian",
+    "locator": "Book 5"
+   }
+  ]
+ },
+ {
+  "id": "pytheas",
+  "year": -325,
+  "title": "Pytheas sails to Britain and 'Thule'",
+  "description": "Reports now lost, known through critics.",
+  "approximate": true,
+  "perspectiveIds": [
+   "greek"
+  ],
+  "featureIds": [
+   "britain",
+   "thule"
+  ],
+  "citations": [
+   {
+    "sourceId": "strabo",
+    "locator": "2.4.1–2"
+   }
+  ]
+ },
+ {
+  "id": "megasthenes",
+  "year": -300,
+  "title": "Megasthenes at Pataliputra",
+  "description": "The best surviving Greek description of the Ganges plain.",
+  "approximate": true,
+  "perspectiveIds": [
+   "greek"
+  ],
+  "featureIds": [
+   "india",
+   "palibothra"
+  ],
+  "citations": [
+   {
+    "sourceId": "megasthenes",
+    "locator": "Fragments"
+   }
+  ]
+ },
+ {
+  "id": "zhang-qian",
+  "year": -126,
+  "title": "Zhang Qian returns to Chang'an",
+  "description": "Han China gains its first detailed picture of Central Asia.",
+  "perspectiveIds": [
+   "han-china"
+  ],
+  "featureIds": [
+   "ferghana",
+   "oxus-region"
+  ],
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "Ch. 123"
+   }
+  ]
+ },
+ {
+  "id": "egypt-annexed",
+  "year": -30,
+  "title": "Egypt becomes a Roman province",
+  "description": "Opens the Red Sea to Roman merchants and officials.",
+  "perspectiveIds": [
+   "rome"
+  ],
+  "featureIds": [
+   "egypt"
+  ],
+  "citations": [
+   {
+    "sourceId": "res-gestae",
+    "locator": "27"
+   }
+  ]
+ },
+ {
+  "id": "caesar-britain",
+  "year": -54,
+  "title": "Caesar's second expedition to Britain",
+  "description": "Rome first sees Britain first-hand.",
+  "perspectiveIds": [
+   "rome"
+  ],
+  "featureIds": [
+   "britain"
+  ],
+  "citations": [
+   {
+    "sourceId": "caesar-bg",
+    "locator": "5.8–23"
+   }
+  ]
+ },
+ {
+  "id": "res-gestae",
+  "year": 14,
+  "title": "Augustus's Res Gestae",
+  "description": "A list of the regions Rome claims to have reached: Elbe, Napata, Arabia Felix.",
+  "perspectiveIds": [
+   "rome"
+  ],
+  "featureIds": [
+   "germania",
+   "nubia-sudan",
+   "arabia"
+  ],
+  "citations": [
+   {
+    "sourceId": "res-gestae",
+    "locator": "26"
+   }
+  ]
+ },
+ {
+  "id": "periplus",
+  "year": 60,
+  "title": "The Periplus of the Erythraean Sea",
+  "description": "A merchant's handbook for the Red Sea, East Africa and India.",
+  "approximate": true,
+  "perspectiveIds": [
+   "rome"
+  ],
+  "featureIds": [
+   "india",
+   "east-africa-coast"
+  ],
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "Passim"
+   }
+  ]
+ },
+ {
+  "id": "agricola",
+  "year": 84,
+  "title": "Agricola's fleet circumnavigates Britain",
+  "description": "Britain is shown to be an island; Thule is sighted.",
+  "perspectiveIds": [
+   "rome"
+  ],
+  "featureIds": [
+   "britain",
+   "thule"
+  ],
+  "citations": [
+   {
+    "sourceId": "tacitus-agricola",
+    "locator": "10"
+   }
+  ]
+ },
+ {
+  "id": "gan-ying",
+  "year": 97,
+  "title": "Gan Ying reaches the Western Sea",
+  "description": "Han China comes closest to the Roman Orient.",
+  "perspectiveIds": [
+   "han-china"
+  ],
+  "featureIds": [
+   "mesopotamia",
+   "levant"
+  ],
+  "citations": [
+   {
+    "sourceId": "hou-hanshu",
+    "locator": "Ch. 88"
+   }
+  ]
+ },
+ {
+  "id": "geography",
+  "year": 150,
+  "title": "Ptolemy's Geography",
+  "description": "A catalogue of coordinates for the known world, with its Indian Ocean closed by land.",
+  "approximate": true,
+  "perspectiveIds": [
+   "ptolemy",
+   "rome"
+  ],
+  "featureIds": [
+   "indian-ocean",
+   "southern-africa"
+  ],
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 1–8"
+   }
+  ]
+ },
+ {
+  "id": "embassy-166",
+  "year": 166,
+  "title": "Embassy of 'Andun' reaches the Han court",
+  "description": "The first recorded contact from the Roman Orient to China.",
+  "perspectiveIds": [
+   "han-china",
+   "rome"
+  ],
+  "featureIds": [
+   "levant"
+  ],
+  "citations": [
+   {
+    "sourceId": "hou-hanshu",
+    "locator": "Ch. 88"
+   }
+  ]
+ },
+ {
+  "id": "rome-falls",
+  "year": 476,
+  "title": "End of the Western Roman Empire",
+  "description": "Much first-hand knowledge of the Indian Ocean world fades in the Latin west.",
+  "perspectiveIds": [
+   "rome",
+   "latin-europe"
+  ]
+ },
+ {
+  "id": "khwarizmi",
+  "year": 833,
+  "title": "al-Khwarizmi's Kitab surat al-ard",
+  "description": "Ptolemy's coordinate table updated in Baghdad.",
+  "approximate": true,
+  "perspectiveIds": [
+   "abbasid"
+  ],
+  "featureIds": [
+   "nile-sources"
+  ],
+  "citations": [
+   {
+    "sourceId": "khwarizmi",
+    "locator": "Whole work"
+   }
+  ]
+ },
+ {
+  "id": "sulayman",
+  "year": 851,
+  "title": "Sulayman's account of China and India",
+  "description": "Merchants' knowledge of the sea route to Guangzhou.",
+  "perspectiveIds": [
+   "abbasid"
+  ],
+  "featureIds": [
+   "china",
+   "india"
+  ],
+  "citations": [
+   {
+    "sourceId": "sulayman",
+    "locator": "First part"
+   }
+  ]
+ },
+ {
+  "id": "fadlan",
+  "year": 922,
+  "title": "Ibn Fadlan reaches the Volga",
+  "description": "A caliphal embassy gathers eyewitness knowledge of the northern steppe.",
+  "perspectiveIds": [
+   "abbasid"
+  ],
+  "featureIds": [
+   "volga-bulgaria"
+  ],
+  "citations": [
+   {
+    "sourceId": "ibn-fadlan",
+    "locator": "Risala"
+   }
+  ]
+ },
+ {
+  "id": "erik",
+  "year": 985,
+  "title": "Erik the Red settles Greenland",
+  "description": "Norse knowledge extends west of Iceland.",
+  "approximate": true,
+  "perspectiveIds": [
+   "norse"
+  ],
+  "featureIds": [
+   "greenland"
+  ],
+  "citations": [
+   {
+    "sourceId": "sagas-vinland",
+    "locator": "Eiríks saga rauða"
+   }
+  ]
+ },
+ {
+  "id": "lanse",
+  "year": 1021,
+  "title": "Norse presence at L'Anse aux Meadows",
+  "description": "Dated by tree-ring evidence to 1021 CE.",
+  "perspectiveIds": [
+   "norse"
+  ],
+  "featureIds": [
+   "lanse-aux-meadows"
+  ],
+  "citations": [
+   {
+    "sourceId": "kuitems-2022",
+    "locator": "Dating"
+   }
+  ]
+ },
+ {
+  "id": "adam",
+  "year": 1075,
+  "title": "Adam of Bremen writes of Vinland",
+  "description": "The earliest surviving continental European mention of land west of Greenland.",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "featureIds": [
+   "northeast-north-america"
+  ],
+  "citations": [
+   {
+    "sourceId": "adam-bremen",
+    "locator": "4.38"
+   }
+  ]
+ },
+ {
+  "id": "idrisi",
+  "year": 1154,
+  "title": "al-Idrisi completes the Tabula Rogeriana",
+  "description": "A world map and book made at the Norman court in Palermo.",
+  "perspectiveIds": [
+   "al-idrisi"
+  ],
+  "featureIds": [
+   "west-africa-sudan"
+  ],
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Whole work"
+   }
+  ]
+ },
+ {
+  "id": "polo",
+  "year": 1271,
+  "title": "Marco Polo leaves Venice",
+  "description": "The book about his travels will shape ideas about Asia in Europe for two centuries.",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "featureIds": [
+   "china",
+   "japan"
+  ],
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Introduction"
+   }
+  ]
+ },
+ {
+  "id": "ptolemy-latin",
+  "year": 1406,
+  "title": "Ptolemy's Geography translated into Latin",
+  "description": "Reintroduces a closed Indian Ocean and a coordinate-based map to Latin Europe.",
+  "approximate": true,
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "featureIds": [
+   "indian-ocean"
+  ],
+  "citations": [
+   {
+    "sourceId": "jacopo-angeli",
+    "locator": "Translation"
+   }
+  ]
+ },
+ {
+  "id": "fra-mauro",
+  "year": 1459,
+  "title": "Fra Mauro's world map",
+  "description": "Shows the Indian Ocean open to the south and records a ship passing the Cape.",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "featureIds": [
+   "indian-ocean"
+  ],
+  "citations": [
+   {
+    "sourceId": "fra-mauro",
+    "locator": "Map legends"
+   }
+  ]
+ },
+ {
+  "id": "dias",
+  "year": 1488,
+  "title": "Dias rounds the Cape",
+  "description": "The closed Indian Ocean of Ptolemy is disproved.",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "featureIds": [
+   "southern-africa",
+   "indian-ocean"
+  ],
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Barros"
+   }
+  ]
+ },
+ {
+  "id": "columbus-1492",
+  "year": 1492,
+  "title": "Columbus reaches the Bahamas",
+  "description": "12 October 1492.",
+  "perspectiveIds": [
+   "columbus",
+   "latin-europe"
+  ],
+  "featureIds": [
+   "bahamas"
+  ],
+  "citations": [
+   {
+    "sourceId": "columbus-diario",
+    "locator": "12 Oct 1492"
+   }
+  ]
+ },
+ {
+  "id": "cuba-oath",
+  "year": 1494,
+  "title": "Columbus's Cuba oath",
+  "description": "Crews sworn to the claim that Cuba is mainland Asia.",
+  "perspectiveIds": [
+   "columbus"
+  ],
+  "featureIds": [
+   "cuba"
+  ],
+  "citations": [
+   {
+    "sourceId": "columbus-cuba-oath",
+    "locator": "12 June 1494"
+   }
+  ]
+ },
+ {
+  "id": "da-gama",
+  "year": 1498,
+  "title": "Vasco da Gama reaches Calicut",
+  "description": "A sea route from Europe to India.",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "featureIds": [
+   "india",
+   "calicut"
+  ],
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Roteiro"
+   }
+  ]
+ },
+ {
+  "id": "paria",
+  "year": 1498,
+  "title": "Columbus on the coast of Paria",
+  "description": "Believes he has seen the Earthly Paradise.",
+  "perspectiveIds": [
+   "columbus"
+  ],
+  "featureIds": [
+   "venezuela-paria"
+  ],
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Third voyage letter"
+   }
+  ]
+ },
+ {
+  "id": "cabral",
+  "year": 1500,
+  "title": "Cabral reaches Brazil",
+  "description": "",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "featureIds": [
+   "brazil"
+  ],
+  "citations": [
+   {
+    "sourceId": "caminha",
+    "locator": "Letter"
+   }
+  ]
+ },
+ {
+  "id": "veragua",
+  "year": 1503,
+  "title": "Columbus writes from Jamaica",
+  "description": "Believes Veragua is ten days from the Ganges.",
+  "perspectiveIds": [
+   "columbus"
+  ],
+  "featureIds": [
+   "central-america-coast"
+  ],
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Lettera rarissima"
+   }
+  ]
+ },
+ {
+  "id": "waldseemuller",
+  "year": 1507,
+  "title": "Waldseemüller names 'America'",
+  "description": "A map showing a New World separate from Asia.",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "featureIds": [
+   "brazil"
+  ],
+  "citations": [
+   {
+    "sourceId": "waldseemuller",
+    "locator": "The map"
+   }
+  ]
+ },
+ {
+  "id": "tenochtitlan",
+  "year": 1519,
+  "title": "Cortés enters Tenochtitlan",
+  "description": "",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "featureIds": [
+   "mexico"
+  ],
+  "citations": [
+   {
+    "sourceId": "cortes",
+    "locator": "Second letter"
+   }
+  ]
+ }
+]

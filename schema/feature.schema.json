@@ -1,0 +1,122 @@
+{
+ "$id": "feature",
+ "title": "GeographicFeature",
+ "type": "object",
+ "required": [
+  "id",
+  "modernName",
+  "kind",
+  "geometry"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "modernName": {
+   "type": "string"
+  },
+  "kind": {
+   "enum": [
+    "region",
+    "settlement",
+    "island",
+    "sea",
+    "mythical"
+   ]
+  },
+  "pleiadesId": {
+   "type": "string"
+  },
+  "geometryNotes": {
+   "type": "string"
+  },
+  "geometry": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "iso"
+     ],
+     "properties": {
+      "type": {
+       "const": "countries"
+      },
+      "iso": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "center",
+      "radiusKm"
+     ],
+     "properties": {
+      "type": {
+       "const": "circle"
+      },
+      "center": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number"
+       }
+      },
+      "radiusKm": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "clipToLand": {
+       "type": "boolean"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "coordinates",
+      "source"
+     ],
+     "properties": {
+      "type": {
+       "const": "point"
+      },
+      "coordinates": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number"
+       }
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type"
+     ],
+     "properties": {
+      "type": {
+       "const": "unlocated"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

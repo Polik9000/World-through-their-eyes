@@ -1,0 +1,31 @@
+{
+  "name": "world-through-their-eyes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interactive atlas of what people at different times and places believed the world looked like.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run data:build && vite",
+    "build": "npm run data:build && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "data:validate": "node scripts/validate.mjs",
+    "data:build": "node scripts/build-data.mjs",
+    "test": "npm run data:build && vitest run",
+    "e2e": "node tests/e2e/run.mjs"
+  },
+  "dependencies": {
+    "maplibre-gl": "^5.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "ajv": "^8.17.1",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.8"
+  }
+}

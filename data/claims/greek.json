@@ -1,0 +1,606 @@
+[
+ {
+  "id": "greek-greece-visited--420",
+  "perspectiveId": "greek",
+  "featureId": "greece",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -420,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thuc",
+    "locator": "Book 1, 'Archaeology' (1.2–19)"
+   }
+  ],
+  "description": "The Greek homeland and its islands: direct, continuous experience.",
+  "historicalName": "Hellas",
+  "earliestPossibleYear": -800
+ },
+ {
+  "id": "greek-egypt-visited--440",
+  "perspectiveId": "greek",
+  "featureId": "egypt",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -440,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "Book 2 (esp. 2.178–179, the trading post at Naucratis)"
+   }
+  ],
+  "description": "Greek merchants and mercenaries lived in Egypt (Naucratis from the 7th century BCE). Herodotus describes the Delta, Memphis and Thebes and reports travelling up the Nile as far as Elephantine.",
+  "historicalName": "Aigyptos",
+  "howKnown": "Merchants, mercenaries, the trading post of Naucratis, and personal travel",
+  "earliestPossibleYear": -650
+ },
+ {
+  "id": "greek-anatolia-visited--440",
+  "perspectiveId": "greek",
+  "featureId": "anatolia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -440,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "Book 1 (1.142–148, the twelve Ionian cities)"
+   }
+  ],
+  "description": "The Aegean coast of Anatolia was part of the Greek world.",
+  "historicalName": "Ionia / Asia",
+  "earliestPossibleYear": -800,
+  "coverage": "coastal"
+ },
+ {
+  "id": "greek-italy-visited--420",
+  "perspectiveId": "greek",
+  "featureId": "italy",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -420,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thuc",
+    "locator": "Book 6 (6.2–5, Greek colonies in Sicily)"
+   }
+  ],
+  "description": "Greek colonies along the coasts of southern Italy and Sicily from the 8th century BCE.",
+  "historicalName": "Sikelia, Italia (Megale Hellas)",
+  "earliestPossibleYear": -750,
+  "coverage": "coastal"
+ },
+ {
+  "id": "greek-gaul-visited--420",
+  "perspectiveId": "greek",
+  "featureId": "gaul",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -420,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "thuc",
+    "locator": "Book 1 (1.13, foundation of Massalia by Phocaeans)"
+   }
+  ],
+  "description": "Only the Mediterranean coast around the Greek colony of Massalia is attested at first hand; the interior is known as Celtic land (Keltike) by report.",
+  "historicalName": "Gallia / Keltike",
+  "earliestPossibleYear": -600,
+  "coverage": "coastal"
+ },
+ {
+  "id": "greek-iberia-visited--440",
+  "perspectiveId": "greek",
+  "featureId": "iberia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -440,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "1.163 (Phocaean voyages to Tartessos)"
+   }
+  ],
+  "description": "Phocaean sailors reached the far south-west Iberian coast and traded with the king of Tartessos.",
+  "historicalName": "Tartessos / Iberia",
+  "earliestPossibleYear": -600,
+  "coverage": "coastal"
+ },
+ {
+  "id": "greek-libya-visited--440",
+  "perspectiveId": "greek",
+  "featureId": "libya",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -440,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "4.150–158 (foundation of Cyrene)"
+   }
+  ],
+  "description": "Cyrene (founded c. 631 BCE) gave the Greeks a permanent base on the African coast.",
+  "historicalName": "Libye / Kyrene",
+  "earliestPossibleYear": -631,
+  "coverage": "coastal"
+ },
+ {
+  "id": "greek-black-sea-steppe-reliable--440",
+  "perspectiveId": "greek",
+  "featureId": "black-sea-steppe",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -440,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "Book 4 (esp. 4.17–20, Olbia and the Scythians)"
+   }
+  ],
+  "description": "Greek colonies on the northern Black Sea coast supplied detailed information on the Scythian steppe, far inland.",
+  "historicalName": "Skythia",
+  "earliestPossibleYear": -650,
+  "coverage": "partial"
+ },
+ {
+  "id": "greek-levant-visited--440",
+  "perspectiveId": "greek",
+  "featureId": "levant",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -440,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "2.44 (Herodotus's voyage to Tyre)"
+   }
+  ],
+  "description": "Herodotus says he sailed to Tyre to inspect the temple of Heracles; the Phoenician coast was well known to Greek traders.",
+  "historicalName": "Phoinike / Syrie",
+  "earliestPossibleYear": -800,
+  "coverage": "coastal"
+ },
+ {
+  "id": "greek-persia-reliable--440",
+  "perspectiveId": "greek",
+  "featureId": "persia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -440,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "Books 1–7; 5.52–54 (the Royal Road from Sardis to Susa)"
+   }
+  ],
+  "description": "Herodotus gives a detailed account of the Persian empire, its satrapies and the Royal Road, from Greek informants in the empire.",
+  "historicalName": "Persis / Persia",
+  "earliestPossibleYear": -540
+ },
+ {
+  "id": "greek-mesopotamia-reliable-hdt",
+  "perspectiveId": "greek",
+  "featureId": "mesopotamia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -440,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "1.178–200 (Babylon)"
+   }
+  ],
+  "description": "Herodotus describes Babylon at length; whether he saw it himself is doubted.",
+  "historicalName": "Assyria / Babylonia",
+  "earliestPossibleYear": -540,
+  "coverage": "partial"
+ },
+ {
+  "id": "greek-mesopotamia-visited--331",
+  "perspectiveId": "greek",
+  "featureId": "mesopotamia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -331,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "arrian",
+    "locator": "Book 3 (3.16, the entry into Babylon)"
+   }
+  ],
+  "description": "Alexander's army marched through the heart of Mesopotamia after Gaugamela and occupied Babylon.",
+  "historicalName": "Assyria / Babylonia",
+  "howKnown": "Alexander's campaign",
+  "earliestPossibleYear": -331,
+  "transmissionId": "alexander-campaign"
+ },
+ {
+  "id": "greek-babylon-visited--331",
+  "perspectiveId": "greek",
+  "featureId": "babylon",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -331,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "arrian",
+    "locator": "Book 3 (3.16, the entry into Babylon)"
+   }
+  ],
+  "description": "Alexander's army marched through the heart of Mesopotamia after Gaugamela and occupied Babylon.",
+  "historicalName": "Babylon",
+  "howKnown": "Alexander's campaign",
+  "earliestPossibleYear": -331,
+  "transmissionId": "alexander-campaign"
+ },
+ {
+  "id": "greek-oxus-region-visited--329",
+  "perspectiveId": "greek",
+  "featureId": "oxus-region",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -329,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "arrian",
+    "locator": "Books 3–4 (Bactria and Sogdiana campaigns)"
+   }
+  ],
+  "description": "Alexander campaigned in Bactria and Sogdiana (329–327 BCE) and founded cities there.",
+  "historicalName": "Baktria / Sogdiane",
+  "howKnown": "Alexander's campaign",
+  "earliestPossibleYear": -329,
+  "coverage": "partial",
+  "transmissionId": "alexander-campaign"
+ },
+ {
+  "id": "greek-bactra-visited--329",
+  "perspectiveId": "greek",
+  "featureId": "bactra",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -329,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "arrian",
+    "locator": "Books 3–4 (Bactria and Sogdiana campaigns)"
+   }
+  ],
+  "description": "Alexander campaigned in Bactria and Sogdiana (329–327 BCE) and founded cities there.",
+  "historicalName": "Baktra",
+  "howKnown": "Alexander's campaign",
+  "earliestPossibleYear": -329,
+  "coverage": "partial",
+  "transmissionId": "alexander-campaign"
+ },
+ {
+  "id": "greek-india-mentioned-hdt",
+  "perspectiveId": "greek",
+  "featureId": "india",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -440,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "3.98–106 (Indians; 3.102, gold-digging ants)"
+   }
+  ],
+  "description": "India is the easternmost inhabited land, beyond which lies sandy desert; the gold-digging ants of 3.102 show how little was reliably known.",
+  "historicalName": "India",
+  "howKnown": "Reports from Persian-empire informants",
+  "earliestPossibleYear": -500
+ },
+ {
+  "id": "greek-india-visited-arrian",
+  "perspectiveId": "greek",
+  "featureId": "india",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -326,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "arrian",
+    "locator": "Book 5 (Hydaspes, Taxila)"
+   }
+  ],
+  "description": "Alexander reached the Indus and the Punjab rivers. The Greeks now knew the north-west of the subcontinent first-hand.",
+  "historicalName": "India",
+  "howKnown": "Alexander's campaign",
+  "earliestPossibleYear": -326,
+  "coverage": "partial",
+  "supersedes": [
+   "greek-india-mentioned-hdt"
+  ],
+  "transmissionId": "alexander-campaign"
+ },
+ {
+  "id": "greek-india-reliable--300",
+  "perspectiveId": "greek",
+  "featureId": "india",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -300,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "megasthenes",
+    "locator": "Fragments, as preserved in Strabo 15.1 and Arrian, Indica"
+   },
+   {
+    "sourceId": "strabo",
+    "locator": "15.1 (India, citing Megasthenes)"
+   }
+  ],
+  "description": "Megasthenes, Seleucid envoy to the Mauryan court, described Palibothra (Pataliputra), the Ganges and Indian society; this is fragmentary and filtered through later authors.",
+  "historicalName": "India (Gangetic plain)",
+  "howKnown": "Embassy of Megasthenes",
+  "earliestPossibleYear": -303,
+  "coverage": "partial"
+ },
+ {
+  "id": "greek-palibothra-reliable--300",
+  "perspectiveId": "greek",
+  "featureId": "palibothra",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -300,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "megasthenes",
+    "locator": "Fragments, as preserved in Strabo 15.1"
+   }
+  ],
+  "description": "Capital of the Mauryan kingdom, as reported by Megasthenes.",
+  "historicalName": "Palibothra",
+  "earliestPossibleYear": -303
+ },
+ {
+  "id": "greek-sri-lanka-indirect_report--325",
+  "perspectiveId": "greek",
+  "featureId": "sri-lanka",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -325,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "strabo",
+    "locator": "15.1.14–15 (Taprobane, citing Onesicritus and Eratosthenes)"
+   }
+  ],
+  "description": "Alexander's companions reported a large island south of India. The sources disagree about its size (Onesicritus gives a very large figure).",
+  "historicalName": "Taprobane",
+  "howKnown": "Reports from Alexander's naval officers",
+  "earliestPossibleYear": -325
+ },
+ {
+  "id": "greek-nubia-sudan-indirect_report--440",
+  "perspectiveId": "greek",
+  "featureId": "nubia-sudan",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -440,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "2.29–30 (beyond Elephantine; the city of Meroë)"
+   }
+  ],
+  "description": "Herodotus travelled to Elephantine (Aswan) and reports on the upper Nile and the Ethiopians from informants.",
+  "historicalName": "Aithiopia",
+  "earliestPossibleYear": -500,
+  "coverage": "partial"
+ },
+ {
+  "id": "greek-meroe-indirect_report--440",
+  "perspectiveId": "greek",
+  "featureId": "meroe",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -440,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "2.29"
+   }
+  ],
+  "description": "Named as the capital of the Ethiopians.",
+  "historicalName": "Meroe",
+  "earliestPossibleYear": -500
+ },
+ {
+  "id": "greek-sahara-interior-indirect_report--440",
+  "perspectiveId": "greek",
+  "featureId": "sahara-interior",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -440,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "2.32 (Nasamonian expedition); 4.181–185 (oasis chain)"
+   }
+  ],
+  "description": "A string of oases and peoples is described across the desert (Ammonians, Garamantes). Herodotus relays a story of young Nasamonians who crossed the desert to a great river.",
+  "historicalName": "Libye (interior)",
+  "earliestPossibleYear": -500,
+  "coverage": "partial"
+ },
+ {
+  "id": "greek-southern-africa-indirect_report--440",
+  "perspectiveId": "greek",
+  "featureId": "southern-africa",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -440,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "4.42 (Phoenician circumnavigation under Necho II)"
+   }
+  ],
+  "description": "Herodotus reports that Phoenicians sailed round Africa under pharaoh Necho (c. 600 BCE) but doubts a detail (the sun on their right). Whether it happened is debated.",
+  "historicalName": "Libye (surrounded by sea)",
+  "howKnown": "Egyptian/Phoenician report",
+  "earliestPossibleYear": -600,
+  "coverage": "partial",
+  "interpretationNotes": "Used here only as a documented report; the voyage itself is not accepted as fact."
+ },
+ {
+  "id": "greek-arabia-mentioned--440",
+  "perspectiveId": "greek",
+  "featureId": "arabia",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -440,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "3.107–113 (frankincense, cassia, winged serpents)"
+   }
+  ],
+  "description": "Known as the source of incense; its interior is described with fabulous details.",
+  "historicalName": "Arabia",
+  "earliestPossibleYear": -500,
+  "coverage": "coastal"
+ },
+ {
+  "id": "greek-atlantic-ocean-misconception--440",
+  "perspectiveId": "greek",
+  "featureId": "atlantic-ocean",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": -440,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "4.36 (mockery of maps with a circular, encircling Ocean); 2.21–23"
+   },
+   {
+    "sourceId": "dilke-1985",
+    "locator": "Chapters on early Greek maps"
+   }
+  ],
+  "description": "Archaic Greek world-maps drew the land encircled by a river Ocean. Herodotus ridicules this, noting that nobody had seen it.",
+  "historicalName": "Okeanos",
+  "interpretationNotes": "Classified as a misconception because the source itself calls it unsupported, not merely in hindsight."
+ },
+ {
+  "id": "greek-scandinavia-documented_unknown--430",
+  "perspectiveId": "greek",
+  "featureId": "scandinavia",
+  "knowledgeType": "documented_unknown",
+  "firstDocumentedYear": -430,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "3.115 (no reliable information on Europe's western edge); 4.45 (nobody knows whether Europe is surrounded by water)"
+   },
+   {
+    "sourceId": "romm-1992",
+    "locator": "Chapters on Herodotus and the edges of the world"
+   }
+  ],
+  "description": "Herodotus explicitly states that he has no reliable information about the far north and west of Europe.",
+  "howKnown": "Explicit statement of ignorance",
+  "interpretationNotes": "This is evidence of known ignorance, not a lack of evidence."
+ },
+ {
+  "id": "greek-britain-mentioned-tin",
+  "perspectiveId": "greek",
+  "featureId": "britain",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -430,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "3.115 (the Tin Islands, Kassiterides)"
+   }
+  ],
+  "description": "The 'Tin Islands' are named, but Herodotus says he knows nothing about them. Their relation to Britain is uncertain.",
+  "historicalName": "Kassiterides (Tin Islands)",
+  "howKnown": "Tin trade, via intermediaries",
+  "interpretationNotes": "Identification with Britain, Brittany or Iberia is debated. Kept as 'mentioned' only."
+ },
+ {
+  "id": "greek-britain-indirect_report--325",
+  "perspectiveId": "greek",
+  "featureId": "britain",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -325,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "strabo",
+    "locator": "2.4.1–2 (Polybius on Pytheas)"
+   },
+   {
+    "sourceId": "cunliffe-2001",
+    "locator": "Chapters on Pytheas's Britain"
+   }
+  ],
+  "description": "The Massaliote navigator Pytheas reported a circumnavigation of Britain and measurements of its size. Later critics (Polybius, Strabo) doubted him; the original account is lost.",
+  "historicalName": "Pretannike / Albion",
+  "howKnown": "Pytheas of Massalia (voyage c. 325 BCE)",
+  "earliestPossibleYear": -330,
+  "latestPossibleYear": -320,
+  "supersedes": [
+   "greek-britain-mentioned-tin"
+  ],
+  "transmissionId": "pytheas-voyage"
+ },
+ {
+  "id": "greek-thule-mentioned--325",
+  "perspectiveId": "greek",
+  "featureId": "thule",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -325,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "strabo",
+    "locator": "2.4.1–2; 1.4.2–5 (Polybius and Strabo on Thule)"
+   },
+   {
+    "sourceId": "cunliffe-2001",
+    "locator": "Chapters on Thule"
+   }
+  ],
+  "description": "Pytheas claimed to have reached a land six days north of Britain; ancient critics rejected this and modern scholars disagree about where, or whether.",
+  "historicalName": "Thule",
+  "howKnown": "Pytheas of Massalia (via later quotations)",
+  "earliestPossibleYear": -330,
+  "transmissionId": "pytheas-voyage"
+ }
+]

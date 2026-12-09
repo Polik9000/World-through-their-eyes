@@ -1,0 +1,146 @@
+{
+ "$id": "transmission",
+ "title": "KnowledgeTransmission",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "type",
+  "perspectiveIds",
+  "startYear",
+  "endYear",
+  "timingUncertaintyYears",
+  "directionCertainty",
+  "routeCertainty",
+  "path",
+  "description",
+  "citations"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "name": {
+   "type": "string"
+  },
+  "type": {
+   "enum": [
+    "trade_route",
+    "expedition",
+    "migration",
+    "military_campaign",
+    "diplomatic_mission",
+    "publication",
+    "cultural_exchange"
+   ]
+  },
+  "perspectiveIds": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  },
+  "startYear": {
+   "type": "integer",
+   "not": {
+    "const": 0
+   },
+   "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+  },
+  "endYear": {
+   "type": "integer",
+   "not": {
+    "const": 0
+   },
+   "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+  },
+  "timingUncertaintyYears": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "directionCertainty": {
+   "enum": [
+    "documented",
+    "uncertain",
+    "bidirectional"
+   ]
+  },
+  "routeCertainty": {
+   "enum": [
+    "waypoints_documented",
+    "legs_schematic",
+    "schematic",
+    "endpoints_only",
+    "conceptual_link",
+    "disputed"
+   ]
+  },
+  "path": {
+   "type": "array",
+   "minItems": 2,
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "coordinates",
+     "documented"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "coordinates": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": "number"
+      }
+     },
+     "documented": {
+      "type": "boolean"
+     },
+     "featureId": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "description": {
+   "type": "string"
+  },
+  "effect": {
+   "type": "string"
+  },
+  "citations": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "sourceId",
+     "locator"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "sourceId": {
+      "type": "string"
+     },
+     "locator": {
+      "type": "string",
+      "minLength": 2
+     },
+     "quote": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

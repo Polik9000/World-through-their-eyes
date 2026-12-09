@@ -1,0 +1,104 @@
+{
+ "$id": "map",
+ "title": "HistoricalMap",
+ "type": "object",
+ "required": [
+  "id",
+  "title",
+  "author",
+  "dateLabel",
+  "civilization",
+  "perspectiveIds",
+  "coverage",
+  "orientationProjection",
+  "historicalContext",
+  "limitations",
+  "image",
+  "kind",
+  "overlayPolicy"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "title": {
+   "type": "string"
+  },
+  "author": {
+   "type": "string"
+  },
+  "dateLabel": {
+   "type": "string"
+  },
+  "year": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "civilization": {
+   "type": "string"
+  },
+  "perspectiveIds": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "coverage": {
+   "type": "string"
+  },
+  "orientationProjection": {
+   "type": "string"
+  },
+  "historicalContext": {
+   "type": "string"
+  },
+  "limitations": {
+   "type": "string"
+  },
+  "kind": {
+   "enum": [
+    "contemporary_map",
+    "modern_reconstruction"
+   ]
+  },
+  "overlayPolicy": {
+   "enum": [
+    "none",
+    "georeferenced_overlay_allowed"
+   ]
+  },
+  "overlayNote": {
+   "type": "string"
+  },
+  "image": {
+   "type": "object",
+   "required": [
+    "provider",
+    "file",
+    "license",
+    "filePage"
+   ],
+   "properties": {
+    "provider": {
+     "type": "string"
+    },
+    "file": {
+     "type": "string"
+    },
+    "license": {
+     "type": "string"
+    },
+    "licenseCheck": {
+     "type": "string"
+    },
+    "filePage": {
+     "type": "string",
+     "pattern": "^https://"
+    }
+   }
+  }
+ }
+}

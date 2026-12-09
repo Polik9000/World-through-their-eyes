@@ -1,0 +1,725 @@
+[
+ {
+  "id": "ptolemy-alexandria-visited-127",
+  "perspectiveId": "ptolemy",
+  "featureId": "alexandria",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 127,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "almagest",
+    "locator": "Observations dated 127–141 CE"
+   }
+  ],
+  "description": "Ptolemy made his astronomical observations at Alexandria; there is no evidence that he travelled widely.",
+  "historicalName": "Alexandreia",
+  "howKnown": "Residence in Alexandria",
+  "earliestPossibleYear": 127,
+  "coverage": "partial"
+ },
+ {
+  "id": "ptolemy-egypt-visited-127",
+  "perspectiveId": "ptolemy",
+  "featureId": "egypt",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 127,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "almagest",
+    "locator": "Observations dated 127–141 CE"
+   }
+  ],
+  "description": "Ptolemy made his astronomical observations at Alexandria; there is no evidence that he travelled widely.",
+  "historicalName": "Aigyptos",
+  "howKnown": "Residence in Alexandria",
+  "earliestPossibleYear": 127,
+  "coverage": "partial"
+ },
+ {
+  "id": "ptolemy-italy-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "italy",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Italia",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-greece-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "greece",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Hellas",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-anatolia-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "anatolia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Asia (Mikra)",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-levant-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "levant",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Syria / Phoinike",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-iberia-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "iberia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Hispania",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-gaul-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "gaul",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Gallia",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-germania-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "germania",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Germania Magna",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-black-sea-steppe-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "black-sea-steppe",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Skythia / Sarmatia",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-persia-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "persia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Persis",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-mesopotamia-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "mesopotamia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Mesopotamia",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-arabia-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "arabia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Arabia",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-maghreb-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "maghreb",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Mauretania",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-libya-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "libya",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "Books 2–7 (regional coordinate tables)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Chapters on Ptolemy's sources"
+   }
+  ],
+  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "historicalName": "Libye / Kyrene",
+  "howKnown": "Compilation from earlier writers",
+  "earliestPossibleYear": 127,
+  "coverage": "partial",
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+ },
+ {
+  "id": "ptolemy-britain-misconception-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "britain",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "2.2–3 (Albion and Ierne)"
+   }
+  ],
+  "description": "Ptolemy's Britain is a recognisable island, but Scotland is rotated to point east, a well-known distortion.",
+  "historicalName": "Albion",
+  "earliestPossibleYear": 127,
+  "coverage": "full"
+ },
+ {
+  "id": "ptolemy-ireland-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "ireland",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "2.2 (Iouernia)"
+   }
+  ],
+  "description": "Coordinates for the coast and peoples of Ireland.",
+  "historicalName": "Iouernia",
+  "earliestPossibleYear": 127
+ },
+ {
+  "id": "ptolemy-thule-mentioned-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "thule",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "1.7 (the parallel of Thule)"
+   }
+  ],
+  "description": "Thule's parallel (63°N) defines the northern limit of the habitable world in Ptolemy.",
+  "historicalName": "Thule",
+  "earliestPossibleYear": 127,
+  "interpretationNotes": "Ptolemy's 63°N is a theoretical limit, not a measured place."
+ },
+ {
+  "id": "ptolemy-scandinavia-misconception-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "scandinavia",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "2.11 (Scandia and the Cimbrian peninsula)"
+   }
+  ],
+  "description": "Scandinavia appears as islands off the north coast of Germany.",
+  "historicalName": "Skandia",
+  "earliestPossibleYear": 127
+ },
+ {
+  "id": "ptolemy-india-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "india",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "7.1–7.2 (India within and beyond the Ganges)"
+   }
+  ],
+  "description": "Detailed catalogue, but with a distorted shape.",
+  "historicalName": "India intra et extra Gangem",
+  "earliestPossibleYear": 127,
+  "coverage": "partial"
+ },
+ {
+  "id": "ptolemy-sri-lanka-misconception-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "sri-lanka",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "7.4 (Taprobane)"
+   }
+  ],
+  "description": "The island is drawn many times larger than it is, extending south of the equator.",
+  "historicalName": "Taprobane",
+  "earliestPossibleYear": 127,
+  "interpretationNotes": "Overstated size is documented; the exact dimensions in the table require review."
+ },
+ {
+  "id": "ptolemy-golden-chersonese-indirect_report-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "golden-chersonese",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "7.2 (Aurea Chersonesus)"
+   }
+  ],
+  "description": "The Golden Peninsula east of India.",
+  "historicalName": "Aurea Chersonesus",
+  "earliestPossibleYear": 127,
+  "interpretationNotes": "Identification with the Malay peninsula is conventional but debated."
+ },
+ {
+  "id": "ptolemy-china-indirect_report-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "china",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "1.11–12 (Marinus's report of Maës Titianus's traders and the Stone Tower); 6.16 (Serica); 7.3 (Sinae)"
+   }
+  ],
+  "description": "The route to Sera, the capital of Serica, is based on agents of a Macedonian trader (Maës Titianus) known only through Marinus.",
+  "historicalName": "Sinai / Serike",
+  "howKnown": "Merchants' reports via Marinus of Tyre",
+  "earliestPossibleYear": 100,
+  "coverage": "partial"
+ },
+ {
+  "id": "ptolemy-tarim-basin-indirect_report-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "tarim-basin",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "1.11–12 (Marinus's report of Maës Titianus's traders and the Stone Tower); 6.16 (Serica); 7.3 (Sinae)"
+   }
+  ],
+  "description": "The route to Sera, the capital of Serica, is based on agents of a Macedonian trader (Maës Titianus) known only through Marinus.",
+  "historicalName": "Serike",
+  "howKnown": "Merchants' reports via Marinus of Tyre",
+  "earliestPossibleYear": 100,
+  "coverage": "partial"
+ },
+ {
+  "id": "ptolemy-cattigara-mentioned-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "cattigara",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 150,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "7.3 (Kattigara)"
+   }
+  ],
+  "description": "A port on the coast of the Sinae. It is not securely identified.",
+  "historicalName": "Kattigara",
+  "earliestPossibleYear": 127,
+  "interpretationNotes": "Pleiades lists it as 'unlocated'."
+ },
+ {
+  "id": "ptolemy-oxus-region-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "oxus-region",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "6.11–12 (Bactria, Sogdiana)"
+   }
+  ],
+  "description": "Catalogue of cities and peoples.",
+  "historicalName": "Baktriane / Sogdiane",
+  "earliestPossibleYear": 127,
+  "coverage": "partial"
+ },
+ {
+  "id": "ptolemy-indian-ocean-misconception-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "indian-ocean",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "7.5; 1.17 (the Indian Ocean enclosed by land)"
+   }
+  ],
+  "description": "Ptolemy closes the Indian Ocean with a southern land linking Africa and south-east Asia.",
+  "historicalName": "Indikon pelagos",
+  "earliestPossibleYear": 127,
+  "interpretationNotes": "This belief shaped European cartography until the 1480s."
+ },
+ {
+  "id": "ptolemy-southern-africa-documented_unknown-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "southern-africa",
+  "knowledgeType": "documented_unknown",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "7.5; 4.9 (unknown land)"
+   }
+  ],
+  "description": "Ptolemy marks the land beyond his southern limit (roughly 16°S) as unknown. This is explicit, not an absence of evidence.",
+  "historicalName": "Agnostos ge (terra incognita)",
+  "earliestPossibleYear": 127
+ },
+ {
+  "id": "ptolemy-central-africa-interior-documented_unknown-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "central-africa-interior",
+  "knowledgeType": "documented_unknown",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "7.5; 4.9 (unknown land)"
+   }
+  ],
+  "description": "Ptolemy marks the land beyond his southern limit (roughly 16°S) as unknown. This is explicit, not an absence of evidence.",
+  "historicalName": "Agnostos ge (terra incognita)",
+  "earliestPossibleYear": 127
+ },
+ {
+  "id": "ptolemy-sahara-interior-indirect_report-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "sahara-interior",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "1.8 (Julius Maternus and Agisymba)"
+   }
+  ],
+  "description": "Roman travellers (Septimius Flaccus and Julius Maternus) reached a rhinoceros country called Agisymba, far south of the Garamantes.",
+  "historicalName": "Agisymba",
+  "earliestPossibleYear": 100,
+  "coverage": "partial"
+ },
+ {
+  "id": "ptolemy-nile-sources-mentioned-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "nile-sources",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "4.8 (the Mountains of the Moon and the lakes of the Nile)"
+   }
+  ],
+  "description": "The Nile arises from two lakes fed by snow from the Mountains of the Moon.",
+  "historicalName": "Selenes oros",
+  "earliestPossibleYear": 127,
+  "interpretationNotes": "Identification (Ruwenzori) debated; may rest on real reports."
+ },
+ {
+  "id": "ptolemy-east-africa-coast-indirect_report-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "east-africa-coast",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "1.9; 4.8 (Rhapta and Azania)"
+   }
+  ],
+  "description": "Based on traders' itineraries.",
+  "historicalName": "Azania",
+  "earliestPossibleYear": 100,
+  "coverage": "coastal"
+ },
+ {
+  "id": "ptolemy-rhapta-indirect_report-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "rhapta",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "1.9; 4.8 (Rhapta and Azania)"
+   }
+  ],
+  "description": "Based on traders' itineraries.",
+  "historicalName": "Rhapta",
+  "earliestPossibleYear": 100,
+  "coverage": "coastal"
+ },
+ {
+  "id": "ptolemy-canary-islands-reliable-150",
+  "perspectiveId": "ptolemy",
+  "featureId": "canary-islands",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ptolemy-geo",
+    "locator": "1.12; 4.6 (the Fortunate Islands and the prime meridian)"
+   }
+  ],
+  "description": "Ptolemy's prime meridian runs through the westernmost of the Fortunate Islands.",
+  "historicalName": "Makaron nesoi",
+  "earliestPossibleYear": 127
+ }
+]

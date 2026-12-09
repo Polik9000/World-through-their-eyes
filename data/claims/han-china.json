@@ -1,0 +1,366 @@
+[
+ {
+  "id": "han-china-china-visited-80",
+  "perspectiveId": "han-china",
+  "featureId": "china",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 80,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hanshu",
+    "locator": "Ch. 28 (geographical treatise, Dili zhi)"
+   },
+   {
+    "sourceId": "hoc2-2",
+    "locator": "Chapter on Han-era maps (e.g. the Mawangdui finds)"
+   }
+  ],
+  "description": "The Han empire's own territory, organised in commanderies. Only part of modern China was under Han administration; Tibet, Xinjiang's far west and the north-east were not.",
+  "historicalName": "Han (commanderies and kingdoms)",
+  "earliestPossibleYear": -202,
+  "coverage": "partial",
+  "interpretationNotes": "The modern outline of China is a coarse reference shape; Han control did not extend over all of it."
+ },
+ {
+  "id": "han-china-mongolia-reliable--100",
+  "perspectiveId": "han-china",
+  "featureId": "mongolia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -100,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "Ch. 110 (Xiongnu liezhuan)"
+   }
+  ],
+  "description": "Long wars and diplomacy with the Xiongnu confederation on the steppe.",
+  "historicalName": "Xiongnu",
+  "earliestPossibleYear": -200,
+  "coverage": "partial"
+ },
+ {
+  "id": "han-china-tarim-basin-visited--60",
+  "perspectiveId": "han-china",
+  "featureId": "tarim-basin",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -60,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hanshu",
+    "locator": "Ch. 96 (Xiyu zhuan, Western Regions)"
+   },
+   {
+    "sourceId": "hulsewe-loewe",
+    "locator": "Translation of Hanshu 96"
+   }
+  ],
+  "description": "The Protectorate of the Western Regions (est. 60 BCE) administered the oasis states of the Tarim Basin.",
+  "historicalName": "Xiyu (Western Regions)",
+  "earliestPossibleYear": -138
+ },
+ {
+  "id": "han-china-ferghana-visited--126",
+  "perspectiveId": "han-china",
+  "featureId": "ferghana",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -126,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "Ch. 123 (Dayuan liezhuan)"
+   },
+   {
+    "sourceId": "hulsewe-loewe",
+    "locator": "Introduction"
+   }
+  ],
+  "description": "Zhang Qian reached Dayuan (Ferghana) on his mission to the Yuezhi (138–126 BCE); Han armies campaigned there c. 104–102 BCE.",
+  "historicalName": "Dayuan",
+  "howKnown": "Zhang Qian's mission and later campaigns",
+  "earliestPossibleYear": -128,
+  "transmissionId": "zhang-qian-mission"
+ },
+ {
+  "id": "han-china-oxus-region-visited--126",
+  "perspectiveId": "han-china",
+  "featureId": "oxus-region",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -126,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "Ch. 123 (Daxia, Kangju)"
+   }
+  ],
+  "description": "Zhang Qian reached Daxia (Bactria) and gathered reports on Kangju (Sogdiana) and others.",
+  "historicalName": "Daxia / Kangju",
+  "howKnown": "Zhang Qian's mission",
+  "earliestPossibleYear": -128,
+  "coverage": "partial",
+  "transmissionId": "zhang-qian-mission"
+ },
+ {
+  "id": "han-china-bactra-visited--126",
+  "perspectiveId": "han-china",
+  "featureId": "bactra",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -126,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "Ch. 123 (Daxia, Kangju)"
+   }
+  ],
+  "description": "Zhang Qian reached Daxia (Bactria) and gathered reports on Kangju (Sogdiana) and others.",
+  "historicalName": "Daxia",
+  "howKnown": "Zhang Qian's mission",
+  "earliestPossibleYear": -128,
+  "coverage": "partial",
+  "transmissionId": "zhang-qian-mission"
+ },
+ {
+  "id": "han-india-indirect-zq",
+  "perspectiveId": "han-china",
+  "featureId": "india",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -126,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "Ch. 123 (Shendu)"
+   }
+  ],
+  "description": "In Bactria Zhang Qian saw goods from Sichuan said to have come via Shendu (India) and learned of the country.",
+  "historicalName": "Shendu",
+  "howKnown": "Reports in Bactria",
+  "earliestPossibleYear": -128,
+  "transmissionId": "zhang-qian-mission"
+ },
+ {
+  "id": "han-china-india-indirect_report-1",
+  "perspectiveId": "han-china",
+  "featureId": "india",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hanshu",
+    "locator": "Ch. 28B (sea route to Huangzhi)"
+   }
+  ],
+  "description": "A sea route from the south-east coast to a country called Huangzhi is described. Its identification with south India is uncertain.",
+  "historicalName": "Huangzhi",
+  "earliestPossibleYear": -100,
+  "interpretationNotes": "Identification disputed among sinologists."
+ },
+ {
+  "id": "han-persia-indirect-zq",
+  "perspectiveId": "han-china",
+  "featureId": "persia",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -126,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "Ch. 123 (Anxi)"
+   }
+  ],
+  "description": "Zhang Qian reported on Parthia (Anxi), several thousand li west of Daxia, with its walled towns and coins.",
+  "historicalName": "Anxi",
+  "earliestPossibleYear": -128,
+  "transmissionId": "zhang-qian-mission"
+ },
+ {
+  "id": "han-china-persia-visited--115",
+  "perspectiveId": "han-china",
+  "featureId": "persia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -115,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "Ch. 123 (Han envoy received at the eastern border of Anxi)"
+   }
+  ],
+  "description": "A Han embassy reached the eastern border of Parthia (c. 115 BCE).",
+  "historicalName": "Anxi",
+  "howKnown": "Diplomatic mission",
+  "earliestPossibleYear": -115,
+  "coverage": "partial",
+  "supersedes": [
+   "han-persia-indirect-zq"
+  ]
+ },
+ {
+  "id": "han-china-mesopotamia-visited-97",
+  "perspectiveId": "han-china",
+  "featureId": "mesopotamia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 97,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hou-hanshu",
+    "locator": "Ch. 88 (Gan Ying, 97 CE)"
+   },
+   {
+    "sourceId": "hill-2009",
+    "locator": "Notes on Tiaozhi"
+   }
+  ],
+  "description": "Gan Ying, sent west by Ban Chao, reached the shore of 'the Western Sea' in Tiaozhi, usually taken to be the head of the Persian Gulf (Characene), and turned back after warnings about the length of the crossing.",
+  "historicalName": "Tiaozhi",
+  "howKnown": "Gan Ying's mission",
+  "earliestPossibleYear": 97,
+  "coverage": "partial",
+  "interpretationNotes": "Identification of Tiaozhi and of the 'Western Sea' is debated.",
+  "transmissionId": "gan-ying-mission"
+ },
+ {
+  "id": "han-levant-indirect-97",
+  "perspectiveId": "han-china",
+  "featureId": "levant",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 97,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hou-hanshu",
+    "locator": "Ch. 88 (Daqin)"
+   },
+   {
+    "sourceId": "hill-2009",
+    "locator": "Notes on Daqin"
+   }
+  ],
+  "description": "A large state 'west of the sea' with many walled towns and a ruler chosen for merit. Identified chiefly with the Roman Orient (Syria and Egypt).",
+  "historicalName": "Daqin (Lijian)",
+  "howKnown": "Reports from Parthia and Tiaozhi",
+  "earliestPossibleYear": 97,
+  "interpretationNotes": "Daqin is a Chinese name for the Roman Orient, not a modern country.",
+  "transmissionId": "gan-ying-mission"
+ },
+ {
+  "id": "han-china-levant-indirect_report-166",
+  "perspectiveId": "han-china",
+  "featureId": "levant",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 166,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hou-hanshu",
+    "locator": "Ch. 88 (embassy of Andun, 166 CE)"
+   }
+  ],
+  "description": "An embassy claiming to come from the Daqin king 'Andun' (Marcus Aurelius Antoninus?) reached the Han court in 166 CE by the southern sea route.",
+  "historicalName": "Daqin",
+  "howKnown": "Embassy via Rinan",
+  "earliestPossibleYear": 166,
+  "transmissionId": "roman-embassy-166"
+ },
+ {
+  "id": "han-china-korea-visited--108",
+  "perspectiveId": "han-china",
+  "featureId": "korea",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -108,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "Ch. 115 (Chaoxian liezhuan)"
+   },
+   {
+    "sourceId": "hanshu",
+    "locator": "Ch. 28B"
+   }
+  ],
+  "description": "Wudi's conquest of Wiman Joseon (108 BCE) created four commanderies in the north of the peninsula.",
+  "historicalName": "Chaoxian / Lelang",
+  "howKnown": "Military conquest and administration",
+  "earliestPossibleYear": -108,
+  "coverage": "partial"
+ },
+ {
+  "id": "han-japan-indirect-hanshu",
+  "perspectiveId": "han-china",
+  "featureId": "japan",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 80,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hanshu",
+    "locator": "Ch. 28B (Wo, 'over a hundred states')"
+   }
+  ],
+  "description": "Wo lay in the sea beyond Lelang, divided into more than a hundred states, some sending tribute.",
+  "historicalName": "Wo",
+  "howKnown": "Contact via the Lelang commandery",
+  "earliestPossibleYear": -108
+ },
+ {
+  "id": "han-china-japan-reliable-57",
+  "perspectiveId": "han-china",
+  "featureId": "japan",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 57,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hou-hanshu",
+    "locator": "Ch. 85 (Wo; embassy of 57 CE and the gold seal)"
+   }
+  ],
+  "description": "Emperor Guangwu gave a seal to an envoy from Wo in 57 CE; a gold seal found in Japan is widely linked to this event.",
+  "historicalName": "Wo / Na",
+  "howKnown": "Embassy",
+  "earliestPossibleYear": 57
+ },
+ {
+  "id": "han-china-penglai-legendary--110",
+  "perspectiveId": "han-china",
+  "featureId": "penglai",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": -110,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "Ch. 28 (Fengshan shu: expeditions to find the isles of the immortals)"
+   }
+  ],
+  "description": "Emperor Wu sent seekers to islands of the immortals said to lie in the eastern sea. They are documented as a belief.",
+  "historicalName": "Penglai",
+  "howKnown": "Court magicians and seekers",
+  "coverage": "point"
+ }
+]

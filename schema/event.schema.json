@@ -1,0 +1,68 @@
+{
+ "$id": "event",
+ "title": "HistoricalEvent",
+ "type": "object",
+ "required": [
+  "id",
+  "year",
+  "title",
+  "description"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "year": {
+   "type": "integer",
+   "not": {
+    "const": 0
+   },
+   "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+  },
+  "approximate": {
+   "type": "boolean"
+  },
+  "title": {
+   "type": "string"
+  },
+  "description": {
+   "type": "string"
+  },
+  "perspectiveIds": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "featureIds": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "citations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "sourceId",
+     "locator"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "sourceId": {
+      "type": "string"
+     },
+     "locator": {
+      "type": "string",
+      "minLength": 2
+     },
+     "quote": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

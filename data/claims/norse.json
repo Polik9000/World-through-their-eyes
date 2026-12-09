@@ -1,0 +1,148 @@
+[
+ {
+  "id": "norse-britain-visited-793",
+  "perspectiveId": "norse",
+  "featureId": "britain",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 793,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "asc",
+    "locator": "Annal for 793 (Lindisfarne)"
+   }
+  ],
+  "description": "Norse raiding and later settlement.",
+  "historicalName": "Bretland",
+  "earliestPossibleYear": 793,
+  "coverage": "coastal"
+ },
+ {
+  "id": "norse-ireland-visited-795",
+  "perspectiveId": "norse",
+  "featureId": "ireland",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 795,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "annals-ulster",
+    "locator": "Entry for 795"
+   }
+  ],
+  "description": "Norse raids begin in 795.",
+  "historicalName": "Írland",
+  "earliestPossibleYear": 795,
+  "coverage": "coastal"
+ },
+ {
+  "id": "norse-scandinavia-visited-890",
+  "perspectiveId": "norse",
+  "featureId": "scandinavia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 890,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ohthere",
+    "locator": "Account of Ohthere"
+   }
+  ],
+  "description": "Ohthere describes a voyage along the Norwegian coast to the White Sea.",
+  "historicalName": "Norðvegr",
+  "earliestPossibleYear": 793
+ },
+ {
+  "id": "norse-iceland-visited-874",
+  "perspectiveId": "norse",
+  "featureId": "iceland",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 874,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "landnamabok",
+    "locator": "Settlement narrative"
+   }
+  ],
+  "description": "Settled from about 870.",
+  "historicalName": "Ísland",
+  "earliestPossibleYear": 870
+ },
+ {
+  "id": "norse-greenland-visited-985",
+  "perspectiveId": "norse",
+  "featureId": "greenland",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 985,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sagas-vinland",
+    "locator": "Eiríks saga rauða (Erik the Red)"
+   }
+  ],
+  "description": "Erik the Red explored and settled the south-west of Greenland.",
+  "historicalName": "Grœnland",
+  "earliestPossibleYear": 985,
+  "coverage": "partial",
+  "transmissionId": "norse-westward"
+ },
+ {
+  "id": "norse-northeast-north-america-visited-1000",
+  "perspectiveId": "norse",
+  "featureId": "northeast-north-america",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1000,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sagas-vinland",
+    "locator": "Grænlendinga saga and Eiríks saga rauða"
+   },
+   {
+    "sourceId": "jones-1986",
+    "locator": "Chapters on the Vinland voyages"
+   }
+  ],
+  "description": "The sagas report landings on three coasts west of Greenland, probably in Baffin Island, Labrador and Newfoundland. Their names cannot be securely tied to modern places.",
+  "historicalName": "Helluland, Markland, Vinland",
+  "howKnown": "Voyages from Greenland",
+  "earliestPossibleYear": 986,
+  "validUntilYear": 1347,
+  "coverage": "partial",
+  "interpretationNotes": "Valid until the last record of a Markland voyage (1347). After that, no surviving evidence.",
+  "transmissionId": "norse-westward"
+ },
+ {
+  "id": "norse-lanse-aux-meadows-visited-1021",
+  "perspectiveId": "norse",
+  "featureId": "lanse-aux-meadows",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1021,
+  "confidence": "secure",
+  "evidenceType": "archaeological_evidence",
+  "citations": [
+   {
+    "sourceId": "kuitems-2022",
+    "locator": "Tree-ring dating of wood cut with metal tools"
+   },
+   {
+    "sourceId": "ingstad-2001",
+    "locator": "Excavations of the site"
+   }
+  ],
+  "description": "Archaeological evidence for a Norse base in Newfoundland, dated to 1021 CE. Whether it is the 'Vinland' of the sagas is debated.",
+  "historicalName": "(Vinland?)",
+  "howKnown": "Norse expeditions",
+  "earliestPossibleYear": 1021,
+  "validUntilYear": 1347,
+  "transmissionId": "norse-westward"
+ }
+]

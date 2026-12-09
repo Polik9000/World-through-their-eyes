@@ -1,0 +1,1142 @@
+[
+ {
+  "id": "latin-europe-britain-visited-731",
+  "perspectiveId": "latin-europe",
+  "featureId": "britain",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 731,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "bede",
+    "locator": "Book 1, ch. 1 (geography of Britain and Ireland)"
+   }
+  ],
+  "description": "Bede's opening chapter describes both islands and their regions.",
+  "historicalName": "Britannia",
+  "earliestPossibleYear": 500
+ },
+ {
+  "id": "latin-europe-ireland-visited-731",
+  "perspectiveId": "latin-europe",
+  "featureId": "ireland",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 731,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "bede",
+    "locator": "Book 1, ch. 1 (geography of Britain and Ireland)"
+   }
+  ],
+  "description": "Bede's opening chapter describes both islands and their regions.",
+  "historicalName": "Hibernia",
+  "earliestPossibleYear": 500
+ },
+ {
+  "id": "latin-europe-italy-reliable-625",
+  "perspectiveId": "latin-europe",
+  "featureId": "italy",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 625,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "isidore",
+    "locator": "Etymologiae 14.4 (Europe)"
+   }
+  ],
+  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
+  "historicalName": "Italia",
+  "earliestPossibleYear": 500,
+  "coverage": "partial"
+ },
+ {
+  "id": "latin-europe-gaul-reliable-625",
+  "perspectiveId": "latin-europe",
+  "featureId": "gaul",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 625,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "isidore",
+    "locator": "Etymologiae 14.4 (Europe)"
+   }
+  ],
+  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
+  "historicalName": "Gallia",
+  "earliestPossibleYear": 500,
+  "coverage": "partial"
+ },
+ {
+  "id": "latin-europe-iberia-reliable-625",
+  "perspectiveId": "latin-europe",
+  "featureId": "iberia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 625,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "isidore",
+    "locator": "Etymologiae 14.4 (Europe)"
+   }
+  ],
+  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
+  "historicalName": "Hispania",
+  "earliestPossibleYear": 500,
+  "coverage": "partial"
+ },
+ {
+  "id": "latin-europe-germania-reliable-625",
+  "perspectiveId": "latin-europe",
+  "featureId": "germania",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 625,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "isidore",
+    "locator": "Etymologiae 14.4 (Europe)"
+   }
+  ],
+  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
+  "historicalName": "Germania",
+  "earliestPossibleYear": 500,
+  "coverage": "partial"
+ },
+ {
+  "id": "latin-india-mentioned-isidore",
+  "perspectiveId": "latin-europe",
+  "featureId": "india",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 625,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "isidore",
+    "locator": "Etymologiae 14.3 (Asia)"
+   }
+  ],
+  "description": "Known from the Latin encyclopaedic tradition (Pliny, Solinus), with little first-hand information after antiquity.",
+  "historicalName": "India",
+  "earliestPossibleYear": 500
+ },
+ {
+  "id": "latin-europe-levant-visited-680",
+  "perspectiveId": "latin-europe",
+  "featureId": "levant",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 680,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "adomnan",
+    "locator": "De locis sanctis (pilgrim Arculf's journey)"
+   }
+  ],
+  "description": "The pilgrim Arculf's account of Jerusalem and the Holy Land. Pilgrimage made the Holy Land the best-known region beyond Europe.",
+  "historicalName": "Terra Sancta",
+  "howKnown": "Pilgrimage",
+  "earliestPossibleYear": 500,
+  "coverage": "partial"
+ },
+ {
+  "id": "latin-europe-jerusalem-visited-680",
+  "perspectiveId": "latin-europe",
+  "featureId": "jerusalem",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 680,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "adomnan",
+    "locator": "De locis sanctis (pilgrim Arculf's journey)"
+   }
+  ],
+  "description": "The pilgrim Arculf's account of Jerusalem and the Holy Land. Pilgrimage made the Holy Land the best-known region beyond Europe.",
+  "historicalName": "Hierosolyma",
+  "howKnown": "Pilgrimage",
+  "earliestPossibleYear": 500,
+  "coverage": "partial"
+ },
+ {
+  "id": "latin-europe-egypt-visited-680",
+  "perspectiveId": "latin-europe",
+  "featureId": "egypt",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 680,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "adomnan",
+    "locator": "De locis sanctis (Alexandria and the Nile)"
+   }
+  ],
+  "description": "Arculf's journey included Egypt.",
+  "historicalName": "Aegyptus",
+  "howKnown": "Pilgrimage",
+  "earliestPossibleYear": 680,
+  "coverage": "partial"
+ },
+ {
+  "id": "latin-iceland-dicuil",
+  "perspectiveId": "latin-europe",
+  "featureId": "iceland",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 825,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "dicuil",
+    "locator": "Book 7 (Irish clerics on 'Thule', 795)"
+   }
+  ],
+  "description": "Dicuil reports that Irish monks had spent a summer on an island six days north of Britain. The identification with Iceland is likely but not certain.",
+  "historicalName": "Thule",
+  "howKnown": "Irish monks' voyage (c. 795)",
+  "earliestPossibleYear": 795,
+  "coverage": "partial",
+  "interpretationNotes": "Dicuil's 'Thule' is generally taken to be Iceland."
+ },
+ {
+  "id": "latin-europe-iceland-reliable-1075",
+  "perspectiveId": "latin-europe",
+  "featureId": "iceland",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1075,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "adam-bremen",
+    "locator": "Book 4 (4.35–36, Island)"
+   }
+  ],
+  "description": "Adam of Bremen describes Iceland, its bishops and customs from reports from the northern missions.",
+  "historicalName": "Islandia",
+  "earliestPossibleYear": 1072
+ },
+ {
+  "id": "latin-europe-scandinavia-reliable-1075",
+  "perspectiveId": "latin-europe",
+  "featureId": "scandinavia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1075,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "adam-bremen",
+    "locator": "Book 4 (Denmark, Sweden, Norway)"
+   }
+  ],
+  "description": "The northern kingdoms, as seen from the archbishopric of Hamburg-Bremen.",
+  "historicalName": "Dania, Suedia, Nortmannia",
+  "earliestPossibleYear": 1072,
+  "coverage": "partial"
+ },
+ {
+  "id": "latin-europe-greenland-indirect_report-1075",
+  "perspectiveId": "latin-europe",
+  "featureId": "greenland",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1075,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "adam-bremen",
+    "locator": "4.36 (Gruonland)"
+   }
+  ],
+  "description": "Named as an island in the ocean beyond Iceland.",
+  "historicalName": "Gruonland",
+  "earliestPossibleYear": 1072
+ },
+ {
+  "id": "latin-neamerica-mentioned-adam",
+  "perspectiveId": "latin-europe",
+  "featureId": "northeast-north-america",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 1075,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "adam-bremen",
+    "locator": "4.38 (Vinland, reported by King Sven)"
+   }
+  ],
+  "description": "Adam reports from the Danish king an island 'Wineland' where wild vines grow, but says nothing more. This is the earliest surviving continental European mention.",
+  "historicalName": "Vinland",
+  "howKnown": "Report from King Sven Estridsen of Denmark",
+  "earliestPossibleYear": 1072
+ },
+ {
+  "id": "latin-prester-john",
+  "perspectiveId": "latin-europe",
+  "featureId": "prester-john-kingdom",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1145,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "otto-freising",
+    "locator": "Book 7 (account of a priest-king in the east)"
+   }
+  ],
+  "description": "A Christian priest-king beyond Persia and Armenia is reported. The documented belief is real; it has no geographical referent.",
+  "historicalName": "Presbyter Johannes",
+  "interpretationNotes": "Not placed on the map."
+ },
+ {
+  "id": "latin-europe-earthly-paradise-legendary-1300",
+  "perspectiveId": "latin-europe",
+  "featureId": "earthly-paradise",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1300,
+  "confidence": "secure",
+  "evidenceType": "contemporary_map",
+  "citations": [
+   {
+    "sourceId": "hereford",
+    "locator": "The eastern edge of the map"
+   },
+   {
+    "sourceId": "hoc1",
+    "locator": "Chapters on medieval mappaemundi"
+   }
+  ],
+  "description": "On the Hereford Mappa Mundi the Earthly Paradise lies at the eastern edge of the world. This records a geographical belief, not a place that could be visited.",
+  "historicalName": "Paradisus",
+  "interpretationNotes": "Not placed on the map."
+ },
+ {
+  "id": "latin-europe-mongolia-visited-1246",
+  "perspectiveId": "latin-europe",
+  "featureId": "mongolia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1246,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "carpine",
+    "locator": "Historia Mongalorum (journey to Karakorum, 1245–47)"
+   },
+   {
+    "sourceId": "rubruck",
+    "locator": "Itinerarium (1253–55)"
+   }
+  ],
+  "description": "Franciscan missions reached the Mongol court at Karakorum, crossing the Pontic and Kazakh steppe.",
+  "historicalName": "Mongolia / Tartaria",
+  "howKnown": "Diplomatic and missionary journeys",
+  "earliestPossibleYear": 1245,
+  "coverage": "partial"
+ },
+ {
+  "id": "latin-europe-black-sea-steppe-visited-1246",
+  "perspectiveId": "latin-europe",
+  "featureId": "black-sea-steppe",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1246,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "carpine",
+    "locator": "Historia Mongalorum (journey to Karakorum, 1245–47)"
+   },
+   {
+    "sourceId": "rubruck",
+    "locator": "Itinerarium (1253–55)"
+   }
+  ],
+  "description": "Franciscan missions reached the Mongol court at Karakorum, crossing the Pontic and Kazakh steppe.",
+  "historicalName": "Cumania",
+  "howKnown": "Diplomatic and missionary journeys",
+  "earliestPossibleYear": 1245,
+  "coverage": "partial"
+ },
+ {
+  "id": "latin-europe-volga-bulgaria-visited-1253",
+  "perspectiveId": "latin-europe",
+  "featureId": "volga-bulgaria",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1253,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "rubruck",
+    "locator": "Itinerarium (crossing of the Volga)"
+   }
+  ],
+  "description": "Rubruck crossed the Volga region on his way east.",
+  "historicalName": "Great Bulgaria",
+  "howKnown": "Rubruck's journey",
+  "earliestPossibleYear": 1253
+ },
+ {
+  "id": "latin-china-rubruck",
+  "perspectiveId": "latin-europe",
+  "featureId": "china",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1255,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "rubruck",
+    "locator": "Itinerarium (Cathay is the land of the Seres)"
+   }
+  ],
+  "description": "Rubruck first argued that Cathay was the land of the ancient Seres and gathered reports about it from the Mongol court.",
+  "historicalName": "Cathay",
+  "howKnown": "Reports at Karakorum",
+  "earliestPossibleYear": 1253
+ },
+ {
+  "id": "latin-europe-china-reliable-1298",
+  "perspectiveId": "latin-europe",
+  "featureId": "china",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1298,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Books 2–3 (Cathay and Manzi)"
+   },
+   {
+    "sourceId": "wood-1995",
+    "locator": "Argument against Polo's presence"
+   },
+   {
+    "sourceId": "haw-2006",
+    "locator": "Argument for Polo's presence"
+   }
+  ],
+  "description": "Marco Polo's book describes the court of Khubilai Khan and southern China in detail. How much is first-hand is disputed.",
+  "historicalName": "Cathay / Mangi",
+  "howKnown": "Marco Polo's book, circulated in many versions",
+  "earliestPossibleYear": 1275,
+  "coverage": "partial",
+  "supersedes": [
+   "latin-china-rubruck"
+  ],
+  "interpretationNotes": "Attributed to the Latin community because the book circulated; Polo's eyewitness claim is contested.",
+  "transmissionId": "marco-polo-journey"
+ },
+ {
+  "id": "latin-europe-japan-mentioned-1298",
+  "perspectiveId": "latin-europe",
+  "featureId": "japan",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 1298,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Book 3 (Cipangu)"
+   }
+  ],
+  "description": "An island east of China, said to be rich in gold, with palaces roofed with gold. Information is second-hand.",
+  "historicalName": "Cipangu",
+  "howKnown": "Marco Polo's book",
+  "earliestPossibleYear": 1275,
+  "transmissionId": "marco-polo-journey"
+ },
+ {
+  "id": "latin-india-polo",
+  "perspectiveId": "latin-europe",
+  "featureId": "india",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1298,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Book 3 (India, Seilan)"
+   }
+  ],
+  "description": "Polo's coast-by-coast account of southern India and Ceylon.",
+  "historicalName": "India",
+  "howKnown": "Marco Polo's book",
+  "earliestPossibleYear": 1290,
+  "coverage": "coastal",
+  "supersedes": [
+   "latin-india-mentioned-isidore"
+  ],
+  "transmissionId": "marco-polo-journey"
+ },
+ {
+  "id": "latin-india-polo-2",
+  "perspectiveId": "latin-europe",
+  "featureId": "sri-lanka",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1298,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Book 3 (India, Seilan)"
+   }
+  ],
+  "description": "Polo's coast-by-coast account of southern India and Ceylon.",
+  "historicalName": "Seilan",
+  "howKnown": "Marco Polo's book",
+  "earliestPossibleYear": 1290,
+  "coverage": "coastal",
+  "transmissionId": "marco-polo-journey"
+ },
+ {
+  "id": "latin-ethiopia-polo",
+  "perspectiveId": "latin-europe",
+  "featureId": "ethiopia",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1298,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Book 3 ('Abash')"
+   }
+  ],
+  "description": "Polo reports a Christian kingdom 'Abash' in the south.",
+  "historicalName": "Abash",
+  "earliestPossibleYear": 1280,
+  "transmissionId": "marco-polo-journey"
+ },
+ {
+  "id": "latin-europe-ethiopia-visited-1520",
+  "perspectiveId": "latin-europe",
+  "featureId": "ethiopia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1520,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "alvares",
+    "locator": "Embassy of Rodrigo de Lima, 1520–26"
+   }
+  ],
+  "description": "A Portuguese embassy spent six years at the Ethiopian court, ending the long search for Prester John in Asia.",
+  "historicalName": "Ethiopia ('Prester John's land')",
+  "howKnown": "Portuguese embassy",
+  "earliestPossibleYear": 1493,
+  "supersedes": [
+   "latin-ethiopia-polo"
+  ]
+ },
+ {
+  "id": "latin-westafrica-catalan",
+  "perspectiveId": "latin-europe",
+  "featureId": "west-africa-sudan",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1375,
+  "confidence": "probable",
+  "evidenceType": "contemporary_map",
+  "citations": [
+   {
+    "sourceId": "catalan-atlas",
+    "locator": "The depiction of 'Musse Melly'"
+   }
+  ],
+  "description": "The Catalan Atlas shows a crowned king of Mali with a gold nugget, based on information from Saharan trade.",
+  "historicalName": "Rex Melly",
+  "howKnown": "Mediterranean trade with the Maghreb",
+  "earliestPossibleYear": 1324
+ },
+ {
+  "id": "latin-europe-west-africa-sudan-visited-1444",
+  "perspectiveId": "latin-europe",
+  "featureId": "west-africa-sudan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1444,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zurara",
+    "locator": "Chronicle chapters on the Senegal and Cape Verde coast"
+   }
+  ],
+  "description": "Portuguese ships reached the Senegal river and Cape Verde in the 1440s.",
+  "historicalName": "Terra dos Negros",
+  "howKnown": "Portuguese voyages",
+  "earliestPossibleYear": 1444,
+  "coverage": "coastal",
+  "supersedes": [
+   "latin-westafrica-catalan"
+  ]
+ },
+ {
+  "id": "latin-atlantic-islands-catalan",
+  "perspectiveId": "latin-europe",
+  "featureId": "azores-madeira",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1375,
+  "confidence": "probable",
+  "evidenceType": "contemporary_map",
+  "citations": [
+   {
+    "sourceId": "catalan-atlas",
+    "locator": "Atlantic islands"
+   }
+  ],
+  "description": "The Catalan Atlas shows the Canaries and Madeira, with notes on earlier voyages.",
+  "historicalName": "Insulae Fortunatae",
+  "earliestPossibleYear": 1341
+ },
+ {
+  "id": "latin-atlantic-islands-catalan-2",
+  "perspectiveId": "latin-europe",
+  "featureId": "canary-islands",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1375,
+  "confidence": "probable",
+  "evidenceType": "contemporary_map",
+  "citations": [
+   {
+    "sourceId": "catalan-atlas",
+    "locator": "Atlantic islands"
+   }
+  ],
+  "description": "The Catalan Atlas shows the Canaries and Madeira, with notes on earlier voyages.",
+  "historicalName": "Insulae Fortunatae",
+  "earliestPossibleYear": 1341
+ },
+ {
+  "id": "latin-europe-azores-madeira-visited-1455",
+  "perspectiveId": "latin-europe",
+  "featureId": "azores-madeira",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1455,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cadamosto",
+    "locator": "Account of Madeira"
+   }
+  ],
+  "description": "Madeira was settled from 1420 and the Azores reached by 1427; Cadamosto describes them first-hand.",
+  "historicalName": "Madeira / Azores",
+  "howKnown": "Portuguese settlement",
+  "earliestPossibleYear": 1419,
+  "supersedes": [
+   "latin-atlantic-islands-catalan"
+  ]
+ },
+ {
+  "id": "latin-indian-closed",
+  "perspectiveId": "latin-europe",
+  "featureId": "indian-ocean",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1410,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "jacopo-angeli",
+    "locator": "Latin Ptolemy (Geography 7.5: the Indian Ocean as an enclosed sea)"
+   },
+   {
+    "sourceId": "berggren-jones-2000",
+    "locator": "Introduction"
+   },
+   {
+    "sourceId": "hoc3",
+    "locator": "Chapters on Ptolemy's Geography in Renaissance Europe"
+   }
+  ],
+  "description": "The Latin translation of Ptolemy circulated an Indian Ocean closed to the south by land.",
+  "historicalName": "Mare Indicum",
+  "howKnown": "Latin Ptolemy",
+  "earliestPossibleYear": 1406,
+  "interpretationNotes": "Ptolemy's closed ocean was not unanimously accepted in medieval Europe.",
+  "transmissionId": "portuguese-india-route"
+ },
+ {
+  "id": "latin-europe-indian-ocean-indirect_report-1459",
+  "perspectiveId": "latin-europe",
+  "featureId": "indian-ocean",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1459,
+  "confidence": "disputed",
+  "evidenceType": "contemporary_map",
+  "citations": [
+   {
+    "sourceId": "fra-mauro",
+    "locator": "The sea south of Africa and a note on a ship passing the Cape c. 1420"
+   }
+  ],
+  "description": "Fra Mauro's map draws the ocean open to the south and records a ship (a junk) said to have sailed far south of Africa. Disputed in its reliability.",
+  "historicalName": "Mare Indicum",
+  "earliestPossibleYear": 1448,
+  "interpretationNotes": "A conflicting view that did not supersede the Ptolemaic belief for the broader community until Dias.",
+  "transmissionId": "portuguese-india-route"
+ },
+ {
+  "id": "latin-europe-indian-ocean-visited-1488",
+  "perspectiveId": "latin-europe",
+  "featureId": "indian-ocean",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1488,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Dias's voyage past the Cape (1487–88), reported by João de Barros"
+   }
+  ],
+  "description": "Dias rounded the southern tip of Africa and entered the Indian Ocean, showing that it was open.",
+  "historicalName": "Mare Indicum",
+  "howKnown": "Voyage of Bartolomeu Dias",
+  "earliestPossibleYear": 1488,
+  "coverage": "coastal",
+  "supersedes": [
+   "latin-indian-closed"
+  ],
+  "transmissionId": "portuguese-india-route"
+ },
+ {
+  "id": "latin-europe-southern-africa-visited-1488",
+  "perspectiveId": "latin-europe",
+  "featureId": "southern-africa",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1488,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Dias's voyage past the Cape (1487–88), reported by João de Barros"
+   }
+  ],
+  "description": "Dias rounded the southern tip of Africa and entered the Indian Ocean, showing that it was open.",
+  "historicalName": "Cabo da Boa Esperança",
+  "howKnown": "Voyage of Bartolomeu Dias",
+  "earliestPossibleYear": 1488,
+  "coverage": "coastal",
+  "transmissionId": "portuguese-india-route"
+ },
+ {
+  "id": "latin-europe-cape-of-good-hope-visited-1488",
+  "perspectiveId": "latin-europe",
+  "featureId": "cape-of-good-hope",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1488,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Dias's voyage"
+   }
+  ],
+  "description": "Named the Cape of Storms by Dias, later renamed.",
+  "historicalName": "Cabo das Tormentas",
+  "earliestPossibleYear": 1488,
+  "transmissionId": "portuguese-india-route"
+ },
+ {
+  "id": "latin-india-gama",
+  "perspectiveId": "latin-europe",
+  "featureId": "india",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1498,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Roteiro of da Gama's first voyage"
+   }
+  ],
+  "description": "Vasco da Gama reached Calicut in 1498.",
+  "historicalName": "Calecut / India",
+  "howKnown": "Voyage of Vasco da Gama",
+  "earliestPossibleYear": 1498,
+  "coverage": "coastal",
+  "transmissionId": "portuguese-india-route"
+ },
+ {
+  "id": "latin-india-gama-2",
+  "perspectiveId": "latin-europe",
+  "featureId": "calicut",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1498,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Roteiro of da Gama's first voyage"
+   }
+  ],
+  "description": "Vasco da Gama reached Calicut in 1498.",
+  "historicalName": "Calecut",
+  "howKnown": "Voyage of Vasco da Gama",
+  "earliestPossibleYear": 1498,
+  "coverage": "coastal",
+  "transmissionId": "portuguese-india-route"
+ },
+ {
+  "id": "latin-europe-east-africa-coast-visited-1498",
+  "perspectiveId": "latin-europe",
+  "featureId": "east-africa-coast",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1498,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Roteiro (Mozambique, Mombasa, Malindi)"
+   }
+  ],
+  "description": "The Swahili coast was visited for the first time by Portuguese ships.",
+  "historicalName": "Terra dos Mouros",
+  "earliestPossibleYear": 1498,
+  "coverage": "coastal"
+ },
+ {
+  "id": "latin-europe-bahamas-visited-1493",
+  "perspectiveId": "latin-europe",
+  "featureId": "bahamas",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1493,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Letter of 1493 on the first voyage"
+   },
+   {
+    "sourceId": "columbus-diario",
+    "locator": "12 Oct – Dec 1492"
+   }
+  ],
+  "description": "The islands were visited by Columbus's fleet in 1492, and the news spread across Europe in 1493.",
+  "historicalName": "Indias",
+  "howKnown": "Columbus's first voyage",
+  "earliestPossibleYear": 1492,
+  "transmissionId": "columbus-first-voyage"
+ },
+ {
+  "id": "latin-europe-cuba-visited-1493",
+  "perspectiveId": "latin-europe",
+  "featureId": "cuba",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1493,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Letter of 1493 on the first voyage"
+   },
+   {
+    "sourceId": "columbus-diario",
+    "locator": "12 Oct – Dec 1492"
+   }
+  ],
+  "description": "The islands were visited by Columbus's fleet in 1492, and the news spread across Europe in 1493.",
+  "historicalName": "Indias",
+  "howKnown": "Columbus's first voyage",
+  "earliestPossibleYear": 1492,
+  "transmissionId": "columbus-first-voyage"
+ },
+ {
+  "id": "latin-europe-hispaniola-visited-1493",
+  "perspectiveId": "latin-europe",
+  "featureId": "hispaniola",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1493,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Letter of 1493 on the first voyage"
+   },
+   {
+    "sourceId": "columbus-diario",
+    "locator": "12 Oct – Dec 1492"
+   }
+  ],
+  "description": "The islands were visited by Columbus's fleet in 1492, and the news spread across Europe in 1493.",
+  "historicalName": "Indias",
+  "howKnown": "Columbus's first voyage",
+  "earliestPossibleYear": 1492,
+  "transmissionId": "columbus-first-voyage"
+ },
+ {
+  "id": "latin-europe-bahamas-misconception-1493",
+  "perspectiveId": "latin-europe",
+  "featureId": "bahamas",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1493,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Letter of 1493 (the islands are of 'the Indies')"
+   },
+   {
+    "sourceId": "flint-1992",
+    "locator": "Interpretation"
+   },
+   {
+    "sourceId": "waldseemuller",
+    "locator": "1507 map showing a separate New World"
+   }
+  ],
+  "description": "The islands were called the Indies and thought to lie off Asia. After 1507 cartographers began to depict a separate New World.",
+  "historicalName": "Indias",
+  "howKnown": "Columbus's report",
+  "earliestPossibleYear": 1493,
+  "validUntilYear": 1507,
+  "interpretationNotes": "Not unanimous: informed scholars debated this from the start."
+ },
+ {
+  "id": "latin-europe-cuba-misconception-1493",
+  "perspectiveId": "latin-europe",
+  "featureId": "cuba",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1493,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Letter of 1493 (the islands are of 'the Indies')"
+   },
+   {
+    "sourceId": "flint-1992",
+    "locator": "Interpretation"
+   },
+   {
+    "sourceId": "waldseemuller",
+    "locator": "1507 map showing a separate New World"
+   }
+  ],
+  "description": "The islands were called the Indies and thought to lie off Asia. After 1507 cartographers began to depict a separate New World.",
+  "historicalName": "Indias",
+  "howKnown": "Columbus's report",
+  "earliestPossibleYear": 1493,
+  "validUntilYear": 1507,
+  "interpretationNotes": "Not unanimous: informed scholars debated this from the start."
+ },
+ {
+  "id": "latin-europe-hispaniola-misconception-1493",
+  "perspectiveId": "latin-europe",
+  "featureId": "hispaniola",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1493,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Letter of 1493 (the islands are of 'the Indies')"
+   },
+   {
+    "sourceId": "flint-1992",
+    "locator": "Interpretation"
+   },
+   {
+    "sourceId": "waldseemuller",
+    "locator": "1507 map showing a separate New World"
+   }
+  ],
+  "description": "The islands were called the Indies and thought to lie off Asia. After 1507 cartographers began to depict a separate New World.",
+  "historicalName": "Indias",
+  "howKnown": "Columbus's report",
+  "earliestPossibleYear": 1493,
+  "validUntilYear": 1507,
+  "interpretationNotes": "Not unanimous: informed scholars debated this from the start."
+ },
+ {
+  "id": "latin-europe-lesser-antilles-visited-1493",
+  "perspectiveId": "latin-europe",
+  "featureId": "lesser-antilles",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1493,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Second voyage (1493–96)"
+   }
+  ],
+  "description": "Visited on Columbus's second voyage.",
+  "historicalName": "Caribes",
+  "earliestPossibleYear": 1493
+ },
+ {
+  "id": "latin-europe-greater-antilles-other-visited-1494",
+  "perspectiveId": "latin-europe",
+  "featureId": "greater-antilles-other",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1494,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Second voyage (1493–96)"
+   }
+  ],
+  "description": "Visited on Columbus's second voyage.",
+  "historicalName": "Jamaica / San Juan",
+  "earliestPossibleYear": 1493
+ },
+ {
+  "id": "latin-europe-venezuela-paria-visited-1498",
+  "perspectiveId": "latin-europe",
+  "featureId": "venezuela-paria",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1498,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Third voyage letter (1498)"
+   }
+  ],
+  "description": "The coast of Paria was visited on the third voyage.",
+  "historicalName": "Tierra de Gracia",
+  "earliestPossibleYear": 1498,
+  "coverage": "coastal"
+ },
+ {
+  "id": "latin-europe-central-america-coast-visited-1502",
+  "perspectiveId": "latin-europe",
+  "featureId": "central-america-coast",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1502,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Lettera rarissima (1503)"
+   }
+  ],
+  "description": "The coast from Honduras to Panama was explored on the fourth voyage.",
+  "historicalName": "Veragua",
+  "earliestPossibleYear": 1502,
+  "coverage": "coastal"
+ },
+ {
+  "id": "latin-europe-northeast-north-america-visited-1497",
+  "perspectiveId": "latin-europe",
+  "featureId": "northeast-north-america",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1497,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cabot-records",
+    "locator": "Letters on Cabot's voyage (1497)"
+   }
+  ],
+  "description": "John Cabot's ship, sailing from Bristol, reached a coast in the north-west Atlantic. The exact landfall is debated.",
+  "historicalName": "Terra Nova",
+  "howKnown": "Voyage of John Cabot",
+  "earliestPossibleYear": 1497,
+  "coverage": "coastal",
+  "supersedes": [
+   "latin-neamerica-mentioned-adam"
+  ],
+  "interpretationNotes": "Landfall (Newfoundland, Cape Breton, Labrador) debated."
+ },
+ {
+  "id": "latin-europe-brazil-visited-1500",
+  "perspectiveId": "latin-europe",
+  "featureId": "brazil",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1500,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "caminha",
+    "locator": "Letter to King Manuel"
+   }
+  ],
+  "description": "Cabral's fleet landed on the Brazilian coast in 1500.",
+  "historicalName": "Terra de Vera Cruz",
+  "earliestPossibleYear": 1500,
+  "coverage": "coastal"
+ },
+ {
+  "id": "latin-europe-mexico-visited-1519",
+  "perspectiveId": "latin-europe",
+  "featureId": "mexico",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1519,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cortes",
+    "locator": "Second letter"
+   }
+  ],
+  "description": "Cortés entered the Aztec capital in November 1519.",
+  "historicalName": "Tenustitan",
+  "howKnown": "Expedition of Hernán Cortés",
+  "earliestPossibleYear": 1519,
+  "coverage": "partial"
+ },
+ {
+  "id": "latin-europe-tenochtitlan-visited-1519",
+  "perspectiveId": "latin-europe",
+  "featureId": "tenochtitlan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1519,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cortes",
+    "locator": "Second letter"
+   }
+  ],
+  "description": "Cortés entered the Aztec capital in November 1519.",
+  "historicalName": "Tenustitan",
+  "howKnown": "Expedition of Hernán Cortés",
+  "earliestPossibleYear": 1519,
+  "coverage": "partial"
+ }
+]

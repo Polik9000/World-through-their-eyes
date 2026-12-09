@@ -1,0 +1,461 @@
+[
+ {
+  "id": "abbasid-mesopotamia-visited-885",
+  "perspectiveId": "abbasid",
+  "featureId": "mesopotamia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 885,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itineraries and provincial lists (passim)"
+   }
+  ],
+  "description": "Postal and road itineraries and tax lists for the core provinces; the author served in the postal and intelligence service.",
+  "historicalName": "al-Iraq",
+  "earliestPossibleYear": 750
+ },
+ {
+  "id": "abbasid-persia-visited-885",
+  "perspectiveId": "abbasid",
+  "featureId": "persia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 885,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itineraries and provincial lists (passim)"
+   }
+  ],
+  "description": "Postal and road itineraries and tax lists for the core provinces; the author served in the postal and intelligence service.",
+  "historicalName": "Fars / al-Jibal",
+  "earliestPossibleYear": 750
+ },
+ {
+  "id": "abbasid-arabia-visited-885",
+  "perspectiveId": "abbasid",
+  "featureId": "arabia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 885,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itineraries and provincial lists (passim)"
+   }
+  ],
+  "description": "Postal and road itineraries and tax lists for the core provinces; the author served in the postal and intelligence service.",
+  "historicalName": "Jazirat al-Arab",
+  "earliestPossibleYear": 750
+ },
+ {
+  "id": "abbasid-levant-visited-885",
+  "perspectiveId": "abbasid",
+  "featureId": "levant",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 885,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itineraries and provincial lists (passim)"
+   }
+  ],
+  "description": "Postal and road itineraries and tax lists for the core provinces; the author served in the postal and intelligence service.",
+  "historicalName": "ash-Sham",
+  "earliestPossibleYear": 750
+ },
+ {
+  "id": "abbasid-oxus-region-reliable-885",
+  "perspectiveId": "abbasid",
+  "featureId": "oxus-region",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 885,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itineraries (Khurasan, Transoxiana, Egypt, Ifriqiya)"
+   }
+  ],
+  "description": "Provinces under the caliphate or its governors, covered in the road books.",
+  "historicalName": "Khurasan / Ma wara al-nahr",
+  "earliestPossibleYear": 750,
+  "coverage": "partial"
+ },
+ {
+  "id": "abbasid-egypt-reliable-885",
+  "perspectiveId": "abbasid",
+  "featureId": "egypt",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 885,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itineraries (Khurasan, Transoxiana, Egypt, Ifriqiya)"
+   }
+  ],
+  "description": "Provinces under the caliphate or its governors, covered in the road books.",
+  "historicalName": "Misr",
+  "earliestPossibleYear": 750,
+  "coverage": "partial"
+ },
+ {
+  "id": "abbasid-maghreb-reliable-885",
+  "perspectiveId": "abbasid",
+  "featureId": "maghreb",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 885,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itineraries (Khurasan, Transoxiana, Egypt, Ifriqiya)"
+   }
+  ],
+  "description": "Provinces under the caliphate or its governors, covered in the road books.",
+  "historicalName": "Ifriqiya / al-Maghrib",
+  "earliestPossibleYear": 750,
+  "coverage": "partial"
+ },
+ {
+  "id": "abbasid-anatolia-reliable-885",
+  "perspectiveId": "abbasid",
+  "featureId": "anatolia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 885,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Chapters on the Byzantine frontier and 'Rum'"
+   }
+  ],
+  "description": "The Byzantine empire, known from the frontier, from prisoner exchanges and from embassies.",
+  "historicalName": "Rum",
+  "earliestPossibleYear": 750,
+  "coverage": "partial"
+ },
+ {
+  "id": "abbasid-india-visited-851",
+  "perspectiveId": "abbasid",
+  "featureId": "india",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 851,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sulayman",
+    "locator": "Accounts of India (merchants' voyages)"
+   }
+  ],
+  "description": "Merchants sailed from Siraf and Basra to the Indian west and east coasts.",
+  "historicalName": "Hind",
+  "howKnown": "Maritime trade (Persian Gulf to India)",
+  "earliestPossibleYear": 750,
+  "coverage": "coastal",
+  "transmissionId": "gulf-china-trade"
+ },
+ {
+  "id": "abbasid-sri-lanka-reliable-885",
+  "perspectiveId": "abbasid",
+  "featureId": "sri-lanka",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 885,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Description of Sarandib and its pearls"
+   }
+  ],
+  "description": "A well-known station on the sea route, with detailed notes on products and Adam's Peak.",
+  "historicalName": "Sarandib",
+  "earliestPossibleYear": 800,
+  "coverage": "coastal"
+ },
+ {
+  "id": "abbasid-golden-chersonese-visited-851",
+  "perspectiveId": "abbasid",
+  "featureId": "golden-chersonese",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 851,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sulayman",
+    "locator": "Route past Kalah and the Malay coast"
+   }
+  ],
+  "description": "The sea route passes through the Malay peninsula region on the way to China; the exact places are not securely identified.",
+  "historicalName": "Kalah / Zabaj",
+  "howKnown": "Maritime trade",
+  "earliestPossibleYear": 750,
+  "coverage": "coastal",
+  "interpretationNotes": "Kalah's identification (Kedah, Kra isthmus) is debated.",
+  "transmissionId": "gulf-china-trade"
+ },
+ {
+  "id": "abbasid-china-visited-851",
+  "perspectiveId": "abbasid",
+  "featureId": "china",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 851,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sulayman",
+    "locator": "Accounts of China (Khanfu/Guangzhou)"
+   }
+  ],
+  "description": "Merchants traded at Guangzhou ('Khanfu') in sizeable communities until the sack of 878.",
+  "historicalName": "Sin",
+  "howKnown": "Maritime trade",
+  "earliestPossibleYear": 750,
+  "coverage": "coastal",
+  "transmissionId": "gulf-china-trade"
+ },
+ {
+  "id": "abbasid-korea-indirect_report-885",
+  "perspectiveId": "abbasid",
+  "featureId": "korea",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 885,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Description of al-Sila (Silla)"
+   }
+  ],
+  "description": "A land east of China rich in gold, whose inhabitants are praised.",
+  "historicalName": "al-Sila",
+  "earliestPossibleYear": 800
+ },
+ {
+  "id": "abbasid-waqwaq-legendary-885",
+  "perspectiveId": "abbasid",
+  "featureId": "waqwaq",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 885,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Account of Waqwaq"
+   }
+  ],
+  "description": "Islands far to the east of China, rich in gold and ebony. The documented belief is real; its geographical referent is not.",
+  "historicalName": "Waqwaq",
+  "interpretationNotes": "Not placed on the map: identifications range from Japan and Southeast Asia to East Africa."
+ },
+ {
+  "id": "abbasid-east-africa-coast-visited-947",
+  "perspectiveId": "abbasid",
+  "featureId": "east-africa-coast",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 947,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "masudi",
+    "locator": "Muruj al-dhahab (the Zanj coast)"
+   }
+  ],
+  "description": "Al-Mas'udi says he sailed from Oman to the island of Qanbalu on the east African coast (c. 916).",
+  "historicalName": "Bilad al-Zanj",
+  "howKnown": "Personal voyage by al-Mas'udi",
+  "earliestPossibleYear": 916,
+  "coverage": "coastal"
+ },
+ {
+  "id": "abbasid-volga-bulgaria-visited-922",
+  "perspectiveId": "abbasid",
+  "featureId": "volga-bulgaria",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 922,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-fadlan",
+    "locator": "Risala (embassy of 921–922)"
+   }
+  ],
+  "description": "An embassy sent by the caliph al-Muqtadir travelled via Khwarazm to the Middle Volga.",
+  "historicalName": "Bulghar / Saqaliba",
+  "howKnown": "Embassy of Ibn Fadlan",
+  "earliestPossibleYear": 921,
+  "coverage": "partial",
+  "transmissionId": "ibn-fadlan-embassy"
+ },
+ {
+  "id": "abbasid-west-africa-sudan-reliable-977",
+  "perspectiveId": "abbasid",
+  "featureId": "west-africa-sudan",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 977,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-hawqal",
+    "locator": "Chapters on the Maghrib and the Sudan (Awdaghust, Ghana)"
+   }
+  ],
+  "description": "Ibn Hawqal travelled through the Maghrib and reports on the trans-Saharan trade and the gold country.",
+  "historicalName": "Bilad al-Sudan",
+  "howKnown": "Traders and the author's travels",
+  "earliestPossibleYear": 951,
+  "coverage": "partial"
+ },
+ {
+  "id": "abbasid-sahara-interior-reliable-977",
+  "perspectiveId": "abbasid",
+  "featureId": "sahara-interior",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 977,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-hawqal",
+    "locator": "Trans-Saharan routes"
+   }
+  ],
+  "description": "Caravan routes across the desert.",
+  "historicalName": "Sahra",
+  "earliestPossibleYear": 900,
+  "coverage": "partial"
+ },
+ {
+  "id": "abbasid-nubia-sudan-indirect_report-885",
+  "perspectiveId": "abbasid",
+  "featureId": "nubia-sudan",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 885,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Nubia and the Habasha"
+   }
+  ],
+  "description": "The Christian kingdoms of Nubia are described from Egypt.",
+  "historicalName": "Nuba",
+  "earliestPossibleYear": 750,
+  "coverage": "partial"
+ },
+ {
+  "id": "abbasid-nile-sources-mentioned-833",
+  "perspectiveId": "abbasid",
+  "featureId": "nile-sources",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 833,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "khwarizmi",
+    "locator": "Kitab surat al-ard (Nile from the 'Mountains of the Moon')"
+   }
+  ],
+  "description": "Inherited from Ptolemy's Geography in al-Khwarizmi's updated table.",
+  "historicalName": "Jabal al-Qamar",
+  "howKnown": "Greek-to-Arabic transmission",
+  "earliestPossibleYear": 813,
+  "transmissionId": "ptolemy-to-baghdad"
+ },
+ {
+  "id": "abbasid-atlantic-ocean-legendary-947",
+  "perspectiveId": "abbasid",
+  "featureId": "atlantic-ocean",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 947,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "masudi",
+    "locator": "Muruj al-dhahab (voyage of Khashkhash into the Ocean)"
+   }
+  ],
+  "description": "A tale of a Cordoban youth who sailed west and returned with treasure. The Ocean is otherwise regarded as impassable.",
+  "historicalName": "Bahr al-Muhit / Sea of Darkness",
+  "interpretationNotes": "The story's historicity is uncertain."
+ },
+ {
+  "id": "abbasid-italy-indirect_report-947",
+  "perspectiveId": "abbasid",
+  "featureId": "italy",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 947,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "masudi",
+    "locator": "Muruj al-dhahab (Franks, Rum, Rome)"
+   }
+  ],
+  "description": "Western Europe is described at second hand: its peoples, kings and capitals.",
+  "historicalName": "Rumiya",
+  "earliestPossibleYear": 800
+ },
+ {
+  "id": "abbasid-gaul-indirect_report-947",
+  "perspectiveId": "abbasid",
+  "featureId": "gaul",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 947,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "masudi",
+    "locator": "Muruj al-dhahab (Franks, Rum, Rome)"
+   }
+  ],
+  "description": "Western Europe is described at second hand: its peoples, kings and capitals.",
+  "historicalName": "Ifranja",
+  "earliestPossibleYear": 800
+ },
+ {
+  "id": "abbasid-iberia-reliable-885",
+  "perspectiveId": "abbasid",
+  "featureId": "iberia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 885,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Description of al-Andalus"
+   }
+  ],
+  "description": "The Umayyad emirate in Iberia, politically separate from Baghdad but well described in the geographical tradition.",
+  "historicalName": "al-Andalus",
+  "earliestPossibleYear": 756,
+  "coverage": "partial"
+ }
+]

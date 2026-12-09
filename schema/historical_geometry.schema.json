@@ -1,0 +1,99 @@
+{
+ "$id": "historical_geometry",
+ "title": "HistoricalGeometry",
+ "type": "object",
+ "required": [
+  "id",
+  "perspectiveId",
+  "title",
+  "kind",
+  "validFrom",
+  "validTo",
+  "geometry",
+  "basis",
+  "caveat",
+  "citations",
+  "reviewStatus"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "perspectiveId": {
+   "type": "string"
+  },
+  "title": {
+   "type": "string"
+  },
+  "kind": {
+   "enum": [
+    "schematic_frame",
+    "size_illustration",
+    "computed_inference",
+    "georeferenced_map_extract",
+    "scholarly_reconstruction"
+   ]
+  },
+  "validFrom": {
+   "type": "integer",
+   "not": {
+    "const": 0
+   },
+   "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+  },
+  "validTo": {
+   "type": "integer",
+   "not": {
+    "const": 0
+   },
+   "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+  },
+  "geometry": {
+   "type": "object",
+   "required": [
+    "type",
+    "coordinates"
+   ]
+  },
+  "basis": {
+   "type": "string",
+   "minLength": 20
+  },
+  "caveat": {
+   "type": "string",
+   "minLength": 20
+  },
+  "citations": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "sourceId",
+     "locator"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "sourceId": {
+      "type": "string"
+     },
+     "locator": {
+      "type": "string",
+      "minLength": 2
+     },
+     "quote": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "reviewStatus": {
+   "enum": [
+    "draft",
+    "citation_checked",
+    "expert_reviewed"
+   ]
+  }
+ }
+}

@@ -1,0 +1,66 @@
+[
+ {
+  "id": "medieval-peasants-britain-visited-1250",
+  "perspectiveId": "medieval-peasants",
+  "featureId": "britain",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1250,
+  "confidence": "uncertain",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "dyer-2002",
+    "locator": "Chapters on movement, markets and migration"
+   }
+  ],
+  "description": "Studies of English court rolls and markets suggest that most villagers' regular movement was within a few miles, with occasional longer trips (fairs, pilgrimage, migration). This is a generalisation from English evidence, not a map of what any one person knew.",
+  "historicalName": "Local manor, parish and market town",
+  "howKnown": "Everyday movement",
+  "earliestPossibleYear": 1100,
+  "coverage": "local",
+  "evidenceBasis": "scholarly_generalization",
+  "interpretationNotes": "England only; do not extend to other regions. Local geography was detailed but is not preserved as maps or descriptions."
+ },
+ {
+  "id": "medieval-peasants-jerusalem-mentioned-1100",
+  "perspectiveId": "medieval-peasants",
+  "featureId": "jerusalem",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 1100,
+  "confidence": "uncertain",
+  "evidenceType": "reasoned_inference",
+  "citations": [
+   {
+    "sourceId": "gurevich-1985",
+    "locator": "Chapters on medieval conceptions of space"
+   }
+  ],
+  "description": "Jerusalem was familiar as a sacred centre through preaching and liturgy, but nothing is known about what ordinary villagers pictured.",
+  "historicalName": "Jerusalem",
+  "howKnown": "Preaching, liturgy, images in churches",
+  "earliestPossibleYear": 500,
+  "coverage": "point",
+  "evidenceBasis": "plausible_estimate",
+  "interpretationNotes": "Inference from the Christian context, not from a source about peasants."
+ },
+ {
+  "id": "medieval-peasants-rome-mentioned-1100",
+  "perspectiveId": "medieval-peasants",
+  "featureId": "rome",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 1100,
+  "confidence": "uncertain",
+  "evidenceType": "reasoned_inference",
+  "citations": [
+   {
+    "sourceId": "gurevich-1985",
+    "locator": "Chapters on medieval conceptions of space"
+   }
+  ],
+  "description": "Rome as the seat of the Church. No direct evidence of rural knowledge of its location.",
+  "historicalName": "Rome",
+  "earliestPossibleYear": 500,
+  "coverage": "point",
+  "evidenceBasis": "plausible_estimate"
+ }
+]

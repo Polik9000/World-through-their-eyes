@@ -1,0 +1,832 @@
+[
+ {
+  "id": "alexander-campaign",
+  "name": "Alexander's campaign to the Indus",
+  "type": "military_campaign",
+  "perspectiveIds": [
+   "greek"
+  ],
+  "startYear": -334,
+  "endYear": -325,
+  "timingUncertaintyYears": 2,
+  "directionCertainty": "documented",
+  "routeCertainty": "legs_schematic",
+  "path": [
+   {
+    "name": "Abydos (Hellespont crossing)",
+    "coordinates": [
+     26.4,
+     40.2
+    ],
+    "documented": true,
+    "note": "Approximate modern coordinates"
+   },
+   {
+    "name": "Gaugamela area",
+    "coordinates": [
+     43.4,
+     36.5
+    ],
+    "documented": true,
+    "note": "Battle site only approximately located"
+   },
+   {
+    "name": "Babylon",
+    "coordinates": [
+     44.425,
+     32.5374
+    ],
+    "documented": true,
+    "featureId": "babylon"
+   },
+   {
+    "name": "Persepolis",
+    "coordinates": [
+     52.8904,
+     29.9352
+    ],
+    "documented": true
+   },
+   {
+    "name": "Bactra",
+    "coordinates": [
+     66.9011,
+     36.7679
+    ],
+    "documented": true,
+    "featureId": "bactra"
+   },
+   {
+    "name": "Taxila",
+    "coordinates": [
+     72.82,
+     33.75
+    ],
+    "documented": true
+   }
+  ],
+  "description": "The army's route is documented by its main stopping places; the lines between them are straight schematic connectors, not the roads taken.",
+  "citations": [
+   {
+    "sourceId": "arrian",
+    "locator": "Books 1–5"
+   }
+  ],
+  "effect": "Brought first-hand knowledge of Persia, Central Asia and north-west India to Greek writers."
+ },
+ {
+  "id": "pytheas-voyage",
+  "name": "Voyage of Pytheas of Massalia",
+  "type": "expedition",
+  "perspectiveIds": [
+   "greek"
+  ],
+  "startYear": -330,
+  "endYear": -320,
+  "timingUncertaintyYears": 10,
+  "directionCertainty": "uncertain",
+  "routeCertainty": "schematic",
+  "path": [
+   {
+    "name": "Massalia",
+    "coordinates": [
+     5.3825,
+     43.2969
+    ],
+    "documented": true,
+    "featureId": "gaul"
+   },
+   {
+    "name": "Britain (no specific landing documented)",
+    "coordinates": [
+     -2.422,
+     53.826
+    ],
+    "documented": false
+   },
+   {
+    "name": "Thule (identification debated)",
+    "coordinates": [
+     -1.3395,
+     60.2786
+    ],
+    "documented": false,
+    "featureId": "thule"
+   }
+  ],
+  "description": "Pytheas's own account is lost. Strabo and Pliny preserve quotations and criticism. Neither the dates, the route nor the identification of Thule are secure.",
+  "citations": [
+   {
+    "sourceId": "strabo",
+    "locator": "2.4.1–2"
+   },
+   {
+    "sourceId": "cunliffe-2001",
+    "locator": "Whole book"
+   }
+  ],
+  "effect": "Source of Greek reports on Britain, the tin trade and Thule."
+ },
+ {
+  "id": "zhang-qian-mission",
+  "name": "Missions of Zhang Qian",
+  "type": "diplomatic_mission",
+  "perspectiveIds": [
+   "han-china"
+  ],
+  "startYear": -138,
+  "endYear": -115,
+  "timingUncertaintyYears": 3,
+  "directionCertainty": "documented",
+  "routeCertainty": "legs_schematic",
+  "path": [
+   {
+    "name": "Chang'an",
+    "coordinates": [
+     108.94,
+     34.27
+    ],
+    "documented": true,
+    "note": "Modern coordinates of Xi'an"
+   },
+   {
+    "name": "Dayuan (Ferghana)",
+    "coordinates": [
+     71.8,
+     40.4
+    ],
+    "documented": true,
+    "featureId": "ferghana"
+   },
+   {
+    "name": "Daxia (Bactria)",
+    "coordinates": [
+     66.9011,
+     36.7679
+    ],
+    "documented": true,
+    "featureId": "bactra"
+   }
+  ],
+  "description": "Zhang Qian was sent to ally with the Yuezhi, was captured by the Xiongnu and returned after about twelve years with the first detailed reports of Central Asia.",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "Ch. 123"
+   }
+  ],
+  "effect": "The Han court learns of Dayuan, Daxia, Anxi and Shendu."
+ },
+ {
+  "id": "gan-ying-mission",
+  "name": "Mission of Gan Ying",
+  "type": "diplomatic_mission",
+  "perspectiveIds": [
+   "han-china"
+  ],
+  "startYear": 97,
+  "endYear": 97,
+  "timingUncertaintyYears": 1,
+  "directionCertainty": "documented",
+  "routeCertainty": "schematic",
+  "path": [
+   {
+    "name": "Luoyang",
+    "coordinates": [
+     112.45,
+     34.62
+    ],
+    "documented": true,
+    "note": "Han eastern capital"
+   },
+   {
+    "name": "Kashgar (typical Silk Road waypoint)",
+    "coordinates": [
+     75.99,
+     39.47
+    ],
+    "documented": false
+   },
+   {
+    "name": "Bactra (typical waypoint)",
+    "coordinates": [
+     66.9011,
+     36.7679
+    ],
+    "documented": false,
+    "featureId": "bactra"
+   },
+   {
+    "name": "Head of the Persian Gulf ('Tiaozhi')",
+    "coordinates": [
+     48.1,
+     30.4
+    ],
+    "documented": true,
+    "note": "Approximate; identification of Tiaozhi and the 'Western Sea' debated"
+   }
+  ],
+  "description": "Hou Hanshu 88 records that Gan Ying reached the Western Sea and turned back. Intermediate points are plausible Silk Road stations and not named in the source.",
+  "citations": [
+   {
+    "sourceId": "hou-hanshu",
+    "locator": "Ch. 88"
+   },
+   {
+    "sourceId": "hill-2009",
+    "locator": "Commentary"
+   }
+  ],
+  "effect": "Daqin described in Chinese sources."
+ },
+ {
+  "id": "roman-embassy-166",
+  "name": "Embassy of 'Andun' to the Han court",
+  "type": "diplomatic_mission",
+  "perspectiveIds": [
+   "han-china",
+   "rome"
+  ],
+  "startYear": 166,
+  "endYear": 166,
+  "timingUncertaintyYears": 1,
+  "directionCertainty": "documented",
+  "routeCertainty": "endpoints_only",
+  "path": [
+   {
+    "name": "Rinan (Han commandery, central Vietnam)",
+    "coordinates": [
+     107.6,
+     16.5
+    ],
+    "documented": true,
+    "note": "Approximate"
+   },
+   {
+    "name": "Luoyang",
+    "coordinates": [
+     112.45,
+     34.62
+    ],
+    "documented": true
+   }
+  ],
+  "description": "Only the arrival segment is documented in the sources. The origin and sea route of the embassy are not shown.",
+  "citations": [
+   {
+    "sourceId": "hou-hanshu",
+    "locator": "Ch. 88"
+   }
+  ],
+  "effect": "Han sources record contact with 'Daqin'."
+ },
+ {
+  "id": "periplus-monsoon-route",
+  "name": "Roman Red Sea – Indian Ocean trade",
+  "type": "trade_route",
+  "perspectiveIds": [
+   "rome"
+  ],
+  "startYear": 1,
+  "endYear": 150,
+  "timingUncertaintyYears": 25,
+  "directionCertainty": "bidirectional",
+  "routeCertainty": "schematic",
+  "path": [
+   {
+    "name": "Berenike",
+    "coordinates": [
+     35.4748,
+     23.9106
+    ],
+    "documented": true,
+    "featureId": "berenike"
+   },
+   {
+    "name": "Muziris",
+    "coordinates": [
+     76.2131,
+     10.154
+    ],
+    "documented": true,
+    "featureId": "muziris"
+   },
+   {
+    "name": "Barygaza",
+    "coordinates": [
+     72.9831,
+     21.7008
+    ],
+    "documented": true,
+    "featureId": "barygaza"
+   },
+   {
+    "name": "Rhapta",
+    "coordinates": [
+     39.6268,
+     -7.803
+    ],
+    "documented": true,
+    "featureId": "rhapta"
+   }
+  ],
+  "description": "A monsoon-driven trade across the Arabian Sea is described in the Periplus and Strabo. The map shows endpoints and straight connectors, not sailing tracks.",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "Passim"
+   },
+   {
+    "sourceId": "strabo",
+    "locator": "2.5.12"
+   }
+  ],
+  "effect": "Source of detailed Roman knowledge of the Indian and East African coasts."
+ },
+ {
+  "id": "gulf-china-trade",
+  "name": "Persian Gulf – China maritime trade",
+  "type": "trade_route",
+  "perspectiveIds": [
+   "abbasid"
+  ],
+  "startYear": 750,
+  "endYear": 878,
+  "timingUncertaintyYears": 10,
+  "directionCertainty": "bidirectional",
+  "routeCertainty": "schematic",
+  "path": [
+   {
+    "name": "Siraf",
+    "coordinates": [
+     52.34,
+     27.66
+    ],
+    "documented": true
+   },
+   {
+    "name": "Quilon (Kulam)",
+    "coordinates": [
+     76.6,
+     8.9
+    ],
+    "documented": true
+   },
+   {
+    "name": "Kalah (Malay peninsula, disputed)",
+    "coordinates": [
+     100.3,
+     6.1
+    ],
+    "documented": false,
+    "featureId": "golden-chersonese",
+    "note": "Location debated"
+   },
+   {
+    "name": "Guangzhou (Khanfu)",
+    "coordinates": [
+     113.26,
+     23.13
+    ],
+    "documented": true
+   }
+  ],
+  "description": "Traders' voyages from Siraf and Basra to Guangzhou, ending in the disturbances of 878. Waypoints follow the merchants' accounts; legs are schematic.",
+  "citations": [
+   {
+    "sourceId": "sulayman",
+    "locator": "Accounts of China and India"
+   }
+  ],
+  "effect": "Abbasid knowledge of India, Southeast Asia and China."
+ },
+ {
+  "id": "ptolemy-to-baghdad",
+  "name": "Ptolemy's Geography reaches Arabic scholarship",
+  "type": "cultural_exchange",
+  "perspectiveIds": [
+   "abbasid"
+  ],
+  "startYear": 800,
+  "endYear": 833,
+  "timingUncertaintyYears": 30,
+  "directionCertainty": "uncertain",
+  "routeCertainty": "conceptual_link",
+  "path": [
+   {
+    "name": "Alexandria (setting of Ptolemy's work)",
+    "coordinates": [
+     29.9098,
+     31.2014
+    ],
+    "documented": true,
+    "featureId": "alexandria"
+   },
+   {
+    "name": "Baghdad (House of Wisdom milieu)",
+    "coordinates": [
+     44.37,
+     33.31
+    ],
+    "documented": true
+   }
+  ],
+  "description": "An intellectual link, not a physical route: al-Khwarizmi's Kitab surat al-ard revises Ptolemy's coordinates. The exact channel of transmission is uncertain.",
+  "citations": [
+   {
+    "sourceId": "khwarizmi",
+    "locator": "Introduction (H. von Mžik ed.)"
+   },
+   {
+    "sourceId": "hoc2-1",
+    "locator": "Early Islamic geography chapters"
+   }
+  ],
+  "effect": "Ptolemaic geography enters Arabic scholarship."
+ },
+ {
+  "id": "ibn-fadlan-embassy",
+  "name": "Embassy of Ibn Fadlan",
+  "type": "diplomatic_mission",
+  "perspectiveIds": [
+   "abbasid"
+  ],
+  "startYear": 921,
+  "endYear": 922,
+  "timingUncertaintyYears": 1,
+  "directionCertainty": "documented",
+  "routeCertainty": "waypoints_documented",
+  "path": [
+   {
+    "name": "Baghdad",
+    "coordinates": [
+     44.37,
+     33.31
+    ],
+    "documented": true
+   },
+   {
+    "name": "Bukhara",
+    "coordinates": [
+     64.42,
+     39.77
+    ],
+    "documented": true
+   },
+   {
+    "name": "Gurganj (Khwarazm)",
+    "coordinates": [
+     59.15,
+     42.32
+    ],
+    "documented": true
+   },
+   {
+    "name": "Bolghar (Volga Bulgaria)",
+    "coordinates": [
+     49.06,
+     54.98
+    ],
+    "documented": true,
+    "featureId": "volga-bulgaria"
+   }
+  ],
+  "description": "The embassy's main stopping places are named in the Risala.",
+  "citations": [
+   {
+    "sourceId": "ibn-fadlan",
+    "locator": "Risala"
+   }
+  ],
+  "effect": "Detailed Abbasid report on the Volga region."
+ },
+ {
+  "id": "marco-polo-journey",
+  "name": "Journey of Marco Polo (as recounted)",
+  "type": "expedition",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "startYear": 1271,
+  "endYear": 1295,
+  "timingUncertaintyYears": 3,
+  "directionCertainty": "documented",
+  "routeCertainty": "disputed",
+  "path": [
+   {
+    "name": "Venice",
+    "coordinates": [
+     12.33,
+     45.44
+    ],
+    "documented": true
+   },
+   {
+    "name": "Acre",
+    "coordinates": [
+     35.07,
+     32.93
+    ],
+    "documented": true
+   },
+   {
+    "name": "Hormuz",
+    "coordinates": [
+     56.46,
+     27.1
+    ],
+    "documented": false,
+    "note": "Approximate; the route through Persia is debated"
+   },
+   {
+    "name": "Kashgar",
+    "coordinates": [
+     75.99,
+     39.47
+    ],
+    "documented": false
+   },
+   {
+    "name": "Khanbaliq (Beijing)",
+    "coordinates": [
+     116.4,
+     39.9
+    ],
+    "documented": true
+   }
+  ],
+  "description": "The sequence is that given in Il Milione. The exact route and the extent of eyewitness knowledge are debated.",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "Books 1–2"
+   },
+   {
+    "sourceId": "wood-1995",
+    "locator": "Whole book"
+   },
+   {
+    "sourceId": "haw-2006",
+    "locator": "Whole book"
+   }
+  ],
+  "effect": "Book circulating from c. 1300 shapes European ideas of Asia."
+ },
+ {
+  "id": "portuguese-india-route",
+  "name": "Portuguese route round Africa to India",
+  "type": "expedition",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "startYear": 1488,
+  "endYear": 1498,
+  "timingUncertaintyYears": 1,
+  "directionCertainty": "documented",
+  "routeCertainty": "waypoints_documented",
+  "path": [
+   {
+    "name": "Lisbon",
+    "coordinates": [
+     -9.1393,
+     38.7223
+    ],
+    "documented": true,
+    "featureId": "lisbon"
+   },
+   {
+    "name": "Cape of Good Hope",
+    "coordinates": [
+     18.4719,
+     -34.3568
+    ],
+    "documented": true,
+    "featureId": "cape-of-good-hope"
+   },
+   {
+    "name": "Malindi",
+    "coordinates": [
+     40.13,
+     -3.22
+    ],
+    "documented": true
+   },
+   {
+    "name": "Calicut",
+    "coordinates": [
+     75.7804,
+     11.2588
+    ],
+    "documented": true,
+    "featureId": "calicut"
+   }
+  ],
+  "description": "Dias (1488) rounded the Cape; da Gama (1497–98) continued to India with the help of a pilot from Malindi.",
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Roteiro; Barros"
+   }
+  ],
+  "effect": "Overturns the closed Indian Ocean of Ptolemy."
+ },
+ {
+  "id": "columbus-first-voyage",
+  "name": "Columbus's first voyage",
+  "type": "expedition",
+  "perspectiveIds": [
+   "latin-europe",
+   "columbus"
+  ],
+  "startYear": 1492,
+  "endYear": 1493,
+  "timingUncertaintyYears": 0,
+  "directionCertainty": "documented",
+  "routeCertainty": "schematic",
+  "path": [
+   {
+    "name": "Palos de la Frontera",
+    "coordinates": [
+     -6.89,
+     37.21
+    ],
+    "documented": true
+   },
+   {
+    "name": "La Gomera (Canaries)",
+    "coordinates": [
+     -17.11,
+     28.09
+    ],
+    "documented": true,
+    "featureId": "canary-islands"
+   },
+   {
+    "name": "Guanahani (disputed)",
+    "coordinates": [
+     -74.5,
+     24.0
+    ],
+    "documented": false,
+    "featureId": "guanahani",
+    "note": "Landfall island disputed"
+   },
+   {
+    "name": "Cuba (north coast)",
+    "coordinates": [
+     -76.2,
+     20.9
+    ],
+    "documented": true,
+    "featureId": "cuba"
+   },
+   {
+    "name": "Hispaniola",
+    "coordinates": [
+     -72.4,
+     19.7
+    ],
+    "documented": true,
+    "featureId": "hispaniola"
+   },
+   {
+    "name": "Azores (return)",
+    "coordinates": [
+     -25.2,
+     36.97
+    ],
+    "documented": true,
+    "featureId": "azores-madeira"
+   },
+   {
+    "name": "Lisbon",
+    "coordinates": [
+     -9.1393,
+     38.7223
+    ],
+    "documented": true,
+    "featureId": "lisbon"
+   }
+  ],
+  "description": "Outward track approximate (the Diario survives only in an abstract); the return passes the Azores and Lisbon.",
+  "citations": [
+   {
+    "sourceId": "columbus-diario",
+    "locator": "12 Oct 1492 – 4 Mar 1493"
+   }
+  ],
+  "effect": "News of the 'Indies' spreads across Europe in 1493."
+ },
+ {
+  "id": "columbus-second-voyage",
+  "name": "Columbus's second voyage",
+  "type": "expedition",
+  "perspectiveIds": [
+   "latin-europe",
+   "columbus"
+  ],
+  "startYear": 1493,
+  "endYear": 1496,
+  "timingUncertaintyYears": 0,
+  "directionCertainty": "documented",
+  "routeCertainty": "schematic",
+  "path": [
+   {
+    "name": "Cádiz",
+    "coordinates": [
+     -6.29,
+     36.53
+    ],
+    "documented": true
+   },
+   {
+    "name": "Dominica",
+    "coordinates": [
+     -61.37,
+     15.4
+    ],
+    "documented": true,
+    "featureId": "lesser-antilles"
+   },
+   {
+    "name": "La Isabela (Hispaniola)",
+    "coordinates": [
+     -70.9,
+     19.9
+    ],
+    "documented": true,
+    "featureId": "hispaniola"
+   },
+   {
+    "name": "Jamaica",
+    "coordinates": [
+     -77.3,
+     18.1
+    ],
+    "documented": true,
+    "featureId": "greater-antilles-other"
+   }
+  ],
+  "description": "Waypoints are the main landfalls; legs are schematic.",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Second voyage"
+   }
+  ]
+ },
+ {
+  "id": "norse-westward",
+  "name": "Norse voyages to Greenland and Vinland",
+  "type": "expedition",
+  "perspectiveIds": [
+   "norse"
+  ],
+  "startYear": 985,
+  "endYear": 1021,
+  "timingUncertaintyYears": 15,
+  "directionCertainty": "documented",
+  "routeCertainty": "schematic",
+  "path": [
+   {
+    "name": "Reykjavík area (Iceland)",
+    "coordinates": [
+     -21.9,
+     64.1
+    ],
+    "documented": true,
+    "featureId": "iceland"
+   },
+   {
+    "name": "Brattahlíð (Eastern Settlement, Greenland)",
+    "coordinates": [
+     -45.5,
+     61.15
+    ],
+    "documented": true,
+    "featureId": "greenland"
+   },
+   {
+    "name": "L'Anse aux Meadows",
+    "coordinates": [
+     -55.5336,
+     51.5964
+    ],
+    "documented": true,
+    "featureId": "lanse-aux-meadows"
+   }
+  ],
+  "description": "Sagas, 200+ years later, and archaeology at L'Anse aux Meadows (1021 CE).",
+  "citations": [
+   {
+    "sourceId": "sagas-vinland",
+    "locator": "Eiríks saga rauða; Grænlendinga saga"
+   },
+   {
+    "sourceId": "kuitems-2022",
+    "locator": "Dating"
+   }
+  ],
+  "effect": "Norse knowledge of coasts west of Greenland."
+ }
+]

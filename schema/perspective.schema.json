@@ -1,0 +1,69 @@
+{
+ "$id": "perspective",
+ "title": "Perspective",
+ "type": "object",
+ "required": [
+  "id",
+  "type",
+  "name",
+  "shortName",
+  "existsFrom",
+  "existsTo",
+  "existenceNote",
+  "description"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "type": {
+   "enum": [
+    "civilization",
+    "community",
+    "individual",
+    "social_group",
+    "aggregate"
+   ]
+  },
+  "name": {
+   "type": "string"
+  },
+  "shortName": {
+   "type": "string"
+  },
+  "existsFrom": {
+   "type": "integer",
+   "not": {
+    "const": 0
+   },
+   "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+  },
+  "existsTo": {
+   "type": "integer",
+   "not": {
+    "const": 0
+   },
+   "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+  },
+  "existenceNote": {
+   "type": "string",
+   "minLength": 10
+  },
+  "description": {
+   "type": "string"
+  },
+  "communityIds": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "members": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

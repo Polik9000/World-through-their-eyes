@@ -1,0 +1,465 @@
+[
+ {
+  "id": "al-idrisi-maghreb-visited-1120",
+  "perspectiveId": "al-idrisi",
+  "featureId": "maghreb",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1120,
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "ahmad-1992",
+    "locator": "Biography and travels"
+   }
+  ],
+  "description": "Born at Ceuta; studied in Córdoba. Evidence for his personal travels comes from his own text and later biographers.",
+  "historicalName": "al-Maghrib",
+  "howKnown": "Birth and education",
+  "earliestPossibleYear": 1100,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-iberia-visited-1120",
+  "perspectiveId": "al-idrisi",
+  "featureId": "iberia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1120,
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "ahmad-1992",
+    "locator": "Biography and travels"
+   }
+  ],
+  "description": "Studied in Córdoba.",
+  "historicalName": "al-Andalus",
+  "earliestPossibleYear": 1110,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-italy-visited-1138",
+  "perspectiveId": "al-idrisi",
+  "featureId": "italy",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1138,
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "ahmad-1992",
+    "locator": "Life at the court of Roger II"
+   }
+  ],
+  "description": "Worked in Palermo for Roger II from about 1138.",
+  "historicalName": "Siqilliya",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-anatolia-visited-1115",
+  "perspectiveId": "al-idrisi",
+  "featureId": "anatolia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1115,
+  "confidence": "disputed",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "ahmad-1992",
+    "locator": "Biography and travels"
+   }
+  ],
+  "description": "Some scholars accept travels in Asia Minor; the evidence is weak.",
+  "historicalName": "Bilad al-Rum",
+  "earliestPossibleYear": 1110,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-egypt-reliable-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "egypt",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climates 2–4 (central Islamic lands)"
+   }
+  ],
+  "description": "Information compiled from earlier geographers (Ibn Hawqal, al-Masudi) and informants at the Sicilian court.",
+  "historicalName": "Misr",
+  "howKnown": "Written sources and informants",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-levant-reliable-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "levant",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climates 2–4 (central Islamic lands)"
+   }
+  ],
+  "description": "Information compiled from earlier geographers (Ibn Hawqal, al-Masudi) and informants at the Sicilian court.",
+  "historicalName": "ash-Sham",
+  "howKnown": "Written sources and informants",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-mesopotamia-reliable-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "mesopotamia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climates 2–4 (central Islamic lands)"
+   }
+  ],
+  "description": "Information compiled from earlier geographers (Ibn Hawqal, al-Masudi) and informants at the Sicilian court.",
+  "historicalName": "al-Iraq",
+  "howKnown": "Written sources and informants",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-persia-reliable-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "persia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climates 2–4 (central Islamic lands)"
+   }
+  ],
+  "description": "Information compiled from earlier geographers (Ibn Hawqal, al-Masudi) and informants at the Sicilian court.",
+  "historicalName": "Fars",
+  "howKnown": "Written sources and informants",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-arabia-reliable-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "arabia",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climates 2–4 (central Islamic lands)"
+   }
+  ],
+  "description": "Information compiled from earlier geographers (Ibn Hawqal, al-Masudi) and informants at the Sicilian court.",
+  "historicalName": "Jazirat al-Arab",
+  "howKnown": "Written sources and informants",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-gaul-reliable-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "gaul",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climates 4–6 (Europe)"
+   }
+  ],
+  "description": "Information from Norman and Italian informants at the court.",
+  "historicalName": "Ifranja",
+  "howKnown": "Informants at Roger II's court",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-germania-reliable-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "germania",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climates 4–6 (Europe)"
+   }
+  ],
+  "description": "Information from Norman and Italian informants at the court.",
+  "historicalName": "Jarmaniya",
+  "howKnown": "Informants at Roger II's court",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-britain-indirect_report-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "britain",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1154,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climate 7 (British Isles)"
+   }
+  ],
+  "description": "Described from second-hand information.",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-ireland-indirect_report-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "ireland",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1154,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climate 7 (British Isles)"
+   }
+  ],
+  "description": "Described from second-hand information.",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-scandinavia-mentioned-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "scandinavia",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 1154,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climate 7"
+   }
+  ],
+  "description": "Northern lands are named but their layout is unclear.",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-india-indirect_report-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "india",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climates 1–3 (India, China, Sarandib)"
+   }
+  ],
+  "description": "From earlier Arabic geographers and merchants.",
+  "historicalName": "Hind",
+  "howKnown": "Earlier Arabic geography",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-china-indirect_report-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "china",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climates 1–3 (India, China, Sarandib)"
+   }
+  ],
+  "description": "From earlier Arabic geographers and merchants.",
+  "historicalName": "Sin",
+  "howKnown": "Earlier Arabic geography",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-sri-lanka-indirect_report-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "sri-lanka",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climates 1–3 (India, China, Sarandib)"
+   }
+  ],
+  "description": "From earlier Arabic geographers and merchants.",
+  "historicalName": "Sarandib",
+  "howKnown": "Earlier Arabic geography",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-korea-indirect_report-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "korea",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1154,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climate 1 (the Sila islands)"
+   }
+  ],
+  "description": "Mentioned among the eastern islands.",
+  "historicalName": "Sila",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-west-africa-sudan-reliable-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "west-africa-sudan",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climate 1 (Ghana, Wangara)"
+   }
+  ],
+  "description": "Rich in gold; drawn from Maghribi merchants and earlier writers.",
+  "historicalName": "Ghana / Wangara",
+  "howKnown": "Trans-Saharan traders",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-sahara-interior-indirect_report-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "sahara-interior",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climate 1"
+   }
+  ],
+  "description": "Caravan routes.",
+  "historicalName": "Sahra",
+  "earliestPossibleYear": 1138,
+  "coverage": "partial"
+ },
+ {
+  "id": "al-idrisi-east-africa-coast-indirect_report-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "east-africa-coast",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climate 1 (Zanj)"
+   }
+  ],
+  "description": "Coastal towns described from Arab voyages.",
+  "historicalName": "Zanj",
+  "earliestPossibleYear": 1138,
+  "coverage": "coastal"
+ },
+ {
+  "id": "al-idrisi-nile-sources-mentioned-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "nile-sources",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climate 1 (Mountains of the Moon)"
+   }
+  ],
+  "description": "The sources of the Nile in the Mountains of the Moon, inherited from Ptolemy.",
+  "historicalName": "Jabal al-Qamar",
+  "earliestPossibleYear": 1138
+ },
+ {
+  "id": "al-idrisi-atlantic-ocean-legendary-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "atlantic-ocean",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1154,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "idrisi-nuzhat",
+    "locator": "Climate 1 (the voyage of the 'Wanderers' (Mughararin) from Lisbon)"
+   }
+  ],
+  "description": "Reports that adventurers from Lisbon sailed into the Sea of Darkness and returned.",
+  "historicalName": "Bahr al-Zulumat",
+  "interpretationNotes": "Historicity uncertain."
+ },
+ {
+  "id": "al-idrisi-indian-ocean-misconception-1154",
+  "perspectiveId": "al-idrisi",
+  "featureId": "indian-ocean",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1154,
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "ahmad-1992",
+    "locator": "Description of the Tabula Rogeriana (south-up orientation)"
+   }
+  ],
+  "description": "The Tabula Rogeriana shows southern land linking Africa with the east, closing the Indian Ocean as Ptolemy had.",
+  "historicalName": "Bahr al-Hind",
+  "earliestPossibleYear": 1138,
+  "interpretationNotes": "Needs checking against high-resolution images of the map."
+ }
+]

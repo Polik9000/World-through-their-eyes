@@ -1,0 +1,154 @@
+[
+ {
+  "id": "waldseemuller-1507",
+  "title": "Universalis Cosmographia",
+  "author": "Martin Waldseemüller (with Matthias Ringmann)",
+  "dateLabel": "1507",
+  "year": 1507,
+  "civilization": "Holy Roman Empire / Latin Europe",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "coverage": "The world, with a separate New World",
+  "orientationProjection": "Modified Ptolemaic cordiform-derived projection (not Mercator). North up.",
+  "historicalContext": "First map to name 'America' and to show an ocean west of the New World, while borrowing Ptolemy's outline for the Old World.",
+  "limitations": "Large parts of the New World are guesses; Asia's eastern coast is conjectural.",
+  "image": {
+   "provider": "wikimedia-commons",
+   "file": "Waldseemuller map 2.jpg",
+   "license": "Public domain (Commons)",
+   "licenseCheck": "License name read from the Commons API, Dec 2026. Confirm on the file page before reuse.",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Waldseemuller_map_2.jpg"
+  },
+  "kind": "contemporary_map",
+  "overlayPolicy": "none",
+  "overlayNote": "Not georeferenced: this projection or reconstruction cannot be overlaid on a modern map without misleading distortion."
+ },
+ {
+  "id": "hereford-mappa-mundi",
+  "title": "Hereford Mappa Mundi",
+  "author": "Attributed to Richard of Haldingham (or Holdingham)",
+  "dateLabel": "c. 1285–1300",
+  "year": 1300,
+  "civilization": "Latin Europe",
+  "perspectiveIds": [
+   "latin-europe"
+  ],
+  "coverage": "The world as a Christian cosmos, east at the top",
+  "orientationProjection": "T-O layout: Jerusalem near the centre; Earthly Paradise at the eastern rim.",
+  "historicalContext": "A theological and encyclopaedic picture, not a navigational chart.",
+  "limitations": "Not a geometric map: distances and shapes are symbolic. The Commons image is small.",
+  "image": {
+   "provider": "wikimedia-commons",
+   "file": "Hereford Mappa Mundi 1300.jpg",
+   "license": "Public domain (Commons)",
+   "licenseCheck": "License name read from the Commons API, Dec 2026. Confirm on the file page before reuse.",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Hereford_Mappa_Mundi_1300.jpg"
+  },
+  "kind": "contemporary_map",
+  "overlayPolicy": "none",
+  "overlayNote": "Not georeferenced: this projection or reconstruction cannot be overlaid on a modern map without misleading distortion."
+ },
+ {
+  "id": "idrisi-world-map",
+  "title": "World map from al-Idrisi's Nuzhat al-mushtaq (later copy)",
+  "author": "al-Idrisi (original 1154); copyist unspecified",
+  "dateLabel": "Original 1154; this image is a later copy or redrawing",
+  "year": 1154,
+  "civilization": "Norman Sicily / Islamic geography",
+  "perspectiveIds": [
+   "al-idrisi",
+   "abbasid"
+  ],
+  "coverage": "Afro-Eurasia, south at the top",
+  "orientationProjection": "South-up; no true projection.",
+  "historicalContext": "The Tabula Rogeriana was made at Roger II's court in Palermo. Surviving manuscripts date from later centuries.",
+  "limitations": "The Commons file's exact source manuscript and date were not verified here. Do not treat as the lost 1154 original.",
+  "image": {
+   "provider": "wikimedia-commons",
+   "file": "Al-Idrisi's world map.JPG",
+   "license": "Public domain (Commons)",
+   "licenseCheck": "License name read from the Commons API, Dec 2026. Confirm on the file page before reuse.",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Al-Idrisi's_world_map.JPG"
+  },
+  "kind": "contemporary_map",
+  "overlayPolicy": "none",
+  "overlayNote": "Not georeferenced: this projection or reconstruction cannot be overlaid on a modern map without misleading distortion."
+ },
+ {
+  "id": "ptolemy-world-map",
+  "title": "World map in the Ptolemaic tradition",
+  "author": "Ptolemy (text, c. 150); maps by later copyists",
+  "dateLabel": "Text c. 150 CE; maps from c. 1300 CE onwards",
+  "year": 1400,
+  "civilization": "Roman Egypt / Latin Europe",
+  "perspectiveIds": [
+   "ptolemy",
+   "latin-europe"
+  ],
+  "coverage": "The inhabited world to Ptolemy's stated limits",
+  "orientationProjection": "Ptolemy's own conic-type projections reconstructed from his instructions.",
+  "historicalContext": "No maps survive from Ptolemy's lifetime. Manuscript maps appear centuries later and follow his coordinate tables and instructions.",
+  "limitations": "This image's specific manuscript or edition was not verified here. Features such as the closed Indian Ocean follow Ptolemy's text, but the drawing is later.",
+  "image": {
+   "provider": "wikimedia-commons",
+   "file": "PtolemyWorldMap.jpg",
+   "license": "Public domain (Commons)",
+   "licenseCheck": "License name read from the Commons API, Dec 2026. Confirm on the file page before reuse.",
+   "filePage": "https://commons.wikimedia.org/wiki/File:PtolemyWorldMap.jpg"
+  },
+  "kind": "contemporary_map",
+  "overlayPolicy": "none",
+  "overlayNote": "Not georeferenced: this projection or reconstruction cannot be overlaid on a modern map without misleading distortion."
+ },
+ {
+  "id": "herodotus-world-reconstruction",
+  "title": "Herodotus's world (modern reconstruction)",
+  "author": "Wikimedia contributor, after Herodotus's text",
+  "dateLabel": "Drawn 2006",
+  "year": 2006,
+  "civilization": "Ancient Greece",
+  "perspectiveIds": [
+   "greek"
+  ],
+  "coverage": "Herodotus's oikoumene",
+  "orientationProjection": "Schematic; not a historical map.",
+  "historicalContext": "A modern attempt to draw the world implied by the Histories.",
+  "limitations": "Modern reconstruction: not a map Herodotus drew or saw. Shown only for orientation.",
+  "image": {
+   "provider": "wikimedia-commons",
+   "file": "Herodotus world map-en.svg",
+   "license": "Public domain (Commons)",
+   "licenseCheck": "License name read from the Commons API, Dec 2026. Confirm on the file page before reuse.",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Herodotus_world_map-en.svg"
+  },
+  "kind": "modern_reconstruction",
+  "overlayPolicy": "none",
+  "overlayNote": "Not georeferenced: this projection or reconstruction cannot be overlaid on a modern map without misleading distortion."
+ },
+ {
+  "id": "hecataeus-world-reconstruction",
+  "title": "Hecataeus's world (modern reconstruction)",
+  "author": "Wikimedia contributor, after fragments of Hecataeus of Miletus",
+  "dateLabel": "Drawn 2006",
+  "year": 2006,
+  "civilization": "Ancient Greece (Ionia)",
+  "perspectiveIds": [
+   "greek"
+  ],
+  "coverage": "The world of c. 500 BCE as reconstructed",
+  "orientationProjection": "Schematic; not a historical map.",
+  "historicalContext": "Hecataeus's own map and text are lost; the picture is inferred from quotations.",
+  "limitations": "Modern reconstruction of a lost work.",
+  "image": {
+   "provider": "wikimedia-commons",
+   "file": "Hecataeus world map-en.svg",
+   "license": "Public domain (Commons)",
+   "licenseCheck": "License name read from the Commons API, Dec 2026. Confirm on the file page before reuse.",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Hecataeus_world_map-en.svg"
+  },
+  "kind": "modern_reconstruction",
+  "overlayPolicy": "none",
+  "overlayNote": "Not georeferenced: this projection or reconstruction cannot be overlaid on a modern map without misleading distortion."
+ }
+]

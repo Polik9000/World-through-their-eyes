@@ -1,0 +1,1037 @@
+[
+ {
+  "id": "greece",
+  "modernName": "Greece",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "GRC"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "anatolia",
+  "modernName": "Anatolia (Türkiye)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "TUR"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "egypt",
+  "modernName": "Egypt",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "EGY"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "libya",
+  "modernName": "Libya (Cyrenaica and Tripolitania)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "LBY"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "italy",
+  "modernName": "Italy",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "ITA"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "iberia",
+  "modernName": "Iberian Peninsula",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "ESP",
+    "PRT"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "gaul",
+  "modernName": "France, Belgium and Luxembourg (Gaul)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "FRA",
+    "BEL",
+    "LUX"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "britain",
+  "modernName": "Great Britain",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "GBR"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "ireland",
+  "modernName": "Ireland",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "IRL"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "germania",
+  "modernName": "Germany and Czechia (Germania)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "DEU",
+    "CZE"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "scandinavia",
+  "modernName": "Scandinavia",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "NOR",
+    "SWE",
+    "DNK",
+    "FIN"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "iceland",
+  "modernName": "Iceland",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "ISL"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "greenland",
+  "modernName": "Greenland",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "GRL"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "black-sea-steppe",
+  "modernName": "Ukraine (Pontic steppe, Scythia)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "UKR"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "mongolia",
+  "modernName": "Mongolia",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "MNG"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "levant",
+  "modernName": "Levant (Syria, Lebanon, Israel, Palestine, Jordan)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "SYR",
+    "LBN",
+    "ISR",
+    "PSX",
+    "JOR"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "mesopotamia",
+  "modernName": "Iraq (Mesopotamia)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "IRQ"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "persia",
+  "modernName": "Iran (Persia)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "IRN"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "arabia",
+  "modernName": "Arabian Peninsula",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "SAU",
+    "YEM",
+    "OMN",
+    "ARE",
+    "QAT",
+    "KWT",
+    "BHR"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "oxus-region",
+  "modernName": "Afghanistan, Uzbekistan, Tajikistan, Turkmenistan",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "AFG",
+    "UZB",
+    "TJK",
+    "TKM"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "india",
+  "modernName": "South Asia (India, Pakistan, Bangladesh, Nepal)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "IND",
+    "PAK",
+    "BGD",
+    "NPL"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "sri-lanka",
+  "modernName": "Sri Lanka",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "LKA"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "china",
+  "modernName": "China",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "CHN"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "korea",
+  "modernName": "Korean Peninsula",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "KOR",
+    "PRK"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "japan",
+  "modernName": "Japan",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "JPN"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "maghreb",
+  "modernName": "Maghreb (Morocco, Algeria, Tunisia)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "MAR",
+    "DZA",
+    "TUN"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "nubia-sudan",
+  "modernName": "Sudan (Nubia)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "SDN"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "ethiopia",
+  "modernName": "Ethiopia and Eritrea",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "ETH",
+    "ERI"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "east-africa-coast",
+  "modernName": "Kenya and Tanzania (East African coast)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "KEN",
+    "TZA"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "cuba",
+  "modernName": "Cuba",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "CUB"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "hispaniola",
+  "modernName": "Hispaniola (Haiti, Dominican Republic)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "HTI",
+    "DOM"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "bahamas",
+  "modernName": "The Bahamas",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "BHS"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "greater-antilles-other",
+  "modernName": "Jamaica and Puerto Rico",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "JAM",
+    "PRI"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "venezuela-paria",
+  "modernName": "Venezuela and Trinidad (Paria coast)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "VEN",
+    "TTO"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "central-america-coast",
+  "modernName": "Caribbean coast of Central America (Honduras to Panama)",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "HND",
+    "NIC",
+    "CRI",
+    "PAN"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "brazil",
+  "modernName": "Brazil",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "BRA"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "mexico",
+  "modernName": "Mexico",
+  "kind": "region",
+  "geometry": {
+   "type": "countries",
+   "iso": [
+    "MEX"
+   ]
+  },
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+ },
+ {
+  "id": "ferghana",
+  "modernName": "Ferghana Valley region",
+  "kind": "region",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    71.5,
+    40.7
+   ],
+   "radiusKm": 250,
+   "clipToLand": true
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
+ },
+ {
+  "id": "tarim-basin",
+  "modernName": "Tarim Basin ('Western Regions')",
+  "kind": "region",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    84,
+    40.5
+   ],
+   "radiusKm": 550,
+   "clipToLand": true
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
+ },
+ {
+  "id": "golden-chersonese",
+  "modernName": "Malay Peninsula and adjacent coasts ('Golden Chersonese')",
+  "kind": "region",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    100.5,
+    7
+   ],
+   "radiusKm": 650,
+   "clipToLand": true
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary. Identification of the ancient term is debated."
+ },
+ {
+  "id": "sahara-interior",
+  "modernName": "Interior Sahara",
+  "kind": "region",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    10,
+    22
+   ],
+   "radiusKm": 1100,
+   "clipToLand": true
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
+ },
+ {
+  "id": "west-africa-sudan",
+  "modernName": "West African Sahel and savanna",
+  "kind": "region",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    -5,
+    13.5
+   ],
+   "radiusKm": 1000,
+   "clipToLand": true
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
+ },
+ {
+  "id": "central-africa-interior",
+  "modernName": "Interior of Central Africa",
+  "kind": "region",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    22,
+    0
+   ],
+   "radiusKm": 1300,
+   "clipToLand": true
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
+ },
+ {
+  "id": "southern-africa",
+  "modernName": "Southern Africa",
+  "kind": "region",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    24,
+    -22
+   ],
+   "radiusKm": 1500,
+   "clipToLand": true
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
+ },
+ {
+  "id": "nile-sources",
+  "modernName": "Upper Nile / Great Lakes highlands ('Mountains of the Moon')",
+  "kind": "region",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    30,
+    0.5
+   ],
+   "radiusKm": 450,
+   "clipToLand": true
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary. Identification (Ruwenzori, Kenya, Ethiopian highlands) is debated."
+ },
+ {
+  "id": "volga-bulgaria",
+  "modernName": "Middle Volga (Volga Bulgaria)",
+  "kind": "region",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    49,
+    55
+   ],
+   "radiusKm": 450,
+   "clipToLand": true
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
+ },
+ {
+  "id": "azores-madeira",
+  "modernName": "Madeira and the Azores",
+  "kind": "island",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    -26,
+    35.5
+   ],
+   "radiusKm": 1000,
+   "clipToLand": false
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary. Covers both archipelagos and the sea between them."
+ },
+ {
+  "id": "atlantic-ocean",
+  "modernName": "Western Ocean (open Atlantic)",
+  "kind": "sea",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    -45,
+    30
+   ],
+   "radiusKm": 2200,
+   "clipToLand": false
+  },
+  "geometryNotes": "Schematic circle over open ocean; not a region with borders."
+ },
+ {
+  "id": "indian-ocean",
+  "modernName": "Indian Ocean",
+  "kind": "sea",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    72,
+    -8
+   ],
+   "radiusKm": 2600,
+   "clipToLand": false
+  },
+  "geometryNotes": "Schematic circle over open ocean; not a region with borders."
+ },
+ {
+  "id": "northeast-north-america",
+  "modernName": "North-east North America (Helluland, Markland, Vinland, Newfoundland)",
+  "kind": "region",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    -58,
+    50
+   ],
+   "radiusKm": 900,
+   "clipToLand": true
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary. The Norse place names are not securely identified except Vinland's L'Anse aux Meadows site."
+ },
+ {
+  "id": "guanahani",
+  "modernName": "Guanahani (landfall of 12 Oct 1492; identification disputed)",
+  "kind": "island",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    -74.5,
+    23.8
+   ],
+   "radiusKm": 260,
+   "clipToLand": true
+  },
+  "geometryNotes": "Several Bahamian islands have been proposed (Watling/San Salvador, Samana Cay and others). The circle spans the candidates; it is not a claim."
+ },
+ {
+  "id": "lesser-antilles",
+  "modernName": "Lesser Antilles",
+  "kind": "island",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    -61.5,
+    15
+   ],
+   "radiusKm": 450,
+   "clipToLand": true
+  },
+  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
+ },
+ {
+  "id": "rome",
+  "modernName": "Rome",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    12.4917,
+    41.8899
+   ],
+   "source": "pleiades:423025"
+  },
+  "pleiadesId": "423025",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "alexandria",
+  "modernName": "Alexandria",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    29.9098,
+    31.2014
+   ],
+   "source": "pleiades:727070"
+  },
+  "pleiadesId": "727070",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "babylon",
+  "modernName": "Babylon",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    44.425,
+    32.5374
+   ],
+   "source": "pleiades:893951"
+  },
+  "pleiadesId": "893951",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "muziris",
+  "modernName": "Muziris",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    76.2131,
+    10.154
+   ],
+   "source": "pleiades:50146"
+  },
+  "pleiadesId": "50146",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "barygaza",
+  "modernName": "Barygaza (Bharuch)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    72.9831,
+    21.7008
+   ],
+   "source": "pleiades:59737"
+  },
+  "pleiadesId": "59737",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "rhapta",
+  "modernName": "Rhapta",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    39.6268,
+    -7.803
+   ],
+   "source": "pleiades:39414"
+  },
+  "pleiadesId": "39414",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "ctesiphon",
+  "modernName": "Ctesiphon",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    44.5812,
+    33.0947
+   ],
+   "source": "pleiades:893976"
+  },
+  "pleiadesId": "893976",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "berenike",
+  "modernName": "Berenike (Red Sea port)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    35.4748,
+    23.9106
+   ],
+   "source": "pleiades:785986"
+  },
+  "pleiadesId": "785986",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "meroe",
+  "modernName": "Meroë",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    33.7119,
+    16.9369
+   ],
+   "source": "pleiades:805630"
+  },
+  "pleiadesId": "805630",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "bactra",
+  "modernName": "Bactra (Balkh)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    66.9011,
+    36.7679
+   ],
+   "source": "pleiades:961886"
+  },
+  "pleiadesId": "961886",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "palibothra",
+  "modernName": "Palibothra (Pataliputra)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    85.135,
+    25.6144
+   ],
+   "source": "pleiades:59978"
+  },
+  "pleiadesId": "59978",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "canary-islands",
+  "modernName": "Canary Islands ('Fortunate Islands')",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    -16.0614,
+    28.141
+   ],
+   "source": "pleiades:149334673"
+  },
+  "pleiadesId": "149334673",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "cattigara",
+  "modernName": "Cattigara (identification unresolved)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    105.1517,
+    10.2547
+   ],
+   "radiusKm": 500,
+   "clipToLand": true
+  },
+  "pleiadesId": "331631058",
+  "geometryNotes": "Pleiades lists Cattigara as 'unlocated'; its point is a modern proposal. The 500 km circle expresses that uncertainty."
+ },
+ {
+  "id": "thule",
+  "modernName": "Thule (identification debated)",
+  "kind": "island",
+  "geometry": {
+   "type": "circle",
+   "center": [
+    -1.3395,
+    60.2786
+   ],
+   "radiusKm": 900,
+   "clipToLand": false
+  },
+  "pleiadesId": "20624",
+  "geometryNotes": "Pleiades gives Shetland as a representative point; Iceland and Norway have also been proposed. The circle spans the candidates."
+ },
+ {
+  "id": "jerusalem",
+  "modernName": "Jerusalem",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    35.2137,
+    31.7683
+   ],
+   "source": "manual"
+  },
+  "geometryNotes": "Manually entered modern coordinates of the settlement or site (no gazetteer record used); verify before reuse."
+ },
+ {
+  "id": "lisbon",
+  "modernName": "Lisbon",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    -9.1393,
+    38.7223
+   ],
+   "source": "manual"
+  },
+  "geometryNotes": "Manually entered modern coordinates of the settlement or site (no gazetteer record used); verify before reuse."
+ },
+ {
+  "id": "calicut",
+  "modernName": "Calicut (Kozhikode)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    75.7804,
+    11.2588
+   ],
+   "source": "manual"
+  },
+  "geometryNotes": "Manually entered modern coordinates of the settlement or site (no gazetteer record used); verify before reuse."
+ },
+ {
+  "id": "cape-of-good-hope",
+  "modernName": "Cape of Good Hope",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    18.4719,
+    -34.3568
+   ],
+   "source": "manual"
+  },
+  "geometryNotes": "Manually entered modern coordinates of the settlement or site (no gazetteer record used); verify before reuse."
+ },
+ {
+  "id": "tenochtitlan",
+  "modernName": "Tenochtitlan (Mexico City)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    -99.1332,
+    19.4326
+   ],
+   "source": "manual"
+  },
+  "geometryNotes": "Manually entered modern coordinates of the settlement or site (no gazetteer record used); verify before reuse."
+ },
+ {
+  "id": "lanse-aux-meadows",
+  "modernName": "L'Anse aux Meadows",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    -55.5336,
+    51.5964
+   ],
+   "source": "manual"
+  },
+  "geometryNotes": "Manually entered modern coordinates of the settlement or site (no gazetteer record used); verify before reuse."
+ },
+ {
+  "id": "prester-john-kingdom",
+  "modernName": "Kingdom of Prester John (legendary)",
+  "kind": "mythical",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed on the map: no defensible modern location exists. Shown in the 'unlocated places' list."
+ },
+ {
+  "id": "earthly-paradise",
+  "modernName": "Earthly Paradise (as sought by Columbus)",
+  "kind": "mythical",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed on the map: no defensible modern location exists. Shown in the 'unlocated places' list."
+ },
+ {
+  "id": "penglai",
+  "modernName": "Penglai and the Isles of the Immortals (legendary)",
+  "kind": "mythical",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed on the map: no defensible modern location exists. Shown in the 'unlocated places' list."
+ },
+ {
+  "id": "waqwaq",
+  "modernName": "Waqwaq (legendary eastern islands)",
+  "kind": "mythical",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed on the map: no defensible modern location exists. Shown in the 'unlocated places' list."
+ }
+]

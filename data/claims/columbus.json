@@ -1,0 +1,430 @@
+[
+ {
+  "id": "columbus-lisbon-visited-1477",
+  "perspectiveId": "columbus",
+  "featureId": "lisbon",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1477,
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "morison-1942",
+    "locator": "Chapters on his arrival in Lisbon"
+   }
+  ],
+  "description": "Arrived in Lisbon after a shipwreck (traditionally 1476).",
+  "historicalName": "Lisboa",
+  "earliestPossibleYear": 1476
+ },
+ {
+  "id": "columbus-iceland-visited-1477",
+  "perspectiveId": "columbus",
+  "featureId": "iceland",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1477,
+  "confidence": "disputed",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "morison-1942",
+    "locator": "Discussion of the 1477 voyage to 'Tile'"
+   },
+   {
+    "sourceId": "flint-1992",
+    "locator": "Discussion"
+   }
+  ],
+  "description": "Columbus later claimed to have sailed 100 leagues beyond Thule in February 1477. Whether he reached Iceland is disputed.",
+  "historicalName": "Tile",
+  "earliestPossibleYear": 1477,
+  "coverage": "coastal",
+  "interpretationNotes": "Treated as an unverified claim by Columbus himself."
+ },
+ {
+  "id": "columbus-azores-madeira-visited-1478",
+  "perspectiveId": "columbus",
+  "featureId": "azores-madeira",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1478,
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "morison-1942",
+    "locator": "Madeira and Porto Santo"
+   }
+  ],
+  "description": "Sailed to Madeira (c. 1478) and passed the Azores on the return of 1493.",
+  "historicalName": "Madeira / Açores",
+  "earliestPossibleYear": 1478,
+  "coverage": "partial"
+ },
+ {
+  "id": "columbus-atlantic-ocean-misconception-1480",
+  "perspectiveId": "columbus",
+  "featureId": "atlantic-ocean",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1480,
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "morison-1942",
+    "locator": "Columbus's estimate of the distance from the Canaries to Cipangu (about 2,400 nautical miles)"
+   },
+   {
+    "sourceId": "flint-1992",
+    "locator": "Ch. on d'Ailly and Marco Polo"
+   }
+  ],
+  "description": "Columbus believed that Asia lay about 2,400 nautical miles west of the Canaries, a figure far below the real distance (about 10,000). He kept this belief after crossing.",
+  "historicalName": "Mar Océano",
+  "earliestPossibleYear": 1474,
+  "interpretationNotes": "Number from Morison; needs review against Columbus's own annotations."
+ },
+ {
+  "id": "columbus-japan-mentioned-1480",
+  "perspectiveId": "columbus",
+  "featureId": "japan",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 1480,
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "flint-1992",
+    "locator": "Columbus's reading of Marco Polo and Pierre d'Ailly"
+   }
+  ],
+  "description": "Columbus expected to find Cipango, described by Marco Polo, about 2,400 nautical miles west of the Canaries.",
+  "historicalName": "Cipango",
+  "earliestPossibleYear": 1474
+ },
+ {
+  "id": "columbus-china-mentioned-1480",
+  "perspectiveId": "columbus",
+  "featureId": "china",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 1480,
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "flint-1992",
+    "locator": "Columbus's reading of Marco Polo"
+   }
+  ],
+  "description": "He sought the lands of the Great Khan.",
+  "historicalName": "Cathay",
+  "earliestPossibleYear": 1474
+ },
+ {
+  "id": "columbus-india-mentioned-1480",
+  "perspectiveId": "columbus",
+  "featureId": "india",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 1480,
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "flint-1992",
+    "locator": "Columbus's reading of Marco Polo"
+   }
+  ],
+  "description": "The ultimate goal: the 'Indies'.",
+  "historicalName": "Indias",
+  "earliestPossibleYear": 1474
+ },
+ {
+  "id": "columbus-canary-islands-visited-1492",
+  "perspectiveId": "columbus",
+  "featureId": "canary-islands",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1492,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-diario",
+    "locator": "August–September 1492 (La Gomera)"
+   }
+  ],
+  "description": "The last stop before the Atlantic crossing.",
+  "historicalName": "Canarias",
+  "earliestPossibleYear": 1492
+ },
+ {
+  "id": "columbus-guanahani-visited-1492",
+  "perspectiveId": "columbus",
+  "featureId": "guanahani",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1492,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-diario",
+    "locator": "12 October 1492 (Guanahani)"
+   }
+  ],
+  "description": "First landfall, October 1492.",
+  "historicalName": "Guanahani",
+  "howKnown": "First voyage",
+  "earliestPossibleYear": 1492,
+  "interpretationNotes": "Landfall island is disputed (Watling/San Salvador, Samana Cay and others).",
+  "transmissionId": "columbus-first-voyage"
+ },
+ {
+  "id": "columbus-bahamas-visited-1492",
+  "perspectiveId": "columbus",
+  "featureId": "bahamas",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1492,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-diario",
+    "locator": "12 October 1492 (Guanahani)"
+   }
+  ],
+  "description": "First landfall, October 1492.",
+  "historicalName": "Lucayas",
+  "howKnown": "First voyage",
+  "earliestPossibleYear": 1492,
+  "interpretationNotes": "Landfall island is disputed (Watling/San Salvador, Samana Cay and others).",
+  "transmissionId": "columbus-first-voyage"
+ },
+ {
+  "id": "columbus-cuba-visited",
+  "perspectiveId": "columbus",
+  "featureId": "cuba",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1492,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-diario",
+    "locator": "28 October 1492 (Colba)"
+   }
+  ],
+  "description": "Reached on 28 October 1492.",
+  "historicalName": "Colba",
+  "earliestPossibleYear": 1492,
+  "transmissionId": "columbus-first-voyage"
+ },
+ {
+  "id": "columbus-cuba-misconception-1494",
+  "perspectiveId": "columbus",
+  "featureId": "cuba",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1494,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-cuba-oath",
+    "locator": "Oath of 12 June 1494 that Cuba was mainland Asia"
+   },
+   {
+    "sourceId": "flint-1992",
+    "locator": "Interpretation"
+   }
+  ],
+  "description": "Columbus had the crews swear that Cuba was the mainland of Asia, on pain of punishment.",
+  "historicalName": "Cathay (mainland)",
+  "earliestPossibleYear": 1492,
+  "interpretationNotes": "He maintained this belief until his death.",
+  "transmissionId": "columbus-first-voyage"
+ },
+ {
+  "id": "columbus-hispaniola-visited",
+  "perspectiveId": "columbus",
+  "featureId": "hispaniola",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1492,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-diario",
+    "locator": "5 December 1492 onwards"
+   }
+  ],
+  "description": "First visited in December 1492.",
+  "historicalName": "La Isla Española",
+  "earliestPossibleYear": 1492,
+  "transmissionId": "columbus-first-voyage"
+ },
+ {
+  "id": "columbus-hispaniola-misconception-1492",
+  "perspectiveId": "columbus",
+  "featureId": "hispaniola",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1492,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-diario",
+    "locator": "Entries on Cibao, December 1492"
+   }
+  ],
+  "description": "Columbus tentatively connected the gold-rich interior (Cibao) with Marco Polo's Cipango.",
+  "historicalName": "Cipango (Cibao)",
+  "earliestPossibleYear": 1492,
+  "interpretationNotes": "The identification appears in the Diario as a possibility, then fades."
+ },
+ {
+  "id": "columbus-lesser-antilles-visited-1494",
+  "perspectiveId": "columbus",
+  "featureId": "lesser-antilles",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1494,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Second voyage"
+   }
+  ],
+  "description": "Second voyage, 1493–94.",
+  "historicalName": "Caribes",
+  "earliestPossibleYear": 1493,
+  "transmissionId": "columbus-second-voyage"
+ },
+ {
+  "id": "columbus-greater-antilles-other-visited-1494",
+  "perspectiveId": "columbus",
+  "featureId": "greater-antilles-other",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1494,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Second voyage"
+   }
+  ],
+  "description": "Second voyage, 1493–94.",
+  "historicalName": "Jamaica / San Juan",
+  "earliestPossibleYear": 1493,
+  "transmissionId": "columbus-second-voyage"
+ },
+ {
+  "id": "columbus-azores-1493",
+  "perspectiveId": "columbus",
+  "featureId": "azores-madeira",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1493,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Return voyage in 1493 (Azores)"
+   }
+  ],
+  "description": "Stopped at Santa Maria in February 1493 on the way home.",
+  "historicalName": "Azores",
+  "earliestPossibleYear": 1493
+ },
+ {
+  "id": "columbus-paria-visited",
+  "perspectiveId": "columbus",
+  "featureId": "venezuela-paria",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1498,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Letter on the third voyage (1498)"
+   }
+  ],
+  "description": "Third voyage: Trinidad and the Paria coast.",
+  "historicalName": "Isla Santa / Tierra de Gracia",
+  "earliestPossibleYear": 1498,
+  "coverage": "coastal"
+ },
+ {
+  "id": "columbus-venezuela-paria-misconception-1498",
+  "perspectiveId": "columbus",
+  "featureId": "venezuela-paria",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1498,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Third-voyage letter: a great river from the Earthly Paradise"
+   }
+  ],
+  "description": "Columbus judged from the huge outflow of fresh water that he had reached a vast landmass, perhaps the Earthly Paradise, distinct from known Asia.",
+  "historicalName": "Otro mundo",
+  "earliestPossibleYear": 1498,
+  "interpretationNotes": "He did not accept a separate continent."
+ },
+ {
+  "id": "columbus-earthly-paradise-legendary-1498",
+  "perspectiveId": "columbus",
+  "featureId": "earthly-paradise",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1498,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Third-voyage letter"
+   }
+  ],
+  "description": "Columbus believed the Earthly Paradise lay near the Paria coast.",
+  "historicalName": "Paraíso terrenal",
+  "interpretationNotes": "Not placed on the map."
+ },
+ {
+  "id": "columbus-veragua-visited",
+  "perspectiveId": "columbus",
+  "featureId": "central-america-coast",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1502,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Lettera rarissima (1503)"
+   }
+  ],
+  "description": "Fourth voyage: Honduras to Panama.",
+  "historicalName": "Veragua",
+  "earliestPossibleYear": 1502,
+  "coverage": "coastal"
+ },
+ {
+  "id": "columbus-central-america-coast-misconception-1503",
+  "perspectiveId": "columbus",
+  "featureId": "central-america-coast",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1503,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-writings",
+    "locator": "Lettera rarissima: Veragua near the Ganges"
+   }
+  ],
+  "description": "Columbus wrote that the coast of Veragua was only ten days from the Ganges.",
+  "historicalName": "Ganges / Cathay",
+  "earliestPossibleYear": 1502
+ }
+]

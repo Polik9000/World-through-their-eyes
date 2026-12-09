@@ -1,0 +1,798 @@
+[
+ {
+  "id": "rome-italy-visited-20",
+  "perspectiveId": "rome",
+  "featureId": "italy",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 20,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "strabo",
+    "locator": "Book 5 (Italy)"
+   }
+  ],
+  "description": "The Italian peninsula, home of the Roman state.",
+  "historicalName": "Italia",
+  "earliestPossibleYear": -509
+ },
+ {
+  "id": "rome-greece-visited-20",
+  "perspectiveId": "rome",
+  "featureId": "greece",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 20,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "strabo",
+    "locator": "Books 8–9 (Peloponnese, central Greece)"
+   }
+  ],
+  "description": "Roman province of Achaea from 27 BCE; long familiar to Roman elites.",
+  "historicalName": "Achaea / Graecia",
+  "earliestPossibleYear": -146
+ },
+ {
+  "id": "rome-anatolia-visited-20",
+  "perspectiveId": "rome",
+  "featureId": "anatolia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 20,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "strabo",
+    "locator": "Books 12–14 (Asia Minor)"
+   }
+  ],
+  "description": "Strabo, from Pontus, describes Anatolia in detail.",
+  "historicalName": "Asia / Pontus / Cappadocia",
+  "earliestPossibleYear": -133
+ },
+ {
+  "id": "rome-levant-visited-20",
+  "perspectiveId": "rome",
+  "featureId": "levant",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 20,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "strabo",
+    "locator": "Book 16 (Syria, Phoenicia, Judaea, Arabia)"
+   }
+  ],
+  "description": "Syria became a province in 64 BCE.",
+  "historicalName": "Syria / Iudaea",
+  "earliestPossibleYear": -64
+ },
+ {
+  "id": "rome-egypt-visited-14",
+  "perspectiveId": "rome",
+  "featureId": "egypt",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 14,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "res-gestae",
+    "locator": "27 (Egypt added to the empire)"
+   }
+  ],
+  "description": "Annexed in 30 BCE after Actium.",
+  "historicalName": "Aegyptus",
+  "earliestPossibleYear": -30
+ },
+ {
+  "id": "rome-libya-visited-20",
+  "perspectiveId": "rome",
+  "featureId": "libya",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 20,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "strabo",
+    "locator": "17.3 (Libya and Mauretania; Cyrenaica)"
+   }
+  ],
+  "description": "The provinces of Africa (146 BCE) and Cyrene (74 BCE) put the North African coast under Roman administration.",
+  "historicalName": "Africa / Cyrenaica",
+  "earliestPossibleYear": -146,
+  "coverage": "coastal"
+ },
+ {
+  "id": "rome-iberia-visited-14",
+  "perspectiveId": "rome",
+  "featureId": "iberia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 14,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "res-gestae",
+    "locator": "26 (pacification of Hispania)"
+   },
+   {
+    "sourceId": "strabo",
+    "locator": "Book 3 (Iberia)"
+   }
+  ],
+  "description": "Roman provinces from 197 BCE; fully conquered under Augustus.",
+  "historicalName": "Hispania",
+  "earliestPossibleYear": -218
+ },
+ {
+  "id": "rome-gaul-visited--52",
+  "perspectiveId": "rome",
+  "featureId": "gaul",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -52,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "caesar-bg",
+    "locator": "1.1 (the three parts of Gaul)"
+   }
+  ],
+  "description": "Caesar's conquest (58–50 BCE) gave a detailed first-hand description; the south had been a province since c. 121 BCE.",
+  "historicalName": "Gallia",
+  "earliestPossibleYear": -121
+ },
+ {
+  "id": "rome-britain-visited-caesar",
+  "perspectiveId": "rome",
+  "featureId": "britain",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -54,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "caesar-bg",
+    "locator": "4.20–36, 5.8–23 (the expeditions of 55 and 54 BCE)"
+   }
+  ],
+  "description": "Caesar landed in south-east Britain twice and crossed the Thames.",
+  "historicalName": "Britannia",
+  "howKnown": "Caesar's expeditions",
+  "earliestPossibleYear": -55,
+  "coverage": "partial"
+ },
+ {
+  "id": "rome-britain-visited-84",
+  "perspectiveId": "rome",
+  "featureId": "britain",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 84,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "tacitus-agricola",
+    "locator": "10 (Agricola's fleet circumnavigates Britain)"
+   }
+  ],
+  "description": "After Agricola's campaigns (77–84) the fleet sailed round the north and proved Britain to be an island.",
+  "historicalName": "Britannia",
+  "howKnown": "Roman fleet and army",
+  "earliestPossibleYear": 83
+ },
+ {
+  "id": "rome-ireland-mentioned-caesar",
+  "perspectiveId": "rome",
+  "featureId": "ireland",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -54,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "caesar-bg",
+    "locator": "5.13 (Hibernia, 'half the size of Britain')"
+   }
+  ],
+  "description": "Known as an island west of Britain.",
+  "historicalName": "Hibernia",
+  "earliestPossibleYear": -54
+ },
+ {
+  "id": "rome-ireland-indirect_report-84",
+  "perspectiveId": "rome",
+  "featureId": "ireland",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 84,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "tacitus-agricola",
+    "locator": "24 (information from traders; Agricola's plan to invade)"
+   }
+  ],
+  "description": "Merchants supplied harbours and approaches; Agricola considered conquering it.",
+  "historicalName": "Hibernia",
+  "earliestPossibleYear": 80,
+  "supersedes": [
+   "rome-ireland-mentioned-caesar"
+  ]
+ },
+ {
+  "id": "rome-thule-legendary-virgil",
+  "perspectiveId": "rome",
+  "featureId": "thule",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": -29,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "virgil-georgics",
+    "locator": "1.30 ('ultima Thule')"
+   }
+  ],
+  "description": "Used as a poetic name for the end of the world.",
+  "historicalName": "Thule"
+ },
+ {
+  "id": "rome-thule-indirect_report-84",
+  "perspectiveId": "rome",
+  "featureId": "thule",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 84,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "tacitus-agricola",
+    "locator": "10 ('Thule was sighted')"
+   }
+  ],
+  "description": "Agricola's fleet is said to have sighted Thule from the north of Britain, but not landed; the identification is uncertain.",
+  "historicalName": "Thule",
+  "earliestPossibleYear": 83,
+  "supersedes": [
+   "rome-thule-legendary-virgil"
+  ],
+  "interpretationNotes": "Identification (Shetland, Iceland, Norway) is debated; the Pleiades point is only a representative location."
+ },
+ {
+  "id": "rome-germania-visited-14",
+  "perspectiveId": "rome",
+  "featureId": "germania",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 14,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "res-gestae",
+    "locator": "26 (Roman fleet reaches the Cimbrian peninsula; armies to the Elbe)"
+   },
+   {
+    "sourceId": "strabo",
+    "locator": "7.1.3"
+   }
+  ],
+  "description": "Augustan campaigns reached the Elbe; the conquest was abandoned after 9 CE.",
+  "historicalName": "Germania",
+  "earliestPossibleYear": -12,
+  "coverage": "partial"
+ },
+ {
+  "id": "rome-germania-indirect_report-98",
+  "perspectiveId": "rome",
+  "featureId": "germania",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 98,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "tacitus-germania",
+    "locator": "Chapters 1–46"
+   }
+  ],
+  "description": "An ethnographic treatise based on reports and earlier authors.",
+  "historicalName": "Germania",
+  "earliestPossibleYear": 98
+ },
+ {
+  "id": "rome-scandinavia-misconception-77",
+  "perspectiveId": "rome",
+  "featureId": "scandinavia",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 77,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pliny-nh",
+    "locator": "4.96–97 (Scatinavia, 'of unknown size'; Codanus bay)"
+   },
+   {
+    "sourceId": "tacitus-germania",
+    "locator": "44–45 (Suiones 'in the Ocean itself')"
+   }
+  ],
+  "description": "Treated as a very large island, whose extent nobody knew. The Scandinavian peninsula was not recognised as such.",
+  "historicalName": "Scatinavia",
+  "howKnown": "Reports through Germanic intermediaries",
+  "earliestPossibleYear": 12
+ },
+ {
+  "id": "rome-persia-indirect_report-77",
+  "perspectiveId": "rome",
+  "featureId": "persia",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 77,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pliny-nh",
+    "locator": "Book 6 (Parthia, Persia)"
+   }
+  ],
+  "description": "Parthia was Rome's neighbour and rival; Pliny catalogues its provinces.",
+  "historicalName": "Parthia / Persis",
+  "earliestPossibleYear": -100
+ },
+ {
+  "id": "rome-mesopotamia-visited-116",
+  "perspectiveId": "rome",
+  "featureId": "mesopotamia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 116,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cass-dio",
+    "locator": "68.28 (Trajan reaches the Persian Gulf)"
+   }
+  ],
+  "description": "Trajan's campaign took Roman armies to Ctesiphon and the head of the Persian Gulf (116 CE).",
+  "historicalName": "Mesopotamia / Assyria",
+  "howKnown": "Trajan's campaign",
+  "earliestPossibleYear": -53,
+  "coverage": "partial"
+ },
+ {
+  "id": "rome-ctesiphon-visited-116",
+  "perspectiveId": "rome",
+  "featureId": "ctesiphon",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 116,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cass-dio",
+    "locator": "68.28"
+   }
+  ],
+  "description": "Captured by Trajan in 116 CE.",
+  "historicalName": "Ctesiphon",
+  "howKnown": "Trajan's campaign",
+  "earliestPossibleYear": 116
+ },
+ {
+  "id": "rome-arabia-visited-14",
+  "perspectiveId": "rome",
+  "featureId": "arabia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 14,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "res-gestae",
+    "locator": "26 (army penetrates to Mariba, Arabia Felix)"
+   },
+   {
+    "sourceId": "strabo",
+    "locator": "16.4.22–24 (Aelius Gallus)"
+   }
+  ],
+  "description": "Aelius Gallus's expedition (26–25 BCE) reached southern Arabia.",
+  "historicalName": "Arabia Felix",
+  "howKnown": "Aelius Gallus's expedition",
+  "earliestPossibleYear": -26,
+  "coverage": "partial"
+ },
+ {
+  "id": "rome-nubia-sudan-visited-14",
+  "perspectiveId": "rome",
+  "featureId": "nubia-sudan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 14,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "res-gestae",
+    "locator": "26 (army reaches Nabata/Napata)"
+   }
+  ],
+  "description": "A Roman army went as far as Napata (c. 25–22 BCE).",
+  "historicalName": "Aethiopia",
+  "earliestPossibleYear": -25,
+  "coverage": "partial"
+ },
+ {
+  "id": "rome-meroe-visited-62",
+  "perspectiveId": "rome",
+  "featureId": "meroe",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 62,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "seneca-nq",
+    "locator": "6.8.3–4 (Neronian expedition to find the Nile source)"
+   }
+  ],
+  "description": "A reconnaissance sent by Nero passed Meroë and pressed far south.",
+  "historicalName": "Meroe",
+  "earliestPossibleYear": 61
+ },
+ {
+  "id": "rome-nile-sources-documented_unknown-62",
+  "perspectiveId": "rome",
+  "featureId": "nile-sources",
+  "knowledgeType": "documented_unknown",
+  "firstDocumentedYear": 62,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "seneca-nq",
+    "locator": "6.8.3–4 (centurions reach impassable marshes)"
+   }
+  ],
+  "description": "Nero's explorers reached impassable marshes (the Sudd) and could go no further; the source remained unknown, as Seneca states.",
+  "historicalName": "Sources of the Nile",
+  "howKnown": "Explicit report of failure",
+  "earliestPossibleYear": 61
+ },
+ {
+  "id": "rome-ethiopia-visited-60",
+  "perspectiveId": "rome",
+  "featureId": "ethiopia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 60,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "4–5 (Adulis and the kingdom of Axum)"
+   }
+  ],
+  "description": "Greek-speaking merchants from Roman Egypt traded at Adulis and reported on Axum.",
+  "historicalName": "Aithiopia / Axum",
+  "earliestPossibleYear": 1,
+  "coverage": "coastal"
+ },
+ {
+  "id": "rome-east-africa-coast-visited-60",
+  "perspectiveId": "rome",
+  "featureId": "east-africa-coast",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 60,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "15–18 (coast of Azania as far as Rhapta)"
+   }
+  ],
+  "description": "The Periplus describes the African coast south to Rhapta and the Arab trade there.",
+  "historicalName": "Azania",
+  "earliestPossibleYear": 1,
+  "coverage": "coastal",
+  "transmissionId": "periplus-monsoon-route"
+ },
+ {
+  "id": "rome-rhapta-visited-60",
+  "perspectiveId": "rome",
+  "featureId": "rhapta",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 60,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "15–18 (coast of Azania as far as Rhapta)"
+   }
+  ],
+  "description": "The Periplus describes the African coast south to Rhapta and the Arab trade there.",
+  "historicalName": "Rhapta",
+  "earliestPossibleYear": 1,
+  "coverage": "coastal",
+  "transmissionId": "periplus-monsoon-route"
+ },
+ {
+  "id": "rome-india-visited-60",
+  "perspectiveId": "rome",
+  "featureId": "india",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 60,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "41–64 (Barygaza; Muziris 53–54)"
+   },
+   {
+    "sourceId": "casson-1989",
+    "locator": "Commentary"
+   }
+  ],
+  "description": "Merchants from Roman Egypt sailed the monsoon route to Barygaza and Muziris and reported in detail on the coast.",
+  "historicalName": "India (west coast)",
+  "howKnown": "Merchants of Roman Egypt",
+  "earliestPossibleYear": 1,
+  "coverage": "coastal",
+  "interpretationNotes": "Place-points are those given by Pleiades; the inland is known only by report.",
+  "transmissionId": "periplus-monsoon-route"
+ },
+ {
+  "id": "rome-muziris-visited-60",
+  "perspectiveId": "rome",
+  "featureId": "muziris",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 60,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "41–64 (Barygaza; Muziris 53–54)"
+   },
+   {
+    "sourceId": "casson-1989",
+    "locator": "Commentary"
+   }
+  ],
+  "description": "Merchants from Roman Egypt sailed the monsoon route to Barygaza and Muziris and reported in detail on the coast.",
+  "historicalName": "Muziris",
+  "howKnown": "Merchants of Roman Egypt",
+  "earliestPossibleYear": 1,
+  "coverage": "coastal",
+  "interpretationNotes": "Place-points are those given by Pleiades; the inland is known only by report.",
+  "transmissionId": "periplus-monsoon-route"
+ },
+ {
+  "id": "rome-barygaza-visited-60",
+  "perspectiveId": "rome",
+  "featureId": "barygaza",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 60,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "41–64 (Barygaza; Muziris 53–54)"
+   },
+   {
+    "sourceId": "casson-1989",
+    "locator": "Commentary"
+   }
+  ],
+  "description": "Merchants from Roman Egypt sailed the monsoon route to Barygaza and Muziris and reported in detail on the coast.",
+  "historicalName": "Barygaza",
+  "howKnown": "Merchants of Roman Egypt",
+  "earliestPossibleYear": 1,
+  "coverage": "coastal",
+  "interpretationNotes": "Place-points are those given by Pleiades; the inland is known only by report.",
+  "transmissionId": "periplus-monsoon-route"
+ },
+ {
+  "id": "rome-berenike-visited-60",
+  "perspectiveId": "rome",
+  "featureId": "berenike",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 60,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "1–3 (Berenike and Myos Hormos)"
+   }
+  ],
+  "description": "Red Sea harbour used for the Indian trade.",
+  "historicalName": "Berenike",
+  "earliestPossibleYear": 1,
+  "transmissionId": "periplus-monsoon-route"
+ },
+ {
+  "id": "rome-sri-lanka-reliable-77",
+  "perspectiveId": "rome",
+  "featureId": "sri-lanka",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 77,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pliny-nh",
+    "locator": "6.84–91 (Taprobane; the embassy under Claudius)"
+   }
+  ],
+  "description": "A freedman was blown there and Sri Lankan envoys came to Rome under Claudius; Pliny reports their account.",
+  "historicalName": "Taprobane",
+  "howKnown": "Embassy and castaway",
+  "earliestPossibleYear": 41
+ },
+ {
+  "id": "rome-golden-chersonese-mentioned-60",
+  "perspectiveId": "rome",
+  "featureId": "golden-chersonese",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": 60,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "56 (Chryse)"
+   }
+  ],
+  "description": "Named as an island or land to the east of the Ganges; no detailed information.",
+  "historicalName": "Chryse",
+  "earliestPossibleYear": 1
+ },
+ {
+  "id": "rome-china-misconception",
+  "perspectiveId": "rome",
+  "featureId": "china",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": -29,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "virgil-georgics",
+    "locator": "2.121 (Seres comb fleece from leaves)"
+   },
+   {
+    "sourceId": "pliny-nh",
+    "locator": "6.54 (Seres)"
+   }
+  ],
+  "description": "The Seres are known as silk-producers who comb it from tree leaves, an idea that persists in Pliny.",
+  "historicalName": "Seres",
+  "howKnown": "Silk trade through Parthian intermediaries",
+  "interpretationNotes": "Misconception persists in Pliny (77 CE) even after the Periplus-era information below."
+ },
+ {
+  "id": "rome-china-indirect_report-60",
+  "perspectiveId": "rome",
+  "featureId": "china",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 60,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "64 (Thina, source of silk, beyond Chryse)"
+   }
+  ],
+  "description": "The Periplus names an inland city of Thina from which silk is brought overland via Bactria.",
+  "historicalName": "Thina",
+  "howKnown": "Overland trade through Bactria",
+  "earliestPossibleYear": 1
+ },
+ {
+  "id": "rome-oxus-region-indirect_report-77",
+  "perspectiveId": "rome",
+  "featureId": "oxus-region",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 77,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pliny-nh",
+    "locator": "Book 6 (Bactria, Sogdiana)"
+   }
+  ],
+  "description": "Known by report and from Greek sources.",
+  "historicalName": "Bactriana",
+  "earliestPossibleYear": -100
+ },
+ {
+  "id": "rome-maghreb-visited-77",
+  "perspectiveId": "rome",
+  "featureId": "maghreb",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 77,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pliny-nh",
+    "locator": "5.14–15 (Suetonius Paulinus crosses the Atlas, 42 CE)"
+   }
+  ],
+  "description": "Romans crossed the Atlas range in 42 CE.",
+  "historicalName": "Mauretania",
+  "earliestPossibleYear": 42,
+  "coverage": "partial"
+ },
+ {
+  "id": "rome-sahara-interior-visited-77",
+  "perspectiveId": "rome",
+  "featureId": "sahara-interior",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 77,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pliny-nh",
+    "locator": "5.36–38 (Cornelius Balbus, 19 BCE; Garamantes)"
+   }
+  ],
+  "description": "Cornelius Balbus campaigned against the Garamantes; Pliny lists the oases and towns.",
+  "historicalName": "Libye interior",
+  "howKnown": "Balbus's expedition",
+  "earliestPossibleYear": -19,
+  "coverage": "partial"
+ },
+ {
+  "id": "rome-black-sea-steppe-reliable-20",
+  "perspectiveId": "rome",
+  "featureId": "black-sea-steppe",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 20,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "strabo",
+    "locator": "Book 7 (Pontic coast and Scythia)"
+   }
+  ],
+  "description": "Known from the Black Sea cities and Greek sources.",
+  "historicalName": "Scythia / Sarmatia",
+  "earliestPossibleYear": -100,
+  "coverage": "coastal"
+ },
+ {
+  "id": "rome-canary-islands-visited-77",
+  "perspectiveId": "rome",
+  "featureId": "canary-islands",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 77,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "pliny-nh",
+    "locator": "6.201–205 (Juba II and the Fortunate Islands)"
+   }
+  ],
+  "description": "King Juba II of Mauretania sent an expedition to the islands.",
+  "historicalName": "Fortunatae Insulae",
+  "earliestPossibleYear": -25
+ }
+]

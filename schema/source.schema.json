@@ -1,0 +1,67 @@
+{
+ "$id": "source",
+ "title": "Source",
+ "type": "object",
+ "required": [
+  "id",
+  "author",
+  "title",
+  "kind",
+  "dateFrom",
+  "dateTo",
+  "verification"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "author": {
+   "type": "string"
+  },
+  "title": {
+   "type": "string"
+  },
+  "kind": {
+   "enum": [
+    "primary_text",
+    "contemporary_map",
+    "secondary_academic",
+    "reference_work",
+    "archaeological_report",
+    "modern_reconstruction"
+   ]
+  },
+  "dateFrom": {
+   "type": "integer",
+   "not": {
+    "const": 0
+   },
+   "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+  },
+  "dateTo": {
+   "type": "integer",
+   "not": {
+    "const": 0
+   },
+   "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+  },
+  "suggestedEdition": {
+   "type": "string"
+  },
+  "url": {
+   "type": "string",
+   "pattern": "^https?://"
+  },
+  "note": {
+   "type": "string"
+  },
+  "verification": {
+   "enum": [
+    "unreviewed",
+    "locator_checked",
+    "expert_reviewed"
+   ]
+  }
+ }
+}

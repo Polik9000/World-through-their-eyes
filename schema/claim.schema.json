@@ -1,0 +1,199 @@
+{
+ "$id": "claim",
+ "title": "KnowledgeClaim",
+ "type": "object",
+ "required": [
+  "id",
+  "perspectiveId",
+  "featureId",
+  "knowledgeType",
+  "firstDocumentedYear",
+  "confidence",
+  "evidenceType",
+  "citations",
+  "description"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9_-]*$"
+  },
+  "perspectiveId": {
+   "type": "string"
+  },
+  "featureId": {
+   "type": "string"
+  },
+  "knowledgeType": {
+   "enum": [
+    "visited",
+    "reliable",
+    "indirect_report",
+    "mentioned",
+    "legendary",
+    "misconception",
+    "documented_unknown"
+   ]
+  },
+  "earliestPossibleYear": {
+   "anyOf": [
+    {
+     "type": "integer",
+     "not": {
+      "const": 0
+     },
+     "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "latestPossibleYear": {
+   "anyOf": [
+    {
+     "type": "integer",
+     "not": {
+      "const": 0
+     },
+     "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "firstDocumentedYear": {
+   "type": "integer",
+   "not": {
+    "const": 0
+   },
+   "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+  },
+  "validUntilYear": {
+   "anyOf": [
+    {
+     "type": "integer",
+     "not": {
+      "const": 0
+     },
+     "description": "Signed astronomical-style year with NO year 0: -1 = 1 BCE, 1 = 1 CE."
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "confidence": {
+   "enum": [
+    "secure",
+    "probable",
+    "uncertain",
+    "disputed"
+   ]
+  },
+  "evidenceType": {
+   "enum": [
+    "primary_source",
+    "contemporary_map",
+    "secondary_academic",
+    "archaeological_evidence",
+    "modern_reconstruction",
+    "reasoned_inference",
+    "speculative_illustration",
+    "insufficient_evidence"
+   ]
+  },
+  "evidenceBasis": {
+   "enum": [
+    "direct_evidence",
+    "scholarly_generalization",
+    "plausible_estimate",
+    "unknown"
+   ]
+  },
+  "coverage": {
+   "enum": [
+    "full",
+    "partial",
+    "coastal",
+    "point",
+    "local"
+   ]
+  },
+  "citations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "sourceId",
+     "locator"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "sourceId": {
+      "type": "string"
+     },
+     "locator": {
+      "type": "string",
+      "minLength": 2
+     },
+     "quote": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "historicalName": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "description": {
+   "type": "string",
+   "minLength": 10
+  },
+  "howKnown": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "geometryId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "isReconstruction": {
+   "type": "boolean"
+  },
+  "interpretationNotes": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supersedes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "transmissionId": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "reviewStatus": {
+   "enum": [
+    "draft",
+    "citation_checked",
+    "expert_reviewed"
+   ]
+  }
+ }
+}

@@ -16,7 +16,8 @@ const MODERN_NAMES = ['United States', 'Germany', 'France', 'Italy', 'Spain', 'R
 const KIND_FOR_EVIDENCE = {
   primary_source: ['primary_text'], contemporary_map: ['contemporary_map'], secondary_academic: ['secondary_academic'], archaeological_evidence: ['archaeological_report'],
 }
-const RANK_START = (c) => c.firstDocumentedYear ?? c.latestPossibleYear ?? c.earliestPossibleYear
+// The start of a claim is its first documented year. Earliest/latest possible bounds are uncertainty ranges, never the start.
+const RANK_START = (c) => c.firstDocumentedYear
 
 function lonLatOk(c) { return Array.isArray(c) && c.length >= 2 && Number.isFinite(c[0]) && Number.isFinite(c[1]) && Math.abs(c[0]) <= 180 && Math.abs(c[1]) <= 90 }
 function walkCoords(coords, fn) { if (typeof coords[0] === 'number') fn(coords); else coords.forEach((c) => walkCoords(c, fn)) }
@@ -63,7 +64,11 @@ export function validateAtlas(data) {
   }
 
   // 4. Sources
-  for (const s of data.sources || []) if (s.dateFrom > s.dateTo) err(`source "${s.id}": dateFrom after dateTo`)
+  for (const s of data.sources || []) {
+    if (s.dateFrom > s.dateTo) err(`source "${s.id}": dateFrom after dateTo`)
+    if (['locator_checked', 'expert_reviewed'].includes(s.verification) && !(s.url || s.access?.urls?.length)) err(`source "${s.id}": verification "${s.verification}" requires a url`)
+    if (s.verification === 'source_located' && !s.access?.checkedOn) err(`source "${s.id}": source_located requires access.checkedOn`)
+  }
 
   // 5. Claims
   const claimsByKey = new Map()
@@ -84,6 +89,25 @@ export function validateAtlas(data) {
       if (e != null && e < p.existsFrom) err(`${w}: earliestPossibleYear ${e} precedes the existence of perspective "${p.id}"`)
       if (c.validUntilYear != null && c.validUntilYear > p.existsTo) err(`${w}: validUntilYear ${c.validUntilYear} exceeds the existence of perspective "${p.id}"`)
     }
+    // --- temporal semantics (docs/HISTORICAL_DATA_STANDARDS.md §Time) ---
+    if (c.latestPossibleYear != null && c.latestPossibleYear > start) err(`${w}: latestPossibleYear (${c.latestPossibleYear}) is after the first documented year (${start})`)
+    if (c.evidenceYear != null && c.evidenceYear < start) err(`${w}: evidenceYear (${c.evidenceYear}) precedes firstDocumentedYear (${start})`)
+    if (c.retrospective && !(c.evidenceYear > start)) err(`${w}: retrospective claims need evidenceYear later than firstDocumentedYear`)
+    if (!c.retrospective && c.evidenceYear != null && c.evidenceYear !== start) err(`${w}: evidenceYear differs from firstDocumentedYear but the claim is not marked retrospective`)
+    if (c.persistence === 'attested_period' && c.lastAttestedYear == null) err(`${w}: persistence "attested_period" requires lastAttestedYear`)
+    if (c.lastAttestedYear != null && c.lastAttestedYear < start) err(`${w}: lastAttestedYear before first documented year`)
+    if (c.validUntilYear != null && !c.endKind) err(`${w}: validUntilYear needs endKind`)
+    if (c.endKind === 'knowledge_lost' && !c.interpretationNotes) err(`${w}: knowledge_lost must be justified in interpretationNotes (never invent dates of loss)`)
+    // --- claim-level verification ---
+    const v = c.verification || { level: 'unreviewed' }
+    if (v.level !== 'unreviewed' && !v.checkedOn) err(`${w}: verification level "${v.level}" requires checkedOn`)
+    if (['locator_confirmed', 'passage_supports', 'expert_reviewed'].includes(v.level) && !v.url) err(`${w}: verification level "${v.level}" requires the url of the edition that was consulted`)
+    if (['locator_confirmed', 'passage_supports', 'expert_reviewed'].includes(v.level) && !v.checkedBy) err(`${w}: verification level "${v.level}" requires checkedBy`)
+    if (v.level === 'passage_supports' && !v.passageNote) err(`${w}: passage_supports requires passageNote`)
+    if (v.level === 'passage_supports' && v.checks && (v.checks.passageSupportsClaim !== 'confirmed')) err(`${w}: passage_supports requires checks.passageSupportsClaim = confirmed (use "partial" claims only with level locator_confirmed and a correction)`)
+    if (v.level === 'expert_reviewed' && (v.checkedBy !== 'qualified_expert' || !v.reviewer)) err(`${w}: expert_reviewed requires checkedBy "qualified_expert" and a named reviewer; AI checks may never be recorded as expert review`)
+    if (c.reviewStatus === 'expert_reviewed' && v.level !== 'expert_reviewed') err(`${w}: reviewStatus expert_reviewed conflicts with verification.level "${v.level}"`)
+    if (v.checkedBy === 'ai_assistant' && v.level === 'expert_reviewed') err(`${w}: AI-reviewed claims cannot be expert_reviewed`)
     const cites = c.citations || []
     if (!cites.length && c.evidenceType !== 'insufficient_evidence') err(`${w}: every claim needs at least one citation`)
     const srcs = []
@@ -121,12 +145,18 @@ export function validateAtlas(data) {
   const geoById = new Map((data.modernGeometry?.features || []).map((g) => [g.id ?? g.properties?.id, g]))
   for (const f of data.features || []) {
     if (f.geometry?.type === 'unlocated') { if (geoById.has(f.id)) err(`feature "${f.id}": unlocated features must have no geometry`); continue }
+    if (f.geometry?.type === 'inline') { if (!f.geometrySource || !f.geometryMethod) err(`feature "${f.id}": inline geometry requires geometrySource and geometryMethod (document how every shape was made)`) }
     const g = geoById.get(f.id)
     if (!g) { err(`feature "${f.id}": missing from modern_geometry.json (run: python3 scripts/build_geometry.py)`); continue }
     walkCoords(g.geometry.coordinates, (c) => { if (!lonLatOk(c)) err(`feature "${f.id}": invalid coordinate ${JSON.stringify(c)}`) })
     checkRings(g.geometry, `feature "${f.id}"`, err)
   }
   for (const id of geoById.keys()) if (!F.has(id)) err(`modern_geometry.json: geometry for unknown feature "${id}"`)
+  // Misleading-geometry report (aggregated so CI output stays readable)
+  const modernUsed = [...new Set((data.claims || []).filter((c) => ['visited', 'reliable'].includes(c.knowledgeType) && F.get(c.featureId)?.geometryQuality === 'modern_reference').map((c) => c.featureId))]
+  if (modernUsed.length) warn(`${modernUsed.length} feature(s) draw modern country outlines for visited/reliable knowledge (shown with a "modern reference outline" label): ${modernUsed.join(', ')}`)
+  const circles = (data.features || []).filter((f) => f.geometryQuality === 'schematic_circle').map((f) => f.id)
+  if (circles.length) warn(`${circles.length} feature(s) are schematic circles with no historical basis: ${circles.join(', ')}`)
   const used = new Set((data.claims || []).map((c) => c.featureId))
   for (const f of data.features || []) if (!used.has(f.id)) warn(`feature "${f.id}" is not used by any claim`)
   const cited = new Set()

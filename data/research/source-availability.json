@@ -1,0 +1,145 @@
+{
+ "tool": "scripts/research/probe-sources.mjs",
+ "results": [
+  {
+   "id": "pleiades",
+   "url": "https://pleiades.stoa.org/places/423025/json",
+   "note": "Per-place JSON; bulk dumps at atlantides.org/downloads/pleiades/",
+   "checkedOn": "2026-12-09",
+   "http": 200,
+   "contentType": "application/json; charset=utf-8",
+   "bytes": 167766,
+   "parsed": true,
+   "status": "reachable"
+  },
+  {
+   "id": "perseus-cts",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/__cts__.xml",
+   "note": "TEI/CTS texts in GitHub repos canonical-greekLit / canonical-latinLit",
+   "checkedOn": "2026-12-09",
+   "http": 200,
+   "contentType": "text/plain; charset=utf-8",
+   "bytes": 1115,
+   "parsed": true,
+   "status": "reachable"
+  },
+  {
+   "id": "perseus-reader",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=44",
+   "note": "Legacy hopper reader (HTML)",
+   "checkedOn": "2026-12-09",
+   "http": 200,
+   "contentType": "text/html;charset=UTF-8",
+   "bytes": 1164464,
+   "parsed": true,
+   "status": "reachable"
+  },
+  {
+   "id": "whg",
+   "url": "https://whgazetteer.org/api/place/?q=Ephesus",
+   "note": "World Historical Gazetteer API",
+   "checkedOn": "2026-12-09",
+   "http": 404,
+   "contentType": "text/html; charset=utf-8",
+   "bytes": 17583,
+   "parsed": false,
+   "status": "unusable"
+  },
+  {
+   "id": "internet-archive-search",
+   "url": "https://archive.org/advancedsearch.php?q=title%3Ageography+AND+creator%3Astrabo&fl%5B%5D=identifier&rows=2&output=json",
+   "note": "Search API; item metadata at /metadata/<id>",
+   "checkedOn": "2026-12-09",
+   "http": 200,
+   "contentType": "application/json",
+   "bytes": 308,
+   "parsed": true,
+   "status": "reachable"
+  },
+  {
+   "id": "gutendex",
+   "url": "https://gutendex.com/books/?search=herodotus",
+   "note": "Unofficial JSON mirror of Project Gutenberg catalogue",
+   "checkedOn": "2026-12-09",
+   "http": 200,
+   "contentType": "application/json",
+   "bytes": 24992,
+   "parsed": true,
+   "status": "reachable"
+  },
+  {
+   "id": "gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/search/?query=herodotus",
+   "note": "Official catalogue; robots.txt restricts bulk crawling — use the offline catalogue feed",
+   "checkedOn": "2026-12-09",
+   "http": 200,
+   "contentType": "text/html;charset=utf-8",
+   "bytes": 16526,
+   "parsed": true,
+   "status": "reachable"
+  },
+  {
+   "id": "ctext-api",
+   "url": "https://api.ctext.org/gettext?urn=ctp:analects/xue-er",
+   "note": "Chinese Text Project API; daily request limit without a subscription",
+   "checkedOn": "2026-12-09",
+   "http": 200,
+   "contentType": "application/json; charset=utf-8",
+   "bytes": 281,
+   "parsed": true,
+   "status": "reachable"
+  },
+  {
+   "id": "wikisource",
+   "url": "https://en.wikisource.org/w/api.php?action=query&list=search&srsearch=Periplus&format=json",
+   "note": "MediaWiki API; requires descriptive User-Agent",
+   "checkedOn": "2026-12-09",
+   "http": 200,
+   "contentType": "application/json; charset=utf-8",
+   "bytes": 4214,
+   "parsed": true,
+   "status": "reachable"
+  },
+  {
+   "id": "commons",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File:Hereford-Karte.jpg&prop=imageinfo&iiprop=extmetadata%7Curl&format=json",
+   "note": "Licence metadata per file via extmetadata",
+   "checkedOn": "2026-12-09",
+   "http": 200,
+   "contentType": "application/json; charset=utf-8",
+   "bytes": 2338,
+   "parsed": true,
+   "status": "reachable"
+  },
+  {
+   "id": "loc",
+   "url": "https://www.loc.gov/maps/?q=ptolemy&fo=json&c=2",
+   "note": "loc.gov JSON API; rights statements per item",
+   "checkedOn": "2026-12-09",
+   "status": "error",
+   "error": "The operation was aborted due to timeout"
+  },
+  {
+   "id": "gallica-sru",
+   "url": "https://gallica.bnf.fr/SRU?operation=searchRetrieve&version=1.2&query=%28gallica%20all%20%22mappemonde%22%29&maximumRecords=1",
+   "note": "Gallica SRU search; reuse conditions per document",
+   "checkedOn": "2026-12-09",
+   "http": 403,
+   "contentType": "text/html; charset=UTF-8",
+   "bytes": 5216,
+   "parsed": true,
+   "status": "unusable"
+  },
+  {
+   "id": "david-rumsey",
+   "url": "https://www.davidrumsey.com/",
+   "note": "No public API; image licence CC BY-NC-SA — not importable",
+   "checkedOn": "2026-12-09",
+   "http": 200,
+   "contentType": "text/html; charset=utf-8",
+   "bytes": 165875,
+   "parsed": true,
+   "status": "reachable"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+name: Historical claim
+description: Propose a claim about what a perspective documented or believed
+labels: [claim]
+body:
+  - type: input
+    id: perspective
+    attributes: {label: Perspective, description: "Whose knowledge? (civilisation, group or individual; for scholars' views do not attribute to a whole civilisation)"}
+    validations: {required: true}
+  - type: input
+    id: place
+    attributes: {label: Place or region}
+    validations: {required: true}
+  - type: textarea
+    id: statement
+    attributes: {label: What did they document or believe?, description: State what the source says, not what was true.}
+    validations: {required: true}
+  - type: input
+    id: year
+    attributes: {label: Date of the knowledge, description: "Signed year (-44 = 44 BCE). Say whether this is the described event or the date of the writing."}
+    validations: {required: true}
+  - type: textarea
+    id: source
+    attributes: {label: Primary source and exact locator, description: "Work, edition, book/chapter/section/page. Only what you have seen. Do not guess page numbers."}
+    validations: {required: true}
+  - type: dropdown
+    id: checked
+    attributes:
+      label: How much did you check?
+      options: [I have not opened the source, I located an edition, I confirmed the locator, I read the passage and it supports the claim]
+    validations: {required: true}
+  - type: textarea
+    id: caveats
+    attributes: {label: Uncertainty, competing interpretations, geometry notes}

@@ -1,19 +1,32 @@
-// End-to-end smoke tests. Requires `npm run build` first; serves dist/ via vite preview.
+// End-to-end tests (Playwright + Chromium). Requires `npm run build` first; serves dist/ via `vite preview`.
+//   npm ci && npx playwright install --with-deps chromium   (once; CI does this)   then   npm run build && npm run e2e
+// Set CHROMIUM_PATH to use an already-installed Chromium instead of the Playwright-managed one.
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
+import { chromium } from 'playwright'
 const require = createRequire(import.meta.url)
-const { chromium } = require('playwright')
-const PORT = 4179, URL = `http://localhost:${PORT}/`
+const PORT = Number(process.env.E2E_PORT || 4179), URL = `http://localhost:${PORT}/`
 const srv = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' })
-await new Promise((r) => setTimeout(r, 2500))
+process.on('exit', () => srv.kill())
+for (let i = 0; ; i++) { // wait for the preview server instead of sleeping a fixed time
+  try { if ((await fetch(URL)).ok) break } catch { /* not up yet */ }
+  if (i > 60) { console.error('preview server did not start'); process.exit(1) }
+  await new Promise((r) => setTimeout(r, 500))
+}
 const SHOTS = process.env.SHOTS || 'test-results'
 import { mkdirSync } from 'node:fs'; mkdirSync(SHOTS, { recursive: true })
 const results = []
 const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? ' — ' + extra : ''}`) }
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const errors = []
+const commonsRequests = []
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64')
 async function open(vp, hash = '#/') {
-  const p = await browser.newPage({ viewport: vp })
+  const ctx = await browser.newContext({ viewport: vp })
+  // Gallery images are hot-linked from Wikimedia Commons. Stub them so the suite is deterministic and offline-safe;
+  // the test still verifies that every gallery entry requests a Special:FilePath URL.
+  await ctx.route(/commons\.wikimedia\.org|upload\.wikimedia\.org/, (route) => { commonsRequests.push(route.request().url()); return route.fulfill({ status: 200, contentType: 'image/png', body: PNG }) })
+  const p = await ctx.newPage()
   p.on('pageerror', (e) => errors.push(e.message))
   p.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   await p.goto(URL + hash); await p.waitForSelector('.maplibregl-canvas', { timeout: 15000 }); await p.waitForTimeout(1500)
@@ -76,6 +89,29 @@ try {
   check('info panel shows claims with sources', cites > 0, `${cites} source lines`)
   check('citation has locator text', /\S/.test(await d.locator('.infopanel .srcs li').first().innerText().catch(() => '')))
   await d.screenshot({ path: `${SHOTS}/feature-info.png` })
+  // claim-level verification and geometry quality are visible in the info panel
+  await d.goto(URL + '#p=greek&y=-430&m=known'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(1500)
+  await d.locator('.places button[data-id="levant"]').click(); await d.waitForTimeout(600)
+  check('claim shows a verification badge (passage read, AI check)', (await d.locator('.infopanel .verif[data-ver="passage_supports"]').count()) >= 1)
+  check('AI verification is never labelled expert review', (await d.locator('.infopanel .verif[data-ver="expert_reviewed"]').count()) === 0 && /not expert/i.test(await d.locator('.infopanel .badge.cver').first().innerText()))
+  await d.locator('.infopanel .verif summary').first().click(); await d.waitForTimeout(200)
+  check('verification details list the edition and what the passage says', /Edition consulted/.test(await d.locator('.infopanel .verif dl').first().innerText()) && /What the passage says/.test(await d.locator('.infopanel .verif dl').first().innerText()))
+  await d.goto(URL + '#p=rome&y=20&m=known&f=anatolia'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(1500)
+  check('Anatolia is an approximate region, labelled as such', (await d.locator('.infopanel .badge.gq[data-gq="approximate_region"]').count()) === 1)
+  // coverage panel
+  await d.click('[data-testid="open-coverage"]'); await d.waitForTimeout(300)
+  check('coverage panel opens with a table', (await d.locator('[data-testid="coverage-panel"] table.cov tbody tr').count()) >= 10)
+  check('coverage panel separates non-existence from missing data', (await d.locator('.cell.not_existing').count()) > 0 && (await d.locator('.cell.no_data').count()) > 0)
+  await d.screenshot({ path: `${SHOTS}/coverage.png` }); await d.keyboard.press('Escape'); await d.waitForTimeout(200)
+  check('Escape closes coverage panel', (await d.locator('[data-testid="coverage-panel"]').count()) === 0)
+  // fog + globe toggles do not break rendering
+  await d.click('[data-testid="toggle-fog"]'); await d.waitForTimeout(300); check('fog toggles', (await d.locator('[data-testid="toggle-fog"][aria-pressed="true"]').count()) === 1)
+  await d.click('[data-testid="toggle-fog"]')
+  await d.click('[data-testid="toggle-globe"]'); await d.waitForTimeout(1500)
+  const proj = await d.evaluate(() => window.__maps?.[0]?.getProjection?.()?.type)
+  check('globe projection can be enabled', proj === 'globe', String(proj)); await d.screenshot({ path: `${SHOTS}/globe.png` })
+  await d.click('[data-testid="toggle-globe"]'); await d.waitForTimeout(500)
+  await d.goto(URL + '#p=ptolemy&y=150&m=known'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(1500)
   // axe
   await d.addScriptTag({ path: require.resolve('axe-core') })
   const axe = await d.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}(${v.nodes.length})`))
@@ -84,12 +120,15 @@ try {
   await d.click('text=Map gallery'); check('gallery opens', await d.locator('.modal').isVisible())
   for (const img of await d.locator('.modal img').all()) { await img.scrollIntoViewIfNeeded(); await d.waitForTimeout(1200) } // images are loading="lazy"
   await d.waitForTimeout(1500)
+  check('gallery shows at least one image for Ptolemy', (await d.locator('.modal img').count()) >= 1)
   const broken = await d.evaluate(() => [...document.querySelectorAll('.modal img')].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.alt || i.src.slice(-40)))
   check('gallery images all load', broken.length === 0, broken.join(', '))
+  check('gallery requests Commons via Special:FilePath', commonsRequests.some((u) => /Special:FilePath\//.test(u)), `${commonsRequests.length} requests`)
   await d.screenshot({ path: `${SHOTS}/gallery.png` })
   await d.keyboard.press('Escape'); await d.waitForTimeout(300); check('Escape closes gallery', (await d.locator('.modal').count()) === 0)
   // compare: B defaults to a perspective that exists at the date
   await d.goto(URL + '#p=latin-europe&y=1491&m=compare'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2500)
+  check('compare summary explains absence of evidence', /never reported as ignorance/i.test(await d.locator('[data-testid="compare-summary"]').innerText().catch(() => '')))
   check('compare: no "not modelled" pane by default', (await d.locator('.empty-state').count()) === 0)
   await d.screenshot({ path: `${SHOTS}/compare.png` })
   // mobile

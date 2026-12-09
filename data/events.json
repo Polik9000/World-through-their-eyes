@@ -548,7 +548,7 @@
    "latin-europe"
   ],
   "featureIds": [
-   "brazil"
+   "cabral-landfall"
   ],
   "citations": [
    {
@@ -583,9 +583,7 @@
   "perspectiveIds": [
    "latin-europe"
   ],
-  "featureIds": [
-   "brazil"
-  ],
+  "featureIds": [],
   "citations": [
    {
     "sourceId": "waldseemuller",
@@ -602,7 +600,7 @@
    "latin-europe"
   ],
   "featureIds": [
-   "mexico"
+   "tenochtitlan"
   ],
   "citations": [
    {

@@ -1,0 +1,16 @@
+name: Correction
+description: Report a claim, date, place, shape, citation or translation that is wrong or overstated
+labels: [correction]
+body:
+  - type: input
+    id: item
+    attributes: {label: Claim, feature or source id (or a link to the app view)}
+    validations: {required: true}
+  - type: textarea
+    id: problem
+    attributes: {label: What is wrong?, description: "Wrong date, wrong holder of the knowledge, overreach vs the passage, bad locator, bad shape, mistranslation…"}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: Evidence for the correction, description: Source and locator you have seen.}
+    validations: {required: true}

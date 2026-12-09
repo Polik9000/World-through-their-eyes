@@ -1,0 +1,190 @@
+{
+ "tool": "scripts/research/verify-pleiades.mjs",
+ "toleranceKm": 25,
+ "results": [
+  {
+   "featureId": "rome",
+   "pleiadesId": "423025",
+   "checkedOn": "2026-12-09",
+   "title": "Roma",
+   "placeTypes": [
+    "urban",
+    "settlement"
+   ],
+   "license": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "alexandria",
+   "pleiadesId": "727070",
+   "checkedOn": "2026-12-09",
+   "title": "Alexandria",
+   "placeTypes": [
+    "settlement",
+    "port"
+   ],
+   "license": "Copyright © The Creators. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "babylon",
+   "pleiadesId": "893951",
+   "checkedOn": "2026-12-09",
+   "title": "Babylon",
+   "placeTypes": [
+    "urban",
+    "settlement",
+    "archaeological-site"
+   ],
+   "license": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "muziris",
+   "pleiadesId": "50146",
+   "checkedOn": "2026-12-09",
+   "title": "Muziris",
+   "placeTypes": [
+    "settlement",
+    "port"
+   ],
+   "license": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "barygaza",
+   "pleiadesId": "59737",
+   "checkedOn": "2026-12-09",
+   "title": "Barygaza",
+   "placeTypes": [
+    "settlement"
+   ],
+   "license": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "rhapta",
+   "pleiadesId": "39414",
+   "checkedOn": "2026-12-09",
+   "title": "Rhapta",
+   "placeTypes": [
+    "ruin",
+    "archipelago",
+    "mouth",
+    "delta",
+    "settlement",
+    "port"
+   ],
+   "license": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "ctesiphon",
+   "pleiadesId": "893976",
+   "checkedOn": "2026-12-09",
+   "title": "Ctesiphon",
+   "placeTypes": [
+    "urban",
+    "settlement"
+   ],
+   "license": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "berenike",
+   "pleiadesId": "785986",
+   "checkedOn": "2026-12-09",
+   "title": "Berenice/Berenike",
+   "placeTypes": [
+    "settlement",
+    "port",
+    "archaeological-site"
+   ],
+   "license": "Copyright © The Creators. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "meroe",
+   "pleiadesId": "805630",
+   "checkedOn": "2026-12-09",
+   "title": "Meroe",
+   "placeTypes": [
+    "settlement",
+    "temple-2"
+   ],
+   "license": "Copyright © The Creators. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "bactra",
+   "pleiadesId": "961886",
+   "checkedOn": "2026-12-09",
+   "title": "Bactra/Zariaspa",
+   "placeTypes": [
+    "settlement"
+   ],
+   "license": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "palibothra",
+   "pleiadesId": "59978",
+   "checkedOn": "2026-12-09",
+   "title": "Palibothra",
+   "placeTypes": [
+    "settlement"
+   ],
+   "license": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "canary-islands",
+   "pleiadesId": "149334673",
+   "checkedOn": "2026-12-09",
+   "title": "Fortunatae Insulae (Canary Islands)",
+   "placeTypes": [
+    "archipelago"
+   ],
+   "license": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 0,
+   "status": "ok"
+  },
+  {
+   "featureId": "cattigara",
+   "pleiadesId": "331631058",
+   "checkedOn": "2026-12-09",
+   "title": "Cattigara",
+   "placeTypes": [
+    "unlocated",
+    "settlement-modern"
+   ],
+   "license": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 189,
+   "status": "coordinates_differ"
+  },
+  {
+   "featureId": "thule",
+   "pleiadesId": "20624",
+   "checkedOn": "2026-12-09",
+   "title": "Thule (island)",
+   "placeTypes": [
+    "archipelago",
+    "island"
+   ],
+   "license": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+   "distanceKm": 23,
+   "status": "ok"
+  }
+ ]
+}

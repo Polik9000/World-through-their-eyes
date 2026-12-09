@@ -1,0 +1,418 @@
+[
+ {
+  "id": "herodotus-tyre-visited-430",
+  "perspectiveId": "herodotus",
+  "featureId": "tyre",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -430,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "2.44"
+   }
+  ],
+  "description": "Herodotus says he sailed to Tyre to inspect the temple of Heracles (Melqart) and questioned its priests.",
+  "howKnown": "His own account of a voyage (2.44)",
+  "earliestPossibleYear": -440,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=44",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "2.44: Herodotus says he sailed to Tyre to learn about the temple of Heracles (Melqart), saw it, and questioned the priests; he also visited Thasos. This is Herodotus's own testimony of a personal voyage. The extension 'well known to Greek traders' is not in the passage.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The visit is Herodotus's own assertion; no independent confirmation."
+  },
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture"
+  ],
+  "supersedes": []
+ },
+ {
+  "id": "herodotus-elephantine-visited-430",
+  "perspectiveId": "herodotus",
+  "featureId": "elephantine",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -430,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "2.29"
+   }
+  ],
+  "description": "Herodotus says he travelled himself as far as Elephantine and learned what lies beyond only by inquiry and hearsay.",
+  "howKnown": "His own claim of autopsy (2.29), followed by hearsay",
+  "earliestPossibleYear": -440,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=29",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "2.29: Herodotus says he went as far as Elephantine to look for himself, and beyond that learned by question and hearsay.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The journey is Herodotus's own claim; modern scholars debate how much of his travel he actually undertook.",
+   "competingInterpretations": [
+    "Herodotus travelled to Elephantine as he states",
+    "Some or all of the autopsy claims may be literary convention"
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "accessibility"
+  ],
+  "supersedes": []
+ },
+ {
+  "id": "herodotus-meroe-indirect_report-430",
+  "perspectiveId": "herodotus",
+  "featureId": "meroe",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -430,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "2.29"
+   }
+  ],
+  "description": "Named, at second hand, as a great city and the capital of the rest of Ethiopia, twelve days upriver beyond the Egyptian frontier.",
+  "howKnown": "Inquiry and hearsay beyond Elephantine",
+  "earliestPossibleYear": -440,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=29",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "2.29: travelling twelve days beyond the Deserters' stretch one comes to 'a great city called Meroe', reported at second hand.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   }
+  },
+  "dimensions": [
+   "existence",
+   "location",
+   "distance"
+  ],
+  "supersedes": []
+ },
+ {
+  "id": "herodotus-nubia-sudan-indirect_report-430",
+  "perspectiveId": "herodotus",
+  "featureId": "nubia-sudan",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -430,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "2.29–30"
+   }
+  ],
+  "description": "Reports on the upper Nile and the Ethiopians from informants beyond Elephantine, including the river route and the land of the Deserters.",
+  "howKnown": "Informants beyond Elephantine",
+  "earliestPossibleYear": -440,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=29",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "2.29: Herodotus says he went himself as far as Elephantine and learned what lies beyond by inquiry and hearsay; he then reports the river route south, including a great city called Meroe.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The visit to Elephantine is Herodotus's own assertion."
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "connectivity",
+   "distance"
+  ],
+  "supersedes": []
+ },
+ {
+  "id": "herodotus-sahara-interior-indirect_report-430",
+  "perspectiveId": "herodotus",
+  "featureId": "sahara-interior",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -430,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "2.32; 4.181–185"
+   }
+  ],
+  "description": "Relays the Nasamonian account of crossing the desert and describes a ridge of sand with salt hills and peoples as far as the Atlantes.",
+  "howKnown": "Cyrenaean informants (2.32); lists of peoples (4.181–185)",
+  "earliestPossibleYear": -440,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=32",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "2.32: Cyrenaean informants relate that Nasamonian youths crossed the Libyan desert (report relayed via king Etearchus of the Ammonians). 4.181–185: the ridge of sand with salt hills, the Ammonians, Garamantes and others, ending at the Atlantes.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The translator's note says Herodotus's distances between identifiable places are 'nearly always incorrect'; the identification of his oasis chain with a specific modern route is uncertain."
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "connectivity",
+   "environment"
+  ],
+  "supersedes": []
+ },
+ {
+  "id": "herodotus-southern-africa-indirect_report-430",
+  "perspectiveId": "herodotus",
+  "featureId": "southern-africa",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -430,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "4.42"
+   }
+  ],
+  "description": "Reports that Phoenicians sent by Necho sailed round Libya (Africa) from the Red Sea to the Pillars of Heracles in three years, and doubts one detail.",
+  "howKnown": "Report of an earlier voyage (4.42)",
+  "earliestPossibleYear": -440,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=42",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "4.42: Necho of Egypt sent Phoenicians from the Red Sea to return by the Pillars of Heracles; Herodotus reports they sailed round Libya and arrived after three years. The date 'c. 600 BCE' is a conventional date for Necho II, not stated in the passage.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The historicity of the voyage is debated; Herodotus himself expresses doubt about one detail. The map shape for 'southern Africa' is a schematic circle with no historical basis."
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity",
+   "shape",
+   "extent"
+  ],
+  "supersedes": []
+ },
+ {
+  "id": "herodotus-india-mentioned-430",
+  "perspectiveId": "herodotus",
+  "featureId": "india",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -430,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "3.98–102"
+   }
+  ],
+  "description": "India is the easternmost inhabited land of Asia, beyond which lies sand; he relays the gold-digging ants.",
+  "howKnown": "Reports from the Persian empire",
+  "earliestPossibleYear": -440,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=98",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "3.98: the Indians live nearest the sunrise of all Asian peoples known; east of India is sand. 3.102: the gold-digging 'ants' of the sandy desert.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   }
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "direction",
+   "environment"
+  ],
+  "supersedes": []
+ },
+ {
+  "id": "herodotus-arabia-mentioned-430",
+  "perspectiveId": "herodotus",
+  "featureId": "arabia",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -430,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "3.107"
+   }
+  ],
+  "description": "Arabia as the most distant southern country, sole source of frankincense and myrrh, its trees guarded by winged snakes.",
+  "howKnown": "Trade reports",
+  "earliestPossibleYear": -440,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=107",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "3.107: Arabia as the most distant southern land, sole source of frankincense, myrrh, cassia and cinnamon; frankincense trees guarded by small winged snakes. 3.108–113 not read.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   }
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "environment"
+  ],
+  "supersedes": []
+ },
+ {
+  "id": "herodotus-scandinavia-documented_unknown-430",
+  "perspectiveId": "herodotus",
+  "featureId": "scandinavia",
+  "knowledgeType": "documented_unknown",
+  "firstDocumentedYear": -430,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "3.115; 4.45"
+   }
+  ],
+  "description": "Herodotus states he cannot speak with assurance about the westernmost parts of Europe and that no one knows its northern and eastern limits. He names no Scandinavian place; the link to this feature is a modern projection.",
+  "howKnown": "Own statement of ignorance",
+  "earliestPossibleYear": -440,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=115",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "3.115: Herodotus cannot speak with assurance about the westernmost parts of Europe, does not believe in a river Eridanus or know the Tin Islands, and has not been able to learn from an eyewitness that there is a sea beyond Europe. 4.45: no one has knowledge of Europe's eastern or northern regions or whether it is bounded by sea.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The statement is Herodotus's own, not a survey of Greek knowledge. He names no Scandinavian place; applying it to the 'Scandinavia' feature is the project's interpretation."
+  },
+  "dimensions": [
+   "existence",
+   "location",
+   "extent"
+  ],
+  "supersedes": []
+ },
+ {
+  "id": "herodotus-britain-mentioned-430",
+  "perspectiveId": "herodotus",
+  "featureId": "britain",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -430,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "3.115"
+   }
+  ],
+  "description": "Names the \"Tin Islands\" (Kassiterides) as the source of tin but says he knows nothing about them. Britain is a later, uncertain identification.",
+  "howKnown": "Trade goods reaching Greece",
+  "earliestPossibleYear": -440,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=3:chapter=115",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "3.115: Herodotus says he has no knowledge of the Tin Islands (Kassiterides) from which tin is said to come, only that tin and amber come from the farthest parts of Europe.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Herodotus does not mention Britain; linking the Tin Islands to Britain is a later and uncertain identification."
+  },
+  "coverage": "point",
+  "dimensions": [
+   "existence"
+  ],
+  "interpretationNotes": "Herodotus does not mention Britain.",
+  "supersedes": []
+ }
+]

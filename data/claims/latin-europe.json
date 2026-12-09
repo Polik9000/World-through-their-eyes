@@ -807,7 +807,7 @@
  {
   "id": "latin-europe-east-africa-coast-visited-1498",
   "perspectiveId": "latin-europe",
-  "featureId": "east-africa-coast",
+  "featureId": "swahili-coast-portuguese-1498",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1498,
   "confidence": "secure",
@@ -1083,7 +1083,7 @@
  {
   "id": "latin-europe-brazil-visited-1500",
   "perspectiveId": "latin-europe",
-  "featureId": "brazil",
+  "featureId": "cabral-landfall",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1500,
   "confidence": "secure",
@@ -1097,27 +1097,7 @@
   "description": "Cabral's fleet landed on the Brazilian coast in 1500.",
   "historicalName": "Terra de Vera Cruz",
   "earliestPossibleYear": 1500,
-  "coverage": "coastal"
- },
- {
-  "id": "latin-europe-mexico-visited-1519",
-  "perspectiveId": "latin-europe",
-  "featureId": "mexico",
-  "knowledgeType": "visited",
-  "firstDocumentedYear": 1519,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
-  "citations": [
-   {
-    "sourceId": "cortes",
-    "locator": "Second letter"
-   }
-  ],
-  "description": "Cortés entered the Aztec capital in November 1519.",
-  "historicalName": "Tenustitan",
-  "howKnown": "Expedition of Hernán Cortés",
-  "earliestPossibleYear": 1519,
-  "coverage": "partial"
+  "coverage": "point"
  },
  {
   "id": "latin-europe-tenochtitlan-visited-1519",

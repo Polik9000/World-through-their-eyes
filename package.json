@@ -12,7 +12,15 @@
     "data:validate": "node scripts/validate.mjs",
     "data:build": "node scripts/build-data.mjs",
     "test": "npm run data:build && vitest run",
-    "e2e": "node tests/e2e/run.mjs"
+    "e2e": "node tests/e2e/run.mjs",
+    "research:queue": "node scripts/research/queue.mjs",
+    "research:report": "node scripts/research/report.mjs",
+    "research:probe": "node scripts/research/probe-sources.mjs",
+    "research:pleiades": "node scripts/research/verify-pleiades.mjs",
+    "research:apply": "node scripts/research/apply-verification.mjs",
+    "e2e:install": "playwright install --with-deps chromium",
+    "test:unit": "npm run data:build && vitest run",
+    "check": "npm run data:validate && npm run test:unit && npm run build"
   },
   "dependencies": {
     "maplibre-gl": "^5.0.0",
@@ -28,6 +36,7 @@
     "axe-core": "^4.14.1",
     "typescript": "^5.6.3",
     "vite": "^6.0.0",
-    "vitest": "^2.1.8"
+    "vitest": "^2.1.8",
+    "playwright": "1.63.0"
   }
 }

@@ -13,15 +13,122 @@
  },
  {
   "id": "anatolia",
-  "modernName": "Anatolia (Türkiye)",
+  "modernName": "Anatolia (Asia Minor peninsula)",
   "kind": "region",
   "geometry": {
-   "type": "countries",
-   "iso": [
-    "TUR"
-   ]
+   "type": "inline",
+   "geojson": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       26.2,
+       39.9
+      ],
+      [
+       27.5,
+       40.4
+      ],
+      [
+       29.0,
+       40.4
+      ],
+      [
+       30.3,
+       40.8
+      ],
+      [
+       31.5,
+       41.2
+      ],
+      [
+       33.0,
+       42.0
+      ],
+      [
+       35.15,
+       42.03
+      ],
+      [
+       36.5,
+       41.3
+      ],
+      [
+       38.0,
+       40.95
+      ],
+      [
+       40.0,
+       41.0
+      ],
+      [
+       41.5,
+       41.5
+      ],
+      [
+       40.5,
+       40.2
+      ],
+      [
+       39.5,
+       39.0
+      ],
+      [
+       38.5,
+       37.9
+      ],
+      [
+       37.8,
+       36.8
+      ],
+      [
+       36.2,
+       36.6
+      ],
+      [
+       34.5,
+       36.8
+      ],
+      [
+       32.5,
+       36.1
+      ],
+      [
+       30.5,
+       36.3
+      ],
+      [
+       29.0,
+       36.6
+      ],
+      [
+       27.5,
+       37.0
+      ],
+      [
+       27.2,
+       38.0
+      ],
+      [
+       27.1,
+       38.4
+      ],
+      [
+       26.2,
+       39.3
+      ],
+      [
+       26.2,
+       39.9
+      ]
+     ]
+    ]
+   }
   },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+  "geometryNotes": "Ancient names and boundaries (Asia, Pontus, Cappadocia, Cilicia …) varied by period; this shape stands for 'the peninsula' only.",
+  "geometryQuality": "approximate_region",
+  "geometrySource": "Project-drawn; vertices placed on modern coastal towns (Çanakkale, İzmit, Sinop, İskenderun) and the upper Euphrates",
+  "geometryMethod": "Hand-drawn by the project from modern coastline positions; vertices are approximate (error of tens of km) and the outline is NOT a historical boundary or a measured extent. It covers the peninsula west of the upper Euphrates and excludes Thrace; it replaces the former outline of the whole of modern Türkiye."
  },
  {
   "id": "egypt",
@@ -364,16 +471,44 @@
  },
  {
   "id": "east-africa-coast",
-  "modernName": "Kenya and Tanzania (East African coast)",
+  "modernName": "East African coast, Hafun to Rhapta (Azania)",
   "kind": "region",
   "geometry": {
-   "type": "countries",
-   "iso": [
-    "KEN",
-    "TZA"
-   ]
+   "type": "inline",
+   "geojson": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      51.1,
+      10.4
+     ],
+     [
+      45.3,
+      2.0
+     ],
+     [
+      40.1,
+      -3.2
+     ],
+     [
+      39.67,
+      -4.05
+     ],
+     [
+      39.8,
+      -5.2
+     ],
+     [
+      39.63,
+      -7.8
+     ]
+    ]
+   }
   },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+  "geometryNotes": "Where the cited sources name places, these are matched to modern positions; identifications of some Periplus harbours are debated.",
+  "geometryQuality": "coastline",
+  "geometrySource": "Project-drawn polyline through Hafun, Mogadishu, Malindi, Mombasa, Pemba and Rhapta (Pleiades position)",
+  "geometryMethod": "Polyline joining approximate positions of modern towns near ancient harbours; a coastline segment, not an extent inland."
  },
  {
   "id": "cuba",
@@ -427,55 +562,91 @@
  },
  {
   "id": "venezuela-paria",
-  "modernName": "Venezuela and Trinidad (Paria coast)",
+  "modernName": "Gulf of Paria and Paria coast (Trinidad–Venezuela)",
   "kind": "region",
   "geometry": {
-   "type": "countries",
-   "iso": [
-    "VEN",
-    "TTO"
-   ]
+   "type": "inline",
+   "geojson": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -62.9,
+       10.5
+      ],
+      [
+       -62.2,
+       10.8
+      ],
+      [
+       -61.0,
+       10.85
+      ],
+      [
+       -60.95,
+       10.1
+      ],
+      [
+       -61.6,
+       9.95
+      ],
+      [
+       -62.4,
+       9.9
+      ],
+      [
+       -62.9,
+       10.5
+      ]
+     ]
+    ]
+   }
   },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders.",
+  "geometryQuality": "approximate_region",
+  "geometrySource": "Project-drawn around the Gulf of Paria, Trinidad and the Paria peninsula coast",
+  "geometryMethod": "Hand-drawn by the project from modern coastline positions; vertices are approximate (error of tens of km) and the outline is NOT a historical boundary or a measured extent. It encloses the waters and shores Columbus entered on the third voyage (1498); it does not include the Venezuelan hinterland."
  },
  {
   "id": "central-america-coast",
   "modernName": "Caribbean coast of Central America (Honduras to Panama)",
   "kind": "region",
   "geometry": {
-   "type": "countries",
-   "iso": [
-    "HND",
-    "NIC",
-    "CRI",
-    "PAN"
-   ]
+   "type": "inline",
+   "geojson": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -85.9,
+      16.45
+     ],
+     [
+      -83.15,
+      15.0
+     ],
+     [
+      -83.03,
+      10.0
+     ],
+     [
+      -82.4,
+      9.3
+     ],
+     [
+      -81.4,
+      8.85
+     ],
+     [
+      -79.65,
+      9.55
+     ]
+    ]
+   }
   },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
- },
- {
-  "id": "brazil",
-  "modernName": "Brazil",
-  "kind": "region",
-  "geometry": {
-   "type": "countries",
-   "iso": [
-    "BRA"
-   ]
-  },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
- },
- {
-  "id": "mexico",
-  "modernName": "Mexico",
-  "kind": "region",
-  "geometry": {
-   "type": "countries",
-   "iso": [
-    "MEX"
-   ]
-  },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+  "geometryNotes": "Only the coast was seen. The line does not show interior territory.",
+  "geometryQuality": "coastline",
+  "geometrySource": "Project-drawn polyline through modern places on Columbus's fourth-voyage track (Guanaja, Cabo Gracias a Dios, Limón, Almirante Bay, Veragua, Portobelo)",
+  "geometryMethod": "Polyline joining approximate positions of named landfalls; straight segments between them are schematic and do not follow the true coastline."
  },
  {
   "id": "ferghana",
@@ -884,35 +1055,45 @@
  },
  {
   "id": "cattigara",
-  "modernName": "Cattigara (identification unresolved)",
+  "modernName": "Cattigara (Óc Eo identification)",
   "kind": "settlement",
   "geometry": {
-   "type": "circle",
-   "center": [
-    105.1517,
-    10.2547
-   ],
-   "radiusKm": 500,
-   "clipToLand": true
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     105.151667,
+     10.254722
+    ]
+   }
   },
   "pleiadesId": "331631058",
-  "geometryNotes": "Pleiades lists Cattigara as 'unlocated'; its point is a modern proposal. The 500 km circle expresses that uncertainty."
+  "geometryNotes": "Ptolemy's Cattigara is placed at the extreme south-east of his known world; identification with Óc Eo is one proposal.",
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 331631058 (location given there as modern Óc Eo)",
+  "geometryMethod": "Point at the position Pleiades records, which is itself a modern identification.",
+  "disputed": true
  },
  {
   "id": "thule",
-  "modernName": "Thule (identification debated)",
+  "modernName": "Thule (identification disputed)",
   "kind": "island",
   "geometry": {
-   "type": "circle",
-   "center": [
-    -1.3395,
-    60.2786
-   ],
-   "radiusKm": 900,
-   "clipToLand": false
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -1.3395,
+     60.2786
+    ]
+   }
   },
   "pleiadesId": "20624",
-  "geometryNotes": "Pleiades gives Shetland as a representative point; Iceland and Norway have also been proposed. The circle spans the candidates."
+  "geometryNotes": "Where Thule lay is unresolved; this point marks one candidate for reference only.",
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 20624 (Shetland-area position)",
+  "geometryMethod": "Point at one candidate position. Ancient sources place Thule 'six days' north of Britain; scholars have proposed Shetland, Iceland, Norway and others. No identification is asserted.",
+  "disputed": true
  },
  {
   "id": "jerusalem",
@@ -1033,5 +1214,226 @@
    "type": "unlocated"
   },
   "geometryNotes": "Deliberately not placed on the map: no defensible modern location exists. Shown in the 'unlocated places' list."
+ },
+ {
+  "id": "cabral-landfall",
+  "modernName": "Cabral's landfall (Porto Seguro region, Bahia)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -39.06,
+     -16.45
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Position of modern Porto Seguro, Bahia (approximate; Caminha gives no coordinates)",
+  "geometryMethod": "Single point at the modern town nearest the landfall. Pêro Vaz de Caminha's letter describes the landing but not a precise position.",
+  "geometryNotes": "Cabral's fleet landed at one place on the coast in 1500. This point does not imply knowledge of the interior or of the country now called Brazil."
+ },
+ {
+  "id": "swahili-coast-portuguese-1498",
+  "modernName": "Mozambique to Malindi (da Gama, 1498)",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      40.8,
+      -15.04
+     ],
+     [
+      39.67,
+      -4.05
+     ],
+     [
+      40.1,
+      -3.2
+     ]
+    ]
+   }
+  },
+  "geometryQuality": "coastline",
+  "geometrySource": "Project-drawn polyline through Mozambique Island, Mombasa and Malindi (the places named in the Roteiro)",
+  "geometryMethod": "Three named ports joined by straight segments; this is a schematic coastal track, not the ship's route."
+ },
+ {
+  "id": "han-core",
+  "modernName": "Han empire heartland (approximate)",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       98.0,
+       39.0
+      ],
+      [
+       104.0,
+       41.0
+      ],
+      [
+       108.0,
+       40.0
+      ],
+      [
+       112.0,
+       41.0
+      ],
+      [
+       117.0,
+       41.2
+      ],
+      [
+       120.0,
+       41.0
+      ],
+      [
+       122.0,
+       40.5
+      ],
+      [
+       121.5,
+       38.9
+      ],
+      [
+       122.7,
+       37.4
+      ],
+      [
+       121.0,
+       36.0
+      ],
+      [
+       120.0,
+       35.0
+      ],
+      [
+       121.9,
+       31.3
+      ],
+      [
+       121.0,
+       30.2
+      ],
+      [
+       121.5,
+       29.9
+      ],
+      [
+       119.7,
+       26.0
+      ],
+      [
+       114.2,
+       22.3
+      ],
+      [
+       110.5,
+       21.0
+      ],
+      [
+       108.4,
+       21.5
+      ],
+      [
+       106.7,
+       22.0
+      ],
+      [
+       105.5,
+       23.0
+      ],
+      [
+       103.5,
+       22.8
+      ],
+      [
+       101.5,
+       22.5
+      ],
+      [
+       100.0,
+       25.0
+      ],
+      [
+       98.5,
+       24.5
+      ],
+      [
+       101.5,
+       29.5
+      ],
+      [
+       102.0,
+       31.0
+      ],
+      [
+       103.5,
+       33.5
+      ],
+      [
+       104.5,
+       35.0
+      ],
+      [
+       101.8,
+       36.5
+      ],
+      [
+       98.0,
+       39.0
+      ]
+     ]
+    ]
+   }
+  },
+  "geometryQuality": "approximate_region",
+  "geometrySource": "Project-drawn: northern frontier along the Great Wall zone, coast from Liaodong to Guangxi, western edge near the Gansu corridor and eastern Tibetan plateau margin",
+  "geometryMethod": "Hand-drawn by the project from modern coastline positions; vertices are approximate (error of tens of km) and the outline is NOT a historical boundary or a measured extent. It stands for the commandery zone of the Western/Eastern Han in outline only; frontier protectorates (Tarim Basin, Korea, Vietnam) and the actual boundaries at any given year are not represented."
+ },
+ {
+  "id": "tyre",
+  "modernName": "Tyre (Lebanon)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     35.195,
+     33.27
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Modern town position (approximate); Perseus place annotation for Tyre in the Godley edition gives 35.183, 33.266",
+  "geometryMethod": "Single point at the modern city; the ancient island city lay immediately offshore."
+ },
+ {
+  "id": "elephantine",
+  "modernName": "Elephantine (Aswan, Egypt)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     32.887,
+     24.087
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Modern position of Elephantine island, Aswan (approximate)",
+  "geometryMethod": "Single point at the island."
  }
 ]

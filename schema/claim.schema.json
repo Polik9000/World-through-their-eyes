@@ -194,6 +194,207 @@
     "citation_checked",
     "expert_reviewed"
    ]
+  },
+  "evidenceYear": {
+   "type": "integer",
+   "not": {
+    "const": 0
+   },
+   "description": "Year the surviving evidence was composed (terminus of the written record). Defaults to firstDocumentedYear. Differs for retrospective testimony."
+  },
+  "retrospective": {
+   "type": "boolean",
+   "description": "True when the source describes an earlier event/period (e.g. a 2nd-century historian on Alexander). The knowledge is then dated to the event but is NOT assumed to have been held by the source author's contemporaries."
+  },
+  "lastAttestedYear": {
+   "anyOf": [
+    {
+     "type": "integer",
+     "not": {
+      "const": 0
+     }
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "Signed year, no year 0 (-1 = 1 BCE, 1 = 1 CE)."
+  },
+  "persistence": {
+   "enum": [
+    "assumed_continuous",
+    "attested_period"
+   ],
+   "description": "assumed_continuous (default): once attested, the belief is shown as in effect until validUntilYear (continuity is an assumption, flagged in the UI). attested_period: in effect only from firstDocumentedYear to lastAttestedYear; afterwards it is shown as \"attested earlier, no later evidence\" — NOT as lost knowledge."
+  },
+  "endKind": {
+   "enum": [
+    "knowledge_lost",
+    "corrected",
+    "superseded",
+    "attestation_ends",
+    null
+   ],
+   "description": "Why validUntilYear is set. Never use knowledge_lost without evidence of loss.",
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "attribution": {
+   "enum": [
+    "personally_experienced",
+    "personally_documented",
+    "community_accessible",
+    "profession_accessible",
+    "collective_tradition",
+    "unsupported_assumption"
+   ],
+   "description": "Whose knowledge this is and how we know. Defaults from the perspective type."
+  },
+  "subgroup": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Subgroup, individual or source tradition holding the belief when the perspective is broader (e.g. \"Ptolemaic tradition\", \"Roman senatorial elite\")."
+  },
+  "dimensions": {
+   "type": "array",
+   "uniqueItems": true,
+   "items": {
+    "enum": [
+     "existence",
+     "location",
+     "shape",
+     "extent",
+     "distance",
+     "direction",
+     "connectivity",
+     "accessibility",
+     "environment",
+     "culture",
+     "politics",
+     "cosmology"
+    ]
+   },
+   "description": "Which aspects of the place the claim concerns. Several dimensions can coexist with others of different quality."
+  },
+  "verification": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "level"
+   ],
+   "properties": {
+    "level": {
+     "enum": [
+      "unreviewed",
+      "source_located",
+      "locator_confirmed",
+      "passage_supports",
+      "expert_reviewed"
+     ],
+     "description": "unreviewed: nothing checked. source_located: the work exists and an edition/scan was found. locator_confirmed: the cited locator exists in an accessible edition. passage_supports: the passage was read and supports the claim (checked by checkedBy). expert_reviewed: a named qualified human expert signed off."
+    },
+    "checkedBy": {
+     "enum": [
+      "ai_assistant",
+      "human_researcher",
+      "qualified_expert"
+     ]
+    },
+    "reviewer": {
+     "type": "string",
+     "description": "Name/ORCID of the human reviewer. Required for expert_reviewed."
+    },
+    "checkedOn": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "url": {
+     "type": "string",
+     "pattern": "^https?://",
+     "description": "Exact edition/page the check was made against."
+    },
+    "edition": {
+     "type": "string"
+    },
+    "passageNote": {
+     "type": "string",
+     "description": "Paraphrase of what the passage says. Never an invented quotation."
+    },
+    "checks": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "locator": {
+       "enum": [
+        "confirmed",
+        "partial",
+        "not_supported",
+        "unchecked"
+       ]
+      },
+      "passageSupportsClaim": {
+       "enum": [
+        "confirmed",
+        "partial",
+        "not_supported",
+        "unchecked"
+       ]
+      },
+      "perspective": {
+       "enum": [
+        "confirmed",
+        "partial",
+        "not_supported",
+        "unchecked"
+       ]
+      },
+      "date": {
+       "enum": [
+        "confirmed",
+        "partial",
+        "not_supported",
+        "unchecked"
+       ]
+      },
+      "place": {
+       "enum": [
+        "confirmed",
+        "partial",
+        "not_supported",
+        "unchecked"
+       ]
+      },
+      "classification": {
+       "enum": [
+        "confirmed",
+        "partial",
+        "not_supported",
+        "unchecked"
+       ]
+      }
+     }
+    },
+    "uncertainty": {
+     "type": "string"
+    },
+    "competingInterpretations": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "corrections": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "What was changed in the claim as a result of the check."
+    }
+   }
   }
  }
 }

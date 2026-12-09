@@ -115,8 +115,62 @@
        "const": "unlocated"
       }
      }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "geojson"
+     ],
+     "properties": {
+      "type": {
+       "const": "inline"
+      },
+      "geojson": {
+       "type": "object",
+       "required": [
+        "type",
+        "coordinates"
+       ],
+       "properties": {
+        "type": {
+         "enum": [
+          "Point",
+          "MultiPoint",
+          "LineString",
+          "MultiLineString",
+          "Polygon",
+          "MultiPolygon"
+         ]
+        }
+       }
+      }
+     }
     }
    ]
+  },
+  "geometryQuality": {
+   "enum": [
+    "point",
+    "route",
+    "coastline",
+    "approximate_region",
+    "schematic_circle",
+    "modern_reference"
+   ],
+   "description": "How literally the drawn shape may be read. modern_reference = a modern country outline used only as a coarse locator; schematic_circle = illustrative disc with no historical basis; approximate_region = deliberately coarse hand-drawn region; coastline/route = polyline with approximate vertices."
+  },
+  "geometrySource": {
+   "type": "string",
+   "description": "Where the coordinates come from (gazetteer id, modern atlas, project-drawn)."
+  },
+  "geometryMethod": {
+   "type": "string",
+   "description": "How the shape was constructed. Required for inline geometry."
+  },
+  "disputed": {
+   "type": "boolean",
+   "description": "True when the location itself is disputed among scholars."
   }
  }
 }

@@ -2,7 +2,7 @@
  {
   "id": "han-china-china-visited-80",
   "perspectiveId": "han-china",
-  "featureId": "china",
+  "featureId": "han-core",
   "knowledgeType": "visited",
   "firstDocumentedYear": 80,
   "confidence": "probable",
@@ -21,7 +21,7 @@
   "historicalName": "Han (commanderies and kingdoms)",
   "earliestPossibleYear": -202,
   "coverage": "partial",
-  "interpretationNotes": "The modern outline of China is a coarse reference shape; Han control did not extend over all of it."
+  "interpretationNotes": "The modern outline of China is a coarse reference shape; Han control did not extend over all of it. Drawn as an approximate heartland outline; actual Han boundaries changed over time and included protectorates beyond it."
  },
  {
   "id": "han-china-mongolia-reliable--100",
@@ -62,7 +62,9 @@
   ],
   "description": "The Protectorate of the Western Regions (est. 60 BCE) administered the oasis states of the Tarim Basin.",
   "historicalName": "Xiyu (Western Regions)",
-  "earliestPossibleYear": -138
+  "earliestPossibleYear": -138,
+  "retrospective": true,
+  "evidenceYear": 80
  },
  {
   "id": "han-china-ferghana-visited--126",
@@ -235,7 +237,9 @@
   "earliestPossibleYear": 97,
   "coverage": "partial",
   "interpretationNotes": "Identification of Tiaozhi and of the 'Western Sea' is debated.",
-  "transmissionId": "gan-ying-mission"
+  "transmissionId": "gan-ying-mission",
+  "retrospective": true,
+  "evidenceYear": 430
  },
  {
   "id": "han-levant-indirect-97",
@@ -260,7 +264,9 @@
   "howKnown": "Reports from Parthia and Tiaozhi",
   "earliestPossibleYear": 97,
   "interpretationNotes": "Daqin is a Chinese name for the Roman Orient, not a modern country.",
-  "transmissionId": "gan-ying-mission"
+  "transmissionId": "gan-ying-mission",
+  "retrospective": true,
+  "evidenceYear": 430
  },
  {
   "id": "han-china-levant-indirect_report-166",
@@ -280,7 +286,9 @@
   "historicalName": "Daqin",
   "howKnown": "Embassy via Rinan",
   "earliestPossibleYear": 166,
-  "transmissionId": "roman-embassy-166"
+  "transmissionId": "roman-embassy-166",
+  "retrospective": true,
+  "evidenceYear": 430
  },
  {
   "id": "han-china-korea-visited--108",
@@ -342,7 +350,9 @@
   "description": "Emperor Guangwu gave a seal to an envoy from Wo in 57 CE; a gold seal found in Japan is widely linked to this event.",
   "historicalName": "Wo / Na",
   "howKnown": "Embassy",
-  "earliestPossibleYear": 57
+  "earliestPossibleYear": 57,
+  "retrospective": true,
+  "evidenceYear": 430
  },
  {
   "id": "han-china-penglai-legendary--110",

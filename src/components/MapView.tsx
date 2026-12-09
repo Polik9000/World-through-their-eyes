@@ -10,7 +10,7 @@ import { routeProgress, slicePath } from '../lib/transmission'
 export interface MapViewState { center: [number, number]; zoom: number }
 export interface TxView { t: Transmission; year: number }
 interface Props {
-  data: Loaded; theme: Theme; actual: boolean
+  data: Loaded; theme: Theme; actual: boolean; fog?: boolean; globe?: boolean
   styles: Map<string, FeatureStyle>; labels: Map<string, string>
   selectedId: string | null; onSelect: (id: string | null) => void
   hist: HistoricalGeometry[]; tx: TxView[]; onSelectTx: (id: string) => void
@@ -140,8 +140,11 @@ export default function MapView(p: Props) {
     if (!map || !ready) return
     const pl = PALETTE[p.theme]
     map.setPaintProperty('bg', 'background-color', pl.ocean)
-    map.setPaintProperty('land', 'fill-color', p.actual ? (p.theme === 'dark' ? '#3b4a35' : '#d9d3bf') : pl.land)
+    // Immersive fog hides the base land where there is no evidence; the academic view (default) keeps it visible as 'no surviving evidence'.
+    const fogged = !!p.fog && !p.actual
+    map.setPaintProperty('land', 'fill-color', p.actual ? (p.theme === 'dark' ? '#3b4a35' : '#d9d3bf') : fogged ? pl.ocean : pl.land)
     map.setPaintProperty('land-line', 'line-color', pl.landLine)
+    map.setPaintProperty('land-line', 'line-opacity', fogged ? 0.12 : 1)
     map.setPaintProperty('borders', 'line-color', pl.border)
     map.setLayoutProperty('borders', 'visibility', p.actual ? 'visible' : 'none')
     map.setPaintProperty('geo-hit', 'fill-color', pl.land)
@@ -151,7 +154,14 @@ export default function MapView(p: Props) {
     map.setPaintProperty('txpts', 'circle-stroke-color', pl.route)
     map.setPaintProperty('hist-fill', 'fill-color', pl.recon); map.setPaintProperty('hist-line', 'line-color', pl.recon)
     for (const k of ['hatch', 'dots', 'cross', 'recon'] as const) { if (map.hasImage(`pat-${k}`)) map.removeImage(`pat-${k}`); map.addImage(`pat-${k}`, pattern(k, k === 'recon' ? pl.recon : pl.pattern), { pixelRatio: 2 }) }
-  }, [p.theme, p.actual, ready])
+  }, [p.theme, p.actual, p.fog, ready])
+
+  // ---- optional 3D globe (MapLibre GL JS 5 built-in projection; no extra dependency) ----
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    try { map.setProjection({ type: p.globe ? 'globe' : 'mercator' }) } catch { /* older GPUs: stay on the flat map */ }
+  }, [p.globe, ready])
 
   // ---- knowledge styles via feature-state ----
   useEffect(() => {

@@ -43,6 +43,7 @@ export default function Legend({ t, theme, mode, open, onToggle, layout }: { t: 
             </ul>
           )}
           {mode !== 'actual' && <p className="legend-note">{t('clsHint_no_evidence')}</p>}
+          {mode !== 'actual' && <p className="legend-note">{t('gqHint_approximate_region')} · {t('gqHint_modern_reference')}</p>}
         </div>
       )}
     </aside>

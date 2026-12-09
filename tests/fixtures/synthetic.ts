@@ -10,7 +10,9 @@ export function claim(o: Partial<Claim> & Pick<Claim, 'id' | 'perspectiveId' | '
   return {
     earliestPossibleYear: null, latestPossibleYear: null, validUntilYear: null, confidence: 'secure', evidenceType: 'primary_source', evidenceBasis: 'direct_evidence',
     coverage: 'full', citations: [{ sourceId: 'synthetic-src', locator: 'x' }], sourceIds: ['synthetic-src'], historicalName: null, description: 'synthetic claim for tests', howKnown: null,
-    geometryId: null, isReconstruction: false, interpretationNotes: null, supersedes: [], transmissionId: null, reviewStatus: 'draft', ...o,
+    geometryId: null, isReconstruction: false, interpretationNotes: null, supersedes: [], transmissionId: null, reviewStatus: 'draft',
+    evidenceYear: o.firstDocumentedYear, retrospective: false, lastAttestedYear: null, persistence: 'assumed_continuous', endKind: null, attribution: 'collective_tradition', subgroup: null, dimensions: [],
+    verification: { level: 'unreviewed' }, ...o,
   }
 }
 export const persp = (o: Partial<Perspective> & Pick<Perspective, 'id' | 'type' | 'existsFrom' | 'existsTo'>): Perspective => ({ name: o.id, shortName: o.id, existenceNote: 'synthetic', description: 'synthetic', ...o })

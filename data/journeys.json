@@ -1004,5 +1004,362 @@
     ]
    }
   ]
+ },
+ {
+  "id": "ibn-battuta-1342-1347",
+  "perspectiveId": "ibn-battuta",
+  "title": "Ibn Battuta: from Delhi to China and back to Dhofar and Hormuz (1342-1347), as told in Lee's epitome",
+  "summary": "The embassy leg of Ibn Battuta's travels: sent by the Sultan of Delhi as envoy to China, he is shipwrecked at Calicut, lives in the Maldives, visits Ceylon and the Coromandel coast and Sumatra, reaches Quanzhou and Hangzhou, then returns by Sumatra, Malabar, Dhofar and Hormuz. Only the departure (1342) and the Dhofar arrival (April 1347) are dated in Lee's text; intermediate dates are interpolated.",
+  "startYear": 1342.55,
+  "endYear": 1347.4,
+  "caveats": [
+   "The only source is Lee's 1829 translation of an abridged epitome of the Rihla; the epitome omits or reorders stages (Bengal, Kawlam, Honavar, a second Maldives stop are not drawn).",
+   "Only two dates (departure 17 Safar 743 = 1342; Zafar in Muharram 748 = April 1347) come from the text; all intermediate years are interpolated.",
+   "Routes are dashed straight connectors; they are not sailing courses or roads.",
+   "Being at a place is not the same as knowing the country around it; everything described is an outsider's report by a Muslim traveller.",
+   "Whether he reached Khan Balik is not claimed; Lee's text has him turn back at the Khan's death."
+  ],
+  "stops": [
+   {
+    "id": "delhi",
+    "featureId": "delhi",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "ibn-battuta-delhi-visited-1334"
+    ],
+    "note": "Start: he leaves the Sultan's presence on 17 Safar 743 (1342) as envoy to China."
+   },
+   {
+    "id": "calicut",
+    "featureId": "calicut",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "ibn-battuta-calicut-visited-1342"
+    ],
+    "note": "The embassy's junks are wrecked in a storm here; he later returns here from Sumatra."
+   },
+   {
+    "id": "maldives",
+    "featureId": "maldives",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "ibn-battuta-maldives-visited-1343",
+     "ibn-battuta-maldives-reliable-1343"
+    ],
+    "note": "Lee has him judge here for a time; the exact stay is not given."
+   },
+   {
+    "id": "seilan",
+    "featureId": "seilan",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "ibn-battuta-seilan-visited-1344"
+    ],
+    "note": "The point is the island centre; he landed on the west coast (Battala) and climbed Adam's Peak (a separate claim)."
+   },
+   {
+    "id": "maabar",
+    "featureId": "maabar",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "ibn-battuta-maabar-visited-1344"
+    ]
+   },
+   {
+    "id": "samudra",
+    "featureId": "samudra",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "ibn-battuta-samudra-visited-1345",
+     "ibn-battuta-samudra-visited-1346"
+    ],
+    "note": "Two visits: outbound (15 days) and on the return (two months)."
+   },
+   {
+    "id": "quanzhou",
+    "featureId": "quanzhou",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "ibn-battuta-quanzhou-visited-1345"
+    ],
+    "note": "He returns here from Hangzhou before sailing for Sumatra."
+   },
+   {
+    "id": "hangzhou",
+    "featureId": "hangzhou",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "ibn-battuta-hangzhou-visited-1345"
+    ],
+    "note": "Furthest point reached in China according to Lee; the Khan's seat at Khan Balik is not claimed as reached."
+   },
+   {
+    "id": "zafar",
+    "featureId": "zafar-dhofar",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "ibn-battuta-zafar-dhofar-visited-1347"
+    ]
+   },
+   {
+    "id": "hormuz",
+    "featureId": "hormuz",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "ibn-battuta-hormuz-visited-1347"
+    ],
+    "note": "End of the drawn route; he then travels overland by Shiraz and Baghdad (not drawn)."
+   },
+   {
+    "id": "khanbaliq",
+    "featureId": "khanbaliq",
+    "presence": "reported",
+    "onRoute": false,
+    "claimIds": [
+     "ibn-battuta-khanbaliq-indirect-report-1346"
+    ],
+    "note": "Not visited: Lee's text has the Khan killed before the author arrived at his palace."
+   }
+  ],
+  "segments": [
+   {
+    "id": "delhi-calicut",
+    "from": "delhi",
+    "to": "calicut",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 1342.55,
+    "arriveYear": 1342.9,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XVII, p. 155"
+     },
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XVIII, p. 172"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Overland from Delhi by Biana, Kul, Gwalior and the Malabar coast; his captivity by Hindus and the detours to Honavar, Quilon and Hinaur are not drawn. The departure date (17 Safar 743, 1342) is in Lee; arrival is placed by sequence."
+   },
+   {
+    "id": "calicut-maldives",
+    "from": "calicut",
+    "to": "maldives",
+    "method": "sea",
+    "routeCertainty": "inferred",
+    "departYear": 1342.9,
+    "arriveYear": 1343.5,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XIX, p. 181"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "After the wreck he drifted between Malabar ports and joined an expedition before going to the Maldives; only a straight connector is drawn. Dates are interpolated."
+   },
+   {
+    "id": "maldives-seilan",
+    "from": "maldives",
+    "to": "seilan",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1343.9,
+    "arriveYear": 1344.1,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XX, p. 183"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "After leaving the islands (Muluk), the ship runs into a storm and reaches Ceylon (Battala)."
+   },
+   {
+    "id": "seilan-maabar",
+    "from": "seilan",
+    "to": "maabar",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1344.3,
+    "arriveYear": 1344.4,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XXI, p. 192"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "After the Peak he returns to the Coromandel coast and the Maabar sultan."
+   },
+   {
+    "id": "maabar-samudra",
+    "from": "maabar",
+    "to": "samudra",
+    "method": "sea",
+    "routeCertainty": "inferred",
+    "departYear": 1344.5,
+    "arriveYear": 1345.3,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XXII, p. 200"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Lee places a second Maldives stop and Bengal before Sumatra (not drawn); a straight connector shows only the endpoints."
+   },
+   {
+    "id": "samudra-quanzhou",
+    "from": "samudra",
+    "to": "quanzhou",
+    "method": "sea",
+    "routeCertainty": "inferred",
+    "departYear": 1345.3,
+    "arriveYear": 1345.6,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XXIII, p. 207"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Via Mul Java and the land of Tawalisi (not drawn); El Zaitun is reached after seven days from the last stop."
+   },
+   {
+    "id": "quanzhou-hangzhou",
+    "from": "quanzhou",
+    "to": "hangzhou",
+    "method": "river",
+    "routeCertainty": "inferred",
+    "departYear": 1345.6,
+    "arriveYear": 1345.9,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XXIII, p. 216"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "By river through Sin Kilan, Fanjanfur and other towns (not drawn); the stay at Hangzhou is fifteen days."
+   },
+   {
+    "id": "hangzhou-quanzhou",
+    "from": "hangzhou",
+    "to": "quanzhou",
+    "method": "river",
+    "routeCertainty": "documented",
+    "departYear": 1345.9,
+    "arriveYear": 1346.0,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XXIII, p. 221"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Muslim leaders advise a return to El Zaitun because of the civil war."
+   },
+   {
+    "id": "quanzhou-samudra",
+    "from": "quanzhou",
+    "to": "samudra",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1346.0,
+    "arriveYear": 1346.4,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XXIV, p. 221"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Sailing for Sumatra, driven by adverse winds; arrives at Sumatra."
+   },
+   {
+    "id": "samudra-zafar",
+    "from": "samudra",
+    "to": "zafar",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1346.8,
+    "arriveYear": 1347.3,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XXIV, p. 223"
+     },
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XXIV, p. 224"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Two months at Sumatra, forty days to Kawlam, then Calicut and 28 days to Zafar (Muharram 748, April 1347, the only date given); the departure date from Sumatra is interpolated from the durations stated; Kawlam and Calicut are passed through and not drawn as stops."
+   },
+   {
+    "id": "zafar-hormuz",
+    "from": "zafar",
+    "to": "hormuz",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 1347.3,
+    "arriveYear": 1347.4,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.1,
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-lee-1829",
+      "locator": "ch. XXIV, p. 224"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "By Maskit, Shiah, Kelba and Telhan to Hormuz; he stays three days there."
+   }
+  ]
  }
 ]

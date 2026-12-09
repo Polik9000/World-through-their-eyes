@@ -1109,5 +1109,28 @@
   "verification": "unreviewed",
   "suggestedEdition": "Not read directly. Known here only from passages quoted and translated in Hirth & Rockhill 1911 (Introduction pp. 22-27 and footnotes passim); see source zhufan-zhi.",
   "note": "Zhao Rugua's chief authority (Hirth & Rockhill, Intro p. 36). Claims citing it cite it AS QUOTED by Hirth & Rockhill; the original text and its numbering were not consulted."
+ },
+ {
+  "id": "ibn-battuta-lee-1829",
+  "author": "Ibn Battuta (abridged by Ibn Juzayy; extracted by al-Bailuni)",
+  "title": "The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge, with notes (tr. S. Lee, Oriental Translation Committee, London 1829)",
+  "kind": "primary_text",
+  "dateFrom": 1355,
+  "dateTo": 1355,
+  "verification": "source_located",
+  "suggestedEdition": "S. Lee (tr.), The Travels of Ibn Batuta (London 1829); for the full text see C. Defremery and B. R. Sanguinetti (eds. and trs.), Voyages d'Ibn Batoutah, 4 vols (Paris 1853-58); H. A. R. Gibb (tr.), The Travels of Ibn Battuta (Hakluyt Society 1958-94, not public domain and not used here)",
+  "note": "Lee translates an Arabic epitome (Ibn Juzayy's, compiled from the traveller's dictation, extracted by al-Bailuni) that omits much of the Rihla; the sequence differs from the full text (e.g. Lee puts Hormuz after Dhofar in ch. X; the East African voyage lacks dates). Locators are Lee's chapter numbers (CHAPTER I-XXV) and printed page numbers. The 1355 composition date is the traditional date and is not stated in Lee's text; the Defremery-Sanguinetti French edition (Internet Archive bub_gb_VuyOecTYXpUC, tU8Up5B2kNIC) was downloaded but not read for the claims.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1829 translation)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/b28406084"
+   ],
+   "identifiers": {
+    "internet_archive": "b28406084"
+   }
+  }
  }
 ]

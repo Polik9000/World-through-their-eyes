@@ -231,5 +231,16 @@
   "existsTo": 1279,
   "existenceNote": "The community of Southern Song port officials (the Superintendencies of Maritime Trade at Quanzhou and Canton) and the merchants they dealt with, as far as they appear in Zhou Qufei's Lingwai daida (1178) and Zhao Rugua's Zhufan zhi (c. 1225) read in Hirth & Rockhill 1911. Only claims that Zhou or Zhao attribute to traders' or officials' common knowledge are attached to it; it is not a model of Song society or of Song geographical learning at large (Hirth & Rockhill note that most Confucian scholars of the time despised foreign geography, Intro p. 38).",
   "description": "Officials and merchants of the Song sea trade, whose route knowledge (sailing times, ports of call, trading centres) was gathered by Zhou Qufei and Zhao Rugua."
+ },
+ {
+  "id": "ibn-battuta",
+  "type": "individual",
+  "name": "Ibn Battuta (Muhammad ibn Abd Allah al-Lawati al-Tanji)",
+  "shortName": "Ibn Battuta",
+  "existsFrom": 1304,
+  "existsTo": 1368,
+  "existenceNote": "Born at Tangier in 1304 (24 February 1304 in the usual reckoning) and died in 1368 or 1369 (AH 770 or 779). The year range uses 1304-1368 so that all stated journeys fall inside it. His knowledge is modelled only through Lee's 1829 translation of an abridged epitome of the Rihla (dictated c. 1355 to Ibn Juzayy); dates and details are retrospective and some stages are summarised or reordered.",
+  "description": "A Maghribi jurist who travelled for some thirty years through the Islamic world and beyond. Places he says he reached are separated from what he was told and from legends; everything about the Swahili coast, India, South-East Asia, China and the Sahel is an outsider's description by a Muslim traveller moving along Muslim merchant, ruler and scholar networks, not those places' own geography.",
+  "communityIds": []
  }
 ]

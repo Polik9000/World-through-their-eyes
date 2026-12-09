@@ -5078,7 +5078,7 @@
  },
  {
   "id": "mecca",
-  "modernName": "Ma-kia (Mecca)",
+  "modernName": "Mecca (al-Masjid al-Haram, Hijaz)",
   "kind": "settlement",
   "geometry": {
    "type": "inline",
@@ -5092,7 +5092,7 @@
   },
   "geometryQuality": "point",
   "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
-  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Identification as Mecca is Hirth & Rockhill's and rests on the Kaaba description."
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
  },
  {
   "id": "baghdad",
@@ -5246,5 +5246,354 @@
    "type": "unlocated"
   },
   "geometryNotes": "Zhou Qufei's phrase for the sea south of Sumatra; not a locatable feature."
+ },
+ {
+  "id": "cairo",
+  "modernName": "Cairo (Fustat/Misr)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     31.24,
+     30.04
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "aidhab",
+  "modernName": "Aidhab (Red Sea port, Egypt-Sudan border region)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     36.5,
+     22.3
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Aidhab was a medieval Red Sea port; its ruins are on the coast near the Egypt-Sudan border. Position is approximate."
+ },
+ {
+  "id": "aden",
+  "modernName": "Aden (Yemen)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     45.03,
+     12.78
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "zaila",
+  "modernName": "Zeila (Saylac), Somaliland",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     43.47,
+     11.35
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Historical town positions are conventional; the medieval site may lie some kilometres from the modern one."
+ },
+ {
+  "id": "mogadishu",
+  "modernName": "Mogadishu (Banadir, Somalia)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     45.34,
+     2.05
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Historical town positions are conventional; the medieval site may lie some kilometres from the modern one."
+ },
+ {
+  "id": "mombasa",
+  "modernName": "Mombasa (island), Kenya",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.67,
+     -4.05
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Historical town positions are conventional; the medieval site may lie some kilometres from the modern one."
+ },
+ {
+  "id": "kilwa-kisiwani",
+  "modernName": "Kilwa Kisiwani (island), Tanzania",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.52,
+     -8.96
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Historical town positions are conventional; the medieval site may lie some kilometres from the modern one."
+ },
+ {
+  "id": "zafar-dhofar",
+  "modernName": "Zafar (al-Balid, near Salalah), Dhofar, Oman",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     54.1,
+     17.0
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Historical town positions are conventional; the medieval site may lie some kilometres from the modern one."
+ },
+ {
+  "id": "delhi",
+  "modernName": "Delhi",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     77.21,
+     28.61
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "maldives",
+  "modernName": "Maldives (point at Male; archipelago of c. 1200 islands)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     73.51,
+     4.18
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "The Maldives are an archipelago; the point stands for the island group (Male) and does not claim he visited only that island (the text names Mohl and Kalnus and outer islands)."
+ },
+ {
+  "id": "adams-peak",
+  "modernName": "Adam's Peak (Sri Pada), Sri Lanka",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     80.5,
+     6.81
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "sigilmasa",
+  "modernName": "Sijilmasa (Rissani area), Morocco",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -4.27,
+     31.28
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "timbuktu",
+  "modernName": "Timbuktu, Mali",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -3.0,
+     16.77
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "gao",
+  "modernName": "Gao, Mali",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     0.04,
+     16.27
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "dongola",
+  "modernName": "Old Dongola, Sudan",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     30.74,
+     19.17
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "sudan-unspecified-parts",
+  "modernName": "Unspecified non-Muslim parts of the Sudan (as in Ibn Battuta hearsay)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The passage says only 'some parts of Sudan'; no place can be defended."
+ },
+ {
+  "id": "taghaza",
+  "modernName": "Taghaza (Thaghari) salt-mining station, Sahara - site debated",
+  "kind": "settlement",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Lee's Thaghari/Taghari is a salt-mining village 25 days from Sigilmasa; its site is debated and is not drawn."
+ },
+ {
+  "id": "sin-kalan",
+  "modernName": "Sin Kilan (Sin el-Sin) - city named in Ibn Battuta; identification conventional",
+  "kind": "settlement",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Lee equates the name with Sin el-Sin (the Arabic 'China'); the identification with Guangzhou is conventional and not stated in the passage."
+ },
+ {
+  "id": "mul-java",
+  "modernName": "Mul Java - city or region named by Ibn Battuta, east of Sumatra",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Lee's footnote reads it as the Java of the maps; the text gives only direction and travel time."
+ },
+ {
+  "id": "gog-magog-barrier",
+  "modernName": "The barrier of Gog and Magog - legendary place in Ibn Battuta",
+  "kind": "mythical",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A legendary barrier located only by distance from Sin Kilan; some interpreters link it to the Great Wall, which the passage does not say."
+ },
+ {
+  "id": "china-great-river",
+  "modernName": "The great river of China (the 'water of life') as described by Ibn Battuta",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described only by source and length; cannot be identified with a modern river."
+ },
+ {
+  "id": "mali-capital",
+  "modernName": "Capital of the Mali empire as reached by Ibn Battuta in 1352",
+  "kind": "settlement",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The text names no position; the site of the capital is debated."
+ },
+ {
+  "id": "niger-river-sudan",
+  "modernName": "The river at Karsanju (Niger) which Ibn Battuta calls the Nile",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Not a point: described as a river course; Ibn Battuta's belief that it is the Nile is a misconception."
  }
 ]

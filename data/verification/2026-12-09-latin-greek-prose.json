@@ -1,0 +1,780 @@
+{
+ "batch": "2026-12-09-latin-greek-prose",
+ "checkedOn": "2026-12-09",
+ "checkedBy": "ai_assistant",
+ "method": "Texts were downloaded from the Perseus canonical TEI repositories (Caesar BG, Tacitus Agricola (complete eng4 edition) and Germania, Thucydides in Hobbes's translation, Strabo in Hamilton-Falconer, Pliny NH 6 in Bostock-Riley, Virgil Georgics in Latin) and from LacusCurtius (Res Gestae and Cassius Dio 68, Loeb) and the Internet Archive (Seneca NQ, Clarke 1910), and the cited passages read in full by an AI assistant. NOT reviewed by a human expert. Translations are older public-domain English versions; chapter numbers are those of the edition read. Anchors (file + phrase) were matched against the saved text.",
+ "sources": {
+  "caesar-bg": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml"
+    ],
+    "identifiers": {
+     "cts": "urn:cts:latinLit:phi0448.phi001.perseus-eng2"
+    }
+   },
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml"
+  },
+  "tacitus-agricola": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi001/phi1351.phi001.perseus-eng4.xml"
+    ],
+    "identifiers": {
+     "cts": "urn:cts:latinLit:phi1351.phi001.perseus-eng4"
+    }
+   },
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi001/phi1351.phi001.perseus-eng4.xml"
+  },
+  "tacitus-germania": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi002/phi1351.phi002.perseus-eng2.xml"
+    ],
+    "identifiers": {
+     "cts": "urn:cts:latinLit:phi1351.phi002.perseus-eng2"
+    }
+   },
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi002/phi1351.phi002.perseus-eng2.xml"
+  },
+  "thuc": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml"
+    ],
+    "identifiers": {
+     "cts": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng4"
+    }
+   },
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml"
+  },
+  "strabo": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml"
+    ],
+    "identifiers": {
+     "cts": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4"
+    }
+   },
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml"
+  },
+  "res-gestae": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public-domain Loeb text (Shipley 1924) transcribed on LacusCurtius",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html"
+    ]
+   },
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html"
+  },
+  "cass-dio": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public-domain Loeb text (Cary 1925) transcribed on LacusCurtius",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html"
+    ]
+   },
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html"
+  },
+  "seneca-nq": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public-domain translation (Clarke 1910), Internet Archive scan with OCR text",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "https://archive.org/details/seneca-natural-questions-clarke-1910"
+    ]
+   },
+   "url": "https://archive.org/details/seneca-natural-questions-clarke-1910"
+  }
+ },
+ "notes": [
+  "Corrections made via set: rome-meroe-visited-62 (Seneca does not name Meroe; Pliny NH 6 ch. 35 added, 'passed Meroe' removed); greek-britain-indirect_report--325 (Strabo 2.4.1 says Pytheas went over Britain on foot, circumference over 40,000 stadia, not a circumnavigation); greek-sri-lanka-indirect_report--325 (Onesicritus gives 5,000 stadia, smaller than Eratosthenes's 8,000, not 'very large'); rome-britain-visited-84 locator now 10 and 38; rome-germania-visited-14 Strabo locator 7.1.3-4 (the Elbe limit and Varus are in 7.1.4).",
+  "Disagreements not hidden: RG 26 (Mariba reached, Germany pacified to the Elbe) versus Strabo 16.4.24 (Gallus gave up the siege of Marsiaba for want of water) and Strabo 7.1.4 (generals not allowed over the Elbe); Tacitus's Ireland passage is about A.D. 82, not 84.",
+  "Dates not in the cited passages are recorded as 'partial' and not corrected: Britain 84, Thule 84, Egypt 30 BCE, Arabia 26-25, Nubia 25-22, Ctesiphon 116, Nero's expedition 62, Pytheas c. 325.",
+  "Agricola ch. 10: the earlier 'NOT FOUND' was caused by the abridged Perseus edition eng3 (chapters 4-9, 18-22, 24-27, 29-30, 33-44 only); the complete edition is eng4 (phi1351.phi001.perseus-eng4), whose chapter headings carry the translators' A.D. dates.",
+  "Not checked: Roman 'visited' Italy, Greece, Anatolia, Levant, Libya (Strabo whole books), Arrian-based Greek claims, Seneca against the Latin, Germania chs. 4-27 and 30-40, Megasthenes beyond Strabo."
+ ],
+ "claims": {
+  "rome-gaul-visited--52": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml",
+    "edition": "Julius Caesar, The Gallic War, tr. W. A. McDevitte & W. S. Bohn (1869-72), Perseus Digital Library TEI phi0448.phi001.perseus-eng2 (CC BY-SA)",
+    "passageNote": "BG 1.1: Gaul is divided into three parts (Belgae, Aquitani, Celts/Gauls) with boundaries given by the Garonne, Marne, Seine, Rhine and Rhone; the Belgae are said to be furthest from 'our Province' and least visited by merchants. This confirms the geographical description and the existence of the Roman Province in the south. It does not itself state that Caesar was present (that is shown by the narrative of later books, e.g. 4.20-5.23, where he marches and sails from Gaul), and it does not date the conquest to 58-50 BCE or the province to c. 121 BCE.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "The first-hand character rests on the Commentarii as a whole (read here only at 1.1 and 4.20-5.23). Caesar's 'Gaul' is his own construction of three parts; the Province's start date (c. 121 BCE) is not in the passage. The text was composed c. 52-50 BCE (source record), after the events."
+   },
+   "set": {
+    "interpretationNotes": "BG 1.1 supplies the geographical description and mentions 'our Province'. Presence in Gaul (58-50 BCE) is established by the narrative of the work, not by 1.1; the c. 121 BCE date of the Province is not in the cited passage. Caesar's three-part Gaul is a Roman author's framing, and the Commentarii are also political self-presentation."
+   }
+  },
+  "rome-britain-visited-caesar": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml",
+    "edition": "Julius Caesar, The Gallic War, tr. W. A. McDevitte & W. S. Bohn (1869-72), Perseus Digital Library TEI phi0448.phi001.perseus-eng2 (CC BY-SA)",
+    "passageNote": "BG 4.20-27: after learning from merchants only the coasts facing Gaul, Caesar sends Volusenus ahead, then crosses himself with the first squadron (4.23), the legions leap ashore and fight (4.25-26) and the Britons sue for peace (4.27). 5.8: second crossing with five legions and over 800 ships. 5.11, 5.18: he marches to the Thames (the territory of Cassivellaunus) and the river, fordable at one place, is crossed under fire; 5.22-23: submission, hostages, return. The claim's 'landed twice and crossed the Thames' is therefore supported; 4.20 states that merchants knew only the sea-coast opposite Gaul, which supports coverage 'partial'.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Caesar is the sole source and is self-serving; 'crossed the Thames' means the army forded it (5.18), and the identification of the ford and of the landing places is modern and debated. Composition c. 52-50 BCE, after the events of 55-54."
+   },
+   "set": {
+    "interpretationNotes": "Both landings and the Thames crossing are Caesar's own account (BG 4.23-26, 5.8, 5.18). He records in 4.20 that merchants knew only the coast opposite Gaul, so his own expeditions are the first Roman first-hand knowledge. Retrospective: the narrative was written down c. 52-50 BCE."
+   },
+   "citationLocators": {
+    "caesar-bg": "4.20-27, 5.8, 5.11-13, 5.18, 5.22-23 (expeditions of 55 and 54 BCE; Thames at 5.18) [McDevitte & Bohn numbering]"
+   }
+  },
+  "rome-ireland-mentioned-caesar": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml",
+    "edition": "Julius Caesar, The Gallic War, tr. W. A. McDevitte & W. S. Bohn (1869-72), Perseus Digital Library TEI phi0448.phi001.perseus-eng2 (CC BY-SA)",
+    "passageNote": "BG 5.13: describing Britain as a triangle, Caesar says one side faces Spain and the west and that on it lies Ireland, 'less, as is reckoned, than Britain, by one half', with a crossing of equal length to that from Gaul; Mona lies midway. Ireland is named and sized at second hand ('as is reckoned'); Caesar does not claim to have gone there.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The Latin name Hibernia is not in the English text read (the translation prints 'Ireland'). The size is far off (Ireland is nearer one third) and is explicitly a report. Date -54 is that of the expedition; the text was composed later."
+   },
+   "set": {
+    "interpretationNotes": "Caesar (5.13) places Ireland west of Britain and 'less, as is reckoned' by half; the phrasing marks hearsay. He did not visit and the claim is correctly a mention, not a visit."
+   }
+  },
+  "rome-britain-visited-84": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi001/phi1351.phi001.perseus-eng4.xml",
+    "edition": "Tacitus, Life of Agricola, tr. A. J. Church & W. J. Brodribb (1877), complete text, Perseus TEI phi1351.phi001.perseus-eng4 (CC BY-SA). The other Perseus edition (eng3) is an abridgement that omits ch. 10; chapter headings with A.D. dates are the translators' additions.",
+    "passageNote": "Agricola 10: the Roman fleet 'then for the first time' sailed round the remotest coasts, ascertained that Britain is an island and discovered and conquered the Orcades; Thule was seen in the distance. Agricola 38 (headed A.D. 84 by the translators): Agricola, after the victory in the north, orders the commander of the fleet to sail round Britain; it returns to the harbour of Trutulium having coasted the southern shore. The claim is supported; the citation should read 10 and 38, since 10 summarises and 38 gives the order and return.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Tacitus wrote in 98 and is Agricola's son-in-law (a laudatory biography). The year 84 is the translators' chapter heading, not a date in Tacitus's text; ch. 10 itself gives no year. 'Proved Britain an island' is Tacitus's claim."
+   },
+   "set": {
+    "retrospective": true,
+    "evidenceYear": 98,
+    "interpretationNotes": "Tacitus (Agricola 10, 38) credits Agricola's fleet with the first circumnavigation and the discovery of the Orkneys (Orcades). Written in 98 about 77-84, so retrospective. The A.D. 84 date comes from the Church-Brodribb chapter headings. The earlier locator 'ch. 10' was not findable in the abridged Perseus edition (eng3); it is present in the complete eng4 text."
+   },
+   "citationLocators": {
+    "tacitus-agricola": "10 (fleet first sails round, Britain an island, Orcades); 38 (fleet ordered to sail round Britain) [Church-Brodribb ch. numbers]"
+   }
+  },
+  "rome-ireland-indirect_report-84": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi001/phi1351.phi001.perseus-eng4.xml",
+    "edition": "Tacitus, Life of Agricola, tr. A. J. Church & W. J. Brodribb (1877), complete text, Perseus TEI phi1351.phi001.perseus-eng4 (CC BY-SA). The other Perseus edition (eng3) is an abridgement that omits ch. 10; chapter headings with A.D. dates are the translators' additions.",
+    "passageNote": "Agricola 24 (headed A.D. 82 = fifth year of war by the translators): Ireland, between Britain and Spain and well placed for the Gaulish seas; smaller than Britain but larger than the Mediterranean islands; similar in soil, climate and people; 'we know most of its harbours and approaches, and that through the intercourse of commerce'. An exiled petty king was kept by Agricola, who said a legion with a few auxiliaries could conquer it. Supports an indirect report via traders and a planned invasion.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Tacitus attributes the invasion remark to Agricola himself ('I have often heard him say'). The merchants are implied by 'intercourse of commerce' rather than named. The events fall in 82 (Church-Brodribb heading), not 84; the claim's 84 is the end of Agricola's command and text composed 98."
+   },
+   "set": {
+    "retrospective": true,
+    "evidenceYear": 98,
+    "interpretationNotes": "Agricola 24 places the information on Ireland in the fifth campaigning year (A.D. 82 in the translators' heading), not 84. The harbours are known 'through the intercourse of commerce'. Ireland was not invaded; the invasion claim is Agricola's, reported by Tacitus in 98."
+   }
+  },
+  "rome-thule-indirect_report-84": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi001/phi1351.phi001.perseus-eng4.xml",
+    "edition": "Tacitus, Life of Agricola, tr. A. J. Church & W. J. Brodribb (1877), complete text, Perseus TEI phi1351.phi001.perseus-eng4 (CC BY-SA). The other Perseus edition (eng3) is an abridgement that omits ch. 10; chapter headings with A.D. dates are the translators' additions.",
+    "passageNote": "Agricola 10: during the first circumnavigation 'Thule too was descried in the distance', which had been hidden by the winter snows; the sea there is said ('they say') to be sluggish and heavy to the oar. Supports a sighting (not a landing) attributed to the fleet.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Tacitus says only that Thule was seen at a distance and passes on hearsay about the sea; 'from the north of Britain' and the identification (Shetland, Iceland, Norway) are not in the text. The year is not stated in ch. 10."
+   },
+   "set": {
+    "retrospective": true,
+    "evidenceYear": 98,
+    "interpretationNotes": "Tacitus (Agricola 10) says the fleet descried Thule in the distance during its circumnavigation; nothing in the text identifies the land. Retrospective, composed 98. The sea-conditions are reported with 'they say'."
+   }
+  },
+  "rome-thule-legendary-virgil": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi002/phi0690.phi002.perseus-lat2.xml",
+    "edition": "Virgil, Georgics, Latin text, Perseus TEI phi0690.phi002.perseus-lat2 (CC BY-SA); English: tr. J. Rhoades, perseus-eng2",
+    "passageNote": "Georgics 1.24-42 (Latin line 30): Virgil prays to Caesar (Octavian) as a future god of the sea and the lands and says 'tibi serviat ultima Thule' - may farthest Thule serve you. Thule is used as the proverbial limit of the world, not described as a place. Supports a poetic/legendary use.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Latin line 30 confirmed in the Perseus Latin text; Rhoades's English (line 39 of his translation) was also read. The composition date (c. 37-29 BCE) is from the source record, not the passage."
+   },
+   "set": {
+    "interpretationNotes": "In Georgics 1.30 'ultima Thule' is a rhetorical limit of the world in an address to Octavian, not geographical knowledge. Compare the factual sighting reported in Agricola 10."
+   }
+  },
+  "rome-germania-indirect_report-98": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi002/phi1351.phi002.perseus-eng2.xml",
+    "edition": "Tacitus, Germany and its Tribes, tr. A. J. Church & W. J. Brodribb (1877), Perseus TEI phi1351.phi002.perseus-eng2 (CC BY-SA)",
+    "passageNote": "Germania 1-3, 28, 41-46 read: Germany's boundaries (Rhine, Danube, Ocean) with 'tribes and kingdoms newly known to us, revealed by war' (1); the Rhine-Danube tribes, the Elbe 'known to us in past days; now we only hear of it' (41); the Suiones and the sluggish sea beyond (44-45, with 'rumour seems truth'); Peucini, Veneti, Fenni (46) whom Tacitus is unsure whether to class as German or Sarmatian. Supports an ethnographic treatise built on reports and earlier writers (Julius Caesar is cited in ch. 28). Chapters not read in full: 4-27, 30-40.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Tacitus rarely names his informants; the claim's 'reports and earlier authors' is a fair summary of 1, 28, 41, 45, 46 but the source of most ethnographic detail is not given. Only part of the 46 chapters was read."
+   }
+  },
+  "rome-germania-visited-14": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/5*.html",
+    "edition": "Res Gestae Divi Augusti, Latin text and English tr. F. W. Shipley, Loeb Classical Library (1924), as transcribed on LacusCurtius (B. Thayer), section 5 = chapters 25-31; Thayer's footnotes are editorial",
+    "passageNote": "Res Gestae 26: 'the Gauls, the Spains and Germany, bounded by the ocean from Gades to the mouth of the Elbe, I reduced to a state of peace'; Augustus's fleet sailed from the Rhine mouth east as far as the Cimbri, where no Roman had gone before, and Cimbri, Charydes, Semnones and other German peoples sent envoys. Strabo 7.1.3-4: the Rhine-Elbe region became known through wars; Drusus defeated the Bructeri on the Ems; Augustus did not allow his generals to cross the Elbe; the Roman losses under Varus are mentioned. This supports Roman presence up to the Elbe and a sea voyage to the Cimbrian coast. The claim's 'abandoned after 9 CE' is not stated in either passage (Strabo names the Varus disaster without a date).",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "RG 26 is Augustan self-presentation: 'pacified' overstates what Strabo 7.1.4 describes (a war with revolts; the Elbe was a limit). The claim's -12 earliest year and 9 CE abandonment come from outside the passages. Strabo's text is cited at 7.1.3; the Elbe/Varus material is in 7.1.4."
+   },
+   "set": {
+    "interpretationNotes": "RG 26 claims pacification of Germany to the mouth of the Elbe and a naval voyage to the Cimbri; Strabo 7.1.4 records that Augustus did not let his generals cross the Elbe and that Varus lost three legions. Augustus's claim is rhetorical. The 9 CE end of the conquest is not in these passages."
+   },
+   "citationLocators": {
+    "strabo": "7.1.3-4 (Rhine-Elbe region; Drusus on the Ems; Elbe as limit; Varus) [Hamilton-Falconer]"
+   }
+  },
+  "rome-persia-indirect_report-77": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0978/phi001/phi0978.phi001.perseus-eng1.xml",
+    "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (1855), Perseus TEI phi0978.phi001.perseus-eng1. Chapter numbering is Bostock-Riley's, not the Latin section numbering of the claim locator.",
+    "passageNote": "Natural History 6 (Bostock-Riley ch. 16 and ch. 29): 'The kingdom of the Persians, by which we now understand that of Parthia' lies on the Caucasus between the Persian and Hyrcanian seas (ch. 16); the Parthian kingdoms are eighteen in all, eleven Upper and seven Lower provinces (ch. 29). Supports Pliny's cataloguing of Parthia's provinces. Rivalry with Rome is not in these chapters.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Pliny's Asia is compiled from Greek and Roman informants, which fits 'indirect_report'; 'Rome's rival' is background, not in the chapters read. Bostock-Riley numbering is used (Latin sections not checked here). 77 is the dedication date."
+   },
+   "citationLocators": {
+    "pliny-nh": "6 (Bostock-Riley chs. 16, 29: Persians/Parthia; eighteen Parthian kingdoms)"
+   }
+  },
+  "rome-oxus-region-indirect_report-77": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0978/phi001/phi0978.phi001.perseus-eng1.xml",
+    "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (1855), Perseus TEI phi0978.phi001.perseus-eng1. Chapter numbering is Bostock-Riley's, not the Latin section numbering of the claim locator.",
+    "passageNote": "Natural History 6 (Bostock-Riley ch. 18, 17): the Bactri (chief city Zariaspe, later Bactra) and the Sogdiani with Alexandria on the Jaxartes founded by Alexander; Pliny says he has followed the account of Demodamas, general of Seleucus and Antiochus, who crossed the river; ch. 18 also notes that Orodes brought Crassus's surviving Romans to Margiana. Supports knowledge by report and from Greek sources; the claim's term is consistent.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Bactria and Sogdiana are not the same as the atlas's four-country 'oxus-region' outline, but fall within it. 'Known by report' is clear from the citation of Demodamas; date -100 is the claim's earliest year, not tested."
+   },
+   "set": {
+    "interpretationNotes": "Pliny's Bactria and Sogdiana (NH 6, Bostock-Riley ch. 18) rest on Greek sources, expressly the account of Demodamas of the Seleucid kings, plus the story of Roman prisoners of Crassus taken to Margiana. This is learned, not experienced, knowledge."
+   },
+   "citationLocators": {
+    "pliny-nh": "6 (Bostock-Riley chs. 17-18: Bactri, Sogdiani, Jaxartes; follows Demodamas)"
+   }
+  },
+  "rome-mesopotamia-visited-116": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html",
+    "edition": "Cassius Dio, Roman History, Book 68 (surviving only in the epitome of Xiphilinus), tr. E. Cary, Loeb Classical Library (1925), as transcribed on LacusCurtius (B. Thayer)",
+    "passageNote": "Dio 68.26-29 (epitome): Trajan, in the spring, brought boats overland to the Tigris and took Adiabene (26); advanced to Babylon, where he saw the asphalt and the vapour (27); dragged boats from the Euphrates to the Tigris, entered Ctesiphon and was saluted imperator and Parthicus (28); sailed to 'the ocean itself' and saw a ship bound for India (29.1), but could not hold what he had taken. Supports Roman armies at Ctesiphon and at the head of the Gulf.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year 116 is not in Thayer's text of these chapters. Dio does not use the term 'Persian Gulf' in the passage read; it names the Erythraean Sea and Mesene. Book 68 survives only in the later epitome of Xiphilinus and in excerpts, so wording is not Dio's own throughout."
+   },
+   "set": {
+    "interpretationNotes": "Dio 68.26-29 shows Trajan's army in Adiabene, at Babylon, Ctesiphon and on the Tigris down to the sea (Mesene). The date 116 is not in the passage; Book 68 survives through Xiphilinus's epitome, and the conquests were not kept (68.29.1, 68.30)."
+   },
+   "citationLocators": {
+    "cass-dio": "68.26-29 (Adiabene, Babylon 27, Ctesiphon 28, the ocean 29.1) [Cary/Thayer numbering]"
+   }
+  },
+  "rome-ctesiphon-visited-116": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html",
+    "edition": "Cassius Dio, Roman History, Book 68 (surviving only in the epitome of Xiphilinus), tr. E. Cary, Loeb Classical Library (1925), as transcribed on LacusCurtius (B. Thayer)",
+    "passageNote": "Dio 68.28.2: Trajan 'crossed the Tigris and entered Ctesiphon', took possession of the place and was saluted imperator and Parthicus; Dio 68.30 (read in part) reports Trajan later installing Parthamaspates as king at Ctesiphon. Supports capture.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year is not stated in the passage; 116 is conventional. The epitome-based text is not wholly Dio's."
+   },
+   "set": {
+    "interpretationNotes": "Dio 68.28: Trajan enters Ctesiphon. The year 116 is not in this passage and Book 68 is preserved in an epitome."
+   }
+  },
+  "rome-arabia-visited-14": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/5*.html",
+    "edition": "Res Gestae Divi Augusti, Latin text and English tr. F. W. Shipley, Loeb Classical Library (1924), as transcribed on LacusCurtius (B. Thayer), section 5 = chapters 25-31; Thayer's footnotes are editorial",
+    "passageNote": "Res Gestae 26: on Augustus's order two armies went to Ethiopia and to Arabia 'which is called the Happy'; in Arabia 'the army advanced into the territories of the Sabaei to the town of Mariba'. Strabo 16.4.22-24: Aelius Gallus was sent to explore Arabia and Ethiopia, built ships at Cleopatris, was misled by the Nabataean minister Syllaeus, reached Leuce Come, then marched to Marsiaba of the Rhammanitae, besieged it six days and gave up for want of water, two days from the aromatic region. Supports a Roman army in southern Arabia; Strabo records a failure that RG presents as an advance.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The campaign date (26-25 BCE) is not in RG or Strabo's text; only a translator's note dates it by the Roman year. 'Mariba/Marsiaba' is the same place in the two accounts per standard identification (not checked here)."
+   },
+   "set": {
+    "interpretationNotes": "Res Gestae 26 says the army reached Mariba; Strabo 16.4.24 says Gallus besieged Marsiaba for six days and withdrew for lack of water, blaming Syllaeus's treachery. The two agree on the farthest point but differ in tone; the expedition did not secure Arabia."
+   }
+  },
+  "rome-nubia-sudan-visited-14": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/5*.html",
+    "edition": "Res Gestae Divi Augusti, Latin text and English tr. F. W. Shipley, Loeb Classical Library (1924), as transcribed on LacusCurtius (B. Thayer), section 5 = chapters 25-31; Thayer's footnotes are editorial",
+    "passageNote": "Res Gestae 26: 'Ethiopia was penetrated as far as the town of Nabata, which is next to Meroe'; large enemy forces were killed and many towns taken. Pliny NH 6 (ch. 35) independently records that the prefect Petronius sacked Napata, 970 miles beyond Syene. Supports a Roman army in northern Nubia as far as Napata.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "RG does not give the date; Thayer's note dates it 24-22 BCE. The identification of Nabata with Napata follows Pliny's Napata and the editors. Southern limit of control is not claimed."
+   }
+  },
+  "rome-meroe-visited-62": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://archive.org/download/seneca-natural-questions-clarke-1910/Seneca_Natural_Questions_Clarke_1910_djvu.txt",
+    "edition": "Seneca, Naturales Quaestiones, in L. Clarke (tr.), Physical Science in the Time of Nero (London: Macmillan, 1910), Internet Archive seneca-natural-questions-clarke-1910 (OCR text); Book VI ch. 8",
+    "passageNote": "Seneca, NQ 6.8.3-4 (Clarke Book VI ch. 8): Seneca says he himself heard two centurions sent by Nero to find the sources of the Nile; the King of Ethiopia supplied help and letters to neighbouring kings, and they went far into Africa to huge marshes where the river was choked with plants. Meroe is not named. Pliny NH 6 (Bostock-Riley ch. 35) says the persons sent by Nero reported the distance from Syene to Meroe as 871 miles, with stage names, and that the praetorians reported only deserts on their route. So the expedition's contact with Meroe comes from Pliny, not Seneca. 'Passed Meroe' is an inference from the northern marsh being far south of it.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The cited Seneca passage does not mention Meroe. Pliny confirms a Neronian measurement of the road to Meroe; it does not say the party went beyond it. Neither text dates the expedition to 61-62; Clarke's introduction supplies context."
+   },
+   "set": {
+    "description": "A reconnaissance sent by Nero explored the Nile far above Egypt: Pliny records its measured distance from Syene to Meroe (871 Roman miles), and Seneca records that two centurions, helped by the King of Ethiopia, reached impassable marshes far to the south.",
+    "citations": [
+     {
+      "sourceId": "seneca-nq",
+      "locator": "6.8.3-4 (Clarke Book VI ch. 8: two centurions sent by Nero; Ethiopian king helps; marshes) - Meroe not named"
+     },
+     {
+      "sourceId": "pliny-nh",
+      "locator": "6 (Bostock-Riley ch. 35: Neronian report of the distance Syene-Meroe, 871 miles)"
+     }
+    ],
+    "interpretationNotes": "Correction: the original description said the party 'passed Meroe', and cited only Seneca, who does not name Meroe. Pliny (NH 6, ch. 35) gives the Syene-Meroe distance as reported by Nero's explorers. That they went beyond Meroe is inferred, not stated, in either text."
+   }
+  },
+  "rome-nile-sources-documented_unknown-62": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://archive.org/download/seneca-natural-questions-clarke-1910/Seneca_Natural_Questions_Clarke_1910_djvu.txt",
+    "edition": "Seneca, Naturales Quaestiones, in L. Clarke (tr.), Physical Science in the Time of Nero (London: Macmillan, 1910), Internet Archive seneca-natural-questions-clarke-1910 (OCR text); Book VI ch. 8",
+    "passageNote": "Seneca NQ 6.8.3-5: the centurions say they came to huge marshes whose limit even the natives did not know; the river was so entangled with growth that only a small one-man boat could pass; they saw two rocks from which a great flow issued. Seneca then asks whether this is the real source or merely a re-emergence of the river, and argues that the water comes from a great underground lake. Supports an expedition stopped by marsh and an unresolved source.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The identification with the Sudd is the translator's (Clarke's note), not Seneca's. The date 61/62 is from external dating of the expedition; Seneca's NQ is dated by the source record to 62-65. Clarke calls them 'non-commissioned officers'; the Latin word is centuriones (not checked against the Latin text)."
+   },
+   "set": {
+    "interpretationNotes": "Seneca (NQ 6.8.3-5) reports at first hand, from the centurions' own words, the marshes and the two rocks, and openly leaves open whether this is the source. The identification with the Sudd belongs to Clarke's commentary."
+   },
+   "citationLocators": {
+    "seneca-nq": "6.8.3-5 (Clarke 1910 Book VI ch. 8)"
+   }
+  },
+  "rome-egypt-visited-14": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/5*.html",
+    "edition": "Res Gestae Divi Augusti, Latin text and English tr. F. W. Shipley, Loeb Classical Library (1924), as transcribed on LacusCurtius (B. Thayer), section 5 = chapters 25-31; Thayer's footnotes are editorial",
+    "passageNote": "Res Gestae 27.1: 'Egypt I added to the empire of the Roman people.' The same chapter goes on to Greater Armenia, which Augustus preferred to hand to a client king. Supports annexation.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year 30 BCE and 'after Actium' are not in RG 27, only in a translator's note. 'Visited' here means Roman control, not Augustus's presence."
+   },
+   "set": {
+    "interpretationNotes": "RG 27 states the annexation; the date (30 BCE) is the editors', not Augustus's. 'Visited' for a state means control and access, not a person's presence."
+   }
+  },
+  "rome-iberia-visited-14": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/5*.html",
+    "edition": "Res Gestae Divi Augusti, Latin text and English tr. F. W. Shipley, Loeb Classical Library (1924), as transcribed on LacusCurtius (B. Thayer), section 5 = chapters 25-31; Thayer's footnotes are editorial",
+    "passageNote": "Res Gestae 26: 'The provinces of the Gauls, the Spains, and Germany, bounded by the ocean from Gades to the mouth of the Elbe, I reduced to a state of peace.' Strabo 3.4.20: the Spanish provinces are divided between senate and emperor (Baetica to the people; the rest to Caesar with a consular governor and about three legions); 3.3.8: Augustus subdued the Cantabrians and neighbours so that war has ceased. Supports Roman control in Augustus's reign.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The claim's 'provinces from 197 BCE' is not in the passages read. RG's 'pacified' is propaganda; Strabo's three-legion garrison shows the garrison was still needed."
+   },
+   "citationLocators": {
+    "strabo": "3.3.8 (Cantabrians subdued); 3.4.20 (provincial arrangement, three legions)"
+   }
+  },
+  "rome-black-sea-steppe-reliable-20": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+    "passageNote": "Strabo 7.3.17 and 7.4.1: the coast and rivers from the Danube to the Crimea - the Dnieper, the island at its mouth, Olbia 'a great emporium and a foundation of the Milesians', the Getae, Tyregetae, Jazyges, Bastarnae, mostly nomads; Perekop and the Crimean isthmus. 7.3.1 admits ignorance of the interior and rejects Pytheas on the northern ocean. Supports coastal knowledge from Greek cities and sources.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Strabo was a Greek from Pontus writing under Augustus and Tiberius; he reports Roman-period and earlier Greek knowledge, so the 'Rome' attribution reflects the empire's information, not a distinct Roman source. The inland steppe is admitted to be little known."
+   },
+   "set": {
+    "interpretationNotes": "Strabo (7.3.1, 7.3.17, 7.4.1) is an author of Greek Pontus writing in the Roman empire. The Pontic coast is known well through Greek cities such as Olbia, the interior poorly (7.3.1). Treat as the empire's inherited Greek knowledge."
+   },
+   "citationLocators": {
+    "strabo": "7.3.1, 7.3.17 (Olbia), 7.4.1 (Chersonese) [Hamilton-Falconer]"
+   }
+  },
+  "greek-greece-visited--420": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml",
+    "edition": "Thucydides, History of the Grecian War, tr. Thomas Hobbes (1843 ed.), Perseus TEI tlg0003.tlg001.perseus-eng4 (CC BY-SA). Hobbes's 1629 English, not a modern critical translation.",
+    "passageNote": "Thucydides 1.2-3, 1.12: Hellas was not constantly settled in early times; the fertile lands (Thessaly, Boeotia, most of the Peloponnese) changed hands; Attica, poor soil, was always held by the same people; colonies were sent to Ionia; the name Hellas is late. Supports detailed knowledge of the Greek homeland and islands. Direct, continuous experience is Thucydides's own position but is not stated in these chapters.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "The Archaeology is a reconstruction of the past, not testimony of travel; 'visited' is inferred from an Athenian writing about his own world. Date -420 is within the war years the work covers (431-404); composition spanned the war and after (source record -431 to -400)."
+   },
+   "set": {
+    "interpretationNotes": "Thucydides 1.2-3, 1.12: knowledge of the Greek lands is assumed, not demonstrated as travel. 'Visited' is a classification for the culture's home territory; the Archaeology itself is a reasoned reconstruction. Hobbes's 1629 English was used."
+   },
+   "citationLocators": {
+    "thuc": "1.2-3, 1.12 (Greek lands and colonisation) [Hobbes/Perseus numbering]"
+   }
+  },
+  "greek-italy-visited--420": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml",
+    "edition": "Thucydides, History of the Grecian War, tr. Thomas Hobbes (1843 ed.), Perseus TEI tlg0003.tlg001.perseus-eng4 (CC BY-SA). Hobbes's 1629 English, not a modern critical translation.",
+    "passageNote": "Thucydides 6.2-5: a history of the settlement of Sicily (Sicans, Elymi, Phoenicians, Siculi from Italy; Greek colonies: Naxos, Syracuse, Leontini, Catana, Megara, Gela, Acragas, Zancle, Himera), with only passing reference to Italy: the Siculi came from Italy and Italy was named for the king Italus (6.2); Rhegium's tyrant refounds Zancle (6.4). 1.12 adds that the Peloponnesians colonised most of Italy and Sicily. The cited chapters are therefore about Sicily; support for southern Italy is indirect.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Thucydides's 'Italy' in 6.2 is the south-west tip. The claim's 8th-century dating of the colonies is not in the text (it gives only years after Syracuse's foundation). The feature 'italy' is the peninsula; Sicily is not part of it."
+   },
+   "set": {
+    "interpretationNotes": "Thucydides 6.2-5 is about Sicily; Italy appears only for the Siculi's origin, Italus and Rhegium (6.2, 6.4), and in 1.12 (colonies in most of Italy and Sicily). The claim is supported for Greek colonial coasts but the cited chapters mostly concern Sicily, which the feature 'italy' does not cover."
+   },
+   "citationLocators": {
+    "thuc": "1.12 (Greek colonies in Italy and Sicily); 6.2-5 (Sicily; Italus, Rhegium)"
+   }
+  },
+  "greek-britain-indirect_report--325": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+    "passageNote": "Strabo 2.4.1-2 (Polybius quoted): Pytheas states he travelled all over Britain on foot and that its circumference is above 40,000 stadia; Polybius asks how a private man could have made such expeditions and Strabo sides with the doubters. Strabo 1.4.3: Pytheas gives Britain's length as over 20,000 stadia and Kent as some days' sail from France; Strabo says this is false and 'no reliance can be placed' on him. The cited Strabo text does not say that Pytheas circumnavigated Britain. Cunliffe (2001) was not read.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Circumnavigation appears in other ancient reports not read here. Hamilton-Falconer's bracketed glosses and notes are the translators' words. Dating of the voyage (c. 330-320) is not in the passage."
+   },
+   "set": {
+    "description": "The Massaliote navigator Pytheas reported that he had travelled all over Britain on foot and gave its circumference as over 40,000 stadia (Strabo 2.4.1, quoting Polybius), and its length as over 20,000 stadia (1.4.3). Later critics (Polybius, Strabo) doubted him; the original account is lost.",
+    "interpretationNotes": " The voyage is dated only to c. 330-320 BCE; -325 is a conventional midpoint, not a measured date. All surviving evidence is retrospective (Polybius, Strabo, Pliny); Pytheas's own text is lost. Correction: Strabo 2.4.1 says Pytheas went over Britain 'on foot' with a circumference above 40,000 stadia; it does not say he circumnavigated it. Cunliffe was not read."
+   },
+   "citationLocators": {
+    "strabo": "2.4.1-2 (Polybius on Pytheas); 1.4.3 (Britain, Kent) [Hamilton-Falconer]"
+   }
+  },
+  "greek-thule-mentioned--325": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+    "passageNote": "Strabo 1.4.2: the parallel of Thule 'which Pytheas says is six days' sail north from Britain, and near the Frozen Sea'; 1.4.3: Strabo calls Pytheas unreliable; 2.4.1: Pytheas describes Thule and places where earth, sea and air blend into a sea-lung-like mass; Pytheas says he saw this himself and reports the rest from others. Supports Pytheas's report and the critics' rejection.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The translators' gloss 'Thule = Iceland' is editorial, not Strabo's. The date is not in the passage. Pytheas's own text is lost; all this is Strabo's and Polybius's report."
+   },
+   "set": {
+    "interpretationNotes": "Strabo 1.4.2, 2.4.1: Thule is six days' sail north of Britain, near the frozen sea, per Pytheas; Strabo and Polybius reject him. The Hamilton-Falconer footnote 'Iceland' is the translators' guess. Retrospective: Strabo wrote 300+ years after the voyage."
+   },
+   "citationLocators": {
+    "strabo": "1.4.2-3; 2.4.1-2 [Hamilton-Falconer]"
+   }
+  },
+  "greek-sri-lanka-indirect_report--325": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+    "passageNote": "Strabo 15.1.14: Eratosthenes says Taprobane lies seven days' sail south of India, about 8,000 stadia long (Groskurd reads 5,000), and produces elephants. 15.1.15: Onesicritus says it is 5,000 stadia without distinction of length or breadth, twenty days' sail from the mainland, reached with difficulty, with sea animals like oxen and horses. Supports a large island south of India reported by Alexander's companion Onesicritus and, in 15.1.14, by Eratosthenes. The claim's 'very large figure' for Onesicritus is not right: his figure is smaller than Eratosthenes's.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Eratosthenes is third century BCE, not a companion of Alexander. The mismatch of figures (5,000 versus 8,000 stadia) is real. Onesicritus's own text is lost; Strabo is retrospective (about 10 BCE-20 CE)."
+   },
+   "set": {
+    "description": "Alexander's helmsman Onesicritus reported a large island, Taprobane, far south of India, of 5,000 stadia and twenty days' sail from the mainland; Eratosthenes later gave about 8,000 stadia in length and seven days' sail (Strabo 15.1.14-15). The reports disagree about its size and distance.",
+    "interpretationNotes": "Correction: the earlier description called Onesicritus's size 'very large'; in Strabo 15.1.15 he gives 5,000 stadia, less than Eratosthenes's 8,000 (15.1.14; Groskurd emends to 5,000). Eratosthenes was not one of Alexander's companions."
+   },
+   "citationLocators": {
+    "strabo": "15.1.14-15 (Hamilton-Falconer numbering)"
+   }
+  },
+  "greek-india-reliable--300": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+    "passageNote": "Strabo 15.1.35-36: Megasthenes says the Ganges' usual breadth is 100 stadia and its least depth twenty fathoms (Strabo thinks this exaggerated); at the meeting of the Ganges and another river is Palibothra, 80 stadia long and 15 wide, with a wooden wall, in the country of the Prasii; the king to whom Megasthenes was sent as envoy was called Sandrocottus. 15.1.11 gives Palibothra as the reference point for the measured royal road. Supports the Ganges and Palibothra parts of the claim; the 'Indian society' part (15.1.39 onward) was not read.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Megasthenes's own work is lost; Strabo is critical of him and quotes him at second hand. 'Mauryan' and 'Chandragupta' are modern identifications of Prasii and Sandrocottus. Arrian's Indica was not read."
+   },
+   "citationLocators": {
+    "megasthenes": "Fragments as preserved in Strabo 15.1.35-36 (Ganges, Palibothra, Sandrocottus); 15.1.39ff. (society) not read",
+    "strabo": "15.1.11, 15.1.35-36 [Hamilton-Falconer numbering]"
+   }
+  },
+  "greek-palibothra-reliable--300": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+    "passageNote": "Strabo 15.1.36: Palibothra stands at the confluence of the Ganges and another river, in the territory of the Prasii, 80 stadia long and 15 broad, shaped like a parallelogram, with a timber wall pierced for arrows, a ditch for defence and sewage; the king takes the surname Palibothrus, and the king to whom Megasthenes was sent was called Sandrocottus. Supports a capital city described by the Megasthenes tradition.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Strabo does not say in so many words that the city is the capital (it is implied by the king's surname) nor does he call the kingdom Mauryan; those are modern identifications. The description is transmitted, not Megasthenes's own text."
+   },
+   "citationLocators": {
+    "megasthenes": "Fragment preserved in Strabo 15.1.36 (Hamilton-Falconer numbering)"
+   }
+  }
+ }
+}

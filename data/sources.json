@@ -31,8 +31,21 @@
   "kind": "primary_text",
   "dateFrom": -431,
   "dateTo": -400,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml"
+   ],
+   "identifiers": {
+    "cts": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng4"
+   }
+  },
+  "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml"
  },
  {
   "id": "arrian",
@@ -87,8 +100,21 @@
   "kind": "primary_text",
   "dateFrom": -52,
   "dateTo": -50,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml"
+   ],
+   "identifiers": {
+    "cts": "urn:cts:latinLit:phi0448.phi001.perseus-eng2"
+   }
+  },
+  "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml"
  },
  {
   "id": "res-gestae",
@@ -97,8 +123,18 @@
   "kind": "primary_text",
   "dateFrom": 14,
   "dateTo": 14,
-  "verification": "unreviewed",
-  "suggestedEdition": "P. A. Brunt & J. M. Moore (1967), Oxford"
+  "verification": "source_located",
+  "suggestedEdition": "P. A. Brunt & J. M. Moore (1967), Oxford",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public-domain Loeb text (Shipley 1924) transcribed on LacusCurtius",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html"
+   ]
+  },
+  "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html"
  },
  {
   "id": "pliny-nh",
@@ -131,8 +167,18 @@
   "kind": "primary_text",
   "dateFrom": 62,
   "dateTo": 65,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library (T. H. Corcoran tr.)"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library (T. H. Corcoran tr.)",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public-domain translation (Clarke 1910), Internet Archive scan with OCR text",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/seneca-natural-questions-clarke-1910"
+   ]
+  },
+  "url": "https://archive.org/details/seneca-natural-questions-clarke-1910"
  },
  {
   "id": "tacitus-agricola",
@@ -141,8 +187,21 @@
   "kind": "primary_text",
   "dateFrom": 98,
   "dateTo": 98,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library / Oxford (R. M. Ogilvie & I. Richmond)"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library / Oxford (R. M. Ogilvie & I. Richmond)",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi001/phi1351.phi001.perseus-eng4.xml"
+   ],
+   "identifiers": {
+    "cts": "urn:cts:latinLit:phi1351.phi001.perseus-eng4"
+   }
+  },
+  "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi001/phi1351.phi001.perseus-eng4.xml"
  },
  {
   "id": "tacitus-germania",
@@ -151,8 +210,21 @@
   "kind": "primary_text",
   "dateFrom": 98,
   "dateTo": 98,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library / Oxford (J. B. Rives, 1999)"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library / Oxford (J. B. Rives, 1999)",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi002/phi1351.phi002.perseus-eng2.xml"
+   ],
+   "identifiers": {
+    "cts": "urn:cts:latinLit:phi1351.phi002.perseus-eng2"
+   }
+  },
+  "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi002/phi1351.phi002.perseus-eng2.xml"
  },
  {
   "id": "virgil-georgics",
@@ -196,8 +268,18 @@
   "kind": "primary_text",
   "dateFrom": 200,
   "dateTo": 230,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public-domain Loeb text (Cary 1925) transcribed on LacusCurtius",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html"
+   ]
+  },
+  "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html"
  },
  {
   "id": "ptolemy-geo",

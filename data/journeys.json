@@ -1717,5 +1717,974 @@
     "note": "Through Torres Strait, along the south coast of New Guinea and past Timor and Savu."
    }
   ]
+ },
+ {
+  "id": "faxian-399-414",
+  "perspectiveId": "faxian",
+  "title": "Faxian: from Chang'an to India and Sri Lanka and home by sea (c. 399-414)",
+  "summary": "The journey as told in Faxian's own narrative, read in Legge's translation: overland by the desert route and the Pamir-Karakoram passes to North India, the Buddhist sites of the Ganges plain, three years at Pataliputra, two at Tamralipti and two in Sri Lanka, and a stormy return by sea via Java-dvipa. Every marker says what the text states about the place; dates are interpolated from the year counts.",
+  "startYear": 399.0,
+  "endYear": 413.5,
+  "caveats": [
+   "The only source for this journey is Faxian's narrative as translated by Legge (1886); chapter numbers, headings and footnotes are Legge's.",
+   "The text gives day counts, yojana distances and a few year counts but no calendar dates; all years are interpolated and Legge's own colophon (15 years in all) does not match the sum of the stated stays.",
+   "Places between Khotan and Peshawar (K'eeh-ch'a, the Snowy mountains, Woo-chang, Gandhara, Takshasila) are described in claims but have no defensible point, so only a dashed connector crosses them.",
+   "Routes are dashed straight connectors, not roads.",
+   "Faxian also describes Dakshina (the Pigeon Monastery) from hearsay; it is an unlocated claim and not a stop.",
+   "Being at a place is not the same as knowing the surrounding country: each marker stands for the place only."
+  ],
+  "stops": [
+   {
+    "id": "xian",
+    "featureId": "xian",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-xian-visited-399"
+    ],
+    "note": "Start of the journey (Legge's year 399)."
+   },
+   {
+    "id": "zhangye",
+    "featureId": "zhangye",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-zhangye-visited-399"
+    ]
+   },
+   {
+    "id": "dunhuang",
+    "featureId": "dunhuang",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-dunhuang-visited-400"
+    ]
+   },
+   {
+    "id": "khotan",
+    "featureId": "khotan",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-khotan-visited-401"
+    ],
+    "note": "Shen-shen and Woo-e lay between Dunhuang and Khotan (text, ch. II) but are not drawn as stops (no point location)."
+   },
+   {
+    "id": "peshawar",
+    "featureId": "peshawar",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-peshawar-visited-403"
+    ],
+    "note": "The route from Khotan passes K'eeh-ch'a, the Snowy mountains, Woo-chang, Gandhara and Takshasila (ch. IV-XI); none has a defensible point, so only the connector is drawn."
+   },
+   {
+    "id": "mathura",
+    "featureId": "mathura",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-mathura-visited-404"
+    ]
+   },
+   {
+    "id": "kanyakubja",
+    "featureId": "kanyakubja",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-kanyakubja-visited-404"
+    ]
+   },
+   {
+    "id": "sravasti",
+    "featureId": "sravasti",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-sravasti-visited-404"
+    ]
+   },
+   {
+    "id": "kapilavastu",
+    "featureId": "kapilavastu",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-kapilavastu-visited-405"
+    ]
+   },
+   {
+    "id": "palibothra",
+    "featureId": "palibothra",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-palibothra-visited-405"
+    ],
+    "note": "Fa-hien stayed here three years (ch. XXXVI); he made his Rajagriha, Gaya and Varanasi excursions from here and returned here."
+   },
+   {
+    "id": "rajagriha",
+    "featureId": "rajagriha",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-rajagriha-visited-405"
+    ]
+   },
+   {
+    "id": "gaya",
+    "featureId": "gaya",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-gaya-visited-406"
+    ]
+   },
+   {
+    "id": "varanasi",
+    "featureId": "varanasi",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-varanasi-visited-406"
+    ]
+   },
+   {
+    "id": "tamralipti",
+    "featureId": "tamralipti",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-tamralipti-visited-408"
+    ]
+   },
+   {
+    "id": "seilan",
+    "featureId": "seilan",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-seilan-visited-410"
+    ]
+   },
+   {
+    "id": "java-dvipa",
+    "featureId": "java-dvipa",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-java-dvipa-visited-412"
+    ],
+    "note": "Identification with Java is the translator's."
+   },
+   {
+    "id": "mount-lao",
+    "featureId": "mount-lao",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "faxian-mount-lao-visited-413"
+    ],
+    "note": "Landing on the Shandong coast; the final leg to the capital (Nanking per Legge) is not drawn."
+   }
+  ],
+  "segments": [
+   {
+    "id": "xian-zhangye",
+    "from": "xian",
+    "to": "zhangye",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 399.0,
+    "arriveYear": 399.6,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. I"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Through Lung and K'een-kwei's kingdom (summer retreat) and Now-t'an's kingdom to Chang-yih; the sequence is Faxian's, the years are interpolated."
+   },
+   {
+    "id": "zhangye-dunhuang",
+    "from": "zhangye",
+    "to": "dunhuang",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 399.6,
+    "arriveYear": 400.5,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. I"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Summer retreat at Chang-yih, then on to Tun-hwang, where they halted a little over a month."
+   },
+   {
+    "id": "dunhuang-khotan",
+    "from": "dunhuang",
+    "to": "khotan",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 400.6,
+    "arriveYear": 401.4,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. I-III"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Day counts from the text: 17 days to Shen-shen, about a month there, 15 days to Woo-e, over two months there, and a month and five days to Yu-teen."
+   },
+   {
+    "id": "khotan-peshawar",
+    "from": "khotan",
+    "to": "peshawar",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 401.7,
+    "arriveYear": 403.3,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. III-XII"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Tsze-hoh, Yu-hwuy, K'eeh-ch'a, the Snowy mountains and the Indus, Woo-chang, Soo-ho-to, Gandhara, Takshasila and Purushapura lie between; none is a drawn stop."
+   },
+   {
+    "id": "peshawar-mathura",
+    "from": "peshawar",
+    "to": "mathura",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 403.3,
+    "arriveYear": 404.0,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XIII-XVI"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Via Nagara (a stay until the third month of winter), the Little Snowy mountains, Lo-e and Pe-t'oo, and then south-east along the Yamuna; the stops between are not drawn."
+   },
+   {
+    "id": "mathura-kanyakubja",
+    "from": "mathura",
+    "to": "kanyakubja",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 404.0,
+    "arriveYear": 404.4,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XVII-XVIII"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "South-east 18 yojanas to Sankasya (not drawn), then seven yojanas to Kanyakubja."
+   },
+   {
+    "id": "kanyakubja-sravasti",
+    "from": "kanyakubja",
+    "to": "sravasti",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 404.4,
+    "arriveYear": 404.7,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XIX-XX"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Via Sha-che to Sravasti (three yojanas, then eight)."
+   },
+   {
+    "id": "sravasti-kapilavastu",
+    "from": "sravasti",
+    "to": "kapilavastu",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 404.7,
+    "arriveYear": 404.9,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XXI-XXII"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Via the towns of the three Buddhas to Kapilavastu."
+   },
+   {
+    "id": "kapilavastu-palibothra",
+    "from": "kapilavastu",
+    "to": "palibothra",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 404.9,
+    "arriveYear": 405.3,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XXIII-XXVII"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Via Rama, Kusinagara, Vaisali and the confluence of five rivers, then south to Pataliputra."
+   },
+   {
+    "id": "palibothra-rajagriha",
+    "from": "palibothra",
+    "to": "rajagriha",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 405.3,
+    "arriveYear": 405.6,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XXVIII"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "South-east nine yojanas to a rocky hill and onward to Rajagriha."
+   },
+   {
+    "id": "rajagriha-gaya",
+    "from": "rajagriha",
+    "to": "gaya",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 405.6,
+    "arriveYear": 405.9,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XXXI"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "West four yojanas to Gaya."
+   },
+   {
+    "id": "gaya-varanasi",
+    "from": "gaya",
+    "to": "varanasi",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 405.9,
+    "arriveYear": 406.3,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XXXIV"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Back toward Pataliputra along the Ganges and west to Varanasi (twelve yojanas from the Wilderness vihara)."
+   },
+   {
+    "id": "varanasi-palibothra",
+    "from": "varanasi",
+    "to": "palibothra",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 406.3,
+    "arriveYear": 406.6,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XXXVI"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "'From Varanasi (the travellers) went back east to Pataliputtra' (ch. XXXVI)."
+   },
+   {
+    "id": "palibothra-tamralipti",
+    "from": "palibothra",
+    "to": "tamralipti",
+    "method": "river",
+    "routeCertainty": "documented",
+    "departYear": 406.6,
+    "arriveYear": 408.5,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XXXVI-XXXVII"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Three years at Pataliputra (ch. XXXVI), then down the Ganges through Champa to Tamalipti (ch. XXXVII); the span follows the text's year counts, which Legge's colophon (15 years in all) does not reconcile exactly."
+   },
+   {
+    "id": "tamralipti-seilan",
+    "from": "tamralipti",
+    "to": "seilan",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 410.5,
+    "arriveYear": 410.55,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XXXVII"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Fourteen days by merchant ship south-west to Singhala, after two years at Tamalipti."
+   },
+   {
+    "id": "seilan-java-dvipa",
+    "from": "seilan",
+    "to": "java-dvipa",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 412.5,
+    "arriveYear": 412.8,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XL"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "After two years in Singhala, rather more than ninety days by a storm-hit ship to Java-dvipa."
+   },
+   {
+    "id": "java-dvipa-mount-lao",
+    "from": "java-dvipa",
+    "to": "mount-lao",
+    "method": "sea",
+    "routeCertainty": "documented",
+    "departYear": 413.3,
+    "arriveYear": 413.5,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "faxian-foguoji",
+      "locator": "ch. XL"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "After five months in Java-dvipa, a second ship; about seventy days off course, then twelve days north-west to the Shandong coast."
+   }
+  ]
+ },
+ {
+  "id": "xuanzang-629-642",
+  "perspectiveId": "xuanzang",
+  "title": "Xuanzang: outbound to Nalanda and Kamarupa as the Si-yu-ki and Beal's Introduction place him (629-c. 642)",
+  "summary": "The journey of Xuanzang from Chang'an to Nalanda and Kamarupa, drawn only where Beal's Introduction or the text place him. Places the pilgrim describes from report (Sri Lanka, Persia) are tagged as such. The return journey to China and his long stay in India are not drawn. All dates after the 629 departure are interpolated.",
+  "startYear": 629.0,
+  "endYear": 642.2,
+  "caveats": [
+   "The Si-yu-ki is written in the third person and rarely says in so many words that the pilgrim visited a place; presence here comes from Beal's Introduction and notes (which summarise Hwui-li's Life) and from the Book X passage placing him at Nalanda.",
+   "Stops marked route_inferred are countries described in the Si-yu-ki's itinerary order (the text's 'going so many li we come to') without a statement that he was there; Beal says that for the Oxus-Hindu Kush stretch he went only to Hwo, Balkh and Bamiyan.",
+   "All dates after 629 are interpolations by the atlas editors; the text gives none.",
+   "Persia (Po-la-sse) is described from report (Beal's note 92) and has no point, so it is an unlocated claim, not a stop. Sri Lanka (Simhala) is shown off the route.",
+   "Routes are dashed straight connectors, not roads."
+  ],
+  "stops": [
+   {
+    "id": "xian",
+    "featureId": "xian",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-xian-visited-629"
+    ],
+    "note": "Departure (629, from Beal's Introduction); the identification of the place is that of modern Xi'an."
+   },
+   {
+    "id": "gaochang",
+    "featureId": "gaochang",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-gaochang-visited-629"
+    ]
+   },
+   {
+    "id": "agni-karashahr",
+    "featureId": "agni-karashahr",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-agni-karashahr-visited-629"
+    ]
+   },
+   {
+    "id": "kucha",
+    "featureId": "kucha",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-kucha-visited-630"
+    ]
+   },
+   {
+    "id": "hwo-kunduz",
+    "featureId": "hwo-kunduz",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-hwo-kunduz-visited-630"
+    ],
+    "note": "The stretch from Kucha via Tashkent, Samarkand and the Iron Gates (Si-yu-ki Book I) is not drawn: Beal's Introduction names Tashkent and stops tracing the route."
+   },
+   {
+    "id": "bactra",
+    "featureId": "bactra",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-bactra-visited-630"
+    ]
+   },
+   {
+    "id": "bamiyan",
+    "featureId": "bamiyan",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-bamiyan-visited-630"
+    ]
+   },
+   {
+    "id": "kashmir-srinagar",
+    "featureId": "kashmir-srinagar",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-kashmir-srinagar-reliable-631"
+    ],
+    "note": "The Si-yu-ki lists Kapisa, Lamghan, Nagarahara and Gandhara between Bamiyan and Kashmir; they are not drawn."
+   },
+   {
+    "id": "mathura",
+    "featureId": "mathura",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-mathura-reliable-633"
+    ]
+   },
+   {
+    "id": "kanyakubja",
+    "featureId": "kanyakubja",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-kanyakubja-reliable-634"
+    ]
+   },
+   {
+    "id": "sravasti",
+    "featureId": "sravasti",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-sravasti-reliable-635"
+    ]
+   },
+   {
+    "id": "kapilavastu",
+    "featureId": "kapilavastu",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-kapilavastu-reliable-636"
+    ]
+   },
+   {
+    "id": "palibothra",
+    "featureId": "palibothra",
+    "presence": "route_inferred",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-palibothra-reliable-637"
+    ],
+    "note": "Kusinagara, Varanasi and Vaisali, described between Kapilavastu and Pataliputra in the Si-yu-ki, are not drawn."
+   },
+   {
+    "id": "nalanda",
+    "featureId": "nalanda",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-nalanda-visited-637"
+    ],
+    "note": "Bodh Gaya and Rajagriha also appear in Book VIII; the long stay at Nalanda is not dated here."
+   },
+   {
+    "id": "kamarupa",
+    "featureId": "kamarupa",
+    "presence": "attested_present",
+    "onRoute": true,
+    "claimIds": [
+     "xuanzang-kamarupa-visited-642"
+    ],
+    "note": "Reached at Kumara-raja's invitation; the stay, the southern journey (Kanchipura) and the return to China are not drawn."
+   },
+   {
+    "id": "seilan",
+    "featureId": "seilan",
+    "presence": "reported",
+    "onRoute": false,
+    "claimIds": [
+     "xuanzang-seilan-indirect-report-640"
+    ],
+    "note": "Described from report; Beal's note says the pilgrim did not visit Simhala. Shown off the route."
+   }
+  ],
+  "segments": [
+   {
+    "id": "xian-gaochang",
+    "from": "xian",
+    "to": "gaochang",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 629.0,
+    "arriveYear": 629.7,
+    "timingKind": "editorial",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Beal vol. 1, Introduction pp. xviii-xix (via Liang-chau, Kwa-chau and the watch-towers to I-gu, then Kao-chang)"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "The start year 629 is Beal's; the end of the stage is an editorial estimate."
+   },
+   {
+    "id": "gaochang-agni-karashahr",
+    "from": "gaochang",
+    "to": "agni-karashahr",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 629.7,
+    "arriveYear": 629.9,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Beal vol. 1, Introduction pp. xviii-xix; Book I p. 17"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Beal's Introduction has him sent on from Kao-chang to 'O-ki-ni."
+   },
+   {
+    "id": "agni-karashahr-kucha",
+    "from": "agni-karashahr",
+    "to": "kucha",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 629.9,
+    "arriveYear": 630.1,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book I pp. 18-19"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "The text: south-west about 200 li, then west about 700 li, to K'iu-chi."
+   },
+   {
+    "id": "kucha-hwo-kunduz",
+    "from": "kucha",
+    "to": "hwo-kunduz",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 630.1,
+    "arriveYear": 630.8,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Beal vol. 1, Introduction pp. xviii-xix; Book I note 126"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Beal's Introduction names Baluka, Issyk-kul, Taras and Tashkent; the Si-yu-ki goes on through Samarkand and the Iron Gates to Tukhara. None is drawn."
+   },
+   {
+    "id": "hwo-kunduz-bactra",
+    "from": "hwo-kunduz",
+    "to": "bactra",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 630.8,
+    "arriveYear": 630.9,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book I note 126 (pp. 38-39)"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Beal's note takes the pilgrim from Hwo to Balkh with priests from Balkh."
+   },
+   {
+    "id": "bactra-bamiyan",
+    "from": "bactra",
+    "to": "bamiyan",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 630.9,
+    "arriveYear": 631.1,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 0.5,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book I note 126"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Beal's note takes him south and over the mountains to Bamiyan."
+   },
+   {
+    "id": "bamiyan-kashmir-srinagar",
+    "from": "bamiyan",
+    "to": "kashmir-srinagar",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 631.1,
+    "arriveYear": 631.9,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book I pp. 53-57; Book II-III"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Through Kapisa and Gandhara (not drawn); the Si-yu-ki order is itinerary-like but is not stated to be the pilgrim's order of travel."
+   },
+   {
+    "id": "kashmir-srinagar-mathura",
+    "from": "kashmir-srinagar",
+    "to": "mathura",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 631.9,
+    "arriveYear": 633.0,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.5,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book III-IV"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "The Si-yu-ki passes from Kashmir through the Punjab to Mathura; stops between are not drawn."
+   },
+   {
+    "id": "mathura-kanyakubja",
+    "from": "mathura",
+    "to": "kanyakubja",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 633.0,
+    "arriveYear": 634.0,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book IV-V"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Book order only."
+   },
+   {
+    "id": "kanyakubja-sravasti",
+    "from": "kanyakubja",
+    "to": "sravasti",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 634.0,
+    "arriveYear": 635.0,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book V-VI"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Book order only (Ayodhya and Prayaga intervene in Book V)."
+   },
+   {
+    "id": "sravasti-kapilavastu",
+    "from": "sravasti",
+    "to": "kapilavastu",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 635.0,
+    "arriveYear": 635.8,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book VI"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Book order only."
+   },
+   {
+    "id": "kapilavastu-palibothra",
+    "from": "kapilavastu",
+    "to": "palibothra",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 635.8,
+    "arriveYear": 636.8,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book VI-VIII"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Via Kusinagara, Varanasi and Vaisali in the Si-yu-ki's order; not drawn."
+   },
+   {
+    "id": "palibothra-nalanda",
+    "from": "palibothra",
+    "to": "nalanda",
+    "method": "land",
+    "routeCertainty": "inferred",
+    "departYear": 636.8,
+    "arriveYear": 637.0,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 1.0,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book VIII-IX"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "Nalanda lies 30 li north of Rajagriha in the text; the connector is only illustrative."
+   },
+   {
+    "id": "nalanda-kamarupa",
+    "from": "nalanda",
+    "to": "kamarupa",
+    "method": "land",
+    "routeCertainty": "documented",
+    "departYear": 641.8,
+    "arriveYear": 642.2,
+    "timingKind": "interpolated",
+    "timingUncertaintyYears": 2.0,
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book X, Beal vol. 2 pp. 196-198"
+     }
+    ],
+    "geometry": null,
+    "geometrySource": "none (straight connector only): no route geometry is known; the app draws a dashed straight connector between the two places and labels it illustrative",
+    "note": "After the stay at Nalanda, the king's invitation and Silabhadra's urging; the intervening years are undated in the text."
+   }
+  ]
  }
 ]

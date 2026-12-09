@@ -1506,5 +1506,52 @@
     "gutenberg": "6322; 7014"
    }
   }
+ },
+ {
+  "id": "faxian-foguoji",
+  "author": "Faxian (Fa-hien)",
+  "title": "Foguo ji (A Record of Buddhistic Kingdoms; Travels of Fa-hien)",
+  "kind": "primary_text",
+  "dateFrom": 414,
+  "dateTo": 414,
+  "verification": "source_located",
+  "suggestedEdition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+  "note": "Narrative of Faxian's journey to India and Sri Lanka, written in the third person soon after his return (Legge dates the colophon to the year Keah-yin, A.D. 414, and notes an internal date error). Read in Legge's 1886 translation; Legge's chapter numbers (I-XL) are used as locators. Legge's chapter headings and footnotes are the editor's, not Faxian's. The last paragraph (concluding 'l'envoi') is by another hand according to Legge.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/recordofbuddhist00fahsuoft"
+   ],
+   "identifiers": {
+    "internet_archive": "recordofbuddhist00fahsuoft"
+   }
+  }
+ },
+ {
+  "id": "xuanzang-xiyuji",
+  "author": "Xuanzang (Hiuen Tsiang)",
+  "title": "Da Tang Xiyu ji (Great Tang Records of the Western Regions; Si-yu-ki)",
+  "kind": "primary_text",
+  "dateFrom": 646,
+  "dateTo": 646,
+  "verification": "source_located",
+  "suggestedEdition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+  "note": "Twelve-book geographical record presented in 646 (date from Beal's note). It is written in the third person and describes many countries, some by report; it rarely states in so many words that the pilgrim visited a place. Beal's translation carries editorial notes (some citing Hwui-li's Life of Hiuen Tsiang) that say which places the pilgrim visited and which he describes from report. This package uses Beal's Introduction and notes for presence, the main text for descriptions.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/siyukibuddhistre01hsuoft",
+    "https://archive.org/details/siyukibuddhistre02hsuoft"
+   ],
+   "identifiers": {
+    "internet_archive": "siyukibuddhistre01hsuoft; siyukibuddhistre02hsuoft"
+   }
+  }
  }
 ]

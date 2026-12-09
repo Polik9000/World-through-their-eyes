@@ -333,5 +333,27 @@
   "existenceNote": "Born 1769, died 1859. The claims used here come from his travels in the Orinoco basin in 1800 as narrated in the Personal Narrative.",
   "description": "Prussian naturalist who travelled in Spanish America 1799-1804 with Aime Bonpland. The atlas records what the Personal Narrative (in the Ross translation) says about places he reached or learned of, and separates his own astronomical and measuring work from knowledge he took from missionaries, officials and Indigenous pilots.",
   "communityIds": []
+ },
+ {
+  "id": "faxian",
+  "type": "individual",
+  "name": "Faxian (Fa-hien)",
+  "shortName": "Faxian",
+  "existsFrom": 399,
+  "existsTo": 414,
+  "existenceNote": "Modelled for his journey and the composition of his narrative, A.D. 399-414 (Legge's dating: set out in 399, reached Ts'ing-chow in about 414); his birth and death dates are not given in the text read. Legge's translation of the Foguo ji is the only source used. The year of departure is an inference by Legge from a cyclical date the text gives as the 'second year' of Hwang-che.",
+  "description": "A Chinese Buddhist monk from Chang'an who travelled overland to India in search of monastic discipline texts (the Vinaya), spent years in the Ganges plain and Sri Lanka, and returned by sea. The narrative is in the third person. Places he says he reached, places he describes from what he was told, and the editor's glosses are kept apart.",
+  "communityIds": []
+ },
+ {
+  "id": "xuanzang",
+  "type": "individual",
+  "name": "Xuanzang (Hiuen Tsiang)",
+  "shortName": "Xuanzang",
+  "existsFrom": 629,
+  "existsTo": 646,
+  "existenceNote": "Modelled from his departure from Chang'an (A.D. 629 in Beal's Introduction) to the presentation of the Si-yu-ki (A.D. 646, Beal's note). Beal's introduction gives his birth as 603 in one place; his death date and the year of his return are not used here. Only the Si-yu-ki as translated by Beal (1884) is read.",
+  "description": "A Chinese Buddhist monk and translator whose Si-yu-ki describes the countries of Central and South Asia. The text mixes places he passed through with countries described from report; Beal's notes mark some of the latter (for example Persia and Sri Lanka). Presence in this atlas rests on Beal's Introduction and notes, not on first-person statements in the text.",
+  "communityIds": []
  }
 ]

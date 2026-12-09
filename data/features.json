@@ -6515,5 +6515,483 @@
    "type": "unlocated"
   },
   "geometryNotes": "A river course; no line is drawn."
+ },
+ {
+  "id": "zhangye",
+  "modernName": "Zhangye (Faxian's Chang-yih; identification after Legge)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     100.45,
+     38.93
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate modern town; Legge says Chang-yih 'is still the name of a district in Kan-chow department'. The Eastern Jin-period city may have lain elsewhere in the district."
+ },
+ {
+  "id": "dunhuang",
+  "modernName": "Dunhuang (T'un-hwang)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     94.66,
+     40.14
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate modern town (Legge gives lat. 39 deg 40' N, long. 94 deg 50' E); the frontier garrison town of the text may have lain nearby."
+ },
+ {
+  "id": "peshawar",
+  "modernName": "Peshawar (Purushapura)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     71.5787458,
+     34.0123846
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 569531631 (https://pleiades.stoa.org/places/569531631/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "569531631",
+  "geometryNotes": "Pleiades place 569531631 (Peshawar; OSM-based location). Legge identifies Fa-hien's Purushapura with Peshawar; the ancient city lay near but not exactly at the modern centre."
+ },
+ {
+  "id": "mathura",
+  "modernName": "Mathura (Methora in Pleiades)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     77.678846,
+     27.483527
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 59931 (https://pleiades.stoa.org/places/59931/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "59931"
+ },
+ {
+  "id": "kanyakubja",
+  "modernName": "Kanyakubja (Kannauj)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     79.92,
+     27.06
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Kannauj; both Legge and Beal identify Kanyakubja with Canouge/Kanauj. Not checked against Pleiades."
+ },
+ {
+  "id": "sravasti",
+  "modernName": "Sravasti (Sahet-Mahet)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     81.682871,
+     27.722423
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 60067 (https://pleiades.stoa.org/places/60067/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "60067"
+ },
+ {
+  "id": "kapilavastu",
+  "modernName": "Kapilavastu (Tilaurakot, identification disputed)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     83.05,
+     27.57
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of Tilaurakot in Nepal. The identification of Kapilavastu is disputed (Tilaurakot, Nepal, versus Piprahwa, India); this point marks the city region only. Not checked against Pleiades.",
+  "disputed": true
+ },
+ {
+  "id": "rajagriha",
+  "modernName": "Rajagriha (Rajgir)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     85.42,
+     25.03
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Rajgir. Fa-hien distinguishes a New City and an Old City of Rajagriha (ch. XXVIII); this point marks the area only."
+ },
+ {
+  "id": "gaya",
+  "modernName": "Gaya (Bihar)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     84.99,
+     24.8
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Gaya; Fa-hien says the city itself was empty and went on to the places of Buddha's austerities and enlightenment (ch. XXXI)."
+ },
+ {
+  "id": "varanasi",
+  "modernName": "Varanasi (Kasi)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     83.033976,
+     25.326033
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 59866 (https://pleiades.stoa.org/places/59866/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "59866",
+  "geometryNotes": "Pleiades place 59866 (Kasi), read 2026-12-09. Fa-hien's Deer Park lay more than ten li north-east of the city (ch. XXXIV)."
+ },
+ {
+  "id": "tamralipti",
+  "modernName": "Tamralipti (Tamluk)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     87.915951,
+     22.290418
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 60079 (https://pleiades.stoa.org/places/60079/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "60079",
+  "geometryNotes": "Pleiades place 60079 (Tamalites), read 2026-12-09; Legge identifies Tamalipti with modern Tam-look."
+ },
+ {
+  "id": "java-dvipa",
+  "modernName": "Java-dvipa (identified as Java by Legge; island centre point)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     110.4,
+     -7.5
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate centre of the island of Java. The text names the country 'Java-dvipa'; the identification with Java follows the translator's rendering of the name and was not tested against other proposals (e.g. Sumatra).",
+  "disputed": true
+ },
+ {
+  "id": "mount-lao",
+  "modernName": "Mount Lao (Laoshan), Shandong coast",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     120.62,
+     36.15
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of Laoshan. Legge places Mount Lao on the south of the Shandong peninsula; Fa-hien's landing was 'on the south of mount Lao'."
+ },
+ {
+  "id": "gaochang",
+  "modernName": "Gaochang (Kao-chang, near Turfan)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     89.53,
+     42.85
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of the ruins of Gaochang (Karakhoja) near Turfan, the conventional identification of Beal's Kao-chang (Turfan). Not checked against Pleiades."
+ },
+ {
+  "id": "agni-karashahr",
+  "modernName": "Agni ('O-ki-ni; Karashahr)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     86.57,
+     42.06
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Karashahr (Yanqi); Beal identifies 'O-ki-ni with Karashar. The ancient chief town lay near but not necessarily at it."
+ },
+ {
+  "id": "kucha",
+  "modernName": "Kucha (K'iu-chi; Kuqa)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     82.96,
+     41.72
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Kuqa; the ancient capital lay near it."
+ },
+ {
+  "id": "hwo-kunduz",
+  "modernName": "Hwo (Kunduz; identification by Beal)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     68.86,
+     36.73
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Kunduz; Beal says Hwo 'almost certainly is represented by Kunduz'."
+ },
+ {
+  "id": "bamiyan",
+  "modernName": "Bamiyan (Fan-yen-na): the Buddhas of Bamiyan",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     67.826667,
+     34.831944
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 122728089 (https://pleiades.stoa.org/places/122728089/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "122728089",
+  "geometryNotes": "Pleiades place 122728089 (Buddhas of Bamyan), read 2026-12-09. The point marks the cliff with the great Buddha niches; the Si-yu-ki kingdom of Fan-yen-na was about 2000 li from east to west."
+ },
+ {
+  "id": "kashmir-srinagar",
+  "modernName": "Kashmir valley (Srinagar area)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     74.8,
+     34.08
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Srinagar, used only to mark the valley; the Si-yu-ki describes a kingdom about 7000 li in circuit whose capital lay on the west bank of a great river (Beal: the Vitasta). Not checked against Pleiades."
+ },
+ {
+  "id": "nalanda",
+  "modernName": "Nalanda (Bihar)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     85.44,
+     25.14
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of the Nalanda ruins; the Si-yu-ki places the monastery about 30 li north of Rajagriha."
+ },
+ {
+  "id": "kamarupa",
+  "modernName": "Kamarupa (Guwahati area, Assam)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     91.75,
+     26.18
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of Guwahati, standing for the region Beal calls Kamarupa (Goalpara to Gauhati in his note). The exact site of the king's residence is not given in the text read.",
+  "disputed": true
+ },
+ {
+  "id": "shanshan",
+  "modernName": "Shen-shen (Shanshan; capital near Lop Nor per Legge)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Legge's note says the capital was 'not far from Lob or Lop Nor' but admits the kingdom cannot be identified with certainty; the text gives only 17 days and about 1500 le from Dunhuang."
+ },
+ {
+  "id": "keeh-cha",
+  "modernName": "K'eeh-ch'a (identification uncertain; Legge: probably Skardo or a city further east in Ladak)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Legge's heading says 'probably Skardo, or some city more to the east in Ladak'; Watters suggests Aktash. Not located."
+ },
+ {
+  "id": "tsung-ling-snowy-mountains",
+  "modernName": "Ts'ung-ling ('Onion') or 'Snowy' mountains crossed on the way to North India",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A mountain barrier described by Fa-hien as the range the local people call the 'Snowy mountains'; its exact crossing is not identifiable from the text."
+ },
+ {
+  "id": "udyana-woo-chang",
+  "modernName": "Woo-chang (Udyana) - region in North India",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Legge identifies Woo-chang with Udyana; the text gives only that it was entered right after crossing the Indus. Not located."
+ },
+ {
+  "id": "gandhara",
+  "modernName": "Gandhara (Fa-hien's Gandhara; region)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as five days east of Soo-ho-to; Legge identifies the country but no site is defensible from the text."
+ },
+ {
+  "id": "taxila-region",
+  "modernName": "Takshasila (Taxila region)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Seven days east of Gandhara in the text; Legge discusses rival sites (Eitel: near Hoosun Abdaul). Not located here."
+ },
+ {
+  "id": "dakshina-deccan",
+  "modernName": "Dakshina (the Deccan; Pigeon Monastery) - reported only",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Fa-hien describes a rock-cut monastery in 'Dakshina' from what he was told and says he could not go there; Legge says the name was an ancient name for the Deccan. Not located."
+ },
+ {
+  "id": "po-la-sse-persia",
+  "modernName": "Po-la-sse (Persia) in the Si-yu-ki - described from report",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Chinese Po-la-sse is read as Persia; Beal's note says the pilgrim did not visit it and writes from report. The text gives only a circuit of several myriad li and a chief town Surasthana. Not located."
  }
 ]

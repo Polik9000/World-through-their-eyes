@@ -952,7 +952,24 @@
   "historicalName": "Azania",
   "earliestPossibleYear": 1,
   "coverage": "coastal",
-  "transmissionId": "periplus-monsoon-route"
+  "transmissionId": "periplus-monsoon-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-10",
+   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
+   "passageNote": "Sections 13-16, read in McCrindle: the coast of Azania south to Rhapta, with the Arab trade (Mouza's merchants and ships) governing the last market.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Identification of the coast's anchorages with modern places is disputed and not asserted; the claim is limited to the extent of the description."
+  }
  },
  {
   "id": "rome-rhapta-visited-60",
@@ -972,7 +989,24 @@
   "historicalName": "Rhapta",
   "earliestPossibleYear": 1,
   "coverage": "coastal",
-  "transmissionId": "periplus-monsoon-route"
+  "transmissionId": "periplus-monsoon-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-10",
+   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
+   "passageNote": "Sections 13-16 describe the coast of Azania south of Cape Guardafui to Rhapta, 'the last of the marts of Azania'; Rhapta has ivory and tortoise-shell, is ruled from Mopharitis on behalf of the First Arabia, and its revenues are farmed by merchants of Mouza who send ships with Arab captains and agents who know the natives. This supports both the coast description down to Rhapta and the Arab trade there. The date (mid-1st century CE) is the Periplus's debated dating, not stated in the text.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Whether the author sailed to Rhapta himself is not established by the text; the claim is about the work's description, and the identification of Rhapta with a modern site is disputed (not asserted here)."
+  }
  },
  {
   "id": "rome-india-visited-60",
@@ -998,7 +1032,24 @@
   "earliestPossibleYear": 1,
   "coverage": "coastal",
   "interpretationNotes": "Place-points are those given by Pleiades; the inland is known only by report.",
-  "transmissionId": "periplus-monsoon-route"
+  "transmissionId": "periplus-monsoon-route",
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-10",
+   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
+   "passageNote": "Sections 49 and 54, read in McCrindle: Mediterranean goods at Barygaza and Greek ships from Egypt at Muziris. This supports trade between Roman Egypt and the Indian coast. The 'monsoon route' and 'reported in detail' elements were not confirmed in the sections read.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "As for Barygaza and Muziris: partial."
+  }
  },
  {
   "id": "rome-muziris-visited-60",
@@ -1024,7 +1075,24 @@
   "earliestPossibleYear": 1,
   "coverage": "coastal",
   "interpretationNotes": "Place-points are those given by Pleiades; the inland is known only by report.",
-  "transmissionId": "periplus-monsoon-route"
+  "transmissionId": "periplus-monsoon-route",
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-10",
+   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
+   "passageNote": "Section 54: Muziris, in the kingdom of Kêprobotres, is a city at the height of prosperity, frequented by ships from Ariakê and by Greek ships from Egypt; it lies near a river, 500 stadia from Tundis and 20 stadia from the mouth of its own river. Nelkunda lies about 500 stadia away in the kingdom of Pandiôn. This supports Egyptian Greek ships at Muziris. The 'monsoon route' and 'reported in detail on the coast' parts of the shared claim text were not each confirmed in the sections read.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The shared claim wording bundles Barygaza, Muziris and the monsoon; this check covers only the Muziris passage."
+  }
  },
  {
   "id": "rome-barygaza-visited-60",
@@ -1050,7 +1118,24 @@
   "earliestPossibleYear": 1,
   "coverage": "coastal",
   "interpretationNotes": "Place-points are those given by Pleiades; the inland is known only by report.",
-  "transmissionId": "periplus-monsoon-route"
+  "transmissionId": "periplus-monsoon-route",
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-10",
+   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
+   "passageNote": "Section 49 lists the imports of Barygaza, including Italian, Laodicean and Arabian wine, coral, glass, and gold and silver coin, which shows Mediterranean goods arriving at the port. The statement that merchants from Roman Egypt themselves sailed there, and the monsoon route, were not confirmed in the sections read in this check.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "This check read the import list only. Other sections (the approach to Barygaza, the pilots) were not re-read for this claim."
+  }
  },
  {
   "id": "rome-berenike-visited-60",
@@ -1069,7 +1154,24 @@
   "description": "Red Sea harbour used for the Indian trade.",
   "historicalName": "Berenike",
   "earliestPossibleYear": 1,
-  "transmissionId": "periplus-monsoon-route"
+  "transmissionId": "periplus-monsoon-route",
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-10",
+   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
+   "passageNote": "Section 1: Myos Hormos is the first port on the Red Sea and the first of its great trading marts; Berenike lies 1,800 stadia beyond it. This confirms Berenike as a Red Sea harbour. The part of the claim saying it served the Indian trade is not stated in section 1 and rests on the work as a whole and on commentary, which was not treated as evidence.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Berenike's role in the Indian trade is well established elsewhere (excavations, other texts) but this check did not read those."
+  }
  },
  {
   "id": "rome-sri-lanka-reliable-77",
@@ -1182,7 +1284,24 @@
   "description": "The Periplus names an inland city of Thina from which silk is brought overland via Bactria.",
   "historicalName": "Thina",
   "howKnown": "Overland trade through Bactria",
-  "earliestPossibleYear": 1
+  "earliestPossibleYear": 1,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-10",
+   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
+   "passageNote": "Section 64: beyond this region, under the north, lies a very great inland city called Thina, from which silk (raw, spun or woven) is brought overland through Bactria to Barygaza, or by the Ganges to Limyrike; entering Thina is not easy and few merchants come from it, rarely. The author reports it at second hand, which matches the 'indirect report' class.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The text places Thina 'under the Lesser Bear' and links it to the Caspian; it does not identify it with a modern city. The atlas feature is a loose, unlocated one."
+  }
  },
  {
   "id": "rome-oxus-region-indirect_report-77",

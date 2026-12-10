@@ -38,7 +38,7 @@ function Card({ t, atlas, q, label, onChange }: { t: T; atlas: Atlas; q: Persona
   )
 }
 
-export default function PersonaPanel({ t, atlas, persona, personaB, onChange, onClose }: { t: T; atlas: Atlas; persona: string; personaB: string | null; onChange: (a: string, b: string | null) => void; onClose: () => void }) {
+export default function PersonaPanel({ t, atlas, persona, personaB, onChange, onClose, onScenarios }: { t: T; atlas: Atlas; persona: string; personaB: string | null; onChange: (a: string, b: string | null) => void; onClose: () => void; onScenarios?: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => { ref.current?.querySelector<HTMLElement>('button')?.focus() }, [])
   const qa = decodePersona(persona) ?? { perspectiveId: 'medieval-peasants', year: 1250, includeCommunity: false, homeFeatureId: null }
@@ -51,6 +51,7 @@ export default function PersonaPanel({ t, atlas, persona, personaB, onChange, on
       <div className="modal-body wide">
         <header><h2>{t('peTitle')}</h2><button className="close" onClick={onClose} aria-label={t('close')}>✕</button></header>
         <p className="note">{t('peIntro')}</p>
+        {onScenarios && <p><button onClick={onScenarios} data-testid="persona-to-scenarios">{t('scButton')} →</button></p>}
         <div className={`persona-grid${qb ? ' two' : ''}`}>
           <Card t={t} atlas={atlas} q={qa} label={t('peA')} onChange={(q) => onChange(encodePersona(q), personaB)} />
           {qb && <Card t={t} atlas={atlas} q={qb} label={t('peB')} onChange={(q) => onChange(persona, encodePersona(q))} />}

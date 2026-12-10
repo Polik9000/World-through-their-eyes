@@ -6,7 +6,7 @@ import { validateAtlas } from '../../scripts/lib/checks.mjs'
 import { buildIndex } from '../../src/lib/resolve'
 import { buildPersona } from '../../src/lib/persona'
 import { compareScenarios, compareWithIndividual, defaultQuery, drawGeometry, resolveScenario, SCENARIO_CATEGORIES, weakestLevel } from '../../src/lib/scenario'
-import { decodeScenarioSide, encodeScenarioSide } from '../../src/lib/urlstate'
+import { decodeScenarioSide, encodeScenarioSide, type ScenarioSideState } from '../../src/lib/urlstate'
 import type { Atlas, ScenarioFile } from '../../src/lib/types'
 
 const raw = normalise(loadRaw())
@@ -180,14 +180,14 @@ describe('scenario comparison', () => {
 
 describe('scenario deep links', () => {
   it('round-trips a template side and a perspective side', () => {
-    const t = { kind: 't', templateId: 'florentine-factor-bardi', year: 1340, literacy: 'literate', networks: ['company-correspondence'], travel: ['khanbaliq', 'otrar'] } as const
+    const t: ScenarioSideState = { kind: 't', templateId: 'florentine-factor-bardi', year: 1340, literacy: 'literate', networks: ['company-correspondence'], travel: ['khanbaliq', 'otrar'] }
     expect(decodeScenarioSide(encodeScenarioSide(t))).toEqual(t)
-    const d = { kind: 't', templateId: 'x', year: -50, literacy: 'unspecified', networks: null, travel: [] } as const
+    const d: ScenarioSideState = { kind: 't', templateId: 'x', year: -50, literacy: 'unspecified', networks: null, travel: [] }
     expect(decodeScenarioSide(encodeScenarioSide(d))).toEqual(d)
     expect(decodeScenarioSide(encodeScenarioSide({ kind: 'p', perspectiveId: 'marco-polo', year: 1298 }))).toEqual({ kind: 'p', perspectiveId: 'marco-polo', year: 1298 })
   })
   it('rejects malformed links without throwing', () => {
     for (const v of [null, '', 'garbage', 't~x', 't~x~abc', 'z~x~100', 't~~100', 'p~~5', 't~x~0']) expect(decodeScenarioSide(v)).toBeNull()
-    expect(decodeScenarioSide('t~x~100~weird')?.literacy).toBe('unspecified')
+    expect((decodeScenarioSide('t~x~100~weird') as { literacy: string }).literacy).toBe('unspecified')
   })
 })

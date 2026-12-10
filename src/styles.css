@@ -238,3 +238,27 @@ table.cov th[scope=row] { text-align: left; position: sticky; left: 0; backgroun
 .intro-card h2 { margin: 0 0 4px; } .intro-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 .cosmo { margin: 6px 0; display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; color: var(--accent, #7a5c1e); } .cosmo figcaption { flex: 1 1 200px; color: var(--text); font-size: 12.5px; } .cosmo ul { margin: 0 0 4px; padding-left: 16px; }
+
+/* ---- Role scenarios ---- */
+.sc-map-wrap { margin: 6px 0; } .sc-map { width: 100%; height: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 4px; display: block; }
+.sc-sea { fill: var(--sc-sea, #1b2a38); } .sc-land { fill: var(--sc-land, #3a4654); stroke: none; }
+:root[data-theme='light'] { --sc-sea: #d7e4ee; --sc-land: #e9e4d6; }
+.sc-lbl { font-size: 11px; fill: var(--text); paint-order: stroke; stroke: var(--panel); stroke-width: 3px; pointer-events: none; }
+.sc-mark { stroke: var(--text); stroke-width: 2; fill: none; }
+.sc-mark.ev-documented { fill: var(--text); } .sc-mark.ev-access { fill: var(--panel); } .sc-mark.ev-assumption { stroke-dasharray: 2 2; fill: none; }
+.sc-mark.ev-hypothetical { stroke-dasharray: 3 2; fill: none; } .sc-mark.sel { stroke-width: 4; }
+.sc-hyp { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.sc-coast { fill: none; stroke: var(--text); stroke-width: 3; opacity: .7; } .sc-coast.ev-access { stroke-dasharray: 5 4; }
+.sc-map g[role='button'] { cursor: pointer; } .sc-map g[role='button']:focus-visible { outline: 2px solid var(--accent, #ffb703); outline-offset: 2px; }
+.sc-legend { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; } .sc-legend svg { vertical-align: middle; }
+.sc-cat.cat-named_individual { border-left-style: solid; } .sc-cat.cat-comparable_individuals { border-left-style: double; } .sc-cat.cat-scholarly_generalization { border-left-style: dashed; }
+.sc-cat.cat-information_access { border-left-style: dotted; } .sc-cat.cat-user_hypothetical { border-left-style: dashed; border-left-color: var(--accent, #ffb703); }
+.sc-cat.cat-uncertain_assumption { border-left-style: dotted; } .sc-cat.cat-insufficient_evidence { border-left-style: groove; } .sc-cat.empty { opacity: .65; }
+.sc-item { margin: 0 0 8px; list-style: disc; } .sc-item p { margin: 2px 0; } .sc-cites { word-break: break-word; }
+.sc-fieldset { border: 1px solid var(--line); border-radius: 4px; margin: 8px 0; padding: 4px 10px; } .sc-fieldset .chk { display: block; margin: 3px 0; }
+.sc-suggest { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.sc-table { border-collapse: collapse; width: 100%; font-size: 13px; } .sc-table th, .sc-table td { border: 1px solid var(--line); padding: 3px 6px; text-align: left; vertical-align: top; }
+.sc-table tr[data-relation='only_a'] td:last-child, .sc-table tr[data-relation='only_b'] td:nth-child(2), .sc-table tr[data-relation='only_scenario'] td:last-child, .sc-table tr[data-relation='only_individual'] td:nth-child(2) { opacity: .6; }
+.sc-unsupported { padding-left: 18px; } .sc-unsupported details { margin: 4px 0; }
+.sc-controls { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; align-items: start; } @media (max-width: 899px) { .sc-controls { grid-template-columns: 1fr; } }
+.sc-controls .sc-fieldset { margin: 4px 0; } .sc-controls small.note { display: block; margin-left: 22px; }

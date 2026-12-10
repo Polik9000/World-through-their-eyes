@@ -10,6 +10,7 @@ import Gallery from './components/Gallery'
 import { lazy, Suspense } from 'react'
 const StoryPanel = lazy(() => import('./components/StoryPanel'))
 const PersonaPanel = lazy(() => import('./components/PersonaPanel'))
+const ScenarioPanel = lazy(() => import('./components/ScenarioPanel'))
 const WorldMapViewer = lazy(() => import('./components/WorldMapViewer'))
 import About from './components/About'
 import CoveragePanel from './components/CoveragePanel'
@@ -247,6 +248,7 @@ export default function App() {
           <button onClick={() => setGallery(true)}>{t('gallery')}</button>
           <button onClick={() => setStoryMenu(true)} data-testid="open-stories">{t('stButton')}</button>
           <button onClick={() => patch({ persona: 'medieval-peasants,1250,0,' })} data-testid="open-persona">{t('peButton')}</button>
+          <button onClick={() => patch({ scenario: 't~red-sea-merchant-mariner~70~unspecified~*~', scenarioB: null })} data-testid="open-scenarios">{t('scButton')}</button>
           <button onClick={() => patch({ worldMapId: data.atlas.worldMapIndex?.[0]?.id ?? null, worldMapAnn: null })} data-testid="open-wm">{t('wmButton')}</button>
           <button onClick={() => setCoverage(true)} data-testid="open-coverage">{t('coveragePanel')}</button>
           <button className="icon-btn" onClick={share} aria-label={t('share')} title={t('share')}>🔗</button>
@@ -332,7 +334,7 @@ export default function App() {
         <Timeline hideSpeed={s.mode === 'journey'} t={t} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed}
           onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} />
       </div>
-      {intro && !s.story && !s.persona && !s.worldMapId && !storyMenu && (
+      {intro && !s.story && !s.persona && !s.scenario && !s.worldMapId && !storyMenu && (
         <aside className="intro-card" role="region" aria-label={t('introTitle')} data-testid="intro">
           <h2>{t('introTitle')}</h2><p>{t('introText')}</p>
           <div className="intro-actions">
@@ -347,7 +349,8 @@ export default function App() {
         onStep={(story, n) => { const st = story.steps[n].state; setTxSel(null); setS((o) => ({ ...o, story: story.id, storyStep: n, mode: (st.mode as Mode) ?? 'known', perspectiveId: st.perspectiveId ?? o.perspectiveId, year: st.year ?? o.year, featureId: st.featureId ?? null,
           worldMapId: st.worldMapId ?? null, worldMapAnn: st.worldMapAnn ?? null, persona: st.persona ?? null, personaB: st.personaB ?? null })); setFit((x) => x + 1) }}
         onClose={() => { setStoryMenu(false); patch({ story: null, storyStep: 0 }) }} /></Suspense>}
-      {s.persona && <Suspense fallback={null}><PersonaPanel t={t} atlas={atlas} persona={s.persona} personaB={s.personaB} onChange={(p, b) => patch({ persona: p, personaB: b })} onClose={() => patch({ persona: null, personaB: null })} /></Suspense>}
+      {s.persona && <Suspense fallback={null}><PersonaPanel t={t} atlas={atlas} persona={s.persona} personaB={s.personaB} onChange={(p, b) => patch({ persona: p, personaB: b })} onClose={() => patch({ persona: null, personaB: null })} onScenarios={() => patch({ persona: null, personaB: null, scenario: 't~red-sea-merchant-mariner~70~unspecified~*~', scenarioB: null })} /></Suspense>}
+      {s.scenario && <Suspense fallback={null}><ScenarioPanel t={t} atlas={atlas} land={data.land} scenario={s.scenario} scenarioB={s.scenarioB} onChange={(a, b) => patch({ scenario: a, scenarioB: b })} onClose={() => patch({ scenario: null, scenarioB: null })} /></Suspense>}
       {s.worldMapId && <Suspense fallback={null}><WorldMapViewer t={t} atlas={atlas} mapId={s.worldMapId} annId={s.worldMapAnn} onChange={(m, an) => patch({ worldMapId: m, worldMapAnn: an })}
         onShowOnMap={(id) => { patch({ worldMapId: null, worldMapAnn: null, featureId: id }); setSheet('info') }} onClose={() => patch({ worldMapId: null, worldMapAnn: null })} /></Suspense>}
       {gallery && <Gallery t={t} atlas={atlas} perspectiveId={s.perspectiveId} onClose={() => setGallery(false)} />}

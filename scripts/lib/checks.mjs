@@ -156,6 +156,19 @@ export function validateAtlas(data) {
     if (g.properties?.base) { if (!F.has(g.properties.base) || !/^[a-z0-9-]+~(coastal|point)$/.test(id)) err(`modern_geometry.json: invalid coverage variant "${id}"`); continue }
     if (!F.has(id)) err(`modern_geometry.json: geometry for unknown feature "${id}"`)
   }
+  // Coverage-aware drawing: a coastal claim on a polygon needs a coastal band; point/local claims on a polygon need a sourced anchor,
+  // otherwise they are drawn as an unfilled outline ("extent not specified"), which is reported so it stays visible.
+  {
+    const isPoly = (f) => f && (f.geometry?.type === 'countries' || f.geometry?.type === 'circle' || (f.geometry?.type === 'inline' && ['Polygon', 'MultiPolygon'].includes(f.geometry.geojson?.type)))
+    const noBand = new Set(), noAnchor = new Set()
+    for (const c of data.claims || []) {
+      const f = F.get(c.featureId); if (!isPoly(f)) continue
+      if (c.coverage === 'coastal' && !geoById.has(`${c.featureId}~coastal`)) noBand.add(c.featureId)
+      if ((c.coverage === 'point' || c.coverage === 'local') && !geoById.has(`${c.featureId}~point`)) noAnchor.add(c.featureId)
+    }
+    for (const id of noBand) err(`feature "${id}": a claim has coastal coverage but the shape has no coastal band (landlocked or band empty); use another coverage or a coastline feature`)
+    if (noAnchor.size) warn(`${noAnchor.size} polygon feature(s) carry point/local claims but declare no sourced \`anchor\`; they are drawn as outline only: ${[...noAnchor].join(', ')}`)
+  }
   // Misleading-geometry report (aggregated so CI output stays readable)
   const modernUsed = [...new Set((data.claims || []).filter((c) => ['visited', 'reliable'].includes(c.knowledgeType) && F.get(c.featureId)?.geometryQuality === 'modern_reference').map((c) => c.featureId))]
   if (modernUsed.length) warn(`${modernUsed.length} feature(s) draw modern country outlines for visited/reliable knowledge (shown with a "modern reference outline" label): ${modernUsed.join(', ')}`)

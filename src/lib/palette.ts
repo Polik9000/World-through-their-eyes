@@ -14,4 +14,4 @@ export const PALETTE: Record<Theme, Record<string, string>> = {
 const FILL: Record<string, number> = { visited: 0.86, reliable: 0.8, indirect: 0.7, mentioned: 0.56, legendary: 0.46, misconception: 0.7, documented_unknown: 0.78 }
 export const fillOpacity = (cls: KnowledgeClass) => FILL[cls] ?? 0
 
-export interface FeatureStyle { coverage?: 'full' | 'partial' | 'coastal' | 'point' | 'local'; color: string; opacity: number; pattern: '' | 'hatch' | 'dots' | 'cross'; dashed: boolean; line: string }
+export interface FeatureStyle { base: string; coverage?: 'full' | 'partial' | 'coastal' | 'point' | 'local'; unresolved?: boolean; color: string; opacity: number; pattern: '' | 'hatch' | 'dots' | 'cross'; dashed: boolean; line: string }

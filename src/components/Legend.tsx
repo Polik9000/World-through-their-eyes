@@ -34,6 +34,7 @@ export default function Legend({ t, theme, mode, open, onToggle, layout }: { t: 
               <li><Swatch cls="fog" theme={theme} />{t('cls_no_evidence')}</li>
             </ul>
           )}
+          {(mode === 'known' || mode === 'recon' || mode === 'transmission' || mode === 'compare') && <p className="legend-note" data-testid="coverage-legend">{t('legendCoverage')}</p>}
           {(mode === 'known' || mode === 'recon' || mode === 'transmission' || (mode === 'compare' && !compareOverlay)) && (
             <ul>
               {CLASS_KEYS.map((c) => <li key={c} title={t(`clsHint_${c}` as Key) !== `clsHint_${c}` ? t(`clsHint_${c}` as Key) : undefined}><Swatch cls={c} theme={theme} />{t(`cls_${c}` as Key)}</li>)}

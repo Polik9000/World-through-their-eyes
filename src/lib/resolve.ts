@@ -1,3 +1,4 @@
+import { extentOf } from './coverage'
 import type { Atlas, Attribution, Claim, Dimension, KnowledgeClass, Perspective } from './types'
 import { formatYear } from './years'
 
@@ -161,7 +162,7 @@ export function resolveKnowledge(index: Index, perspectiveId: string, year: numb
 export type CompareState = 'both' | 'onlyA' | 'onlyB'
 export type CompareRelation =
   | 'both_agree' | 'both_differ' | 'one_misconception_a' | 'one_misconception_b' | 'both_misconception'
-  | 'one_legendary_a' | 'one_legendary_b' | 'only_a' | 'only_b' | 'a_explicit_unknown' | 'b_explicit_unknown'
+  | 'one_legendary_a' | 'one_legendary_b' | 'same_feature_different_extent' | 'only_a' | 'only_b' | 'a_explicit_unknown' | 'b_explicit_unknown'
 export interface CompareEntry { state: CompareState; sameClass: boolean; relation: CompareRelation }
 const holds = (f: ResolvedFeature | undefined) => !!f && f.cls !== 'documented_unknown' && (f.status === 'documented' || f.status === 'inferred')
 
@@ -178,6 +179,7 @@ export function compareResolutions(a: Resolution, b: Resolution): Map<string, Co
       else if (cb === 'misconception') relation = 'one_misconception_b'
       else if (ca === 'legendary' && cb !== 'legendary') relation = 'one_legendary_a'
       else if (cb === 'legendary' && ca !== 'legendary') relation = 'one_legendary_b'
+      else if (extentOf(fa!.primary.claim.coverage) !== extentOf(fb!.primary.claim.coverage)) relation = 'same_feature_different_extent' // same name, different part: never reported as shared knowledge
       out.set(id, { state: 'both', sameClass: ca === cb, relation })
     } else if (ka) out.set(id, { state: 'onlyA', sameClass: false, relation: fb?.cls === 'documented_unknown' && fb.status === 'documented' ? 'b_explicit_unknown' : 'only_a' })
     else out.set(id, { state: 'onlyB', sameClass: false, relation: fa?.cls === 'documented_unknown' && fa.status === 'documented' ? 'a_explicit_unknown' : 'only_b' })

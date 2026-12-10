@@ -81,8 +81,11 @@ def variants(f, g, spec):
     if not band.is_empty and band.area > 0:
         bp = band.representative_point()
         out.append({"type": "Feature", "id": f["id"] + "~coastal", "properties": {"id": f["id"] + "~coastal", "base": f["id"], "variant": "coastal", "name": f["modernName"], "kind": f["kind"], "label": [round(bp.x, 3), round(bp.y, 3)], "area": round(band.area, 3)}, "geometry": rnd(band.simplify(0.03))})
-    anchor = Point(*spec["anchor"]) if spec.get("anchor") else rp
-    out.append({"type": "Feature", "id": f["id"] + "~point", "properties": {"id": f["id"] + "~point", "base": f["id"], "variant": "point", "name": f["modernName"], "kind": f["kind"], "label": [round(anchor.x, 3), round(anchor.y, 3)], "area": 0}, "geometry": rnd(anchor)})
+    # A point variant exists ONLY when the feature declares a sourced `anchor`. A representative point of a
+    # country-sized shape is arbitrary and must not be offered as the place a "local" or "point" claim refers to.
+    if spec.get("anchor"):
+        anchor = Point(*spec["anchor"])
+        out.append({"type": "Feature", "id": f["id"] + "~point", "properties": {"id": f["id"] + "~point", "base": f["id"], "variant": "point", "name": f["modernName"], "kind": f["kind"], "label": [round(anchor.x, 3), round(anchor.y, 3)], "area": 0}, "geometry": rnd(anchor)})
     return out
 
 features, problems, notes = [], [], []

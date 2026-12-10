@@ -5,7 +5,7 @@ import type { Key, T } from '../i18n'
 export default function CompareSummary({ t, entries, names }: { t: T; entries: Map<string, CompareEntry>; names: Map<string, string> }) {
   const by = new Map<CompareRelation, string[]>()
   for (const [id, e] of entries) by.set(e.relation, [...(by.get(e.relation) ?? []), names.get(id) ?? id])
-  const order: CompareRelation[] = ['both_agree', 'both_differ', 'one_misconception_a', 'one_misconception_b', 'both_misconception', 'one_legendary_a', 'one_legendary_b', 'only_a', 'only_b', 'a_explicit_unknown', 'b_explicit_unknown']
+  const order: CompareRelation[] = ['both_agree', 'both_differ', 'one_misconception_a', 'one_misconception_b', 'both_misconception', 'one_legendary_a', 'one_legendary_b', 'same_feature_different_extent', 'only_a', 'only_b', 'a_explicit_unknown', 'b_explicit_unknown']
   return (
     <section className="cmp-summary" aria-label={t('cmpHeading')} data-testid="compare-summary">
       <h3>{t('cmpHeading')}</h3>

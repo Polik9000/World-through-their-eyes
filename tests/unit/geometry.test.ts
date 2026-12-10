@@ -4,7 +4,10 @@ import { describe, expect, it } from 'vitest'
 // @ts-expect-error plain ESM script modules
 import { loadRaw, normalise } from '../../scripts/lib/data.mjs'
 import { buildIndex, resolveKnowledge } from '../../src/lib/resolve'
-import { coverageTarget } from '../../src/components/MapView'
+import { catalogOf, drawTarget } from '../../src/lib/coverage'
+import { styleCompare, styleResolution } from '../../src/lib/styles'
+import { compareResolutions } from '../../src/lib/resolve'
+import { claim, syntheticAtlas } from '../fixtures/synthetic'
 
 type Pos = [number, number]
 type Feat = { id: string; properties: Record<string, unknown>; geometry: { type: string; coordinates: unknown } }
@@ -46,37 +49,66 @@ describe('modern-outline features carry no unrelated overseas polygons', () => {
 })
 
 describe('claim coverage selects a matching geometry', () => {
-  const have = new Set(byId.keys())
-  it('every polygon feature has coastal and point variants and they lie within the base shape bounds', () => {
-    for (const f of data.features) {
-      if (!['countries', 'circle'].includes(f.geometry.type)) continue
-      const pt = byId.get(`${f.id}~point`); expect(pt, `${f.id}~point`).toBeTruthy()
-      const base = bbox(polygons(byId.get(f.id)!.geometry).flat()); const c = pt!.geometry.coordinates as Pos
-      expect(c[0] >= base[0] && c[0] <= base[2] && c[1] >= base[1] && c[1] <= base[3]).toBe(true)
-    }
-  })
-  it('a coastal band is much smaller than the shape it is derived from', () => {
-    for (const f of data.features) {
-      const band = byId.get(`${f.id}~coastal`); if (!band || f.geometry.type !== 'countries') continue
-      const a = polygons(band.geometry).reduce((s, p) => s + area(p), 0), full = polygons(byId.get(f.id)!.geometry).reduce((s, p) => s + area(p), 0)
-      expect(a, f.id).toBeLessThanOrEqual(full * 1.05)
-    }
-  })
-  it('selects the variant by coverage and falls back to the full shape', () => {
-    expect(coverageTarget('gaul', 'coastal', have)).toBe('gaul~coastal')
-    expect(coverageTarget('gaul', 'point', have)).toBe('gaul~point')
-    expect(coverageTarget('gaul', 'local', have)).toBe('gaul~point')
-    expect(coverageTarget('gaul', 'full', have)).toBe('gaul')
-    expect(coverageTarget('gaul', 'partial', have)).toBe('gaul')
-    expect(coverageTarget('tyre', 'coastal', have)).toBe('tyre')
-  })
-  it('every claim with coastal/point/local coverage on a polygon feature has a variant to draw', () => {
+  const cat = catalogOf({ features: [...byId.values()] as never })
+  it('a coastal band exists for every polygon that a coastal claim uses, and is smaller than the shape', () => {
     for (const c of data.claims) {
-      if (!['coastal', 'point', 'local'].includes(c.coverage)) continue
-      const f = spec.get(c.featureId)!; if (!['countries', 'circle', 'inline'].includes(f.geometry.type)) continue
-      const isPoly = f.geometry.type !== 'inline' || ['Polygon', 'MultiPolygon'].includes((f.geometry as unknown as { geojson: { type: string } }).geojson.type)
-      if (isPoly) expect(have.has(`${c.featureId}~${c.coverage === 'coastal' ? 'coastal' : 'point'}`), c.id).toBe(true)
+      if (c.coverage !== 'coastal') continue
+      const f = spec.get(c.featureId)!; const g = byId.get(c.featureId)!
+      if (!g || !['Polygon', 'MultiPolygon'].includes(g.geometry.type)) continue
+      const band = byId.get(`${c.featureId}~coastal`); expect(band, `${c.id} needs ${c.featureId}~coastal`).toBeTruthy()
+      if (f.geometry.type === 'countries') expect(polygons(band!.geometry).reduce((n, p) => n + area(p), 0)).toBeLessThanOrEqual(polygons(g.geometry).reduce((n, p) => n + area(p), 0) * 1.05)
     }
+  })
+  it('point variants exist only for features with a declared anchor (no arbitrary representative points)', () => {
+    for (const [id, f] of byId) if (id.endsWith('~point')) expect((spec.get(f.properties.base as string)!.geometry as { anchor?: unknown }).anchor, id).toBeTruthy()
+  })
+  it('drawTarget narrows by coverage and never silently falls back to the full polygon', () => {
+    expect(drawTarget('gaul', 'coastal', cat)).toMatchObject({ id: 'gaul~coastal', narrowed: true, unresolved: false })
+    expect(drawTarget('gaul', 'full', cat)).toMatchObject({ id: 'gaul', narrowed: false })
+    expect(drawTarget('gaul', 'partial', cat)).toMatchObject({ id: 'gaul', narrowed: false })
+    expect(drawTarget('gaul', 'local', cat)).toMatchObject({ id: 'gaul', unresolved: true }) // no sourced anchor: outline only
+    expect(drawTarget('gaul', 'point', cat).unresolved).toBe(true)
+    expect(drawTarget('massalia', 'point', cat)).toMatchObject({ id: 'massalia', unresolved: false }) // a point feature needs no narrowing
+    expect(drawTarget('okeanos', 'point', cat)).toMatchObject({ unresolved: false }) // unlocated: nothing is drawn at all
+  })
+  it('every production claim resolves to a drawn target that matches its coverage', () => {
+    for (const c of data.claims) { const t = drawTarget(c.featureId, c.coverage, cat); if (t.narrowed) expect(cat.have.has(t.id), c.id).toBe(true) }
+  })
+  it('an unresolved claim is drawn as an unfilled dashed outline, not a full-colour polygon', () => {
+    const atlas = syntheticAtlas([claim({ id: 'c1', perspectiveId: 'synthetic-empire', featureId: 'synthetic-a', knowledgeType: 'visited', firstDocumentedYear: 0 + 10, coverage: 'local' })])
+    const r = resolveKnowledge(buildIndex(atlas), 'synthetic-empire', 50)
+    const catA = catalogOf({ features: [{ id: 'synthetic-a', geometry: { type: 'Polygon' } }] })
+    const st = styleResolution(r, 'dark', undefined, catA).get('synthetic-a')!
+    expect(st.opacity).toBe(0); expect(st.dashed).toBe(true); expect(st.unresolved).toBe(true)
+  })
+})
+
+describe('overlay comparison respects each side\'s coverage', () => {
+  const cat = { have: new Set(['synthetic-a', 'synthetic-a~coastal', 'synthetic-b']), points: new Set<string>() }
+  const mk = (ca: 'coastal' | 'full', cb: 'coastal' | 'full') => {
+    const atlas = syntheticAtlas([
+      claim({ id: 'a1', perspectiveId: 'synthetic-empire', featureId: 'synthetic-a', knowledgeType: 'visited', firstDocumentedYear: 150, coverage: ca }),
+      claim({ id: 'b1', perspectiveId: 'synthetic-kingdom', featureId: 'synthetic-a', knowledgeType: 'visited', firstDocumentedYear: 150, coverage: cb }),
+    ]); const idx = buildIndex(atlas)
+    return { a: resolveKnowledge(idx, 'synthetic-empire', 200), b: resolveKnowledge(idx, 'synthetic-kingdom', 200) }
+  }
+  it('coastal knowledge versus whole-region knowledge of the same feature is NOT drawn as shared', () => {
+    const { a, b } = mk('coastal', 'full')
+    const { styles, state } = styleCompare(a, b, 'dark', cat)
+    expect(styles.get('synthetic-a~coastal')?.color).not.toBe(styles.get('synthetic-a')?.color)
+    expect([...styles.keys()].sort()).toEqual(['synthetic-a', 'synthetic-a~coastal'])
+    expect(state.get('synthetic-a')!.relation).toBe('same_feature_different_extent')
+  })
+  it('both coastal: shared, drawn on the coastal band only (the full polygon is not coloured)', () => {
+    const { a, b } = mk('coastal', 'coastal'); const { styles } = styleCompare(a, b, 'dark', cat)
+    expect([...styles.keys()]).toEqual(['synthetic-a~coastal'])
+  })
+  it('both full: shared on the whole shape', () => {
+    const { a, b } = mk('full', 'full'); const { styles, state } = styleCompare(a, b, 'dark', cat)
+    expect([...styles.keys()]).toEqual(['synthetic-a']); expect(state.get('synthetic-a')!.relation).toBe('both_agree')
+  })
+  it('compareResolutions reports the extent difference without needing geometry', () => {
+    const { a, b } = mk('coastal', 'full'); expect(compareResolutions(a, b).get('synthetic-a')!.relation).toBe('same_feature_different_extent')
   })
 })
 

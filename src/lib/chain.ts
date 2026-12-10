@@ -2,7 +2,7 @@
 import type { ChainCertainty, ChainStage, KnowledgeChain } from './types'
 
 /** Strongest to weakest. insufficient_evidence is a gap, listed last. */
-export const CERTAINTY_ORDER: ChainCertainty[] = ['documented', 'plausible_access', 'inferred', 'speculative', 'insufficient_evidence']
+export const CERTAINTY_ORDER: ChainCertainty[] = ['documented', 'documented_attribution', 'plausible_access', 'inferred', 'speculative', 'insufficient_evidence']
 
 export function weakestStage(chain: KnowledgeChain): ChainStage {
   return chain.stages.reduce((w, s) => (CERTAINTY_ORDER.indexOf(s.certainty) > CERTAINTY_ORDER.indexOf(w.certainty) ? s : w), chain.stages[0])

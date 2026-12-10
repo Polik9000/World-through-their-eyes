@@ -4,6 +4,8 @@ Figures come from `node scripts/metrics.mjs` and the commands below, run on 2026
 
 Phase 4 was stacked on the Phase 3 branch because Phase 3 (PR #2) is not merged into `main`.
 
+> **Correction (2026-12-10):** the 1242 date for Zhao Rugua below is superseded. See [ZHAO_RUGUA_DATING.md](ZHAO_RUGUA_DATING.md). The 170 unit tests and 74 browser checks in this header predate the corrective phase; at the merged state they are 199 and 92.
+
 ## Before / after
 | | Phase 3 head | Now |
 |---|---|---|

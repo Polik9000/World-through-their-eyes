@@ -413,11 +413,11 @@ export function validateAtlas(data) {
         for (const party of [st.from, st.to]) if (party.featureId != null && !F.has(party.featureId)) err(`${sw}: unknown party feature "${party.featureId}"`)
         for (const e of st.evidence || []) { if (!S.has(e.sourceId)) err(`${sw}: unknown source "${e.sourceId}"`); if (!e.locator || e.locator.length < 4) err(`${sw}: evidence needs a locator`) }
         for (const cid of st.claimIds || []) if (!C.has(cid)) err(`${sw}: unknown claim "${cid}"`)
-        if (['documented', 'plausible_access', 'inferred'].includes(st.certainty) && !(st.evidence || []).length) err(`${sw}: a ${st.certainty} stage must cite a source`)
+        if (['documented', 'documented_attribution', 'plausible_access', 'inferred'].includes(st.certainty) && !(st.evidence || []).length) err(`${sw}: a ${st.certainty} stage must cite a source`)
         if (st.certainty === 'insufficient_evidence' && ((st.evidence || []).length || (st.claimIds || []).length)) err(`${sw}: an insufficient-evidence stage must not cite evidence`)
         if (st.yearFrom != null && st.yearTo != null && st.yearFrom > st.yearTo) err(`${sw}: yearFrom is after yearTo`)
       }
-      if (!(ch.stages || []).some((st) => st.certainty === 'documented')) err(`${w}: a chain needs at least one documented stage`)
+      if (!(ch.stages || []).some((st) => ['documented', 'documented_attribution'].includes(st.certainty))) err(`${w}: a chain needs at least one documented or documented-attribution stage`)
     }
   }
   return { errors, warnings }

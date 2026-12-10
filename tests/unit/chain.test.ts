@@ -16,7 +16,7 @@ const errs = (d: unknown) => (validateAtlas(d) as { errors: string[] }).errors
 describe('knowledge chains: data', () => {
   it('ships at least two chains with a documented transfer of specific geographical information', () => {
     expect(file.chains.length).toBeGreaterThanOrEqual(2)
-    for (const c of file.chains) expect(c.stages.some((s) => s.certainty === 'documented')).toBe(true)
+    for (const c of file.chains) expect(c.stages.some((s) => s.certainty === 'documented' || s.certainty === 'documented_attribution')).toBe(true)
     const ids = file.chains.map((c) => c.id)
     expect(ids).toContain('tupaia-to-endeavour')
   })
@@ -48,7 +48,7 @@ describe('knowledge chains: validation rejects broken data', () => {
     expect(bad((k) => { k.chains[0].stages[0].certainty = 'probably' }).length).toBeGreaterThan(0)
   })
   it('a chain with nothing documented is rejected', () => {
-    expect(bad((k) => { for (const s of k.chains[0].stages) if (s.certainty === 'documented') { s.certainty = 'inferred' } }).join('\n')).toMatch(/at least one documented stage/)
+    expect(bad((k) => { for (const s of k.chains[0].stages) if (s.certainty === 'documented' || s.certainty === 'documented_attribution') { s.certainty = 'inferred' } }).join('\n')).toMatch(/at least one documented/)
   })
 })
 
@@ -63,7 +63,8 @@ describe('knowledge chains: helpers and links', () => {
   it('documentedThrough stops at the first non-documented stage', () => {
     expect(documentedThrough(tup, 0)).toBe(false) // stage 0 is inferred
     const z = file.chains.find((c) => c.id === 'megasthenes-to-strabo')!
-    expect(documentedThrough(z, 2)).toBe(true)
+    expect(documentedThrough(z, 2)).toBe(false) // attribution is not direct transmission
+    expect(z.stages.slice(0, 3).every((x) => x.certainty === 'documented_attribution')).toBe(true)
     expect(documentedThrough(z, 3)).toBe(false)
   })
   it('clamps a stale stage index', () => {
@@ -77,5 +78,18 @@ describe('knowledge chains: helpers and links', () => {
     expect(decodeState(h)).toMatchObject({ chain: 'tupaia-to-endeavour', chainStage: 2 })
     expect(decodeState('#ch=<script>')).not.toHaveProperty('chain')
     expect(decodeState('#ch=a&chs=-4')).toMatchObject({ chain: 'a', chainStage: 0 })
+  })
+  it('Strabo quoting Megasthenes is attribution, never direct transmission; the gap stays', () => {
+    const m = file.chains.find((c) => c.id === 'megasthenes-to-strabo')!
+    expect(m.stages.find((x) => x.id === 'meg-3')!.certainty).toBe('documented_attribution')
+    expect(m.stages.find((x) => x.id === 'meg-gap')!.certainty).toBe('insufficient_evidence')
+    expect(m.stages.some((x) => x.certainty === 'documented')).toBe(false)
+  })
+  it('Zhao questioned foreign merchants (preface), cites Kolnin, and the earlier youth stage is only speculative', () => {
+    const c = file.chains.find((x) => x.id === 'zhou-qufei-to-zhao-rugua')!
+    expect(c.stages.find((x) => x.id === 'zz-1')!.certainty).toBe('documented')
+    expect(c.stages.find((x) => x.id === 'zz-1')!.evidence.some((e) => e.sourceId === 'kolnin-2018')).toBe(true)
+    expect(c.stages.find((x) => x.id === 'zz-0')!.certainty).toBe('speculative')
+    expect(c.stages.every((x) => x.yearTo == null || x.yearTo <= 1225)).toBe(true)
   })
 })

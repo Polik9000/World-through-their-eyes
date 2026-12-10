@@ -149,11 +149,17 @@ export interface ScenarioComparison {
   /** Place names appear in both sources' evidence. This is NOT a claim that both people knew the place equally well. */
   namedInBoth: string[]; differentEvidence: string[]; onlyA: string[]; onlyB: string[]
   documentedOnlyA: string[]; documentedOnlyB: string[]
+  /** same_period: the two scenario years are within SAME_PERIOD_YEARS of each other; otherwise cross_period. Both are comparable; the label only says what kind of difference to expect. */
+  period: { kind: 'same_period' | 'cross_period'; yearA: number; yearB: number; gap: number }
+  /** The kinds of reason that can explain any difference. The engine cannot tell them apart and never assigns one. */
+  possibleCauses: ('source_survival' | 'role' | 'historical_change' | 'place_and_region')[]
 }
+export const SAME_PERIOD_YEARS = 25
 const EVIDENCE: readonly ScenarioResultCategory[] = ['named_individual', 'comparable_individuals', 'scholarly_generalization', 'information_access']
 const basesOf = (r: ScenarioResult, fid: string) => [...new Set(r.items.filter((i) => i.featureId === fid && EVIDENCE.includes(i.category)).map((i) => `${i.category}:${i.basis}`))].sort()
 export function compareScenarios(a: ScenarioResult, b: ScenarioResult): ScenarioComparison {
-  const none = (reason: string): ScenarioComparison => ({ comparable: false, reason, rows: [], namedInBoth: [], differentEvidence: [], onlyA: [], onlyB: [], documentedOnlyA: [], documentedOnlyB: [] })
+  const period = { kind: 'same_period' as const, yearA: a.query.year, yearB: b.query.year, gap: Math.abs(a.query.year - b.query.year) }
+  const none = (reason: string): ScenarioComparison => ({ comparable: false, reason, rows: [], namedInBoth: [], differentEvidence: [], onlyA: [], onlyB: [], documentedOnlyA: [], documentedOnlyB: [], period, possibleCauses: [] })
   if (!a.available) return none(`Scenario A is not available: ${a.detail}`)
   if (!b.available) return none(`Scenario B is not available: ${b.detail}`)
   const ids = [...new Set([...a.features.map((f) => f.featureId), ...b.features.map((f) => f.featureId)])]
@@ -167,14 +173,19 @@ export function compareScenarios(a: ScenarioResult, b: ScenarioResult): Scenario
   }).filter((r) => r.a.length || r.b.length).sort((x, y) => x.name.localeCompare(y.name))
   const names = (rel: RowDiff['relation'][]) => rows.filter((r) => rel.includes(r.relation)).map((r) => r.name)
   const docOnly = (side: 'a' | 'b') => rows.filter((r) => r[side].some((c) => DOCUMENTED.includes(c)) && !r[side === 'a' ? 'b' : 'a'].some((c) => DOCUMENTED.includes(c))).map((r) => r.name)
-  return { comparable: true, rows, namedInBoth: names(['same_evidence', 'different_evidence']), differentEvidence: names(['different_evidence']), onlyA: names(['only_a']), onlyB: names(['only_b']), documentedOnlyA: docOnly('a'), documentedOnlyB: docOnly('b') }
+  const per = { ...period, kind: (period.gap <= SAME_PERIOD_YEARS ? 'same_period' : 'cross_period') as 'same_period' | 'cross_period' }
+  const causes: ScenarioComparison['possibleCauses'] = ['source_survival', 'role', 'place_and_region']; if (per.kind === 'cross_period') causes.push('historical_change')
+  return { comparable: true, period: per, possibleCauses: causes, rows, namedInBoth: names(['same_evidence', 'different_evidence']), differentEvidence: names(['different_evidence']), onlyA: names(['only_a']), onlyB: names(['only_b']), documentedOnlyA: docOnly('a'), documentedOnlyB: docOnly('b') }
 }
 
 /** Compare a scenario with a documented individual's persona result. The individual's own claims are the only ones used. */
 export interface IndividualDiff { featureId: string; name: string; scenario: ScenarioResultCategory[]; individualVerification: string | null; relation: 'both' | 'only_scenario' | 'only_individual' }
-export function compareWithIndividual(s: ScenarioResult, ind: PersonaResult): { comparable: boolean; reason?: string; rows: IndividualDiff[] } {
-  if (!s.available) return { comparable: false, reason: `Scenario is not available: ${s.detail}`, rows: [] }
-  if (!ind.available) return { comparable: false, reason: `The individual is not available at that year: ${ind.detail ?? ''}`, rows: [] }
+export function compareWithIndividual(s: ScenarioResult, ind: PersonaResult): { comparable: boolean; reason?: string; rows: IndividualDiff[]; period: ScenarioComparison['period']; possibleCauses: ScenarioComparison['possibleCauses'] } {
+  const gap = Math.abs(s.query.year - ind.query.year), kind = gap <= SAME_PERIOD_YEARS ? 'same_period' as const : 'cross_period' as const
+  const period = { kind, yearA: s.query.year, yearB: ind.query.year, gap }
+  const causes: ScenarioComparison['possibleCauses'] = ['source_survival', 'role', 'place_and_region']; if (kind === 'cross_period') causes.push('historical_change')
+  if (!s.available) return { comparable: false, reason: `Scenario is not available: ${s.detail}`, rows: [], period, possibleCauses: [] }
+  if (!ind.available) return { comparable: false, reason: `The individual is not available at that year: ${ind.detail ?? ''}`, rows: [], period, possibleCauses: [] }
   const indItems = new Map(ind.categories.find((c) => c.category === 'individual')?.items.map((i) => [i.featureId, i]) ?? [])
   const ids = [...new Set([...s.features.map((f) => f.featureId), ...indItems.keys()])]
   const rows = ids.map((id): IndividualDiff => {
@@ -182,5 +193,5 @@ export function compareWithIndividual(s: ScenarioResult, ind: PersonaResult): { 
     const sc = (f?.categories ?? []).filter((c) => EVIDENCE.includes(c))
     return { featureId: id, name: f?.name ?? i!.name, scenario: sc, individualVerification: i?.verification ?? null, relation: sc.length && i ? 'both' : sc.length ? 'only_scenario' : 'only_individual' }
   }).filter((r) => r.scenario.length || r.individualVerification).sort((x, y) => x.name.localeCompare(y.name))
-  return { comparable: true, rows }
+  return { comparable: true, rows, period, possibleCauses: causes }
 }

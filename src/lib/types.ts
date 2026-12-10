@@ -120,7 +120,7 @@ export interface SuggestedComparison { id: string; a: ScenarioSide; b: ScenarioS
 export interface ScenarioFile { schemaVersion: 1; status?: string; note?: string; templates: ScenarioTemplate[]; unsupportedRoles: UnsupportedRole[]; suggestedComparisons: SuggestedComparison[] }
 
 // ---- Knowledge chains (Phase 5) ----
-export type ChainCertainty = 'documented' | 'plausible_access' | 'inferred' | 'speculative' | 'insufficient_evidence'
+export type ChainCertainty = 'documented' | 'documented_attribution' | 'plausible_access' | 'inferred' | 'speculative' | 'insufficient_evidence'
 export interface ChainParty { name: string; kind: 'person' | 'group' | 'community' | 'tradition' | 'text' | 'artifact' | 'place' | 'unknown'; featureId?: string | null }
 export interface ChainStage {
   id: string; from: ChainParty; to: ChainParty; medium: 'oral' | 'text' | 'chart' | 'observation_and_reports' | 'unknown'

@@ -144,6 +144,13 @@ describe('scenario resolution', () => {
 })
 
 describe('scenario comparison', () => {
+  it('cross-period comparison is allowed and labelled; difference is never attributed to occupation alone', () => {
+    const same = compareScenarios(run('red-sea-merchant-mariner', 80), run('roman-reader-pliny', 80))
+    expect(same.period).toMatchObject({ kind: 'same_period', gap: 0 }); expect(same.possibleCauses).not.toContain('historical_change')
+    const cross = compareScenarios(run('red-sea-merchant-mariner', 70), run('florentine-factor-bardi', 1340))
+    expect(cross.comparable).toBe(true); expect(cross.period.kind).toBe('cross_period')
+    expect(cross.possibleCauses).toEqual(expect.arrayContaining(['historical_change', 'source_survival', 'role']))
+  })
   it('a changed role at the same date gives a real, evidence-based difference', () => {
     const a = run('red-sea-merchant-mariner', 80), b = run('roman-reader-pliny', 80)
     const c = compareScenarios(a, b)

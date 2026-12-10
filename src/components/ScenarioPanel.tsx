@@ -21,6 +21,7 @@ function Comparison({ t, a, b, cmp }: { t: T; a: ScenarioResult; b: ScenarioResu
   return (
     <div className="persona-cmp" data-testid="scenario-cmp"><h3>{t('peDiff')}</h3>
       <p className="note">{t('scCmpNote')}</p>
+      <p data-testid="scenario-cmp-period" data-period={cmp.period.kind}><b>{t(cmp.period.kind === 'same_period' ? 'scCmpSamePeriod' : 'scCmpCrossPeriod')}</b> {t('scCmpYears').replace('{a}', String(cmp.period.yearA)).replace('{b}', String(cmp.period.yearB))} {cmp.possibleCauses.map((c) => t(`scCmpCause_${c}` as Key)).join(' · ')}</p>
       {same
         ? <p><b>{t('scCmpBothDifferent')}:</b> {rowName(cmp.namedInBoth)}</p>
         : <><p><b>{t('scCmpBoth')}:</b> {rowName(cmp.namedInBoth)}</p><p><b>{t('scCmpDifferent')}:</b> {rowName(cmp.differentEvidence)}</p></>}
@@ -91,6 +92,7 @@ export default function ScenarioPanel({ t, atlas, land, scenario, scenarioB, onC
         {sb?.kind === 'p' && persB && (() => { const c = compareWithIndividual(resA, persB); return !c.comparable
           ? <div className="persona-cmp" data-testid="scenario-cmp-unavailable"><h3>{t('peDiff')}</h3><p role="status"><b>{t('peNotComparable')}</b> {c.reason}</p></div>
           : <div className="persona-cmp" data-testid="scenario-cmp"><h3>{t('peDiff')}: {resA.template?.title} / {persName}</h3><p className="note">{t('scCmpIndNote')}</p>
+              <p data-testid="scenario-cmp-period" data-period={c.period.kind}><b>{t(c.period.kind === 'same_period' ? 'scCmpSamePeriod' : 'scCmpCrossPeriod')}</b> {t('scCmpYears').replace('{a}', String(c.period.yearA)).replace('{b}', String(c.period.yearB))} {c.possibleCauses.map((x) => t(`scCmpCause_${x}` as Key)).join(' · ')}</p>
               <table className="sc-table"><thead><tr><th scope="col">{t('scPlace')}</th><th scope="col">A</th><th scope="col">B ({persName})</th></tr></thead>
                 <tbody>{c.rows.map((r) => <tr key={r.featureId} data-relation={r.relation}><th scope="row">{nm(r.featureId)}</th><td>{r.scenario.length ? r.scenario.map((x) => t(`scCat_${x}` as Key)).join(', ') : '—'}</td><td>{r.individualVerification ? t('peCat_individual') : '—'}</td></tr>)}</tbody></table></div> })()}
         <h3>{t('scUnsupportedRoles')}</h3>

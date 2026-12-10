@@ -4,6 +4,24 @@ For a designer or design-led redesign. This is a description of the working prod
 
 Screenshots are real captures of the built app (`node scripts/screenshots.mjs` regenerates them; 1440×900 desktop, 390×844 mobile): see [docs/screenshots/](screenshots/).
 
+Regenerated 2026-12-10 after the corrective review. `docs/screenshots/MANIFEST.json` records, for each image, the deep link used, the final URL hash, and how many external requests (Wikimedia Commons images, map tiles) succeeded or failed.
+
+| Image | Deep link | External images |
+|---|---|---|
+| desktop-atlas, mobile-atlas | `#p=latin-europe&y=1491&m=known` | none needed |
+| desktop-journey | `#p=marco-polo&y=1280&m=journey&j=marco-polo-1271-1295&jt=1280` | none needed. `jt` is a year inside the journey's dates, not a fraction: the earlier link used `jt=0.5`, which is outside the journey and was invalid. |
+| desktop-comparison | `#p=han-china&y=100&m=compare&b=rome&yb=100&lk=1&lay=side` | none needed |
+| desktop-map-viewer | `#wm=wm-tupaia&wa=tup-otaheite` | **needs Wikimedia Commons images; in this capture 2 of 3 external requests failed, so the scanned map is missing or partial. Treat this image as showing layout only.** |
+| desktop-scenarios, mobile-scenarios | `#sc=t~red-sea-merchant-mariner~70~unspecified~*~` (desktop adds `&scb=…roman-reader-pliny~80…`) | none needed |
+| desktop-transmission-chain, mobile-transmission-chain | `#ch=tupaia-to-endeavour&chs=1`, `#ch=megasthenes-to-strabo&chs=3` | none needed |
+| desktop-evidence-inspection | `#p=greek&y=-300&m=known&f=palibothra` | none needed |
+
+Semantics a redesign must keep (changed in the corrective review):
+- Scenario items split into documented evidence (never gated by a network or literacy choice) and conditional access (`information_access`, `uncertain_assumption`), with an informational `acquiredVia` note for how the author got the information. Selecting or disabling a network never removes documented facts about a named individual.
+- Every comparison shows a "same period" or "cross-period" label, the two years, and the possible causes of a difference (surviving sources, roles, places, and historical change when cross-period). It must not say a difference is due to occupation.
+- Chain stages have six certainty classes. `documented_attribution` (a later author names the origin, as Strabo names Megasthenes) must stay visually distinct from `documented` (the transfer itself is recorded).
+- Zhao Rugua's dataset dates are 1225 (preface), life 1170-1231 (see `docs/audits/ZHAO_RUGUA_DATING.md`).
+
 ## 1. What the product is
 
 An atlas of **who knew what, and how well that is evidenced**. It never says people "didn't know" a place; grey means *no surviving evidence in this dataset*. Every claim carries a verification level. The interface must keep evidence class, certainty and verification visible and distinct. Collapsing them into one score or one colour is the main design risk.

@@ -36,7 +36,7 @@
                 "placeName": { "type": ["string", "null"] },
                 "featureId": { "type": ["string", "null"] },
                 "carries": { "type": "string" },
-                "certainty": { "enum": ["documented", "plausible_access", "inferred", "speculative", "insufficient_evidence"] },
+                "certainty": { "enum": ["documented", "documented_attribution", "plausible_access", "inferred", "speculative", "insufficient_evidence"] },
                 "evidence": { "type": "array", "items": { "type": "object", "required": ["sourceId", "locator"], "additionalProperties": false, "properties": { "sourceId": { "type": "string" }, "locator": { "type": "string" } } } },
                 "claimIds": { "type": "array", "items": { "type": "string" } },
                 "limits": { "type": "string" }

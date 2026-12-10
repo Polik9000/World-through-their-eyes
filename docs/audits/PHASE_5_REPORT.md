@@ -20,8 +20,8 @@ Branch `claude/new-session-llshao`, stacked on the merged Phase 4 (`8ac1728`). F
 | Viewer maps / reconstructions | 5 / 0 | 5 / 0 (no change) |
 | Journeys / segments | 5 / 83 | 5 / 83 (no change) |
 | Timeline / claim span | 3000 BCE–2026 CE / 2480 BCE–1803 CE | unchanged |
-| Unit tests | 170 measured (199 quoted in the brief) | 237 |
-| Browser checks | 74 measured (92 quoted) | 105 |
+| Unit tests | 199 (re-measured at `8ed67b7` and main `8ac1728`; the 170 in the first version of this table came from the stale header of `PHASE_4_REPORT.md`) | 245 |
+| Browser checks | 92 (re-measured at main `8ac1728`; 74 was the same stale header figure) | 108 |
 | Bundle | not re-measured at baseline | main 300 kB (95.8 kB gzip); ScenarioPanel 28.9 kB (8.4 gzip), ChainPanel 5.5 kB (2.0 gzip) lazy; `scenarios.json` 52 kB and `knowledge_chains.json` 10 kB load only when their panel opens |
 
 ## Implemented and tested
@@ -76,3 +76,44 @@ Branch `claude/new-session-llshao`, stacked on the merged Phase 4 (`8ac1728`). F
 ## Final checks (committed state)
 
 Commands run: `npm run data:validate`, `npm test`, `npm run build`, `npm run e2e`, `npm run research:queue`, `npm run research:report`. Results on the committed state: `data:validate` 0 errors, 3 warnings (the same three as before: two polygons without anchors, 31 modern outlines, 10 schematic circles); `npm test` 237 passed (15 files); `npm run build` OK; `npm run e2e` 105/105; research queue 201 of 570 claims awaiting passage-level checks; research report 369 passage-checked, 20 locator-confirmed, 181 unreviewed.
+
+
+## Corrective review before merge (2026-12-10)
+
+Work on the same branch and PR. Nothing from the Phase 5 roadmap was added.
+
+### 1. Zhao Rugua
+
+The Phase 4 date of 1242 (and existence 1200-1260) came from Hirth and Rockhill's inference from an Abbasid-caliph passage. Kolnin (2018) and Zaitsev and Kolnin (2021) give life 1170-1231 and a preface dated 4 Oct 1225. All 40 claims, the perspective, the source record, the story, the Song scenario and the Zhou Qufei chain were corrected; claim ids are unchanged. 1225 is the completion date of the book, not the acquisition date of each fact, and the surviving text comes from the *Yongle dadian* and Qing editions, so later additions cannot be ruled out. Full audit: [ZHAO_RUGUA_DATING.md](ZHAO_RUGUA_DATING.md). The Chinese originals were not read, and nothing here is expert review.
+
+### 2-3. Scenario access and time
+
+Three notions are now kept apart: how the author acquired the information (`acquiredVia`, informational), how a reader could reach the work (`information_access`, the only items that may be gated), and what a person knew (never asserted). `requires` was removed from all named-individual and comparable-people items; the validator now rejects it. The Roman reader of Pliny needs literacy only. The Florentine and Red Sea templates lost the gates on documented facts; the Song template was rewritten around the preface and epitaph. Each template has an `evidenceFrom` year, linked claims must be `active` at the selected year, hypothetical travel before the evidence is rejected, and superseded or lapsed claims are withheld with a reason. Eleven new regression tests cover this.
+
+### 4. Comparison
+
+The documentation wrongly said cross-period comparison is refused. The engine allows it (Pegolotti 1340 against Polo 1298) and this is kept: each comparison now carries a `same_period` / `cross_period` label, the years, and the possible causes (surviving sources, roles, places, historical change when cross-period). An unavailable scenario (year outside its evidence window) is still refused, which is a different case.
+
+### 5. Chains
+
+A new class `documented_attribution` covers a later author naming an origin without showing access or transmission. The three Megasthenes-to-Strabo stages use it and the gap stays. In the Zhao chain, the preface makes the questioning of foreign merchants documented (informants unnamed), and Kolnin's youth suggestion is a speculative stage.
+
+### 6. Baseline discrepancy
+
+Measured by checking out `8ed67b7` and main `8ac1728` in clean worktrees: **199 unit tests (13 files) and 92 browser checks (92/92 passed)**, identical at both commits. The earlier "170 / 74" were the figures in the header of `PHASE_4_REPORT.md`, written before the corrective review (the differences, 29 unit tests and 18 browser checks, match the regression tests that review added); the Phase 5 baseline row had used that stale header. No test was lost: there are no skipped, `only` or `todo` tests in either commit (grep found only the words in expectations), and Phase 5 added 38 unit tests (199 to 237) and 13 checks (92 to 105). This phase added 8 unit tests and 3 checks.
+
+### 7. Design handoff
+
+Updated; screenshots regenerated. The journey screenshot used `jt=0.5`, which is a year outside the journey, and is now `jt=1280`. `docs/screenshots/MANIFEST.json` records external request success; only the map-viewer image depends on Commons, and 2 of its 3 external requests failed in this capture.
+
+### 8. Validation (this commit)
+
+`data:validate` 0 errors, 3 warnings (unchanged). `npm test` 245 passed. `npm run build` OK. `npm run e2e` 108/108. `research:queue` 201/570 awaiting passage-level verification; `research:report` 369 passage-checked, 20 locator-confirmed, 181 unreviewed, 0 expert-reviewed.
+
+### Remaining limitations and merge blockers
+
+- No claim is expert reviewed. The dataset licence still needs owner approval.
+- The Zhao Rugua text was not read in Chinese; later insertions into the Zhufan zhi cannot be shown or excluded.
+- Roles other than five templates remain unsupported; large map, journey and 50-passage items from the first brief are still not done.
+- The map-viewer screenshot has no external images in this environment.
+- Blocking merge: the licence decision and a reviewer's approval of PR #4. No technical blocker is known.

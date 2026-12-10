@@ -16,12 +16,14 @@ const sideFor = (file: ScenarioFile, id: string, year?: number): TSide => { cons
 
 function Comparison({ t, a, b, cmp }: { t: T; a: ScenarioResult; b: ScenarioResult; cmp: ReturnType<typeof compareScenarios> }) {
   const rowName = (names: string[]) => (names.length ? names.map((n) => n.replace(/ \(.*$/, '')).join(', ') : '—')
+  const same = cmp.namedInBoth.length > 0 && cmp.namedInBoth.length === cmp.differentEvidence.length && cmp.namedInBoth.every((n) => cmp.differentEvidence.includes(n))
   if (!cmp.comparable) return <div className="persona-cmp" data-testid="scenario-cmp-unavailable"><h3>{t('peDiff')}</h3><p role="status"><b>{t('peNotComparable')}</b> {cmp.reason}</p></div>
   return (
     <div className="persona-cmp" data-testid="scenario-cmp"><h3>{t('peDiff')}</h3>
       <p className="note">{t('scCmpNote')}</p>
-      <p><b>{t('scCmpBoth')}:</b> {rowName(cmp.namedInBoth)}</p>
-      <p><b>{t('scCmpDifferent')}:</b> {rowName(cmp.differentEvidence)}</p>
+      {same
+        ? <p><b>{t('scCmpBothDifferent')}:</b> {rowName(cmp.namedInBoth)}</p>
+        : <><p><b>{t('scCmpBoth')}:</b> {rowName(cmp.namedInBoth)}</p><p><b>{t('scCmpDifferent')}:</b> {rowName(cmp.differentEvidence)}</p></>}
       <p><b>{t('scCmpOnlyA')} ({a.template?.title}):</b> {rowName(cmp.onlyA)}</p>
       <p><b>{t('scCmpOnlyB')} ({b.template?.title}):</b> {rowName(cmp.onlyB)}</p>
       <table className="sc-table"><caption>{t('scCmpTable')}</caption>

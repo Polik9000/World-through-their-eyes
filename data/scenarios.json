@@ -10,7 +10,7 @@
     "id": "merchant-mariner",
     "label": "Merchant-mariner on the Red Sea and Indian Ocean route"
    },
-   "summary": "A person trading by sea from the Egyptian Red Sea ports, as the anonymous author of the Periplus of the Erythraean Sea did. The only direct evidence is that one author's handbook, so the template shows what he recorded, not what every sailor knew.",
+   "summary": "A person trading by sea from the Egyptian Red Sea ports, as the anonymous author of the Periplus of the Erythraean Sea did. The only direct evidence is that one author's handbook, so the template shows what that author recorded, not what every sailor knew.",
    "region": {
     "featureId": "berenike",
     "label": "Berenike and the Egyptian Red Sea ports"
@@ -55,7 +55,7 @@
         "locator": "sections 47-48 and 64"
        }
       ],
-      "note": "Periplus 48 and 64 describe goods brought down to Barygaza from inland India and from Thina; the author reports them, so someone at these markets told him or he saw the goods."
+      "note": "Periplus 48 and 64 describe goods brought down to Barygaza from inland India and from Thina; the author reports them, so someone at these markets told the author, or the author saw the goods."
      }
     ],
     "hypotheticalTravel": [
@@ -174,7 +174,7 @@
      "category": "comparable_individuals",
      "basis": "inferred",
      "featureId": "berenike",
-     "statement": "McCrindle reads the anonymous author as a Greek merchant who had settled at Berenike and made voyages from there. The text itself does not name him or his base.",
+     "statement": "McCrindle reads the anonymous author as a Greek merchant who had settled at Berenike and made voyages from there. The text itself does not name the author or a base.",
      "citations": [
       {
        "sourceId": "periplus",
@@ -320,7 +320,7 @@
        "indian-port-markets"
       ]
      },
-     "statement": "From Barygaza the author describes the peoples inland as far as Bactria and the Greek-inscribed coins; he says goods such as spikenard and cottons are brought down to the port from inland cities. The text reports what comes to the market, not a journey inland.",
+     "statement": "From Barygaza the author describes the peoples inland as far as Bactria and the Greek-inscribed coins; the author says goods such as spikenard and cottons are brought down to the port from inland cities. The text reports what comes to the market, not a journey inland.",
      "citations": [
       {
        "sourceId": "periplus",
@@ -445,7 +445,7 @@
      "category": "comparable_individuals",
      "basis": "recorded_text",
      "featureId": "thina",
-     "statement": "The author ends by saying the regions beyond Thina are unexplored because of the cold or \"perhaps because such is the will of the divine power\". This is his own statement of where his information stops.",
+     "statement": "The author ends by saying the regions beyond Thina are unexplored because of the cold or \"perhaps because such is the will of the divine power\". This is the author's own statement of where the information stops.",
      "citations": [
       {
        "sourceId": "periplus",

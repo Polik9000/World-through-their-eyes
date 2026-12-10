@@ -277,3 +277,10 @@ span.kc-badge.kc-documented,span.kc-badge.kc-plausible_access,span.kc-badge.kc-i
 .kc-nav{display:flex;gap:.5rem}
 .linklike{background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit;padding:0}
 @media (max-width:600px){.kc-dl{grid-template-columns:1fr}.kc-node button{max-width:100%}}
+/* grid items may shrink below their content width; long select options and notes wrap instead of widening the modal (checked at 390 px) */
+.persona-grid > * { min-width: 0; } .persona-grid { grid-template-columns: minmax(0, 1fr); } .persona-grid.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 899px) { .persona-grid.two { grid-template-columns: minmax(0, 1fr); } }
+.scenario-card select, .persona-card select { max-width: 100%; }
+.persona-card .toolbar label { min-width: 0; max-width: 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.persona-card .toolbar select { min-width: 0; max-width: 100%; width: 100%; text-overflow: ellipsis; }
+@media (min-width: 900px) { .persona-card .toolbar select { width: auto; } }

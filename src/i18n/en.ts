@@ -185,6 +185,7 @@ export const en = {
   kcC_documented: 'Documented', kcC_plausible_access: 'Plausible access', kcC_inferred: 'Inferred', kcC_speculative: 'Speculative', kcC_insufficient_evidence: 'Gap: insufficient evidence',
   kcCdesc_documented: 'A source states or records the transfer.', kcCdesc_plausible_access: 'The recipient could realistically have received it; no source records it.', kcCdesc_inferred: 'Inferred from the shape of the evidence.', kcCdesc_speculative: 'A possibility without a source read.', kcCdesc_insufficient_evidence: 'Nothing read records what happened here.',
   kcM_oral: 'Spoken report', kcM_text: 'Written text', kcM_chart: 'Chart or map', kcM_observation_and_reports: 'Observation and reports', kcM_unknown: 'Unknown',
+  scCmpBothDifferent: 'Named in both, each by a different kind of evidence',
   scTitle: 'Role scenarios', scButton: 'Role scenarios',
   scIntro: 'Researched templates for a role in a place and period, each built from sources that were read. A template shows what the surviving evidence says about people in that role and what information their role gave access to. It never says what one person knew. Combinations the evidence cannot support are refused with a reason, and an empty result is not a claim that nothing was known.',
   scA: 'Scenario A', scB: 'Scenario B', scRole: 'Role', scLiteracy: 'Literacy', scLit_literate: 'Literate', scLit_not_literate: 'Not literate', scLit_unspecified: 'Not specified',

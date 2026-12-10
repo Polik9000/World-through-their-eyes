@@ -184,6 +184,7 @@ export const cs: Partial<Record<Key, string>> = {
   kcC_documented: 'Doloženo', kcC_plausible_access: 'Pravděpodobný přístup', kcC_inferred: 'Odvozeno', kcC_speculative: 'Spekulativní', kcC_insufficient_evidence: 'Mezera: nedostatek dokladů',
   kcCdesc_documented: 'Pramen přenos uvádí nebo zaznamenává.', kcCdesc_plausible_access: 'Příjemce to mohl reálně získat; žádný pramen to nezaznamenává.', kcCdesc_inferred: 'Odvozeno z povahy dokladů.', kcCdesc_speculative: 'Možnost bez přečteného pramene.', kcCdesc_insufficient_evidence: 'Nic přečteného nezaznamenává, co se zde stalo.',
   kcM_oral: 'Ústní zpráva', kcM_text: 'Psaný text', kcM_chart: 'Mapa nebo plán', kcM_observation_and_reports: 'Pozorování a zprávy', kcM_unknown: 'Neznámé',
+  scCmpBothDifferent: 'Zmíněno v obou, pokaždé jiným druhem dokladu',
   scTitle: 'Scénáře rolí', scButton: 'Scénáře rolí',
   scIntro: 'Prozkoumané šablony role na určitém místě a v určitém období, každá postavená na zdrojích, které byly skutečně přečteny. Šablona ukazuje, co dochované prameny říkají o lidech v dané roli a k jakým informacím jim role poskytovala přístup. Nikdy netvrdí, co věděl jeden konkrétní člověk. Kombinace, které prameny nepodpoří, jsou odmítnuty s odůvodněním a prázdný výsledek neznamená, že se nic nevědělo.',
   scA: 'Scénář A', scB: 'Scénář B', scRole: 'Role', scLiteracy: 'Gramotnost', scLit_literate: 'Gramotný', scLit_not_literate: 'Negramotný', scLit_unspecified: 'Neurčeno',

@@ -160,7 +160,7 @@
    }
   ],
   "description": "Phocaean Greeks were founding the city of Massalia on the Mediterranean coast of southern Gaul (modern Marseille). Thucydides mentions it only in passing, as the setting of an early sea-fight with the Carthaginians.",
-  "historicalName": "Gallia / Keltike",
+  "historicalName": "Massalia / Massilia",
   "earliestPossibleYear": -600,
   "coverage": "point",
   "interpretationNotes": "Only the colony is attested here. Thucydides says nothing about the Gaulish interior; that is a separate indirect-knowledge claim (greek-gaul-indirect_report--440). Earlier versions of this atlas coloured the whole of modern France; that was wrong.",
@@ -595,9 +595,9 @@
   "id": "greek-india-reliable--300",
   "perspectiveId": "greek",
   "featureId": "india",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": -300,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
@@ -631,7 +631,7 @@
    },
    "uncertainty": "Megasthenes's own work is lost; Strabo is critical of him and quotes him at second hand. 'Mauryan' and 'Chandragupta' are modern identifications of Prasii and Sandrocottus. Arrian's Indica was not read."
   },
-  "interpretationNotes": "Flagged 2026-12-09: Strabo 2.1.9 rates Megasthenes among the unreliable writers on India, so 'reliable' is a weak label for this claim; Megasthenes's own presence at Sandrocottus's court is stated in 15.1.53 and 2.1.9, so 'visited' would fit better (not changed here because the id encodes the knowledge type). Identification of Sandrocottus with Chandragupta Maurya is modern, not in Strabo."
+  "interpretationNotes": "Flagged 2026-12-09: Strabo 2.1.9 rates Megasthenes among the unreliable writers on India, so 'reliable' is a weak label for this claim; Megasthenes's own presence at Sandrocottus's court is stated in 15.1.53 and 2.1.9, so 'visited' would fit better (not changed here because the id encodes the knowledge type). Identification of Sandrocottus with Chandragupta Maurya is modern, not in Strabo. Reclassified 2026-12-10 from 'reliable': Strabo (2.1.9) calls Megasthenes one of those who lie about India, and the account reaches us only through Strabo, centuries later. Id suffix kept for stability."
  },
  {
   "id": "greek-palibothra-reliable--300",

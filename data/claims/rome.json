@@ -410,7 +410,7 @@
   "perspectiveId": "rome",
   "featureId": "ireland",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 84,
+  "firstDocumentedYear": 82,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -440,7 +440,7 @@
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "Tacitus attributes the invasion remark to Agricola himself ('I have often heard him say'). The merchants are implied by 'intercourse of commerce' rather than named. The events fall in 82 (Church-Brodribb heading), not 84; the claim's 84 is the end of Agricola's command and text composed 98."
+   "uncertainty": "Tacitus attributes the invasion remark to Agricola himself ('I have often heard him say'). The merchants are implied by 'intercourse of commerce' rather than named. The events fall in 82 (Church-Brodribb heading), not 84; the claim's 84 is the end of Agricola's command and text composed 98. Dating corrected 2026-12-10: the chapter (24) narrates the fifth year of the war, headed A.D. 82 by the translators; Tacitus gives no AD year and modern reckonings of Agricola's campaigns differ by a year, so 82 rests on the edition's headings (id suffix kept for stability)."
   },
   "retrospective": true,
   "evidenceYear": 98,
@@ -517,7 +517,7 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Tacitus says only that Thule was seen at a distance and passes on hearsay about the sea; 'from the north of Britain' and the identification (Shetland, Iceland, Norway) are not in the text. The year is not stated in ch. 10."
+   "uncertainty": "Tacitus says only that Thule was seen at a distance and passes on hearsay about the sea; 'from the north of Britain' and the identification (Shetland, Iceland, Norway) are not in the text. The year is not stated in ch. 10. Dating retained at 84: the sighting is part of the circumnavigation ordered after the northern victory (ch. 10, 38); the year comes from the translators' heading for ch. 38, not from Tacitus."
   },
   "retrospective": true,
   "evidenceYear": 98

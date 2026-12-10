@@ -45,8 +45,14 @@ export interface Transmission {
 export interface HistoricalEvent { id: string; year: number; approximate?: boolean; title: string; description: string; perspectiveIds?: string[]; featureIds?: string[]; citations?: Citation[] }
 export interface HistoricalGeometry {
   id: string; perspectiveId: string; title: string; kind: string; validFrom: number; validTo: number
-  geometry: GeoJSON.Geometry; basis: string; caveat: string; citations: Citation[]; reviewStatus: string
+  /** earth: lon/lat geometry drawn on the map. diagram: an independent schematic with NO coordinates, never drawn on the map. */
+  coordinateSpace: 'earth' | 'diagram'
+  geometry?: GeoJSON.Geometry; diagram?: { type: 'concentric'; layers: { label: string; note?: string; divisions?: string[] }[] }
+  basis: string; caveat: string; citations: Citation[]; reviewStatus: string
 }
+/** Only Earth-referenced reconstructions may reach the map layer; cosmological diagrams are drawn in their own coordinate space. */
+export type EarthHistoricalGeometry = HistoricalGeometry & { geometry: GeoJSON.Geometry }
+export const isEarthReferenced = (h: HistoricalGeometry): h is EarthHistoricalGeometry => h.coordinateSpace === 'earth' && !!h.geometry
 export interface HistoricalMap {
   id: string; title: string; author: string; dateLabel: string; year: number | null; civilization: string; perspectiveIds: string[]; coverage: string
   orientationProjection: string; historicalContext: string; limitations: string; kind: string; overlayPolicy: string; overlayNote?: string

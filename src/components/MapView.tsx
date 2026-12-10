@@ -4,7 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import type { Loaded } from '../lib/data'
 import type { FeatureStyle, Theme } from '../lib/palette'
 import { PALETTE } from '../lib/palette'
-import type { HistoricalGeometry, Journey, Transmission } from '../lib/types'
+import type { EarthHistoricalGeometry, Journey, Transmission } from '../lib/types'
 import { positionAt, segmentLine, segmentState } from '../lib/journey'
 import { routeProgress, slicePath } from '../lib/transmission'
 
@@ -18,7 +18,7 @@ interface Props {
   data: Loaded; theme: Theme; actual: boolean; fog?: boolean; globe?: boolean
   styles: Map<string, FeatureStyle>; labels: Map<string, string>
   selectedId: string | null; onSelect: (id: string | null) => void
-  hist: HistoricalGeometry[]; tx: TxView[]; onSelectTx: (id: string) => void
+  hist: EarthHistoricalGeometry[]; tx: TxView[]; onSelectTx: (id: string) => void
   view?: MapViewState; onView?: (v: MapViewState) => void
   fitToken: number; ariaLabel: string; testId?: string
   journey?: JourneyMapView | null; onJourneySeg?: (id: string) => void; onJourneyStop?: (id: string) => void

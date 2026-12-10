@@ -901,23 +901,23 @@
   "citations": [
    {
     "sourceId": "hdt",
-    "locator": "4.36 (mockery of maps with a circular, encircling Ocean); 2.21–23"
+    "locator": "4.36 (maps drawn with a round earth encircled by the Ocean river); 4.8; 2.21 and 2.23 (Ocean 'grounded in obscurity')"
    },
    {
     "sourceId": "dilke-1985",
     "locator": "Chapters on early Greek maps"
    }
   ],
-  "description": "Archaic Greek world-maps drew the land encircled by a river Ocean. Herodotus ridicules this, noting that nobody had seen it.",
+  "description": "Some Greek map-makers and poets pictured the earth as a disc ringed by the river Okeanos. Herodotus rejects the idea: he knows of no Ocean river, suspects Homer or an older poet invented the name, and ridicules maps drawn as perfect circles.",
   "historicalName": "Okeanos",
-  "interpretationNotes": "Classified as a misconception because the source itself calls it unsupported, not merely in hindsight.",
+  "interpretationNotes": "The belief belongs to the map-makers and poets Herodotus is criticising, not to all Greeks; Herodotus himself rejects it. Classified as a misconception because the source itself calls it unsupported. Drawn only as a cosmological diagram in Reconstruction mode, never on the modern map.",
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-10",
    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=36",
    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
-   "passageNote": "4.36: Herodotus laughs at mapmakers who draw the world circular as if by compasses, encircled by the Ocean river, with Asia and Europe of equal size. 2.21–23: he calls the Ocean river opinion 'grounded in obscurity' and says he knows of no such river, suspecting Homer or an older poet invented the name.",
+   "passageNote": "4.36: 'they draw the world as round as if fashioned by compasses, encircled by the Ocean river'; 4.8: the Greeks say Ocean flows around the whole world 'but they cannot prove that this is so'; 2.21 and 2.23: the opinion about Ocean 'is grounded in obscurity' and Herodotus supposes Homer or an older poet invented the name. Re-read in the Perseus TEI text (Godley).",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",

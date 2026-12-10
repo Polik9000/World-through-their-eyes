@@ -6,6 +6,7 @@ import { loadRaw, normalise } from '../../scripts/lib/data.mjs'
 import { buildIndex, resolveKnowledge } from '../../src/lib/resolve'
 // @ts-expect-error plain ESM script modules
 import { validateAtlas, specHash, scriptHash } from '../../scripts/lib/checks.mjs'
+import { isEarthReferenced } from '../../src/lib/types'
 import { catalogOf, drawTarget } from '../../src/lib/coverage'
 import { styleCompare, styleResolution } from '../../src/lib/styles'
 import { compareResolutions } from '../../src/lib/resolve'
@@ -148,7 +149,14 @@ describe('Ancient Greece around 300 BCE', () => {
     expect(spec.get('okeanos')!.geometry.type).toBe('unlocated')
     expect(byId.has('okeanos')).toBe(false)
     expect(spec.get('atlantic-ocean')!.geometry.type).toBe('seaBox')
-    expect(data.historicalGeometry.some((h: { id: string; perspectiveId: string }) => h.id === 'greek-okeanos-ring' && h.perspectiveId === 'greek')).toBe(true)
+    const ring = data.historicalGeometry.find((h: { id: string }) => h.id === 'greek-okeanos-ring')
+    expect(ring.perspectiveId).toBe('greek'); expect(ring.coordinateSpace).toBe('diagram')
+    expect(ring.geometry).toBeUndefined(); expect(JSON.stringify(ring.diagram)).not.toMatch(/-?\d+\.\d+,\s*-?\d+\.\d+/) // no lon/lat pairs
+    expect(isEarthReferenced(ring)).toBe(false)
+    // only Earth-referenced reconstructions can reach the map layer
+    const reachMap = data.historicalGeometry.filter(isEarthReferenced)
+    expect(reachMap.every((h: { geometry: unknown }) => !!h.geometry)).toBe(true); expect(reachMap.some((h: { id: string }) => h.id === 'greek-okeanos-ring')).toBe(false)
+    expect(ring.basis).toMatch(/does not claim that every Greek/)
     const c = data.claims.find((x: { id: string }) => x.id === 'greek-atlantic-ocean-misconception--440')
     expect(c.featureId).toBe('okeanos')
   })

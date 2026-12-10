@@ -236,3 +236,5 @@ table.cov th[scope=row] { text-align: left; position: sticky; left: 0; backgroun
 .persp-types { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; } .persp-types button { font-size: .8em; padding: 2px 8px; border-radius: 12px; } .persp-types button.on { font-weight: 700; outline: 2px solid currentColor; }
 .intro-card { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; width: min(560px, calc(100vw - 24px)); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; box-shadow: var(--shadow); }
 .intro-card h2 { margin: 0 0 4px; } .intro-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.cosmo { margin: 6px 0; display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; color: var(--accent, #7a5c1e); } .cosmo figcaption { flex: 1 1 200px; color: var(--text); font-size: 12.5px; } .cosmo ul { margin: 0 0 4px; padding-left: 16px; }

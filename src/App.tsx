@@ -16,9 +16,10 @@ import CoveragePanel from './components/CoveragePanel'
 import CompareSummary from './components/CompareSummary'
 import { loadAll, loadJourneys, type Loaded } from './lib/data'
 import { knownStopIds, reachedStopIds, stepFrom } from './lib/journey'
-import type { Journey } from './lib/types'
+import { isEarthReferenced, type Journey } from './lib/types'
 import { buildIndex, changeYears, compareResolutions, resolveKnowledge } from './lib/resolve'
 import { styleCompare, styleResolution, labelFor, labelsForStyles } from './lib/styles'
+import CosmologyDiagram from './components/CosmologyDiagram'
 import { catalogOf } from './lib/coverage'
 import { DEFAULT_STATE, decodeState, encodeState, type AppState, type Mode } from './lib/urlstate'
 import type { Theme } from './lib/palette'
@@ -223,7 +224,7 @@ export default function App() {
   } : null
   const onJourneySeg = (id: string) => { setTxSel(null); patch({ journeySeg: id, featureId: null }); setSheet('info') }
   const onJourneyStop = (id: string) => { const st = journey?.stops.find((x) => x.id === id); if (st) { setTxSel(null); patch({ featureId: st.featureId, journeySeg: null }); setSheet('info') } }
-  const mapProps = { fog, globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist, tx, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
+  const mapProps = { fog, globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.filter(isEarthReferenced), tx, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
   const modeHint = t(MODES.find((m) => m.id === s.mode)!.hint)
   const jumpYear = (() => { const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return s.year < perspective.existsFrom ? cy[0] ?? perspective.existsFrom : cy[cy.length - 1] ?? perspective.existsTo })()
   const share = async () => { try { await navigator.clipboard.writeText(location.href); setToast(t('copied')) } catch { setToast(location.href) } }
@@ -302,7 +303,7 @@ export default function App() {
           {s.mode === 'recon' && (
             <div className="recon-panel" role="region" aria-label={t('modeReconstruction')}>
               {hist.length === 0 ? <p>{t('reconNone')}</p> : hist.map((h) => (
-                <div key={h.id} className="recon-item"><strong>{h.title}</strong> <span className="badge">{h.kind.replace(/_/g, ' ')}</span><p>{h.basis}</p><p className="note warn">{h.caveat}</p></div>
+                <div key={h.id} className="recon-item" data-space={h.coordinateSpace}><strong>{h.title}</strong> <span className="badge">{h.kind.replace(/_/g, ' ')}</span>{h.diagram && <CosmologyDiagram d={h.diagram} title={h.title} />}<p>{h.basis}</p><p className="note warn">{h.caveat}</p></div>
               ))}
               <button className="linkish" onClick={() => setGallery(true)}>{t('gallery')} →</button>
             </div>

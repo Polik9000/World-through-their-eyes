@@ -33,7 +33,7 @@ describe('production dataset', () => {
   it('stores historical geometry separately from modern geometry and labels it', () => {
     const d = prod()
     expect(d.historicalGeometry.length).toBeGreaterThan(0)
-    for (const h of d.historicalGeometry) { expect(h.caveat.length).toBeGreaterThan(20); expect(['schematic_frame', 'size_illustration', 'computed_inference', 'georeferenced_map_extract', 'scholarly_reconstruction']).toContain(h.kind) }
+    for (const h of d.historicalGeometry) { expect(h.caveat.length).toBeGreaterThan(20); expect(['schematic_frame', 'size_illustration', 'computed_inference', 'georeferenced_map_extract', 'scholarly_reconstruction', 'cosmological_diagram']).toContain(h.kind) }
   })
   it('shows meaningful change over time for Latin Europe around 1492', () => {
     const d = prod(); const idx = buildIndex(d)

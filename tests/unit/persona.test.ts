@@ -16,12 +16,12 @@ const idx = buildIndex(syntheticAtlas([
 ]))
 
 describe('persona engine', () => {
-  it('has exactly five evidence categories and sorts claims into them', () => {
-    expect(PERSONA_CATEGORIES).toHaveLength(5)
+  it('has exactly six evidence categories and sorts claims into them', () => {
+    expect(PERSONA_CATEGORIES).toHaveLength(6)
     const r = buildPersona(idx, { perspectiveId: E, year: 10, includeCommunity: false })
     expect(r.available).toBe(true)
     expect(Object.fromEntries(r.categories.map((c) => [c.category, c.items.map((i) => i.featureId)]))).toEqual({
-      direct: ['synthetic-a'], community: [], scholarly: ['synthetic-b'], estimate: ['synthetic-c'], unknown: ['synthetic-d'],
+      individual: [], collective: ['synthetic-a'], access: [], scholarly: ['synthetic-b'], estimate: ['synthetic-c'], unknown: ['synthetic-d'],
     })
   })
   it('reports unsupported combinations as unavailable, with a reason, instead of guessing', () => {
@@ -33,8 +33,8 @@ describe('persona engine', () => {
   it('lets an individual inherit community knowledge only on request, in its own category', () => {
     const off = buildPersona(idx, { perspectiveId: T, year: 40, includeCommunity: false })
     const on = buildPersona(idx, { perspectiveId: T, year: 40, includeCommunity: true })
-    expect(off.categories.find((c) => c.category === 'community')!.items).toHaveLength(0)
-    expect(on.categories.find((c) => c.category === 'community')!.items.length).toBeGreaterThan(0)
+    expect(off.categories.find((c) => c.category === 'access')!.items).toHaveLength(0)
+    expect(on.categories.find((c) => c.category === 'access')!.items.length).toBeGreaterThan(0)
     expect(on.total).toBeGreaterThan(off.total)
   })
   it('reports the home place as unknown (null) when the persona has no evidence for it', () => {
@@ -51,7 +51,35 @@ describe('persona engine', () => {
     const b = buildPersona(idx, { perspectiveId: T, year: 40, includeCommunity: false })
     const cmp = comparePersonas(a, b)
     expect(cmp.shared).toEqual(['synthetic-a']); expect(cmp.onlyA).toEqual(['synthetic-b', 'synthetic-c', 'synthetic-d']); expect(cmp.onlyB).toEqual([])
-    expect(comparePersonas(a, buildPersona(idx, { perspectiveId: E, year: 999, includeCommunity: false })).onlyA).toHaveLength(4)
+  })
+  it('an unavailable persona is NOT comparable: it is never read as an empty knowledge set', () => {
+    const a = buildPersona(idx, { perspectiveId: E, year: 10, includeCommunity: false })
+    const gone = buildPersona(idx, { perspectiveId: E, year: 999, includeCommunity: false })
+    const cmp = comparePersonas(a, gone)
+    expect(cmp.comparable).toBe(false); expect(cmp.reason).toMatch(/B:/)
+    expect(cmp.onlyA).toEqual([]); expect(cmp.shared).toEqual([]) // no "only A knew everything" list
+    expect(comparePersonas(gone, gone).comparable).toBe(false)
+    expect(comparePersonas(a, a).comparable).toBe(true)
+  })
+  it('collective knowledge is never personal knowledge; only an individual\'s own claims are "individual"', () => {
+    const empire = buildPersona(idx, { perspectiveId: E, year: 10, includeCommunity: false })
+    expect(empire.categories.find((c) => c.category === 'individual')!.items).toHaveLength(0)
+    expect(empire.categories.find((c) => c.category === 'collective')!.items.map((i) => i.featureId)).toEqual(['synthetic-a'])
+    const trav = buildPersona(idx, { perspectiveId: T, year: 40, includeCommunity: false })
+    expect(trav.categories.find((c) => c.category === 'individual')!.items.map((i) => i.featureId)).toEqual(['synthetic-a'])
+    expect(trav.categories.find((c) => c.category === 'collective')!.items).toHaveLength(0)
+  })
+  it('community information is access, not personal knowledge, and appears only on request', () => {
+    const on = buildPersona(idx, { perspectiveId: T, year: 40, includeCommunity: true })
+    const acc = on.categories.find((c) => c.category === 'access')!.items.map((i) => i.featureId)
+    expect(acc).not.toContain('synthetic-a') // the traveller's own claim wins; community claim does not override it
+    expect(on.categories.find((c) => c.category === 'individual')!.items.map((i) => i.featureId)).toContain('synthetic-a')
+  })
+  it('carries the weakest verification level, so unreviewed claims are never shown as verified', () => {
+    const r = buildPersona(idx, { perspectiveId: E, year: 10, includeCommunity: false })
+    for (const c of r.categories) for (const i of c.items) expect(i.verification).toBe('unreviewed')
+    const checked = buildIndex(syntheticAtlas([claim({ id: 'v1', perspectiveId: T, featureId: 'synthetic-a', knowledgeType: 'visited', firstDocumentedYear: 30, verification: { level: 'passage_supports' } as never })]))
+    expect(buildPersona(checked, { perspectiveId: T, year: 40, includeCommunity: false }).categories.find((c) => c.category === 'individual')!.items[0].verification).toBe('passage_supports')
   })
 })
 
@@ -61,7 +89,7 @@ describe('persona engine on the real atlas', () => {
   it('shows peasants as mostly scholarly generalisation and estimate, never as direct evidence', () => {
     const r = buildPersona(real, { perspectiveId: 'medieval-peasants', year: 1250, includeCommunity: false })
     expect(r.available).toBe(true)
-    expect(r.categories.find((c) => c.category === 'direct')!.items).toHaveLength(0)
+    expect(r.categories.find((c) => c.category === 'individual')!.items).toHaveLength(0)
     expect(r.categories.find((c) => c.category === 'scholarly')!.items.length).toBeGreaterThan(0)
   })
   it('refuses a medieval peasant in 3000 BCE', () => { expect(buildPersona(real, { perspectiveId: 'medieval-peasants', year: -3000, includeCommunity: false }).available).toBe(false) })

@@ -132,8 +132,8 @@ try {
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // Through Your Eyes persona
   await d.goto(URL + '#pe=medieval-peasants,1250,0,britain'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })
-  check('persona: deep link opens with five evidence categories', (await d.locator('.persona-cat').count()) === 5)
-  check('persona: peasants have no direct evidence and say so', (await d.locator('.persona-cat.cat-direct.empty').count()) === 1)
+  check('persona: deep link opens with six evidence categories', (await d.locator('.persona-cat').count()) === 6)
+  check('persona: peasants have no documented individual knowledge and say so', (await d.locator('.persona-cat.cat-individual.empty').count()) === 1)
   { const a = await axeNow(); check('axe (persona): no serious/critical violations', a.length === 0, a.join(', ')) }
   check('persona: home place is reported', (await d.locator('[data-testid="persona-home"]').innerText()).length > 10)
   await d.goto(URL + '#pe=medieval-peasants,-3000,0,'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]')

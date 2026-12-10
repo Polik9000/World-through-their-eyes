@@ -5,7 +5,7 @@ import { loadRaw, normalise } from '../../scripts/lib/data.mjs'
 import { validateAtlas } from '../../scripts/lib/checks.mjs'
 import type { Claim, Journey } from '../../src/lib/types'
 import { buildIndex, resolveKnowledge } from '../../src/lib/resolve'
-import { claimsAtStop, formatJourneyTime, isConnector, knownStopIds, positionAt, reachedStopIds, segmentLine, segmentState, stepFrom, stepTimes } from '../../src/lib/journey'
+import { stopKnowledge, isRetrospective, splitAtAntimeridian, wrapLon, claimsAtStop, formatJourneyTime, isConnector, knownStopIds, positionAt, reachedStopIds, segmentLine, segmentState, stepFrom, stepTimes } from '../../src/lib/journey'
 
 const prod = () => normalise(loadRaw())
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
@@ -106,5 +106,66 @@ describe('location versus knowledge', () => {
   })
   it('does not count the stop as knowledge of the surrounding country', () => {
     for (const st of j.stops) for (const c of claimsAtStop(j, st.id, C)) expect(['point', 'local']).toContain(c.coverage)
+  })
+})
+
+describe('time-aware stop knowledge', () => {
+  const d = prod(), j = polo(), C = new Map<string, Claim>(d.claims.map((c: Claim) => [c.id, c]))
+  it('never shows a claim dated after the moment as acquired', () => {
+    for (const st of j.stops) for (const t of [j.startYear, 1280, j.endYear]) {
+      const k = stopKnowledge(j, st.id, C, t)
+      for (const c of k.acquired) expect(c.firstDocumentedYear).toBeLessThanOrEqual(Math.floor(t))
+      for (const c of k.later) expect(c.firstDocumentedYear).toBeGreaterThan(Math.floor(t))
+      expect(k.acquired.length + k.later.length).toBe(claimsAtStop(j, st.id, C).length)
+      expect(claimsAtStop(j, st.id, C, t)).toEqual(k.acquired)
+    }
+  })
+  it('a reached stop is not known until one of its claims has started', () => {
+    for (const st of j.stops.filter((x) => x.onRoute)) {
+      const first = Math.min(...st.claimIds.map((id) => C.get(id)!.firstDocumentedYear))
+      const k = knownStopIds(j, C, first - 1); expect(k.has(st.id)).toBe(false)
+    }
+  })
+  it('flags retrospective testimony', () => {
+    expect(isRetrospective({ retrospective: false, evidenceYear: 1300, firstDocumentedYear: 1290 } as Claim)).toBe(true)
+    expect(isRetrospective({ retrospective: false, evidenceYear: 1290, firstDocumentedYear: 1290 } as Claim)).toBe(false)
+  })
+})
+
+describe('antimeridian routes', () => {
+  const cook = (): Journey => prod().journeys.find((x: Journey) => x.id.startsWith('james-cook'))
+  it('wraps longitudes into [-180, 180)', () => { expect(wrapLon(-182)).toBeCloseTo(178); expect(wrapLon(190)).toBeCloseTo(-170); expect(wrapLon(179)).toBe(179) })
+  it('splits an eastward and a westward crossing at ±180 with interpolated latitude, losing no length', () => {
+    const w = splitAtAntimeridian([[-170, 0], [-190, 10]])
+    expect(w).toHaveLength(2); expect(w[0][1]).toEqual([-180, 5]); expect(w[1][0]).toEqual([180, 5]); expect(w[1][1][0]).toBeCloseTo(170)
+    const e = splitAtAntimeridian([[170, 0], [190, 10]])
+    expect(e).toHaveLength(2); expect(e[0][1]).toEqual([180, 5]); expect(e[1][0]).toEqual([-180, 5]); expect(e[1][1][0]).toBeCloseTo(-170)
+    expect(splitAtAntimeridian([[10, 0], [20, 5]])).toEqual([[[10, 0], [20, 5]]])
+  })
+  it('keeps every drawn piece inside the map and the pieces joined on the antimeridian for every journey', () => {
+    for (const jr of prod().journeys as Journey[]) for (const sg of jr.segments) {
+      const parts = splitAtAntimeridian(segmentLine(jr, sg))
+      for (const part of parts) for (const [x] of part) { expect(x).toBeGreaterThanOrEqual(-180); expect(x).toBeLessThanOrEqual(180) }
+      for (let i = 1; i < parts.length; i++) { const a = parts[i - 1].at(-1)!, b = parts[i][0]; expect(Math.abs(a[0])).toBe(180); expect(a[1]).toBeCloseTo(b[1]); expect(a[0]).toBe(-b[0]) }
+    }
+  })
+  it("Cook's Pacific leg takes the short way west and is drawn in two connected pieces", () => {
+    const j = cook(), sg = j.segments.find((x) => x.to === 'poverty-bay-nz')!
+    const line = segmentLine(j, sg); expect(Math.abs(line[1][0] - line[0][0])).toBeLessThan(180)
+    const parts = splitAtAntimeridian(line); expect(parts).toHaveLength(2)
+    expect(parts[0].at(-1)![0]).toBe(-180); expect(parts[1][0][0]).toBe(180)
+  })
+  it('keeps the traveller inside [-180, 180] throughout the crossing and moves it continuously', () => {
+    const j = cook(), sg = j.segments.find((x) => x.to === 'poverty-bay-nz')!
+    let prev: number | null = null
+    for (let i = 0; i <= 40; i++) {
+      const p = positionAt(j, sg.departYear + (sg.arriveYear - sg.departYear) * (i / 40) * 0.999)
+      expect(p.coordinates[0]).toBeGreaterThanOrEqual(-180); expect(p.coordinates[0]).toBeLessThanOrEqual(180)
+      if (prev != null) { const d = Math.abs(p.coordinates[0] - prev); expect(Math.min(d, 360 - d)).toBeLessThan(15) }
+      prev = p.coordinates[0]
+    }
+  })
+  it('does not present a connector as a documented route', () => {
+    for (const jr of prod().journeys as Journey[]) for (const sg of jr.segments) if (!sg.geometry) expect(isConnector(sg)).toBe(true)
   })
 })

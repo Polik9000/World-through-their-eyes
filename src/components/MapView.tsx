@@ -5,7 +5,7 @@ import type { Loaded } from '../lib/data'
 import type { FeatureStyle, Theme } from '../lib/palette'
 import { PALETTE } from '../lib/palette'
 import type { EarthHistoricalGeometry, Journey, Transmission } from '../lib/types'
-import { positionAt, segmentLine, segmentState } from '../lib/journey'
+import { positionAt, segmentLine, segmentState, splitAtAntimeridian } from '../lib/journey'
 import { routeProgress, slicePath } from '../lib/transmission'
 
 export interface MapViewState { center: [number, number]; zoom: number }
@@ -283,7 +283,7 @@ export default function MapView(p: Props) {
       stopMarkers.current.forEach((m) => m.remove()); stopMarkers.current.clear(); travellerMarker.current?.remove(); travellerMarker.current = null
       return
     }
-    src.setData({ type: 'FeatureCollection', features: J.showRoute ? J.j.segments.map((sg) => ({ type: 'Feature' as const, properties: { id: sg.id, certainty: sg.routeCertainty, state: segmentState(sg, J.t), sel: sg.id === J.selectedSeg }, geometry: { type: 'LineString' as const, coordinates: segmentLine(J.j, sg) } })) : [] })
+    src.setData({ type: 'FeatureCollection', features: J.showRoute ? J.j.segments.map((sg) => ({ type: 'Feature' as const, properties: { id: sg.id, certainty: sg.routeCertainty, state: segmentState(sg, J.t), sel: sg.id === J.selectedSeg }, geometry: { type: 'MultiLineString' as const, coordinates: splitAtAntimeridian(segmentLine(J.j, sg)) } })) : [] })
     const want = new Set(J.showRoute ? J.j.stops.map((st) => st.id) : []) // 'Known world only' shows no positions at all
     for (const [id, m] of stopMarkers.current) if (!want.has(id)) { m.remove(); stopMarkers.current.delete(id) }
     for (const st of J.j.stops) {

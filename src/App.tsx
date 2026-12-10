@@ -80,12 +80,15 @@ export default function App() {
   useEffect(() => {
     if (s.mode !== 'journey' || !journeys || !data) return
     const cur = journeys.find((j) => j.id === s.journeyId)
-    if (cur && s.journeyT != null && s.perspectiveId === cur.perspectiveId) return
+    // A malformed link never leaves the journey in a broken state: unknown segment ids are dropped and the time is clamped into the journey.
+    const segOk = !s.journeySeg || !!cur?.segments.some((x) => x.id === s.journeySeg)
+    const inRange = !!cur && s.journeyT != null && s.journeyT >= cur.startYear && s.journeyT <= cur.endYear
+    if (cur && inRange && segOk && s.perspectiveId === cur.perspectiveId) return
     const j = cur ?? journeys.find((x) => x.perspectiveId === s.perspectiveId) ?? journeys[0]
     if (!j) return
     const t = Math.min(j.endYear, Math.max(j.startYear, s.journeyT ?? j.startYear))
-    setS((o) => ({ ...o, journeyId: j.id, journeyT: t, perspectiveId: j.perspectiveId, year: Math.floor(t) }))
-  }, [s.mode, journeys, data, s.journeyId, s.journeyT, s.perspectiveId])
+    setS((o) => ({ ...o, journeyId: j.id, journeyT: t, perspectiveId: j.perspectiveId, year: Math.floor(t), journeySeg: j.segments.some((x) => x.id === o.journeySeg) ? o.journeySeg : null }))
+  }, [s.mode, journeys, data, s.journeyId, s.journeyT, s.perspectiveId, s.journeySeg])
   const opts = useMemo(() => ({ includeCommunity: s.includeCommunity, includePossible: s.includePossible }), [s.includeCommunity, s.includePossible])
   const yearB = s.linkDates ? s.year : s.yearB
   const resA = useMemo(() => (index ? resolveKnowledge(index, s.perspectiveId, s.year, opts) : null), [index, s.perspectiveId, s.year, opts])

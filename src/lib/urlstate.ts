@@ -1,4 +1,4 @@
-import { isValidYear } from './years'
+import { isValidYear, MIN_YEAR, MAX_YEAR } from './years'
 
 export type Mode = 'known' | 'recon' | 'actual' | 'transmission' | 'compare' | 'journey'
 export type JourneyView = 'both' | 'location' | 'knowledge'
@@ -48,7 +48,7 @@ export function decodeState(hash: string): Partial<AppState> {
   if (p.get('lk')) out.linkDates = p.get('lk') === '1'
   if (p.get('lay') === 'overlay' || p.get('lay') === 'side') out.layout = p.get('lay') as 'side' | 'overlay'
   if (p.get('j')) out.journeyId = p.get('j')!
-  const jt = parseFloat(p.get('jt') ?? ''); if (Number.isFinite(jt)) out.journeyT = jt
+  const jt = parseFloat(p.get('jt') ?? ''); if (Number.isFinite(jt) && jt >= MIN_YEAR && jt <= MAX_YEAR) out.journeyT = jt
   const jv = p.get('jv') as JourneyView; if (JVIEWS.includes(jv)) out.journeyView = jv
   if (p.get('js')) out.journeySeg = p.get('js')
   if (p.get('wm')) out.worldMapId = p.get('wm'); if (p.get('wa')) out.worldMapAnn = p.get('wa')

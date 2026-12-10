@@ -262,3 +262,18 @@ table.cov th[scope=row] { text-align: left; position: sticky; left: 0; backgroun
 .sc-unsupported { padding-left: 18px; } .sc-unsupported details { margin: 4px 0; }
 .sc-controls { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; align-items: start; } @media (max-width: 899px) { .sc-controls { grid-template-columns: 1fr; } }
 .sc-controls .sc-fieldset { margin: 4px 0; } .sc-controls small.note { display: block; margin-left: 22px; }
+
+/* ---- Knowledge chains ---- */
+.kc-flow{list-style:none;margin:.6rem 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.kc-node button{display:flex;flex-direction:column;gap:.15rem;align-items:flex-start;text-align:left;max-width:15rem;border-left:4px solid var(--kc,#888);padding:.4rem .6rem}
+.kc-node.on button{outline:2px solid var(--accent,#c8923a)}
+.kc-n{font-weight:700}.kc-lab{font-size:.85em}.kc-badge{font-size:.75em;text-transform:uppercase;letter-spacing:.03em}
+.kc-documented{--kc:#4c9f70}.kc-plausible_access{--kc:#c8a13a}.kc-inferred{--kc:#d27b3a}.kc-speculative{--kc:#a35bb0}.kc-insufficient_evidence{--kc:#8a8f98}
+.kc-insufficient_evidence .kc-node button,.kc-node.kc-insufficient_evidence button{border-left-style:dashed}
+.kc-stage{border:1px solid var(--line,#444);border-left:6px solid var(--kc,#888);border-radius:6px;padding:.8rem 1rem;margin:.6rem 0}
+.kc-stage.kc-insufficient_evidence{border-left-style:dashed}
+span.kc-badge.kc-documented,span.kc-badge.kc-plausible_access,span.kc-badge.kc-inferred,span.kc-badge.kc-speculative,span.kc-badge.kc-insufficient_evidence{border:1px solid var(--kc);border-radius:3px;padding:0 .35rem}
+.kc-dl{display:grid;grid-template-columns:max-content 1fr;gap:.2rem .8rem}.kc-dl dt{font-weight:600}.kc-dl dd{margin:0}
+.kc-nav{display:flex;gap:.5rem}
+.linklike{background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit;padding:0}
+@media (max-width:600px){.kc-dl{grid-template-columns:1fr}.kc-node button{max-width:100%}}

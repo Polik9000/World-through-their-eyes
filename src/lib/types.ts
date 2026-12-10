@@ -85,6 +85,7 @@ export interface Story { id: string; title: string; summary: string; steps: Stor
 export interface StoryIndexEntry { id: string; title: string; summary: string; steps: number }
 export interface ScenarioIndexEntry { id: string; title: string; role: string; regionFeatureId: string; validFrom: number; validTo: number; items: number }
 export interface Atlas {
+  chainIndex?: { id: string; title: string; stages: number; subjectFeatureIds: string[] }[]
   scenarioIndex?: ScenarioIndexEntry[]
   storyIndex?: StoryIndexEntry[]
   worldMapIndex?: WorldMapIndexEntry[]
@@ -117,3 +118,14 @@ export interface UnsupportedRole { id: string; label: string; region: string; pe
 export interface ScenarioSide { templateId?: string; perspectiveId?: string; year: number }
 export interface SuggestedComparison { id: string; a: ScenarioSide; b: ScenarioSide; title: string; why: string }
 export interface ScenarioFile { schemaVersion: 1; status?: string; note?: string; templates: ScenarioTemplate[]; unsupportedRoles: UnsupportedRole[]; suggestedComparisons: SuggestedComparison[] }
+
+// ---- Knowledge chains (Phase 5) ----
+export type ChainCertainty = 'documented' | 'plausible_access' | 'inferred' | 'speculative' | 'insufficient_evidence'
+export interface ChainParty { name: string; kind: 'person' | 'group' | 'community' | 'tradition' | 'text' | 'artifact' | 'place' | 'unknown'; featureId?: string | null }
+export interface ChainStage {
+  id: string; from: ChainParty; to: ChainParty; medium: 'oral' | 'text' | 'chart' | 'observation_and_reports' | 'unknown'
+  yearFrom?: number | null; yearTo?: number | null; placeName?: string | null; featureId?: string | null
+  carries: string; certainty: ChainCertainty; evidence: { sourceId: string; locator: string }[]; claimIds?: string[]; limits: string
+}
+export interface KnowledgeChain { id: string; title: string; summary: string; subjectFeatureIds: string[]; perspectiveIds?: string[]; stages: ChainStage[] }
+export interface KnowledgeChainFile { schemaVersion: 1; note?: string; certaintyClasses: Record<string, string>; chains: KnowledgeChain[] }

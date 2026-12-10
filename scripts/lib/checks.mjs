@@ -390,5 +390,31 @@ export function validateAtlas(data) {
       if (!side.templateId && !side.perspectiveId) err(`suggested comparison "${c.id}": a side needs a template or a perspective`)
     }
   }
+  // 14. Knowledge chains: each stage has its own certainty and its own evidence.
+  const KC = data.knowledgeChains
+  if (KC) {
+    if (!validators.knowledge_chain(KC)) for (const e of validators.knowledge_chain.errors) err(`knowledge chains: ${e.instancePath || '(root)'} ${e.message}`)
+    const seenChain = new Set()
+    for (const ch of KC.chains || []) {
+      const w = `chain "${ch.id}"`
+      if (seenChain.has(ch.id)) err(`${w}: duplicate id`); seenChain.add(ch.id)
+      for (const f of ch.subjectFeatureIds || []) if (!F.has(f)) err(`${w}: unknown subject feature "${f}"`)
+      for (const p of ch.perspectiveIds || []) if (!P.has(p)) err(`${w}: unknown perspective "${p}"`)
+      const sid = new Set()
+      for (const st of ch.stages || []) {
+        const sw = `${w}, stage "${st.id}"`
+        if (sid.has(st.id)) err(`${sw}: duplicate stage id`); sid.add(st.id)
+        if (!(st.certainty in (KC.certaintyClasses || {}))) err(`${sw}: certainty "${st.certainty}" is not a declared class`)
+        if (st.featureId != null && !F.has(st.featureId)) err(`${sw}: unknown feature "${st.featureId}"`)
+        for (const party of [st.from, st.to]) if (party.featureId != null && !F.has(party.featureId)) err(`${sw}: unknown party feature "${party.featureId}"`)
+        for (const e of st.evidence || []) { if (!S.has(e.sourceId)) err(`${sw}: unknown source "${e.sourceId}"`); if (!e.locator || e.locator.length < 4) err(`${sw}: evidence needs a locator`) }
+        for (const cid of st.claimIds || []) if (!C.has(cid)) err(`${sw}: unknown claim "${cid}"`)
+        if (['documented', 'plausible_access', 'inferred'].includes(st.certainty) && !(st.evidence || []).length) err(`${sw}: a ${st.certainty} stage must cite a source`)
+        if (st.certainty === 'insufficient_evidence' && ((st.evidence || []).length || (st.claimIds || []).length)) err(`${sw}: an insufficient-evidence stage must not cite evidence`)
+        if (st.yearFrom != null && st.yearTo != null && st.yearFrom > st.yearTo) err(`${sw}: yearFrom is after yearTo`)
+      }
+      if (!(ch.stages || []).some((st) => st.certainty === 'documented')) err(`${w}: a chain needs at least one documented stage`)
+    }
+  }
   return { errors, warnings }
 }

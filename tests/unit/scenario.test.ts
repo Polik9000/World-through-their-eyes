@@ -83,21 +83,25 @@ describe('scenario resolution', () => {
     expect(r.features.find((f) => f.featureId === 'hangzhou')!.categories).toEqual(['named_individual'])
     expect(r.items.some((i) => i.id === 'ffb-gap-travel')).toBe(true)
   })
-  it('changing the information network changes the output only where an item requires it', () => {
-    const on = run('florentine-factor-bardi', 1340), off = run('florentine-factor-bardi', 1340, { networks: ['company-correspondence'] })
-    expect(on.available && off.available).toBe(true)
-    const lost = ids(on).filter((i) => !ids(off).includes(i))
-    expect(lost.length).toBeGreaterThan(5)
-    for (const id of lost) expect(file.templates.find((t) => t.id === 'florentine-factor-bardi')!.items.find((i) => i.id === id)!.requires?.networks).toContain('route-merchants')
-    expect(ids(off).every((i) => ids(on).includes(i))).toBe(true) // nothing appears from switching a network off
-    expect(off.withheld.map((w) => w.itemId).sort()).toEqual(lost.sort()); for (const w of off.withheld) expect(w.why).toMatch(/Requires the information network/)
-    expect(off.features.find((f) => f.featureId === 'hangzhou')).toBeUndefined()
+  it('changing the information network removes only conditional access, never documented facts about the individual', () => {
+    const on = run('florentine-factor-bardi', 1340), off = run('florentine-factor-bardi', 1340, { networks: ['company-correspondence'] }), none = run('florentine-factor-bardi', 1340, { networks: [] })
+    expect(on.available && off.available && none.available).toBe(true)
+    const tpl = file.templates.find((t) => t.id === 'florentine-factor-bardi')!
+    for (const r of [off, none]) {
+      const lost = ids(on).filter((i) => !ids(r).includes(i))
+      for (const id of lost) { const it = tpl.items.find((i) => i.id === id)!; expect(['information_access', 'uncertain_assumption']).toContain(it.category) }
+      expect(ids(r).every((i) => ids(on).includes(i))).toBe(true)
+      for (const w of r.withheld.filter((w) => w.itemId.startsWith('ffb-'))) expect(w.why).toMatch(/Requires the information network/)
+    }
+    expect(ids(none)).not.toContain('ffb-assume-peers')
+    for (const id of ['ffb-hangzhou', 'ffb-khanbaliq', 'ffb-safe', 'ffb-tana']) expect(ids(none)).toContain(id)
+    expect(none.features.find((f) => f.featureId === 'hangzhou')!.categories).toEqual(['named_individual'])
   })
   it('the same inputs with a different year change claim-sourced items by their own dates', () => {
     const early = run('song-trade-inspector', 1210), late = run('song-trade-inspector', 1250)
     expect(early.items.some((i) => i.origin === 'claim')).toBe(false)
     expect(late.items.some((i) => i.origin === 'claim')).toBe(true)
-    expect(early.withheld.some((w) => w.itemId.startsWith('claim:') && /1242/.test(w.why))).toBe(true)
+    expect(early.withheld.some((w) => w.itemId.startsWith('claim:') && /1225/.test(w.why))).toBe(true)
     const pochteca = run('mexica-pochteca', 1450), later = run('mexica-pochteca', 1490)
     expect(ids(pochteca).filter((i) => i.startsWith('claim:')).length).toBeLessThan(ids(later).filter((i) => i.startsWith('claim:')).length)
   })
@@ -122,10 +126,11 @@ describe('scenario resolution', () => {
     expect(hyp.features.find((f) => f.featureId === 'muziris')!.categories).toContain('comparable_individuals')
     expect(hyp.verification).toBe(base.verification)
   })
-  it('a hypothetical journey to a place with no documented item is labelled as such', () => {
+  it('a hypothetical journey to a place that has documented items keeps them separate and labelled', () => {
     const r = run('florentine-factor-bardi', 1340, { hypotheticalTravel: ['khanbaliq'], networks: ['company-correspondence'] })
-    const h = r.items.find((i) => i.id === 'user:khanbaliq')!; expect(h.statement).toMatch(/no documented item for this place/)
-    expect(r.features.find((f) => f.featureId === 'khanbaliq')!.evidence).toBe('hypothetical')
+    const h = r.items.find((i) => i.id === 'user:khanbaliq')!; expect(h.statement).toMatch(/documented items for this place stay in their own categories/)
+    expect(r.features.find((f) => f.featureId === 'khanbaliq')!.hypothetical).toBe(true)
+    expect(r.items.some((i) => i.id === 'ffb-khanbaliq' && i.category === 'named_individual')).toBe(true)
   })
   it('unspecified assumptions are surfaced, with their ids', () => {
     const r = run('florentine-factor-bardi', 1340); expect(r.assumptions.map((a) => a.id)).toEqual(['A-ffb-1'])
@@ -189,5 +194,38 @@ describe('scenario deep links', () => {
   it('rejects malformed links without throwing', () => {
     for (const v of [null, '', 'garbage', 't~x', 't~x~abc', 'z~x~100', 't~~100', 'p~~5', 't~x~0']) expect(decodeScenarioSide(v)).toBeNull()
     expect((decodeScenarioSide('t~x~100~weird') as { literacy: string }).literacy).toBe('unspecified')
+  })
+
+  it('Pliny reader sees the Sri Lanka passage with literacy alone; the author\'s own sources are recorded, not required', () => {
+    const r = run('roman-reader-pliny', 80, { networks: [] })
+    const it = r.items.find((x) => x.id === 'rrp-sri-lanka')!; expect(it.category).toBe('information_access'); expect(it.acquiredVia).toMatch(/Plocamus/)
+    const t = file.templates.find((x) => x.id === 'roman-reader-pliny')!
+    expect(t.inputs.networks.length).toBe(0)
+  })
+  it('no template carries unsupported access conditions on documented facts', () => {
+    for (const t of file.templates) for (const i of t.items) if (['named_individual', 'comparable_individuals', 'scholarly_generalization'].includes(i.category)) expect(i.requires).toBeUndefined()
+  })
+  it('nothing is drawn from the text before its evidence date', () => {
+    const early = run('red-sea-merchant-mariner', 40, {}), at = run('red-sea-merchant-mariner', 70)
+    expect(early.items.filter((i) => i.category === 'named_individual' || i.category === 'information_access').length).toBe(0)
+    expect(at.items.length).toBeGreaterThan(0)
+    const flo = run('florentine-factor-bardi', 1336), flo40 = run('florentine-factor-bardi', 1340)
+    expect(ids(flo)).not.toContain('ffb-hangzhou'); expect(ids(flo40)).toContain('ffb-hangzhou')
+    expect(ids(flo)).toContain('ffb-ayas')
+  })
+  it('hypothetical travel is rejected before the evidence for it exists', () => {
+    const r = run('red-sea-merchant-mariner', 50, { hypotheticalTravel: ['muziris'] })
+    expect(r.items.some((i) => i.category === 'user_hypothetical')).toBe(false)
+  })
+  it('Zhao Rugua is dated by the 1225 preface and the 1170-1231 life, not by 1242', () => {
+    const zs = atlas.claims.filter((c) => c.perspectiveId === 'zhao-rugua')
+    expect(zs.length).toBe(40)
+    for (const c of zs) { expect(c.firstDocumentedYear).toBe(1225); expect(c.evidenceYear).toBe(1225) }
+    const p = atlas.perspectives.find((x) => x.id === 'zhao-rugua')!; expect([p.existsFrom, p.existsTo]).toEqual([1170, 1231])
+    const src = atlas.sources.find((x) => x.id === 'zhufan-zhi')!; expect([src.dateFrom, src.dateTo]).toEqual([1225, 1225])
+    const t = file.templates.find((x) => x.id === 'song-trade-inspector')!
+    expect(t.evidenceFrom).toBe(1225)
+    expect(run('song-trade-inspector', 1224).items.some((i) => i.origin === 'claim')).toBe(false)
+    expect(run('song-trade-inspector', 1225).items.some((i) => i.origin === 'claim')).toBe(true)
   })
 })

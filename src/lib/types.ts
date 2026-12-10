@@ -102,13 +102,13 @@ export type Literacy = 'literate' | 'not_literate' | 'unspecified'
 export interface ScenarioItemVerification { level: VerificationLevel; checkedBy?: 'ai_assistant' | 'human_researcher' | 'qualified_expert'; checkedOn?: string; edition?: string; passageNote?: string }
 export interface ScenarioItem {
   id: string; category: ScenarioCategory; basis: ScenarioBasis; featureId: string | null; statement: string; citations: Citation[]; claimIds?: string[]; assumptionId?: string
-  validFrom?: number; validTo?: number; requires?: { literacy?: Literacy[]; networks?: string[] }; verification: ScenarioItemVerification; note?: string
+  validFrom?: number; validTo?: number; requires?: { literacy?: Literacy[]; networks?: string[] }; verification: ScenarioItemVerification; note?: string; acquiredVia?: string
 }
 export interface ScenarioNetwork { id: string; label: string; default: boolean; evidence: Citation[]; note: string }
 export interface ScenarioTemplate {
   id: string; title: string; summary: string; role: { id: string; label: string }; region: { featureId: string; label: string }
-  validFrom: number; validTo: number; dateNote: string; culture: string; setting: string; occupation: string
-  inputs: { literacy: { supported: Literacy[]; unsupported: Record<string, string> }; networks: ScenarioNetwork[]; hypotheticalTravel: { featureId: string; evidence: Citation[]; note: string }[] }
+  validFrom: number; validTo: number; evidenceFrom: number; defaultYear?: number; dateNote: string; culture: string; setting: string; occupation: string
+  inputs: { literacy: { supported: Literacy[]; unsupported: Record<string, string> }; networks: ScenarioNetwork[]; hypotheticalTravel: { featureId: string; evidence: Citation[]; note: string; validFrom?: number }[] }
   institutions: { id: string; label: string; note: string; citations: Citation[] }[]
   mobilityEvidence: { text: string; citations: Citation[] }[]; educationEvidence: { text: string; citations: Citation[] }[]
   claimSources?: { perspectiveId: string; category: 'named_individual' | 'comparable_individuals' | 'scholarly_generalization' | 'information_access'; basis: string; note: string }[]

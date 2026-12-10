@@ -17,7 +17,7 @@
    },
    "validFrom": 40,
    "validTo": 100,
-   "dateNote": "The Periplus is dated to the 1st century CE; the atlas source record gives 40-70 CE (Casson, not yet read here). The window is deliberately wider, so a result for 90 CE rests on a text of uncertain date; no year-by-year change is modelled.",
+   "dateNote": "The Periplus is dated to the 1st century CE; the atlas source record gives 40-70 CE (Casson, not yet read here). The window is deliberately wider, so a result for 90 CE rests on a text of uncertain date; no year-by-year change is modelled. Items derived from the text start in 70 CE, the latest year of the 40-70 range in the atlas source record, so that no year earlier than the latest plausible date receives content from the text.",
    "culture": "Greek-speaking merchant community of Roman Egypt",
    "setting": "maritime-urban",
    "occupation": "merchant-mariner",
@@ -31,33 +31,7 @@
       "not_literate": "The only direct evidence is a handbook written by a member of the role. Nothing read here says what a non-literate crew member of the same ships knew, so the template does not guess."
      }
     },
-    "networks": [
-     {
-      "id": "red-sea-port-merchants",
-      "label": "Merchants and shipmasters of the Red Sea ports",
-      "default": true,
-      "evidence": [
-       {
-        "sourceId": "periplus",
-        "locator": "sections 21 and 16",
-        "quote": "Muza: full of Arabian shipmasters and common sailors"
-       }
-      ],
-      "note": "Periplus 21 describes Muza full of Arab shipmasters and sailors; 16 says Muza merchants farmed Rhapta and employed captains who knew the coast and its language."
-     },
-     {
-      "id": "indian-port-markets",
-      "label": "Merchants and brokers at the Indian west-coast ports",
-      "default": true,
-      "evidence": [
-       {
-        "sourceId": "periplus",
-        "locator": "sections 47-48 and 64"
-       }
-      ],
-      "note": "Periplus 48 and 64 describe goods brought down to Barygaza from inland India and from Thina; the author reports them, so someone at these markets told the author, or the author saw the goods."
-     }
-    ],
+    "networks": [],
     "hypotheticalTravel": [
      {
       "featureId": "adulis",
@@ -315,11 +289,6 @@
      "category": "comparable_individuals",
      "basis": "reported_by_others",
      "featureId": "india",
-     "requires": {
-      "networks": [
-       "indian-port-markets"
-      ]
-     },
      "statement": "From Barygaza the author describes the peoples inland as far as Bactria and the Greek-inscribed coins; the author says goods such as spikenard and cottons are brought down to the port from inland cities. The text reports what comes to the market, not a journey inland.",
      "citations": [
       {
@@ -333,7 +302,8 @@
       "checkedOn": "2026-12-10",
       "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
       "passageNote": "Sections 47-48 read."
-     }
+     },
+     "acquiredVia": "Reported, not witnessed: the text lists what reaches the market from inland cities and does not describe a journey inland."
     },
     {
      "id": "rsm-muziris",
@@ -420,11 +390,6 @@
      "category": "comparable_individuals",
      "basis": "reported_by_others",
      "featureId": "thina",
-     "requires": {
-      "networks": [
-       "indian-port-markets"
-      ]
-     },
      "statement": "Thina is a very great inland city under the Lesser Bear, from which silk comes overland through Bactria to Barygaza and by the Ganges to Limurike. Few merchants come from it. It is said to join the far end of the Pontos and the Caspian. The author reports this and does not claim to have seen it.",
      "citations": [
       {
@@ -438,7 +403,8 @@
       "checkedOn": "2026-12-10",
       "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
       "passageNote": "Sections 63-64 read; the wording marks it as report."
-     }
+     },
+     "acquiredVia": "Second-hand: the author says entry to Thina is not easy and that few merchants come from it, and then only rarely."
     },
     {
      "id": "rsm-limit",
@@ -531,7 +497,9 @@
      "condition": "Travel east of the Indian west coast",
      "reason": "The handbook does not claim first-hand voyages to the Ganges, Chryse or Thina."
     }
-   ]
+   ],
+   "evidenceFrom": 70,
+   "defaultYear": 70
   },
   {
    "id": "roman-reader-pliny",
@@ -561,20 +529,7 @@
       "unspecified": "This template needs the reader to be literate: access is through the book."
      }
     },
-    "networks": [
-     {
-      "id": "imperial-administration-contacts",
-      "label": "Contacts with officials, tax-farmers and embassies",
-      "default": true,
-      "evidence": [
-       {
-        "sourceId": "pliny-nh",
-        "locator": "6.84-91 [Perseus: Book 6, ch. 24]"
-       }
-      ],
-      "note": "Pliny's account of Taprobane rests on a tax-farmer's freedman and on envoys received at Rome under Claudius."
-     }
-    ],
+    "networks": [],
     "hypotheticalTravel": []
    },
    "institutions": [],
@@ -759,9 +714,6 @@
      "requires": {
       "literacy": [
        "literate"
-      ],
-      "networks": [
-       "imperial-administration-contacts"
       ]
      },
      "verification": {
@@ -770,7 +722,8 @@
       "checkedOn": "2026-12-10",
       "edition": "Bostock & Riley (tr.) 1855, Natural History, via Perseus",
       "passageNote": "Chapter 24 read; the Sri Lanka claim in the atlas was already checked."
-     }
+     },
+     "acquiredVia": "Pliny names a freedman of Annius Plocamus and the envoys of the king of Taprobane to Claudius as the source of this account (6.84-91). That is how Pliny obtained it; a reader needs only the book."
     },
     {
      "id": "rrp-china",
@@ -810,6 +763,11 @@
      "citations": [],
      "verification": {
       "level": "unreviewed"
+     },
+     "requires": {
+      "literacy": [
+       "literate"
+      ]
      }
     },
     {
@@ -851,7 +809,8 @@
      "condition": "A reader before 77 CE",
      "reason": "Pliny's text is the evidence; the earlier Latin literature is not modelled here."
     }
-   ]
+   ],
+   "evidenceFrom": 77
   },
   {
    "id": "florentine-factor-bardi",
@@ -867,7 +826,7 @@
    },
    "validFrom": 1335,
    "validTo": 1343,
-   "dateNote": "Yule dates the handbook to about 1340: after Pegolotti's last Cyprus service and before the death of Robert of Naples in 1343. His Ayas privileges are dated 1335.",
+   "dateNote": "Yule dates the handbook to about 1340: after Pegolotti's last Cyprus service and before the death of Robert of Naples in 1343. His Ayas privileges are dated 1335. Items about the career (Antwerp from 1315, Cyprus 1324-1327, the Ayas grant of 1335) are dated to the events and start with the window; items about the Cathay road start in 1340, the date of the book that records them.",
    "culture": "Florentine merchant-banking community",
    "setting": "urban-commercial",
    "occupation": "company-factor",
@@ -1055,7 +1014,8 @@
       "checkedOn": "2026-12-10",
       "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
       "passageNote": "Introduction read."
-     }
+     },
+     "validFrom": 1335
     },
     {
      "id": "ffb-cyprus",
@@ -1075,7 +1035,8 @@
       "checkedOn": "2026-12-10",
       "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
       "passageNote": "Introduction read."
-     }
+     },
+     "validFrom": 1335
     },
     {
      "id": "ffb-ayas",
@@ -1095,18 +1056,14 @@
       "checkedOn": "2026-12-10",
       "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
       "passageNote": "Introduction read."
-     }
+     },
+     "validFrom": 1335
     },
     {
      "id": "ffb-tana",
      "category": "named_individual",
      "basis": "reported_by_others",
      "featureId": "tana-azov",
-     "requires": {
-      "networks": [
-       "route-merchants"
-      ]
-     },
      "statement": "The chapter on the road to Cathay begins at Tana: take a dragoman, let your beard grow, bring twenty-five days of provisions to Astrakhan. The advice is written as a guide; the passage does not say he had been to Tana.",
      "citations": [
       {
@@ -1127,11 +1084,6 @@
      "category": "named_individual",
      "basis": "reported_by_others",
      "featureId": "urgench",
-     "requires": {
-      "networks": [
-       "route-merchants"
-      ]
-     },
      "statement": "The route runs Tana, Astrakhan, Sarai, Sarachik, Urgench (a ready sale for goods) and Otrar, in camel-wagon stages of twenty to forty days. Each stage is a distance in days, not a measured length.",
      "citations": [
       {
@@ -1152,11 +1104,6 @@
      "category": "named_individual",
      "basis": "reported_by_others",
      "featureId": "otrar",
-     "requires": {
-      "networks": [
-       "route-merchants"
-      ]
-     },
      "statement": "From Otrar he gives forty-five days to Almaliq with pack-asses, \"every day you find Moccols\" (Mongols).",
      "citations": [
       {
@@ -1177,11 +1124,6 @@
      "category": "named_individual",
      "basis": "reported_by_others",
      "featureId": "almaliq",
-     "requires": {
-      "networks": [
-       "route-merchants"
-      ]
-     },
      "statement": "Almaliq is 45 days from Otrar and 70 days from Ganzhou (Camexu) by ass.",
      "citations": [
       {
@@ -1202,11 +1144,6 @@
      "category": "named_individual",
      "basis": "reported_by_others",
      "featureId": "ganzhou",
-     "requires": {
-      "networks": [
-       "route-merchants"
-      ]
-     },
      "statement": "Camexu is 70 days beyond Armalec; from there a river, left blank in the manuscript, is 45 days by horse. Yule's identification with Ganzhou rests on how Persian and Arab writers named the city.",
      "citations": [
       {
@@ -1227,11 +1164,6 @@
      "category": "named_individual",
      "basis": "reported_by_others",
      "featureId": "hangzhou",
-     "requires": {
-      "networks": [
-       "route-merchants"
-      ]
-     },
      "statement": "Merchants sell their silver ingots at Cassai for paper money (balishi), four pieces to a sommo of silver. Yule identifies Cassai with Quinsai, Hangzhou, and notes that Pegolotti ignores the paper's depreciation.",
      "citations": [
       {
@@ -1252,11 +1184,6 @@
      "category": "named_individual",
      "basis": "reported_by_others",
      "featureId": "khanbaliq",
-     "requires": {
-      "networks": [
-       "route-merchants"
-      ]
-     },
      "statement": "Gamalec (Cambalec) is the capital of Cathay, thirty days from Cassai.",
      "citations": [
       {
@@ -1277,11 +1204,6 @@
      "category": "named_individual",
      "basis": "reported_by_others",
      "featureId": null,
-     "requires": {
-      "networks": [
-       "route-merchants"
-      ]
-     },
      "statement": "He says the road is perfectly safe by day or night \"according to what the merchants say who have used it\", but warns that a merchant who dies on the road forfeits goods to the local lord unless a brother or comrade is present, and that the road is unsafe between the death of a ruler and the proclamation of the next.",
      "citations": [
       {
@@ -1295,7 +1217,8 @@
       "checkedOn": "2026-12-10",
       "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
       "passageNote": "Chapter 1 read in full."
-     }
+     },
+     "acquiredVia": "The book gives the merchants who have used the road as its authority for this statement."
     },
     {
      "id": "ffb-gen-travelled",
@@ -1327,6 +1250,12 @@
      "citations": [],
      "verification": {
       "level": "unreviewed"
+     },
+     "requires": {
+      "networks": [
+       "route-merchants",
+       "company-correspondence"
+      ]
      }
     },
     {
@@ -1368,7 +1297,9 @@
      "condition": "First-hand travel to Cathay",
      "reason": "Yule concludes Pegolotti never went to China, and no other Florentine factor is documented in the source read. A user may enter hypothetical travel, which stays labelled as hypothesis."
     }
-   ]
+   ],
+   "evidenceFrom": 1340,
+   "defaultYear": 1340
   },
   {
    "id": "song-trade-inspector",
@@ -1377,14 +1308,14 @@
     "id": "trade-inspector",
     "label": "Imperial official supervising foreign trade at a port"
    },
-   "summary": "An educated official posted at a major port, as Zhao Rugua was. His book was compiled from reports of foreign sailors and traders and from earlier Chinese writing, not from his own voyages.",
+   "summary": "An educated official posted at a major port, as Zhao Rugua was. The book Zhao completed in 1225 was compiled from questioning foreign merchants and from earlier Chinese writing, not from Zhao's own voyages.",
    "region": {
     "featureId": "quanzhou",
     "label": "Quanzhou, Fujian"
    },
    "validFrom": 1200,
    "validTo": 1260,
-   "dateNote": "The atlas dates Zhao Rugua's notes to 1242 (Hirth and Rockhill argue for c. 1242-1258). The window matches the perspective.",
+   "dateNote": "Zhao Rugua lived 1170-1231; the Zhufan zhi's own preface is dated 4 Oct 1225, when Zhao was Supervisor of Maritime Trade in Fujian (appointed Sept 1224; in post to 1227). Hirth and Rockhill's 1911 inference of 1242-1258 is superseded (docs/audits/ZHAO_RUGUA_DATING.md). The window 1200-1260 is a modelling window for the role; items drawn from the book start in 1225. 1225 is the completion date, not the date each fact was learned.",
    "culture": "Song imperial bureaucracy",
    "setting": "port-urban",
    "occupation": "trade-inspector",
@@ -1405,11 +1336,15 @@
       "default": true,
       "evidence": [
        {
+        "sourceId": "kolnin-2018",
+        "locator": "pp. 53-55 (Zhao's preface: they questioned foreign merchants)"
+       },
+       {
         "sourceId": "zhufan-zhi",
         "locator": "Hirth introduction p. 36"
        }
       ],
-      "note": "Hirth: the Inspector had \"peculiar facilities for obtaining information\" from foreign sailors and traders."
+      "note": "Conditional access for a hypothetical official at a port: the preface of the one documented holder says they questioned foreign merchants. It does not remove that documented fact about Zhao when switched off."
      },
      {
       "id": "earlier-chinese-writings",
@@ -1419,9 +1354,13 @@
        {
         "sourceId": "zhufan-zhi",
         "locator": "Hirth introduction p. 36"
+       },
+       {
+        "sourceId": "kolnin-2018",
+        "locator": "p. 52 and n. 22"
        }
       ],
-      "note": "Hirth identifies Zhou Qufei as Zhao's chief authority, quoted without acknowledgement."
+      "note": "Conditional access: earlier books (above all Zhou Qufei's Lingwai daida) that a literate official could consult. The documented borrowing by Zhao is a separate, ungated item."
      }
     ],
     "hypotheticalTravel": []
@@ -1441,8 +1380,12 @@
    ],
    "mobilityEvidence": [
     {
-     "text": "The sources read describe a stationed official who received information at his port. No voyage by Zhao Rugua is documented.",
+     "text": "The sources read describe a stationed official who received information at the port. Zhao's earlier posts were in Zhejiang and Hunan; no voyage by Zhao Rugua is documented.",
      "citations": [
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 57-58 (career list), pp. 60-61 (locations of posts)"
+      },
       {
        "sourceId": "zhufan-zhi",
        "locator": "Hirth introduction p. 36"
@@ -1452,8 +1395,12 @@
    ],
    "educationEvidence": [
     {
-     "text": "Zhao Rugua is recorded as an imperial clansman, eighth-generation descendant of Taizong, who wrote and compiled a book; Chen Zhensun's catalogue of c. the mid-13th century is the only contemporary notice of him that Hirth found.",
+     "text": "Zhao Rugua is recorded as an imperial clansman, eighth-generation descendant of Taizong, who passed the jinshi examination in 1196 and held posts for three decades before the Fujian posting (epitaph, as translated by Kolnin). Chen Zhensun's thirteenth-century catalogue notice, the one Hirth and Rockhill found, is not the only evidence.",
      "citations": [
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 56-59 (epitaph translation); pp. 46-47 (Taizhou gazetteer)"
+      },
       {
        "sourceId": "zhufan-zhi",
        "locator": "Hirth introduction p. 35"
@@ -1466,7 +1413,7 @@
      "perspectiveId": "zhao-rugua",
      "category": "named_individual",
      "basis": "compiled_from_reports",
-     "note": "Claims of the Zhao Rugua perspective, kept at their own verification level. The atlas marks him as a compiler who never travelled."
+     "note": "Claims of the Zhao Rugua perspective (dated 1225), kept at their own verification level. The atlas marks Zhao as a compiler who never travelled."
     }
    ],
    "items": [
@@ -1475,19 +1422,46 @@
      "category": "named_individual",
      "basis": "institutional",
      "featureId": "quanzhou",
-     "statement": "Chen Zhensun's catalogue says the Inspector of Foreign Trade in Fujian, Zhao Rugua, recorded the foreign countries and the goods from them. That is the whole contemporary notice Hirth could find of the man.",
+     "statement": "Zhao Rugua, an imperial clansman (1170-1231), was appointed Supervisor of Maritime Trade in Fujian in September 1224 and in July 1225 held several positions at Quanzhou; they held the Fujian post until 1227. The Zhufan zhi's preface, dated 4 Oct 1225, is signed with that title.",
      "citations": [
       {
-       "sourceId": "zhufan-zhi",
-       "locator": "Hirth introduction p. 35"
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 53-54 (preface) and pp. 57-58 (epitaph career list)"
+      },
+      {
+       "sourceId": "zaitsev-kolnin-2021",
+       "locator": "pp. 77-95 (epitaph: structure and dates)"
       }
      ],
      "verification": {
       "level": "passage_supports",
       "checkedBy": "ai_assistant",
       "checkedOn": "2026-12-10",
-      "edition": "Hirth & Rockhill (trs.), Chau Ju-kua, 1911 (Internet Archive chaujukuahiswork00chauuoft)",
-      "passageNote": "Introduction read."
+      "edition": "Kolnin 2018 (Crossroads 17/18, pp. 45-68), translations of Zhao Rugua's preface and epitaph; the Chinese originals were not consulted",
+      "passageNote": "Kolnin's translations of the preface and the epitaph read: the title and the 1224-1227 Fujian posting are in the epitaph; the preface is signed with the title and dated 1225."
+     },
+     "validFrom": 1224
+    },
+    {
+     "id": "sti-preface",
+     "category": "named_individual",
+     "basis": "recorded_text",
+     "featureId": "quanzhou",
+     "statement": "In the preface the author says that, having come to the post, they examined maps of foreign lands, found them silent on some dangers and boundaries, and so questioned the foreign merchants about their countries, local conditions and sea routes, translated the answers, left out the doubtful parts and named the result the Zhufan zhi.",
+     "citations": [
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 53-54 (translation of the preface)"
+      }
+     ],
+     "validFrom": 1225,
+     "acquiredVia": "By the author's own statement: foreign merchants were questioned, and maps of foreign lands were consulted. The merchants are not named, and the preface does not say through whom the questions were put.",
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Kolnin 2018 (Crossroads 17/18, pp. 45-68), translations of Zhao Rugua's preface and epitaph; the Chinese originals were not consulted",
+      "passageNote": "Kolnin's translation of the preface read. The statement is the author's description of their method; it is evidence of the method, not of the accuracy of what the merchants said."
      }
     },
     {
@@ -1495,19 +1469,19 @@
      "category": "scholarly_generalization",
      "basis": "inferred",
      "featureId": "quanzhou",
-     "statement": "Hirth argues from Chen Zhensun's note that an Inspector at a great port had unusual opportunities to hear from foreign sailors and traders. A Chinese notice he quotes says the book's sketches seem drawn from eyewitnesses; that is an opinion, not a documented chain of informants.",
+     "statement": "Kolnin suggests that some of the book's information on Korea and Japan may have been gathered in youth, when Zhao's father ran a maritime trade bureau in Yuezhou and Zhao would have seen foreign ships, and that an earlier role as an Extraordinary Ambassador (c. 1199) suggests dealings with foreigners. Kolnin offers both as probabilities; no source records them.",
      "citations": [
       {
-       "sourceId": "zhufan-zhi",
-       "locator": "Hirth introduction pp. 36 and 39"
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 47-48 (father's bureau) and p. 59 (Extraordinary Ambassador)"
       }
      ],
      "verification": {
       "level": "locator_confirmed",
       "checkedBy": "ai_assistant",
       "checkedOn": "2026-12-10",
-      "edition": "Hirth & Rockhill (trs.), Chau Ju-kua, 1911 (Internet Archive chaujukuahiswork00chauuoft)",
-      "passageNote": "Introduction read; this is the editor's argument."
+      "edition": "Kolnin 2018 (Crossroads 17/18, pp. 45-68), translations of Zhao Rugua's preface and epitaph; the Chinese originals were not consulted",
+      "passageNote": "Kolnin's discussion read; this is the scholar's argument, not a documented chain of informants."
      }
     },
     {
@@ -1537,10 +1511,36 @@
     },
     {
      "id": "sti-lingwai",
-     "category": "information_access",
+     "category": "named_individual",
      "basis": "recorded_text",
      "featureId": null,
-     "statement": "Earlier Chinese writing on the south seas, above all Zhou Qufei's Lingwai daida, was copied heavily into the Zhufan zhi.",
+     "statement": "Zhao's book draws heavily on earlier Chinese writing on the south seas, above all Zhou Qufei's Lingwai daida of 1178. Hirth and Rockhill showed this by comparing the entries, and Kolnin repeats it.",
+     "citations": [
+      {
+       "sourceId": "zhufan-zhi",
+       "locator": "Hirth introduction pp. 36-38"
+      },
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "p. 52 and n. 22"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Kolnin 2018 (Crossroads 17/18, pp. 45-68), translations of Zhao Rugua's preface and epitaph; the Chinese originals were not consulted",
+      "passageNote": "Hirth's introduction and Kolnin p. 52 read."
+     },
+     "validFrom": 1225,
+     "acquiredVia": "By copying from Zhou Qufei's book: a text-to-text transfer shown by comparing the two works."
+    },
+    {
+     "id": "sti-access-books",
+     "category": "information_access",
+     "basis": "inferred",
+     "featureId": null,
+     "statement": "An official at the port who could read could consult earlier Chinese writing on the south seas; Zhao's book shows one holder of the post doing so. Whether another official owned or read these books is not documented.",
      "citations": [
       {
        "sourceId": "zhufan-zhi",
@@ -1550,14 +1550,17 @@
      "requires": {
       "networks": [
        "earlier-chinese-writings"
+      ],
+      "literacy": [
+       "literate"
       ]
      },
      "verification": {
-      "level": "passage_supports",
+      "level": "locator_confirmed",
       "checkedBy": "ai_assistant",
       "checkedOn": "2026-12-10",
-      "edition": "Hirth & Rockhill (trs.), Chau Ju-kua, 1911 (Internet Archive chaujukuahiswork00chauuoft)",
-      "passageNote": "Introduction read."
+      "edition": "Hirth & Rockhill (trs.), Chau Ju-kua, 1911",
+      "passageNote": "Introduction read; the access claim for other officials is an inference."
      }
     },
     {
@@ -1596,7 +1599,9 @@
      "condition": "First-hand travel by the official",
      "reason": "The atlas records Zhao Rugua as a compiler who did not travel abroad."
     }
-   ]
+   ],
+   "evidenceFrom": 1225,
+   "defaultYear": 1225
   },
   {
    "id": "mexica-pochteca",
@@ -1626,20 +1631,7 @@
       "not_literate": "The template makes no claim about alphabetic literacy; use \"unspecified\"."
      }
     },
-    "networks": [
-     {
-      "id": "guild-elders",
-      "label": "Merchant elders and the guild",
-      "default": true,
-      "evidence": [
-       {
-        "sourceId": "florentine-codex",
-        "locator": "Book 9 (merchants), as used by the linked claims"
-       }
-      ],
-      "note": "The linked claims rest on what the merchant elders told Sahagún."
-     }
-    ],
+    "networks": [],
     "hypotheticalTravel": [
      {
       "featureId": "tochtepec",
@@ -1754,7 +1746,8 @@
      "condition": "A date outside Ahuitzotl's reign for specific journeys",
      "reason": "The journey claims are dated 1486 and the testimony is retrospective."
     }
-   ]
+   ],
+   "evidenceFrom": 1428
   }
  ],
  "unsupportedRoles": [

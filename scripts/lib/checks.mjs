@@ -353,11 +353,13 @@ export function validateAtlas(data) {
       const w = `scenario "${t.id}"`
       if (!F.has(t.region?.featureId)) err(`${w}: unknown region feature "${t.region?.featureId}"`)
       if (t.validFrom >= t.validTo) err(`${w}: validFrom must be before validTo`)
+      if (t.evidenceFrom < t.validFrom || t.evidenceFrom > t.validTo) err(`${w}: evidenceFrom (${t.evidenceFrom}) must lie inside the template window`)
+      if (t.defaultYear != null && (t.defaultYear < t.validFrom || t.defaultYear > t.validTo)) err(`${w}: defaultYear lies outside the template window`)
       const nets = new Map((t.inputs?.networks || []).map((n) => [n.id, n])); dup((t.inputs?.networks || []).map((n) => n.id), `${w} networks`)
       for (const n of nets.values()) cites(n.evidence, `${w} network "${n.id}"`)
       const lit = new Set(t.inputs?.literacy?.supported || [])
       for (const k of Object.keys(t.inputs?.literacy?.unsupported || {})) if (lit.has(k)) err(`${w}: literacy "${k}" is both supported and unsupported`)
-      for (const h of t.inputs?.hypotheticalTravel || []) { if (!F.has(h.featureId)) err(`${w}: hypothetical travel to unknown feature "${h.featureId}"`); cites(h.evidence, `${w} travel "${h.featureId}"`) }
+      for (const h of t.inputs?.hypotheticalTravel || []) { if (h.validFrom != null && (h.validFrom < t.validFrom || h.validFrom > t.validTo)) err(`${w}: hypothetical travel validFrom lies outside the window`); if (!F.has(h.featureId)) err(`${w}: hypothetical travel to unknown feature "${h.featureId}"`); cites(h.evidence, `${w} travel "${h.featureId}"`) }
       for (const i of t.institutions || []) cites(i.citations, `${w} institution "${i.id}"`)
       for (const m of [...(t.mobilityEvidence || []), ...(t.educationEvidence || [])]) cites(m.citations, `${w} evidence`)
       for (const cs of t.claimSources || []) if (!P.has(cs.perspectiveId)) err(`${w}: claim source perspective "${cs.perspectiveId}" does not exist`)
@@ -369,6 +371,8 @@ export function validateAtlas(data) {
         cites(it.citations, iw)
         for (const cid of it.claimIds || []) { const c = C.get(cid); if (!c) err(`${iw}: unknown claim "${cid}"`); else if (it.featureId && c.featureId !== it.featureId) err(`${iw}: claim "${cid}" is about "${c.featureId}", not "${it.featureId}"`) }
         if (it.assumptionId && !aIds.has(it.assumptionId)) err(`${iw}: unknown assumption "${it.assumptionId}"`)
+        if (['named_individual', 'comparable_individuals', 'scholarly_generalization'].includes(it.category) && it.requires) err(`${iw}: a ${it.category} item records documented evidence and must not carry requires (literacy/network); conditional access belongs on information_access or uncertain_assumption items`)
+        if (it.acquiredVia && it.category === 'insufficient_evidence') err(`${iw}: an insufficient-evidence item has no acquisition path`)
         for (const n of it.requires?.networks || []) if (!nets.has(n)) err(`${iw}: requires unknown network "${n}"`)
         for (const l of it.requires?.literacy || []) if (!['literate', 'not_literate', 'unspecified'].includes(l)) err(`${iw}: requires unknown literacy "${l}"`)
         const needsSource = !['uncertain_assumption', 'insufficient_evidence'].includes(it.category)

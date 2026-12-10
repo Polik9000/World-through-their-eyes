@@ -31,19 +31,21 @@
     "claimIds": { "type": "array", "items": { "type": "string" } },
     "assumptionId": { "type": "string" },
     "validFrom": { "type": "integer" }, "validTo": { "type": "integer" },
+    "acquiredVia": { "type": "string", "minLength": 10 },
     "requires": { "type": "object", "additionalProperties": false, "properties": { "literacy": { "type": "array", "items": { "type": "string" } }, "networks": { "type": "array", "items": { "type": "string" } } } },
     "verification": { "$ref": "#/$defs/verification" },
     "note": { "type": "string" } } },
-  "template": { "type": "object", "required": ["id", "title", "role", "summary", "region", "validFrom", "validTo", "dateNote", "culture", "setting", "occupation", "inputs", "institutions", "mobilityEvidence", "educationEvidence", "items", "assumptions", "unsupportedConditions"], "additionalProperties": false, "properties": {
+  "template": { "type": "object", "required": ["id", "title", "role", "summary", "region", "validFrom", "validTo", "evidenceFrom", "dateNote", "culture", "setting", "occupation", "inputs", "institutions", "mobilityEvidence", "educationEvidence", "items", "assumptions", "unsupportedConditions"], "additionalProperties": false, "properties": {
     "id": { "type": "string" }, "title": { "type": "string" }, "summary": { "type": "string" },
     "role": { "type": "object", "required": ["id", "label"], "additionalProperties": false, "properties": { "id": { "type": "string" }, "label": { "type": "string" } } },
     "region": { "type": "object", "required": ["featureId", "label"], "additionalProperties": false, "properties": { "featureId": { "type": "string" }, "label": { "type": "string" } } },
     "validFrom": { "type": "integer", "not": { "const": 0 } }, "validTo": { "type": "integer", "not": { "const": 0 } },
+    "evidenceFrom": { "type": "integer", "not": { "const": 0 } }, "defaultYear": { "type": "integer", "not": { "const": 0 } },
     "dateNote": { "type": "string" }, "culture": { "type": "string" }, "setting": { "type": "string" }, "occupation": { "type": "string" },
     "inputs": { "type": "object", "required": ["literacy", "networks", "hypotheticalTravel"], "additionalProperties": false, "properties": {
       "literacy": { "type": "object", "required": ["supported", "unsupported"], "additionalProperties": false, "properties": { "supported": { "type": "array", "minItems": 1, "items": { "enum": ["literate", "not_literate", "unspecified"] } }, "unsupported": { "type": "object", "additionalProperties": { "type": "string" } } } },
       "networks": { "type": "array", "items": { "type": "object", "required": ["id", "label", "default", "evidence", "note"], "additionalProperties": false, "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "default": { "type": "boolean" }, "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/citation" } }, "note": { "type": "string" } } } },
-      "hypotheticalTravel": { "type": "array", "items": { "type": "object", "required": ["featureId", "evidence", "note"], "additionalProperties": false, "properties": { "featureId": { "type": "string" }, "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/citation" } }, "note": { "type": "string" } } } } } },
+      "hypotheticalTravel": { "type": "array", "items": { "type": "object", "required": ["featureId", "evidence", "note"], "additionalProperties": false, "properties": { "validFrom": { "type": "integer" }, "featureId": { "type": "string" }, "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/citation" } }, "note": { "type": "string" } } } } } },
     "institutions": { "type": "array", "items": { "type": "object", "required": ["id", "label", "note", "citations"], "additionalProperties": false, "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "note": { "type": "string" }, "citations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/citation" } } } } },
     "mobilityEvidence": { "type": "array", "items": { "type": "object", "required": ["text", "citations"], "additionalProperties": false, "properties": { "text": { "type": "string" }, "citations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/citation" } } } } },
     "educationEvidence": { "type": "array", "items": { "type": "object", "required": ["text", "citations"], "additionalProperties": false, "properties": { "text": { "type": "string" }, "citations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/citation" } } } } },

@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest'
 // @ts-expect-error plain ESM script modules
 import { loadRaw, normalise } from '../../scripts/lib/data.mjs'
 import { buildIndex, resolveKnowledge } from '../../src/lib/resolve'
+// @ts-expect-error plain ESM script modules
+import { validateAtlas, specHash, scriptHash } from '../../scripts/lib/checks.mjs'
 import { catalogOf, drawTarget } from '../../src/lib/coverage'
 import { styleCompare, styleResolution } from '../../src/lib/styles'
 import { compareResolutions } from '../../src/lib/resolve'
@@ -112,6 +114,29 @@ describe('overlay comparison respects each side\'s coverage', () => {
   })
 })
 
+describe('geometry reproducibility and the weakest former circles', () => {
+  const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
+  const errs = (d: unknown) => (validateAtlas(d) as { errors: string[] }).errors
+  it('the committed geometry file carries the hashes of the specs and script it was built from', () => {
+    const m = (data.modernGeometry as { meta?: { specHash: string; scriptSha256: string } }).meta!
+    expect(m.specHash).toBe(specHash(data.features)); expect(m.scriptSha256).toBe(scriptHash())
+  })
+  it('validation fails when a geometry spec changes without regenerating modern_geometry.json', () => {
+    const d = clone(data); d.modernGeometry = data.modernGeometry
+    d.features.find((f: { id: string }) => f.id === 'gaul').geometry.home = [-5, 41, 9, 52]
+    expect(errs(d).some((e) => /stale/.test(e))).toBe(true)
+  })
+  it('Guanahani is unlocated and disputed (no circle), and the Indian Ocean and island groups are not discs', () => {
+    expect(spec.get('guanahani')!.geometry.type).toBe('unlocated'); expect(byId.has('guanahani')).toBe(false)
+    for (const id of ['indian-ocean', 'atlantic-ocean', 'azores-madeira', 'lesser-antilles']) expect(spec.get(id)!.geometry.type, id).not.toBe('circle')
+    expect(data.features.filter((f: { geometry: { type: string } }) => f.geometry.type === 'circle').length).toBeLessThanOrEqual(10)
+  })
+  it('island groups are real island outlines inside their boxes', () => {
+    expect(inBox(byId.get('azores-madeira')!.geometry, [-31.5, 32.3, -16.2, 39.8])).toBe(true)
+    expect(inBox(byId.get('lesser-antilles')!.geometry, [-63.6, 11.8, -59.3, 18.7])).toBe(true)
+  })
+})
+
 describe('Ancient Greece around 300 BCE', () => {
   const idx = buildIndex(data), r = resolveKnowledge(idx, 'greek', -300)
   it('records a documented Greek presence at Massalia, not across the whole of Gaul', () => {
@@ -122,7 +147,7 @@ describe('Ancient Greece around 300 BCE', () => {
   it('treats Okeanos as a cosmological belief in reconstruction space, not a circle on the modern map', () => {
     expect(spec.get('okeanos')!.geometry.type).toBe('unlocated')
     expect(byId.has('okeanos')).toBe(false)
-    expect(spec.get('atlantic-ocean')!.geometry.type).toBe('inline')
+    expect(spec.get('atlantic-ocean')!.geometry.type).toBe('seaBox')
     expect(data.historicalGeometry.some((h: { id: string; perspectiveId: string }) => h.id === 'greek-okeanos-ring' && h.perspectiveId === 'greek')).toBe(true)
     const c = data.claims.find((x: { id: string }) => x.id === 'greek-atlantic-ocean-misconception--440')
     expect(c.featureId).toBe('okeanos')

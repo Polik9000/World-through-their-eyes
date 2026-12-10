@@ -2,6 +2,7 @@
 // Returns { errors, warnings } so callers can fail on errors and merely report warnings.
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import Ajv from 'ajv'
 import { ROOT } from './data.mjs'
 
@@ -29,6 +30,11 @@ function checkRings(geom, where, err) {
     else { const a = ring[0], b = ring[ring.length - 1]; if (a[0] !== b[0] || a[1] !== b[1]) err(`${where}: ring is not closed`) }
   }
 }
+
+/** Canonical JSON, identical to canon() in scripts/build_geometry.py, so a committed geometry file can be checked against its source specs without Natural Earth. */
+export const canon = (x) => Array.isArray(x) ? '[' + x.map(canon).join(',') + ']' : x && typeof x === 'object' ? '{' + Object.keys(x).sort().map((k) => JSON.stringify(k) + ':' + canon(x[k])).join(',') + '}' : JSON.stringify(x)
+export const specHash = (features) => crypto.createHash('sha256').update(canon(features.map((f) => ({ id: f.id, geometry: f.geometry })))).digest('hex')
+export const scriptHash = () => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'scripts', 'build_geometry.py'))).digest('hex')
 
 export function validateAtlas(data) {
   const errors = [], warnings = []
@@ -151,6 +157,16 @@ export function validateAtlas(data) {
     if (!g) { err(`feature "${f.id}": missing from modern_geometry.json (run: python3 scripts/build_geometry.py)`); continue }
     walkCoords(g.geometry.coordinates, (c) => { if (!lonLatOk(c)) err(`feature "${f.id}": invalid coordinate ${JSON.stringify(c)}`) })
     checkRings(g.geometry, `feature "${f.id}"`, err)
+  }
+  { // stale-geometry guard: the committed modern_geometry.json must have been built from these feature specs and this script
+    const meta = data.modernGeometry?.meta
+    if (data.modernGeometry?.features?.length) {
+      if (!meta) err('modern_geometry.json has no meta block (run: python3 scripts/build_geometry.py)')
+      else {
+        if (meta.specHash !== specHash(data.features)) err('modern_geometry.json is stale: the geometry specs in data/features.json changed since it was built (run: python3 scripts/build_geometry.py)')
+        if (meta.scriptSha256 !== scriptHash()) err('modern_geometry.json is stale: scripts/build_geometry.py changed since it was built (run: python3 scripts/build_geometry.py)')
+      }
+    }
   }
   for (const [id, g] of geoById) {
     if (g.properties?.base) { if (!F.has(g.properties.base) || !/^[a-z0-9-]+~(coastal|point)$/.test(id)) err(`modern_geometry.json: invalid coverage variant "${id}"`); continue }

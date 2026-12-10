@@ -716,11 +716,12 @@
   "historicalName": "Mare Indicum",
   "howKnown": "Voyage of Bartolomeu Dias",
   "earliestPossibleYear": 1488,
-  "coverage": "coastal",
+  "coverage": "point",
   "supersedes": [
    "latin-indian-closed"
   ],
-  "transmissionId": "portuguese-india-route"
+  "transmissionId": "portuguese-india-route",
+  "interpretationNotes": " The claim is about the ocean's openness, not any shape: it is drawn as an outline with no fill. The rounding of the Cape itself is the separate cape-of-good-hope claim."
  },
  {
   "id": "latin-europe-southern-africa-visited-1488",

@@ -10,7 +10,7 @@ Modern geometry is only a REFERENCE LAYER. It is never presented as historical g
 (historical geometry lives in data/historical_geometry.json).
 Requires: pip install shapely
 """
-import json, math, sys, pathlib
+import json, math, sys, pathlib, hashlib
 from shapely.geometry import shape, mapping, Point, Polygon, MultiPolygon, box
 from shapely.ops import unary_union
 
@@ -120,18 +120,45 @@ for f in json.load(open(root / "data" / "features.json")):
             g = g.intersection(land)
             if g.is_empty:
                 problems.append(f"{f['id']}: circle does not intersect land"); continue
+    elif t == "seaBox":
+        # Open-water area: the box minus Natural Earth land, largest connected part. Only an approximate region.
+        sea = box(*spec["box"]).difference(land).simplify(0.2)
+        g = max(parts(sea), key=lambda q: q.area)
+    elif t == "landBoxes":
+        # Real island outlines (Natural Earth land) inside the listed boxes, for island groups that have no country polygon.
+        g = unary_union([land.intersection(box(*b)) for b in spec["boxes"]]).simplify(0.03)
+        if g.is_empty:
+            problems.append(f"{f['id']}: no land inside the boxes"); continue
     elif t == "point":
         g = Point(*spec["coordinates"])
     else:
         problems.append(f"{f['id']}: unknown geometry type {t}"); continue
     rp = g.representative_point() if t != "point" else g
     features.append({"type": "Feature", "id": f["id"], "properties": {"id": f["id"], "name": f["modernName"], "kind": f["kind"], "label": [round(rp.x, 3), round(rp.y, 3)], "area": round(g.area, 3) if t != "point" else 0}, "geometry": rnd(g)})
-    if t in ("countries", "circle"):
+    if t in ("countries", "circle", "seaBox", "landBoxes"):
         features.extend(variants(f, g, spec))
 
 if problems:
     print("\n".join(problems), file=sys.stderr); sys.exit(1)
-json.dump({"type": "FeatureCollection", "features": features}, open(out / "modern_geometry.json", "w"), separators=(",", ":"))
+def canon(x):
+    """Canonical JSON shared with scripts/lib/checks.mjs (specHash), so CI can detect a stale committed geometry file without Natural Earth."""
+    if isinstance(x, dict):
+        return "{" + ",".join(json.dumps(k, ensure_ascii=False) + ":" + canon(x[k]) for k in sorted(x)) + "}"
+    if isinstance(x, list):
+        return "[" + ",".join(canon(v) for v in x) + "]"
+    if isinstance(x, float) and x.is_integer():
+        return str(int(x))
+    return json.dumps(x, ensure_ascii=False) if not isinstance(x, float) else repr(x)
+
+specs = [{"id": f["id"], "geometry": f["geometry"]} for f in json.load(open(root / "data" / "features.json"))]
+sha = lambda b: hashlib.sha256(b).hexdigest()
+meta = {
+    "specHash": sha(canon(specs).encode()),
+    "scriptSha256": sha(pathlib.Path(__file__).read_bytes()),
+    "referenceSha256": {n: sha((ref / n).read_bytes()) for n in ("ne_50m_admin_0_countries.geojson", "ne_50m_land.geojson")},
+    "note": "Regenerate with: python3 scripts/build_geometry.py. The validator recomputes specHash and scriptSha256 and fails when this file is stale.",
+}
+json.dump({"type": "FeatureCollection", "meta": meta, "features": features}, open(out / "modern_geometry.json", "w"), separators=(",", ":"))
 json.dump({"type": "Feature", "properties": {}, "geometry": rnd(land.simplify(0.06), 2)}, open(out / "land.json", "w"), separators=(",", ":"))
 borders = [{"type": "Feature", "properties": {"a3": k}, "geometry": rnd(v.simplify(0.08), 2)} for k, v in countries.items() if not v.is_empty]
 json.dump({"type": "FeatureCollection", "features": borders}, open(out / "borders.json", "w"), separators=(",", ":"))

@@ -41,22 +41,20 @@
   "ibn-hawqal": 2,
   "gurevich-1985": 2,
   "pliny-nh": 2,
-  "jacopo-angeli": 1,
-  "hoc3": 1,
   "columbus-cuba-oath": 1,
   "hulsewe-loewe": 1,
   "hereford": 1,
   "hoc1": 1,
+  "jacopo-angeli": 1,
+  "hoc3": 1,
   "otto-freising": 1,
   "hou-hanshu": 1,
   "landnamabok": 1,
   "jones-1986": 1,
   "ibn-fadlan": 1,
-  "cadamosto": 1,
   "wood-1995": 1,
   "haw-2006": 1,
   "alvares": 1,
-  "fra-mauro": 1,
   "zurara": 1,
   "asc": 1,
   "annals-ulster": 1,
@@ -70,11 +68,13 @@
   "khwarizmi": 1,
   "cabot-records": 1,
   "dicuil": 1,
+  "cadamosto": 1,
   "caminha": 1,
+  "fra-mauro": 1,
   "kuitems-2022": 1,
   "ingstad-2001": 1,
-  "megasthenes": 1,
   "hoc2-2": 1,
+  "megasthenes": 1,
   "seneca-nq": 1
  },
  "items": [
@@ -96,33 +96,6 @@
     {
      "sourceId": "ptolemy-geo",
      "locator": "7.5; 4.9 (unknown land)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-indian-ocean-misconception-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "indian-ocean",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 61,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "7.5; 1.17 (the Indian Ocean enclosed by land)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -155,75 +128,6 @@
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-indian-ocean-misconception-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "indian-ocean",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 59,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "drawn as a schematic circle",
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ahmad-1992",
-     "locator": "Description of the Tabula Rogeriana (south-up orientation)",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-indian-closed",
-   "perspectiveId": "latin-europe",
-   "featureId": "indian-ocean",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 53,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "jacopo-angeli",
-     "locator": "Latin Ptolemy (Geography 7.5: the Indian Ocean as an enclosed sea)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    },
-    {
-     "sourceId": "berggren-jones-2000",
-     "locator": "Introduction",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    },
-    {
-     "sourceId": "hoc3",
-     "locator": "Chapters on Ptolemy's Geography in Renaissance Europe",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -393,6 +297,32 @@
    ]
   },
   {
+   "claimId": "ptolemy-indian-ocean-misconception-150",
+   "perspectiveId": "ptolemy",
+   "featureId": "indian-ocean",
+   "knowledgeType": "misconception",
+   "currentLevel": "unreviewed",
+   "priority": 51,
+   "readable_now": false,
+   "reasons": [
+    "interpretive classification (misconception) needs a close reading",
+    "marked secure, so an error would be consequential",
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "ptolemy-geo",
+     "locator": "7.5; 1.17 (the Indian Ocean enclosed by land)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    }
+   ]
+  },
+  {
    "claimId": "ptolemy-sri-lanka-misconception-150",
    "perspectiveId": "ptolemy",
    "featureId": "sri-lanka",
@@ -414,6 +344,31 @@
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "al-idrisi-indian-ocean-misconception-1154",
+   "perspectiveId": "al-idrisi",
+   "featureId": "indian-ocean",
+   "knowledgeType": "misconception",
+   "currentLevel": "unreviewed",
+   "priority": 49,
+   "readable_now": false,
+   "reasons": [
+    "interpretive classification (misconception) needs a close reading",
+    "cites only secondary scholarship",
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "ahmad-1992",
+     "locator": "Description of the Tabula Rogeriana (south-up orientation)",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -826,6 +781,48 @@
    ]
   },
   {
+   "claimId": "latin-indian-closed",
+   "perspectiveId": "latin-europe",
+   "featureId": "indian-ocean",
+   "knowledgeType": "misconception",
+   "currentLevel": "unreviewed",
+   "priority": 43,
+   "readable_now": false,
+   "reasons": [
+    "interpretive classification (misconception) needs a close reading",
+    "marked secure, so an error would be consequential"
+   ],
+   "citations": [
+    {
+     "sourceId": "jacopo-angeli",
+     "locator": "Latin Ptolemy (Geography 7.5: the Indian Ocean as an enclosed sea)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    },
+    {
+     "sourceId": "berggren-jones-2000",
+     "locator": "Introduction",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    },
+    {
+     "sourceId": "hoc3",
+     "locator": "Chapters on Ptolemy's Geography in Renaissance Europe",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
    "claimId": "latin-prester-john",
    "perspectiveId": "latin-europe",
    "featureId": "prester-john-kingdom",
@@ -910,32 +907,6 @@
    ]
   },
   {
-   "claimId": "columbus-azores-1493",
-   "perspectiveId": "columbus",
-   "featureId": "azores-madeira",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Return voyage in 1493 (Azores)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "columbus-bahamas-visited-1492",
    "perspectiveId": "columbus",
    "featureId": "bahamas",
@@ -1014,32 +985,6 @@
    ]
   },
   {
-   "claimId": "columbus-guanahani-visited-1492",
-   "perspectiveId": "columbus",
-   "featureId": "guanahani",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-diario",
-     "locator": "12 October 1492 (Guanahani)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "columbus-hispaniola-visited",
    "perspectiveId": "columbus",
    "featureId": "hispaniola",
@@ -1056,32 +1001,6 @@
     {
      "sourceId": "columbus-diario",
      "locator": "5 December 1492 onwards",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-lesser-antilles-visited-1494",
-   "perspectiveId": "columbus",
-   "featureId": "lesser-antilles",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Second voyage",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -1712,31 +1631,6 @@
     {
      "sourceId": "ahmad-1992",
      "locator": "Biography and travels",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-azores-madeira-visited-1478",
-   "perspectiveId": "columbus",
-   "featureId": "azores-madeira",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 34,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "morison-1942",
-     "locator": "Madeira and Porto Santo",
      "sourceKind": "secondary_academic",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
@@ -2385,30 +2279,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-azores-madeira-visited-1455",
-   "perspectiveId": "latin-europe",
-   "featureId": "azores-madeira",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "cadamosto",
-     "locator": "Account of Madeira",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-bahamas-visited-1493",
    "perspectiveId": "latin-europe",
    "featureId": "bahamas",
@@ -2766,55 +2636,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-indian-ocean-indirect_report-1459",
-   "perspectiveId": "latin-europe",
-   "featureId": "indian-ocean",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "marked disputed: competing interpretations must be recorded"
-   ],
-   "citations": [
-    {
-     "sourceId": "fra-mauro",
-     "locator": "The sea south of Africa and a note on a ship passing the Cape c. 1420",
-     "sourceKind": "contemporary_map",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-indian-ocean-visited-1488",
-   "perspectiveId": "latin-europe",
-   "featureId": "indian-ocean",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "diaz-da-gama",
-     "locator": "Dias's voyage past the Cape (1487–88), reported by João de Barros",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-ireland-visited-731",
    "perspectiveId": "latin-europe",
    "featureId": "ireland",
@@ -2855,31 +2676,6 @@
     {
      "sourceId": "isidore",
      "locator": "Etymologiae 14.4 (Europe)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-lesser-antilles-visited-1493",
-   "perspectiveId": "latin-europe",
-   "featureId": "lesser-antilles",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Second voyage (1493–96)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -3540,6 +3336,31 @@
    ]
   },
   {
+   "claimId": "columbus-azores-1493",
+   "perspectiveId": "columbus",
+   "featureId": "azores-madeira",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 26,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential",
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "columbus-writings",
+     "locator": "Return voyage in 1493 (Azores)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "gutenberg_or_archive",
+     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
+     "automatable": false
+    }
+   ]
+  },
+  {
    "claimId": "columbus-canary-islands-visited-1492",
    "perspectiveId": "columbus",
    "featureId": "canary-islands",
@@ -3555,6 +3376,56 @@
     {
      "sourceId": "columbus-diario",
      "locator": "August–September 1492 (La Gomera)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "gutenberg_or_archive",
+     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "columbus-guanahani-visited-1492",
+   "perspectiveId": "columbus",
+   "featureId": "guanahani",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 26,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential",
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "columbus-diario",
+     "locator": "12 October 1492 (Guanahani)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "gutenberg_or_archive",
+     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "columbus-lesser-antilles-visited-1494",
+   "perspectiveId": "columbus",
+   "featureId": "lesser-antilles",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 26,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential",
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "columbus-writings",
+     "locator": "Second voyage",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -3742,6 +3613,30 @@
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "columbus-azores-madeira-visited-1478",
+   "perspectiveId": "columbus",
+   "featureId": "azores-madeira",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 24,
+   "readable_now": false,
+   "reasons": [
+    "cites only secondary scholarship",
+    "individual perspective: personal knowledge claims need explicit support"
+   ],
+   "citations": [
+    {
+     "sourceId": "morison-1942",
+     "locator": "Madeira and Porto Santo",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -4062,29 +3957,6 @@
      "sourceId": "ibn-hawqal",
      "locator": "Chapters on the Maghrib and the Sudan (Awdaghust, Ghana)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-atlantic-islands-catalan",
-   "perspectiveId": "latin-europe",
-   "featureId": "azores-madeira",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle"
-   ],
-   "citations": [
-    {
-     "sourceId": "catalan-atlas",
-     "locator": "Atlantic islands",
-     "sourceKind": "contemporary_map",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
@@ -4587,6 +4459,29 @@
    ]
   },
   {
+   "claimId": "latin-europe-azores-madeira-visited-1455",
+   "perspectiveId": "latin-europe",
+   "featureId": "azores-madeira",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 18,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential"
+   ],
+   "citations": [
+    {
+     "sourceId": "cadamosto",
+     "locator": "Account of Madeira",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
    "claimId": "latin-europe-brazil-visited-1500",
    "perspectiveId": "latin-europe",
    "featureId": "cabral-landfall",
@@ -4707,6 +4602,53 @@
    ]
   },
   {
+   "claimId": "latin-europe-indian-ocean-indirect_report-1459",
+   "perspectiveId": "latin-europe",
+   "featureId": "indian-ocean",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "unreviewed",
+   "priority": 18,
+   "readable_now": false,
+   "reasons": [
+    "marked disputed: competing interpretations must be recorded"
+   ],
+   "citations": [
+    {
+     "sourceId": "fra-mauro",
+     "locator": "The sea south of Africa and a note on a ship passing the Cape c. 1420",
+     "sourceKind": "contemporary_map",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "latin-europe-indian-ocean-visited-1488",
+   "perspectiveId": "latin-europe",
+   "featureId": "indian-ocean",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 18,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential"
+   ],
+   "citations": [
+    {
+     "sourceId": "diaz-da-gama",
+     "locator": "Dias's voyage past the Cape (1487–88), reported by João de Barros",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "gutenberg_or_archive",
+     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
+     "automatable": false
+    }
+   ]
+  },
+  {
    "claimId": "latin-europe-jerusalem-visited-680",
    "perspectiveId": "latin-europe",
    "featureId": "jerusalem",
@@ -4721,6 +4663,30 @@
     {
      "sourceId": "adomnan",
      "locator": "De locis sanctis (pilgrim Arculf's journey)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "gutenberg_or_archive",
+     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "latin-europe-lesser-antilles-visited-1493",
+   "perspectiveId": "latin-europe",
+   "featureId": "lesser-antilles",
+   "knowledgeType": "visited",
+   "currentLevel": "unreviewed",
+   "priority": 18,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential"
+   ],
+   "citations": [
+    {
+     "sourceId": "columbus-writings",
+     "locator": "Second voyage (1493–96)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -5043,41 +5009,6 @@
    ]
   },
   {
-   "claimId": "greek-india-reliable--300",
-   "perspectiveId": "greek",
-   "featureId": "india",
-   "knowledgeType": "reliable",
-   "currentLevel": "locator_confirmed",
-   "priority": 14,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "locator already confirmed"
-   ],
-   "citations": [
-    {
-     "sourceId": "megasthenes",
-     "locator": "Fragments as preserved in Strabo 15.1.35-36 (Ganges, Palibothra, Sandrocottus); 15.1.39ff. (society) not read",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "strabo",
-     "locator": "15.1.11, 15.1.35-36 [Hamilton-Falconer numbering]",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "abbasid-anatolia-reliable-885",
    "perspectiveId": "abbasid",
    "featureId": "anatolia",
@@ -5257,6 +5188,27 @@
    ]
   },
   {
+   "claimId": "latin-atlantic-islands-catalan",
+   "perspectiveId": "latin-europe",
+   "featureId": "azores-madeira",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "unreviewed",
+   "priority": 10,
+   "readable_now": false,
+   "reasons": [],
+   "citations": [
+    {
+     "sourceId": "catalan-atlas",
+     "locator": "Atlantic islands",
+     "sourceKind": "contemporary_map",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
    "claimId": "latin-atlantic-islands-catalan-2",
    "perspectiveId": "latin-europe",
    "featureId": "canary-islands",
@@ -5402,6 +5354,40 @@
      "locator": "15–18 (coast of Azania as far as Rhapta)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "greek-india-reliable--300",
+   "perspectiveId": "greek",
+   "featureId": "india",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "locator_confirmed",
+   "priority": 4,
+   "readable_now": false,
+   "reasons": [
+    "locator already confirmed"
+   ],
+   "citations": [
+    {
+     "sourceId": "megasthenes",
+     "locator": "Fragments as preserved in Strabo 15.1.35-36 (Ganges, Palibothra, Sandrocottus); 15.1.39ff. (society) not read",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    },
+    {
+     "sourceId": "strabo",
+     "locator": "15.1.11, 15.1.35-36 [Hamilton-Falconer numbering]",
+     "sourceKind": "primary_text",
+     "sourceVerification": "source_located",
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",

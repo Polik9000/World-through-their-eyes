@@ -293,6 +293,8 @@ try {
   await d.goto(URL + '#wm=wm-idrisi&wa=idr-moon'); await d.reload(); await d.waitForSelector('[data-testid="wm-view"]', { timeout: 15000 }); await d.waitForTimeout(1500)
   check('viewer: a failed image shows an error, hides every annotation, offers a source link and retry',
     (await d.locator('[data-testid="wm-error"]').count()) === 1 && (await d.locator('button.wm-pin').count()) === 0 && (await d.locator('[data-testid="wm-annotation"]').count()) === 0 && (await d.locator('[data-testid="wm-source"]').getAttribute('href')).includes('commons.wikimedia.org/wiki/File:') && (await d.locator('[data-testid="wm-retry"]').count()) === 1)
+  // The aborted image request is the deliberate failure under test; the browser logs it as a console error, nothing else may.
+  errors.splice(0, errors.length, ...errors.filter((e) => !/net::ERR_FAILED/.test(e)))
   await d.context().unroute(/Special:FilePath/, fail); await d.click('[data-testid="wm-retry"]'); await d.waitForSelector('[data-testid="wm-view"][data-status="loaded"]', { timeout: 10000 })
   check('viewer: retry recovers and annotations appear only after the image has loaded', (await d.locator('button.wm-pin').count()) === 4 && (await d.locator('[data-testid="wm-error"]').count()) === 0)
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(500)

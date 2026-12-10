@@ -64,3 +64,23 @@ The "actual world" borders layer (`borders.json`) deliberately shows modern stat
 - The `point` marker of a country-sized feature sits at an arbitrary representative point; a claim that is really about a
   city should point at a city feature (as `massalia` now does) instead.
 - Balearic Islands remain in `iberia` and Sicily/Sardinia in `italy`; both are defensible.
+
+## Corrective review (before merge)
+
+- **Coverage-aware drawing everywhere.** `src/lib/coverage.ts` (`drawTarget`) decides what is drawn for a claim: `full`/`partial` draw the
+  whole region (`partial` lighter and dashed), `coastal` draws only the `~coastal` band, `point`/`local` draw only a `~point` marker, and a
+  narrow claim with no variant is **not** filled: it gets a dashed outline only ("unresolved"). The old silent fallback to the full polygon is gone.
+  `~point` variants exist only when a feature declares a sourced `anchor` (none do yet), so country-sized `point`/`local` claims are outline only.
+- **Overlay comparison** narrows each side separately. A feature is "shared" only when both sides resolve to the same drawn geometry;
+  a coastal claim against a full claim is shown as two different extents (`same_feature_different_extent`), never as agreement.
+- **Okeanos** is a `cosmological_diagram` with `coordinateSpace: 'diagram'`: it has no coordinates and cannot reach the Earth map layer
+  (`isEarthReferenced`). The text states that Herodotus (4.36, 4.8, 2.21, 2.23) criticised the circular map convention and does not
+  attribute the belief to all Greeks.
+- **Circles** fell from 14 to 10. `guanahani` is now unlocated (disputed identity), `indian-ocean` and `atlantic-ocean` are sea boxes
+  (`approximate_region`), `azores-madeira` and `lesser-antilles` are land boxes around the real island groups.
+- **Reproducibility.** `public/data/modern_geometry.json` carries `meta {specHash, scriptSha256, referenceSha256}`; the validator reports
+  "is stale" if the feature spec or `build_geometry.py` changed without regenerating, so a committed geometry file cannot silently diverge.
+- **Still open:** 31 modern country outlines (levant, mesopotamia, egypt, india, iberia, italy and britain are the most visible); they are
+  labelled "modern reference outline" and `partial` is dashed, but they remain coarse. Ten schematic circles remain (ferghana, tarim-basin,
+  golden-chersonese, sahara-interior, west-africa-sudan, central-africa-interior, southern-africa, nile-sources, volga-bulgaria,
+  northeast-north-america). The 0.7 degree coastal band is a visual convention. Levant and britain carry point/local claims without an anchor.

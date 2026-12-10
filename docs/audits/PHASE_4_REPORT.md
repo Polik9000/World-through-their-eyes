@@ -52,7 +52,7 @@ The overseas-territory bug (Greece 300 BCE colouring French Guiana) is fixed at 
 
 ## Journeys, maps, stories
 - Journeys: Ibn Battuta 1342–1347 (Delhi to Hormuz), Faxian 399–414, Xuanzang 629–642, Cook 1768–1770. No segment has route geometry; intermediate dates are mostly interpolated and say so.
-- The Cook leg from Ra'iatea to New Zealand crosses the antimeridian; connectors now take the short way. The line leaves the left edge of the flat map and is not visible across the Pacific.
+- The Cook leg from Ra'iatea to New Zealand crosses the antimeridian. Journey maths uses continuous longitude; the drawn route is split at +/-180 into two connected pieces (flat and globe), and the traveller marker is wrapped. The line is still a straight placeholder, and the panel says so.
 - Viewer maps: the Babylonian World Map (CC0 photo; cuneiform illegible, so pins are inferred from Horowitz's description) and Tupaia's chart (public domain; six labels read from the image, identifications from Eckstein and Schwarz). Planned but **not done**: Kangnido, Da Ming Hun Yi Tu, Fra Mauro, Catalan Atlas, Cantino, Ulm Ptolemy (Commons rate limits and no readable open source).
 - Stories added: one coast with three reports (Ibn Battuta, Zhao Rugua, Portugal), Inca roads and records, an envoy and a pilgrim at Bactria.
 
@@ -65,7 +65,7 @@ Sources came from Internet Archive full texts, Project Gutenberg, Perseus TEI an
 - Codex Mendoza manuscript scans have no usable text; the Mendoza claims rest on Berdan and Anawalt's commentary. Florentine Codex OCR is poor, so only short anchors were used.
 - The 13 new Zhao Rugua points and the approximate points in the Inca, Mexica, Ibn Battuta and Faxian packages were not all checked against Pleiades.
 - Persona role profiles with researched evidence were not added; the engine still only regroups claims.
-- Horowitz's publisher and year (Eisenbrauns, 1998) came from memory, not the scan, and need checking. Two new sources (`horowitz-1998`, `eckstein-schwarz-2018`) are not cited by any claim, which is why the validator reports 4 warnings, not 2.
+- Horowitz (Eisenbrauns, Winona Lake, 1998, ISBN 0-931464-99-4) was checked against the Internet Archive scan's title page. Two new sources (`horowitz-1998`, `eckstein-schwarz-2018`) are not cited by any claim, which is why the validator reports 4 warnings, not 2.
 
 ## Remaining biases
 The new material is built on translations made between 1829 and 1917 from texts that are themselves often retellings. Written sources over-represent courts, officials and merchants. Pre-Columbian and Oceanian knowledge is seen through colonial or outside observers. Non-European coverage is still thin next to the Mediterranean, and there are still 204 claims waiting for a passage-level check.
@@ -74,4 +74,10 @@ The new material is built on translations made between 1829 and 1917 from texts 
 31 modern country outlines (partial coverage still colours the whole outline), 14 schematic circles (the Indian Ocean at 2,600 km and Guanahani at 260 km are the weakest), and the coastal band width of 0.7° is a visual convention.
 
 ## Temporal coverage
-Claims now span 2480 BCE to 1803 CE (Humboldt). The coverage grid spans 2800 BCE to 1600 CE in 400-year buckets (Humboldt and Cook, after 1600, are outside the grid). Dense coverage is still 400 BCE to 1600 CE.
+Claims now span 2480 BCE to 1803 CE (Humboldt). The coverage grid range is now derived from the data (claim dates and modelled perspective periods), so Cook and Humboldt (1769-1803) are inside it; the panel shows the app timeline, claim dates and modelled periods separately. Dense coverage is still 400 BCE to 1600 CE.
+
+## Corrective review (before merge)
+Corrected: coverage-aware rendering in all modes and overlay comparison; Okeanos moved to an independent diagram; guanahani/indian-ocean/atlantic geometry; geometry staleness guard; Zhao Rugua re-dated to 1242 (information collected 1242-1258); Roman claim year 84 to 82 for Ireland; Massalia and Kangju historical names; Greek India claim reclassified as indirect report (Strabo 2.1.9 on Megasthenes); Horowitz metadata; persona categories (individual / collective / community access / scholarly / estimate / unknown), verification shown, unavailable personas not comparable, "home" relabelled as a place lookup, no claim to simulate ordinary people; journeys time-aware (later claims not shown as acquired, retrospective label, reached is not known), malformed `j/jt/js` links clamped, deep link with `jt` but no year synced; Cook antimeridian rendering; map viewer loading/error/retry/source link, annotations only after a successful load, aspect check, pointer-cancel; data-derived coverage range.
+Spot-check of high-risk claims (Inca/Mexica retrospective claims, Egyptian royal-inscription claims, Tupaia): one concrete error found and fixed, `tupaia-boscawen-keppel-islands-visited-1769` is now `indirect_report` because Cook only says Tupia had been at "most" of the islands there. All checked retrospective claims already carry `retrospective: true`. Reminder: an exact quotation anchor shows the passage exists, not that it supports the whole claim; levels stay source located / locator confirmed / passage supports (AI check) / expert reviewed, and no claim is expert reviewed.
+Not verified in this pass: image licences were not re-read (a Commons API call returned nothing); no local image copies were made. Real Commons loading is not covered by the offline e2e suite (realistic-aspect PNG fixtures plus an aborted-request failure test).
+Non-blocking limitations: Cook leg dates are ship's days; Lee's Muharram 734 / 1332 disagreement is recorded on the Ibn Battuta Delhi claim; Tzinacantlan 1486 is assigned and flagged; two sources are uncited (validator warnings).

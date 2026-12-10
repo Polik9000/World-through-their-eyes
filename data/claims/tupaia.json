@@ -327,7 +327,7 @@
   "id": "tupaia-boscawen-keppel-islands-visited-1769",
   "perspectiveId": "tupaia",
   "featureId": "boscawen-keppel-islands",
-  "knowledgeType": "visited",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1769,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
@@ -337,7 +337,7 @@
     "locator": "Entry of Aug 1769 ('[Of the Austral Group.]'), paragraph beginning 'Since we have left Ulietea Tupia hath been very desirous'"
    }
   ],
-  "description": "Tupia urged Cook to steer west, saying the islands there were mostly ones he had been at; from his description of two of them Cook thought they were those Wallis had called Boscawen and Keppel, some 400 leagues west of Ra'iatea. Tupia said the voyage took 10 or 12 days out and 30 or more back in the large canoes.",
+  "description": "Tupia urged Cook to steer west, saying he had himself been at most of the islands there. From Tupia's description of two of them Cook thought they were those Wallis had called Boscawen and Keppel, some 400 leagues west of Ra'iatea. Cook does not say that Tupia had been at these two in particular, so the claim records that Tupia knew and described them, not that he visited them. Tupia said the voyage took 10 or 12 days out and 30 or more back in the large canoes.",
   "howKnown": "Cook's journal",
   "coverage": "partial",
   "dimensions": [
@@ -364,7 +364,7 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Cook's identification with Wallis's islands is his inference; the modern names (Tafahi and Niuatoputapu) are the author's. The distance and days are Cook's relay of Tupia's account."
+   "uncertainty": "Cook's identification with Wallis's islands is his inference; the modern names (Tafahi and Niuatoputapu) are the author's. The distance and days are Cook's relay of Tupia's account. Corrected 2026-12-10 from 'visited' to 'indirect_report': Tupia's 'most of them' covers the group, so presence at these two islands is not established."
   },
   "interpretationNotes": "Cook's belief ('All this I believe to be true') is not independent confirmation. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
   "attribution": "personally_documented",

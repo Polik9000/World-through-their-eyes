@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react'
 import type { Atlas } from '../lib/types'
-import { atlasStats, coverageGrid } from '../lib/stats'
+import { atlasStats, coverageGrid, timelineRanges } from '../lib/stats'
 import { formatYear } from '../lib/years'
 import type { Key, T } from '../i18n'
 
 /** Where the dataset is strong and where evidence is missing. "Perspective did not exist" and "no claims in this dataset" are different states. */
 export default function CoveragePanel({ t, atlas, onClose }: { t: T; atlas: Atlas; onClose: () => void }) {
-  const rows = coverageGrid(atlas), st = atlasStats(atlas), ref = useRef<HTMLDivElement>(null)
+  const rows = coverageGrid(atlas), rg = timelineRanges(atlas), st = atlasStats(atlas), ref = useRef<HTMLDivElement>(null)
   useEffect(() => { ref.current?.focus(); const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [onClose])
   const head = rows[0]?.cells ?? []
   return (
@@ -14,6 +14,13 @@ export default function CoveragePanel({ t, atlas, onClose }: { t: T; atlas: Atla
       <div className="modal-body wide" onClick={(e) => e.stopPropagation()}>
         <header><h2>{t('coveragePanel')}</h2><button className="close" onClick={onClose} aria-label={t('close')}>✕</button></header>
         <p>{t('coverageIntro')}</p>
+        <dl className="cov-ranges" data-testid="cov-ranges">
+          <dt>{t('covRangeApp')}</dt><dd>{formatYear(rg.app[0])} – {formatYear(rg.app[1])}</dd>
+          <dt>{t('covRangeClaims')}</dt><dd>{rg.claims ? `${formatYear(rg.claims[0])} – ${formatYear(rg.claims[1])}` : '—'}</dd>
+          <dt>{t('covRangePersp')}</dt><dd>{formatYear(rg.perspectives[0])} – {formatYear(rg.perspectives[1])}</dd>
+          <dt>{t('covRangeGrid')}</dt><dd>{formatYear(rg.grid[0])} – {formatYear(rg.grid[1])}</dd>
+        </dl>
+        <p className="note">{t('covRangesNote')}</p>
         <div className="cov-scroll">
           <table className="cov">
             <caption className="sr-only">{t('coveragePanel')}</caption>

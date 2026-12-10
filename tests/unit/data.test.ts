@@ -127,3 +127,14 @@ describe('search and transmissions', () => {
     expect(slicePath([[0, 0], [10, 0]], 0)).toEqual([])
   })
 })
+
+describe('historical map viewer image checks', () => {
+  it('accepts the declared aspect ratio and rejects a different one or a degenerate image', async () => {
+    const { aspectOk } = await import('../../src/components/WorldMapViewer')
+    expect(aspectOk(1920, 1063, 1920, 1063)).toBe(true)
+    expect(aspectOk(1600, 886, 1920, 1063)).toBe(true) // downscaled copy
+    expect(aspectOk(1, 1, 1920, 1063)).toBe(false) // a 1-pixel placeholder is not the map
+    expect(aspectOk(1000, 1000, 1920, 1063)).toBe(false)
+    expect(aspectOk(0, 0, 1920, 1063)).toBe(false)
+  })
+})

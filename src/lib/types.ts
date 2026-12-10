@@ -83,7 +83,9 @@ export interface WorldMapIndexEntry { id: string; mapId: string; title: string; 
 export interface StoryStep { title: string; text: string; caution?: string; claimIds?: string[]; state: { perspectiveId?: string; year?: number; mode?: string; featureId?: string | null; worldMapId?: string; worldMapAnn?: string; persona?: string; personaB?: string } }
 export interface Story { id: string; title: string; summary: string; steps: StoryStep[] }
 export interface StoryIndexEntry { id: string; title: string; summary: string; steps: number }
+export interface ScenarioIndexEntry { id: string; title: string; role: string; regionFeatureId: string; validFrom: number; validTo: number; items: number }
 export interface Atlas {
+  scenarioIndex?: ScenarioIndexEntry[]
   storyIndex?: StoryIndexEntry[]
   worldMapIndex?: WorldMapIndexEntry[]
   journeyIndex?: JourneyIndexEntry[]
@@ -91,3 +93,27 @@ export interface Atlas {
   transmissions: Transmission[]; maps: HistoricalMap[]; historicalGeometry: HistoricalGeometry[]
   meta: { schemaVersion: number; datasetStatus: string; counts: Record<string, number> }
 }
+
+// ---- Scenarios (Through Your Eyes 2.0) ----
+export type ScenarioCategory = 'named_individual' | 'comparable_individuals' | 'scholarly_generalization' | 'information_access' | 'uncertain_assumption' | 'insufficient_evidence'
+export type ScenarioBasis = 'first_hand' | 'reported_by_others' | 'recorded_text' | 'institutional' | 'inferred' | 'none'
+export type Literacy = 'literate' | 'not_literate' | 'unspecified'
+export interface ScenarioItemVerification { level: VerificationLevel; checkedBy?: 'ai_assistant' | 'human_researcher' | 'qualified_expert'; checkedOn?: string; edition?: string; passageNote?: string }
+export interface ScenarioItem {
+  id: string; category: ScenarioCategory; basis: ScenarioBasis; featureId: string | null; statement: string; citations: Citation[]; claimIds?: string[]; assumptionId?: string
+  validFrom?: number; validTo?: number; requires?: { literacy?: Literacy[]; networks?: string[] }; verification: ScenarioItemVerification; note?: string
+}
+export interface ScenarioNetwork { id: string; label: string; default: boolean; evidence: Citation[]; note: string }
+export interface ScenarioTemplate {
+  id: string; title: string; summary: string; role: { id: string; label: string }; region: { featureId: string; label: string }
+  validFrom: number; validTo: number; dateNote: string; culture: string; setting: string; occupation: string
+  inputs: { literacy: { supported: Literacy[]; unsupported: Record<string, string> }; networks: ScenarioNetwork[]; hypotheticalTravel: { featureId: string; evidence: Citation[]; note: string }[] }
+  institutions: { id: string; label: string; note: string; citations: Citation[] }[]
+  mobilityEvidence: { text: string; citations: Citation[] }[]; educationEvidence: { text: string; citations: Citation[] }[]
+  claimSources?: { perspectiveId: string; category: 'named_individual' | 'comparable_individuals' | 'scholarly_generalization' | 'information_access'; basis: string; note: string }[]
+  items: ScenarioItem[]; assumptions: { id: string; text: string; status: string }[]; unsupportedConditions: { condition: string; reason: string }[]
+}
+export interface UnsupportedRole { id: string; label: string; region: string; period: string; reason: string; needs: string; relatedTemplateIds: string[] }
+export interface ScenarioSide { templateId?: string; perspectiveId?: string; year: number }
+export interface SuggestedComparison { id: string; a: ScenarioSide; b: ScenarioSide; title: string; why: string }
+export interface ScenarioFile { schemaVersion: 1; status?: string; note?: string; templates: ScenarioTemplate[]; unsupportedRoles: UnsupportedRole[]; suggestedComparisons: SuggestedComparison[] }

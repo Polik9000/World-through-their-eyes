@@ -257,9 +257,21 @@
   "kind": "primary_text",
   "dateFrom": 40,
   "dateTo": 70,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "L. Casson (ed., tr.), Princeton 1989",
-  "note": "Dating (mid-1st century CE) is debated within roughly 40–70 CE."
+  "note": "Dating (mid-1st century CE) is debated within roughly 40–70 CE. Read in 2026-12 in J. W. McCrindle's 1879 translation (Gutenberg 55054; section numbers agree with the usual 1-66 numbering); not yet compared with Casson 1989. McCrindle's statement that the author was a Greek merchant settled at Berenike is his inference from the text; the author is anonymous.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (McCrindle 1879 translation, Project Gutenberg #55054)",
+   "checkedOn": "2026-12-10",
+   "urls": [
+    "https://www.gutenberg.org/ebooks/55054"
+   ],
+   "identifiers": {
+    "gutenberg": "55054"
+   }
+  }
  },
  {
   "id": "cass-dio",
@@ -1646,6 +1658,29 @@
    ],
    "identifiers": {
     "internet_archive": "siyukibuddhistre01hsuoft; siyukibuddhistre02hsuoft"
+   }
+  }
+ },
+ {
+  "id": "pegolotti-pratica",
+  "author": "Francesco Balducci Pegolotti (factor of the Bardi company, Florence)",
+  "title": "Libro di divisamenti di paesi (Pratica della mercatura), chapter 1: information on the journey to Cathay by Tana",
+  "kind": "primary_text",
+  "dateFrom": 1335,
+  "dateTo": 1343,
+  "verification": "locator_checked",
+  "suggestedEdition": "H. Yule (tr.), Cathay and the Way Thither, vol. 3, rev. H. Cordier, Hakluyt Society, 2nd series 37 (1914), pp. 137-153 (Internet Archive cathaywaythither03yule)",
+  "note": "Handbook of c. 1340 (Yule: after Pegolotti's Cyprus service and before the death of Robert of Naples in 1343). Known from one manuscript copied in 1471 (Riccardiana 2441) and from Pagnini's 1766 edition. Read in 2026-12 only in Yule's translation, with Yule's notes (kept separate from the text). The Cathay road is reported \"according to what the merchants say who have used it\"; Yule concludes that Pegolotti never went to China.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (Yule/Cordier 1914)",
+   "checkedOn": "2026-12-10",
+   "urls": [
+    "https://archive.org/details/cathaywaythither03yule"
+   ],
+   "identifiers": {
+    "internet_archive": "cathaywaythither03yule"
    }
   }
  }

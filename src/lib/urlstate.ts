@@ -8,9 +8,10 @@ export interface AppState {
   journeyId: string | null; journeyT: number | null; journeyView: JourneyView; journeySeg: string | null
   worldMapId: string | null; worldMapAnn: string | null
   persona: string | null; personaB: string | null
+  scenario: string | null; scenarioB: string | null
   story: string | null; storyStep: number
 }
-export const DEFAULT_STATE: AppState = { perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null, worldMapId: null, worldMapAnn: null, persona: null, personaB: null, story: null, storyStep: 0 }
+export const DEFAULT_STATE: AppState = { perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null, worldMapId: null, worldMapAnn: null, persona: null, personaB: null, scenario: null, scenarioB: null, story: null, storyStep: 0 }
 
 const MODES: Mode[] = ['known', 'recon', 'actual', 'transmission', 'compare', 'journey']
 const JVIEWS: JourneyView[] = ['both', 'location', 'knowledge']
@@ -29,6 +30,7 @@ export function encodeState(s: AppState): string {
   }
   if (s.worldMapId) { p.set('wm', s.worldMapId); if (s.worldMapAnn) p.set('wa', s.worldMapAnn) }
   if (s.persona) { p.set('pe', s.persona); if (s.personaB) p.set('peb', s.personaB) }
+  if (s.scenario) { p.set('sc', s.scenario); if (s.scenarioB) p.set('scb', s.scenarioB) }
   if (s.story) { p.set('st', s.story); if (s.storyStep) p.set('ss', String(s.storyStep)) }
   return p.toString()
 }
@@ -53,6 +55,7 @@ export function decodeState(hash: string): Partial<AppState> {
   if (p.get('js')) out.journeySeg = p.get('js')
   if (p.get('wm')) out.worldMapId = p.get('wm'); if (p.get('wa')) out.worldMapAnn = p.get('wa')
   if (p.get('pe')) out.persona = p.get('pe'); if (p.get('peb')) out.personaB = p.get('peb')
+  if (p.get('sc')) out.scenario = p.get('sc'); if (p.get('scb')) out.scenarioB = p.get('scb')
   if (p.get('st')) { out.story = p.get('st'); const n = parseInt(p.get('ss') ?? '0', 10); out.storyStep = Number.isInteger(n) && n >= 0 ? n : 0 }
   return out
 }
@@ -67,4 +70,25 @@ export function decodePersona(v: string | null): { perspectiveId: string; year: 
   const year = parseInt(y, 10)
   if (!perspectiveId || !isValidYear(year)) return null
   return { perspectiveId, year, includeCommunity: c === '1', homeFeatureId: h || null }
+}
+
+/**
+ * A scenario side is carried in the URL as one string. Template: "t~templateId~year~literacy~networks~travel" (networks "*" = the template's
+ * defaults; lists are comma separated). Documented individual: "p~perspectiveId~year". Unknown ids decode fine and are answered by the engine as unsupported.
+ */
+export type ScenarioSideState = { kind: 't'; templateId: string; year: number; literacy: 'literate' | 'not_literate' | 'unspecified'; networks: string[] | null; travel: string[] } | { kind: 'p'; perspectiveId: string; year: number }
+export function encodeScenarioSide(s: ScenarioSideState): string {
+  if (s.kind === 'p') return ['p', s.perspectiveId, s.year].join('~')
+  return ['t', s.templateId, s.year, s.literacy, s.networks === null ? '*' : s.networks.join(','), s.travel.join(',')].join('~')
+}
+export function decodeScenarioSide(v: string | null): ScenarioSideState | null {
+  if (!v) return null
+  const [k, id, y, lit, nets, travel] = v.split('~')
+  const year = parseInt(y, 10)
+  if (!id || !isValidYear(year)) return null
+  if (k === 'p') return { kind: 'p', perspectiveId: id, year }
+  if (k !== 't') return null
+  const literacy = lit === 'literate' || lit === 'not_literate' || lit === 'unspecified' ? lit : 'unspecified'
+  const list = (x: string | undefined) => (x ? x.split(',').filter(Boolean) : [])
+  return { kind: 't', templateId: id, year, literacy, networks: nets === undefined || nets === '*' ? null : list(nets), travel: list(travel) }
 }

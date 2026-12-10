@@ -1,4 +1,4 @@
-import type { Atlas, Journey, Story, WorldMap } from './types'
+import type { Atlas, Journey, ScenarioFile, Story, WorldMap } from './types'
 
 export interface Loaded { atlas: Atlas; geometry: GeoJSON.FeatureCollection; land: GeoJSON.Feature; borders: GeoJSON.FeatureCollection }
 export async function loadAll(): Promise<Loaded> {
@@ -31,4 +31,11 @@ let journeysPromise: Promise<Journey[]> | null = null
 export function loadJourneys(): Promise<Journey[]> {
   journeysPromise ??= fetch(`${import.meta.env.BASE_URL}data/journeys.json`).then((r) => { if (!r.ok) throw new Error(`journeys.json: ${r.status}`); return r.json() })
   return journeysPromise
+}
+
+/** Scenario templates are loaded only when the scenario panel is opened. */
+let scenariosPromise: Promise<ScenarioFile> | null = null
+export function loadScenarios(): Promise<ScenarioFile> {
+  scenariosPromise ??= fetch(`${import.meta.env.BASE_URL}data/scenarios.json`).then((r) => { if (!r.ok) throw new Error(`scenarios.json: ${r.status}`); return r.json() })
+  return scenariosPromise
 }

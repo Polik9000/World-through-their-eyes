@@ -18,7 +18,7 @@ atlas.chainIndex = knowledgeChains.chains.map((c) => ({ id: c.id, title: c.title
 atlas.scenarioIndex = scenarios.templates.map((t) => ({ id: t.id, title: t.title, role: t.role.label, regionFeatureId: t.region.featureId, validFrom: t.validFrom, validTo: t.validTo, items: t.items.length }))
 atlas.claims = atlas.claims.map(({ _file, ...c }) => c)
 atlas.meta = { schemaVersion: 2, datasetStatus: 'draft', builtFrom: 'data/*.json',
-  licensing: { code: 'MIT (LICENSE)', dataset: 'Not yet decided — see docs/LICENSING.md', thirdParty: [
+  licensing: { code: 'MIT (LICENSE)', dataset: 'CC BY 4.0 for the original historical dataset and original documentation (LICENSE-CC-BY-4.0.txt); third-party material keeps its own licence and is not relicensed — see docs/LICENSING.md', attribution: 'World Through Their Eyes contributors', datasetLicenceUrl: 'https://creativecommons.org/licenses/by/4.0/', thirdParty: [
     { what: 'Reference outlines and land', licence: 'Natural Earth, public domain' },
     { what: 'Place coordinates (where a Pleiades id is given)', licence: 'Pleiades, CC BY 3.0' },
     { what: 'Gallery map images (hot-linked, not redistributed)', licence: 'Per file on Wikimedia Commons, recorded in data/maps.json' },

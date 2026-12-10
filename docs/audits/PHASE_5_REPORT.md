@@ -112,8 +112,8 @@ Updated; screenshots regenerated. The journey screenshot used `jt=0.5`, which is
 
 ### Remaining limitations and merge blockers
 
-- No claim is expert reviewed. The dataset licence still needs owner approval.
+- No claim is expert reviewed. The dataset licence was approved by the owner after this review: CC BY 4.0 for original data and documentation, MIT for software, third-party material untouched ([../LICENSING.md](../LICENSING.md)).
 - The Zhao Rugua text was not read in Chinese; later insertions into the Zhufan zhi cannot be shown or excluded.
 - Roles other than five templates remain unsupported; large map, journey and 50-passage items from the first brief are still not done.
 - The map-viewer screenshot has no external images in this environment.
-- Blocking merge: the licence decision and a reviewer's approval of PR #4. No technical blocker is known.
+- Blocking merge: a reviewer's approval of PR #4. The licence decision is made. No technical blocker is known.

@@ -7,7 +7,7 @@ Phase 5 status (what was and was not done) is in [docs/audits/PHASE_5_REPORT.md]
 - Expert review of the 369 passage-checked claims and all sources (none exist yet; workflow in [docs/EXPERT_REVIEW.md](docs/EXPERT_REVIEW.md)). Phase 5 passage-checked only 7 more claims against a target of 50.
 - Maps still not added (Commons API was rate-limited in Phase 5; LoC item pages challenged): the maps not yet added (Kangnido, Da Ming Hun Yi Tu, Fra Mauro, Catalan Atlas, Cantino, Ulm Ptolemy); Maya, Taíno and Tasman perspectives (sources not yet read); Pleiades checks for the new approximate points (including the Phase 5 ports and Silk Road towns); further role scenarios (Moravia/Bohemia, Venetian merchant, Islamic scholar, Indian Ocean sailor, Han official, Mexica commoner) once sources are read.
 - Re-verify each Commons image licence on its file page.
-- Owner decision on the dataset licence ([docs/LICENSING.md](docs/LICENSING.md)).
+- ~~Owner decision on the dataset licence~~ Decided 2026-12-10: CC BY 4.0 for original data and documentation, MIT for software ([docs/LICENSING.md](docs/LICENSING.md)).
 
 **Geometry**
 - Replace the 31 modern country outlines used for visited/reliable knowledge and the 10 schematic circles with points, routes, coasts or defensible regions.

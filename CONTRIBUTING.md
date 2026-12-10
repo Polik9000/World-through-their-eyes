@@ -27,6 +27,9 @@ Found an error? Use the *Correction* issue template, or fix it in a PR: change t
 - **Gallery map:** only public-domain or clearly licensed images; fill the `image.license`, `limitations` and `overlayPolicy` (use `none` unless properly georeferenced).
 - **Reconstruction geometry:** must carry a `caveat` and citations; it is a modern interpretation.
 
+## Licensing of contributions
+Software you contribute is MIT. Original data and documentation you contribute is CC BY 4.0. Do not submit material you cannot license on those terms; mark any third-party material and its licence, and keep quotations short and cited. See [docs/LICENSING.md](docs/LICENSING.md).
+
 ## Validators catch
 schema errors, duplicate ids/claims, unknown references, claims outside a perspective's existence, anachronistic citations, bad geometry, missing licences. They cannot catch a wrong fact — reviewers must.
 

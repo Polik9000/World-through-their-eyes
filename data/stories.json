@@ -1,0 +1,254 @@
+[
+ {
+  "id": "polo-seen-and-heard",
+  "title": "Marco Polo: what he says he saw, and what he only heard",
+  "summary": "Follow one traveller’s book and watch how the atlas separates places he says he reached, places he describes on the route, and stories told to him — including one he got wrong.",
+  "steps": [
+   {
+    "title": "The starting point",
+    "text": "The book begins in Venice. The atlas treats the Prologue as the traveller’s own account, written down decades later with a professional writer.",
+    "claimIds": [
+     "marco-polo-venice-visited-1271"
+    ],
+    "state": {
+     "perspectiveId": "marco-polo",
+     "year": 1271,
+     "mode": "known",
+     "featureId": "venice"
+    },
+    "caution": "The date 1271 is an editor’s date for the departure; the text gives no year here."
+   },
+   {
+    "title": "A place he says he was",
+    "text": "At Badakhshan the book says its author was ill for about a year. This is the strongest kind of claim the atlas records: presence stated in the source.",
+    "claimIds": [
+     "marco-polo-badakhshan-visited-1273"
+    ],
+    "state": {
+     "perspectiveId": "marco-polo",
+     "year": 1273,
+     "mode": "known",
+     "featureId": "badakhshan"
+    }
+   },
+   {
+    "title": "The court of the Great Khan",
+    "text": "At Khanbaliq (Cambaluc) the book says the Emperor sent its author on business to the west. Compare it with Kashgar, which is described as a trading centre without this claim stating that he stopped there.",
+    "claimIds": [
+     "marco-polo-khanbaliq-visited-1275",
+     "marco-polo-kashgar-reliable-1274"
+    ],
+    "state": {
+     "perspectiveId": "marco-polo",
+     "year": 1275,
+     "mode": "known",
+     "featureId": "khanbaliq"
+    }
+   },
+   {
+    "title": "A disputed episode",
+    "text": "Yangzhou is one of the episodes scholars argue about. The atlas keeps it on the record but marks it disputed rather than choosing a side.",
+    "claimIds": [
+     "marco-polo-yangzhou-visited-1282"
+    ],
+    "state": {
+     "perspectiveId": "marco-polo",
+     "year": 1282,
+     "mode": "known",
+     "featureId": "yangzhou"
+    },
+    "caution": "Whether Polo held office in Yangzhou is debated; the claim records only what the book says."
+   },
+   {
+    "title": "Heard, not seen",
+    "text": "Chipangu (Japan) is described from what others reported. The atlas marks it an indirect report, uncertain, rather than a visit.",
+    "claimIds": [
+     "marco-polo-chipangu-indirect-1291"
+    ],
+    "state": {
+     "perspectiveId": "marco-polo",
+     "year": 1291,
+     "mode": "known",
+     "featureId": "chipangu"
+    }
+   },
+   {
+    "title": "A mistake on the record",
+    "text": "The book’s ‘Madeigascar’ is recorded as a misconception: the editor argues it mixes Madagascar with information about the Somali coast. What a traveller got wrong is evidence too.",
+    "claimIds": [
+     "marco-polo-madagascar-misconception-1291"
+    ],
+    "state": {
+     "perspectiveId": "marco-polo",
+     "year": 1291,
+     "mode": "known",
+     "featureId": "madagascar"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pigafetta-round-the-world",
+  "title": "Pigafetta: round the world, as one crew member recorded it",
+  "summary": "Seven moments from the first circumnavigation, each tied to a passage in Antonio Pigafetta’s own account, with the marvel he repeats kept apart from the places he reached.",
+  "steps": [
+   {
+    "title": "Waiting in Seville",
+    "text": "He says he came to Seville and waited three months for the fleet to be ready.",
+    "claimIds": [
+     "pigafetta-seville-visited-1519"
+    ],
+    "state": {
+     "perspectiveId": "pigafetta",
+     "year": 1519,
+     "mode": "known",
+     "featureId": "seville"
+    }
+   },
+   {
+    "title": "A marvel he did not see",
+    "text": "He repeats a tale of a Canary island watered by a dripping tree — and does not claim to have been there. The atlas records a report, not a visit.",
+    "claimIds": [
+     "pigafetta-canary-islands-indirect-report-1519",
+     "pigafetta-canary-islands-visited-1519"
+    ],
+    "state": {
+     "perspectiveId": "pigafetta",
+     "year": 1519,
+     "mode": "known",
+     "featureId": "canary-islands"
+    }
+   },
+   {
+    "title": "Winter at Port St Julian",
+    "text": "The crew wintered here for about five months. The atlas flags that the port’s modern identification is an editor’s, not the text’s.",
+    "claimIds": [
+     "pigafetta-port-san-julian-visited-1520"
+    ],
+    "state": {
+     "perspectiveId": "pigafetta",
+     "year": 1520,
+     "mode": "known",
+     "featureId": "port-san-julian"
+    }
+   },
+   {
+    "title": "Into the strait",
+    "text": "He writes ‘we’ when the fleet enters the strait, though the first discovery was made by two scouting ships.",
+    "claimIds": [
+     "pigafetta-strait-of-magellan-visited-1520"
+    ],
+    "state": {
+     "perspectiveId": "pigafetta",
+     "year": 1520,
+     "mode": "known",
+     "featureId": "strait-of-magellan"
+    }
+   },
+   {
+    "title": "Cebu and a lost captain",
+    "text": "The account names Zubu, its king, and the nearby island where the captain-general died.",
+    "claimIds": [
+     "pigafetta-cebu-visited-1521"
+    ],
+    "state": {
+     "perspectiveId": "pigafetta",
+     "year": 1521,
+     "mode": "known",
+     "featureId": "cebu"
+    }
+   },
+   {
+    "title": "The Spice Islands",
+    "text": "He dates the arrival at Tidore to the day, which is rare precision in this atlas.",
+    "claimIds": [
+     "pigafetta-tidore-visited-1521"
+    ],
+    "state": {
+     "perspectiveId": "pigafetta",
+     "year": 1521,
+     "mode": "known",
+     "featureId": "tidore"
+    }
+   },
+   {
+    "title": "Rounding the Cape",
+    "text": "The homeward ship spent nine weeks off the Cape of Good Hope before it could round it.",
+    "claimIds": [
+     "pigafetta-cape-of-good-hope-visited-1522"
+    ],
+    "state": {
+     "perspectiveId": "pigafetta",
+     "year": 1522,
+     "mode": "known",
+     "featureId": "cape-of-good-hope"
+    }
+   }
+  ]
+ },
+ {
+  "id": "three-maps-three-worlds",
+  "title": "Three maps, three ways of picturing the world",
+  "summary": "A religious map with east at the top, an Arabic map with south at the top, and a printed map that names America. Each is shown in its own space, never warped onto a modern projection.",
+  "steps": [
+   {
+    "title": "East at the top",
+    "text": "The Hereford map is arranged around meaning, not distance. Jerusalem sits near the centre and Paradise at the edge.",
+    "claimIds": [],
+    "state": {
+     "mode": "known",
+     "worldMapId": "wm-hereford",
+     "worldMapAnn": "here-jerusalem"
+    },
+    "caution": "The identification of the central city was made by visual inspection of a small image."
+   },
+   {
+    "title": "South at the top",
+    "text": "In the Idrisi map the Nile rises from a labelled mountain range at the top. Whether a modern range matches is disputed.",
+    "claimIds": [],
+    "state": {
+     "mode": "known",
+     "worldMapId": "wm-idrisi",
+     "worldMapAnn": "idr-moon"
+    }
+   },
+   {
+    "title": "A new name",
+    "text": "The 1507 map prints the name America on the southern landmass. The map names only that part of the New World.",
+    "claimIds": [],
+    "state": {
+     "mode": "known",
+     "worldMapId": "wm-waldseemuller",
+     "worldMapAnn": "wald-america"
+    }
+   }
+  ]
+ },
+ {
+  "id": "same-century-different-horizons",
+  "title": "Same century, different horizons",
+  "summary": "A peasant and a famous traveller, both in 13th-century Latin Europe, sorted by the quality of the evidence for what each could know.",
+  "steps": [
+   {
+    "title": "A village horizon",
+    "text": "For medieval peasants the atlas holds only scholarly generalisation and plausible estimates; nothing is documented in their own words.",
+    "claimIds": [],
+    "state": {
+     "mode": "known",
+     "persona": "medieval-peasants,1250,0,britain"
+    }
+   },
+   {
+    "title": "A traveller’s horizon",
+    "text": "Marco Polo’s own book documents far more places, but only because he wrote one. Comparing the two shows how unevenly the past is documented.",
+    "claimIds": [],
+    "state": {
+     "mode": "known",
+     "persona": "medieval-peasants,1250,0,britain",
+     "personaB": "marco-polo,1275,0,"
+    },
+    "caution": "Different people, different kinds of evidence: this is not a measure of how much each ‘really’ knew."
+   }
+  ]
+ }
+]

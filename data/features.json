@@ -1435,5 +1435,677 @@
   "geometryQuality": "point",
   "geometrySource": "Modern position of Elephantine island, Aswan (approximate)",
   "geometryMethod": "Single point at the island."
+ },
+ {
+  "id": "venice",
+  "modernName": "Venice",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     12.32,
+     45.44
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "acre",
+  "modernName": "Acre (Akko)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     35.08,
+     32.92
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "ayas",
+  "modernName": "Ayas (Layas, Yumurtalik)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     35.78,
+     36.76
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby.",
+  "geometryNotes": "Polo writes \"Layas\", the Cilician port of the Armenian kingdom."
+ },
+ {
+  "id": "tabriz",
+  "modernName": "Tabriz",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     46.29,
+     38.08
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "yazd",
+  "modernName": "Yazd",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     54.37,
+     31.9
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "kerman",
+  "modernName": "Kerman",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     57.08,
+     30.28
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "hormuz",
+  "modernName": "Hormuz (Minab plain, Old Hormuz)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     57.08,
+     27.15
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point in the Minab plain where Old Hormuz is conventionally placed; the exact site is discussed in the edition notes and is not settled here."
+ },
+ {
+  "id": "badakhshan",
+  "modernName": "Badakhshan (Fayzabad)",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     70.58,
+     37.12
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at Fayzabad, the modern provincial centre; it marks the kingdom named by Polo but not its extent.",
+  "geometryNotes": "A point does not imply knowledge of the whole of Badakhshan."
+ },
+ {
+  "id": "kashgar",
+  "modernName": "Kashgar",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     75.99,
+     39.47
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "khotan",
+  "modernName": "Khotan (Hotan)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     79.92,
+     37.11
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "lop",
+  "modernName": "Lop (Charkhlik / Ruoqiang)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     88.17,
+     39.02
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at Charkhlik (Ruoqiang), the conventional identification of the \"city of Lop\" at the edge of the desert."
+ },
+ {
+  "id": "ganzhou",
+  "modernName": "Ganzhou (Zhangye) — Polo's Campichu",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     100.45,
+     38.93
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "shangdu",
+  "modernName": "Shangdu (Xanadu) — Polo's Chandu / Kemenfu",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     116.18,
+     42.36
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the ruins of Shangdu. The Prologue's \"Kemenfu\" is identified with Kaipingfu/Shangdu in the edition notes."
+ },
+ {
+  "id": "khanbaliq",
+  "modernName": "Khanbaliq (Beijing) — Polo's Cambaluc",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     116.39,
+     39.91
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "xian",
+  "modernName": "Xi'an — Polo's Kenjanfu (conventional identification)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     108.94,
+     34.34
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby.",
+  "geometryNotes": "The identification of Kenjanfu with Xi'an is conventional and was not re-derived here."
+ },
+ {
+  "id": "chengdu",
+  "modernName": "Chengdu — Polo's Sindafu (conventional identification)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     104.07,
+     30.57
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "kunming",
+  "modernName": "Kunming — Polo's Yachi, in Carajan (conventional identification)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     102.83,
+     24.88
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby.",
+  "geometryNotes": "Polo's \"Carajan\" is a province; this point marks the city conventionally identified as its capital Yachi."
+ },
+ {
+  "id": "yangzhou",
+  "modernName": "Yangzhou — Polo's Yanju",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     119.41,
+     32.39
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "xiangyang",
+  "modernName": "Xiangyang — Polo's Saianfu",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     112.12,
+     32.01
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "hangzhou",
+  "modernName": "Hangzhou — Polo's Kinsay",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     120.16,
+     30.27
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "quanzhou",
+  "modernName": "Quanzhou — Polo's Zayton",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     118.59,
+     24.87
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "champa",
+  "modernName": "Champa coast (central Vietnam) — Polo's Chamba",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     109.2,
+     13.8
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point on the central Vietnamese coast; Polo's \"Chamba\" is a kingdom and the point marks no particular port.",
+  "geometryNotes": "A point does not imply knowledge of the whole kingdom."
+ },
+ {
+  "id": "samudra",
+  "modernName": "Samudra (northern Sumatra) — Polo's Samara",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     97.6,
+     5.2
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point near Samudra-Pasai (Aceh), the conventional identification of \"Samara\" on Polo's \"Java the Less\" (Sumatra)."
+ },
+ {
+  "id": "seilan",
+  "modernName": "Sri Lanka (island, centre point) — Polo's Seilan",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     80.77,
+     7.87
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point near the centre of the island; it marks the island, not its extent."
+ },
+ {
+  "id": "maabar",
+  "modernName": "Maabar (Coromandel coast; point at Mylapore)",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     80.27,
+     13.03
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at Mylapore (Chennai), the shrine of St Thomas described in the Maabar chapters. Maabar itself is a coastal kingdom.",
+  "geometryNotes": "A point does not imply knowledge of the whole coast."
+ },
+ {
+  "id": "trebizond",
+  "modernName": "Trebizond (Trabzon)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.72,
+     41.0
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "constantinople",
+  "modernName": "Constantinople (Istanbul)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     28.98,
+     41.01
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "madagascar",
+  "modernName": "Madagascar (island, centre point)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     46.8,
+     -19.0
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point near the centre of the island; it marks the island, not its extent."
+ },
+ {
+  "id": "zanzibar",
+  "modernName": "Zanzibar (Unguja)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.2,
+     -6.13
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point on the island."
+ },
+ {
+  "id": "chipangu",
+  "modernName": "Chipangu (Polo's name for an island kingdom east of China; conventionally Japan)",
+  "kind": "island",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Polo gives only a distance (1500 miles from the continent). No defensible location is drawn."
+ },
+ {
+  "id": "land-of-darkness",
+  "modernName": "Land of Darkness (legendary northern region)",
+  "kind": "mythical",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A legendary region reported to Polo; deliberately not drawn."
+ },
+ {
+  "id": "seville",
+  "modernName": "Seville",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -5.99,
+     37.39
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; Pigafetta's own place may have lain nearby."
+ },
+ {
+  "id": "brazil-rio-bay",
+  "modernName": "Rio de Janeiro bay (Pigafetta’s ‘Verzin’)",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -43.17,
+     -22.91
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern bay; the text names a country, 'Verzin', not a harbour. The identification with Rio rests on the editors' chronology and Stanley's note."
+ },
+ {
+  "id": "port-san-julian",
+  "modernName": "Puerto San Julián",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -67.72,
+     -49.31
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; Pigafetta's own place may have lain nearby."
+ },
+ {
+  "id": "strait-of-magellan",
+  "modernName": "Strait of Magellan (entrance region)",
+  "kind": "sea",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -68.4,
+     -52.5
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point near the eastern entrance; the strait itself is several hundred kilometres long."
+ },
+ {
+  "id": "cebu",
+  "modernName": "Cebu",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     123.89,
+     10.31
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; Pigafetta's own place may have lain nearby."
+ },
+ {
+  "id": "tidore",
+  "modernName": "Tidore",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     127.4,
+     0.68
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the island's main town area."
+ },
+ {
+  "id": "timor",
+  "modernName": "Timor (village of Amaban area)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     124.0,
+     -9.9
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point on the island; the village Amaban is not securely located."
  }
 ]

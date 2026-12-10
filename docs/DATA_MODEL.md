@@ -40,3 +40,10 @@ Authoritative schemas: `schema/*.schema.json`. Files in `data/`:
 JSON-schema; unique ids; referential integrity; claims inside the perspective's existence period; individuals only within lifetimes; citation presence and locators; evidence-kind vs `evidenceType`; anachronism (claim year before the source's date); supersession consistency; duplicate claims; geometry ring closure and coordinate ranges; aggregate membership; gallery-map licence fields. Errors fail the build; warnings are reported.
 
 Full semantics of the temporal, attribution, geometry and verification fields: [HISTORICAL_DATA_STANDARDS.md](HISTORICAL_DATA_STANDARDS.md). Generated, not hand-edited: `public/data/geometry.json` (inline + modern geometry merged by `build-data`), `data/research/queue.json`, `docs/audits/VERIFICATION_REPORT.md`.
+
+
+## Phase 3 additions
+- **Journey** (`data/journeys.json`, `schema/journey.schema.json`): an itinerary of stops and segments for one individual. Stop `presence` is `attested_present`, `route_inferred`, `reported` or `rumour`; every stop points at claims of the same traveller. Segments have `routeCertainty` (documented / inferred / illustrative), `timingKind` and optional geometry; a segment without geometry says so and is drawn as a dashed connector.
+- **World map** (`data/world_maps.json`, `schema/world_map.schema.json`): annotations in normalised image coordinates (0–1, origin top-left) on a gallery map from `maps.json`. `identification` is `label_legible`, `inferred_from_position`, `disputed` or `no_modern_equivalent`; each annotation has a citation. `transformPolicy` is always `none`.
+- **Story** (`data/stories.json`, `schema/story.schema.json`): steps hold framing text and an app state; each step must point at claims, a map annotation or a persona, and the validator checks they exist and agree with the step year.
+- The persona engine (`src/lib/persona.ts`) has no data file: it regroups resolved claims by `evidenceBasis` and attribution.

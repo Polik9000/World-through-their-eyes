@@ -35,9 +35,10 @@ export function validateAtlas(data) {
   const err = (m) => errors.push(m), warn = (m) => warnings.push(m)
 
   // 1. Structure
-  const coll = [['perspectives', 'perspective'], ['features', 'feature'], ['sources', 'source'], ['claims', 'claim'], ['events', 'event'], ['transmissions', 'transmission'], ['maps', 'map'], ['historicalGeometry', 'historical_geometry']]
+  const coll = [['perspectives', 'perspective'], ['features', 'feature'], ['sources', 'source'], ['claims', 'claim'], ['events', 'event'], ['transmissions', 'transmission'], ['maps', 'map'], ['historicalGeometry', 'historical_geometry'], ['journeys', 'journey'], ['worldMaps', 'world_map'], ['stories', 'story']]
   for (const [key, sk] of coll) for (const item of data[key] || []) {
     const copy = { ...item }; delete copy._file
+    if (key === 'journeys') copy.stops = (item.stops || []).map(({ name, coordinates, ...st }) => st) // derived by normalise()
     if (key === 'claims') { // derived fields are added by normalise(); they are not authored
       delete copy.sourceIds
     }
@@ -196,6 +197,107 @@ export function validateAtlas(data) {
     for (const id of m.perspectiveIds || []) if (!P.has(id)) err(`map "${m.id}": unknown perspective "${id}"`)
     if (!m.image?.license) err(`map "${m.id}": image licence is required`)
     if (m.kind === 'modern_reconstruction' && m.overlayPolicy !== 'none') err(`map "${m.id}": modern reconstructions may not be offered as overlays`)
+  }
+
+  // 10. Journeys: itinerary (location) is kept apart from knowledge (claims); every stop is tied to claims of the same traveller.
+  for (const j of data.journeys || []) {
+    const w = `journey "${j.id}"`
+    const p = P.get(j.perspectiveId)
+    if (!p) { err(`${w}: unknown perspective "${j.perspectiveId}"`); continue }
+    if (p.type !== 'individual') err(`${w}: traveller perspective must be an individual`)
+    if (j.startYear < p.existsFrom || j.endYear > p.existsTo + 1) err(`${w}: period ${j.startYear}-${j.endYear} lies outside the lifetime of "${p.id}"`)
+    if (j.startYear > j.endYear) err(`${w}: startYear after endYear`)
+    const stops = new Map()
+    for (const st of j.stops || []) {
+      const sw = `${w}, stop "${st.id}"`
+      if (stops.has(st.id)) err(`${sw}: duplicate stop id`)
+      stops.set(st.id, st)
+      const f = F.get(st.featureId)
+      if (!f) { err(`${sw}: unknown feature "${st.featureId}"`); continue }
+      if (!(st.coordinates && lonLatOk(st.coordinates))) err(`${sw}: feature "${st.featureId}" has no point geometry; journey stops must be points`)
+      const kinds = []
+      for (const cid of st.claimIds || []) {
+        const c = C.get(cid)
+        if (!c) { err(`${sw}: unknown claim "${cid}"`); continue }
+        if (c.perspectiveId !== j.perspectiveId) err(`${sw}: claim "${cid}" belongs to another perspective`)
+        if (c.featureId !== st.featureId) err(`${sw}: claim "${cid}" concerns feature "${c.featureId}", not "${st.featureId}"`)
+        kinds.push(c.knowledgeType)
+      }
+      if (st.presence === 'attested_present' && !kinds.includes('visited')) err(`${sw}: attested_present needs at least one 'visited' claim (presence must be stated by the source)`)
+      if (st.presence === 'route_inferred' && kinds.includes('visited')) warn(`${sw}: route_inferred but a 'visited' claim exists; consider attested_present`)
+      if (st.presence === 'route_inferred' && !st.onRoute) err(`${sw}: route_inferred stops must be on the route`)
+      if (['reported', 'rumour'].includes(st.presence) && (st.onRoute || kinds.includes('visited'))) err(`${sw}: ${st.presence} places are not on the route and must not have 'visited' claims`)
+    }
+    let prev = null
+    for (const sg of j.segments || []) {
+      const gw = `${w}, segment "${sg.id}"`
+      for (const k of ['from', 'to']) { const st = stops.get(sg[k]); if (!st) err(`${gw}: unknown stop "${sg[k]}"`); else if (!st.onRoute) err(`${gw}: stop "${st.id}" is not on the route`) }
+      if (sg.arriveYear < sg.departYear) err(`${gw}: arrives before it departs`)
+      if (sg.departYear < j.startYear || sg.arriveYear > j.endYear) err(`${gw}: outside the journey period`)
+      if (prev) {
+        if (prev.to !== sg.from) err(`${gw}: starts at "${sg.from}" but the previous segment ended at "${prev.to}"`)
+        if (sg.departYear < prev.arriveYear) err(`${gw}: departs before the previous segment arrived`)
+      }
+      prev = sg
+      for (const ct of sg.citations || []) { if (!S.has(ct.sourceId)) err(`${gw}: unknown source "${ct.sourceId}"`); if (!ct.locator || ct.locator.length < 2) err(`${gw}: citation needs a locator`) }
+      if (['documented', 'inferred'].includes(sg.routeCertainty) && !(sg.citations || []).length) err(`${gw}: ${sg.routeCertainty} routes need at least one citation`)
+      if (sg.geometry && /^none/i.test(sg.geometrySource)) err(`${gw}: geometry present but geometrySource says none`)
+      if (sg.geometry) walkCoords(sg.geometry.coordinates, (c) => { if (!lonLatOk(c)) err(`${gw}: invalid coordinate ${JSON.stringify(c)}`) })
+      if (!sg.geometry && !/connector|none/i.test(sg.geometrySource)) err(`${gw}: a segment without geometry must say so in geometrySource`)
+      if (sg.timingKind === 'documented' && !(sg.citations || []).length) err(`${gw}: documented timing needs a citation`)
+    }
+    const segs = j.segments || []
+    if (segs.length && (segs[0].departYear !== j.startYear || segs[segs.length - 1].arriveYear !== j.endYear)) err(`${w}: journey period must equal the first departure and last arrival`)
+    const used = new Set(segs.flatMap((s) => [s.from, s.to]))
+    for (const st of stops.values()) if (st.onRoute && !used.has(st.id)) err(`${w}: on-route stop "${st.id}" is used by no segment`)
+  }
+
+  // 11. Historical world representations: image space only; every annotation is cited and honest about how it was identified.
+  const GM = new Map((data.maps || []).map((m) => [m.id, m]))
+  for (const w of data.worldMaps || []) {
+    const ww = `worldMap "${w.id}"`
+    const gm = GM.get(w.mapId)
+    if (!gm) err(`${ww}: unknown gallery map "${w.mapId}"`)
+    else if (gm.kind === 'modern_reconstruction') err(`${ww}: modern reconstructions are not historical representations`)
+    else if (gm.overlayPolicy !== 'none') err(`${ww}: gallery map "${gm.id}" must have overlayPolicy none (no warping is implemented)`)
+    const seen = new Set()
+    for (const a of w.annotations || []) {
+      const aw = `${ww}, annotation "${a.id}"`
+      if (seen.has(a.id)) err(`${aw}: duplicate id`)
+      seen.add(a.id)
+      if (a.featureId && !F.has(a.featureId)) err(`${aw}: unknown feature "${a.featureId}"`)
+      for (const ct of a.citations || []) { if (!S.has(ct.sourceId)) err(`${aw}: unknown source "${ct.sourceId}"`); if (!ct.locator || ct.locator.length < 2) err(`${aw}: citation needs a locator`) }
+      if (a.identification === 'label_legible' && a.labelLegible === false) err(`${aw}: identification says the label is legible but labelLegible is false`)
+      if (a.identification === 'inferred_from_position' && a.labelLegible === true) warn(`${aw}: inferred from position but the label is marked legible`)
+      if (a.identification === 'no_modern_equivalent' && /^(the )?modern equivalent:/i.test(a.modernEquivalent)) err(`${aw}: no_modern_equivalent must not state a modern equivalent`)
+    }
+    if (w.coordinateSpace?.symbolic && !/never|no |none|would invent|not offered/i.test(w.coordinateSpace.transformNote)) warn(`${ww}: symbolic map should explain why it is not georeferenced`)
+  }
+
+  // 12. Stories: framing text only. Every step must point at existing, consistent data.
+  const WM = new Map((data.worldMaps || []).map((w) => [w.id, w]))
+  const personaOk = (v, w) => { const [pid, y] = String(v).split(','); const p = P.get(pid); if (!p) return err(`${w}: unknown persona perspective "${pid}"`); if (!Number.isInteger(+y)) err(`${w}: persona year is not an integer`) }
+  for (const s of data.stories || []) {
+    s.steps.forEach((st, i) => {
+      const w = `story "${s.id}", step ${i + 1}`
+      const sp = st.state.perspectiveId
+      if (sp && !P.has(sp)) err(`${w}: unknown perspective "${sp}"`)
+      if (st.state.featureId && !F.has(st.state.featureId)) err(`${w}: unknown feature "${st.state.featureId}"`)
+      if (sp && st.state.year != null) { const p = P.get(sp); if (p && (st.state.year < p.existsFrom || st.state.year > p.existsTo)) err(`${w}: year ${st.state.year} is outside "${sp}"`) }
+      for (const cid of st.claimIds || []) {
+        const c = C.get(cid)
+        if (!c) { err(`${w}: unknown claim "${cid}"`); continue }
+        if (sp && c.perspectiveId !== sp) err(`${w}: claim "${cid}" belongs to "${c.perspectiveId}", not "${sp}"`)
+        if (st.state.year != null && c.firstDocumentedYear > st.state.year) err(`${w}: claim "${cid}" starts in ${c.firstDocumentedYear}, after the step year ${st.state.year}`)
+      }
+      if (st.state.worldMapId) {
+        const wm = WM.get(st.state.worldMapId)
+        if (!wm) err(`${w}: unknown world map "${st.state.worldMapId}"`)
+        else if (st.state.worldMapAnn && !wm.annotations.some((a) => a.id === st.state.worldMapAnn)) err(`${w}: unknown annotation "${st.state.worldMapAnn}"`)
+      }
+      for (const k of ['persona', 'personaB']) if (st.state[k]) personaOk(st.state[k], `${w} ${k}`)
+      if (!(st.claimIds || []).length && !st.state.worldMapId && !st.state.persona) err(`${w}: a step must point at claims, a map annotation or a persona; text alone would be unsourced`)
+    })
   }
   return { errors, warnings }
 }

@@ -1,0 +1,34 @@
+{
+ "$id": "story",
+ "title": "Story",
+ "description": "A curated walk through existing atlas data. A story adds framing text only; every factual statement shown comes from the claims, annotations or personas a step points to.",
+ "type": "object",
+ "required": ["id", "title", "summary", "steps"],
+ "additionalProperties": false,
+ "properties": {
+  "id": { "type": "string" },
+  "title": { "type": "string" },
+  "summary": { "type": "string" },
+  "steps": {
+   "type": "array", "minItems": 2,
+   "items": {
+    "type": "object", "additionalProperties": false,
+    "required": ["title", "text", "state"],
+    "properties": {
+     "title": { "type": "string" },
+     "text": { "type": "string", "description": "Editorial framing. Must not add facts that are not in the linked claims." },
+     "caution": { "type": "string" },
+     "claimIds": { "type": "array", "items": { "type": "string" } },
+     "state": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+       "perspectiveId": { "type": "string" }, "year": { "type": "integer" }, "mode": { "enum": ["known", "recon", "actual", "transmission", "compare", "journey"] },
+       "featureId": { "type": ["string", "null"] }, "worldMapId": { "type": "string" }, "worldMapAnn": { "type": "string" },
+       "persona": { "type": "string" }, "personaB": { "type": "string" }
+      }
+     }
+    }
+   }
+  }
+ }
+}

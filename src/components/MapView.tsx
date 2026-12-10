@@ -4,11 +4,16 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import type { Loaded } from '../lib/data'
 import type { FeatureStyle, Theme } from '../lib/palette'
 import { PALETTE } from '../lib/palette'
-import type { HistoricalGeometry, Transmission } from '../lib/types'
+import type { HistoricalGeometry, Journey, Transmission } from '../lib/types'
+import { positionAt, segmentLine, segmentState } from '../lib/journey'
 import { routeProgress, slicePath } from '../lib/transmission'
 
 export interface MapViewState { center: [number, number]; zoom: number }
 export interface TxView { t: Transmission; year: number }
+export interface JourneyMapView {
+  j: Journey; t: number; showRoute: boolean; selectedSeg: string | null; selectedStop: string | null; reached: Set<string>; known: Set<string>
+  stopLabel: (presence: string, disputed: boolean) => string; travellerLabel: string
+}
 interface Props {
   data: Loaded; theme: Theme; actual: boolean; fog?: boolean; globe?: boolean
   styles: Map<string, FeatureStyle>; labels: Map<string, string>
@@ -16,6 +21,7 @@ interface Props {
   hist: HistoricalGeometry[]; tx: TxView[]; onSelectTx: (id: string) => void
   view?: MapViewState; onView?: (v: MapViewState) => void
   fitToken: number; ariaLabel: string; testId?: string
+  journey?: JourneyMapView | null; onJourneySeg?: (id: string) => void; onJourneyStop?: (id: string) => void
 }
 
 const SRC = 'geo'
@@ -44,6 +50,8 @@ export default function MapView(p: Props) {
   const applied = useRef(new Set<string>())
   const markers = useRef(new Map<string, maplibregl.Marker>())
   const histMarkers = useRef<maplibregl.Marker[]>([])
+  const stopMarkers = useRef(new Map<string, maplibregl.Marker>())
+  const travellerMarker = useRef<maplibregl.Marker | null>(null)
   const live = useRef(p); live.current = p
   const syncing = useRef(false)
 
@@ -77,6 +85,7 @@ export default function MapView(p: Props) {
       map.addSource('hist', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('tx', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('txpts', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
+      map.addSource('jroute', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       const fs = (k: string, d: unknown) => ['coalesce', ['feature-state', k], d] as maplibregl.ExpressionSpecification
       map.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': pl.land } })
       map.addLayer({ id: 'land-line', type: 'line', source: 'land', paint: { 'line-color': pl.landLine, 'line-width': 0.8 } })
@@ -98,12 +107,22 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'tx-solid', type: 'line', source: 'tx', filter: ['==', ['get', 'dashed'], false], paint: { 'line-color': pl.route, 'line-width': 3, 'line-opacity': 0.95 } })
       map.addLayer({ id: 'tx-dash', type: 'line', source: 'tx', filter: ['==', ['get', 'dashed'], true], paint: { 'line-color': pl.route, 'line-width': 3, 'line-dasharray': [1.2, 1.6], 'line-opacity': 0.95 } })
       map.addLayer({ id: 'txpts', type: 'circle', source: 'txpts', paint: { 'circle-radius': ['case', ['==', ['get', 'head'], true], 6, 4.5], 'circle-color': ['case', ['==', ['get', 'documented'], true], pl.route, 'rgba(0,0,0,0)'], 'circle-stroke-color': pl.route, 'circle-stroke-width': 2 } })
+      // Journey legs. Every leg is a connector without known geometry, so certainty is encoded by dash pattern (not colour alone).
+      const jop = ['match', ['get', 'state'], 'future', 0.4, 'current', 1, 0.85] as maplibregl.ExpressionSpecification
+      const jw = ['case', ['==', ['get', 'sel'], true], 5, 3] as maplibregl.ExpressionSpecification
+      const jc = ['case', ['==', ['get', 'sel'], true], pl.text, pl.route] as maplibregl.ExpressionSpecification
+      map.addLayer({ id: 'jroute-hit', type: 'line', source: 'jroute', paint: { 'line-width': 16, 'line-opacity': 0.01, 'line-color': '#000' } })
+      map.addLayer({ id: 'jroute-doc', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'documented'], paint: { 'line-color': jc, 'line-width': jw, 'line-opacity': jop, 'line-dasharray': [4, 1.5] } })
+      map.addLayer({ id: 'jroute-inf', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'inferred'], paint: { 'line-color': jc, 'line-width': jw, 'line-opacity': jop, 'line-dasharray': [1.6, 1.6] } })
+      map.addLayer({ id: 'jroute-ill', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'illustrative'], paint: { 'line-color': jc, 'line-width': ['case', ['==', ['get', 'sel'], true], 4, 2], 'line-opacity': jop, 'line-dasharray': [0.4, 2.2] } })
       setReady(true)
     })
     map.on('click', (e) => {
       const L = live.current
       const tx = map.queryRenderedFeatures(e.point, { layers: ['tx-hit'] })
       if (tx.length) { L.onSelectTx(String(tx[0].properties!.id)); return }
+      const jr = map.queryRenderedFeatures(e.point, { layers: ['jroute-hit'] })
+      if (jr.length && L.journey) { L.onJourneySeg?.(String(jr[0].properties!.id)); return }
       const hits = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point'] })
       const ids = [...new Set(hits.map((h) => String(h.id ?? h.properties?.id)))]
       const withState = ids.filter((i) => L.styles.has(i))
@@ -111,7 +130,7 @@ export default function MapView(p: Props) {
       pool.sort((a, b) => (meta.get(a)?.area ?? 0) - (meta.get(b)?.area ?? 0))
       L.onSelect(pool.length ? pool[0] : null)
     })
-    map.on('mousemove', (e) => { const f = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point', 'tx-hit'] }); map.getCanvas().style.cursor = f.length ? 'pointer' : '' })
+    map.on('mousemove', (e) => { const f = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point', 'tx-hit', 'jroute-hit'] }); map.getCanvas().style.cursor = f.length ? 'pointer' : '' })
     map.on('moveend', () => declutter())
     map.on('move', (e) => {
       if (syncing.current || !(e as { originalEvent?: unknown }).originalEvent) return
@@ -119,7 +138,7 @@ export default function MapView(p: Props) {
     })
     mapRef.current = map
     ;(window as unknown as { __maps?: maplibregl.Map[] }).__maps = [...((window as unknown as { __maps?: maplibregl.Map[] }).__maps ?? []), map]
-    return () => { map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; applied.current.clear() }
+    return () => { map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; applied.current.clear() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -151,6 +170,7 @@ export default function MapView(p: Props) {
     map.setPaintProperty('geo-sel', 'line-color', pl.text)
     map.setPaintProperty('geo-point', 'circle-stroke-color', pl.text)
     for (const l of ['tx-solid', 'tx-dash']) map.setPaintProperty(l, 'line-color', pl.route)
+    for (const l of ['jroute-doc', 'jroute-inf', 'jroute-ill']) map.setPaintProperty(l, 'line-color', ['case', ['==', ['get', 'sel'], true], pl.text, pl.route] as maplibregl.ExpressionSpecification)
     map.setPaintProperty('txpts', 'circle-stroke-color', pl.route)
     map.setPaintProperty('hist-fill', 'fill-color', pl.recon); map.setPaintProperty('hist-line', 'line-color', pl.recon)
     for (const k of ['hatch', 'dots', 'cross', 'recon'] as const) { if (map.hasImage(`pat-${k}`)) map.removeImage(`pat-${k}`); map.addImage(`pat-${k}`, pattern(k, k === 'recon' ? pl.recon : pl.pattern), { pixelRatio: 2 }) }
@@ -250,10 +270,61 @@ export default function MapView(p: Props) {
     ;(map.getSource('txpts') as maplibregl.GeoJSONSource).setData({ type: 'FeatureCollection', features: pts })
   }, [p.tx, ready])
 
+  // ---- journey: route legs (geometry), place markers and traveller (DOM, keyboard-focusable) ----
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    const J = p.journey
+    const src = map.getSource('jroute') as maplibregl.GeoJSONSource
+    if (!J) {
+      src.setData({ type: 'FeatureCollection', features: [] })
+      stopMarkers.current.forEach((m) => m.remove()); stopMarkers.current.clear(); travellerMarker.current?.remove(); travellerMarker.current = null
+      return
+    }
+    src.setData({ type: 'FeatureCollection', features: J.showRoute ? J.j.segments.map((sg) => ({ type: 'Feature' as const, properties: { id: sg.id, certainty: sg.routeCertainty, state: segmentState(sg, J.t), sel: sg.id === J.selectedSeg }, geometry: { type: 'LineString' as const, coordinates: segmentLine(J.j, sg) } })) : [] })
+    const want = new Set(J.showRoute ? J.j.stops.map((st) => st.id) : []) // 'Known world only' shows no positions at all
+    for (const [id, m] of stopMarkers.current) if (!want.has(id)) { m.remove(); stopMarkers.current.delete(id) }
+    for (const st of J.j.stops) {
+      if (!want.has(st.id)) continue
+      let m = stopMarkers.current.get(st.id)
+      if (!m) {
+        const el = document.createElement('button'); el.type = 'button'
+        el.addEventListener('click', (ev) => { ev.stopPropagation(); live.current.onJourneyStop?.(st.id) })
+        m = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(st.coordinates).addTo(map); stopMarkers.current.set(st.id, m)
+      }
+      const el = m.getElement()
+      const state = st.onRoute ? (J.reached.has(st.id) ? 'reached' : 'future') : (J.known.has(st.id) ? 'reached' : 'future')
+      el.className = `jstop ${st.presence}${st.disputed ? ' disputed' : ''} ${state}${st.id === J.selectedStop ? ' sel' : ''}`
+      el.setAttribute('aria-label', `${st.name.split(' — ')[0]}: ${J.stopLabel(st.presence, !!st.disputed)}`)
+      el.dataset.stop = st.id
+      el.textContent = st.disputed ? '?' : ''
+    }
+    const pos = positionAt(J.j, J.t)
+    if (!J.showRoute) { travellerMarker.current?.remove(); travellerMarker.current = null }
+    else {
+      if (!travellerMarker.current) {
+        const el = document.createElement('div'); el.className = 'jtraveller'; el.setAttribute('role', 'img')
+        travellerMarker.current = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(pos.coordinates).addTo(map)
+      }
+      travellerMarker.current.setLngLat(pos.coordinates)
+      const el = travellerMarker.current.getElement(); el.setAttribute('aria-label', J.travellerLabel); el.classList.toggle('approx', pos.approximate); el.dataset.t = String(Math.round(J.t * 100) / 100)
+    }
+  }, [p.journey, ready])
+
+  // ---- fit to the whole journey when requested ----
+  useEffect(() => {
+    const map = mapRef.current, J = live.current.journey
+    if (!map || !ready || !J || p.fitToken === 0) return
+    const bb: [number, number, number, number] = [180, 90, -180, -90]
+    for (const st of J.j.stops) { bb[0] = Math.min(bb[0], st.coordinates[0]); bb[1] = Math.min(bb[1], st.coordinates[1]); bb[2] = Math.max(bb[2], st.coordinates[0]); bb[3] = Math.max(bb[3], st.coordinates[1]) }
+    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 56, maxZoom: 5, duration: reduced() ? 0 : 700 })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.fitToken, ready])
+
   // ---- fit to known areas ----
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !ready || p.fitToken === 0) return
+    if (!map || !ready || p.fitToken === 0 || live.current.journey) return
     const bb: [number, number, number, number] = [180, 90, -180, -90]
     for (const id of live.current.styles.keys()) { const m = meta.get(id); if (m) { bb[0] = Math.min(bb[0], m.bbox[0]); bb[1] = Math.min(bb[1], m.bbox[1]); bb[2] = Math.max(bb[2], m.bbox[2]); bb[3] = Math.max(bb[3], m.bbox[3]) } }
     if (bb[0] > bb[2]) return

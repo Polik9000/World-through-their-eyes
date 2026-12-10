@@ -1,0 +1,268 @@
+[
+ {
+  "id": "wm-hereford",
+  "mapId": "hereford-mappa-mundi",
+  "title": "Hereford Mappa Mundi (c. 1285–1300)",
+  "altText": "A large medieval map of the world drawn on vellum inside a circle. East is at the top, where a circular enclosure marks the Earthly Paradise. Jerusalem lies near the centre. The Mediterranean forms a dark T-shaped sea running down the middle, and the Red Sea is painted red at upper right.",
+  "summary": "A religious world picture rather than a navigational chart: east at the top, Jerusalem at the centre, Paradise at the edge. It is explored here only in its own space; no modern projection is applied.",
+  "coordinateSpace": {
+   "kind": "image",
+   "width": 600,
+   "height": 678,
+   "orientation": "east_up",
+   "orientationNote": "East is at the top, as in medieval T-O maps. North is to the left.",
+   "symbolic": true,
+   "transformPolicy": "none",
+   "transformNote": "A cosmological map: places are arranged by religious and textual significance. Georeferencing or warping onto a modern projection would invent precision, so none is offered."
+  },
+  "annotations": [
+   {
+    "id": "here-paradise",
+    "x": 0.49,
+    "y": 0.17,
+    "label": "Earthly Paradise (circular enclosure at the top edge)",
+    "labelLegible": false,
+    "featureId": "earthly-paradise",
+    "modernEquivalent": "No modern equivalent: a religious place, not a geographical one.",
+    "identification": "no_modern_equivalent",
+    "identificationNote": "The enclosure at the top (east) edge was identified from its position and shape; its inscription is not legible at this resolution.",
+    "commentary": "Placing Paradise at the eastern edge expresses a theological geography. It is the opposite of a claim about where something lies on Earth.",
+    "citations": [
+     {
+      "sourceId": "hereford",
+      "locator": "top (east) edge of the map"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "here-jerusalem",
+    "x": 0.5,
+    "y": 0.55,
+    "label": "Jerusalem (round city near the centre)",
+    "labelLegible": false,
+    "featureId": "jerusalem",
+    "modernEquivalent": "Jerusalem.",
+    "identification": "inferred_from_position",
+    "identificationNote": "Identified by its central position and circular form; the label is not legible at this resolution and the medallion was identified on a 600-pixel image only.",
+    "commentary": "The map is conventionally described as centring the world on Jerusalem. Centrality here is a statement of significance, not of distance. Placed by visual inspection of the Commons image (not by an expert); the position is approximate.",
+    "citations": [
+     {
+      "sourceId": "hereford",
+      "locator": "centre of the circle"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "here-red-sea",
+    "x": 0.71,
+    "y": 0.31,
+    "label": "Red Sea (painted red)",
+    "labelLegible": false,
+    "featureId": null,
+    "modernEquivalent": "Red Sea (Gulf of Suez and Gulf of Aqaba arms).",
+    "identification": "inferred_from_position",
+    "identificationNote": "Identified from the red colour and its position at upper right; no label was read.",
+    "commentary": "Painted red as a convention. Its arms are drawn at the edge of the Arabian side of the map. Placed by visual inspection of the Commons image (not by an expert); the position is approximate.",
+    "citations": [
+     {
+      "sourceId": "hereford",
+      "locator": "upper right quadrant"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "id": "wm-idrisi",
+  "mapId": "idrisi-world-map",
+  "title": "Al-Idrisi's world map (later copy)",
+  "altText": "A round Arabic world map with south at the top. A blue ocean rings the land. The Mediterranean is the large blue sea at lower right, the Indian Ocean is the blue area with islands at upper left, and a red-lettered mountain range at top right marks the Mountains of the Moon from which the Nile rises.",
+  "summary": "A twelfth-century Arabic world map, shown in a later copy, drawn with south at the top and divided into seven climate bands. It is explored in its own coordinate space; the lines of the climates are not a modern graticule.",
+  "coordinateSpace": {
+   "kind": "image",
+   "width": 1280,
+   "height": 1395,
+   "orientation": "south_up",
+   "orientationNote": "South is at the top, so the Mediterranean (north-west of Arabia) lies at lower right and the Nile's source region at top right.",
+   "symbolic": false,
+   "transformPolicy": "none",
+   "transformNote": "The map is schematic and the available image is a later copy. No control points were collected, so no georeferencing or warping is offered."
+  },
+  "annotations": [
+   {
+    "id": "idr-moon",
+    "x": 0.6,
+    "y": 0.265,
+    "label": "Mountain of the Moon, source of the Nile (red label, top)",
+    "labelLegible": true,
+    "featureId": "nile-sources",
+    "modernEquivalent": "The Ptolemaic 'Mountains of the Moon'; whether any modern range corresponds (e.g. the Rwenzori) is debated.",
+    "identification": "disputed",
+    "identificationNote": "The Arabic red label at the top was read as 'Mountain of the Moon, which is the source of the Nile'. Its modern equivalent is not settled.",
+    "commentary": "The Nile is drawn rising from three lakes below this range and flowing north (downward on this map) to Egypt. The linked atlas feature is a deliberately loose circle, not a location.",
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "world map: Nile sources"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "idr-waqwaq",
+    "x": 0.17,
+    "y": 0.33,
+    "label": "Waq-Waq (legible Arabic name near the yellow mountain at left)",
+    "labelLegible": true,
+    "featureId": "waqwaq",
+    "modernEquivalent": "No secure modern equivalent: Waq-Waq is a legendary or poorly known eastern island region in Arabic geography.",
+    "identification": "no_modern_equivalent",
+    "identificationNote": "The name was read from the image; where Waq-Waq lay is disputed and may stand for several places.",
+    "commentary": "On this map it lies in the far south-east, at upper left, beyond the Indian Ocean islands.",
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "world map: south-east islands"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "idr-med",
+    "x": 0.72,
+    "y": 0.62,
+    "label": "Mediterranean Sea (large blue sea, lower right)",
+    "labelLegible": false,
+    "featureId": null,
+    "modernEquivalent": "Mediterranean Sea.",
+    "identification": "inferred_from_position",
+    "identificationNote": "Identified from its shape and its position north-west of Arabia on a south-up map; no label was read.",
+    "commentary": "With south at the top, Europe lies along the bottom edge and the Mediterranean opens to the right (west). Placed by visual inspection of the Commons image (not by an expert); the position is approximate.",
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "world map: Mediterranean"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "idr-arabia",
+    "x": 0.48,
+    "y": 0.41,
+    "label": "Arabian Peninsula (centre)",
+    "labelLegible": false,
+    "featureId": "arabia",
+    "modernEquivalent": "Arabian Peninsula.",
+    "identification": "inferred_from_position",
+    "identificationNote": "Identified by its position between the two gulfs and the Red Sea arm; labels were not read.",
+    "commentary": "Arabia is drawn near the centre of the map, reflecting the author's own region of reference. Placed by visual inspection of the Commons image (not by an expert); the position is approximate.",
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "world map: Arabia"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   }
+  ]
+ },
+ {
+  "id": "wm-waldseemuller",
+  "mapId": "waldseemuller-1507",
+  "title": "Waldseemüller's world map (1507)",
+  "altText": "A printed 1507 world map assembled from twelve sheets. Portraits of Ptolemy and Amerigo Vespucci sit above the eastern and western hemispheres. The long narrow landmass at lower left carries the name America. Africa, Europe and Asia are drawn in the Ptolemaic tradition with newly added coastlines.",
+  "summary": "The map that applied the name America to the southern New World. It uses a modified Ptolemaic projection with a printed graticule, so it is north-up but strongly distorted at its edges. It is shown in its own space; this atlas does not warp it onto a modern map.",
+  "coordinateSpace": {
+   "kind": "image",
+   "width": 1920,
+   "height": 1063,
+   "orientation": "north_up",
+   "orientationNote": "North is at the top; the projection curves the meridians and parallels.",
+   "symbolic": false,
+   "transformPolicy": "none",
+   "transformNote": "The map has a printed graticule and could in principle be georeferenced, but no control points have been collected, so no transformation or distortion grid is offered. Researched, not implemented."
+  },
+  "annotations": [
+   {
+    "id": "wald-america",
+    "x": 0.156,
+    "y": 0.711,
+    "label": "AMERICA (label on the long southern landmass, lower-left sheet)",
+    "labelLegible": true,
+    "featureId": null,
+    "modernEquivalent": "South America, the part of the New World the label is attached to.",
+    "identification": "label_legible",
+    "identificationNote": "The name 'America' was read at the head of the southern landmass on the lower-left sheet. Which lands the label covers is itself a historical question.",
+    "commentary": "This is the printed name that later spread to the whole of the Americas. On this sheet it names only the southern continent.",
+    "citations": [
+     {
+      "sourceId": "waldseemuller",
+      "locator": "lower-left sheet"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "wald-africa",
+    "x": 0.346,
+    "y": 0.747,
+    "label": "AFRICA (lower centre-left sheet)",
+    "labelLegible": true,
+    "featureId": null,
+    "modernEquivalent": "Africa.",
+    "identification": "label_legible",
+    "identificationNote": "The label AFRICA was read across the continent on the lower-left centre sheet.",
+    "commentary": "Africa is drawn with a Portuguese-informed coastline and a Ptolemaic interior.",
+    "citations": [
+     {
+      "sourceId": "waldseemuller",
+      "locator": "lower sheet, second from left"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "wald-ptolemy",
+    "x": 0.335,
+    "y": 0.03,
+    "label": "CLAUDII PTHOLOMEI ALEXANDRINI COSMOGRAPHI (portrait banner, top)",
+    "labelLegible": true,
+    "featureId": null,
+    "modernEquivalent": "Ptolemy (portrait), honoured as the authority for the eastern hemisphere.",
+    "identification": "label_legible",
+    "identificationNote": "The banner naming Ptolemy was read above the upper eastern-hemisphere sheet.",
+    "commentary": "The map pairs Ptolemy with Amerigo Vespucci to mark the old and the new sources of knowledge.",
+    "citations": [
+     {
+      "sourceId": "waldseemuller",
+      "locator": "top row, second sheet"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   },
+   {
+    "id": "wald-vespucci",
+    "x": 0.64,
+    "y": 0.025,
+    "label": "AMERICI VESPUCII (portrait banner, top)",
+    "labelLegible": true,
+    "featureId": null,
+    "modernEquivalent": "Amerigo Vespucci (portrait), honoured as the authority for the western hemisphere.",
+    "identification": "label_legible",
+    "identificationNote": "The banner naming Vespucci was read above the upper western-hemisphere sheet.",
+    "commentary": "The portrait pairing visually justifies the naming of 'America' after him.",
+    "citations": [
+     {
+      "sourceId": "waldseemuller",
+      "locator": "top row, third sheet"
+     }
+    ],
+    "checkedOn": "2026-12-09"
+   }
+  ]
+ }
+]

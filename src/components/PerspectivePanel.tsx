@@ -5,9 +5,9 @@ import { perspectiveExistsAt } from '../lib/resolve'
 import type { Atlas } from '../lib/types'
 import type { T } from '../i18n'
 
-const GROUPS: { type: PerspectiveType; label: string }[] = [
-  { type: 'aggregate', label: 'Aggregate' }, { type: 'civilization', label: 'Civilizations & political entities' }, { type: 'community', label: 'Cultural communities' },
-  { type: 'social_group', label: 'Social & professional groups' }, { type: 'individual', label: 'Historical individuals' },
+const GROUPS: { type: PerspectiveType; label: string; short: string }[] = [
+  { type: 'aggregate', label: 'Aggregate', short: 'All peoples' }, { type: 'civilization', label: 'Civilizations & political entities', short: 'Civilizations' }, { type: 'community', label: 'Cultural communities', short: 'Communities' },
+  { type: 'social_group', label: 'Social & professional groups', short: 'Groups' }, { type: 'individual', label: 'Historical individuals', short: 'Individuals' },
 ]
 interface Props {
   t: T; atlas: Atlas; year: number; selected: string; onSelect: (id: string) => void; includeCommunity: boolean; includePossible: boolean
@@ -16,11 +16,16 @@ interface Props {
 export default function PerspectivePanel(p: Props) {
   const sel = p.atlas.perspectives.find((x) => x.id === p.selected)
   const [q, setQ] = useState('')
-  const match = (x: Perspective) => !q.trim() || `${x.name} ${x.shortName} ${x.description}`.toLowerCase().includes(q.trim().toLowerCase())
+  const [tf, setTf] = useState<PerspectiveType | 'all'>('all')
+  const nClaims = (id: string) => p.atlas.claims.reduce((n, c) => n + (c.perspectiveId === id ? 1 : 0), 0)
+  const match = (x: Perspective) => (tf === 'all' || x.type === tf) && (!q.trim() || `${x.name} ${x.shortName} ${x.description}`.toLowerCase().includes(q.trim().toLowerCase()))
   const any = p.atlas.perspectives.some(match)
   return (
     <nav className="persp" aria-label={p.label ?? p.t('perspectives')}>
       <input className="persp-filter" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={p.t('filterPerspectives')} aria-label={p.t('filterPerspectives')} />
+      <div className="persp-types" role="group" aria-label={p.t('filterByType')}>
+        {(['all', ...GROUPS.map((g) => g.type)] as const).map((k) => <button key={k} className={tf === k ? 'on' : ''} aria-pressed={tf === k} onClick={() => setTf(k)} data-type={k}>{k === 'all' ? p.t('filterAll') : GROUPS.find((g) => g.type === k)!.short}</button>)}
+      </div>
       {!any && <p className="note">{p.t('noPerspectiveMatch')}</p>}
       {GROUPS.map((g) => {
         const items = p.atlas.perspectives.filter((x) => x.type === g.type && match(x)).sort((a, b) => a.existsFrom - b.existsFrom)
@@ -35,7 +40,7 @@ export default function PerspectivePanel(p: Props) {
                   <li key={x.id}>
                     <button className={`persp-item${x.id === p.selected ? ' on' : ''}${here ? '' : ' away'}`} aria-pressed={x.id === p.selected} onClick={() => p.onSelect(x.id)} data-id={x.id}>
                       <span className="pname">{x.name}</span>
-                      <span className="pyears">{formatYear(x.existsFrom)} – {formatYear(x.existsTo)}{here ? '' : ' · jump'}</span>
+                      <span className="pyears">{formatYear(x.existsFrom)} – {formatYear(x.existsTo)} · {nClaims(x.id)} {p.t('peCitations').replace('citations','claims')}{here ? '' : ' · jump'}</span>
                     </button>
                   </li>
                 )

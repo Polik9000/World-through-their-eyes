@@ -9,3 +9,6 @@ test-results
 *.bundle
 public/data/geometry.json
 .cache/
+public/data/journeys.json
+public/data/worldmaps.json
+public/data/stories.json

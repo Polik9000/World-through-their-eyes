@@ -52,7 +52,35 @@ export interface HistoricalMap {
   orientationProjection: string; historicalContext: string; limitations: string; kind: string; overlayPolicy: string; overlayNote?: string
   image: { provider: string; file: string; license: string; licenseCheck?: string; filePage: string }
 }
+export type StopPresence = 'attested_present' | 'route_inferred' | 'reported' | 'rumour'
+export type RouteCertainty = 'documented' | 'inferred' | 'illustrative'
+export type TimingKind = 'documented' | 'editorial' | 'interpolated'
+export interface JourneyStop { id: string; featureId: string; presence: StopPresence; onRoute: boolean; disputed?: boolean; claimIds: string[]; note?: string; name: string; coordinates: [number, number] }
+export interface JourneySegment {
+  id: string; from: string; to: string; method: 'land' | 'sea' | 'river' | 'mixed' | 'unknown'; routeCertainty: RouteCertainty
+  departYear: number; arriveYear: number; timingKind: TimingKind; timingUncertaintyYears: number; citations: Citation[]
+  geometry: { type: 'LineString'; coordinates: [number, number][] } | null; geometrySource: string; note: string; alternatives?: { label: string; note: string }[]
+}
+export interface Journey { id: string; perspectiveId: string; title: string; summary: string; startYear: number; endYear: number; caveats: string[]; stops: JourneyStop[]; segments: JourneySegment[] }
+export interface JourneyIndexEntry { id: string; perspectiveId: string; title: string; startYear: number; endYear: number; segments: number; stops: number }
+export type Identification = 'label_legible' | 'inferred_from_position' | 'disputed' | 'no_modern_equivalent'
+export interface MapAnnotation {
+  id: string; x: number; y: number; label: string; labelLegible?: boolean; featureId?: string | null; modernEquivalent: string
+  identification: Identification; identificationNote: string; commentary: string; citations: Citation[]; checkedOn: string
+}
+export interface WorldMap {
+  id: string; mapId: string; title: string; altText: string; summary: string
+  coordinateSpace: { kind: 'image'; width: number; height: number; orientation: string; orientationNote: string; symbolic?: boolean; transformPolicy: 'none'; transformNote: string }
+  annotations: MapAnnotation[]
+}
+export interface WorldMapIndexEntry { id: string; mapId: string; title: string; annotations: number }
+export interface StoryStep { title: string; text: string; caution?: string; claimIds?: string[]; state: { perspectiveId?: string; year?: number; mode?: string; featureId?: string | null; worldMapId?: string; worldMapAnn?: string; persona?: string; personaB?: string } }
+export interface Story { id: string; title: string; summary: string; steps: StoryStep[] }
+export interface StoryIndexEntry { id: string; title: string; summary: string; steps: number }
 export interface Atlas {
+  storyIndex?: StoryIndexEntry[]
+  worldMapIndex?: WorldMapIndexEntry[]
+  journeyIndex?: JourneyIndexEntry[]
   perspectives: Perspective[]; features: Feature[]; sources: Source[]; claims: Claim[]; events: HistoricalEvent[]
   transmissions: Transmission[]; maps: HistoricalMap[]; historicalGeometry: HistoricalGeometry[]
   meta: { schemaVersion: number; datasetStatus: string; counts: Record<string, number> }

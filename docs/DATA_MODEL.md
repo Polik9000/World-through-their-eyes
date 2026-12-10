@@ -47,3 +47,10 @@ Full semantics of the temporal, attribution, geometry and verification fields: [
 - **World map** (`data/world_maps.json`, `schema/world_map.schema.json`): annotations in normalised image coordinates (0–1, origin top-left) on a gallery map from `maps.json`. `identification` is `label_legible`, `inferred_from_position`, `disputed` or `no_modern_equivalent`; each annotation has a citation. `transformPolicy` is always `none`.
 - **Story** (`data/stories.json`, `schema/story.schema.json`): steps hold framing text and an app state; each step must point at claims, a map annotation or a persona, and the validator checks they exist and agree with the step year.
 - The persona engine (`src/lib/persona.ts`) has no data file: it regroups resolved claims by `evidenceBasis` and attribution.
+
+## Phase 5 additions
+
+- `data/scenarios.json` (schema `schema/scenario.schema.json`): `templates` (role, region, validity window, inputs: networks, literacy, hypothetical travel; institutions; mobility and education evidence; assumptions; `items` each with a `category` from seven evidence categories, a `basis`, citations, `verification`, optional `requires` gates only on `information_access` and `uncertain_assumption` items, optional `validFrom`/`validTo`, optional informational `acquiredVia`; template-level required `evidenceFrom` and optional `defaultYear`; hypothetical travel entries may carry `validFrom`), `unsupportedRoles`, `suggestedComparisons`. Validated by section 13 of `scripts/lib/checks.mjs`. See [SCENARIOS.md](SCENARIOS.md).
+- `data/knowledge_chains.json` (schema `schema/knowledge_chain.schema.json`): `certaintyClasses` and `chains[].stages[]` (`from`, `to`, `medium`, years, place, `carries`, `certainty`, `evidence`, `claimIds`, `limits`). Validated by section 14. See [KNOWLEDGE_CHAINS.md](KNOWLEDGE_CHAINS.md).
+- Build outputs `public/data/scenarios.json` and `public/data/knowledge_chains.json` (git-ignored); `atlas.json` gains `scenarioIndex` and `chainIndex`.
+- URL parameters `sc`, `scb` (scenario sides) and `ch`, `chs` (chain, stage).

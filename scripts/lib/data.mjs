@@ -25,6 +25,8 @@ export function loadRaw(dataDir = path.join(ROOT, 'data'), geometryFile = path.j
     journeys: readIf(path.join(dataDir, 'journeys.json'), []),
     stories: readIf(path.join(dataDir, 'stories.json'), []),
     worldMaps: readIf(path.join(dataDir, 'world_maps.json'), []),
+    scenarios: readIf(path.join(dataDir, 'scenarios.json'), { schemaVersion: 1, templates: [], unsupportedRoles: [], suggestedComparisons: [] }),
+    knowledgeChains: readIf(path.join(dataDir, 'knowledge_chains.json'), { schemaVersion: 1, certaintyClasses: {}, chains: [] }),
     modernGeometry: readIf(geometryFile, { type: 'FeatureCollection', features: [] }),
   }
 }

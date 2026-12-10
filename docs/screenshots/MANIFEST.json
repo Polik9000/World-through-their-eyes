@@ -1,0 +1,85 @@
+{
+ "generatedBy": "scripts/screenshots.mjs",
+ "images": [
+  {
+   "file": "desktop-atlas.png",
+   "hash": "#p=latin-europe&y=1491&m=known",
+   "finalHash": "#p=latin-europe&y=1491&m=known",
+   "externalRequestsOk": 0,
+   "externalRequestsFailed": 0,
+   "externalImagesUnavailable": false
+  },
+  {
+   "file": "mobile-atlas.png",
+   "hash": "#p=latin-europe&y=1491&m=known",
+   "finalHash": "#p=latin-europe&y=1491&m=known",
+   "externalRequestsOk": 0,
+   "externalRequestsFailed": 0,
+   "externalImagesUnavailable": false
+  },
+  {
+   "file": "desktop-journey.png",
+   "hash": "#p=marco-polo&y=1280&m=journey&j=marco-polo-1271-1295&jt=1280",
+   "finalHash": "#p=marco-polo&y=1280&m=journey&j=marco-polo-1271-1295&jt=1280",
+   "externalRequestsOk": 0,
+   "externalRequestsFailed": 0,
+   "externalImagesUnavailable": false
+  },
+  {
+   "file": "desktop-comparison.png",
+   "hash": "#p=han-china&y=100&m=compare&b=rome&yb=100&lk=1&lay=side",
+   "finalHash": "#p=han-china&y=100&m=compare&b=rome&yb=100&lk=1&lay=side",
+   "externalRequestsOk": 0,
+   "externalRequestsFailed": 0,
+   "externalImagesUnavailable": false
+  },
+  {
+   "file": "desktop-map-viewer.png",
+   "hash": "#wm=wm-tupaia&wa=tup-otaheite",
+   "finalHash": "#p=latin-europe&y=1491&m=known&wm=wm-tupaia&wa=tup-otaheite",
+   "externalRequestsOk": 1,
+   "externalRequestsFailed": 2,
+   "externalImagesUnavailable": true
+  },
+  {
+   "file": "desktop-scenarios.png",
+   "hash": "#sc=t~red-sea-merchant-mariner~70~unspecified~*~&scb=t~roman-reader-pliny~80~literate~*~",
+   "finalHash": "#p=latin-europe&y=1491&m=known&sc=t%7Ered-sea-merchant-mariner%7E70%7Eunspecified%7E*%7E&scb=t%7Eroman-reader-pliny%7E80%7Eliterate%7E*%7E",
+   "externalRequestsOk": 0,
+   "externalRequestsFailed": 0,
+   "externalImagesUnavailable": false
+  },
+  {
+   "file": "mobile-scenarios.png",
+   "hash": "#sc=t~red-sea-merchant-mariner~70~unspecified~*~",
+   "finalHash": "#p=latin-europe&y=1491&m=known&sc=t%7Ered-sea-merchant-mariner%7E70%7Eunspecified%7E*%7E",
+   "externalRequestsOk": 0,
+   "externalRequestsFailed": 0,
+   "externalImagesUnavailable": false
+  },
+  {
+   "file": "desktop-transmission-chain.png",
+   "hash": "#ch=tupaia-to-endeavour&chs=1",
+   "finalHash": "#p=latin-europe&y=1491&m=known&ch=tupaia-to-endeavour&chs=1",
+   "externalRequestsOk": 0,
+   "externalRequestsFailed": 0,
+   "externalImagesUnavailable": false
+  },
+  {
+   "file": "mobile-transmission-chain.png",
+   "hash": "#ch=megasthenes-to-strabo&chs=3",
+   "finalHash": "#p=latin-europe&y=1491&m=known&ch=megasthenes-to-strabo&chs=3",
+   "externalRequestsOk": 0,
+   "externalRequestsFailed": 0,
+   "externalImagesUnavailable": false
+  },
+  {
+   "file": "desktop-evidence-inspection.png",
+   "hash": "#p=greek&y=-300&m=known&f=palibothra",
+   "finalHash": "#p=greek&y=-300&m=known&f=palibothra",
+   "externalRequestsOk": 0,
+   "externalRequestsFailed": 0,
+   "externalImagesUnavailable": false
+  }
+ ]
+}

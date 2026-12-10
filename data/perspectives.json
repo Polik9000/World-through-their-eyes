@@ -217,10 +217,10 @@
   "type": "individual",
   "name": "Zhao Rugua (Chau Ju-kua)",
   "shortName": "Zhao Rugua",
-  "existsFrom": 1200,
-  "existsTo": 1260,
-  "existenceNote": "Hirth & Rockhill state 'we know nothing concerning him' beyond a thirteenth-century catalogue entry calling him Inspector of Foreign Trade in Fukien, an eighth-generation descendant of Emperor Taizong (Intro p. 35). No birth or death date exists; 1200-1260 is a modelling window for the compilation of the Zhufan zhi (conventionally c. 1225; Hirth & Rockhill argue c. 1242-1258), not a lifespan. He is modelled as a COMPILER: the Introduction says his chapters rest on oral reports of Chinese and foreign traders and on earlier books, chiefly Zhou Qufei, and that he knew the western countries 'from the information of others' (pp. 36-37); no passage claims he travelled to any foreign land. All claims are therefore reported or reliable knowledge, none 'visited'.",
-  "description": "Song imperial clansman and Quanzhou maritime-trade official who compiled the Zhufan zhi, a gazetteer of foreign lands and their products from East Asia to the Mediterranean and East Africa.",
+  "existsFrom": 1170,
+  "existsTo": 1231,
+  "existenceNote": "Life 1170-1231 from Zhao Rugua's funerary epitaph (excavated 1983 at Linhai, Zhejiang; written by their eldest son), as translated and discussed by Kolnin (2018) and Zaitsev & Kolnin (2021). The Zhufan zhi's own preface is dated 4 Oct 1225, when Zhao was Supervisor of Maritime Trade in Fujian (appointed Sept 1224; in post to 1227 per the epitaph). Hirth & Rockhill (1911) knew none of this: they wrote that nothing was known of the author and argued, from one passage on the Abbasid caliphs, that the notes were collected in 1242-1258. That inference is superseded and not used. Claims are dated 1225, the completion date the author states. This is not the acquisition date of each fact: entries draw on earlier books (chiefly Zhou Qufei, 1178) and on reports gathered from foreign merchants (the preface says Zhao questioned them) over Zhao's career, and the text survives only in later copies (Yongle dadian 1403-1408; Qing editions of 1782-1783), so later insertions cannot be excluded. Zhao is modelled as a COMPILER: the preface and Hirth & Rockhill's Introduction rest the chapters on traders' reports and earlier books; no source read has Zhao travelling to any foreign land. All claims are therefore reported or reliable knowledge, none 'visited'.",
+  "description": "Song imperial clansman (1170-1231) and Supervisor of Maritime Trade in Fujian who completed the Zhufan zhi in 1225, a gazetteer of foreign lands and their products from East Asia to the Mediterranean and East Africa.",
   "communityIds": [
    "song-maritime-china"
   ]
@@ -232,7 +232,7 @@
   "shortName": "Song maritime China",
   "existsFrom": 960,
   "existsTo": 1279,
-  "existenceNote": "The community of Southern Song port officials (the Superintendencies of Maritime Trade at Quanzhou and Canton) and the merchants they dealt with, as far as they appear in Zhou Qufei's Lingwai daida (1178) and Zhao Rugua's Zhufan zhi (mid-13th century; Hirth and Rockhill: information collected 1242-1258) read in Hirth & Rockhill 1911. Only claims that Zhou or Zhao attribute to traders' or officials' common knowledge are attached to it; it is not a model of Song society or of Song geographical learning at large (Hirth & Rockhill note that most Confucian scholars of the time despised foreign geography, Intro p. 38).",
+  "existenceNote": "The community of Southern Song port officials (the Superintendencies of Maritime Trade at Quanzhou and Canton) and the merchants they dealt with, as far as they appear in Zhou Qufei's Lingwai daida (1178) and Zhao Rugua's Zhufan zhi (completed 1225 by the author's own preface; the 1242-1258 range Hirth and Rockhill proposed in 1911 is superseded) read in Hirth & Rockhill 1911. Only claims that Zhou or Zhao attribute to traders' or officials' common knowledge are attached to it; it is not a model of Song society or of Song geographical learning at large (Hirth & Rockhill note that most Confucian scholars of the time despised foreign geography, Intro p. 38).",
   "description": "Officials and merchants of the Song sea trade, whose route knowledge (sailing times, ports of call, trading centres) was gathered by Zhou Qufei and Zhao Rugua."
  },
  {

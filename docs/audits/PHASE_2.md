@@ -27,7 +27,7 @@ Written at the start of Phase 2 work and updated as findings were resolved. Base
 | 9 | Comparison treated "no evidence" on one side like ignorance | high | 11 explicit relations; absence never reported as ignorance. |
 | 10 | `docs/DATA_MODEL.md` named fields that do not exist (`memberIds`, `scopeNote`) | low | Fixed. |
 | 11 | e2e not in CI; Playwright pinned nowhere | medium | Playwright 1.63.0, CI job, readiness polling, Commons stubbed. |
-| 12 | Dataset licence undecided | medium | **Open.** Recommendation in LICENSING.md; owner must decide. |
+| 12 | Dataset licence undecided | medium | **Resolved 2026-12-10:** the owner approved CC BY 4.0 (original data and documentation) and MIT (software); see LICENSING.md. |
 
 ## Not resolved in Phase 2
 See the "not done" lists in PHASE_2_REPORT.md; the largest are 231 unreviewed claims, no expert review, remaining modern outlines/circles, and little global expansion.

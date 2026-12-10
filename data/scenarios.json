@@ -1,0 +1,1858 @@
+{
+ "schemaVersion": 1,
+ "status": "draft",
+ "note": "Evidence-based scenario templates. A template lists documented evidence for a role in a place and period; it never lists what a person knew. See docs/SCENARIOS.md.",
+ "templates": [
+  {
+   "id": "red-sea-merchant-mariner",
+   "title": "Greek-speaking merchant-mariner of Roman Egypt",
+   "role": {
+    "id": "merchant-mariner",
+    "label": "Merchant-mariner on the Red Sea and Indian Ocean route"
+   },
+   "summary": "A person trading by sea from the Egyptian Red Sea ports, as the anonymous author of the Periplus of the Erythraean Sea did. The only direct evidence is that one author's handbook, so the template shows what that author recorded, not what every sailor knew.",
+   "region": {
+    "featureId": "berenike",
+    "label": "Berenike and the Egyptian Red Sea ports"
+   },
+   "validFrom": 40,
+   "validTo": 100,
+   "dateNote": "The Periplus is dated to the 1st century CE; the atlas source record gives 40-70 CE (Casson, not yet read here). The window is deliberately wider, so a result for 90 CE rests on a text of uncertain date; no year-by-year change is modelled. Items derived from the text start in 70 CE, the latest year of the 40-70 range in the atlas source record, so that no year earlier than the latest plausible date receives content from the text.",
+   "culture": "Greek-speaking merchant community of Roman Egypt",
+   "setting": "maritime-urban",
+   "occupation": "merchant-mariner",
+   "inputs": {
+    "literacy": {
+     "supported": [
+      "literate",
+      "unspecified"
+     ],
+     "unsupported": {
+      "not_literate": "The only direct evidence is a handbook written by a member of the role. Nothing read here says what a non-literate crew member of the same ships knew, so the template does not guess."
+     }
+    },
+    "networks": [],
+    "hypotheticalTravel": [
+     {
+      "featureId": "adulis",
+      "evidence": [
+       {
+        "sourceId": "periplus",
+        "locator": "section 4"
+       }
+      ],
+      "note": "Adulis is described as a regular, established port of trade on the Red Sea route."
+     },
+     {
+      "featureId": "rhapta",
+      "evidence": [
+       {
+        "sourceId": "periplus",
+        "locator": "section 16"
+       }
+      ],
+      "note": "Merchants of Muza traded with Rhapta using heavy ships; Greek ships going there are not described."
+     },
+     {
+      "featureId": "aden",
+      "evidence": [
+       {
+        "sourceId": "periplus",
+        "locator": "section 26"
+       }
+      ],
+      "note": "Eudaemon Arabia (identified by McCrindle with Aden) is described as the place where Egyptian and Indian merchants once met."
+     },
+     {
+      "featureId": "barygaza",
+      "evidence": [
+       {
+        "sourceId": "periplus",
+        "locator": "sections 41-49"
+       }
+      ],
+      "note": "Described in detail as a trading port with imports from Egypt and Italy."
+     },
+     {
+      "featureId": "muziris",
+      "evidence": [
+       {
+        "sourceId": "periplus",
+        "locator": "section 54",
+        "quote": "frequented as it is by ships from Ariake and Greek ships from Egypt"
+       }
+      ],
+      "note": "The text says Greek ships from Egypt frequent Muziris."
+     },
+     {
+      "featureId": "nelkynda",
+      "evidence": [
+       {
+        "sourceId": "periplus",
+        "locator": "sections 53-55"
+       }
+      ],
+      "note": "Described as a seat of government near Muziris."
+     }
+    ]
+   },
+   "institutions": [
+    {
+     "id": "red-sea-ports",
+     "label": "Designated Red Sea trading ports (Myos Hormos, Berenike)",
+     "note": "Periplus section 1 names Myos Hormos and Berenike as the first of the important roadsteads and trading marts on the Red Sea.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "section 1"
+      }
+     ]
+    },
+    {
+     "id": "barygaza-pilots",
+     "label": "Government pilots at Barygaza",
+     "note": "Periplus 44 describes native pilots appointed by the government who meet ships and take them up the gulf.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "section 44"
+      }
+     ]
+    }
+   ],
+   "mobilityEvidence": [
+    {
+     "text": "Greek ships from Egypt frequent Muziris; Muza merchants send heavy ships to Rhapta; sailing seasons are given (July, called Epiphi, for the Malabar coast).",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "sections 16, 54, 56"
+      }
+     ]
+    }
+   ],
+   "educationEvidence": [
+    {
+     "text": "McCrindle reads the style as that of a man of business rather than of literary culture. This is a modern editor's impression of one text, not a study of education.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "McCrindle introduction"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "rsm-base",
+     "category": "comparable_individuals",
+     "basis": "inferred",
+     "featureId": "berenike",
+     "statement": "McCrindle reads the anonymous author as a Greek merchant who had settled at Berenike and made voyages from there. The text itself does not name the author or a base.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "McCrindle introduction; sections 1-2"
+      }
+     ],
+     "verification": {
+      "level": "locator_confirmed",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Introduction read; the base is an editor's inference."
+     }
+    },
+    {
+     "id": "rsm-myos-hormos",
+     "category": "comparable_individuals",
+     "basis": "recorded_text",
+     "featureId": "myos-hormos",
+     "statement": "The handbook opens with Myos Hormos and Berenike, 1,800 stadia apart, as the first great trading marts of the Red Sea.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "section 1"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Section 1 read in full."
+     }
+    },
+    {
+     "id": "rsm-adulis",
+     "category": "comparable_individuals",
+     "basis": "recorded_text",
+     "featureId": "adulis",
+     "statement": "Adulis is described as an established port of trade at the head of a deep bay, with ships anchoring at Oreine island to avoid attack.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "section 4"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Section 4 read."
+     }
+    },
+    {
+     "id": "rsm-eudaemon",
+     "category": "comparable_individuals",
+     "basis": "recorded_text",
+     "featureId": "aden",
+     "statement": "Eudaemon Arabia, a maritime village of the king Kharibael, is said to have been named for the days when merchants from Egypt and India met there because neither crossed the whole sea.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "section 26"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Section 26 read; the Aden identification is McCrindle's commentary."
+     },
+     "note": "Identification with Aden: McCrindle commentary, not the text."
+    },
+    {
+     "id": "rsm-rhapta",
+     "category": "comparable_individuals",
+     "basis": "recorded_text",
+     "featureId": "rhapta",
+     "statement": "Rhapta is the last mart of Azania, with ivory and tortoise-shell. Its revenues are farmed by the merchants of Muza, whose Arab captains know the coast and its language and have married locally. The author lists nothing beyond it.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "sections 16-17"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Sections 16-17 read."
+     }
+    },
+    {
+     "id": "rsm-east-coast",
+     "category": "comparable_individuals",
+     "basis": "recorded_text",
+     "featureId": "east-africa-coast",
+     "statement": "The East African coast is described as a sequence of marts in order of sailing, from Adulis to Rhapta. It is a coastline listing, not a survey of the interior.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "sections 4-17"
+      }
+     ],
+     "verification": {
+      "level": "locator_confirmed",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Sections 4-17 skimmed in sequence; individual harbour identifications not checked."
+     }
+    },
+    {
+     "id": "rsm-barygaza",
+     "category": "comparable_individuals",
+     "basis": "recorded_text",
+     "featureId": "barygaza",
+     "statement": "Barygaza lies in a tidal gulf that is dangerous to captains who do not know it, so government pilots meet ships. Its imports include Italian wine, and old Greek coins of Apollodotus and Menander are still current in the market.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "sections 43-49"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Sections 43-49 read."
+     }
+    },
+    {
+     "id": "rsm-barygaza-inland",
+     "category": "comparable_individuals",
+     "basis": "reported_by_others",
+     "featureId": "india",
+     "statement": "From Barygaza the author describes the peoples inland as far as Bactria and the Greek-inscribed coins; the author says goods such as spikenard and cottons are brought down to the port from inland cities. The text reports what comes to the market, not a journey inland.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "sections 47-48"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Sections 47-48 read."
+     },
+     "acquiredVia": "Reported, not witnessed: the text lists what reaches the market from inland cities and does not describe a journey inland."
+    },
+    {
+     "id": "rsm-muziris",
+     "category": "comparable_individuals",
+     "basis": "recorded_text",
+     "featureId": "muziris",
+     "statement": "Muziris is a city \"at the height of prosperity\", frequented by ships from Ariake and by Greek ships from Egypt. The pepper and betel cargo is bulky, so ships are large.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "sections 54 and 56"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Sections 54-56 read."
+     }
+    },
+    {
+     "id": "rsm-nelkynda",
+     "category": "comparable_individuals",
+     "basis": "recorded_text",
+     "featureId": "nelkynda",
+     "statement": "Nelkynda lies about 500 stadia from Muziris, which the author measures either between the rivers or by the length of the sea voyage.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "section 54"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Section 54 read."
+     }
+    },
+    {
+     "id": "rsm-hippalus",
+     "category": "comparable_individuals",
+     "basis": "recorded_text",
+     "featureId": "indian-ocean",
+     "statement": "The direct crossing to India by the south-west wind is attributed to a pilot called Hippalus; earlier voyages hugged the coast. Ships for the Malabar coast sail from Egypt about July. The wind pattern is given as a seasonal rule, not a chart.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "sections 56-57"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Sections 56-57 read."
+     }
+    },
+    {
+     "id": "rsm-taprobane",
+     "category": "comparable_individuals",
+     "basis": "reported_by_others",
+     "featureId": "sri-lanka",
+     "statement": "Taprobane, \"now called Palaisimoundou\", is said to lie in the open sea and to stretch west almost to Azania. The description is brief and the westward extent is mistaken; nothing says the author went there.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "section 61"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Section 61 read; the extent is the text's statement."
+     }
+    },
+    {
+     "id": "rsm-thina",
+     "category": "comparable_individuals",
+     "basis": "reported_by_others",
+     "featureId": "thina",
+     "statement": "Thina is a very great inland city under the Lesser Bear, from which silk comes overland through Bactria to Barygaza and by the Ganges to Limurike. Few merchants come from it. It is said to join the far end of the Pontos and the Caspian. The author reports this and does not claim to have seen it.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "sections 63-64"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Sections 63-64 read; the wording marks it as report."
+     },
+     "acquiredVia": "Second-hand: the author says entry to Thina is not easy and that few merchants come from it, and then only rarely."
+    },
+    {
+     "id": "rsm-limit",
+     "category": "comparable_individuals",
+     "basis": "recorded_text",
+     "featureId": "thina",
+     "statement": "The author ends by saying the regions beyond Thina are unexplored because of the cold or \"perhaps because such is the will of the divine power\". This is the author's own statement of where the information stops.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "section 66"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Section 66 read."
+     }
+    },
+    {
+     "id": "rsm-gen-business",
+     "category": "scholarly_generalization",
+     "basis": "inferred",
+     "featureId": null,
+     "statement": "The editor describes the author as a practical trader writing for other merchants. If so, the knowledge recorded is the kind that served trade: harbours, seasons, goods, rulers. It is not a world picture.",
+     "citations": [
+      {
+       "sourceId": "periplus",
+       "locator": "McCrindle introduction"
+      }
+     ],
+     "verification": {
+      "level": "locator_confirmed",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "McCrindle (tr.), The Commerce and Navigation of the Erythraean Sea, 1879 (Gutenberg 55054)",
+      "passageNote": "Introduction read; this is an editor's generalisation from one text."
+     }
+    },
+    {
+     "id": "rsm-assume-other-sailors",
+     "category": "uncertain_assumption",
+     "basis": "inferred",
+     "featureId": null,
+     "assumptionId": "A-rsm-1",
+     "statement": "Other merchants and shipmasters on the same route knew similar harbours and sailing seasons. This is plausible because the handbook was written for such readers, but no other first-hand record was read for this template.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    },
+    {
+     "id": "rsm-gap-crew",
+     "category": "insufficient_evidence",
+     "basis": "none",
+     "featureId": null,
+     "statement": "Nothing read here records what non-literate sailors, enslaved crew or Egyptian-born workers at the ports knew about the places in the handbook.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    },
+    {
+     "id": "rsm-gap-interior",
+     "category": "insufficient_evidence",
+     "basis": "none",
+     "featureId": "india",
+     "statement": "Whether a Red Sea merchant knew anything of the Indian interior beyond the goods and peoples named at Barygaza is not documented in the text read.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A-rsm-1",
+     "text": "Other merchants and shipmasters on the route knew roughly what the handbook author recorded. Plausible, not documented.",
+     "status": "uncertain"
+    }
+   ],
+   "unsupportedConditions": [
+    {
+     "condition": "A date after c. 100 CE or before c. 40 CE",
+     "reason": "The text is a single undated source of the 1st century CE; the atlas models no change within the window and nothing outside it."
+    },
+    {
+     "condition": "Travel east of the Indian west coast",
+     "reason": "The handbook does not claim first-hand voyages to the Ganges, Chryse or Thina."
+    }
+   ],
+   "evidenceFrom": 70,
+   "defaultYear": 70
+  },
+  {
+   "id": "roman-reader-pliny",
+   "title": "Educated reader of Latin geographical literature in Rome",
+   "role": {
+    "id": "literate-reader",
+    "label": "Literate reader with access to Pliny's Natural History"
+   },
+   "summary": "A literate person in Rome after 77 CE who could read Pliny the Elder. The template shows what that book put within reach of such a reader. It does not say that any reader read it or believed it.",
+   "region": {
+    "featureId": "rome",
+    "label": "Rome"
+   },
+   "validFrom": 77,
+   "validTo": 110,
+   "dateNote": "Pliny's Natural History is dated to 77 CE. The window stops at 110 CE because later geographers (Marinus, Ptolemy) are not in this template.",
+   "culture": "Latin-literate elite of the early Roman empire",
+   "setting": "urban",
+   "occupation": "literate-reader",
+   "inputs": {
+    "literacy": {
+     "supported": [
+      "literate"
+     ],
+     "unsupported": {
+      "not_literate": "This template resolves information access through a written text only. Nothing read here covers how non-readers in Rome received the same information.",
+      "unspecified": "This template needs the reader to be literate: access is through the book."
+     }
+    },
+    "networks": [],
+    "hypotheticalTravel": []
+   },
+   "institutions": [],
+   "mobilityEvidence": [],
+   "educationEvidence": [
+    {
+     "text": "Pliny's own book is the evidence of a literate public: it is a compilation addressed to a reading audience. No study of literacy rates or of who owned a copy was read.",
+     "citations": [
+      {
+       "sourceId": "pliny-nh",
+       "locator": "preface (not re-read for this template)"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "rrp-road",
+     "category": "information_access",
+     "basis": "recorded_text",
+     "featureId": "coptos",
+     "statement": "Pliny gives the caravan road from Coptos to Berenike as 257 Roman miles in twelve days, with water stations, usually travelled at night.",
+     "citations": [
+      {
+       "sourceId": "pliny-nh",
+       "locator": "6.101-106 (Seres/India route) [Perseus: Book 6, ch. 26]"
+      }
+     ],
+     "requires": {
+      "literacy": [
+       "literate"
+      ]
+     },
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Bostock & Riley (tr.) 1855, Natural History, via Perseus",
+      "passageNote": "Chapter 26 read in full."
+     }
+    },
+    {
+     "id": "rrp-berenike",
+     "category": "information_access",
+     "basis": "recorded_text",
+     "featureId": "berenike",
+     "statement": "Passengers for India leave from Berenike about midsummer and reach Ocelis or Cane in Arabia in about thirty days. Muza serves only incense traders.",
+     "citations": [
+      {
+       "sourceId": "pliny-nh",
+       "locator": "6.101-106 [Perseus: Book 6, ch. 26]"
+      }
+     ],
+     "requires": {
+      "literacy": [
+       "literate"
+      ]
+     },
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Bostock & Riley (tr.) 1855, Natural History, via Perseus",
+      "passageNote": "Chapter 26 read in full."
+     }
+    },
+    {
+     "id": "rrp-ocelis",
+     "category": "information_access",
+     "basis": "recorded_text",
+     "featureId": "ocelis",
+     "statement": "Ocelis is called the best place to embark for India.",
+     "citations": [
+      {
+       "sourceId": "pliny-nh",
+       "locator": "6.101-106 [Perseus: Book 6, ch. 26]"
+      }
+     ],
+     "requires": {
+      "literacy": [
+       "literate"
+      ]
+     },
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Bostock & Riley (tr.) 1855, Natural History, via Perseus",
+      "passageNote": "Chapter 26 read in full."
+     }
+    },
+    {
+     "id": "rrp-muziris",
+     "category": "information_access",
+     "basis": "recorded_text",
+     "featureId": "muziris",
+     "statement": "With the wind called Hippalus the nearest Indian mart, Muziris, can be reached in forty days. Pliny says it is not a desirable landing because of pirates at Nitrias, the roadstead lies far from the shore, and goods go by boat. The king at the time of writing is named Caelobothras.",
+     "citations": [
+      {
+       "sourceId": "pliny-nh",
+       "locator": "6.101-106 [Perseus: Book 6, ch. 26]"
+      }
+     ],
+     "requires": {
+      "literacy": [
+       "literate"
+      ]
+     },
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Bostock & Riley (tr.) 1855, Natural History, via Perseus",
+      "passageNote": "Chapter 26 read in full."
+     }
+    },
+    {
+     "id": "rrp-india-coast",
+     "category": "information_access",
+     "basis": "recorded_text",
+     "featureId": "india",
+     "statement": "Pliny names a second, more convenient port, Barace, with a king Pandion inland at Modiera and pepper coming from Cottonara in dugout boats. He says none of these names is in earlier writers, which suggests the names come from recent informants.",
+     "citations": [
+      {
+       "sourceId": "pliny-nh",
+       "locator": "6.101-106 [Perseus: Book 6, ch. 26]"
+      }
+     ],
+     "requires": {
+      "literacy": [
+       "literate"
+      ]
+     },
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Bostock & Riley (tr.) 1855, Natural History, via Perseus",
+      "passageNote": "Chapter 26 read in full; the inference about informants is Pliny's own remark that the names are new."
+     }
+    },
+    {
+     "id": "rrp-return",
+     "category": "information_access",
+     "basis": "recorded_text",
+     "featureId": "indian-ocean",
+     "statement": "Return voyages leave India in December or by mid-January so the round trip can be made in one year, with a south-east wind in the Indian Sea and a south-west or south wind on entering the Red Sea.",
+     "citations": [
+      {
+       "sourceId": "pliny-nh",
+       "locator": "6.101-106 [Perseus: Book 6, ch. 26]"
+      }
+     ],
+     "requires": {
+      "literacy": [
+       "literate"
+      ]
+     },
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Bostock & Riley (tr.) 1855, Natural History, via Perseus",
+      "passageNote": "Chapter 26 read in full."
+     }
+    },
+    {
+     "id": "rrp-sri-lanka",
+     "category": "information_access",
+     "basis": "reported_by_others",
+     "featureId": "sri-lanka",
+     "claimIds": [
+      "rome-sri-lanka-reliable-77"
+     ],
+     "statement": "Under Claudius a freedman of Annius Plocamus, who had farmed the Red Sea revenues, was blown off course to Taprobane, stayed six months and learned the language. The king sent four envoys to Rome. Pliny reports what they said, including five hundred towns, a capital of about 200,000 people and a harbour facing south.",
+     "citations": [
+      {
+       "sourceId": "pliny-nh",
+       "locator": "6.84-91 [Perseus: Book 6, ch. 24]"
+      }
+     ],
+     "requires": {
+      "literacy": [
+       "literate"
+      ]
+     },
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Bostock & Riley (tr.) 1855, Natural History, via Perseus",
+      "passageNote": "Chapter 24 read; the Sri Lanka claim in the atlas was already checked."
+     },
+     "acquiredVia": "Pliny names a freedman of Annius Plocamus and the envoys of the king of Taprobane to Claudius as the source of this account (6.84-91). That is how Pliny obtained it; a reader needs only the book."
+    },
+    {
+     "id": "rrp-china",
+     "category": "information_access",
+     "basis": "recorded_text",
+     "featureId": "china",
+     "claimIds": [
+      "rome-china-misconception"
+     ],
+     "statement": "The Seres are known to Latin readers as producers of silk combed from leaves of trees. This is recorded in the atlas as a misconception that persists in Pliny.",
+     "citations": [
+      {
+       "sourceId": "pliny-nh",
+       "locator": "6.54 (Seres) [Perseus: Book 6, ch. 20]"
+      }
+     ],
+     "requires": {
+      "literacy": [
+       "literate"
+      ]
+     },
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-09",
+      "edition": "As checked for the linked claim (Bostock & Riley via Perseus).",
+      "passageNote": "Restates the linked claim only; no new reading."
+     }
+    },
+    {
+     "id": "rrp-assume-circulation",
+     "category": "uncertain_assumption",
+     "basis": "inferred",
+     "featureId": null,
+     "assumptionId": "A-rrp-1",
+     "statement": "The book was available to literate readers in Rome after publication. The atlas holds no source on how many copies existed or who could consult one.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     },
+     "requires": {
+      "literacy": [
+       "literate"
+      ]
+     }
+    },
+    {
+     "id": "rrp-gap-periplus",
+     "category": "insufficient_evidence",
+     "basis": "none",
+     "featureId": "thina",
+     "statement": "The Periplus is not shown here to have been available to readers in Rome, so its report of Thina and the westward-stretching Taprobane is not part of this template. Pliny's own book names the Seres instead.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    },
+    {
+     "id": "rrp-gap-belief",
+     "category": "insufficient_evidence",
+     "basis": "none",
+     "featureId": null,
+     "statement": "No source read here records what any individual reader in Rome concluded from these passages. Information access is not belief.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A-rrp-1",
+     "text": "Pliny's Natural History could be consulted by literate people in Rome. Not documented in the sources read.",
+     "status": "uncertain"
+    }
+   ],
+   "unsupportedConditions": [
+    {
+     "condition": "Non-literate residents of Rome",
+     "reason": "No source on oral reception of the book was read."
+    },
+    {
+     "condition": "A reader before 77 CE",
+     "reason": "Pliny's text is the evidence; the earlier Latin literature is not modelled here."
+    }
+   ],
+   "evidenceFrom": 77
+  },
+  {
+   "id": "florentine-factor-bardi",
+   "title": "Florentine factor of the Bardi company",
+   "role": {
+    "id": "company-factor",
+    "label": "Factor of a Florentine trading company"
+   },
+   "summary": "A company agent of the 1330s who gathers merchants' information. The evidence is the handbook of one such agent, Francesco Balducci Pegolotti. The template separates what he did himself from the road to Cathay, which he described from the reports of merchants who used it.",
+   "region": {
+    "featureId": "florence",
+    "label": "Florence, with postings at Cyprus and Ayas"
+   },
+   "validFrom": 1335,
+   "validTo": 1343,
+   "dateNote": "Yule dates the handbook to about 1340: after Pegolotti's last Cyprus service and before the death of Robert of Naples in 1343. His Ayas privileges are dated 1335. Items about the career (Antwerp from 1315, Cyprus 1324-1327, the Ayas grant of 1335) are dated to the events and start with the window; items about the Cathay road start in 1340, the date of the book that records them.",
+   "culture": "Florentine merchant-banking community",
+   "setting": "urban-commercial",
+   "occupation": "company-factor",
+   "inputs": {
+    "literacy": {
+     "supported": [
+      "literate",
+      "unspecified"
+     ],
+     "unsupported": {
+      "not_literate": "A factor kept books and wrote letters; the template has no evidence for an illiterate one."
+     }
+    },
+    "networks": [
+     {
+      "id": "route-merchants",
+      "label": "Merchants who had used the Tana to Cathay road",
+      "default": true,
+      "evidence": [
+       {
+        "sourceId": "pegolotti-pratica",
+        "locator": "chapter 1: \"according to what the merchants say who have used it\"; Yule p. 142"
+       }
+      ],
+      "note": "Pegolotti says the road is safe \"according to what the merchants say who have used it\". Yule concludes the information came from such merchants."
+     },
+     {
+      "id": "company-correspondence",
+      "label": "The company's own offices and agents",
+      "default": true,
+      "evidence": [
+       {
+        "sourceId": "pegolotti-pratica",
+        "locator": "Yule introduction pp. 138-139"
+       }
+      ],
+      "note": "Pegolotti served the Bardi at Antwerp, London, Cyprus and Ayas, according to his own book as read by Yule."
+     }
+    ],
+    "hypotheticalTravel": [
+     {
+      "featureId": "tana-azov",
+      "evidence": [
+       {
+        "sourceId": "pegolotti-pratica",
+        "locator": "chapter 1, heading and first paragraph"
+       }
+      ],
+      "note": "The chapter is written \"for such as will go by Tana\"."
+     },
+     {
+      "featureId": "astrakhan",
+      "evidence": [
+       {
+        "sourceId": "pegolotti-pratica",
+        "locator": "chapter 1"
+       }
+      ],
+      "note": "Stage on the road after Tana, 25 days by ox-wagon or 10-12 by horse-wagon."
+     },
+     {
+      "featureId": "urgench",
+      "evidence": [
+       {
+        "sourceId": "pegolotti-pratica",
+        "locator": "chapter 1"
+       }
+      ],
+      "note": "Recommended stop where goods sell readily."
+     },
+     {
+      "featureId": "otrar",
+      "evidence": [
+       {
+        "sourceId": "pegolotti-pratica",
+        "locator": "chapter 1"
+       }
+      ],
+      "note": "Stage on the road."
+     },
+     {
+      "featureId": "almaliq",
+      "evidence": [
+       {
+        "sourceId": "pegolotti-pratica",
+        "locator": "chapter 1"
+       }
+      ],
+      "note": "Stage on the road, 45 days from Otrar with pack-asses."
+     },
+     {
+      "featureId": "ganzhou",
+      "evidence": [
+       {
+        "sourceId": "pegolotti-pratica",
+        "locator": "chapter 1"
+       }
+      ],
+      "note": "Pegolotti's Camexu; Yule identifies it with Kan-chau."
+     },
+     {
+      "featureId": "hangzhou",
+      "evidence": [
+       {
+        "sourceId": "pegolotti-pratica",
+        "locator": "chapter 1"
+       }
+      ],
+      "note": "Pegolotti's Cassai; Yule identifies it with Quinsai (Hangzhou)."
+     },
+     {
+      "featureId": "khanbaliq",
+      "evidence": [
+       {
+        "sourceId": "pegolotti-pratica",
+        "locator": "chapter 1"
+       }
+      ],
+      "note": "Pegolotti's Gamalec (Cambalec), capital of Cathay."
+     }
+    ]
+   },
+   "institutions": [
+    {
+     "id": "bardi",
+     "label": "The Bardi company of Florence",
+     "note": "Pegolotti was a factor in its service. It failed in 1339, according to Yule's introduction.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "Yule introduction pp. 138-140"
+      }
+     ]
+    },
+    {
+     "id": "cyprus-customs",
+     "label": "Customs and privileges of Cyprus and Lesser Armenia",
+     "note": "Pegolotti sought reduced duties from the king of Cyprus (1324-27) and obtained privileges from the king of Lesser Armenia in 1335.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "Yule introduction pp. 138-139"
+      }
+     ]
+    }
+   ],
+   "mobilityEvidence": [
+    {
+     "text": "Pegolotti was posted to Antwerp (1315-17), London, Cyprus (1324-27) and was involved at Ayas in 1335. Yule concludes that the Cathay road \"was not unfrequently travelled by European merchants\" but that Pegolotti never went to China.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "Yule introduction pp. 138-142"
+      }
+     ]
+    }
+   ],
+   "educationEvidence": [
+    {
+     "text": "Pegolotti compiled a written handbook with weights, measures, duties and routes, in Italian. It shows reading, writing and numerical training in a merchant house. It is one person's book, not a study of merchant education.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "Yule introduction pp. 141-143"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "ffb-career",
+     "category": "named_individual",
+     "basis": "first_hand",
+     "featureId": null,
+     "statement": "Pegolotti's book shows him working for the Bardi at Antwerp from 1315 and then London, a posting known from his own incidental remarks.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "Yule introduction p. 138"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Introduction read."
+     },
+     "validFrom": 1335
+    },
+    {
+     "id": "ffb-cyprus",
+     "category": "named_individual",
+     "basis": "first_hand",
+     "featureId": "cyprus",
+     "statement": "He was employed in Cyprus from May 1324 to August 1327 and applied to the king for lower duties for Florentines.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "Yule introduction p. 139"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Introduction read."
+     },
+     "validFrom": 1335
+    },
+    {
+     "id": "ffb-ayas",
+     "category": "named_individual",
+     "basis": "first_hand",
+     "featureId": "ayas",
+     "statement": "In 1335 he obtained from the king of Lesser Armenia a grant of privileges for the company's trade at Aiazzo (Ayas).",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "Yule introduction p. 139"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Introduction read."
+     },
+     "validFrom": 1335
+    },
+    {
+     "id": "ffb-tana",
+     "category": "named_individual",
+     "basis": "reported_by_others",
+     "featureId": "tana-azov",
+     "statement": "The chapter on the road to Cathay begins at Tana: take a dragoman, let your beard grow, bring twenty-five days of provisions to Astrakhan. The advice is written as a guide; the passage does not say he had been to Tana.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "chapter 1; Yule pp. 146-152"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Chapter 1 read in full."
+     }
+    },
+    {
+     "id": "ffb-central-asia",
+     "category": "named_individual",
+     "basis": "reported_by_others",
+     "featureId": "urgench",
+     "statement": "The route runs Tana, Astrakhan, Sarai, Sarachik, Urgench (a ready sale for goods) and Otrar, in camel-wagon stages of twenty to forty days. Each stage is a distance in days, not a measured length.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "chapter 1; Yule pp. 146-148"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Chapter 1 read in full."
+     }
+    },
+    {
+     "id": "ffb-otrar",
+     "category": "named_individual",
+     "basis": "reported_by_others",
+     "featureId": "otrar",
+     "statement": "From Otrar he gives forty-five days to Almaliq with pack-asses, \"every day you find Moccols\" (Mongols).",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "chapter 1; Yule p. 148"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Chapter 1 read in full."
+     }
+    },
+    {
+     "id": "ffb-almaliq",
+     "category": "named_individual",
+     "basis": "reported_by_others",
+     "featureId": "almaliq",
+     "statement": "Almaliq is 45 days from Otrar and 70 days from Ganzhou (Camexu) by ass.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "chapter 1; Yule p. 148"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Chapter 1 read in full; day counts are the handbook's."
+     }
+    },
+    {
+     "id": "ffb-ganzhou",
+     "category": "named_individual",
+     "basis": "reported_by_others",
+     "featureId": "ganzhou",
+     "statement": "Camexu is 70 days beyond Armalec; from there a river, left blank in the manuscript, is 45 days by horse. Yule's identification with Ganzhou rests on how Persian and Arab writers named the city.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "chapter 1; Yule p. 148 and note"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Chapter 1 read in full; identification is Yule's."
+     }
+    },
+    {
+     "id": "ffb-hangzhou",
+     "category": "named_individual",
+     "basis": "reported_by_others",
+     "featureId": "hangzhou",
+     "statement": "Merchants sell their silver ingots at Cassai for paper money (balishi), four pieces to a sommo of silver. Yule identifies Cassai with Quinsai, Hangzhou, and notes that Pegolotti ignores the paper's depreciation.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "chapter 1; Yule pp. 148-150"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Chapter 1 read in full; identification is Yule's."
+     }
+    },
+    {
+     "id": "ffb-khanbaliq",
+     "category": "named_individual",
+     "basis": "reported_by_others",
+     "featureId": "khanbaliq",
+     "statement": "Gamalec (Cambalec) is the capital of Cathay, thirty days from Cassai.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "chapter 1; Yule p. 149"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Chapter 1 read in full."
+     }
+    },
+    {
+     "id": "ffb-safe",
+     "category": "named_individual",
+     "basis": "reported_by_others",
+     "featureId": null,
+     "statement": "He says the road is perfectly safe by day or night \"according to what the merchants say who have used it\", but warns that a merchant who dies on the road forfeits goods to the local lord unless a brother or comrade is present, and that the road is unsafe between the death of a ruler and the proclamation of the next.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "chapter 1; Yule pp. 152-153"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Chapter 1 read in full."
+     },
+     "acquiredVia": "The book gives the merchants who have used the road as its authority for this statement."
+    },
+    {
+     "id": "ffb-gen-travelled",
+     "category": "scholarly_generalization",
+     "basis": "inferred",
+     "featureId": null,
+     "statement": "Yule reads the terms of the account as showing that European merchants did travel the road to Cathay in Pegolotti's time, and that Pegolotti himself did not.",
+     "citations": [
+      {
+       "sourceId": "pegolotti-pratica",
+       "locator": "Yule introduction p. 142"
+      }
+     ],
+     "verification": {
+      "level": "locator_confirmed",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Yule (tr.), Cathay and the Way Thither, vol. 3, rev. Cordier, 1914",
+      "passageNote": "Introduction read; this is the editor's inference."
+     }
+    },
+    {
+     "id": "ffb-assume-peers",
+     "category": "uncertain_assumption",
+     "basis": "inferred",
+     "featureId": null,
+     "assumptionId": "A-ffb-1",
+     "statement": "Other factors of the company could obtain similar road information through the same merchants. Plausible; the handbook is the only document read.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     },
+     "requires": {
+      "networks": [
+       "route-merchants",
+       "company-correspondence"
+      ]
+     }
+    },
+    {
+     "id": "ffb-gap-travel",
+     "category": "insufficient_evidence",
+     "basis": "none",
+     "featureId": "tana-azov",
+     "statement": "Whether Pegolotti himself ever visited Tana is not stated in the passages read.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    },
+    {
+     "id": "ffb-gap-india",
+     "category": "insufficient_evidence",
+     "basis": "none",
+     "featureId": "india",
+     "statement": "The chapters read say nothing about India or the Indian Ocean. This template cannot say what a Florentine factor knew about them.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A-ffb-1",
+     "text": "Other Bardi factors could learn the Cathay road from the same merchants. Not documented.",
+     "status": "uncertain"
+    }
+   ],
+   "unsupportedConditions": [
+    {
+     "condition": "A Venetian rather than a Florentine merchant",
+     "reason": "Venetian merchant records were not read. The handbook concerns the Florentine Bardi company."
+    },
+    {
+     "condition": "First-hand travel to Cathay",
+     "reason": "Yule concludes Pegolotti never went to China, and no other Florentine factor is documented in the source read. A user may enter hypothetical travel, which stays labelled as hypothesis."
+    }
+   ],
+   "evidenceFrom": 1340,
+   "defaultYear": 1340
+  },
+  {
+   "id": "song-trade-inspector",
+   "title": "Song-dynasty Inspector of Maritime Trade at Quanzhou",
+   "role": {
+    "id": "trade-inspector",
+    "label": "Imperial official supervising foreign trade at a port"
+   },
+   "summary": "An educated official posted at a major port, as Zhao Rugua was. The book Zhao completed in 1225 was compiled from questioning foreign merchants and from earlier Chinese writing, not from Zhao's own voyages.",
+   "region": {
+    "featureId": "quanzhou",
+    "label": "Quanzhou, Fujian"
+   },
+   "validFrom": 1200,
+   "validTo": 1260,
+   "dateNote": "Zhao Rugua lived 1170-1231; the Zhufan zhi's own preface is dated 4 Oct 1225, when Zhao was Supervisor of Maritime Trade in Fujian (appointed Sept 1224; in post to 1227). Hirth and Rockhill's 1911 inference of 1242-1258 is superseded (docs/audits/ZHAO_RUGUA_DATING.md). The window 1200-1260 is a modelling window for the role; items drawn from the book start in 1225. 1225 is the completion date, not the date each fact was learned.",
+   "culture": "Song imperial bureaucracy",
+   "setting": "port-urban",
+   "occupation": "trade-inspector",
+   "inputs": {
+    "literacy": {
+     "supported": [
+      "literate",
+      "unspecified"
+     ],
+     "unsupported": {
+      "not_literate": "An official of this rank is documented as the author of a book; no evidence is read for an illiterate holder of the post."
+     }
+    },
+    "networks": [
+     {
+      "id": "foreign-sailors-and-traders",
+      "label": "Foreign sailors and traders who used the port",
+      "default": true,
+      "evidence": [
+       {
+        "sourceId": "kolnin-2018",
+        "locator": "pp. 53-55 (Zhao's preface: they questioned foreign merchants)"
+       },
+       {
+        "sourceId": "zhufan-zhi",
+        "locator": "Hirth introduction p. 36"
+       }
+      ],
+      "note": "Conditional access for a hypothetical official at a port: the preface of the one documented holder says they questioned foreign merchants. It does not remove that documented fact about Zhao when switched off."
+     },
+     {
+      "id": "earlier-chinese-writings",
+      "label": "Earlier Chinese books, above all Zhou Qufei's Lingwai daida",
+      "default": true,
+      "evidence": [
+       {
+        "sourceId": "zhufan-zhi",
+        "locator": "Hirth introduction p. 36"
+       },
+       {
+        "sourceId": "kolnin-2018",
+        "locator": "p. 52 and n. 22"
+       }
+      ],
+      "note": "Conditional access: earlier books (above all Zhou Qufei's Lingwai daida) that a literate official could consult. The documented borrowing by Zhao is a separate, ungated item."
+     }
+    ],
+    "hypotheticalTravel": []
+   },
+   "institutions": [
+    {
+     "id": "maritime-trade-superintendency",
+     "label": "Superintendency of merchant shipping (shibo)",
+     "note": "Hirth quotes a Song text on a port's officials examining cargoes and levying duties in kind; the quoted passage concerns Canton, not Quanzhou.",
+     "citations": [
+      {
+       "sourceId": "zhufan-zhi",
+       "locator": "Hirth introduction p. 21 (quoting the Pingzhou ketan)"
+      }
+     ]
+    }
+   ],
+   "mobilityEvidence": [
+    {
+     "text": "The sources read describe a stationed official who received information at the port. Zhao's earlier posts were in Zhejiang and Hunan; no voyage by Zhao Rugua is documented.",
+     "citations": [
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 57-58 (career list), pp. 60-61 (locations of posts)"
+      },
+      {
+       "sourceId": "zhufan-zhi",
+       "locator": "Hirth introduction p. 36"
+      }
+     ]
+    }
+   ],
+   "educationEvidence": [
+    {
+     "text": "Zhao Rugua is recorded as an imperial clansman, eighth-generation descendant of Taizong, who passed the jinshi examination in 1196 and held posts for three decades before the Fujian posting (epitaph, as translated by Kolnin). Chen Zhensun's thirteenth-century catalogue notice, the one Hirth and Rockhill found, is not the only evidence.",
+     "citations": [
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 56-59 (epitaph translation); pp. 46-47 (Taizhou gazetteer)"
+      },
+      {
+       "sourceId": "zhufan-zhi",
+       "locator": "Hirth introduction p. 35"
+      }
+     ]
+    }
+   ],
+   "claimSources": [
+    {
+     "perspectiveId": "zhao-rugua",
+     "category": "named_individual",
+     "basis": "compiled_from_reports",
+     "note": "Claims of the Zhao Rugua perspective (dated 1225), kept at their own verification level. The atlas marks Zhao as a compiler who never travelled."
+    }
+   ],
+   "items": [
+    {
+     "id": "sti-post",
+     "category": "named_individual",
+     "basis": "institutional",
+     "featureId": "quanzhou",
+     "statement": "Zhao Rugua, an imperial clansman (1170-1231), was appointed Supervisor of Maritime Trade in Fujian in September 1224 and in July 1225 held several positions at Quanzhou; they held the Fujian post until 1227. The Zhufan zhi's preface, dated 4 Oct 1225, is signed with that title.",
+     "citations": [
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 53-54 (preface) and pp. 57-58 (epitaph career list)"
+      },
+      {
+       "sourceId": "zaitsev-kolnin-2021",
+       "locator": "pp. 77-95 (epitaph: structure and dates)"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Kolnin 2018 (Crossroads 17/18, pp. 45-68), translations of Zhao Rugua's preface and epitaph; the Chinese originals were not consulted",
+      "passageNote": "Kolnin's translations of the preface and the epitaph read: the title and the 1224-1227 Fujian posting are in the epitaph; the preface is signed with the title and dated 1225."
+     },
+     "validFrom": 1224
+    },
+    {
+     "id": "sti-preface",
+     "category": "named_individual",
+     "basis": "recorded_text",
+     "featureId": "quanzhou",
+     "statement": "In the preface the author says that, having come to the post, they examined maps of foreign lands, found them silent on some dangers and boundaries, and so questioned the foreign merchants about their countries, local conditions and sea routes, translated the answers, left out the doubtful parts and named the result the Zhufan zhi.",
+     "citations": [
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 53-54 (translation of the preface)"
+      }
+     ],
+     "validFrom": 1225,
+     "acquiredVia": "By the author's own statement: foreign merchants were questioned, and maps of foreign lands were consulted. The merchants are not named, and the preface does not say through whom the questions were put.",
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Kolnin 2018 (Crossroads 17/18, pp. 45-68), translations of Zhao Rugua's preface and epitaph; the Chinese originals were not consulted",
+      "passageNote": "Kolnin's translation of the preface read. The statement is the author's description of their method; it is evidence of the method, not of the accuracy of what the merchants said."
+     }
+    },
+    {
+     "id": "sti-gen-access",
+     "category": "scholarly_generalization",
+     "basis": "inferred",
+     "featureId": "quanzhou",
+     "statement": "Kolnin suggests that some of the book's information on Korea and Japan may have been gathered in youth, when Zhao's father ran a maritime trade bureau in Yuezhou and Zhao would have seen foreign ships, and that an earlier role as an Extraordinary Ambassador (c. 1199) suggests dealings with foreigners. Kolnin offers both as probabilities; no source records them.",
+     "citations": [
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 47-48 (father's bureau) and p. 59 (Extraordinary Ambassador)"
+      }
+     ],
+     "verification": {
+      "level": "locator_confirmed",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Kolnin 2018 (Crossroads 17/18, pp. 45-68), translations of Zhao Rugua's preface and epitaph; the Chinese originals were not consulted",
+      "passageNote": "Kolnin's discussion read; this is the scholar's argument, not a documented chain of informants."
+     }
+    },
+    {
+     "id": "sti-customs",
+     "category": "information_access",
+     "basis": "institutional",
+     "featureId": null,
+     "statement": "Port officials examined arriving cargoes and levied duties in kind; ivory and incense were reserved to the official market. A role at a port could therefore see what came in and from where merchants said it came.",
+     "citations": [
+      {
+       "sourceId": "zhufan-zhi",
+       "locator": "Hirth introduction p. 21"
+      }
+     ],
+     "requires": {
+      "networks": [
+       "foreign-sailors-and-traders"
+      ]
+     },
+     "verification": {
+      "level": "locator_confirmed",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Hirth & Rockhill (trs.), Chau Ju-kua, 1911 (Internet Archive chaujukuahiswork00chauuoft)",
+      "passageNote": "Passage read; the text describes Canton."
+     }
+    },
+    {
+     "id": "sti-lingwai",
+     "category": "named_individual",
+     "basis": "recorded_text",
+     "featureId": null,
+     "statement": "Zhao's book draws heavily on earlier Chinese writing on the south seas, above all Zhou Qufei's Lingwai daida of 1178. Hirth and Rockhill showed this by comparing the entries, and Kolnin repeats it.",
+     "citations": [
+      {
+       "sourceId": "zhufan-zhi",
+       "locator": "Hirth introduction pp. 36-38"
+      },
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "p. 52 and n. 22"
+      }
+     ],
+     "verification": {
+      "level": "passage_supports",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Kolnin 2018 (Crossroads 17/18, pp. 45-68), translations of Zhao Rugua's preface and epitaph; the Chinese originals were not consulted",
+      "passageNote": "Hirth's introduction and Kolnin p. 52 read."
+     },
+     "validFrom": 1225,
+     "acquiredVia": "By copying from Zhou Qufei's book: a text-to-text transfer shown by comparing the two works."
+    },
+    {
+     "id": "sti-access-books",
+     "category": "information_access",
+     "basis": "inferred",
+     "featureId": null,
+     "statement": "An official at the port who could read could consult earlier Chinese writing on the south seas; Zhao's book shows one holder of the post doing so. Whether another official owned or read these books is not documented.",
+     "citations": [
+      {
+       "sourceId": "zhufan-zhi",
+       "locator": "Hirth introduction p. 36"
+      }
+     ],
+     "requires": {
+      "networks": [
+       "earlier-chinese-writings"
+      ],
+      "literacy": [
+       "literate"
+      ]
+     },
+     "verification": {
+      "level": "locator_confirmed",
+      "checkedBy": "ai_assistant",
+      "checkedOn": "2026-12-10",
+      "edition": "Hirth & Rockhill (trs.), Chau Ju-kua, 1911",
+      "passageNote": "Introduction read; the access claim for other officials is an inference."
+     }
+    },
+    {
+     "id": "sti-assume",
+     "category": "uncertain_assumption",
+     "basis": "inferred",
+     "featureId": null,
+     "assumptionId": "A-sti-1",
+     "statement": "Other port officials at Quanzhou shared this access. Plausible, but the only person with a surviving book is Zhao.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    },
+    {
+     "id": "sti-gap-ordinary",
+     "category": "insufficient_evidence",
+     "basis": "none",
+     "featureId": null,
+     "statement": "Nothing read records what ordinary residents of Quanzhou, local clerks or Chinese sailors knew of the countries in the book.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A-sti-1",
+     "text": "Other officials at the port shared the access Zhao had. Not documented.",
+     "status": "uncertain"
+    }
+   ],
+   "unsupportedConditions": [
+    {
+     "condition": "First-hand travel by the official",
+     "reason": "The atlas records Zhao Rugua as a compiler who did not travel abroad."
+    }
+   ],
+   "evidenceFrom": 1225,
+   "defaultYear": 1225
+  },
+  {
+   "id": "mexica-pochteca",
+   "title": "Mexica long-distance merchant (pochteca) of Tlatelolco",
+   "role": {
+    "id": "pochteca",
+    "label": "Long-distance merchant of the pochteca guild"
+   },
+   "summary": "A merchant of the Tlatelolco guild. The evidence is the testimony of merchant elders recorded by Sahagún decades after the events, so it is retrospective and filtered through a Spanish friar and his Nahua collaborators.",
+   "region": {
+    "featureId": "tlatelolco",
+    "label": "Tlatelolco, Valley of Mexico"
+   },
+   "validFrom": 1428,
+   "validTo": 1521,
+   "dateNote": "The guild is traced to the 1428 period; the claims here are mostly dated to the 1486 Ahuitzotl-era journeys. Testimony was collected in the 16th century.",
+   "culture": "Nahua (Mexica) merchant guild",
+   "setting": "urban-long-distance",
+   "occupation": "pochteca",
+   "inputs": {
+    "literacy": {
+     "supported": [
+      "unspecified"
+     ],
+     "unsupported": {
+      "literate": "Written literacy is not the evidence here: the testimony is oral, recorded by others. The template does not model a literate pochteca.",
+      "not_literate": "The template makes no claim about alphabetic literacy; use \"unspecified\"."
+     }
+    },
+    "networks": [],
+    "hypotheticalTravel": [
+     {
+      "featureId": "tochtepec",
+      "evidence": [
+       {
+        "sourceId": "florentine-codex",
+        "locator": "Book 9"
+       }
+      ],
+      "note": "Documented base for long-distance trade."
+     },
+     {
+      "featureId": "xicalanco",
+      "evidence": [
+       {
+        "sourceId": "florentine-codex",
+        "locator": "Book 9"
+       }
+      ],
+      "note": "Merchants entered Xicalanco with the ruler's goods, according to the elders."
+     },
+     {
+      "featureId": "xoconochco",
+      "evidence": [
+       {
+        "sourceId": "florentine-codex",
+        "locator": "Book 9"
+       }
+      ],
+      "note": "Merchant elders recalled entering Ayotlan and Anahuac in Ahuitzotl's time."
+     }
+    ]
+   },
+   "institutions": [
+    {
+     "id": "tlatelolco-guild",
+     "label": "The merchant guild of Tlatelolco",
+     "note": "Origin traced by the merchant elders to principal merchants who began trading under Mexica rule.",
+     "citations": [
+      {
+       "sourceId": "florentine-codex",
+       "locator": "Book 9, as used by claim pochteca-tlatelolco-reliable-1428"
+      }
+     ]
+    }
+   ],
+   "mobilityEvidence": [
+    {
+     "text": "The elders describe journeys into Tochtepec, Xicalanco, Tzinacantlan and Xoconochco carrying the ruler's goods, with disguises in hostile lands.",
+     "citations": [
+      {
+       "sourceId": "florentine-codex",
+       "locator": "Book 9"
+      }
+     ]
+    }
+   ],
+   "educationEvidence": [],
+   "claimSources": [
+    {
+     "perspectiveId": "pochteca",
+     "category": "comparable_individuals",
+     "basis": "retrospective_testimony",
+     "note": "The informants are merchants of the guild, so the claims are direct testimony by people of this role, recorded retrospectively."
+    }
+   ],
+   "items": [
+    {
+     "id": "mp-gap-commoner",
+     "category": "insufficient_evidence",
+     "basis": "none",
+     "featureId": null,
+     "statement": "The atlas holds no source on what a Mexica commoner (macehualli) knew of the places the merchants visited. The merchants' knowledge must not be given to commoners.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    },
+    {
+     "id": "mp-gap-wider",
+     "category": "insufficient_evidence",
+     "basis": "none",
+     "featureId": null,
+     "statement": "The merchants' testimony names four distant places. Whether pochteca knew more than that is not recorded in the claims used here.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    },
+    {
+     "id": "mp-assume",
+     "category": "uncertain_assumption",
+     "basis": "inferred",
+     "featureId": null,
+     "assumptionId": "A-mp-1",
+     "statement": "Merchants of the same guild but of other generations had similar knowledge. The testimony concerns Ahuitzotl's reign; nothing here covers other decades.",
+     "citations": [],
+     "verification": {
+      "level": "unreviewed"
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A-mp-1",
+     "text": "Pochteca of other reigns knew similar routes. Not documented in the claims used.",
+     "status": "uncertain"
+    }
+   ],
+   "unsupportedConditions": [
+    {
+     "condition": "A date outside Ahuitzotl's reign for specific journeys",
+     "reason": "The journey claims are dated 1486 and the testimony is retrospective."
+    }
+   ],
+   "evidenceFrom": 1428
+  }
+ ],
+ "unsupportedRoles": [
+  {
+   "id": "mexica-commoner",
+   "label": "Mexica commoner (macehualli)",
+   "region": "Valley of Mexico",
+   "period": "1428-1521",
+   "relatedTemplateIds": [
+    "mexica-pochteca"
+   ],
+   "reason": "The Mexica claims in the atlas record state tribute and imperial records (Codex Mendoza). The pochteca claims record merchants. No source read describes the geographical knowledge of an ordinary commoner, so no scenario is offered. Pochteca knowledge must not be assigned to commoners.",
+   "needs": "Sources on commoner mobility, for example military service, tribute carrying, or market travel, read at passage level."
+  },
+  {
+   "id": "central-european-rural-inhabitant",
+   "label": "Rural inhabitant of medieval Moravia or Bohemia",
+   "region": "Central Europe",
+   "period": "1100-1400",
+   "relatedTemplateIds": [],
+   "reason": "The only rural-peasant evidence in the atlas is a generalisation from English court rolls (Dyer), three claims that the atlas itself marks as England only. No Moravian or Bohemian source (for example urbaria, charters, or chronicle passages on rural travel) was read in this phase, so no profile is generated. A scenario would be fiction.",
+   "needs": "Czech or Central European sources on peasant mobility, markets, pilgrimage and parish life, read in the original editions or translations."
+  },
+  {
+   "id": "venetian-merchant",
+   "label": "Venetian merchant, late Middle Ages",
+   "region": "Venice",
+   "period": "1300-1450",
+   "relatedTemplateIds": [
+    "florentine-factor-bardi"
+   ],
+   "reason": "Marco Polo is a documented Venetian individual and is available as a perspective. Venetian merchant records (commercial letters, the Zibaldone da Canal, galley contracts) were not read, so no merchant template is offered. The Florentine factor template is not a substitute.",
+   "needs": "Venetian merchant handbooks or letters, read at passage level."
+  },
+  {
+   "id": "islamic-scholar-geographical-literature",
+   "label": "Scholar with access to geographical literature, medieval Islamic world",
+   "region": "Baghdad and other centres",
+   "period": "800-1200",
+   "relatedTemplateIds": [],
+   "reason": "The atlas has Abbasid and al-Idrisi claims, but no source read here establishes which works a scholar in a given place and year could consult. Library holdings and translation chains were not read. Only the transmission explorer shows documented chains.",
+   "needs": "Studies of libraries, translation movements and the circulation of geographical works."
+  },
+  {
+   "id": "indian-ocean-sailor-medieval",
+   "label": "Medieval Indian Ocean sailor",
+   "region": "Arabian Sea",
+   "period": "900-1500",
+   "relatedTemplateIds": [
+    "red-sea-merchant-mariner"
+   ],
+   "reason": "The Periplus covers the 1st century CE. Medieval navigational works (for example Ibn Majid) were not obtained. The 1st-century template cannot be moved to the medieval period.",
+   "needs": "Medieval pilots' manuals, read in translation."
+  },
+  {
+   "id": "chinese-educated-official-han",
+   "label": "Educated Han official",
+   "region": "Chang'an",
+   "period": "-100-100",
+   "relatedTemplateIds": [
+    "song-trade-inspector"
+   ],
+   "reason": "Zhang Qian is a documented individual, but a role template for officials needs evidence on office, archives and information access that was not read in this phase.",
+   "needs": "Studies of Han administration and archives."
+  }
+ ],
+ "suggestedComparisons": [
+  {
+   "id": "rsm-vs-rrp-80",
+   "a": {
+    "templateId": "red-sea-merchant-mariner",
+    "year": 80
+   },
+   "b": {
+    "templateId": "roman-reader-pliny",
+    "year": 80
+   },
+   "title": "Same decade, same trade, different role",
+   "why": "A mariner on the Red Sea route and a reader in Rome at the same date. The mariner's handbook gives harbour-level detail and reports a different Taprobane and Thina; the reader's book gives the route, the Sri Lanka embassy and the Seres. Each differs because of the documents attached to the role."
+  },
+  {
+   "id": "ffb-vs-polo",
+   "a": {
+    "templateId": "florentine-factor-bardi",
+    "year": 1340
+   },
+   "b": {
+    "perspectiveId": "marco-polo",
+    "year": 1298
+   },
+   "title": "A factor who heard of Cathay and a traveller who claims to have seen it",
+   "why": "Both name Ganzhou, Hangzhou and Khanbaliq. Pegolotti records day-counts reported by other merchants; Polo's book is, in the atlas, a first-hand account (disputed)."
+  },
+  {
+   "id": "ffb-vs-sti",
+   "a": {
+    "templateId": "florentine-factor-bardi",
+    "year": 1240
+   },
+   "b": {
+    "templateId": "song-trade-inspector",
+    "year": 1240
+   },
+   "title": "Two ends of the same trade, a century apart in evidence",
+   "why": "The factor template is outside its period at 1240; the comparison shows the engine refusing a date outside the evidence."
+  }
+ ]
+}

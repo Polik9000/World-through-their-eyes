@@ -191,10 +191,20 @@ export function validateAtlas(data) {
   const circles = (data.features || []).filter((f) => f.geometryQuality === 'schematic_circle').map((f) => f.id)
   if (circles.length) warn(`${circles.length} feature(s) are schematic circles with no historical basis: ${circles.join(', ')}`)
   const used = new Set((data.claims || []).map((c) => c.featureId))
-  for (const f of data.features || []) if (!used.has(f.id)) warn(`feature "${f.id}" is not used by any claim`)
+  // Features may also be used by journeys, historical-map annotations and scenario templates; they are not "unused" then.
+  const usedElsewhere = new Set()
+  for (const w of data.worldMaps || []) for (const a of w.annotations || []) if (a.featureId) usedElsewhere.add(a.featureId)
+  for (const j of data.journeys || []) for (const st of j.stops || []) usedElsewhere.add(st.featureId)
+  for (const t of data.scenarios?.templates || []) { usedElsewhere.add(t.region?.featureId); for (const i of t.items || []) if (i.featureId) usedElsewhere.add(i.featureId); for (const h of t.inputs?.hypotheticalTravel || []) usedElsewhere.add(h.featureId) }
+  for (const f of data.features || []) if (!used.has(f.id) && !usedElsewhere.has(f.id)) warn(`feature "${f.id}" is not used by any claim, journey, map annotation or scenario`)
   const cited = new Set()
   const addC = (arr) => (arr || []).forEach((x) => cited.add(x.sourceId))
-  ;(data.claims || []).forEach((c) => addC(c.citations)); (data.transmissions || []).forEach((t) => addC(t.citations)); (data.historicalGeometry || []).forEach((h) => addC(h.citations)); (data.events || []).forEach((ev) => addC(ev.citations)); if ((data.features || []).some((f) => f.pleiadesId)) cited.add('pleiades')
+  ;(data.claims || []).forEach((c) => addC(c.citations)); (data.transmissions || []).forEach((t) => addC(t.citations)); (data.historicalGeometry || []).forEach((h) => addC(h.citations)); (data.events || []).forEach((ev) => addC(ev.citations))
+  // Sources used only in historical-map annotations or scenario templates are in use (they are not attached to knowledge claims).
+  for (const w of data.worldMaps || []) for (const a of w.annotations || []) addC(a.citations)
+  for (const t of data.scenarios?.templates || []) { for (const i of t.items || []) addC(i.citations); for (const n of t.inputs?.networks || []) addC(n.evidence); for (const h of t.inputs?.hypotheticalTravel || []) addC(h.evidence); for (const x of [...(t.institutions || []), ...(t.mobilityEvidence || []), ...(t.educationEvidence || [])]) addC(x.citations) }
+  for (const j of data.journeys || []) for (const sg of j.segments || []) addC(sg.citations)
+  if ((data.features || []).some((f) => f.pleiadesId)) cited.add('pleiades')
   for (const s of data.sources || []) if (!cited.has(s.id)) warn(`source "${s.id}" is never cited`)
 
   // 7. Historical geometry
@@ -330,6 +340,85 @@ export function validateAtlas(data) {
       for (const k of ['persona', 'personaB']) if (st.state[k]) personaOk(st.state[k], `${w} ${k}`)
       if (!(st.claimIds || []).length && !st.state.worldMapId && !st.state.persona) err(`${w}: a step must point at claims, a map annotation or a persona; text alone would be unsourced`)
     })
+  }
+  // 13. Scenarios (Through Your Eyes 2.0): templates describe evidence for a ROLE, never a person's knowledge.
+  const SC = data.scenarios
+  if (SC) {
+    if (!validators.scenario(SC)) for (const e of validators.scenario.errors) err(`scenarios: ${e.instancePath || '(root)'} ${e.message}`)
+    const TPL = new Map((SC.templates || []).map((t) => [t.id, t]))
+    const dup = (arr, what) => { const seen = new Set(); for (const x of arr) { if (seen.has(x)) err(`${what}: duplicate id "${x}"`); seen.add(x) } }
+    dup((SC.templates || []).map((t) => t.id), 'scenario templates'); dup((SC.unsupportedRoles || []).map((t) => t.id), 'unsupported roles')
+    const cites = (list, w) => { for (const c of list || []) { if (!S.has(c.sourceId)) err(`${w}: unknown source "${c.sourceId}"`); if (!c.locator || c.locator.length < 2) err(`${w}: citation needs a locator`) } }
+    for (const t of SC.templates || []) {
+      const w = `scenario "${t.id}"`
+      if (!F.has(t.region?.featureId)) err(`${w}: unknown region feature "${t.region?.featureId}"`)
+      if (t.validFrom >= t.validTo) err(`${w}: validFrom must be before validTo`)
+      if (t.evidenceFrom < t.validFrom || t.evidenceFrom > t.validTo) err(`${w}: evidenceFrom (${t.evidenceFrom}) must lie inside the template window`)
+      if (t.defaultYear != null && (t.defaultYear < t.validFrom || t.defaultYear > t.validTo)) err(`${w}: defaultYear lies outside the template window`)
+      const nets = new Map((t.inputs?.networks || []).map((n) => [n.id, n])); dup((t.inputs?.networks || []).map((n) => n.id), `${w} networks`)
+      for (const n of nets.values()) cites(n.evidence, `${w} network "${n.id}"`)
+      const lit = new Set(t.inputs?.literacy?.supported || [])
+      for (const k of Object.keys(t.inputs?.literacy?.unsupported || {})) if (lit.has(k)) err(`${w}: literacy "${k}" is both supported and unsupported`)
+      for (const h of t.inputs?.hypotheticalTravel || []) { if (h.validFrom != null && (h.validFrom < t.validFrom || h.validFrom > t.validTo)) err(`${w}: hypothetical travel validFrom lies outside the window`); if (!F.has(h.featureId)) err(`${w}: hypothetical travel to unknown feature "${h.featureId}"`); cites(h.evidence, `${w} travel "${h.featureId}"`) }
+      for (const i of t.institutions || []) cites(i.citations, `${w} institution "${i.id}"`)
+      for (const m of [...(t.mobilityEvidence || []), ...(t.educationEvidence || [])]) cites(m.citations, `${w} evidence`)
+      for (const cs of t.claimSources || []) if (!P.has(cs.perspectiveId)) err(`${w}: claim source perspective "${cs.perspectiveId}" does not exist`)
+      const aIds = new Set((t.assumptions || []).map((a) => a.id)); dup([...aIds], `${w} assumptions`)
+      const ids = (t.items || []).map((x) => x.id); dup(ids, `${w} items`)
+      for (const it of t.items || []) {
+        const iw = `${w}, item "${it.id}"`
+        if (it.featureId != null && !F.has(it.featureId)) err(`${iw}: unknown feature "${it.featureId}"`)
+        cites(it.citations, iw)
+        for (const cid of it.claimIds || []) { const c = C.get(cid); if (!c) err(`${iw}: unknown claim "${cid}"`); else if (it.featureId && c.featureId !== it.featureId) err(`${iw}: claim "${cid}" is about "${c.featureId}", not "${it.featureId}"`) }
+        if (it.assumptionId && !aIds.has(it.assumptionId)) err(`${iw}: unknown assumption "${it.assumptionId}"`)
+        if (['named_individual', 'comparable_individuals', 'scholarly_generalization'].includes(it.category) && it.requires) err(`${iw}: a ${it.category} item records documented evidence and must not carry requires (literacy/network); conditional access belongs on information_access or uncertain_assumption items`)
+        if (it.acquiredVia && it.category === 'insufficient_evidence') err(`${iw}: an insufficient-evidence item has no acquisition path`)
+        for (const n of it.requires?.networks || []) if (!nets.has(n)) err(`${iw}: requires unknown network "${n}"`)
+        for (const l of it.requires?.literacy || []) if (!['literate', 'not_literate', 'unspecified'].includes(l)) err(`${iw}: requires unknown literacy "${l}"`)
+        const needsSource = !['uncertain_assumption', 'insufficient_evidence'].includes(it.category)
+        if (needsSource && !(it.citations || []).length) err(`${iw}: a ${it.category} item must cite a source`)
+        if (!needsSource && it.basis !== 'inferred' && it.basis !== 'none') err(`${iw}: ${it.category} items have basis "inferred" or "none"`)
+        if (it.category === 'insufficient_evidence' && (it.citations || []).length) err(`${iw}: an insufficient-evidence item must not cite a source as if it were evidence`)
+        if (it.verification?.level === 'expert_reviewed' && it.verification.checkedBy !== 'qualified_expert') err(`${iw}: expert_reviewed requires checkedBy qualified_expert`)
+        if (needsSource && ['passage_supports', 'locator_confirmed'].includes(it.verification?.level) && !it.verification.checkedBy) err(`${iw}: a checked item names who checked it`)
+        if ((it.validFrom ?? t.validFrom) < t.validFrom || (it.validTo ?? t.validTo) > t.validTo) err(`${iw}: validity falls outside the template window`)
+        if (it.category === 'named_individual' && !(t.claimSources || []).length && it.basis === 'first_hand' && it.featureId === null && !/[A-Z]/.test(it.statement)) err(`${iw}: named-individual statement must name the person`)
+      }
+      for (const a of aIds) if (!(t.items || []).some((x) => x.assumptionId === a)) warn(`${w}: assumption "${a}" is used by no item`)
+      if (!(t.items || []).some((x) => x.category === 'insufficient_evidence')) err(`${w}: every template states at least one evidence gap`)
+    }
+    for (const r of SC.unsupportedRoles || []) for (const id of r.relatedTemplateIds || []) if (!TPL.has(id)) err(`unsupported role "${r.id}": unknown related template "${id}"`)
+    for (const c of SC.suggestedComparisons || []) for (const side of [c.a, c.b]) {
+      if (side.templateId && !TPL.has(side.templateId)) err(`suggested comparison "${c.id}": unknown template "${side.templateId}"`)
+      if (side.perspectiveId && !P.has(side.perspectiveId)) err(`suggested comparison "${c.id}": unknown perspective "${side.perspectiveId}"`)
+      if (!side.templateId && !side.perspectiveId) err(`suggested comparison "${c.id}": a side needs a template or a perspective`)
+    }
+  }
+  // 14. Knowledge chains: each stage has its own certainty and its own evidence.
+  const KC = data.knowledgeChains
+  if (KC) {
+    if (!validators.knowledge_chain(KC)) for (const e of validators.knowledge_chain.errors) err(`knowledge chains: ${e.instancePath || '(root)'} ${e.message}`)
+    const seenChain = new Set()
+    for (const ch of KC.chains || []) {
+      const w = `chain "${ch.id}"`
+      if (seenChain.has(ch.id)) err(`${w}: duplicate id`); seenChain.add(ch.id)
+      for (const f of ch.subjectFeatureIds || []) if (!F.has(f)) err(`${w}: unknown subject feature "${f}"`)
+      for (const p of ch.perspectiveIds || []) if (!P.has(p)) err(`${w}: unknown perspective "${p}"`)
+      const sid = new Set()
+      for (const st of ch.stages || []) {
+        const sw = `${w}, stage "${st.id}"`
+        if (sid.has(st.id)) err(`${sw}: duplicate stage id`); sid.add(st.id)
+        if (!(st.certainty in (KC.certaintyClasses || {}))) err(`${sw}: certainty "${st.certainty}" is not a declared class`)
+        if (st.featureId != null && !F.has(st.featureId)) err(`${sw}: unknown feature "${st.featureId}"`)
+        for (const party of [st.from, st.to]) if (party.featureId != null && !F.has(party.featureId)) err(`${sw}: unknown party feature "${party.featureId}"`)
+        for (const e of st.evidence || []) { if (!S.has(e.sourceId)) err(`${sw}: unknown source "${e.sourceId}"`); if (!e.locator || e.locator.length < 4) err(`${sw}: evidence needs a locator`) }
+        for (const cid of st.claimIds || []) if (!C.has(cid)) err(`${sw}: unknown claim "${cid}"`)
+        if (['documented', 'documented_attribution', 'plausible_access', 'inferred'].includes(st.certainty) && !(st.evidence || []).length) err(`${sw}: a ${st.certainty} stage must cite a source`)
+        if (st.certainty === 'insufficient_evidence' && ((st.evidence || []).length || (st.claimIds || []).length)) err(`${sw}: an insufficient-evidence stage must not cite evidence`)
+        if (st.yearFrom != null && st.yearTo != null && st.yearFrom > st.yearTo) err(`${sw}: yearFrom is after yearTo`)
+      }
+      if (!(ch.stages || []).some((st) => ['documented', 'documented_attribution'].includes(st.certainty))) err(`${w}: a chain needs at least one documented or documented-attribution stage`)
+    }
   }
   return { errors, warnings }
 }

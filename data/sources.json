@@ -257,9 +257,21 @@
   "kind": "primary_text",
   "dateFrom": 40,
   "dateTo": 70,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "L. Casson (ed., tr.), Princeton 1989",
-  "note": "Dating (mid-1st century CE) is debated within roughly 40–70 CE."
+  "note": "Dating (mid-1st century CE) is debated within roughly 40–70 CE. Read in 2026-12 in J. W. McCrindle's 1879 translation (Gutenberg 55054; section numbers agree with the usual 1-66 numbering); not yet compared with Casson 1989. McCrindle's statement that the author was a Greek merchant settled at Berenike is his inference from the text; the author is anonymous.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (McCrindle 1879 translation, Project Gutenberg #55054)",
+   "checkedOn": "2026-12-10",
+   "urls": [
+    "https://www.gutenberg.org/ebooks/55054"
+   ],
+   "identifiers": {
+    "gutenberg": "55054"
+   }
+  }
  },
  {
   "id": "cass-dio",
@@ -1176,10 +1188,10 @@
   "title": "Zhufan zhi (Chu-fan-chï), \"Records of the Various Barbarians\", 2 juan",
   "kind": "primary_text",
   "dateFrom": 1225,
-  "dateTo": 1258,
+  "dateTo": 1225,
   "verification": "source_located",
   "suggestedEdition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
-  "note": "Compiled by a Song imperial clansman holding the post of Superintendent of Maritime Trade at Quanzhou (Ts'uan-chou) from merchants' reports and earlier books, above all Zhou Qufei's Lingwai daida (1178). Read only in Hirth & Rockhill's 1911 translation; chapter numbers (Part I ch. 1-46, Part II products) and printed page numbers are the translators'. Date: the notes' 1225 date is conventional and not stated in this edition; Hirth & Rockhill argue for c. 1242-1258. Their footnotes are the editors' glosses, not the source.",
+  "note": "Compiled by a Song imperial clansman holding the post of Supervisor of Maritime Trade in Fujian at Quanzhou, from foreign merchants' reports and earlier books, above all Zhou Qufei's Lingwai daida (1178). Completion date 1225: the author's own preface is dated 1 Sept of Baoqing 1 (4 Oct 1225) and translated by Kolnin (2018); Hirth & Rockhill's translation omits the preface and argued for 1242-1258, which is superseded (see docs/audits/ZHAO_RUGUA_DATING.md). The original is lost; the text survives through the Yongle dadian (1403-1408) and Qing editions (Siku quanshu 1782; Hanhai 1783, the one Hirth & Rockhill used), so the edition read need not equal the 1225 text in every detail. Read only in Hirth & Rockhill's 1911 translation; chapter numbers (Part I ch. 1-46, Part II products) and printed page numbers are the translators'. Their footnotes are the editors' glosses, not the source.",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
@@ -1646,6 +1658,72 @@
    ],
    "identifiers": {
     "internet_archive": "siyukibuddhistre01hsuoft; siyukibuddhistre02hsuoft"
+   }
+  }
+ },
+ {
+  "id": "pegolotti-pratica",
+  "author": "Francesco Balducci Pegolotti (factor of the Bardi company, Florence)",
+  "title": "Libro di divisamenti di paesi (Pratica della mercatura), chapter 1: information on the journey to Cathay by Tana",
+  "kind": "primary_text",
+  "dateFrom": 1335,
+  "dateTo": 1343,
+  "verification": "locator_checked",
+  "suggestedEdition": "H. Yule (tr.), Cathay and the Way Thither, vol. 3, rev. H. Cordier, Hakluyt Society, 2nd series 37 (1914), pp. 137-153 (Internet Archive cathaywaythither03yule)",
+  "note": "Handbook of c. 1340 (Yule: after Pegolotti's Cyprus service and before the death of Robert of Naples in 1343). Known from one manuscript copied in 1471 (Riccardiana 2441) and from Pagnini's 1766 edition. Read in 2026-12 only in Yule's translation, with Yule's notes (kept separate from the text). The Cathay road is reported \"according to what the merchants say who have used it\"; Yule concludes that Pegolotti never went to China.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (Yule/Cordier 1914)",
+   "checkedOn": "2026-12-10",
+   "urls": [
+    "https://archive.org/details/cathaywaythither03yule"
+   ],
+   "identifiers": {
+    "internet_archive": "cathaywaythither03yule"
+   }
+  }
+ },
+ {
+  "id": "kolnin-2018",
+  "author": "Ilya S. Kolnin",
+  "title": "Some Thoughts on Zhao Rugua's Biography and Zhufan zhi: Translation and Comparison of Relevant Fragments from Various Sources",
+  "kind": "secondary_academic",
+  "dateFrom": 2018,
+  "dateTo": 2018,
+  "verification": "locator_checked",
+  "suggestedEdition": "Crossroads 17/18 (2018), pp. 45-68 (open PDF on crossroads-research.net)",
+  "note": "Read in full for the Zhao Rugua dating audit (2026-12-10): translations of Zhao's preface (4 Oct 1225) and epitaph (1170-1231), the Taizhou gazetteer and Yuan Xie's epitaph of Zhao's father, and a discussion of the surviving editions. Chinese originals were not independently checked by the AI reader.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Not stated in the PDF text read; cited, not redistributed",
+   "checkedOn": "2026-12-10",
+   "urls": [
+    "https://crossroads-research.net/wp-content/uploads/2020/12/CR-17-18-2020-06-23.pdf"
+   ]
+  }
+ },
+ {
+  "id": "zaitsev-kolnin-2021",
+  "author": "I. A. Zaitsev and I. S. Kolnin",
+  "title": "Funeral Epitaph of Zhao Rugua (1170-1231), the Author of Zhufan zhi (\"Records of Foreign Peoples\"; 1225): Structural-Descriptive and Archaeological Analysis of the Source",
+  "kind": "secondary_academic",
+  "dateFrom": 2021,
+  "dateTo": 2021,
+  "verification": "locator_checked",
+  "suggestedEdition": "RUDN Journal of World History 13(1) (2021), pp. 77-95, DOI 10.22363/2312-8127-2021-13-1-77-95",
+  "note": "Read for the Zhao Rugua dating audit (2026-12-10): structure and material of the epitaph (mu zhi type, composed by the eldest son), confirming the dates 1170-1231 and the 1225 Quanzhou posting. Text is in Russian with an English abstract and title; the AI reader read both.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY 4.0",
+   "checkedOn": "2026-12-10",
+   "urls": [
+    "https://journals.rcsi.science/2312-8127/article/view/317231"
+   ],
+   "identifiers": {
+    "doi": "10.22363/2312-8127-2021-13-1-77-95"
    }
   }
  }

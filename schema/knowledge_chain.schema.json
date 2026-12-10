@@ -1,0 +1,53 @@
+{
+  "$id": "knowledge_chain",
+  "title": "KnowledgeChains",
+  "type": "object",
+  "required": ["schemaVersion", "certaintyClasses", "chains"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "note": { "type": "string" },
+    "certaintyClasses": { "type": "object", "additionalProperties": { "type": "string" } },
+    "chains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "summary", "subjectFeatureIds", "stages"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "subjectFeatureIds": { "type": "array", "items": { "type": "string" } },
+          "perspectiveIds": { "type": "array", "items": { "type": "string" } },
+          "stages": {
+            "type": "array", "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["id", "from", "to", "medium", "carries", "certainty", "evidence", "limits"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "from": { "$ref": "#/definitions/party" },
+                "to": { "$ref": "#/definitions/party" },
+                "medium": { "enum": ["oral", "text", "chart", "observation_and_reports", "unknown"] },
+                "yearFrom": { "type": ["integer", "null"] },
+                "yearTo": { "type": ["integer", "null"] },
+                "placeName": { "type": ["string", "null"] },
+                "featureId": { "type": ["string", "null"] },
+                "carries": { "type": "string" },
+                "certainty": { "enum": ["documented", "documented_attribution", "plausible_access", "inferred", "speculative", "insufficient_evidence"] },
+                "evidence": { "type": "array", "items": { "type": "object", "required": ["sourceId", "locator"], "additionalProperties": false, "properties": { "sourceId": { "type": "string" }, "locator": { "type": "string" } } } },
+                "claimIds": { "type": "array", "items": { "type": "string" } },
+                "limits": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "party": { "type": "object", "required": ["name", "kind"], "additionalProperties": false, "properties": { "name": { "type": "string" }, "kind": { "enum": ["person", "group", "community", "tradition", "text", "artifact", "place", "unknown"] }, "featureId": { "type": ["string", "null"] } } }
+  }
+}

@@ -4,7 +4,7 @@
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
   "total": 570,
-  "queued": 204,
+  "queued": 201,
   "readableViaAutomatedRoute": 3
  },
  "sourcesByQueuedClaims": {
@@ -15,9 +15,9 @@
   "ibn-khurradadhbih": 13,
   "flint-1992": 9,
   "columbus-diario": 9,
-  "periplus": 9,
   "xuanzang-xiyuji": 7,
   "diaz-da-gama": 6,
+  "periplus": 6,
   "ahmad-1992": 5,
   "arrian": 5,
   "hanshu": 5,
@@ -3092,40 +3092,6 @@
    ]
   },
   {
-   "claimId": "rome-india-visited-60",
-   "perspectiveId": "rome",
-   "featureId": "india",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "periplus",
-     "locator": "41–64 (Barygaza; Muziris 53–54)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "casson-1989",
-     "locator": "Commentary",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "greek-britain-indirect_report--325",
    "perspectiveId": "greek",
    "featureId": "britain",
@@ -3850,6 +3816,41 @@
    ]
   },
   {
+   "claimId": "rome-india-visited-60",
+   "perspectiveId": "rome",
+   "featureId": "india",
+   "knowledgeType": "visited",
+   "currentLevel": "locator_confirmed",
+   "priority": 22,
+   "readable_now": false,
+   "reasons": [
+    "drawn with a modern country outline",
+    "marked secure, so an error would be consequential",
+    "locator already confirmed"
+   ],
+   "citations": [
+    {
+     "sourceId": "periplus",
+     "locator": "41–64 (Barygaza; Muziris 53–54)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    },
+    {
+     "sourceId": "casson-1989",
+     "locator": "Commentary",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
    "claimId": "abbasid-golden-chersonese-visited-851",
    "perspectiveId": "abbasid",
    "featureId": "golden-chersonese",
@@ -4169,7 +4170,7 @@
      "sourceId": "periplus",
      "locator": "4–5 (Adulis and the kingdom of Axum)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
@@ -4193,7 +4194,7 @@
      "sourceId": "periplus",
      "locator": "56 (Chryse)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
@@ -4873,96 +4874,6 @@
    ]
   },
   {
-   "claimId": "rome-barygaza-visited-60",
-   "perspectiveId": "rome",
-   "featureId": "barygaza",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "periplus",
-     "locator": "41–64 (Barygaza; Muziris 53–54)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "casson-1989",
-     "locator": "Commentary",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "rome-berenike-visited-60",
-   "perspectiveId": "rome",
-   "featureId": "berenike",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "periplus",
-     "locator": "1–3 (Berenike and Myos Hormos)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "rome-muziris-visited-60",
-   "perspectiveId": "rome",
-   "featureId": "muziris",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "periplus",
-     "locator": "41–64 (Barygaza; Muziris 53–54)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "casson-1989",
-     "locator": "Commentary",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "medieval-peasants-jerusalem-mentioned-1100",
    "perspectiveId": "medieval-peasants",
    "featureId": "jerusalem",
@@ -5000,6 +4911,99 @@
     {
      "sourceId": "gurevich-1985",
      "locator": "Chapters on medieval conceptions of space",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "rome-barygaza-visited-60",
+   "perspectiveId": "rome",
+   "featureId": "barygaza",
+   "knowledgeType": "visited",
+   "currentLevel": "locator_confirmed",
+   "priority": 12,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential",
+    "locator already confirmed"
+   ],
+   "citations": [
+    {
+     "sourceId": "periplus",
+     "locator": "41–64 (Barygaza; Muziris 53–54)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    },
+    {
+     "sourceId": "casson-1989",
+     "locator": "Commentary",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "rome-berenike-visited-60",
+   "perspectiveId": "rome",
+   "featureId": "berenike",
+   "knowledgeType": "visited",
+   "currentLevel": "locator_confirmed",
+   "priority": 12,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential",
+    "locator already confirmed"
+   ],
+   "citations": [
+    {
+     "sourceId": "periplus",
+     "locator": "1–3 (Berenike and Myos Hormos)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "rome-muziris-visited-60",
+   "perspectiveId": "rome",
+   "featureId": "muziris",
+   "knowledgeType": "visited",
+   "currentLevel": "locator_confirmed",
+   "priority": 12,
+   "readable_now": false,
+   "reasons": [
+    "marked secure, so an error would be consequential",
+    "locator already confirmed"
+   ],
+   "citations": [
+    {
+     "sourceId": "periplus",
+     "locator": "41–64 (Barygaza; Muziris 53–54)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "match": {},
+     "route": "internet_archive_or_loeb",
+     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
+     "automatable": false
+    },
+    {
+     "sourceId": "casson-1989",
+     "locator": "Commentary",
      "sourceKind": "secondary_academic",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
@@ -5291,72 +5295,6 @@
      "match": {},
      "route": "gutenberg_or_archive",
      "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "rome-china-indirect_report-60",
-   "perspectiveId": "rome",
-   "featureId": "china",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "periplus",
-     "locator": "64 (Thina, source of silk, beyond Chryse)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "rome-east-africa-coast-visited-60",
-   "perspectiveId": "rome",
-   "featureId": "east-africa-coast",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "periplus",
-     "locator": "15–18 (coast of Azania as far as Rhapta)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "rome-rhapta-visited-60",
-   "perspectiveId": "rome",
-   "featureId": "rhapta",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "periplus",
-     "locator": "15–18 (coast of Azania as far as Rhapta)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
      "automatable": false
     }
    ]

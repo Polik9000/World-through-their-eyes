@@ -1,0 +1,36 @@
+name: Expert review
+description: Record a qualified expert's review of a claim, source, scenario item or knowledge-chain stage
+labels: [expert-review]
+body:
+  - type: markdown
+    attributes: {value: "Only a named person who is qualified for the period and source language can sign off. AI passage checks do not count. A maintainer records the review; nothing is marked expert-reviewed from an anonymous issue."}
+  - type: input
+    id: item
+    attributes: {label: Claim, scenario item, chain stage or source id, description: "For example: rome-china-indirect_report-60, or chain tupaia-to-endeavour stage tup-1."}
+    validations: {required: true}
+  - type: input
+    id: reviewer
+    attributes: {label: Reviewer name and affiliation, description: "As you want it to appear in the dataset."}
+    validations: {required: true}
+  - type: textarea
+    id: qualification
+    attributes: {label: Qualification for this period and source language, description: "Degree, post, publications. A maintainer checks this before recording."}
+    validations: {required: true}
+  - type: dropdown
+    id: outcome
+    attributes: {label: Outcome, options: [Confirmed as stated, Confirmed with changes, Not supported by the cited passage, Cannot judge]}
+    validations: {required: true}
+  - type: textarea
+    id: edition
+    attributes: {label: Edition and passage you read, description: "Edition, page or section. If different from the cited edition, say so."}
+    validations: {required: true}
+  - type: textarea
+    id: notes
+    attributes: {label: Corrections and reasons}
+    validations: {required: false}
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - {label: "I agree that my name and this outcome may be recorded in the public dataset.", required: true}

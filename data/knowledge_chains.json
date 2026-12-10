@@ -1,0 +1,405 @@
+{
+ "schemaVersion": 1,
+ "note": "Knowledge chains follow one piece of geographical information from a source to a recipient, stage by stage. Each stage carries its own certainty class and its own evidence. A chain is only as strong as its weakest stage; the interface shows the stages separately and never merges them. Every stage cites sources already in this atlas; AI passage checks are never expert review. See docs/KNOWLEDGE_CHAINS.md.",
+ "certaintyClasses": {
+  "documented": "A source states or records the transfer itself.",
+  "documented_attribution": "A source attributes the information to an origin (for example, a later author names the earlier one), but does not itself establish that the recipient had direct access to the original or how it was transmitted.",
+  "plausible_access": "The recipient had a realistic opportunity to receive this, argued by a scholar or from the institutional setting, but no source records the transfer.",
+  "inferred": "The transfer is inferred from the shape of the evidence (for example, what the recipient could not have known unaided).",
+  "speculative": "Proposed in the literature or here as a possibility; not supported by a source that was read.",
+  "insufficient_evidence": "A gap: the chain is known to continue or end here, but what happened is not recorded in anything read."
+ },
+ "chains": [
+  {
+   "id": "tupaia-to-endeavour",
+   "title": "Tupaia's island knowledge to the Endeavour's charts",
+   "summary": "How the navigational knowledge of a Ra'iatea priest-navigator reached the officers of HMS Endeavour in 1769 and became a written list and a chart.",
+   "subjectFeatureIds": [
+    "tupaia-chart-islands",
+    "society-islands",
+    "raiatea"
+   ],
+   "perspectiveIds": [
+    "tupaia",
+    "james-cook"
+   ],
+   "stages": [
+    {
+     "id": "tup-0",
+     "from": {
+      "name": "Polynesian navigational tradition",
+      "kind": "tradition"
+     },
+     "to": {
+      "name": "Tupaia",
+      "kind": "person",
+      "featureId": null
+     },
+     "medium": "oral",
+     "yearFrom": null,
+     "yearTo": 1769,
+     "placeName": "Society Islands and beyond",
+     "featureId": "society-islands",
+     "carries": "The names, bearings and sailing relationships of islands, including islands far from the Society Islands that Tupaia is not reported to have visited himself.",
+     "certainty": "inferred",
+     "evidence": [
+      {
+       "sourceId": "eckstein-schwarz-2018",
+       "locator": "sections on Hawai'i/Marquesas identifications (Tupaia not reported to have visited O'ahu)"
+      }
+     ],
+     "claimIds": [],
+     "limits": "The authors identify far islands on the chart that Tupaia is reported not to have visited. The channel by which he received them (earlier voyagers, teachers) is inferred; no source read names those informants."
+    },
+    {
+     "id": "tup-1",
+     "from": {
+      "name": "Tupaia",
+      "kind": "person"
+     },
+     "to": {
+      "name": "Endeavour's officers (Cook and others)",
+      "kind": "group"
+     },
+     "medium": "oral",
+     "yearFrom": 1769,
+     "yearTo": 1769,
+     "placeName": "Tahiti and aboard Endeavour",
+     "featureId": "society-islands",
+     "carries": "A list of islands with their names and directions, recorded by the ship's officers.",
+     "certainty": "documented",
+     "evidence": [
+      {
+       "sourceId": "cook-journal-1768",
+       "locator": "'[Tupia's List of Islands.]' in the section 'Speculations on a Southern Continent'"
+      }
+     ],
+     "claimIds": [
+      "james-cook-tupaia-chart-islands-indirect-report-1769",
+      "tupaia-tupaia-chart-islands-reliable-1769"
+     ],
+     "limits": "The journal records the list in English spellings and as heard by Europeans. It does not record how each entry was asked for or confirmed."
+    },
+    {
+     "id": "tup-2",
+     "from": {
+      "name": "Tupaia and Endeavour's officers",
+      "kind": "group"
+     },
+     "to": {
+      "name": "Manuscript chart (three surviving drafts)",
+      "kind": "artifact"
+     },
+     "medium": "chart",
+     "yearFrom": 1769,
+     "yearTo": 1769,
+     "placeName": "Pacific (chart space)",
+     "featureId": "tupaia-chart-islands",
+     "carries": "A drawn chart in which each island is a point from which bearings are read, with nearby islands pre-drawn from European survey and farther islands added from Tupaia.",
+     "certainty": "documented",
+     "evidence": [
+      {
+       "sourceId": "eckstein-schwarz-2018",
+       "locator": "section 'Avatea, or: Tupaia's ingenious cartographic system'; island-by-island identification of drafts T1, T2, T3"
+      }
+     ],
+     "claimIds": [],
+     "limits": "Eckstein and Schwarz reconstruct how the chart was made from the surviving drafts. Which hand drew which island, and how much Tupaia directed each line, is argued by the authors rather than recorded in a source."
+    },
+    {
+     "id": "tup-3",
+     "from": {
+      "name": "Chart and list",
+      "kind": "artifact"
+     },
+     "to": {
+      "name": "Cook's journal, southern-continent discussion",
+      "kind": "text"
+     },
+     "medium": "text",
+     "yearFrom": 1769,
+     "yearTo": 1771,
+     "placeName": "Endeavour voyage",
+     "featureId": null,
+     "carries": "The list of islands, set down in the section on the southern continent of the published edition of the journal.",
+     "certainty": "documented",
+     "evidence": [
+      {
+       "sourceId": "cook-journal-1768",
+       "locator": "'[Tupia's List of Islands.]' (Section 'Speculations on a Southern Continent')"
+      }
+     ],
+     "claimIds": [],
+     "limits": "Only the presence of the list in the journal is recorded here. This record does not claim that the list changed Cook's route."
+    },
+    {
+     "id": "tup-gap",
+     "from": {
+      "name": "Cook's journal",
+      "kind": "text"
+     },
+     "to": {
+      "name": "Later voyages and published charts",
+      "kind": "unknown"
+     },
+     "medium": "unknown",
+     "yearFrom": 1772,
+     "yearTo": null,
+     "placeName": null,
+     "featureId": null,
+     "carries": "Unknown: whether and how Tupaia's list or chart informed later voyage planning or published maps.",
+     "certainty": "insufficient_evidence",
+     "evidence": [],
+     "claimIds": [],
+     "limits": "Nothing read traces the later use of the list. This is a gap, not a negative finding."
+    }
+   ]
+  },
+  {
+   "id": "megasthenes-to-strabo",
+   "title": "From Palimbothra to Strabo's India",
+   "summary": "How an ambassador's account of the Ganges plain survives only because a geographer centuries later chose to quote it.",
+   "subjectFeatureIds": [
+    "india",
+    "palibothra"
+   ],
+   "perspectiveIds": [
+    "greek",
+    "rome"
+   ],
+   "stages": [
+    {
+     "id": "meg-1",
+     "from": {
+      "name": "Mauryan court and the Ganges plain at Palimbothra",
+      "kind": "place"
+     },
+     "to": {
+      "name": "Megasthenes (ambassador)",
+      "kind": "person"
+     },
+     "medium": "observation_and_reports",
+     "yearFrom": -302,
+     "yearTo": -288,
+     "placeName": "Palimbothra (Pataliputra)",
+     "featureId": "palibothra",
+     "carries": "What an envoy saw and was told about the Ganges, the capital and the people of northern India.",
+     "certainty": "documented_attribution",
+     "evidence": [
+      {
+       "sourceId": "strabo",
+       "locator": "2.1.9 (Megasthenes as ambassador at Palimbothra); 15.1.36 (Palibothra) [Hamilton-Falconer numbering]"
+      }
+     ],
+     "claimIds": [
+      "greek-palibothra-reliable--300"
+     ],
+     "limits": "That Megasthenes was an ambassador there is stated by Strabo, not by Megasthenes' own surviving text. The dates are approximate and are the same ones used for the atlas claim. This stage rests on attribution by later authors: no surviving source shows the transfer itself."
+    },
+    {
+     "id": "meg-2",
+     "from": {
+      "name": "Megasthenes",
+      "kind": "person"
+     },
+     "to": {
+      "name": "Indica (his account in several books)",
+      "kind": "text"
+     },
+     "medium": "text",
+     "yearFrom": -300,
+     "yearTo": -280,
+     "placeName": null,
+     "featureId": "india",
+     "carries": "A written description of India. The book does not survive as a whole.",
+     "certainty": "documented_attribution",
+     "evidence": [
+      {
+       "sourceId": "megasthenes",
+       "locator": "Fragments as preserved in Strabo 15.1.35-36 (Ganges, Palibothra, Sandrocottus)"
+      }
+     ],
+     "claimIds": [
+      "greek-india-reliable--300"
+     ],
+     "limits": "What is known of the text is what later authors quoted. The fragments reached us through others, so what Megasthenes wrote cannot be told apart from how Strabo selected it. This stage rests on attribution by later authors: no surviving source shows the transfer itself."
+    },
+    {
+     "id": "meg-3",
+     "from": {
+      "name": "Indica",
+      "kind": "text"
+     },
+     "to": {
+      "name": "Strabo, Geography",
+      "kind": "text"
+     },
+     "medium": "text",
+     "yearFrom": -20,
+     "yearTo": 20,
+     "placeName": null,
+     "featureId": "india",
+     "carries": "Passages on the Ganges and on Palibothra, quoted or paraphrased and attributed to Megasthenes by name.",
+     "certainty": "documented_attribution",
+     "evidence": [
+      {
+       "sourceId": "strabo",
+       "locator": "15.1.11, 15.1.35-36 [Hamilton-Falconer numbering]"
+      }
+     ],
+     "claimIds": [
+      "greek-india-reliable--300",
+      "greek-palibothra-reliable--300"
+     ],
+     "limits": "Strabo names Megasthenes in these passages. The year range is a rough period for the Geography, not a precise date. This stage rests on attribution by later authors: no surviving source shows the transfer itself."
+    },
+    {
+     "id": "meg-gap",
+     "from": {
+      "name": "Indica",
+      "kind": "text"
+     },
+     "to": {
+      "name": "Strabo",
+      "kind": "text"
+     },
+     "medium": "unknown",
+     "yearFrom": -300,
+     "yearTo": -20,
+     "placeName": null,
+     "featureId": null,
+     "carries": "Unknown: whether Strabo read the Indica himself or took Megasthenes at second hand through another geographer.",
+     "certainty": "insufficient_evidence",
+     "evidence": [],
+     "claimIds": [],
+     "limits": "The passages read name Megasthenes but this record does not determine the path between the two texts. The gap is explicit rather than filled."
+    }
+   ]
+  },
+  {
+   "id": "zhou-qufei-to-zhao-rugua",
+   "title": "From Guangxi to Quanzhou: two Song books on the southern seas",
+   "summary": "How Zhou Qufei's 1178 book on the lands beyond the passes was copied into the Zhufan zhi, and what the evidence does and does not say about Zhao Rugua's other informants.",
+   "subjectFeatureIds": [
+    "tashi-arab-lands",
+    "quanzhou"
+   ],
+   "perspectiveIds": [
+    "song-maritime-china",
+    "zhao-rugua"
+   ],
+   "stages": [
+    {
+     "id": "zz-0",
+     "from": {
+      "name": "Maritime trade bureau in Yuezhou, run by Zhao's father",
+      "kind": "group"
+     },
+     "to": {
+      "name": "Zhao Rugua (as a young person)",
+      "kind": "person"
+     },
+     "medium": "observation_and_reports",
+     "yearFrom": null,
+     "yearTo": 1196,
+     "placeName": "Yuezhou (Ningbo)",
+     "featureId": null,
+     "carries": "Possible early familiarity with foreign ships and with Korean and Japanese trade.",
+     "certainty": "speculative",
+     "claimIds": [],
+     "evidence": [
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 47-48"
+      }
+     ],
+     "limits": "Kolnin offers this as a suggestion to explain some information on Korea and Japan. No source records it. The year range is not given by the source."
+    },
+    {
+     "id": "zz-1",
+     "from": {
+      "name": "Foreign sailors and traders at Quanzhou",
+      "kind": "community"
+     },
+     "to": {
+      "name": "Zhao Rugua (Inspector of Foreign Trade)",
+      "kind": "person"
+     },
+     "medium": "oral",
+     "yearFrom": 1225,
+     "yearTo": 1225,
+     "placeName": "Quanzhou",
+     "featureId": "quanzhou",
+     "carries": "Reports of foreign countries and of goods arriving from them, as the preface describes the author's method.",
+     "certainty": "documented",
+     "evidence": [
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "pp. 53-54 (translation of the preface)"
+      },
+      {
+       "sourceId": "zhufan-zhi",
+       "locator": "Hirth introduction pp. 35, 36 and 39"
+      }
+     ],
+     "claimIds": [],
+     "limits": "The preface says the author questioned foreign merchants at the port. The informants are not named, and it is not recorded whether Zhao spoke with them directly or through interpreters. It is not shown which entries of the book came this way and which were copied from earlier books. Hirth argues from Chen Zhensun's note that an Inspector at a great port had unusual opportunities to hear from foreign traders. A Chinese notice he quotes says the sketches seem drawn from eyewitnesses. These are opinions; no surviving source names Zhao's informants."
+    },
+    {
+     "id": "zz-2",
+     "from": {
+      "name": "Zhou Qufei, Lingwai daida (1178)",
+      "kind": "text"
+     },
+     "to": {
+      "name": "Zhao Rugua, Zhufan zhi",
+      "kind": "text"
+     },
+     "medium": "text",
+     "yearFrom": 1178,
+     "yearTo": 1225,
+     "placeName": null,
+     "featureId": null,
+     "carries": "Descriptions of lands and goods of the south seas, copied heavily into the Zhufan zhi.",
+     "certainty": "documented",
+     "evidence": [
+      {
+       "sourceId": "zhufan-zhi",
+       "locator": "Hirth introduction p. 36"
+      },
+      {
+       "sourceId": "kolnin-2018",
+       "locator": "p. 52 and n. 22"
+      }
+     ],
+     "claimIds": [
+      "song-maritime-china-tashi-arab-lands-indirect-report-1178",
+      "zhao-rugua-tashi-arab-lands-indirect-report-1225"
+     ],
+     "limits": "The translator states the dependence. Both works have an entry on the Arab lands (Tashi), which is consistent with copying, but this record did not compare those passages line by line. 1225 is when the preface was written; the surviving text is from later editions, so the copying is shown for the text as transmitted."
+    },
+    {
+     "id": "zz-gap",
+     "from": {
+      "name": "Zhou Qufei",
+      "kind": "person"
+     },
+     "to": {
+      "name": "His own informants",
+      "kind": "unknown"
+     },
+     "medium": "unknown",
+     "yearFrom": null,
+     "yearTo": 1178,
+     "placeName": null,
+     "featureId": null,
+     "carries": "Unknown: the identity of Zhou's own informants for lands he had not visited.",
+     "certainty": "insufficient_evidence",
+     "evidence": [],
+     "claimIds": [],
+     "limits": "Both authors report places at second hand. This record does not trace the first link of either chain."
+    }
+   ]
+  }
+ ]
+}

@@ -271,18 +271,18 @@
     "caution": "The edition used is a translation of an abridged epitome, and the date is an editorial placement."
    },
    {
-    "title": "A compiler who never went, c. 1250",
-    "text": "Zhao Rugua gathered reports from sea merchants at the Chinese port of Quanzhou. His account of Madagascar comes through that chain of hearsay and includes the legend of a giant bird.",
+    "title": "A compiler who never went, 1225",
+    "text": "Zhao Rugua gathered reports from sea merchants at the Chinese port of Quanzhou. Zhao's account of Madagascar comes through that chain of hearsay and includes the legend of a giant bird.",
     "claimIds": [
      "zhao-rugua-madagascar-legendary-1225"
     ],
     "state": {
      "perspectiveId": "zhao-rugua",
-     "year": 1250,
+     "year": 1225,
      "mode": "known",
      "featureId": "madagascar"
     },
-    "caution": "Hirth and Rockhill date Zhao's information to 1242–1258; 1250 is a point inside that range."
+    "caution": "1225 is the date of Zhao Rugua's own preface (Kolnin 2018). It is the completion date of the text, not the date every fact was learned; Hirth and Rockhill's 1242–1258 is superseded."
    },
    {
     "title": "Portuguese ships, 1498",

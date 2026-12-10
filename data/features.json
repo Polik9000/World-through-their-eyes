@@ -4635,5 +4635,203 @@
    "type": "unlocated"
   },
   "geometryNotes": "Chinese Po-la-sse is read as Persia; Beal's note says the pilgrim did not visit it and writes from report. The text gives only a circuit of several myriad li and a chief town Surasthana. Not located."
+ },
+ {
+  "id": "myos-hormos",
+  "modernName": "Myos Hormos (Quseir al-Qadim?)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    34.24401,
+    26.156611
+   ],
+   "source": "pleiades:786069"
+  },
+  "pleiadesId": "786069",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0). Pleiades itself marks the identification with a question mark."
+ },
+ {
+  "id": "adulis",
+  "modernName": "Adulis (Eritrea)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    39.6591296,
+    15.2616612
+   ],
+   "source": "pleiades:39271"
+  },
+  "pleiadesId": "39271",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "ocelis",
+  "modernName": "Ocelis (Okelis)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    43.479115718658996,
+    12.713776033658277
+   ],
+   "source": "pleiades:39279"
+  },
+  "pleiadesId": "39279",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0). Identification of Periplus harbours is debated."
+ },
+ {
+  "id": "coptos",
+  "modernName": "Coptos (Qift)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    32.815910366666664,
+    25.996398966666664
+   ],
+   "source": "pleiades:786010"
+  },
+  "pleiadesId": "786010",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0)."
+ },
+ {
+  "id": "nelkynda",
+  "modernName": "Nelkynda",
+  "kind": "settlement",
+  "geometry": {
+   "type": "point",
+   "coordinates": [
+    76.558846,
+    9.272624
+   ],
+   "source": "pleiades:50165"
+  },
+  "pleiadesId": "50165",
+  "geometryNotes": "Representative point from the Pleiades gazetteer (CC BY 3.0). Identification of the Periplus mart is debated."
+ },
+ {
+  "id": "florence",
+  "modernName": "Florence",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     11.26,
+     43.77
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the medieval settlement may have lain nearby."
+ },
+ {
+  "id": "tana-azov",
+  "modernName": "Tana (Azov, mouth of the Don)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.42,
+     47.11
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the medieval settlement may have lain nearby.",
+  "geometryNotes": "Genoese and Venetian Tana stood at the Don mouth near modern Azov; the exact site is not fixed here."
+ },
+ {
+  "id": "astrakhan",
+  "modernName": "Astrakhan (Pegolotti's Gintarchan, Hajji-Tarkhan)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     48.04,
+     46.35
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the medieval settlement may have lain nearby.",
+  "geometryNotes": "Yule (1914) identifies Pegolotti's Gintarchan with Astrakhan; the medieval town lay some distance from the modern one, so the position is approximate."
+ },
+ {
+  "id": "urgench",
+  "modernName": "Urgench (Pegolotti's Organci)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     59.15,
+     42.32
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the medieval settlement may have lain nearby.",
+  "geometryNotes": "Position of Kunya-Urgench, approximate."
+ },
+ {
+  "id": "otrar",
+  "modernName": "Otrar (Pegolotti's Oltrarre)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     68.3,
+     42.85
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the medieval settlement may have lain nearby.",
+  "geometryNotes": "Ruins of Otrar, approximate."
+ },
+ {
+  "id": "almaliq",
+  "modernName": "Almaliq (Pegolotti's Armalec)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     80.88,
+     44.05
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the medieval settlement may have lain nearby.",
+  "geometryNotes": "Approximate, within about 50 km: the medieval city lay near modern Huocheng."
+ },
+ {
+  "id": "thina",
+  "modernName": "Thina / Thinai (Periplus)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. The Periplus (section 64) says only that the great inland city of Thina lies \"under the Lesser Bear\", that silk comes from it by land through Bactria to Barygaza and by the Ganges, and that few merchants come from it. McCrindle (1879) suggested Singan-fu; later scholars debate it. The atlas gives no coordinate.",
+  "disputed": true
  }
 ]

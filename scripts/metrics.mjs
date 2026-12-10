@@ -12,6 +12,6 @@ const out = {
   features: d.features.length, geometryQuality: count(d.features, (f) => f.geometryQuality || 'unlocated'),
   events: d.events.length, transmissions: d.transmissions.length, maps: d.maps.length, historicalGeometry: d.historicalGeometry.length,
   journeys: (d.journeys || []).length, segments: (d.journeys || []).reduce((a, j) => a + j.segments.length, 0),
-  worldMaps: (d.worldMaps || []).length, personaTemplates: (d.personaTemplates || []).length, stories: (d.stories || []).length,
+  worldMaps: (d.worldMaps || []).length, scenarioTemplates: (d.scenarios?.templates || []).length, scenarioItems: (d.scenarios?.templates || []).reduce((n, t) => n + t.items.length, 0), unsupportedScenarioRoles: (d.scenarios?.unsupportedRoles || []).length, knowledgeChains: (d.knowledgeChains?.chains || []).length, chainStages: (d.knowledgeChains?.chains || []).reduce((n, c) => n + c.stages.length, 0), stories: (d.stories || []).length,
 }
 console.log(JSON.stringify(out, null, 1))

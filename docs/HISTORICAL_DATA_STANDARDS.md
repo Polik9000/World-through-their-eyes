@@ -67,4 +67,4 @@ A social group never has one universal profile. Use `evidenceBasis` (`direct_evi
 
 ## 8. Licensing and attribution
 
-Record the licence of every third-party dataset or image you use (see [LICENSING.md](LICENSING.md)). Store paraphrases of passages (`passageNote`), not extended quotations from texts whose licence forbids it.
+Original data is CC BY 4.0 (see LICENSING.md). Record the licence of every third-party dataset or image you use (see [LICENSING.md](LICENSING.md)). Store paraphrases of passages (`passageNote`), not extended quotations from texts whose licence forbids it.

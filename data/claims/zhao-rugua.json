@@ -4,7 +4,7 @@
   "perspectiveId": "zhao-rugua",
   "featureId": "sanfotsi-palembang",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -23,9 +23,8 @@
    "direction",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -41,16 +40,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Traders' hearsay compiled by a Quanzhou official; the identification of the capital with Palembang is Hirth & Rockhill's and later scholarship debates it (Jambi). 'Due south' is a rough direction (Palembang lies SSW). Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Traders' hearsay compiled by a Quanzhou official; the identification of the capital with Palembang is Hirth & Rockhill's and later scholarship debates it (Jambi). 'Due south' is a rough direction (Palembang lies SSW). Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "External description by a Chinese compiler of a foreign polity (San-fo-ts'i/Srivijaya); not Srivijaya's own knowledge of itself. Sailing time is a trader's figure. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "External description by a Chinese compiler of a foreign polity (San-fo-ts'i/Srivijaya); not Srivijaya's own knowledge of itself. Sailing time is a trader's figure. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-sanfotsi-straits-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "sanfotsi-straits",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -67,9 +66,8 @@
    "accessibility",
    "connectivity"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -85,16 +83,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Control of a strait is reported as a political fact; the specific strait is not named in the text, the iron chain is a traditional tale reported as past practice, and the dependency list (including Si-lan) is contradicted by other chapters (see the Si-lan claim). Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Control of a strait is reported as a political fact; the specific strait is not named in the text, the iron chain is a traditional tale reported as past practice, and the dependency list (including Si-lan) is contradicted by other chapters (see the Si-lan claim). Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Political control and a trader's report about it, not Zhao's presence; the claim concerns what Chinese traders told him of San-fo-ts'i's power over passing ships. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Political control and a trader's report about it, not Zhao's presence; the claim concerns what Chinese traders told him of San-fo-ts'i's power over passing ships. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-sanfotsi-palembang-reliable-camphor-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "sanfotsi-palembang",
   "knowledgeType": "reliable",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
@@ -111,9 +109,8 @@
    "environment",
    "connectivity"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -129,16 +126,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The correction is Zhao's judgement; Hirth & Rockhill give no independent check in the passage read. 'Reliable' here means an accurate distinction between entrepot and producer, flagged as the editors' inference. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "The correction is Zhao's judgement; Hirth & Rockhill give no independent check in the passage read. 'Reliable' here means an accurate distinction between entrepot and producer, flagged as the editors' inference. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Distinguishes San-fo-ts'i as an entrepot from the source regions of camphor, as reported to a Chinese compiler. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Distinguishes San-fo-ts'i as an entrepot from the source regions of camphor, as reported to a Chinese compiler. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-shapo-java-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "shapo-java",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -159,9 +156,8 @@
    "culture",
    "environment"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -177,16 +173,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Figures (30,000 soldiers) are reported, not checked; the identification Sho-p'o = Java is the translators' (Schlegel doubted it in their notes). Parts of the chapter are Zhou Qufei's, so the claim is not independent of him. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Figures (30,000 soldiers) are reported, not checked; the identification Sho-p'o = Java is the translators' (Schlegel doubted it in their notes). Parts of the chapter are Zhou Qufei's, so the claim is not independent of him. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "External description of Java by a Chinese compiler; the second-hand origin and the mix of Zhao's traders' information with Zhou's text mean it cannot be treated as an eyewitness view or as Javanese self-knowledge. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "External description of Java by a Chinese compiler; the second-hand origin and the mix of Zhao's traders' information with Zhou's text mean it cannot be treated as an eyewitness view or as Javanese self-knowledge. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-weilu-eastern-abyss-legendary-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "weilu-eastern-abyss",
   "knowledgeType": "legendary",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "secure",
   "evidenceType": "primary_source",
   "citations": [
@@ -202,9 +198,8 @@
    "cosmology",
    "existence"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -220,16 +215,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "A mythic-geographic conception (a drain in the ocean), not an observation. Hirth & Rockhill call it an 'old notion of a hole in the Pacific'. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "A mythic-geographic conception (a drain in the ocean), not an observation. Hirth & Rockhill call it an 'old notion of a hole in the Pacific'. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Legendary; indicates where Chinese lore placed the world's eastern edge beyond Java, not any knowledge of the eastern ocean. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Legendary; indicates where Chinese lore placed the world's eastern edge beyond Java, not any knowledge of the eastern ocean. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-sunda-sinto-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "sunda-sinto",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -247,9 +242,8 @@
    "politics",
    "accessibility"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -265,16 +259,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Reported by traders who mostly did not go there; the identification as western Java is the translators'. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Reported by traders who mostly did not go there; the identification as western Java is the translators'. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": " Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-brunei-poni-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "brunei-poni",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -293,9 +287,8 @@
    "politics",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -311,16 +304,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Sailing days are traders' figures with the north-east monsoon; the identification with Brunei specifically is conventional. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Sailing days are traders' figures with the north-east monsoon; the identification with Brunei specifically is conventional. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": " Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-mai-philippines-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "mai-philippines",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
@@ -338,9 +331,8 @@
    "culture",
    "accessibility"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -356,16 +348,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill read Ma-i as Mindoro and probably Luzon or all the Philippines (Blumentritt, Laufer); the claim records their identification and does not assert knowledge of an archipelago. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill read Ma-i as Mindoro and probably Luzon or all the Philippines (Blumentritt, Laufer); the claim records their identification and does not assert knowledge of an archipelago. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "A Chinese official's account of the 'silent barter' reported by traders; it describes a trade contact, not Chinese knowledge of the island group's extent, and is not Philippine peoples' own knowledge. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "A Chinese official's account of the 'silent barter' reported by traders; it describes a trade contact, not Chinese knowledge of the island group's extent, and is not Philippine peoples' own knowledge. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-pishoye-formosa-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "pishoye-formosa",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
@@ -383,9 +375,8 @@
    "distance",
    "accessibility"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -401,16 +392,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill file Pi-sho-ye under Southern Formosa; other scholars propose the Visayas. 'Cannibalism' and the extent of raids are as told to the Chinese and are hostile outsiders' characterisation. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill file Pi-sho-ye under Southern Formosa; other scholars propose the Visayas. 'Cannibalism' and the extent of raids are as told to the Chinese and are hostile outsiders' characterisation. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Hostile external characterisation; the raids on Fujian villages are reported by a Chinese official and may be reliable as events while the ethnography is not. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Hostile external characterisation; the raids on Fujian villages are reported by a Chinese official and may be reliable as events while the ethnography is not. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-penghu-reliable-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "penghu",
   "knowledgeType": "reliable",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -427,9 +418,8 @@
    "politics",
    "location"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -445,16 +435,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The identification with the Pescadores is the translators'. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "The identification with the Pescadores is the translators'. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": " Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-champa-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "champa",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -475,9 +465,8 @@
    "culture",
    "environment"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -493,16 +482,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Dimensions are quoted by the text; the 'twenty days' is a trader's figure; the point 'champa' is the existing Polo coastal point and does not mark the capital Sin-chou. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Dimensions are quoted by the text; the 'twenty days' is a trader's figure; the point 'champa' is the existing Polo coastal point and does not mark the capital Sin-chou. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": " Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-chenla-cambodia-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "chenla-cambodia",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -521,9 +510,8 @@
    "politics",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -539,16 +527,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Capital name and counts (e.g. 200,000 war elephants) are as reported; Hirth & Rockhill do not identify Lu-mi in the passages read. Not Khmer self-description. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Capital name and counts (e.g. 200,000 war elephants) are as reported; Hirth & Rockhill do not identify Lu-mi in the passages read. Not Khmer self-description. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "External description by a Chinese compiler; the bronze tower and lotus pond recall later descriptions of Angkor but the text does not name Angkor and the editors' glosses are not relied on. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "External description by a Chinese compiler; the bronze tower and lotus pond recall later descriptions of Angkor but the text does not name Angkor and the editors' glosses are not relied on. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-chola-chulien-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "chola-chulien",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -568,9 +556,8 @@
    "politics",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -586,16 +573,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Numbers (e.g. 60,000 war elephants) are reported without source and may be exaggerated (this is a modelling judgement, not the editors'). Hirth & Rockhill identify Chu-lien with the Chola country/Ma'bar of the Arabs; no capital is located. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Numbers (e.g. 60,000 war elephants) are reported without source and may be exaggerated (this is a modelling judgement, not the editors'). Hirth & Rockhill identify Chu-lien with the Chola country/Ma'bar of the Arabs; no capital is located. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Chinese official's account of the Chola kingdom, partly quoted from Zhou Qufei; not Chola self-knowledge. 'Buddhist' in the chapter often means 'idol' (Hirth & Rockhill, p. 90 n. 5). Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Chinese official's account of the Chola kingdom, partly quoted from Zhou Qufei; not Chola self-knowledge. 'Buddhist' in the chapter often means 'idol' (Hirth & Rockhill, p. 90 n. 5). Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-nanpi-malabar-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "nanpi-malabar",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -616,9 +603,8 @@
    "culture",
    "connectivity"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -634,16 +620,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill read Nan-p'i as Malabar and its dependencies as running from Nellore to Cambay, and doubt the Gujarat dependence themselves; the identification and the extent are theirs. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill read Nan-p'i as Malabar and its dependencies as running from Nellore to Cambay, and doubt the Gujarat dependence themselves; the identification and the extent are theirs. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "External report; the 'dependencies' list and the five-hundred-woman guard are as told to Chinese traders. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "External report; the 'dependencies' list and the five-hundred-woman guard are as told to Chinese traders. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-quilon-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "quilon",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -661,9 +647,8 @@
    "distance",
    "connectivity"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -679,16 +664,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill remark that both Zhou and Zhao say very little of Quilon despite its importance; the identification with Quilon (Ko-lam) is theirs. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill remark that both Zhou and Zhao say very little of Quilon despite its importance; the identification with Quilon (Ko-lam) is theirs. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Sailing times are those of the Song trade; the voyage description is second-hand and partly copied from Zhou. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Sailing times are those of the Song trade; the voyage description is second-hand and partly copied from Zhou. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-quanzhou-reliable-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "quanzhou",
   "knowledgeType": "reliable",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -705,9 +690,8 @@
    "connectivity",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -723,16 +707,16 @@
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill say the six characters' reading is uncertain; the claim is that Malabar people were resident in Quanzhou, not that Zhao met them. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill say the six characters' reading is uncertain; the claim is that Malabar people were resident in Quanzhou, not that Zhao met them. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Records contact between the Song port and the Malabar coast in Quanzhou itself; it reflects the Quanzhou community's knowledge, not the Malabar people's knowledge of China. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Records contact between the Song port and the Malabar coast in Quanzhou itself; it reflects the Quanzhou community's knowledge, not the Malabar people's knowledge of China. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-gujarat-huchala-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "gujarat-huchala",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
@@ -750,9 +734,8 @@
    "culture",
    "connectivity"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -768,16 +751,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill gloss 'Buddhist/Buddha' as 'idol' and say the temples were Hindu, not Buddhist; they could not verify the earlier claim that Hu-ch'a-la was a dependency of Nan-p'i. Numbers unchecked. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill gloss 'Buddhist/Buddha' as 'idol' and say the temples were Hindu, not Buddhist; they could not verify the earlier claim that Hu-ch'a-la was a dependency of Nan-p'i. Numbers unchecked. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "'Buddhist' is Zhao's word for idol-worship here (editor's gloss, p. 90 n. 5, 92 n. 2); the claim does not assert Buddhism in Gujarat. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "'Buddhist' is Zhao's word for idol-worship here (editor's gloss, p. 90 n. 5, 92 n. 2); the claim does not assert Buddhism in Gujarat. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-seilan-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "seilan",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "disputed",
   "evidenceType": "primary_source",
   "citations": [
@@ -795,9 +778,8 @@
    "politics",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -813,16 +795,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The chapters give two overlords (Nan-p'i and San-fo-ts'i); Hirth & Rockhill reconcile with Chola rule in the twelfth century and Sinhalese sources, which is their reading. The 'political control' element is disputed; the footprint refers to the Si-lim-tie mountain without an editors' identification relied on. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "The chapters give two overlords (Nan-p'i and San-fo-ts'i); Hirth & Rockhill reconcile with Chola rule in the twelfth century and Sinhalese sources, which is their reading. The 'political control' element is disputed; the footprint refers to the Si-lim-tie mountain without an editors' identification relied on. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Political control is reported, not observed; the two overlords in different chapters are an internal inconsistency rather than agreement. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Political control is reported, not observed; the two overlords in different chapters are an internal inconsistency rather than agreement. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-lambri-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "lambri",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -840,9 +822,8 @@
    "culture",
    "connectivity"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -858,16 +839,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill locate Lan-wu-li on the north-western coast of Sumatra by the Arab 'Lamuri'; the claim records that identification. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill locate Lan-wu-li on the north-western coast of Sumatra by the Arab 'Lamuri'; the claim records that identification. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": " Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-ta-tsin-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "ta-tsin",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
@@ -885,9 +866,8 @@
    "culture",
    "cosmology"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -903,16 +883,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill read the king as the Nestorian patriarch of Baghdad (Syriac 'patrik') and the capital An-tu as Antioch; the older Ta-ts'in of the Han annals was the Roman Orient, and the chapter fuses the two. The identification is therefore unresolved and no point is drawn. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill read the king as the Nestorian patriarch of Baghdad (Syriac 'patrik') and the capital An-tu as Antioch; the older Ta-ts'in of the Han annals was the Roman Orient, and the chapter fuses the two. The identification is therefore unresolved and no point is drawn. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Copied from Zhou and older histories, so it is NOT an independent Song report of Baghdad; the translators' Baghdad/Nestorian reading is an interpretation. Treat as mixed Chinese tradition about the far west. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Copied from Zhou and older histories, so it is NOT an independent Song report of Baghdad; the translators' Baghdad/Nestorian reading is an interpretation. Treat as mixed Chinese tradition about the far west. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-western-sea-xihai-legendary-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "western-sea-xihai",
   "knowledgeType": "legendary",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "secure",
   "evidenceType": "primary_source",
   "citations": [
@@ -928,9 +908,8 @@
    "cosmology",
    "existence"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -946,16 +925,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Mythic (Weak Water, Queen Mother of the West) and a silent-trade topos; not Song-period observation. Zhao reproduces it as lore. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Mythic (Weak Water, Queen Mother of the West) and a silent-trade topos; not Song-period observation. Zhao reproduces it as lore. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Legendary; the Western Sea lore is inherited from Han and Tang texts and shows what Chinese compilers believed lay at the world's western limit. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Legendary; the Western Sea lore is inherited from Han and Tang texts and shows what Chinese compilers believed lay at the world's western limit. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-tashi-arab-lands-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "tashi-arab-lands",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -974,9 +953,8 @@
    "connectivity",
    "politics"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -992,16 +970,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill treat 'Ta-shi' as the Arabs; the text itself does not delimit it. The 'forty days then sixty days' is a trade itinerary, not a measurement of distance. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill treat 'Ta-shi' as the Arabs; the text itself does not delimit it. The 'forty days then sixty days' is a trade itinerary, not a measurement of distance. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "A Chinese account of a distant people with whom Quanzhou traded via intermediaries; it is not the Arabs' own geography. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "A Chinese account of a distant people with whom Quanzhou traded via intermediaries; it is not the Arabs' own geography. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-tashi-arab-lands-misconception-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "tashi-arab-lands",
   "knowledgeType": "misconception",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
@@ -1020,9 +998,8 @@
    "culture",
    "politics"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1038,16 +1015,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill identify Mi-sil-li with Misr (Egypt), where deep snow would not fall; they also record the alternative Ma-lo-pa. The description merges features of Egypt, Baghdad and other Arab lands into one 'capital'. Misconception is the modeller's judgement from the text and the editors' identification. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill identify Mi-sil-li with Misr (Egypt), where deep snow would not fall; they also record the alternative Ma-lo-pa. The description merges features of Egypt, Baghdad and other Arab lands into one 'capital'. Misconception is the modeller's judgement from the text and the editors' identification. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Compound or conflated image of a distant 'Arab capital' built from informants; flags a limit of the Chinese compilers' knowledge of Arab geography. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Compound or conflated image of a distant 'Arab capital' built from informants; flags a limit of the Chinese compilers' knowledge of Arab geography. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-mecca-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "mecca",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -1065,9 +1042,8 @@
    "distance",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1083,16 +1059,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "'Buddha' is Zhao's word for the Prophet and 'House of the Buddha' for the Kaaba (translators' gloss). The 80-day figure is a traveller's stage count. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "'Buddha' is Zhao's word for the Prophet and 'House of the Buddha' for the Kaaba (translators' gloss). The 80-day figure is a traveller's stage count. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Chinese compiler's account of a pilgrimage centre, second-hand and in Buddhist vocabulary; it does not show Chinese presence at Mecca. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Chinese compiler's account of a pilgrimage centre, second-hand and in Buddhist vocabulary; it does not show Chinese presence at Mecca. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-mecca-legendary-tomb-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "mecca",
   "knowledgeType": "legendary",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "secure",
   "evidenceType": "primary_source",
   "citations": [
@@ -1108,9 +1084,8 @@
    "cosmology",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1126,16 +1101,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "A wonder story attached to a real pilgrimage site; the tomb (Medina in the translators' gloss) is not named. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "A wonder story attached to a real pilgrimage site; the tomb (Medina in the translators' gloss) is not named. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Legendary elements about the Prophet's tomb as relayed to Chinese compilers. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Legendary elements about the Prophet's tomb as relayed to Chinese compilers. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-baghdad-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "baghdad",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -1154,9 +1129,8 @@
    "politics",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1172,16 +1146,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill identify Pai-ta with Baghdad (founded 762) while doubting that the Tang 'Po-ta' of 747 is the same city; their dating of the book to 1242-1258 rests on the caliph-generation count in this chapter. The 130-day figure is a traveller's report. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill identify Pai-ta with Baghdad (founded 762) while doubting that the Tang 'Po-ta' of 747 is the same city; their dating of the book to 1242-1258 rests on the caliph-generation count in this chapter. The 130-day figure is a traveller's report. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "The statement that no one dared invade Pai-ta predates the Mongol capture of Baghdad in 1258; it records the Song view of the caliph's power, not Baghdad's own view. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "The statement that no one dared invade Pai-ta predates the Mongol capture of Baghdad in 1258; it records the Song view of the caliph's power, not Baghdad's own view. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-wussili-misr-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "wussili-misr",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -1199,9 +1173,8 @@
    "environment",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1217,16 +1190,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill read Wu-ssi-li here as Misr; the same transcription renders Mosul in ch. 33, so locators matter. The Joseph/360-villages story is Arab tradition, as the translators show from Edrisi. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill read Wu-ssi-li here as Misr; the same transcription renders Mosul in ch. 33, so locators matter. The Joseph/360-villages story is Arab tradition, as the translators show from Edrisi. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Trader-sourced description of Egypt as understood by Quanzhou's informants; legend (Joseph, river spirit) is mixed with plausible environment (rainless land, Nile flood). Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Trader-sourced description of Egypt as understood by Quanzhou's informants; legend (Joseph, river spirit) is mixed with plausible environment (rainless land, Nile flood). Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-wussili-misr-documented-unknown-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "wussili-misr",
   "knowledgeType": "documented_unknown",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "secure",
   "evidenceType": "primary_source",
   "citations": [
@@ -1242,9 +1215,8 @@
    "environment",
    "existence"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1260,16 +1232,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The unknown belongs to the report, not necessarily to Zhao or his informants; no inference that Chinese compilers had any means to find the Nile's source. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "The unknown belongs to the report, not necessarily to Zhao or his informants; no inference that Chinese compilers had any means to find the Nile's source. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "An explicit 'not known' in the source; Hirth & Rockhill do not comment. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "An explicit 'not known' in the source; Hirth & Rockhill do not comment. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-alexandria-legendary-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "alexandria",
   "knowledgeType": "legendary",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -1286,9 +1258,8 @@
    "culture",
    "cosmology"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1304,16 +1275,16 @@
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "The tower is the Pharos of Alexandria (Hirth & Rockhill; Tsu-ko-ni = Dhu'l-Qarnayn, Alexander) - a real structure; the mirror, the underground vaults and the 200-chang height are legendary or exaggerated (the editors compare Masudi's Byzantine eunuch story). Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "The tower is the Pharos of Alexandria (Hirth & Rockhill; Tsu-ko-ni = Dhu'l-Qarnayn, Alexander) - a real structure; the mirror, the underground vaults and the 200-chang height are legendary or exaggerated (the editors compare Masudi's Byzantine eunuch story). Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Classified 'legendary' for the story as told; the Pharos itself existed, but this account is a reported Arab/Egyptian tradition, not Chinese observation. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Classified 'legendary' for the story as told; the Pharos itself existed, but this account is a reported Arab/Egyptian tradition, not Chinese observation. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-mulanpi-almoravid-misconception-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "mulanpi-almoravid",
   "knowledgeType": "misconception",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
@@ -1332,9 +1303,8 @@
    "environment",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1350,16 +1320,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill identify Mu-lan-p'i with the Almoravid (Al-Murabitun) kingdom of Morocco and Spain and T'o-pan-ti with Damietta, but note that its marvels 'outdo any fairy story'; Zhao actually enlarged Zhou's numbers (two inches to three). 'Murabit' is the editors' reading, not in the text. The 100-day voyage and giant produce are a blend of Atlantic/west-African hearsay and fantasy. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill identify Mu-lan-p'i with the Almoravid (Al-Murabitun) kingdom of Morocco and Spain and T'o-pan-ti with Damietta, but note that its marvels 'outdo any fairy story'; Zhao actually enlarged Zhou's numbers (two inches to three). 'Murabit' is the editors' reading, not in the text. The 100-day voyage and giant produce are a blend of Atlantic/west-African hearsay and fantasy. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Misconception/fabulous elaboration of a far-western Muslim polity; the Song compilers knew it only by hearsay through Arab traders. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Misconception/fabulous elaboration of a far-western Muslim polity; the Song compilers knew it only by hearsay through Arab traders. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-mokiela-maghrib-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "mokiela-maghrib",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
@@ -1376,9 +1346,8 @@
    "politics",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1394,16 +1363,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill identify Mo-k'ie-la with the far-west Maghrib (al-Maghrib al-Aqsa); figures (500 cities, a million horse) are reported. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill identify Mo-k'ie-la with the far-west Maghrib (al-Maghrib al-Aqsa); figures (500 cities, a million horse) are reported. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": " Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-mount-etna-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "mount-etna",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -1420,9 +1389,8 @@
    "environment",
    "culture"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1438,16 +1406,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill identify the island as Sicily and the mountain as Etna, and say Zhao is the first Chinese writer to mention them. The five-year eruption cycle and the stones/trees detail are unconfirmed. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill identify the island as Sicily and the mountain as Etna, and say Zhao is the first Chinese writer to mention them. The five-year eruption cycle and the stones/trees detail are unconfirmed. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Recognisably an Etna-type volcano described at second hand; the island is described as culturally like Lu-mei ('Rum', East Roman or Rome per the editors). Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Recognisably an Etna-type volcano described at second hand; the island is described as culturally like Lu-mei ('Rum', East Roman or Rome per the editors). Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-pipalo-coast-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "pipalo-coast",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -1466,9 +1434,8 @@
    "environment",
    "connectivity"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1484,16 +1451,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill identify Pi-p'a-lo with Berbera and the Somali coast, with four towns possibly Berbera, Zeila, Mogadishu and Brawa; the claim follows their identification. 'Pray to Heaven' means Islam per the editors. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill identify Pi-p'a-lo with Berbera and the Somali coast, with four towns possibly Berbera, Zeila, Mogadishu and Brawa; the claim follows their identification. 'Pray to Heaven' means Islam per the editors. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Chinese compiler's account of a Horn-of-Africa trading coast; one of the few Song texts naming it; not Somali self-description. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Chinese compiler's account of a Horn-of-Africa trading coast; one of the few Song texts naming it; not Somali self-description. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-pipalo-coast-reliable-fauna-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "pipalo-coast",
   "knowledgeType": "reliable",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -1509,9 +1476,8 @@
    "environment",
    "existence"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1527,16 +1493,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Recognisable animals but described at second hand; the identification of 'tsu-la' with the giraffe and the striped mule with a zebra rests on the editors' notes (n. 6, 7), and the 'can fly' detail is wrong for an ostrich. 'Reliable' is a judgement that the descriptions match real East African fauna. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Recognisable animals but described at second hand; the identification of 'tsu-la' with the giraffe and the striped mule with a zebra rests on the editors' notes (n. 6, 7), and the 'can fly' detail is wrong for an ostrich. 'Reliable' is a judgement that the descriptions match real East African fauna. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Reports exotic fauna of the Horn of Africa from informants; accuracy is partial and the identifications are the editors'. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Reports exotic fauna of the Horn of Africa from informants; accuracy is partial and the identifications are the editors'. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-chungli-coast-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "chungli-coast",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
@@ -1554,9 +1520,8 @@
    "culture",
    "politics"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1572,16 +1537,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill say the name occurs nowhere else in Chinese, and place it on the Somali coast including Socotra; the sorcery and whale details are as reported. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill say the name occurs nowhere else in Chinese, and place it on the Somali coast including Socotra; the sorcery and whale details are as reported. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "An external report of a frankincense coast; no Chinese presence is stated. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "An external report of a frankincense coast; no Chinese presence is stated. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-chungli-coast-documented-unknown-ambergris-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "chungli-coast",
   "knowledgeType": "documented_unknown",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "secure",
   "evidenceType": "primary_source",
   "citations": [
@@ -1597,9 +1562,8 @@
    "environment",
    "existence"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1615,16 +1579,16 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The ignorance is the text's own, about origin of a trade good; it does not show the Chinese or Somali informants lacked knowledge of the source. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "The ignorance is the text's own, about origin of a trade good; it does not show the Chinese or Somali informants lacked knowledge of the source. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": " Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-tsengpa-zanj-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "tsengpa-zanj",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
@@ -1643,9 +1607,8 @@
    "connectivity",
    "environment"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1661,16 +1624,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill read Ts'ong-pa as the Zanj coast (Zanguebar) and suggest Quiloa for the Ta-shi town and Kilimanjaro for the mountain; the text names an island south of Gujarat and no town. 'Island' may reflect the editors' remark that Polo too saw the coast as a great island. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill read Ts'ong-pa as the Zanj coast (Zanguebar) and suggest Quiloa for the Ta-shi town and Kilimanjaro for the mountain; the text names an island south of Gujarat and no town. 'Island' may reflect the editors' remark that Polo too saw the coast as a great island. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Reports of Muslim-governed East African coast trade relayed by Gujarati and Arab merchants; not an identification of the later island of Zanzibar. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Reports of Muslim-governed East African coast trade relayed by Gujarati and Arab merchants; not an identification of the later island of Zanzibar. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-kunlun-tsengqi-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "kunlun-tsengqi",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
@@ -1687,9 +1650,8 @@
    "location",
    "environment"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1705,16 +1667,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill head the section 'Islands of Pemba and Madagascar (?)' and read the name as 'the Zanj of Kanbalu (Pemba)'; the location, and Madagascar, are the editors' conjecture. Zhou apparently conceived all the East African coast as one great island. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "Hirth & Rockhill head the section 'Islands of Pemba and Madagascar (?)' and read the name as 'the Zanj of Kanbalu (Pemba)'; the location, and Madagascar, are the editors' conjecture. Zhou apparently conceived all the East African coast as one great island. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Identification debated; kept on an unlocated feature so as not to equate it with Madagascar or Pemba. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Identification debated; kept on an unlocated feature so as not to equate it with Madagascar or Pemba. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-madagascar-legendary-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "madagascar",
   "knowledgeType": "legendary",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "disputed",
   "evidenceType": "primary_source",
   "citations": [
@@ -1730,9 +1692,8 @@
    "cosmology",
    "environment"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1748,16 +1709,16 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "The text names no island. Hirth & Rockhill read the p'ong as the roc, the island as Madagascar (?) and explain it by Aepyornis eggs and raffia/bamboo containers; those are the editors' speculations. The existing 'madagascar' feature is used only because the translators attach this lore to that island. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "The text names no island. Hirth & Rockhill read the p'ong as the roc, the island as Madagascar (?) and explain it by Aepyornis eggs and raffia/bamboo containers; those are the editors' speculations. The existing 'madagascar' feature is used only because the translators attach this lore to that island. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Legendary roc; connection with Madagascar is the editors' and disputed, so confidence is disputed. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Legendary roc; connection with Madagascar is the editors' and disputed, so confidence is disputed. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
  {
   "id": "zhao-rugua-andaman-islands-indirect-report-1225",
   "perspectiveId": "zhao-rugua",
   "featureId": "andaman-islands",
   "knowledgeType": "indirect_report",
-  "firstDocumentedYear": 1242,
+  "firstDocumentedYear": 1225,
   "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
@@ -1775,9 +1736,8 @@
    "culture",
    "accessibility"
   ],
-  "earliestPossibleYear": 1242,
   "retrospective": false,
-  "evidenceYear": 1242,
+  "evidenceYear": 1225,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
@@ -1793,8 +1753,8 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The identification as the Andamans is the translators'. The cannibalism and relic/gold-spring elements are hearsay from sailors and partly legendary. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+   "uncertainty": "The identification as the Andamans is the translators'. The cannibalism and relic/gold-spring elements are hearsay from sailors and partly legendary. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
   },
-  "interpretationNotes": "Outside characterisation of islanders by traders who avoided the coast; cannibalism is a stock trope. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+  "interpretationNotes": "Outside characterisation of islanders by traders who avoided the coast; cannibalism is a stock trope. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  }
 ]

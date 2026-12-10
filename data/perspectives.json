@@ -114,7 +114,7 @@
   "type": "aggregate",
   "name": "Aggregate: all community perspectives",
   "shortName": "Aggregate",
-  "existsFrom": -800,
+  "existsFrom": -2686,
   "existsTo": 1600,
   "members": [
    "greek",
@@ -122,9 +122,12 @@
    "han-china",
    "abbasid",
    "latin-europe",
-   "norse"
+   "norse",
+   "egypt-old-kingdom",
+   "egypt-new-kingdom",
+   "assyria"
   ],
-  "existenceNote": "Union of the best-attested knowledge across the civilisation and community perspectives that exist in the chosen year. Individuals and social groups are excluded. Each region keeps a list of which perspectives contribute.",
+  "existenceNote": "Union of the best-attested knowledge across the civilisation and community perspectives that exist in the chosen year. Individuals and social groups are excluded. Each region keeps a list of which perspectives contribute. Extended to -2686 (start of the Old Kingdom perspective); the earliest claim in the dataset is -2480 and there is a long gap before -800 where only Egyptian and Assyrian royal/official records contribute.",
   "description": "Where was *anyone* in the dataset able to document knowledge? Not a perspective that ever existed: an analytical view."
  },
  {
@@ -165,5 +168,192 @@
   ],
   "existenceNote": "c. 1491 – c. 1531; both years are approximate. His knowledge is modelled only through his own account of the Magellan–Elcano voyage (1519–1522), as read in Stanley's 1874 English translation. He was a member of Magellan's crew and wrote as an eyewitness; he also repeats what others told him.",
   "description": "An Italian who sailed with Magellan and survived the first circumnavigation. Places he says he reached are kept apart from marvels he repeats and from things he was told."
+ },
+ {
+  "id": "zhang-qian",
+  "type": "individual",
+  "name": "Zhang Qian (Chang K'ien)",
+  "shortName": "Zhang Qian",
+  "existsFrom": -140,
+  "existsTo": -114,
+  "existenceNote": "Modelled from the start of his mission (138 BCE in Hirth's table) to his death (114 BCE in the same table). His birth year is not given in Shiji 123. His knowledge is modelled only through Shiji chapter 123 (written c. 99 BCE or a little later), read in Hirth's 1917 translation. Hirth thinks the first 79 paragraphs rest largely on Zhang Qian's own report to the emperor; the text is nevertheless Sima Qian's retrospective compilation.",
+  "description": "A Han court official sent west to find the Yuezhi. Places he says he reached are kept apart from countries he reports on from what he was told, and from legends repeated in the same chapter.",
+  "communityIds": [
+   "han-china"
+  ]
+ },
+ {
+  "id": "mexica",
+  "type": "civilization",
+  "name": "Mexica (Tenochtitlan and the Triple Alliance)",
+  "shortName": "Mexica",
+  "existsFrom": 1325,
+  "existsTo": 1521,
+  "existenceNote": "Modelled from the traditional founding of Tenochtitlan (1325 in the Codex Mendoza, itself partly legend) to the Spanish-led conquest of 1521. Nahua-language and pictorial evidence survives only in colonial-period copies and testimony (Codex Mendoza c. 1541; Florentine Codex 1550s-70s) made for or through Spaniards; it records what the Mexica elite, court scribes and merchants wished or were asked to tell, not the knowledge of every Mexica. Imperial administrative geography is the knowledge of tribute officials and court painters, not of commoners.",
+  "description": "The Nahuatl-speaking people of Tenochtitlan and Tlatelolco, leaders of the Triple Alliance (Tenochtitlan, Texcoco, Tlacopan). Claims here rest on Mexica-authored or Mexica-informant sources: tribute provinces from the Codex Mendoza, and what Nahua elders told Sahagún about neighbours. Merchants are modelled separately (pochteca)."
+ },
+ {
+  "id": "inca",
+  "type": "civilization",
+  "name": "Inca (Tawantinsuyu)",
+  "shortName": "Inca",
+  "existsFrom": 1438,
+  "existsTo": 1572,
+  "existenceNote": "Modelled from Pachacuti's expansion (c. 1438, a conventional date) to the fall of the last Inca stronghold at Vilcabamba (1572). The Inca had no alphabetic writing (quipus recorded numbers and perhaps more), so every claim rests on Spanish-language sources written after 1532: Cieza (1540s-50, a Spanish traveller) and Garcilaso (1609, a Cuzco-born mestizo writing in Spain). Both are retrospective and filtered through Spanish categories and, for Garcilaso, through an idealising purpose. Statements about administration are the knowledge of Inca officials and quipucamayus, not of all subjects.",
+  "description": "The Quechua-speaking empire centred on Cuzco, called Tawantinsuyu ('the four quarters'). The perspective records how the Inca state and its informants described its own space as reported to Spanish writers: the four suyus, the royal roads, the relay runners (chasqui) and the state's record-keeping."
+ },
+ {
+  "id": "pochteca",
+  "type": "social_group",
+  "name": "Pochteca (long-distance merchants of Tlatelolco and Tenochtitlan)",
+  "shortName": "Pochteca",
+  "existsFrom": 1428,
+  "existsTo": 1521,
+  "existenceNote": "Modelled from the Triple Alliance period (1428) to 1521. The only direct testimony is Nahua merchant elders of Tlatelolco speaking to Sahagún in c. 1559-61 about the reign of Ahuitzotl (1486-1502); it is retrospective, partisan (the merchants stress their own role in conquests) and colonial-era. As a social group, claims are marked scholarly_generalization even where Sahagun's informants speak for themselves: they are the elders of one guild, not every merchant.",
+  "description": "Hereditary guild merchants of Tlatelolco, Tenochtitlan and allied towns who carried goods to trading enclaves beyond the empire and, by their own account, gathered information in 'warlike' lands. Their routes show what the group knew, not what Mexica rulers or commoners knew."
+ },
+ {
+  "id": "zhao-rugua",
+  "type": "individual",
+  "name": "Zhao Rugua (Chau Ju-kua)",
+  "shortName": "Zhao Rugua",
+  "existsFrom": 1200,
+  "existsTo": 1260,
+  "existenceNote": "Hirth & Rockhill state 'we know nothing concerning him' beyond a thirteenth-century catalogue entry calling him Inspector of Foreign Trade in Fukien, an eighth-generation descendant of Emperor Taizong (Intro p. 35). No birth or death date exists; 1200-1260 is a modelling window for the compilation of the Zhufan zhi (conventionally c. 1225; Hirth & Rockhill argue c. 1242-1258), not a lifespan. He is modelled as a COMPILER: the Introduction says his chapters rest on oral reports of Chinese and foreign traders and on earlier books, chiefly Zhou Qufei, and that he knew the western countries 'from the information of others' (pp. 36-37); no passage claims he travelled to any foreign land. All claims are therefore reported or reliable knowledge, none 'visited'.",
+  "description": "Song imperial clansman and Quanzhou maritime-trade official who compiled the Zhufan zhi, a gazetteer of foreign lands and their products from East Asia to the Mediterranean and East Africa.",
+  "communityIds": [
+   "song-maritime-china"
+  ]
+ },
+ {
+  "id": "song-maritime-china",
+  "type": "community",
+  "name": "Song-era Chinese maritime officials and merchants",
+  "shortName": "Song maritime China",
+  "existsFrom": 960,
+  "existsTo": 1279,
+  "existenceNote": "The community of Southern Song port officials (the Superintendencies of Maritime Trade at Quanzhou and Canton) and the merchants they dealt with, as far as they appear in Zhou Qufei's Lingwai daida (1178) and Zhao Rugua's Zhufan zhi (mid-13th century; Hirth and Rockhill: information collected 1242-1258) read in Hirth & Rockhill 1911. Only claims that Zhou or Zhao attribute to traders' or officials' common knowledge are attached to it; it is not a model of Song society or of Song geographical learning at large (Hirth & Rockhill note that most Confucian scholars of the time despised foreign geography, Intro p. 38).",
+  "description": "Officials and merchants of the Song sea trade, whose route knowledge (sailing times, ports of call, trading centres) was gathered by Zhou Qufei and Zhao Rugua."
+ },
+ {
+  "id": "ibn-battuta",
+  "type": "individual",
+  "name": "Ibn Battuta (Muhammad ibn Abd Allah al-Lawati al-Tanji)",
+  "shortName": "Ibn Battuta",
+  "existsFrom": 1304,
+  "existsTo": 1368,
+  "existenceNote": "Born at Tangier in 1304 (24 February 1304 in the usual reckoning) and died in 1368 or 1369 (AH 770 or 779). The year range uses 1304-1368 so that all stated journeys fall inside it. His knowledge is modelled only through Lee's 1829 translation of an abridged epitome of the Rihla (dictated c. 1355 to Ibn Juzayy); dates and details are retrospective and some stages are summarised or reordered.",
+  "description": "A Maghribi jurist who travelled for some thirty years through the Islamic world and beyond. Places he says he reached are separated from what he was told and from legends; everything about the Swahili coast, India, South-East Asia, China and the Sahel is an outsider's description by a Muslim traveller moving along Muslim merchant, ruler and scholar networks, not those places' own geography.",
+  "communityIds": []
+ },
+ {
+  "id": "egypt-old-kingdom",
+  "type": "civilization",
+  "name": "Egypt in the Old Kingdom (Third-Sixth Dynasties)",
+  "shortName": "Old Kingdom Egypt",
+  "existsFrom": -2686,
+  "existsTo": -2181,
+  "existenceNote": "Conventional modern dates for the Old Kingdom (c. 2686-2181 BCE). Breasted (1906) uses an older, much higher chronology; dates in this atlas are the modern conventional ones and are approximate (decades, not years).",
+  "description": "Geographical knowledge attested in Egyptian royal annals and officials' tomb inscriptions of the Old Kingdom: caravan routes to Nubia and Yam, expeditions to Punt and Sinai, campaigns against the 'Sand-dwellers'. This is court and administrative knowledge, recorded by officials for their tombs or by the king; it is not the knowledge of all Egyptians, and the evidence is silent on what farmers, fishermen or soldiers knew."
+ },
+ {
+  "id": "harkhuf",
+  "type": "individual",
+  "name": "Harkhuf, caravan-conductor of Pepi I's successors (Sixth Dynasty)",
+  "shortName": "Harkhuf",
+  "existsFrom": -2290,
+  "existsTo": -2250,
+  "communityIds": [
+   "egypt-old-kingdom"
+  ],
+  "existenceNote": "Lifetime unknown. The window is a convention bracketing his four journeys to Yam under Mernere and the first years of Pepi II (modern conventional c. 2283-2276 BCE). His tomb is at Qubbet el-Hawa, Aswan.",
+  "description": "What Harkhuf says of his own journeys to the southern land of Yam, via the Elephantine road, Irthet and the highlands: first person claims from his tomb-facade autobiography, kept apart from what the king's letter and court said of the south."
+ },
+ {
+  "id": "egypt-new-kingdom",
+  "type": "civilization",
+  "name": "Egypt in the New Kingdom (Eighteenth-Twentieth Dynasties)",
+  "shortName": "New Kingdom Egypt",
+  "existsFrom": -1550,
+  "existsTo": -1070,
+  "existenceNote": "Conventional modern dates (c. 1550-1070 BCE); dates of individual reigns are approximate by up to a few decades (high vs low chronology).",
+  "description": "Geographical knowledge attested in royal monuments of the New Kingdom: the Deir el-Bahri Punt reliefs, the Annals of Thutmose III, the Kadesh poem of Ramesses II, the Karnak inscription of Merneptah. These are royal propaganda recording campaigns, tribute and expeditions. They show what the court and its scribes could name and claimed to have reached; they are not a map of what Egyptians generally knew. Foreign names in tribute lists are not evidence of presence."
+ },
+ {
+  "id": "assyria",
+  "type": "civilization",
+  "name": "Assyria (Middle and Neo-Assyrian royal record)",
+  "shortName": "Assyria",
+  "existsFrom": -1114,
+  "existsTo": -609,
+  "existenceNote": "The span runs from the accession of Tiglath-pileser I (c. 1114 BCE), the earliest royal inscriptions used here, to the fall of Harran/end of the Assyrian state (c. 609 BCE). Assyria as a polity is older; the span only reflects the period of the claims.",
+  "description": "Geographical knowledge as recorded in Assyrian royal inscriptions (Tiglath-pileser I, Ashurnasirpal II, Shalmaneser III, Sargon II). The inscriptions are the king's own record of campaigns, tribute and conquests; 'lands' named are those the royal scribes listed as subdued, visited or tributary. They do not show what ordinary Assyrians, merchants or the army's scouts knew, and they exaggerate royal reach."
+ },
+ {
+  "id": "society-islands-navigators",
+  "type": "community",
+  "name": "Society Islands navigators and informants (as recorded in 1769-70)",
+  "shortName": "Society Islands navigators",
+  "existsFrom": 1769,
+  "existsTo": 1770,
+  "existenceNote": "Modelled only for the window 1769-70 because the only record read here is the diary evidence of Cook's first voyage. These dates are NOT a start for the knowledge: Pacific voyaging and geographical knowledge long predate any European record, and nothing here is a settlement chronology.",
+  "description": "Navigators, priests and other informants of Tahiti and the Leeward Society Islands (Ra'iatea, Huahine, Taha'a, Bora Bora) whom Cook, Banks and their shipmates questioned in 1769. What the atlas can show is mediated: a European diarist's report of what these people said and did, not their own words and not a complete picture of Polynesian geography. The claims name informants or navigators and do not attribute this knowledge to every islander."
+ },
+ {
+  "id": "tupaia",
+  "type": "individual",
+  "name": "Tupaia of Ra'iatea (Cook's 'Tupia')",
+  "shortName": "Tupaia",
+  "existsFrom": 1769,
+  "existsTo": 1770,
+  "existenceNote": "Modelled from 1769, when Cook's journal first records him on Tahiti, to 1770, when the journal records his death at Batavia (the exact date was not read). His birth year is not given in Cook's journal; the c. 1725 date often seen in the literature was not checked against any source read here. His knowledge existed before 1769; the model starts where the record starts.",
+  "description": "A priest and chief from Ra'iatea (Cook: 'a Native of Ulietea') who joined the Endeavour at Tahiti in July 1769 and guided and interpreted for Cook until his death at Batavia. Cook credits him with an extensive geographical knowledge of the island world and records a list of islands taken from a chart Tupaia drew. Everything here is Cook's report of Tupaia: his knowledge reaches us through a European diarist, with the diarist's spellings, identifications and doubts.",
+  "communityIds": [
+   "society-islands-navigators"
+  ]
+ },
+ {
+  "id": "james-cook",
+  "type": "individual",
+  "name": "James Cook",
+  "shortName": "James Cook",
+  "existsFrom": 1728,
+  "existsTo": 1779,
+  "existenceNote": "Born 1728, killed in Hawaii in February 1779. The claims used here start with the departure from Plymouth in 1768.",
+  "description": "Royal Navy officer and surveyor who commanded three Pacific voyages (1768-71, 1772-75, 1776-79). The atlas records what his journals and published narratives say he saw, charted and concluded. A charted coast is not knowledge of the interior, and a flag raised on a coast is a claim of possession, not control. The lands he reached were inhabited and known to their peoples.",
+  "communityIds": []
+ },
+ {
+  "id": "humboldt",
+  "type": "individual",
+  "name": "Alexander von Humboldt",
+  "shortName": "Alexander von Humboldt",
+  "existsFrom": 1769,
+  "existsTo": 1859,
+  "existenceNote": "Born 1769, died 1859. The claims used here come from his travels in the Orinoco basin in 1800 as narrated in the Personal Narrative.",
+  "description": "Prussian naturalist who travelled in Spanish America 1799-1804 with Aime Bonpland. The atlas records what the Personal Narrative (in the Ross translation) says about places he reached or learned of, and separates his own astronomical and measuring work from knowledge he took from missionaries, officials and Indigenous pilots.",
+  "communityIds": []
+ },
+ {
+  "id": "faxian",
+  "type": "individual",
+  "name": "Faxian (Fa-hien)",
+  "shortName": "Faxian",
+  "existsFrom": 399,
+  "existsTo": 414,
+  "existenceNote": "Modelled for his journey and the composition of his narrative, A.D. 399-414 (Legge's dating: set out in 399, reached Ts'ing-chow in about 414); his birth and death dates are not given in the text read. Legge's translation of the Foguo ji is the only source used. The year of departure is an inference by Legge from a cyclical date the text gives as the 'second year' of Hwang-che.",
+  "description": "A Chinese Buddhist monk from Chang'an who travelled overland to India in search of monastic discipline texts (the Vinaya), spent years in the Ganges plain and Sri Lanka, and returned by sea. The narrative is in the third person. Places he says he reached, places he describes from what he was told, and the editor's glosses are kept apart.",
+  "communityIds": []
+ },
+ {
+  "id": "xuanzang",
+  "type": "individual",
+  "name": "Xuanzang (Hiuen Tsiang)",
+  "shortName": "Xuanzang",
+  "existsFrom": 629,
+  "existsTo": 646,
+  "existenceNote": "Modelled from his departure from Chang'an (A.D. 629 in Beal's Introduction) to the presentation of the Si-yu-ki (A.D. 646, Beal's note). Beal's introduction gives his birth as 603 in one place; his death date and the year of his return are not used here. Only the Si-yu-ki as translated by Beal (1884) is read.",
+  "description": "A Chinese Buddhist monk and translator whose Si-yu-ki describes the countries of Central and South Asia. The text mixes places he passed through with countries described from report; Beal's notes mark some of the latter (for example Persia and Sri Lanka). Presence in this atlas rests on Beal's Introduction and notes, not on first-person statements in the text.",
+  "communityIds": []
  }
 ]

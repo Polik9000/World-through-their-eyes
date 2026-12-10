@@ -30,7 +30,7 @@ function Card({ t, atlas, q, label, onChange }: { t: T; atlas: Atlas; q: Persona
             <div key={cat} className={`persona-cat cat-${cat}${c.available ? '' : ' empty'}`} data-cat={cat}>
               <h4><span className="pcat-mark" aria-hidden="true" />{t(`peCat_${cat}` as Key)} <small>({c.items.length})</small></h4>
               <p className="note">{t(`peCatHint_${cat}` as Key)}</p>
-              {c.available ? <ul>{c.items.map((i) => <li key={i.featureId}>{i.name} <small>· {i.cls} · {i.citationCount} {t('peCitations')}</small></li>)}</ul> : <p className="unavailable">{t('peUnavailable')}: {t('peNoneInCat')}</p>}
+              {c.available ? <ul>{c.items.map((i) => <li key={i.featureId}>{i.name} <small>· {i.cls} · {i.citationCount} {t('peCitations')} · <span className={`vbadge v-${i.verification}`}>{i.verification === 'unreviewed' ? t('peUnreviewed') : i.verification === 'expert_reviewed' ? t('peExpert') : t('peAiChecked')}</span></small></li>)}</ul> : <p className="unavailable">{t('peUnavailable')}: {t('peNoneInCat')}</p>}
             </div>) })}</div>
         </>
       )}
@@ -58,7 +58,8 @@ export default function PersonaPanel({ t, atlas, persona, personaB, onChange, on
         {!qb ? <p><button onClick={() => onChange(persona, encodePersona({ ...qa, perspectiveId: atlas.perspectives.find((p) => p.type !== 'aggregate' && p.id !== qa.perspectiveId)!.id }))} data-testid="persona-add-b">{t('peCompare')}</button></p>
           : <>
             <p><button onClick={() => onChange(persona, null)}>{t('peStopCompare')}</button></p>
-            {cmp && <div className="persona-cmp" data-testid="persona-cmp"><h3>{t('peDiff')}</h3>
+            {cmp && !cmp.comparable && <div className="persona-cmp" data-testid="persona-cmp-unavailable"><h3>{t('peDiff')}</h3><p role="status"><b>{t('peNotComparable')}</b> {cmp.reason}</p></div>}
+            {cmp && cmp.comparable && <div className="persona-cmp" data-testid="persona-cmp"><h3>{t('peDiff')}</h3>
               <p><b>{t('peShared')}:</b> {cmp.shared.map(nm).join(', ') || '—'}</p>
               <p><b>{t('peOnlyA')}:</b> {cmp.onlyA.map(nm).join(', ') || '—'}</p>
               <p><b>{t('peOnlyB')}:</b> {cmp.onlyB.map(nm).join(', ') || '—'}</p>

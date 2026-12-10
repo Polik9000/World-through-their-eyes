@@ -33,7 +33,7 @@ describe('production dataset', () => {
   it('stores historical geometry separately from modern geometry and labels it', () => {
     const d = prod()
     expect(d.historicalGeometry.length).toBeGreaterThan(0)
-    for (const h of d.historicalGeometry) { expect(h.caveat.length).toBeGreaterThan(20); expect(['schematic_frame', 'size_illustration', 'computed_inference', 'georeferenced_map_extract', 'scholarly_reconstruction']).toContain(h.kind) }
+    for (const h of d.historicalGeometry) { expect(h.caveat.length).toBeGreaterThan(20); expect(['schematic_frame', 'size_illustration', 'computed_inference', 'georeferenced_map_extract', 'scholarly_reconstruction', 'cosmological_diagram']).toContain(h.kind) }
   })
   it('shows meaningful change over time for Latin Europe around 1492', () => {
     const d = prod(); const idx = buildIndex(d)
@@ -125,5 +125,16 @@ describe('search and transmissions', () => {
     expect(slicePath([[0, 0], [10, 0], [10, 10]], 0.5)).toEqual([[0, 0], [10, 0]])
     expect(slicePath([[0, 0], [10, 0]], 0.25)).toEqual([[0, 0], [2.5, 0]])
     expect(slicePath([[0, 0], [10, 0]], 0)).toEqual([])
+  })
+})
+
+describe('historical map viewer image checks', () => {
+  it('accepts the declared aspect ratio and rejects a different one or a degenerate image', async () => {
+    const { aspectOk } = await import('../../src/components/WorldMapViewer')
+    expect(aspectOk(1920, 1063, 1920, 1063)).toBe(true)
+    expect(aspectOk(1600, 886, 1920, 1063)).toBe(true) // downscaled copy
+    expect(aspectOk(1, 1, 1920, 1063)).toBe(false) // a 1-pixel placeholder is not the map
+    expect(aspectOk(1000, 1000, 1920, 1063)).toBe(false)
+    expect(aspectOk(0, 0, 1920, 1063)).toBe(false)
   })
 })

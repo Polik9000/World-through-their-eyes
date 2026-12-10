@@ -1,0 +1,1037 @@
+[
+ {
+  "id": "faxian-xian-visited-399",
+  "perspectiveId": "faxian",
+  "featureId": "xian",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 399,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. I"
+   }
+  ],
+  "description": "Faxian begins his narrative in Chang'an, where, grieved at the imperfect state of the monastic rules, he arranged with four monks to go to India to seek the Disciplinary Rules; Legge reads the departure year as 399.",
+  "howKnown": "Opening sentence of his narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": 399,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. I: 'Fa-hien had been living in Ch'ang-gan' and engaged with Hwuy-king, Tao-ching, Hwuy-ying and Hwuy-wei to go to India for the Vinaya.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year 399 is Legge's reading (the text says 'the second year of the period Hwang-che'); Legge notes that Chang'an was the capital of the principal Ts'in kingdom, not of the Eastern Jin. The feature point is modern Xi'an."
+  },
+  "interpretationNotes": "Chang'an was then the capital of the After Ts'in, not of the Eastern Jin dynasty (Legge, note to ch. I). No Chinese state perspective of this period exists in the atlas."
+ },
+ {
+  "id": "faxian-zhangye-visited-399",
+  "perspectiveId": "faxian",
+  "featureId": "zhangye",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 399,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. I"
+   }
+  ],
+  "description": "Faxian and his companions reached the emporium of Chang-yih, found the roads disturbed, and were kept and supported by its king, who acted as their danapati; there they met five more pilgrims and spent the summer retreat together.",
+  "howKnown": "Narrative of his own journey",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "politics"
+  ],
+  "earliestPossibleYear": 399,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. I: after K'een-kwei and Now-t'an they 'reached the emporium of Chang-yih'; its king 'kept them (in his capital), and acted the part of their danapati'; they there met Che-yen, Hwuy-keen, Sang-shao, Pao-yun and Sang-king.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Legge identifies Chang-yih with a district in Kan-chow department and the king with Twan-yeh of 'northern Leang' as probable; both are Legge's notes."
+  }
+ },
+ {
+  "id": "faxian-dunhuang-visited-400",
+  "perspectiveId": "faxian",
+  "featureId": "dunhuang",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 400,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. I-II"
+   }
+  ],
+  "description": "Faxian's party halted at Tun-hwang, the frontier garrison, for rather more than a month; its prefect Le Hao supplied them for crossing the desert beyond, which the text describes as without birds or animals and marked only by the bones of the dead.",
+  "howKnown": "Narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "environment",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 400,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. I: 'halted there for some days more than a month'; ch. I (end): the prefect supplied the means of crossing the desert with its 'evil demons and hot winds'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Legge's note puts the second summer, and so arrival, in about 400; the year is his inference."
+  }
+ },
+ {
+  "id": "faxian-shanshan-visited-400",
+  "perspectiveId": "faxian",
+  "featureId": "shanshan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 400,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. II"
+   }
+  ],
+  "description": "After seventeen days and about 1500 le through the desert the pilgrims reached Shen-shen: a rugged, barren country whose king was a Buddhist; there were more than four thousand monks, all Hinayana students, and the pilgrims stayed about a month.",
+  "howKnown": "Narrative",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "distance",
+   "culture"
+  ],
+  "earliestPossibleYear": 400,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. II: 'After travelling for seventeen days, a distance we may calculate of about 1500 le, (the pilgrims) reached the kingdom of Shen-shen'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Location of Shen-shen is not established (Legge: south of and not far from Lake Lop); the 1500 le figure is Faxian's own estimate."
+  }
+ },
+ {
+  "id": "faxian-khotan-visited-401",
+  "perspectiveId": "faxian",
+  "featureId": "khotan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 401,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. III"
+   }
+  ],
+  "description": "Faxian reached Yu-teen (Khotan), a prosperous Buddhist kingdom with several myriads of mostly Mahayana monks, a small tope before each house, and the Gomati monastery of three thousand monks where he was lodged; he stayed three months for the procession of images, and mentions the King's New monastery seven or eight le west of the city, which took eighty years to build.",
+  "howKnown": "Narrative",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": 401,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. III: 'Yu-teen is a pleasant and prosperous kingdom'; he and others 'remained behind for three months' to see the procession of images (1st-14th of the fourth month).",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year follows the journey's accumulated day counts (a month and five days from Woo-e); Legge's footnotes identify Yu-teen with Khotan."
+  }
+ },
+ {
+  "id": "faxian-keeh-cha-visited-402",
+  "perspectiveId": "faxian",
+  "featureId": "keeh-cha",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 402,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. IV-V"
+   }
+  ],
+  "description": "After Tsze-hoh (25 days from Khotan), Yu-hwuy and a summer retreat, Faxian reached K'eeh-ch'a, where the king was holding the great quinquennial assembly of monks; the country, among the Onion range, had a spittoon and a tooth of Buddha under a tope with over a thousand Hinayana monks, and only wheat ripened.",
+  "howKnown": "Narrative",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "culture",
+   "environment"
+  ],
+  "earliestPossibleYear": 402,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. IV: 'got to K'eeh-ch'a, there rejoining Hwuy-king'; ch. V: 'the king of the country was then holding the pancha parishad, that is... the great quinquennial assembly'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "K'eeh-ch'a is not identified with certainty (Legge: perhaps Skardo); the year is interpolated."
+  }
+ },
+ {
+  "id": "faxian-tsung-ling-snowy-mountains-visited-403",
+  "perspectiveId": "faxian",
+  "featureId": "tsung-ling-snowy-mountains",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 403,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. VI-VII"
+   }
+  ],
+  "description": "Faxian crossed the Onion (Ts'ung-ling) or 'Snowy' mountains on the way to North India, where snow lies winter and summer, and then followed the range south-west by a cliff road with ladders and a rope suspension bridge over the Indus; he adds that neither Zhang Qian nor Gan Ying had reached the spot.",
+  "howKnown": "Narrative",
+  "coverage": "partial",
+  "dimensions": [
+   "environment",
+   "accessibility",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 403,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. VI: 'The snow rests on them both winter and summer'; ch. VII: 'a suspension bridge of ropes, by which the river was crossed, its banks being there eighty paces apart'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The mountains are not located in the text; the venomous-dragon passage in ch. VI is a travellers' belief."
+  }
+ },
+ {
+  "id": "faxian-udyana-woo-chang-visited-403",
+  "perspectiveId": "faxian",
+  "featureId": "udyana-woo-chang",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 403,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. VIII"
+   }
+  ],
+  "description": "Immediately after crossing the Indus the travellers came to Woo-chang (Udyana), a part of North India where the people use the language of Central India and where there were 500 sangharamas whose monks were Hinayana students.",
+  "howKnown": "Narrative",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "culture"
+  ],
+  "earliestPossibleYear": 403,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. VIII: 'After crossing the river, (the travellers) immediately came to the kingdom of Woo-chang, which is indeed (a part) of North India'; 'there are in all 500' sangharamas.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identification with Udyana is Legge's; the text gives no site."
+  }
+ },
+ {
+  "id": "faxian-gandhara-visited-403",
+  "perspectiveId": "faxian",
+  "featureId": "gandhara",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 403,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. X"
+   }
+  ],
+  "description": "Going east from Soo-ho-to, the travellers came in five days to Gandhara, where Asoka's son Dharma-vivardhana ruled and where Buddha, as Bodhisattva, was said to have given his eyes; its people were mostly Hinayana students.",
+  "howKnown": "Narrative; the legends are what he was told",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "culture"
+  ],
+  "earliestPossibleYear": 403,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. X: 'in five days came to the country of Gandhara'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The Buddha legends attached to the place are tradition recorded by Faxian; only the arrival and the Buddhist character are used as testimony."
+  }
+ },
+ {
+  "id": "faxian-taxila-region-visited-403",
+  "perspectiveId": "faxian",
+  "featureId": "taxila-region",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 403,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XI"
+   }
+  ],
+  "description": "Seven days further east the travellers reached the kingdom of Takshasila, 'the severed head', named from the story of the Bodhisattva giving his head; two days east of it was the tigress-feeding site, and both places had large topes; with Gandhara-area sites they were called the four great topes.",
+  "howKnown": "Narrative; the name story is what he was told",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "distance",
+   "culture"
+  ],
+  "earliestPossibleYear": 403,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XI: 'Seven days' journey from this to the east brought the travellers to the kingdom of Takshasila'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Legge's note rejects some earlier identifications and gives Eitel's; no site is adopted."
+  }
+ },
+ {
+  "id": "faxian-peshawar-visited-403",
+  "perspectiveId": "faxian",
+  "featureId": "peshawar",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 403,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XII"
+   }
+  ],
+  "description": "Going south from Gandhara in four days Faxian reached Purushapura (Peshawar), where he saw the tope Kanishka was said to have built, over 400 cubits high and described as the finest in Jambudvipa, and the alms-bowl of Buddha kept in a monastery of more than seven hundred monks; his companion Hwuy-king later died in that monastery.",
+  "howKnown": "Narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture",
+   "location"
+  ],
+  "earliestPossibleYear": 403,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XII: 'in four days arrived at the kingdom of Purushapura'; 'a current saying that this is the finest tope in Jambudvipa'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The Kanishka prophecy and the bowl legend are traditions he reports; Legge identifies Purushapura with Peshawar."
+  }
+ },
+ {
+  "id": "faxian-mathura-visited-404",
+  "perspectiveId": "faxian",
+  "featureId": "mathura",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 404,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XVI"
+   }
+  ],
+  "description": "Faxian travelled south-east past many monasteries to Mathura (Ma-t'aou-lo), along the Pooh-na (Yamuna) river with twenty monasteries holding about three thousand monks; from there he describes the 'Middle Kingdom' as having a mild climate, a prosperous people who need not register households, and kings who respect Buddhism.",
+  "howKnown": "Narrative; the Middle Kingdom description is his own observation as he reports it",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "culture",
+   "politics",
+   "environment"
+  ],
+  "earliestPossibleYear": 404,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XVI: 'they came to a country named Ma-t'aou-lo'; 'twenty monasteries, which might contain three thousand monks'; the Middle Kingdom begins south of this.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Legge identifies Ma-t'aou-lo with Mathura (Muttra); the Middle Kingdom description generalises beyond the point."
+  }
+ },
+ {
+  "id": "faxian-kanyakubja-visited-404",
+  "perspectiveId": "faxian",
+  "featureId": "kanyakubja",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 404,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XVII-XVIII"
+   }
+  ],
+  "description": "After Sankasya, where he saw the place of Buddha's descent from the heaven and a dragon-protected monastery, Faxian reached Kanyakubja (Canouge) on the Ganges, which had two Hinayana monasteries, and the site west of the city where Buddha preached.",
+  "howKnown": "Narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture"
+  ],
+  "earliestPossibleYear": 404,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XVIII: he 'arrived at the city of Kanyakubja, lying along the Ganges. There are two monasteries in it'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Legge identifies the city with Canouge; the date is interpolated."
+  }
+ },
+ {
+  "id": "faxian-sravasti-visited-404",
+  "perspectiveId": "faxian",
+  "featureId": "sravasti",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 404,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XX"
+   }
+  ],
+  "description": "Faxian reached Sravasti in Kosala, then inhabited by only a little over two hundred families, saw the Jetavana vihara and its sites, and with Tao-ching found the monks astonished that men of Han had come, saying no man of Han had ever arrived there.",
+  "howKnown": "Narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": 404,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XX: 'came to the city of Sravasti in the kingdom of Kosala... amounting in all (only) to a few more than two hundred families'; 'Strange,' said the monks with a sigh.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The Jetavana tradition and miracles are Faxian's report of what he was told; the monks' remark is quoted in the text."
+  }
+ },
+ {
+  "id": "faxian-kapilavastu-visited-405",
+  "perspectiveId": "faxian",
+  "featureId": "kapilavastu",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 405,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XXII"
+   }
+  ],
+  "description": "Faxian reached Kapilavastu, where there was 'neither king nor people', only mounds and desolation, some monks and a score or two of families; he visited sites tied to Buddha's birth, including the garden Lumbini fifty le east, and warns of white elephants and lions on the roads.",
+  "howKnown": "Narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "environment"
+  ],
+  "earliestPossibleYear": 405,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XXII: 'in it there was neither king nor people. All was mound and desolation'; 'Fifty le east from the city was a garden, named Lumbini'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identification of the site is disputed; the Buddha-birth episodes are traditions he records."
+  },
+  "interpretationNotes": "Disputed location (Tilaurakot or Piprahwa); the claim concerns what Faxian says he found, not the modern identification."
+ },
+ {
+  "id": "faxian-palibothra-visited-405",
+  "perspectiveId": "faxian",
+  "featureId": "palibothra",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 405,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XXVII, XXXVI"
+   }
+  ],
+  "description": "Faxian came to Pataliputra in Magadha, Asoka's city, whose royal palace and halls he says were made by spirits; he describes Mahayana and Hinayana monasteries of 600-700 monks, the procession of images on the eighth day of the second month, charitable houses and doctors, Asoka's pillars, and stayed in Pataliputra three years learning Sanskrit and copying the Vinaya.",
+  "howKnown": "Narrative",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": 405,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XXVII: 'came to the town of Pataliputtra, in the kingdom of Magadha, the city where king Asoka ruled'; the palace 'were all made by spirits which he employed'; ch. XXXVI: stayed three years.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The spirit-building is a belief he records; the three-year stay is from ch. XXXVI. The point is Pleiades' Palibothra."
+  }
+ },
+ {
+  "id": "faxian-rajagriha-visited-405",
+  "perspectiveId": "faxian",
+  "featureId": "rajagriha",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 405,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XXVIII-XXX"
+   }
+  ],
+  "description": "From Pataliputra Faxian went south-east to Rajagriha; he saw the New City and the Old City of Bimbisara, where inside the walls 'all is emptiness and desolation; no man dwells in it', climbed Gridhra-kuta, spent a night on it and chanted the Surangama sutra, and visited the Sattapanni cave of the first council.",
+  "howKnown": "Narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture",
+   "environment"
+  ],
+  "earliestPossibleYear": 405,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XXVIII: 'inside the city all is emptiness and desolation; no man dwells in it'; ch. XXIX: 'remained there over the night'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The events attached to the places are traditions; the empty Old City and Faxian's own night on the hill are his report."
+  }
+ },
+ {
+  "id": "faxian-gaya-visited-406",
+  "perspectiveId": "faxian",
+  "featureId": "gaya",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 406,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XXXI"
+   }
+  ],
+  "description": "Faxian went west four yojanas to Gaya, whose city was empty and desolate, and visited the places of Buddha's austerities and enlightenment to the south; at the place of enlightenment there were three monasteries with monks well supported by the people around.",
+  "howKnown": "Narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture"
+  ],
+  "earliestPossibleYear": 406,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XXXI: 'came to the city of Gaya'; 'At the place where Buddha attained to perfect Wisdom, there are three monasteries, in all of which there are monks residing'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The feature point is the city of Gaya; the enlightenment site lay to the south."
+  }
+ },
+ {
+  "id": "faxian-varanasi-visited-406",
+  "perspectiveId": "faxian",
+  "featureId": "varanasi",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 406,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XXXIV"
+   }
+  ],
+  "description": "Returning west along the Ganges toward Pataliputra, Faxian arrived after twelve yojanas at Varanasi in Kasi and visited the vihara in the Deer Park more than ten le north-east of the city, with its two monasteries.",
+  "howKnown": "Narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture",
+   "distance"
+  ],
+  "earliestPossibleYear": 406,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XXXIV: 'he arrived, after twelve yojanas, at the city of Varanasi in the kingdom of Kasi'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Interpolated date."
+  }
+ },
+ {
+  "id": "faxian-dakshina-deccan-indirect-report-406",
+  "perspectiveId": "faxian",
+  "featureId": "dakshina-deccan",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 406,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XXXV"
+   }
+  ],
+  "description": "Faxian describes the 'Pigeon Monastery' in Dakshina, said to be hewn from a rock in five storeys with 500 rooms at the bottom, but says that he was unable to go there and narrates only what men of the country told him.",
+  "howKnown": "What he was told in India",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "environment",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 406,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XXXV: 'Fa-hien, however, was after all unable to go there; but having received the (above) accounts from men of the country, he has narrated them.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Legge notes in his own footnote that the marvels are given from hearsay; Dakshina is read as the Deccan."
+  }
+ },
+ {
+  "id": "faxian-tamralipti-visited-408",
+  "perspectiveId": "faxian",
+  "featureId": "tamralipti",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 408,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XXXVII"
+   }
+  ],
+  "description": "Faxian went down the Ganges through Champa to Tamalipti, a country whose capital is a seaport with twenty-two monasteries and a flourishing Buddhism, and stayed there two years writing out sutras and drawing pictures of images.",
+  "howKnown": "Narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "connectivity",
+   "culture"
+  ],
+  "earliestPossibleYear": 408,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XXXVII: 'Here Fa-hien stayed two years, writing out his Sutras, and drawing pictures of images.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Date interpolated from the year counts."
+  }
+ },
+ {
+  "id": "faxian-seilan-visited-410",
+  "perspectiveId": "faxian",
+  "featureId": "seilan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 410,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XXXVII-XL"
+   }
+  ],
+  "description": "Faxian sailed from Tamalipti in a large merchant vessel and in fourteen days reached Singhala (Sri Lanka), which he describes as an island stretching fifty yojanas east-west and thirty north-south with some hundred small islands subject to it, a kingdom of mild climate, pearls, Abhayagiri monastery with 5000 monks and a tooth festival; he stayed two years and obtained Vinaya and sutra texts.",
+  "howKnown": "Narrative",
+  "coverage": "full",
+  "dimensions": [
+   "existence",
+   "extent",
+   "distance",
+   "environment",
+   "culture"
+  ],
+  "earliestPossibleYear": 410,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XXXVII: 'after fourteen days... they came to the country of Singhala'; ch. XXXVIII: island 'extending from east to west fifty yojanas, and from north to south thirty'; ch. XL: 'abode in this country two years'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The point is the centre of the island; the existing feature 'seilan' is named for Marco Polo's Seilan but marks the same island. The stated size is Faxian's, in yojanas."
+  },
+  "interpretationNotes": "Reused feature 'seilan' (island centre point). The modern-outline feature 'sri-lanka' is deliberately avoided."
+ },
+ {
+  "id": "faxian-java-dvipa-visited-412",
+  "perspectiveId": "faxian",
+  "featureId": "java-dvipa",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 412,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XL"
+   }
+  ],
+  "description": "After a storm-ridden voyage of rather more than ninety days Faxian reached Java-dvipa, where he found Brahmanism and 'error' flourishing and Buddhism 'not worth speaking of', and stayed five months before taking another ship for China.",
+  "howKnown": "Narrative",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "culture",
+   "distance"
+  ],
+  "earliestPossibleYear": 412,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XL: 'rather more than ninety days, they arrived at a country called Java-dvipa'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Identification of Java-dvipa with the island of Java is the translator's; the voyage dates are interpolated."
+  },
+  "interpretationNotes": "Disputed identification; the claim concerns the stop as the text names it."
+ },
+ {
+  "id": "faxian-mount-lao-visited-413",
+  "perspectiveId": "faxian",
+  "featureId": "mount-lao",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 413,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "faxian-foguoji",
+    "locator": "ch. XL"
+   }
+  ],
+  "description": "On the second voyage Faxian's ship, after more than seventy days off course, reached the shore south of Mount Lao on the borders of Ch'ang-kwang prefecture; hunters there told him it was Ts'ing-chow under the Tsin, and the prefect Le E received him with his books and images.",
+  "howKnown": "Narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "politics"
+  ],
+  "earliestPossibleYear": 413,
+  "retrospective": true,
+  "evidenceYear": 414,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/recordofbuddhist00fahsuoft",
+   "edition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+   "passageNote": "ch. XL: 'they reached the shore on the south of mount Lao, on the borders of the prefecture of Ch'ang-kwang'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Legge's footnotes place Mount Lao in Shandong and explain the name Ch'ang-kwang; the arrival year is interpolated."
+  }
+ }
+]

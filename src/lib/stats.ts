@@ -1,5 +1,6 @@
 import type { Atlas, KnowledgeClass } from './types'
 import { buildIndex, claimStart, CLASS_ORDER, resolveKnowledge } from './resolve'
+import { MIN_YEAR, MAX_YEAR } from './years'
 
 /**
  * Dataset statistics. Everything here counts what THIS DATASET contains. None of it estimates what a civilisation knew:
@@ -15,11 +16,36 @@ const LEVELS_CHECKED = ['passage_supports', 'expert_reviewed']
 const astro = (y: number) => (y < 0 ? y + 1 : y)
 
 /**
+ * Four different ranges, never conflated:
+ *  - `app`: what the timeline control can show (a property of the application);
+ *  - `claims`: the first and last claim start year actually present in the dataset (a property of the data);
+ *  - `perspectives`: the earliest start and latest end of the MODELLED periods (when a perspective is represented here, which is a
+ *    modelling choice and not evidence of what it knew);
+ *  - `grid`: the period the coverage grid draws, derived from the two data ranges, so no published claim can fall outside it.
+ * A cell that lies inside a modelled period but holds no claims is `no_data`: insufficient coverage in this dataset.
+ */
+export interface TimelineRanges { app: [number, number]; claims: [number, number] | null; perspectives: [number, number]; grid: [number, number] }
+export function timelineRanges(atlas: Atlas, step = 400): TimelineRanges {
+  const ps = atlas.perspectives.filter((p) => p.type !== 'aggregate')
+  const starts = atlas.claims.filter((c) => ps.some((p) => p.id === c.perspectiveId)).map((c) => claimStart(c))
+  const claims: [number, number] | null = starts.length ? [Math.min(...starts), Math.max(...starts)] : null
+  const perspectives: [number, number] = ps.length ? [Math.min(...ps.map((p) => p.existsFrom)), Math.max(...ps.map((p) => p.existsTo))] : [MIN_YEAR, MAX_YEAR]
+  const lo = Math.min(claims?.[0] ?? perspectives[0], perspectives[0]), hi = Math.max(claims?.[1] ?? perspectives[1], perspectives[1])
+  // Round outwards on the no-year-0 scale so buckets stay aligned to 1..step, and cap to what the app can show.
+  const from = Math.max(MIN_YEAR - ((MIN_YEAR % step) + step) % step, Math.floor(lo / step) * step)
+  const to = Math.min(Math.ceil((MAX_YEAR + 1) / step) * step, Math.ceil((hi + 1) / step) * step)
+  return { app: [MIN_YEAR, MAX_YEAR], claims, perspectives, grid: [from, to] }
+}
+
+/**
  * Coverage grid: for each perspective and period bucket, is the perspective not in existence ('not_existing': a real
  * property of history), in existence but without claims ('no_data': a limit of THIS dataset, not evidence of ignorance),
- * or documented ('data')? The two empty states are kept apart on purpose.
+ * or documented ('data')? The two empty states are kept apart on purpose. Without explicit bounds the range is derived from
+ * the data (see timelineRanges); it is never a hardcoded endpoint.
  */
-export function coverageGrid(atlas: Atlas, from = -800, to = 1600, step = 200): CoverageRow[] {
+export function coverageGrid(atlas: Atlas, from?: number, to?: number, step = 400): CoverageRow[] {
+  const r = timelineRanges(atlas, step).grid
+  from = from ?? r[0]; to = to ?? r[1]
   const buckets: [number, number][] = []
   for (let a = astro(from); a < astro(to); a += step) buckets.push([a, a + step - 1])
   const back = (a: number) => (a <= 0 ? a - 1 : a)

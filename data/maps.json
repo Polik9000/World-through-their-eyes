@@ -150,5 +150,51 @@
   "kind": "modern_reconstruction",
   "overlayPolicy": "none",
   "overlayNote": "Not georeferenced: this projection or reconstruction cannot be overlaid on a modern map without misleading distortion."
+ },
+ {
+  "id": "babylonian-world-map",
+  "title": "Babylonian Map of the World (tablet BM 92687)",
+  "author": "Anonymous Babylonian scribe (copy of an older map; tablet in the British Museum)",
+  "dateLabel": "c. 700-500 BCE (Late Babylonian copy; composition perhaps 9th-7th c. BCE)",
+  "year": -600,
+  "civilization": "Babylonia (Mesopotamia)",
+  "perspectiveIds": [],
+  "coverage": "A schematic Babylonian world: central continent, encircling ocean, outer regions",
+  "orientationProjection": "Schematic and cosmological; no projection. The photograph shows the tablet obliquely, in a museum case.",
+  "historicalContext": "A clay tablet, probably from Sippar or Borsippa, with a map on the upper obverse and cuneiform text beneath and on the reverse; the map places Babylon at the centre of a round continent ringed by a cosmic ocean.",
+  "limitations": "The image is a museum photograph of the broken tablet, not a drawing; cuneiform labels cannot be read from it. Identifications follow W. Horowitz's published copy and commentary. Several features are unidentified or disputed.",
+  "image": {
+   "provider": "wikimedia-commons",
+   "file": "Babylonian Map of the World, 700-500 BC.jpg",
+   "license": "CC0 (Commons)",
+   "licenseCheck": "License name (CC0), photographer (Gary Todd) and date (2017) read from the Commons API, Dec 2026. Confirm on the file page before reuse.",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Babylonian_Map_of_the_World,_700-500_BC.jpg"
+  },
+  "kind": "contemporary_map",
+  "overlayPolicy": "none",
+  "overlayNote": "Not georeferenced: this is a schematic cosmological map and cannot be overlaid on a modern map without misleading distortion."
+ },
+ {
+  "id": "tupaia-chart-1769",
+  "title": "Tupaia's chart of the Society Islands and beyond",
+  "author": "Tupaia (Ra'iatea navigator), drawn with Endeavour officers; copy in British Library Add MS 21593.C",
+  "dateLabel": "c. 1769 (drafts Aug 1769 - Feb 1770)",
+  "year": 1769,
+  "civilization": "Polynesia (Society Islands)",
+  "perspectiveIds": [],
+  "coverage": "A 'sea of islands' from Samoa and Rotuma in the west to the Marquesas and Hawai'i, with Tahiti at the centre",
+  "orientationProjection": "Not a European chart: Tupaia placed north (avatea, the noon sun) at the centre, and each island is a point from which bearings are taken. The frame is labelled N/S/E/W.",
+  "historicalContext": "Made aboard the Endeavour from Tupaia's voyaging knowledge in conversation with Cook, Banks and officers. This surviving copy is a European-hand record of Indigenous knowledge, not a drawing by Tupaia alone.",
+  "limitations": "Island sizes and outlines are not to scale. Only some island identifications are secure; the scholarship cited here argues for most. The British Library catalogue number is read from the image corner (21,593.C).",
+  "image": {
+   "provider": "wikimedia-commons",
+   "file": "Tupaia's map, c. 1769.jpg",
+   "license": "Public domain (Commons)",
+   "licenseCheck": "License name (Public domain) and date read from the Commons API, Dec 2026. Confirm on the file page before reuse.",
+   "filePage": "https://commons.wikimedia.org/wiki/File:Tupaia%27s_map,_c._1769.jpg"
+  },
+  "kind": "contemporary_map",
+  "overlayPolicy": "none",
+  "overlayNote": "Not georeferenced: Tupaia's chart uses bearings from each island and distorts distance and size, so it cannot be overlaid on a modern map."
  }
 ]

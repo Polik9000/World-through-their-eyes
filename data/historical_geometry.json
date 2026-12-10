@@ -45,7 +45,8 @@
     "locator": "Introduction"
    }
   ],
-  "reviewStatus": "draft"
+  "reviewStatus": "draft",
+  "coordinateSpace": "earth"
  },
  {
   "id": "ptolemy-taprobane-size",
@@ -361,7 +362,8 @@
     "locator": "7.4"
    }
   ],
-  "reviewStatus": "draft"
+  "reviewStatus": "draft",
+  "coordinateSpace": "earth"
  },
  {
   "id": "columbus-expected-cipango",
@@ -679,6 +681,42 @@
    {
     "sourceId": "flint-1992",
     "locator": "Discussion of the distance estimate"
+   }
+  ],
+  "reviewStatus": "draft",
+  "coordinateSpace": "earth"
+ },
+ {
+  "id": "greek-okeanos-ring",
+  "perspectiveId": "greek",
+  "title": "The encircling river Okeanos, as some Greek maps and poets pictured it",
+  "kind": "cosmological_diagram",
+  "coordinateSpace": "diagram",
+  "validFrom": -600,
+  "validTo": -300,
+  "diagram": {
+   "type": "concentric",
+   "layers": [
+    {
+     "label": "Okeanos: the river said to flow all around the world",
+     "note": "Herodotus says he knows of no such river and suspects that Homer or an older poet invented the name (2.23)."
+    },
+    {
+     "label": "The inhabited earth, drawn as a round disc",
+     "divisions": [
+      "Europe",
+      "Asia"
+     ],
+     "note": "Herodotus ridicules maps that draw the world as round as if made with compasses, with Asia and Europe of equal size (4.36)."
+    }
+   ]
+  },
+  "basis": "Herodotus describes a convention of some Greek map-makers: the world drawn as a circle ringed by the Ocean river, with Asia and Europe equal in size (4.36). He says the Greeks claim Ocean flows round the whole world 'but they cannot prove that this is so' (4.8), and that the opinion about Ocean 'is grounded in obscurity' (2.21, 2.23). The diagram shows only this convention. It does not claim that every Greek held the belief.",
+  "caveat": "A cosmological concept, not a place and not a map. It has no geographic coordinates, no scale and no position on the modern world; the sizes of the rings mean nothing.",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "4.36; 4.8; 2.21 and 2.23"
    }
   ],
   "reviewStatus": "draft"

@@ -16,9 +16,11 @@ import CoveragePanel from './components/CoveragePanel'
 import CompareSummary from './components/CompareSummary'
 import { loadAll, loadJourneys, type Loaded } from './lib/data'
 import { knownStopIds, reachedStopIds, stepFrom } from './lib/journey'
-import type { Journey } from './lib/types'
+import { isEarthReferenced, type Journey } from './lib/types'
 import { buildIndex, changeYears, compareResolutions, resolveKnowledge } from './lib/resolve'
-import { styleCompare, styleResolution, labelFor } from './lib/styles'
+import { styleCompare, styleResolution, labelFor, labelsForStyles } from './lib/styles'
+import CosmologyDiagram from './components/CosmologyDiagram'
+import { catalogOf } from './lib/coverage'
 import { DEFAULT_STATE, decodeState, encodeState, type AppState, type Mode } from './lib/urlstate'
 import type { Theme } from './lib/palette'
 import type { Key } from './i18n'
@@ -78,32 +80,36 @@ export default function App() {
   useEffect(() => {
     if (s.mode !== 'journey' || !journeys || !data) return
     const cur = journeys.find((j) => j.id === s.journeyId)
-    if (cur && s.journeyT != null && s.perspectiveId === cur.perspectiveId) return
+    // A malformed link never leaves the journey in a broken state: unknown segment ids are dropped and the time is clamped into the journey.
+    const segOk = !s.journeySeg || !!cur?.segments.some((x) => x.id === s.journeySeg)
+    const inRange = !!cur && s.journeyT != null && s.journeyT >= cur.startYear && s.journeyT <= cur.endYear
+    if (cur && inRange && segOk && s.perspectiveId === cur.perspectiveId && s.year === Math.floor(s.journeyT!)) return
     const j = cur ?? journeys.find((x) => x.perspectiveId === s.perspectiveId) ?? journeys[0]
     if (!j) return
     const t = Math.min(j.endYear, Math.max(j.startYear, s.journeyT ?? j.startYear))
-    setS((o) => ({ ...o, journeyId: j.id, journeyT: t, perspectiveId: j.perspectiveId, year: Math.floor(t) }))
-  }, [s.mode, journeys, data, s.journeyId, s.journeyT, s.perspectiveId])
+    setS((o) => ({ ...o, journeyId: j.id, journeyT: t, perspectiveId: j.perspectiveId, year: Math.floor(t), journeySeg: j.segments.some((x) => x.id === o.journeySeg) ? o.journeySeg : null }))
+  }, [s.mode, journeys, data, s.journeyId, s.journeyT, s.perspectiveId, s.journeySeg, s.year])
   const opts = useMemo(() => ({ includeCommunity: s.includeCommunity, includePossible: s.includePossible }), [s.includeCommunity, s.includePossible])
   const yearB = s.linkDates ? s.year : s.yearB
   const resA = useMemo(() => (index ? resolveKnowledge(index, s.perspectiveId, s.year, opts) : null), [index, s.perspectiveId, s.year, opts])
   const resB = useMemo(() => (index && s.mode === 'compare' ? resolveKnowledge(index, s.compareB, yearB, opts) : null), [index, s.mode, s.compareB, yearB, opts])
   const names = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f.modernName])), [data])
   const featureMap = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f])), [data])
+  const cat = useMemo(() => catalogOf(data?.geometry ?? { features: [] }), [data])
   const cmp = useMemo(() => (resA && resB ? compareResolutions(resA, resB) : null), [resA, resB])
   // Styles are memoised: during journey playback the page re-renders every frame, and feature-state must not be rewritten each time.
   const vis = useMemo(() => {
     if (!resA || !data) return null
     const cmpMode = s.mode === 'compare', ov = cmpMode && s.layout === 'overlay' && resB
     let stylesA = EMPTY, stylesB = EMPTY, labelsA = new Map<string, string>(), labelsB = new Map<string, string>()
-    if (s.mode === 'known' || s.mode === 'recon' || s.mode === 'transmission' || (s.mode === 'journey' && s.journeyView !== 'location')) { stylesA = styleResolution(resA, theme, featureMap); labelsA = labelFor(resA, names) }
+    if (s.mode === 'known' || s.mode === 'recon' || s.mode === 'transmission' || (s.mode === 'journey' && s.journeyView !== 'location')) { stylesA = styleResolution(resA, theme, featureMap, cat); labelsA = labelsForStyles(stylesA, labelFor(resA, names)) }
     if (s.mode === 'recon' || s.mode === 'transmission') stylesA = fade(stylesA, s.mode === 'recon' ? 0.55 : 0.4)
     if (cmpMode && resB) {
-      if (ov) { const c = styleCompare(resA, resB, theme); stylesA = c.styles; labelsA = new Map([...c.styles.keys()].map((id) => [id, resA.features.get(id) ? labelFor(resA, names).get(id)! : labelFor(resB, names).get(id)!])) }
-      else { stylesA = styleResolution(resA, theme, featureMap); labelsA = labelFor(resA, names); stylesB = styleResolution(resB, theme, featureMap); labelsB = labelFor(resB, names) }
+      if (ov) { const c = styleCompare(resA, resB, theme, cat); stylesA = c.styles; labelsA = labelsForStyles(c.styles, labelFor(resA, names), labelFor(resB, names)) }
+      else { stylesA = styleResolution(resA, theme, featureMap, cat); labelsA = labelsForStyles(stylesA, labelFor(resA, names)); stylesB = styleResolution(resB, theme, featureMap, cat); labelsB = labelsForStyles(stylesB, labelFor(resB, names)) }
     }
     return { stylesA, stylesB, labelsA, labelsB }
-  }, [resA, resB, data, s.mode, s.layout, s.journeyView, theme, featureMap, names])
+  }, [resA, resB, data, s.mode, s.layout, s.journeyView, theme, featureMap, names, cat])
   const perspective = data?.atlas.perspectives.find((p) => p.id === s.perspectiveId)
   const tlRef = useRef<HTMLDivElement>(null)
   useEffect(() => { const el = tlRef.current; if (!el) return; const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--tl-h', el.offsetHeight + 'px')); ro.observe(el); return () => ro.disconnect() })
@@ -221,7 +227,7 @@ export default function App() {
   } : null
   const onJourneySeg = (id: string) => { setTxSel(null); patch({ journeySeg: id, featureId: null }); setSheet('info') }
   const onJourneyStop = (id: string) => { const st = journey?.stops.find((x) => x.id === id); if (st) { setTxSel(null); patch({ featureId: st.featureId, journeySeg: null }); setSheet('info') } }
-  const mapProps = { fog, globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist, tx, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
+  const mapProps = { fog, globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.filter(isEarthReferenced), tx, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
   const modeHint = t(MODES.find((m) => m.id === s.mode)!.hint)
   const jumpYear = (() => { const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return s.year < perspective.existsFrom ? cy[0] ?? perspective.existsFrom : cy[cy.length - 1] ?? perspective.existsTo })()
   const share = async () => { try { await navigator.clipboard.writeText(location.href); setToast(t('copied')) } catch { setToast(location.href) } }
@@ -300,7 +306,7 @@ export default function App() {
           {s.mode === 'recon' && (
             <div className="recon-panel" role="region" aria-label={t('modeReconstruction')}>
               {hist.length === 0 ? <p>{t('reconNone')}</p> : hist.map((h) => (
-                <div key={h.id} className="recon-item"><strong>{h.title}</strong> <span className="badge">{h.kind.replace(/_/g, ' ')}</span><p>{h.basis}</p><p className="note warn">{h.caveat}</p></div>
+                <div key={h.id} className="recon-item" data-space={h.coordinateSpace}><strong>{h.title}</strong> <span className="badge">{h.kind.replace(/_/g, ' ')}</span>{h.diagram && <CosmologyDiagram d={h.diagram} title={h.title} />}<p>{h.basis}</p><p className="note warn">{h.caveat}</p></div>
               ))}
               <button className="linkish" onClick={() => setGallery(true)}>{t('gallery')} →</button>
             </div>

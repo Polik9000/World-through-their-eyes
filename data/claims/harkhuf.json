@@ -1,0 +1,265 @@
+[
+ {
+  "id": "harkhuf-yam-visited--2282",
+  "perspectiveId": "harkhuf",
+  "featureId": "yam",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -2282,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "harkhuf-tomb",
+    "locator": "Breasted, ARE I §333 (Harkhuf, first journey)"
+   }
+  ],
+  "description": "Harkhuf says Mernere sent him with his father Iri to Yam 'to explore a road to this country', that he did it in seven months (the whole journey there and back including his stay), and that he brought back all kinds of gifts. This is his own claim of first-hand presence on the first of his Yam journeys.",
+  "howKnown": "First-person tomb autobiography.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "distance",
+   "connectivity"
+  ],
+  "earliestPossibleYear": -2282,
+  "retrospective": true,
+  "evidenceYear": -2276,
+  "attribution": "personally_documented",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§333: sent 'to Yam, in order to explore a road to this country. I did it in only seven months, and I brought all (kinds of) gifts from it.' Footnote: the seven months cover the entire journey including his stay.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Chronology: the journeys fall under Mernere and early Pepi II (modern conventional c. 2283-2276 BCE); the inscription gives no regnal years for the first three, so years here are approximate. Yam is not located; the seven months include the stay there, so the distance is a travel-time bound only."
+  }
+ },
+ {
+  "id": "harkhuf-elephantine-visited--2280",
+  "perspectiveId": "harkhuf",
+  "featureId": "elephantine",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -2280,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "harkhuf-tomb",
+    "locator": "Breasted, ARE I §334 (Harkhuf, second journey)"
+   }
+  ],
+  "description": "On his second journey Harkhuf says he went alone 'upon the Elephantine road': Elephantine (Aswan) was the starting point of the road he used to the south.",
+  "howKnown": "First-person tomb autobiography.",
+  "coverage": "point",
+  "dimensions": [
+   "connectivity",
+   "direction"
+  ],
+  "earliestPossibleYear": -2280,
+  "retrospective": true,
+  "evidenceYear": -2276,
+  "attribution": "personally_documented",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§334: 'His majesty sent me a second time alone; I went forth upon the Elephantine road'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Chronology: the journeys fall under Mernere and early Pepi II (modern conventional c. 2283-2276 BCE); the inscription gives no regnal years for the first three, so years here are approximate. Only the starting point and the road's name are stated."
+  }
+ },
+ {
+  "id": "harkhuf-lower-nubia-chiefdoms-visited--2280",
+  "perspectiveId": "harkhuf",
+  "featureId": "lower-nubia-chiefdoms",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -2280,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "harkhuf-tomb",
+    "locator": "Breasted, ARE I §334 (Harkhuf, second journey)"
+   }
+  ],
+  "description": "Harkhuf says he travelled through Irthet, Mekher, Tereres and Irtheth, an eight-month affair, and 'descended from the dwelling of the chief of Sethu and Irthet' after exploring these lands. He names a sequence of Nubian districts without distances.",
+  "howKnown": "First-person tomb autobiography.",
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity",
+   "distance"
+  ],
+  "earliestPossibleYear": -2280,
+  "retrospective": true,
+  "evidenceYear": -2276,
+  "attribution": "personally_documented",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§334: 'I descended from Irthet, Mekher, Tereres, Irtheth, being an affair of eight months ... after I had explored these countries.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Chronology: the journeys fall under Mernere and early Pepi II (modern conventional c. 2283-2276 BCE); the inscription gives no regnal years for the first three, so years here are approximate. The Egyptian text's use of 'descended' (return) is uncertain in the first instance (Breasted note b); the district names are not located (Mekher, Tereres, Irtheth are unidentified)."
+  }
+ },
+ {
+  "id": "harkhuf-temeh-visited--2279",
+  "perspectiveId": "harkhuf",
+  "featureId": "temeh",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -2279,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "harkhuf-tomb",
+    "locator": "Breasted, ARE I §335 (Harkhuf, third journey)"
+   }
+  ],
+  "description": "On his third journey Harkhuf found the chief of Yam going to the land of Temeh 'to smite Temeh as far as the western corner of heaven', and says he went after him to Temeh and pacified him. Here the Egyptian caravan-conductor reaches west of the Nile valley (Temeh) from the Nubian side, and the land is described in cosmological terms ('corner of heaven').",
+  "howKnown": "First-person tomb autobiography.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "direction",
+   "cosmology",
+   "politics"
+  ],
+  "earliestPossibleYear": -2279,
+  "retrospective": true,
+  "evidenceYear": -2276,
+  "attribution": "personally_documented",
+  "interpretationNotes": "Presence is claimed by Harkhuf himself, but the pursuit may be rhetorical; the claim records the statement.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§335: 'I found the chief of Yam going to the land of Temeh, to smite Temeh as far as the western corner of heaven. I went forth after him to the land of Temeh, and I pacified him.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Chronology: the journeys fall under Mernere and early Pepi II (modern conventional c. 2283-2276 BCE); the inscription gives no regnal years for the first three, so years here are approximate. The text is damaged here; 'western corner of heaven' is rhetorical. Temeh is not located by the source. Breasted notes Temeh = later Tjemehu."
+  }
+ },
+ {
+  "id": "harkhuf-lower-nubia-chiefdoms-reliable--2279",
+  "perspectiveId": "harkhuf",
+  "featureId": "lower-nubia-chiefdoms",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": -2279,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "harkhuf-tomb",
+    "locator": "Breasted, ARE I §336 (Supplement to the third journey)"
+   }
+  ],
+  "description": "Harkhuf says that when the chief of Irthet, Sethu and Wawat saw the strength of the Yam troop that came down with him, he gave Harkhuf cattle and 'conducted me to the roads of the highlands of Irthet'. This shows that passage required the goodwill of the chiefs on the route and that there was an upland road distinct from the river.",
+  "howKnown": "First-person tomb autobiography.",
+  "coverage": "partial",
+  "dimensions": [
+   "politics",
+   "accessibility",
+   "connectivity"
+  ],
+  "earliestPossibleYear": -2279,
+  "retrospective": true,
+  "evidenceYear": -2276,
+  "attribution": "personally_documented",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§336: 'this [chief] brought and gave to me bulls and small cattle, and conducted me to the roads of the highlands of Irthet'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Chronology: the journeys fall under Mernere and early Pepi II (modern conventional c. 2283-2276 BCE); the inscription gives no regnal years for the first three, so years here are approximate. Part of the text is damaged ('[chief] ... —'). Sethu and Wawat are not located."
+  }
+ },
+ {
+  "id": "harkhuf-yam-visited--2277-fourth",
+  "perspectiveId": "harkhuf",
+  "featureId": "yam",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -2277,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "harkhuf-tomb",
+    "locator": "Breasted, ARE I §§350-351 (letter of Pepi II)"
+   }
+  ],
+  "description": "A letter of Pepi II (year 2, third month) acknowledges Harkhuf's report that he has 'descended in safety from Yam with the army which was with thee' bringing a dancing dwarf (Breasted's summary at §350 counts this as Harkhuf's fourth voyage). The letter is quoted in Harkhuf's tomb, so Harkhuf himself records that the king confirmed his presence in Yam and his return.",
+  "howKnown": "Royal letter quoted by the recipient on his tomb facade.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "accessibility"
+  ],
+  "earliestPossibleYear": -2277,
+  "retrospective": true,
+  "evidenceYear": -2276,
+  "attribution": "personally_documented",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt",
+   "edition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+   "passageNote": "§350 (Breasted's introduction) calls it a fourth voyage. §351: the king writes that he has noted Harkhuf's letter 'that thou hast descended in safety from Yam with the army which was with thee'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The 'fourth voyage' label is Breasted's summary (§350), not a statement in the letter; Harkhuf's own narrative of it is not in the extant parts used. Year 2 of Pepi II converted approximately."
+  }
+ }
+]

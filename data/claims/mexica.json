@@ -1,0 +1,364 @@
+[
+ {
+  "id": "mexica-tenochtitlan-legendary-1325",
+  "perspectiveId": "mexica",
+  "featureId": "tenochtitlan",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1325,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "codex-mendoza",
+    "locator": "Folio 2r (Berdan & Anawalt 1997, commentary 'The Founding of Tenochtitlan')"
+   }
+  ],
+  "description": "Folio 2r of the Codex Mendoza shows the founding of Tenochtitlan on a small island divided into quarters by two crossing waterways, in the year 1325; the commentary treats the page as a blend of historical fact (a city founded on an island in Lake Texcoco in the fourteenth century) and myth.",
+  "howKnown": "Painted c. 1541 by Nahua scribes following Mexica historical tradition",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "cosmology"
+  ],
+  "earliestPossibleYear": 1325,
+  "retrospective": true,
+  "evidenceYear": 1541,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/bub_gb_JQeAQZHev0IC/bub_gb_JQeAQZHev0IC_djvu.txt",
+   "edition": "F. F. Berdan & P. R. Anawalt, The Essential Codex Mendoza (University of California Press, Berkeley 1997): translation and commentary on the Codex Mendoza (Bodleian MS Arch. Selden A.1), via Internet Archive bub_gb_JQeAQZHev0IC (OCR text; copyrighted edition read, only short phrases quoted; folio numbers are the manuscript's). The 1541-42 manuscript itself was NOT read.",
+   "passageNote": "Berdan and Anawalt: folio 2r depicts the Mexica founding of Tenochtitlan on a small island divided in quarters by two waterways, a mix of myth and history, with an invented past in parts.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The Mendoza was made for the Spanish crown; the foundation date and legendary details (the white reeds, two springs) belong to a Mexica foundation tradition; the 1325 date is conventional."
+  },
+  "attribution": "collective_tradition",
+  "subgroup": "Mexica historians and tlacuilos (Codex Mendoza part 1)",
+  "interpretationNotes": "Colonial-era documentation of a retrospective tradition; the legendary elements are the Mexica elite's own history-making and are not independent evidence of the 14th-century site."
+ },
+ {
+  "id": "mexica-tlatelolco-reliable-1470",
+  "perspectiveId": "mexica",
+  "featureId": "tlatelolco",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1470,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "codex-mendoza",
+    "locator": "Folios 9v-10v (Axayacatl's reign) and folio 10r (Berdan & Anawalt 1997); folio 18v-19r"
+   }
+  ],
+  "description": "The Codex Mendoza's history section records the Mexica conquest of the neighbouring island city of Tlatelolco under Axayacatl (reign 1470-1481); the Mexica depicted Tlatelolco's twin temple in flames.",
+  "howKnown": "Painted c. 1541 by Nahua scribes from Mexica historical records",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": 1470,
+  "retrospective": true,
+  "evidenceYear": 1541,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/bub_gb_JQeAQZHev0IC/bub_gb_JQeAQZHev0IC_djvu.txt",
+   "edition": "F. F. Berdan & P. R. Anawalt, The Essential Codex Mendoza (University of California Press, Berkeley 1997): translation and commentary on the Codex Mendoza (Bodleian MS Arch. Selden A.1), via Internet Archive bub_gb_JQeAQZHev0IC (OCR text; copyrighted edition read, only short phrases quoted; folio numbers are the manuscript's). The 1541-42 manuscript itself was NOT read.",
+   "passageNote": "Berdan and Anawalt: folio 10r shows the defeat of Tlatelolco under Moquihuix by Emperor Axayacatl, with Tlatelolco's twin temple in flames.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The folio places the event within Axayacatl's reign; commonly dated to 1473 but the section I read gives only 1470-1481. The Mendoza presents the Tenochca view of the war."
+  },
+  "attribution": "collective_tradition",
+  "subgroup": "Mexica historians and tlacuilos (Codex Mendoza part 1)",
+  "interpretationNotes": "A victor's account of a defeated neighbour; Tlatelolco's own view survives separately (e.g. the Florentine Codex, Book 9 informants)."
+ },
+ {
+  "id": "mexica-mexica-tribute-provinces-reliable-1519",
+  "perspectiveId": "mexica",
+  "featureId": "mexica-tribute-provinces",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1519,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "codex-mendoza",
+    "locator": "Part 2, folios 17v-55r (tribute roll); Berdan & Anawalt 1997, introduction"
+   }
+  ],
+  "description": "Part 2 of the Codex Mendoza lists the regular tribute due from 371 city-states grouped into thirty-eight geographically distinct provinces, and records goods and quantities for each: the empire's economy as known to the tribute scribes and officials at Tenochtitlan.",
+  "howKnown": "Painted c. 1541, thought to follow a pre-conquest tribute document",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "extent"
+  ],
+  "earliestPossibleYear": 1428,
+  "retrospective": true,
+  "evidenceYear": 1541,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/bub_gb_JQeAQZHev0IC/bub_gb_JQeAQZHev0IC_djvu.txt",
+   "edition": "F. F. Berdan & P. R. Anawalt, The Essential Codex Mendoza (University of California Press, Berkeley 1997): translation and commentary on the Codex Mendoza (Bodleian MS Arch. Selden A.1), via Internet Archive bub_gb_JQeAQZHev0IC (OCR text; copyrighted edition read, only short phrases quoted; folio numbers are the manuscript's). The 1541-42 manuscript itself was NOT read.",
+   "passageNote": "Berdan and Anawalt: the 371 city-states bearing regular tribute were grouped into thirty-eight geographically distinct provinces, presented roughly north, west, south, east and northeast; the tribute section is a detailed account book.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The Mendoza's tribute roll is thought to copy a pre-conquest source, but the manuscript was made under the Spanish; the date 1519 is a conventional 'last years before the conquest' and tributary towns changed over time."
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "court tribute scribes and imperial tribute officials (source of Codex Mendoza part 2)",
+  "interpretationNotes": "This is administrative knowledge of the court and tribute officials. It does not show that ordinary Mexica or provincial subjects knew the provinces' extent."
+ },
+ {
+  "id": "mexica-tochtepec-reliable-1519",
+  "perspectiveId": "mexica",
+  "featureId": "tochtepec",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1519,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "codex-mendoza",
+    "locator": "Folios 45v-46r (Berdan & Anawalt 1997, 'The Province of Tochtepec')"
+   }
+  ],
+  "description": "Tochtepec appears in the Codex Mendoza tribute roll as the head of a southern tribute province; its tribute page lists twenty-two towns, the commentary notes a large Mexica garrison there and its role as a trade gateway.",
+  "howKnown": "Painted c. 1541, from a tribute roll",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1428,
+  "retrospective": true,
+  "evidenceYear": 1541,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/bub_gb_JQeAQZHev0IC/bub_gb_JQeAQZHev0IC_djvu.txt",
+   "edition": "F. F. Berdan & P. R. Anawalt, The Essential Codex Mendoza (University of California Press, Berkeley 1997): translation and commentary on the Codex Mendoza (Bodleian MS Arch. Selden A.1), via Internet Archive bub_gb_JQeAQZHev0IC (OCR text; copyrighted edition read, only short phrases quoted; folio numbers are the manuscript's). The 1541-42 manuscript itself was NOT read.",
+   "passageNote": "Berdan and Anawalt: Tochtepec was the southernmost province claimed as a conquest; twenty-two towns on its tribute page; a large Mexica garrison, and it was situated at a convenient transportation point.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The garrison remark is the editors' citation of Spanish sources (Cortés), not the Mendoza's picture; the manuscript itself was not read."
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "court tribute scribes and tribute officials"
+ },
+ {
+  "id": "mexica-xoconochco-reliable-1519",
+  "perspectiveId": "mexica",
+  "featureId": "xoconochco",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1519,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "codex-mendoza",
+    "locator": "Folios 46v-47r (and 17v-18r) (Berdan & Anawalt 1997, 'The Province of Xoconochco')"
+   }
+  ],
+  "description": "Xoconochco (Soconusco, on the Pacific coast) is listed as a distant tribute province paying, every six months, cacao (200 loads), jaguar skins, amber, quetzal and other feathers and jade beads; it also appears among the imperial outposts with 'governors', and the commentary dates its conquest to late in Ahuitzotl's reign (1486-1502).",
+  "howKnown": "Painted c. 1541, from a tribute roll",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "environment"
+  ],
+  "earliestPossibleYear": 1486,
+  "retrospective": true,
+  "evidenceYear": 1541,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/bub_gb_JQeAQZHev0IC/bub_gb_JQeAQZHev0IC_djvu.txt",
+   "edition": "F. F. Berdan & P. R. Anawalt, The Essential Codex Mendoza (University of California Press, Berkeley 1997): translation and commentary on the Codex Mendoza (Bodleian MS Arch. Selden A.1), via Internet Archive bub_gb_JQeAQZHev0IC (OCR text; copyrighted edition read, only short phrases quoted; folio numbers are the manuscript's). The 1541-42 manuscript itself was NOT read.",
+   "passageNote": "Berdan and Anawalt: the tribute list for Xoconochco includes 200 loads of cacao; the province was conquered toward the end of Ahuitzotl's reign.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The conquest history cites Sahagun's merchant informants and other chronicles, not the Mendoza folio."
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "court tribute scribes and tribute officials"
+ },
+ {
+  "id": "mexica-mexica-imperial-outposts-reliable-1519",
+  "perspectiveId": "mexica",
+  "featureId": "mexica-imperial-outposts",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1519,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "codex-mendoza",
+    "locator": "Folios 17v-18r (Berdan & Anawalt 1997, 'Imperial Outposts')"
+   }
+  ],
+  "description": "Folios 17v-18r of the Codex Mendoza show eleven lakeside communities and eleven additional towns in exaggerated size, of which seven have 'governors'; the commentary reads these as frontier garrison towns on the empire's far edges (e.g. Xoconochco, Oztoma, Huaxacac).",
+  "howKnown": "Painted c. 1541; interpretation by modern editors",
+  "coverage": "partial",
+  "dimensions": [
+   "politics",
+   "extent"
+  ],
+  "earliestPossibleYear": 1486,
+  "retrospective": true,
+  "evidenceYear": 1541,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/bub_gb_JQeAQZHev0IC/bub_gb_JQeAQZHev0IC_djvu.txt",
+   "edition": "F. F. Berdan & P. R. Anawalt, The Essential Codex Mendoza (University of California Press, Berkeley 1997): translation and commentary on the Codex Mendoza (Bodleian MS Arch. Selden A.1), via Internet Archive bub_gb_JQeAQZHev0IC (OCR text; copyrighted edition read, only short phrases quoted; folio numbers are the manuscript's). The 1541-42 manuscript itself was NOT read.",
+   "passageNote": "Berdan and Anawalt: eleven further towns, seven with one or two assigned 'governors'; Barlow labels them frontier garrison towns; other sources confirm garrisons at Oztoma, Xoconochco, Atlan and Huaxacac.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The meaning of these two folios is debated; the 'garrison towns' reading is Barlow's and Berdan's, not stated by the manuscript."
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "court scribes (Codex Mendoza folios 17v-18r)"
+ },
+ {
+  "id": "mexica-michoacan-tarascan-state-reliable-1519",
+  "perspectiveId": "mexica",
+  "featureId": "michoacan-tarascan-state",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1519,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "florentine-codex",
+    "locator": "Book 10, ch. 29, section on 'The Michoaque' (Dibble & Anderson)"
+   }
+  ],
+  "description": "Nahua informants told Sahagun that the Michoaque (Tarascans) had a ruler whom all surrounding cities obeyed and paid tribute to, and who was the equal of the ruler of Mexico; they also described Michoacan dress and customs with criticism.",
+  "howKnown": "Nahua informants of Sahagun, 1560s, about the early 16th century",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1428,
+  "retrospective": true,
+  "evidenceYear": 1560,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%2010_djvu.txt",
+   "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex, Book 10 -- The People (Santa Fe 1961), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
+   "passageNote": "Book 10 ch. 29, Michoaque: they obeyed their ruler, surrounding rulers paid him tribute; he was the equal of the ruler of Mexico; the god Taras, hence the Tarascos.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The text's own claim that the Tarascan ruler 'was the equal' is the informants' view; Mexica relations with Michoacan (the Tarascan state was not conquered) are inferred from this and other sources."
+  },
+  "attribution": "collective_tradition",
+  "subgroup": "Nahua elders of Tlatelolco and Tenochtitlan (Sahagun's informants)",
+  "interpretationNotes": "Colonial-era memory of a rival state; the Mexica elite's assessment, not a Tarascan self-description."
+ },
+ {
+  "id": "mexica-olmeca-uixtotin-gulf-coast-indirect-report-1519",
+  "perspectiveId": "mexica",
+  "featureId": "olmeca-uixtotin-gulf-coast",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1519,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "florentine-codex",
+    "locator": "Book 10, ch. 29, section 'Olmeca, Uixtotin, Mixteca' (Dibble & Anderson)"
+   }
+  ],
+  "description": "Nahua informants described a rich land of the Olmeca, Uixtotin and Mixteca peoples, a 'land of riches' with cacao, flowers and precious feathers, and said that, according to tradition, these were a remnant of the Toltec who also had the name Tenime for their 'barbarous' tongue.",
+  "howKnown": "Nahua informants, as recorded by Sahagun, 1560s",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "environment",
+   "culture"
+  ],
+  "earliestPossibleYear": 1428,
+  "retrospective": true,
+  "evidenceYear": 1560,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%2010_djvu.txt",
+   "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex, Book 10 -- The People (Santa Fe 1961), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
+   "passageNote": "Book 10 ch. 29: all were people from the 'coast'; they were also named Tenime because they spoke a barbarous tongue; by tradition they were Toltec remnants; rich land with cacao, rubber, flowers and fine feathers.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The people called 'Olmeca' here are a historic Nahua term for Gulf coast peoples and not the archaeological Olmec of 1200-400 BCE. OCR is poor; the reading is from the English column."
+  },
+  "attribution": "collective_tradition",
+  "subgroup": "Nahua elders (Sahagun's informants)"
+ }
+]

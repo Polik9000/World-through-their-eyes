@@ -1,0 +1,765 @@
+[
+ {
+  "id": "xuanzang-xian-visited-629",
+  "perspectiveId": "xuanzang",
+  "featureId": "xian",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 629,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Beal vol. 1, Introduction, 'Hiuen Tsiang', pp. xviii-xix"
+   }
+  ],
+  "description": "Beal's Introduction (after the Life) says that, stirred by the memory of Faxian, Xuanzang resolved at Chang'an, at the age of twenty-six, to go west and set out from the city in 629; the Si-yu-ki itself does not describe the start.",
+  "howKnown": "Beal's summary of the Life",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Introduction, p. xviii: 'He accordingly set out from Chang'an in company with a priest of Tsing-chau'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own. Beal also gives his birth as 603 here, though other passages imply 599; the age is not used.",
+   "corrections": [
+    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+   ]
+  },
+  "interpretationNotes": "Source is Beal's Introduction, a secondary account of the Life, not the Si-yu-ki. Reused feature 'xian' (modern Xi'an point); the Tang city of Chang'an lay on the site."
+ },
+ {
+  "id": "xuanzang-gaochang-visited-629",
+  "perspectiveId": "xuanzang",
+  "featureId": "gaochang",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 629,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Beal vol. 1, Introduction p. xix; Book I p. 17 (note 48 and transition passage)"
+   }
+  ],
+  "description": "Per Beal's Introduction the pilgrim was summoned by the prince of Kao-chang (Turfan), who tried in vain to keep him, before being sent on to Agni; the Si-yu-ki itself only says 'leaving the old country of Kau-chang' there begins Agni.",
+  "howKnown": "Beal's summary of the Life; the Si-yu-ki transition sentence",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "location"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Introduction, p. xix: 'From this place he was summoned by the prince of Kao-chang (Turfan)'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own.",
+   "corrections": [
+    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+   ]
+  },
+  "interpretationNotes": "Source for presence is Beal's Introduction. No country description of Kao-chang in this text; the text starts Book I's Agni section after it."
+ },
+ {
+  "id": "xuanzang-agni-karashahr-visited-629",
+  "perspectiveId": "xuanzang",
+  "featureId": "agni-karashahr",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 629,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book I, 'O-ki-ni (Agni), Beal vol. 1 pp. 17-18; Introduction p. xix"
+   }
+  ],
+  "description": "The Si-yu-ki describes Agni as about 500 li east-west and 400 li north-south, with a chief town of 6-7 li in circuit ringed by hills, irrigated fields of millet, wheat, grapes and pears, a native king, about ten sangharamas and some two thousand Hinayana (Sarvastivada) monks, and a script close to that of India; the Introduction says he was sent on to 'O-ki-ni (Karashar).",
+  "howKnown": "Country description in the Si-yu-ki; presence from Beal's Introduction",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "extent",
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book I p. 18: the chief town 'is in circuit 6 or 7 li... girt with hills'; 'This country has no annals'; Introduction: remitted to 'O-ki-ni.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own.",
+   "corrections": [
+    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+   ]
+  }
+ },
+ {
+  "id": "xuanzang-kucha-visited-630",
+  "perspectiveId": "xuanzang",
+  "featureId": "kucha",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 630,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book I, K'iu-chi (Kucha), Beal vol. 1 pp. 19-23; Introduction p. xix"
+   }
+  ],
+  "description": "The Si-yu-ki describes Kucha as about a thousand li east-west and 600 li north-south, with a capital of 17-18 li in circuit, producing rice, grain, grapes and pomegranates; Beal's Introduction has the pilgrim advance from Agni to Kuche and on through its territory toward Baluka (Bai).",
+  "howKnown": "Country description; presence from Beal's Introduction",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "extent",
+   "culture"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book I p. 19: 'The capital of the realm is from 17 to 18 li in circuit'; Introduction: 'from which he advanced to Kuche'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own.",
+   "corrections": [
+    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+   ]
+  }
+ },
+ {
+  "id": "xuanzang-hwo-kunduz-visited-630",
+  "perspectiveId": "xuanzang",
+  "featureId": "hwo-kunduz",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 630,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Beal vol. 1, Book I, note 126 (pp. 38-39)"
+   }
+  ],
+  "description": "Beal's note 126 says that, of the countries between the Oxus and the Hindu Kush, Xuanzang is shown by the text's route and the Life only to have gone to Hwo (Kunduz), where he met the eldest son of the Turkish khan and obtained letters of recommendation before going on to Balkh.",
+  "howKnown": "Beal's editorial note citing Hwui-lih",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book I note 126: 'he proceeded across the Oxus to the country called Hwo. This almost certainly is represented by Kunduz'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own. The note is partly garbled in the OCR; the sentence on the Turkish prince is read from it with that caveat.",
+   "corrections": [
+    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+   ]
+  },
+  "interpretationNotes": "Source is Beal's note 126. The OCR of this note is partly corrupted; confidence is probable, not secure."
+ },
+ {
+  "id": "xuanzang-bactra-visited-630",
+  "perspectiveId": "xuanzang",
+  "featureId": "bactra",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 630,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book I, Po-ho (Balkh), Beal vol. 1 pp. 43-44; note 126 (p. 39)"
+   }
+  ],
+  "description": "The Si-yu-ki describes Po-ho (Balkh) as about 800 li east-west and 400 li north-south, bordered on the north by the Oxus, a thinly peopled but strongly fortified capital of 20 li called 'little Rajagriha', with about 100 convents and 3000 Hinayana monks and the Navasangharama outside the south-west; Beal's note 126 says the pilgrim went there with priests from Balkh and stayed some days examining relics.",
+  "howKnown": "Country description; presence from Beal's note 126",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "extent",
+   "culture"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book I p. 44: 'There are about 100 convents and 3000 monks'; note 126: 'proceeded, in company with some priests from Balkh, to that city (Po-ho)'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own.",
+   "corrections": [
+    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+   ]
+  }
+ },
+ {
+  "id": "xuanzang-bamiyan-visited-630",
+  "perspectiveId": "xuanzang",
+  "featureId": "bamiyan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 630,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book I, Fan-yen-na (Bamiyan), Beal vol. 1 pp. 49-53; note 126"
+   }
+  ],
+  "description": "The Si-yu-ki describes Bamiyan as a kingdom about 2000 li east-west in the middle of the Snowy Mountains, with a standing stone Buddha 140 or 150 feet high whose golden hues sparkle on every side, a standing figure of metallic stone of 100 feet, and a reclining Buddha said to be about 1000 feet long; Beal's note 126 makes it the next stop after Balkh.",
+  "howKnown": "Country description; presence from Beal's note 126",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "extent",
+   "culture"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book I p. 51: 'Its golden hues sparkle on every side, and its precious ornaments dazzle the eyes'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own. The measurements are the text's own figures in feet, as translated.",
+   "corrections": [
+    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+   ]
+  }
+ },
+ {
+  "id": "xuanzang-kashmir-srinagar-reliable-631",
+  "perspectiveId": "xuanzang",
+  "featureId": "kashmir-srinagar",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 631,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book III, Kia-shi-mi-lo (Kashmir), Beal vol. 1 pp. 148-149"
+   }
+  ],
+  "description": "The Si-yu-ki describes Kashmir as a kingdom about 7000 li in circuit enclosed on all sides by high mountains with narrow passes, a capital 12-13 li long on the bank of a great river, cold and snowy, with about 100 sangharamas and 5000 priests and four stupas built by Asoka.",
+  "howKnown": "Country description in the Si-yu-ki",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "extent",
+   "environment",
+   "culture"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book III p. 148: 'it is on all sides enclosed by mountains. These mountains are very high.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "No statement of presence in the passage; Beal's note adds that its description of the people accords with modern travellers. The year is an editorial interpolation inside 629-645: the Si-yu-ki gives no dates and Beal's Introduction gives only the start in 629."
+  },
+  "interpretationNotes": "Described as an accurate country description; presence is not stated in the passage read. The feature point is the Srinagar area, standing for the whole valley."
+ },
+ {
+  "id": "xuanzang-mathura-reliable-633",
+  "perspectiveId": "xuanzang",
+  "featureId": "mathura",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 633,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book IV, Mo-t'u-lo (Mathura), Beal vol. 1 pp. 180-181"
+   }
+  ],
+  "description": "The Si-yu-ki describes Mathura as a kingdom about 5000 li in circuit with a capital of 20 li, rich in mango groves, fine cotton fabric and yellow gold, hot but with gentle manners, with about twenty sangharamas and 2000 priests of both vehicles, five deva temples, three Asoka stupas and stupas to Sariputra, Ananda, Rahula and others honoured on fast-days.",
+  "howKnown": "Country description",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "extent",
+   "culture",
+   "environment"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book IV pp. 180-181: 'There are about twenty saiiglidrdmas with 2000 priests'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "No presence statement in the passage; date interpolated. The year is an editorial interpolation inside 629-645: the Si-yu-ki gives no dates and Beal's Introduction gives only the start in 629."
+  }
+ },
+ {
+  "id": "xuanzang-kanyakubja-reliable-634",
+  "perspectiveId": "xuanzang",
+  "featureId": "kanyakubja",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 634,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book V, Kie-jo-kio-she-kwo (Kanyakubja), Beal vol. 1 pp. 206-207"
+   }
+  ],
+  "description": "The Si-yu-ki describes Kanyakubja with some hundred sangharamas and 10,000 priests of both vehicles, two hundred deva temples, a people of honest, noble and learned character, and an old capital Kusumapura under king Brahmadatta; its later king Siladitya (Harsha) is the subject of a long following account.",
+  "howKnown": "Country description",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book V p. 207: 'There are some hundred saiiijhdrdmas with 10,000 priests'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "No presence statement in these pages; the OCR is poor in places. The year is an editorial interpolation inside 629-645: the Si-yu-ki gives no dates and Beal's Introduction gives only the start in 629."
+  },
+  "interpretationNotes": "Poor OCR in the central lines of the description; only the monastic counts and the old-capital sentence are relied on."
+ },
+ {
+  "id": "xuanzang-sravasti-reliable-635",
+  "perspectiveId": "xuanzang",
+  "featureId": "sravasti",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 635,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book VI, Sravasti, Beal vol. 2 pp. 1-2"
+   }
+  ],
+  "description": "The Si-yu-ki describes the kingdom of Sravasti as about 6000 li in circuit with the chief town 'desert and ruined', the royal precincts' walls about 20 li round, few inhabitants, abundant cereals, a gentle climate, and several hundred mostly ruined sangharamas; Beal's note links the city to the ruins of Sahet-Mahet.",
+  "howKnown": "Country description",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "extent",
+   "environment",
+   "politics"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre02hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book VI p. 1: 'The chief town is desert and ruined.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The identification with Sahet-Mahet is Beal's (after Cunningham). The year is an editorial interpolation inside 629-645: the Si-yu-ki gives no dates and Beal's Introduction gives only the start in 629."
+  }
+ },
+ {
+  "id": "xuanzang-kapilavastu-reliable-636",
+  "perspectiveId": "xuanzang",
+  "featureId": "kapilavastu",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 636,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book VI, Kie-pi-lo-fa-sse-ti (Kapilavastu), Beal vol. 2 pp. 13-14"
+   }
+  ],
+  "description": "The Si-yu-ki describes Kapilavastu as a country about 4000 li in circuit with some ten desert cities 'wholly desolate and ruined', an overthrown capital whose brick royal precincts measure 14-15 li, few villages, no supreme ruler (each town appoints its own) and fertile soil.",
+  "howKnown": "Country description",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "environment"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre02hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book VI pp. 13-14: 'wholly desolate and ruined'; 'There is no supreme ruler'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Disputed site; no presence statement in the passage. The year is an editorial interpolation inside 629-645: the Si-yu-ki gives no dates and Beal's Introduction gives only the start in 629."
+  },
+  "interpretationNotes": "Disputed identification of the site (Tilaurakot or Piprahwa); this claim concerns what the Si-yu-ki says of the country in the 630s."
+ },
+ {
+  "id": "xuanzang-palibothra-reliable-637",
+  "perspectiveId": "xuanzang",
+  "featureId": "palibothra",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 637,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book VIII, Pataliputra, Beal vol. 2 pp. 83-86"
+   }
+  ],
+  "description": "The Si-yu-ki gives the history of Kusumapura/Pataliputra and says that, in the pilgrim's time, 'there only remain the old foundation walls', and that the monasteries, deva temples and stupas lying in ruins 'may be counted by hundreds', with only two or three still entire.",
+  "howKnown": "Country description",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "environment"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre02hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book VIII p. 86: 'now there only remain the old foundation walls (of the city)'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The founding story is legend and is not used. The year is an editorial interpolation inside 629-645: the Si-yu-ki gives no dates and Beal's Introduction gives only the start in 629."
+  }
+ },
+ {
+  "id": "xuanzang-nalanda-visited-637",
+  "perspectiveId": "xuanzang",
+  "featureId": "nalanda",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 637,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book IX, Nalanda, Beal vol. 2 pp. 167-169; Book X, Kamarupa section p. 197"
+   }
+  ],
+  "description": "The Si-yu-ki describes the Nalanda sangharama, 30 li north of Rajagriha, built by a succession of kings and drawing priests from all India, and Book X shows the Chinese Sramana (so glossed by Beal) at Nalanda, where Silabhadra urges him to accept the Kamarupa king Kumara's invitation to visit.",
+  "howKnown": "Descriptive text; presence from the Book X passage",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre02hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book X p. 196-197: Kumara-raja heard that 'a Sramana from China had come to Magadha to the Nalanda sangharama'; Silabhadra says to him 'You formerly conceived a great heart'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The passage says the Sramana from China had come to Nalanda; the identification of that Sramana with Hiuen Tsiang is Beal's gloss in parentheses. The year is an editorial interpolation inside 629-645: the Si-yu-ki gives no dates and Beal's Introduction gives only the start in 629."
+  }
+ },
+ {
+  "id": "xuanzang-kamarupa-visited-642",
+  "perspectiveId": "xuanzang",
+  "featureId": "kamarupa",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 642,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book X, Kia-mo-lu-po (Kamarupa), Beal vol. 2 pp. 195-198"
+   }
+  ],
+  "description": "Urged by Silabhadra, the pilgrim 'hastened in company with the messengers to present himself to the king' Kumara-raja, who received him; the same section describes Kamarupa as about 10,000 li in circuit with a 30-li capital, low rich land with jack-fruit and coconut, small dark-yellow people, a language differing a little from Mid-India, worship of devas and no Buddhist faith or sanghdrdma.",
+  "howKnown": "Country description; presence from the Kumara passage",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre02hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book X p. 197: 'he hastened in company with the messengers to present himself to the king'; p. 196: 'have no faith in Buddha'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The 'he' is glossed by Beal as Hiuen Tsiang; the year is interpolated. The year is an editorial interpolation inside 629-645: the Si-yu-ki gives no dates and Beal's Introduction gives only the start in 629."
+  }
+ },
+ {
+  "id": "xuanzang-po-la-sse-persia-indirect-report-640",
+  "perspectiveId": "xuanzang",
+  "featureId": "po-la-sse-persia",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 640,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book XI, Po-la-sse (Persia), Beal vol. 2 pp. 277-278 and note 92"
+   }
+  ],
+  "description": "The Si-yu-ki describes Po-la-sse (Persia) as a kingdom several myriad li in circuit with a chief town Surasthana of about 40 li, broad valleys, a warm climate, irrigated fields and rich products of gold, silver, copper, crystal and pearls; Beal's note says the pilgrim did not visit it personally and writes from report.",
+  "howKnown": "What he was told, per Beal's note",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "extent",
+   "environment"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre02hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book XI note 92: 'Hiuen Tsiang did not visit it personally; he writes from report'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The note itself is Beal's, citing the Chinese editor's remark that the country is not in India; the description is the Si-yu-ki's."
+  },
+  "interpretationNotes": "The Si-yu-ki mixes places passed through with places described from report; this is one of the latter, marked by Beal's note, not by the main text."
+ },
+ {
+  "id": "xuanzang-seilan-indirect-report-640",
+  "perspectiveId": "xuanzang",
+  "featureId": "seilan",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 640,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "xuanzang-xiyuji",
+    "locator": "Book XI, Seng-kia-lo (Simhala), Beal vol. 2 pp. 234-236, note 1"
+   }
+  ],
+  "description": "The Si-yu-ki describes Simhala as the island once called Ratnadvipa for its gems, occupied by evil spirits, with a founding legend of a lion king; Beal's note 1 says Simhala 'was not visited by Hiuen Tsiang' and that Fa-hian, by contrast, resided in the island two years.",
+  "howKnown": "What he was told, per Beal's note",
+  "coverage": "full",
+  "dimensions": [
+   "existence",
+   "extent",
+   "culture"
+  ],
+  "earliestPossibleYear": 629,
+  "retrospective": true,
+  "evidenceYear": 646,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/details/siyukibuddhistre02hsuoft",
+   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+   "passageNote": "Book XI p. 235 note 1: 'Simhala or Ceylon was not visited by Hiuen Tsiang, for reasons given in the last book'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The text's circuit figure is exaggerated, as Beal's note says; the description is from report."
+  },
+  "interpretationNotes": "Reused feature 'seilan' (island centre point). Contrast with Faxian's visit recorded in his own claim on the same feature."
+ }
+]

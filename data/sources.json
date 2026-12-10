@@ -31,8 +31,21 @@
   "kind": "primary_text",
   "dateFrom": -431,
   "dateTo": -400,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml"
+   ],
+   "identifiers": {
+    "cts": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng4"
+   }
+  },
+  "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml"
  },
  {
   "id": "arrian",
@@ -52,9 +65,22 @@
   "kind": "primary_text",
   "dateFrom": -10,
   "dateTo": 23,
-  "verification": "unreviewed",
+  "verification": "source_located",
   "suggestedEdition": "Loeb Classical Library (H. L. Jones tr.)",
-  "note": "Quotes and criticises lost authors (Pytheas, Eratosthenes, Megasthenes, Onesicritus). Fragments reach us only through him."
+  "note": "Quotes and criticises lost authors (Pytheas, Eratosthenes, Megasthenes, Onesicritus). Fragments reach us only through him.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml"
+   ],
+   "identifiers": {
+    "cts": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4"
+   }
+  },
+  "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml"
  },
  {
   "id": "megasthenes",
@@ -74,8 +100,21 @@
   "kind": "primary_text",
   "dateFrom": -52,
   "dateTo": -50,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml"
+   ],
+   "identifiers": {
+    "cts": "urn:cts:latinLit:phi0448.phi001.perseus-eng2"
+   }
+  },
+  "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml"
  },
  {
   "id": "res-gestae",
@@ -84,8 +123,18 @@
   "kind": "primary_text",
   "dateFrom": 14,
   "dateTo": 14,
-  "verification": "unreviewed",
-  "suggestedEdition": "P. A. Brunt & J. M. Moore (1967), Oxford"
+  "verification": "source_located",
+  "suggestedEdition": "P. A. Brunt & J. M. Moore (1967), Oxford",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public-domain Loeb text (Shipley 1924) transcribed on LacusCurtius",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html"
+   ]
+  },
+  "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html"
  },
  {
   "id": "pliny-nh",
@@ -118,8 +167,18 @@
   "kind": "primary_text",
   "dateFrom": 62,
   "dateTo": 65,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library (T. H. Corcoran tr.)"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library (T. H. Corcoran tr.)",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public-domain translation (Clarke 1910), Internet Archive scan with OCR text",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/seneca-natural-questions-clarke-1910"
+   ]
+  },
+  "url": "https://archive.org/details/seneca-natural-questions-clarke-1910"
  },
  {
   "id": "tacitus-agricola",
@@ -128,8 +187,21 @@
   "kind": "primary_text",
   "dateFrom": 98,
   "dateTo": 98,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library / Oxford (R. M. Ogilvie & I. Richmond)"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library / Oxford (R. M. Ogilvie & I. Richmond)",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi001/phi1351.phi001.perseus-eng4.xml"
+   ],
+   "identifiers": {
+    "cts": "urn:cts:latinLit:phi1351.phi001.perseus-eng4"
+   }
+  },
+  "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi001/phi1351.phi001.perseus-eng4.xml"
  },
  {
   "id": "tacitus-germania",
@@ -138,8 +210,21 @@
   "kind": "primary_text",
   "dateFrom": 98,
   "dateTo": 98,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library / Oxford (J. B. Rives, 1999)"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library / Oxford (J. B. Rives, 1999)",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "CC BY-SA (Perseus Digital Library TEI)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi002/phi1351.phi002.perseus-eng2.xml"
+   ],
+   "identifiers": {
+    "cts": "urn:cts:latinLit:phi1351.phi002.perseus-eng2"
+   }
+  },
+  "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi002/phi1351.phi002.perseus-eng2.xml"
  },
  {
   "id": "virgil-georgics",
@@ -183,8 +268,18 @@
   "kind": "primary_text",
   "dateFrom": 200,
   "dateTo": 230,
-  "verification": "unreviewed",
-  "suggestedEdition": "Loeb Classical Library"
+  "verification": "source_located",
+  "suggestedEdition": "Loeb Classical Library",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public-domain Loeb text (Cary 1925) transcribed on LacusCurtius",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html"
+   ]
+  },
+  "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html"
  },
  {
   "id": "ptolemy-geo",
@@ -203,8 +298,21 @@
   "kind": "primary_text",
   "dateFrom": -100,
   "dateTo": -91,
-  "verification": "unreviewed",
-  "suggestedEdition": "B. Watson (tr.), Columbia UP; Nienhauser (ed.) The Grand Scribe's Records"
+  "verification": "source_located",
+  "suggestedEdition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911); B. Watson, Records of the Grand Historian (1961)",
+  "note": " Chapter 123 read in Hirth's 1917 translation; his paragraph numbers (§1–§…) are used as locators. Hirth judges paragraphs 1–79 to rest chiefly on Zhang Qian's own report; later paragraphs were written after Sima Tan's death (110 BCE).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1917 translation; JSTOR Early Journal Content)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/jstor-592911"
+   ],
+   "identifiers": {
+    "internet_archive": "jstor-592911"
+   }
+  }
  },
  {
   "id": "hanshu",
@@ -223,9 +331,21 @@
   "kind": "primary_text",
   "dateFrom": 430,
   "dateTo": 445,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. E. Hill, Through the Jade Gate to Rome (2009) for ch. 88 (Western Regions)",
-  "note": "Compiled c. 430s CE from Han-era sources (e.g. Ban Yong's report); the Daqin account is therefore a later compilation of earlier information."
+  "verification": "source_located",
+  "suggestedEdition": "F. Hirth, China and the Roman Orient (Leipzig/Munich/Shanghai/Hong Kong, 1885), pp. 38–42 (translations D and E of Hou Hanshu ch. 88)",
+  "note": "Compiled c. 430s CE from Han-era sources (e.g. Ban Yong's report); the Daqin account is therefore a later compilation of earlier information. Chapter 88 (Western Regions) read in Hirth's 1885 translation (sections D and E, bracketed numbers).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1885)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/chinaandromanor00hirtgoog"
+   ],
+   "identifiers": {
+    "internet_archive": "chinaandromanor00hirtgoog"
+   }
+  }
  },
  {
   "id": "ibn-khurradadhbih",
@@ -820,8 +940,21 @@
   "kind": "primary_text",
   "dateFrom": 1520,
   "dateTo": 1520,
-  "verification": "unreviewed",
-  "suggestedEdition": "A. Pagden (tr.), Letters from Mexico (Yale 1986)"
+  "verification": "source_located",
+  "suggestedEdition": "Letters of Cortes: the five letters of relation to the Emperor Charles V, tr. and ed. F. A. MacNutt, 2 vols (New York/London: Putnam, 1908), vol. 1, via Internet Archive lettersofcorts01cortuoft; A. Pagden (tr.), Letters from Mexico (Yale 1986)",
+  "note": "Second letter read in MacNutt's 1908 translation (vol. 1). Spanish conqueror's own report to the Emperor; describes Tenochtitlan from outside.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1908 translation)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/lettersofcorts01cortuoft"
+   ],
+   "identifiers": {
+    "internet_archive": "lettersofcorts01cortuoft"
+   }
+  }
  },
  {
   "id": "hereford",
@@ -897,6 +1030,622 @@
    ],
    "identifiers": {
     "gutenberg": "74723"
+   }
+  }
+ },
+ {
+  "id": "garcilaso-comentarios",
+  "author": "Inca Garcilaso de la Vega",
+  "title": "Comentarios reales de los Incas (Part 1, Lisbon 1609)",
+  "kind": "primary_text",
+  "dateFrom": 1609,
+  "dateTo": 1609,
+  "verification": "source_located",
+  "suggestedEdition": "C. R. Markham (tr.), First Part of the Royal Commentaries of the Yncas by the Ynca Garcilasso de la Vega, 2 vols (Hakluyt Society, London 1869 [vol. 1], 1871 [vol. 2]), via Internet Archive firstpartofroyal01vega / firstpartofroyal02vega",
+  "note": "Retrospective, Spanish-language account by a Cuzco-born mestizo (Inca mother, Spanish father) who left Peru in 1560 and wrote in Spain; he draws on childhood memories, relatives and correspondents, and on earlier Spanish writers (he copies passages of Zarate, Cieza and others word for word). It is not a pre-conquest Inca record and idealises Inca government.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/firstpartofroyal01vega",
+    "https://archive.org/details/firstpartofroyal02vega"
+   ],
+   "identifiers": {
+    "internet_archive": "firstpartofroyal01vega; firstpartofroyal02vega"
+   }
+  }
+ },
+ {
+  "id": "cieza-travels",
+  "author": "Pedro de Cieza de León",
+  "title": "Crónica del Perú, primera parte (Seville 1553; composed c. 1541-50)",
+  "kind": "primary_text",
+  "dateFrom": 1550,
+  "dateTo": 1553,
+  "verification": "source_located",
+  "suggestedEdition": "C. R. Markham (tr.), The Travels of Pedro de Cieza de León, A.D. 1532-50, contained in the first part of his Chronicle of Peru (Hakluyt Society, London 1864), Project Gutenberg #48770 via Internet Archive thetravelsofpedr48770gut",
+  "note": "Spanish soldier-chronicler who travelled the Inca road system in the 1540s and questioned Andean informants; the Inca-period material is what Cieza was told or inferred from ruins, expressed in Spanish categories. Markham's footnotes (e.g. on the four roads) are the translator's, not Cieza's.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/thetravelsofpedr48770gut",
+    "https://www.gutenberg.org/ebooks/48770"
+   ],
+   "identifiers": {
+    "internet_archive": "thetravelsofpedr48770gut",
+    "gutenberg": "48770"
+   }
+  }
+ },
+ {
+  "id": "florentine-codex",
+  "author": "Bernardino de Sahagún (with Nahua informants)",
+  "title": "Historia general de las cosas de Nueva España / Florentine Codex (Nahuatl text with Spanish; compiled c. 1555-77)",
+  "kind": "primary_text",
+  "dateFrom": 1559,
+  "dateTo": 1577,
+  "verification": "source_located",
+  "suggestedEdition": "Dibble & Anderson translation (Santa Fe 1950-82); Book 9 (1959) and Book 10 (1961) read via Internet Archive florentine-codex_202607",
+  "note": "Nahuatl-language testimony of elderly Nahua informants (Book 9: merchants of Tlatelolco, c. 1559-61) recorded and arranged under a Franciscan friar. It is colonial-era recollection of the late 15th-early 16th century, shaped by the friar's questionnaire, and the Dibble-Anderson English text is copyrighted (only short phrases are quoted here). The OCR is imperfect.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Copyrighted translation (read as an open scan on the Internet Archive; manuscript text itself is 16th-century)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/florentine-codex_202607"
+   ],
+   "identifiers": {
+    "internet_archive": "florentine-codex_202607"
+   }
+  }
+ },
+ {
+  "id": "codex-mendoza",
+  "author": "Nahua tlacuilos (painters) with Spanish glosses; commissioned in New Spain",
+  "title": "Codex Mendoza (Bodleian Library MS Arch. Selden A.1; c. 1541-42)",
+  "kind": "primary_text",
+  "dateFrom": 1541,
+  "dateTo": 1542,
+  "verification": "source_located",
+  "suggestedEdition": "F. F. Berdan & P. R. Anawalt, The Essential Codex Mendoza (University of California Press, Berkeley 1997): translation and commentary on the Codex Mendoza (Bodleian MS Arch. Selden A.1), via Internet Archive bub_gb_JQeAQZHev0IC (OCR text; copyrighted edition read, only short phrases quoted; folio numbers are the manuscript's). The 1541-42 manuscript itself was NOT read.",
+  "note": "Colonial pictorial manuscript painted by Nahua scribes and glossed in Spanish for the Spanish crown. Part 1 (conquest history) and Part 2 (tribute roll) are thought to follow pre-conquest records; Part 3 (daily life) is a post-conquest creation. Read here only through Berdan and Anawalt's translation and commentary.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Manuscript: public domain; Berdan & Anawalt 1997 edition is copyrighted (only short phrases quoted)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/bub_gb_JQeAQZHev0IC"
+   ],
+   "identifiers": {
+    "internet_archive": "bub_gb_JQeAQZHev0IC"
+   }
+  }
+ },
+ {
+  "id": "horowitz-1998",
+  "author": "W. Horowitz",
+  "title": "Mesopotamian Cosmic Geography (ch. 1, 'The Babylonian Map of the World')",
+  "kind": "secondary_academic",
+  "dateFrom": 1998,
+  "dateTo": 1998,
+  "verification": "source_located",
+  "suggestedEdition": "W. Horowitz, Mesopotamian Cosmic Geography (Mesopotamian Civilizations 8), Winona Lake, Indiana: Eisenbrauns, 1998. ISBN 0-931464-99-4",
+  "note": "Edition and commentary on BM 92687 (earlier form: Iraq 50, 1988, 147-65). Read in the Internet Archive scan; chapter 1 (map, captions, ocean marratu, nagu). Publisher, place, year, series number and ISBN verified on 2026-12-10 against the title page and the Library of Congress CIP block of the Internet Archive scan.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Internet Archive scan; copyright held by publisher/author (read for citation only)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/HorowitzmesopotamianCosmicGeographyMesopotamianCivilizations"
+   ]
+  },
+  "url": "https://archive.org/details/HorowitzmesopotamianCosmicGeographyMesopotamianCivilizations"
+ },
+ {
+  "id": "eckstein-schwarz-2018",
+  "author": "L. Eckstein and A. Schwarz",
+  "title": "The Making of Tupaia's Map: A Story of the Extent and Mastery of Polynesian Navigation, Competing Systems of Wayfinding on James Cook's Endeavour, and the Invention of an Ingenious Cartographic System",
+  "kind": "secondary_academic",
+  "dateFrom": 2018,
+  "dateTo": 2018,
+  "verification": "source_located",
+  "suggestedEdition": "Journal of Pacific History (2018), DOI 10.1080/00223344.2018.1512369; read in the University of Potsdam postprint",
+  "note": "Island-by-island identification of the chart's three drafts (T1 Forster/Pickersgill copy, T2, T3 Banks copy).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Open-access postprint (Universitaet Potsdam repository)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://publishup.uni-potsdam.de/files/42309/ppr154.pdf"
+   ]
+  },
+  "url": "https://publishup.uni-potsdam.de/files/42309/ppr154.pdf"
+ },
+ {
+  "id": "zhufan-zhi",
+  "author": "Zhao Rugua (Chau Ju-kua)",
+  "title": "Zhufan zhi (Chu-fan-chï), \"Records of the Various Barbarians\", 2 juan",
+  "kind": "primary_text",
+  "dateFrom": 1225,
+  "dateTo": 1258,
+  "verification": "source_located",
+  "suggestedEdition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+  "note": "Compiled by a Song imperial clansman holding the post of Superintendent of Maritime Trade at Quanzhou (Ts'uan-chou) from merchants' reports and earlier books, above all Zhou Qufei's Lingwai daida (1178). Read only in Hirth & Rockhill's 1911 translation; chapter numbers (Part I ch. 1-46, Part II products) and printed page numbers are the translators'. Date: the notes' 1225 date is conventional and not stated in this edition; Hirth & Rockhill argue for c. 1242-1258. Their footnotes are the editors' glosses, not the source.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/chaujukuahiswork00chao",
+    "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt"
+   ],
+   "identifiers": {
+    "internet_archive": "chaujukuahiswork00chao"
+   }
+  }
+ },
+ {
+  "id": "lingwai-daida",
+  "author": "Zhou Qufei",
+  "title": "Lingwai daida (Ling-wai-tai-ta), 'Replies on the Lands beyond the Passes'",
+  "kind": "primary_text",
+  "dateFrom": 1178,
+  "dateTo": 1178,
+  "verification": "unreviewed",
+  "suggestedEdition": "Not read directly. Known here only from passages quoted and translated in Hirth & Rockhill 1911 (Introduction pp. 22-27 and footnotes passim); see source zhufan-zhi.",
+  "note": "Zhao Rugua's chief authority (Hirth & Rockhill, Intro p. 36). Claims citing it cite it AS QUOTED by Hirth & Rockhill; the original text and its numbering were not consulted."
+ },
+ {
+  "id": "ibn-battuta-lee-1829",
+  "author": "Ibn Battuta (abridged by Ibn Juzayy; extracted by al-Bailuni)",
+  "title": "The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge, with notes (tr. S. Lee, Oriental Translation Committee, London 1829)",
+  "kind": "primary_text",
+  "dateFrom": 1355,
+  "dateTo": 1355,
+  "verification": "source_located",
+  "suggestedEdition": "S. Lee (tr.), The Travels of Ibn Batuta (London 1829); for the full text see C. Defremery and B. R. Sanguinetti (eds. and trs.), Voyages d'Ibn Batoutah, 4 vols (Paris 1853-58); H. A. R. Gibb (tr.), The Travels of Ibn Battuta (Hakluyt Society 1958-94, not public domain and not used here)",
+  "note": "Lee translates an Arabic epitome (Ibn Juzayy's, compiled from the traveller's dictation, extracted by al-Bailuni) that omits much of the Rihla; the sequence differs from the full text (e.g. Lee puts Hormuz after Dhofar in ch. X; the East African voyage lacks dates). Locators are Lee's chapter numbers (CHAPTER I-XXV) and printed page numbers. The 1355 composition date is the traditional date and is not stated in Lee's text; the Defremery-Sanguinetti French edition (Internet Archive bub_gb_VuyOecTYXpUC, tU8Up5B2kNIC) was downloaded but not read for the claims.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1829 translation)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/b28406084"
+   ],
+   "identifiers": {
+    "internet_archive": "b28406084"
+   }
+  }
+ },
+ {
+  "id": "palermo-stone",
+  "author": "Egyptian royal annals (Palermo Stone)",
+  "title": "Royal annals inscribed on the Palermo Stone (First to mid-Fifth Dynasty entries)",
+  "kind": "primary_text",
+  "dateFrom": -2450,
+  "dateTo": -2350,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Date range is a conventional estimate for the inscribing of the annals (Breasted I §78: records continue 'to the middle of the Fifth Dynasty'). Entries are year-by-year royal records, compiled retrospectively. Cited via Breasted's translation (ARE I §§76-167).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "uni-autobiography",
+  "author": "Uni (Weni), official under Teti, Pepi I and Mernere",
+  "title": "Autobiographical inscription of Uni (Weni), tomb at Abydos",
+  "kind": "primary_text",
+  "dateFrom": -2290,
+  "dateTo": -2260,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Composed late in Uni's career under Mernere; narrates earlier campaigns under Pepi I. Cited via Breasted ARE I §§306-324. Dates follow modern conventional chronology, not Breasted's (older, higher) one.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "mernere-cataract-inscriptions",
+  "author": "Egyptian court (reign of Mernere)",
+  "title": "Rock inscriptions of Mernere at the First Cataract",
+  "kind": "primary_text",
+  "dateFrom": -2279,
+  "dateTo": -2278,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Royal rock reliefs, year 5 of Mernere (modern conventional date). Cited via Breasted ARE I §§316-318.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "harkhuf-tomb",
+  "author": "Harkhuf (caravan-conductor)",
+  "title": "Tomb-facade autobiography of Harkhuf, with the letter of Pepi II (Qubbet el-Hawa, Aswan)",
+  "kind": "primary_text",
+  "dateFrom": -2280,
+  "dateTo": -2250,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Includes Harkhuf's own account of three journeys to Yam (introduction, first, second, third journeys) and the letter of Pepi II (regnal year 2) answering his report of a fourth voyage. Cited via Breasted ARE I §§332-336, 350-354. Dates are modern conventional estimates.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "pepinakht-tomb",
+  "author": "Pepinakht (Heqaib), official under Pepi II",
+  "title": "Tomb inscription of Pepinakht, Qubbet el-Hawa",
+  "kind": "primary_text",
+  "dateFrom": -2250,
+  "dateTo": -2184,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Cited via Breasted ARE I §§356-360 (§360: expedition to the country of the Asiatics). Date range = reign of Pepi II, conventional.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "khui-tomb",
+  "author": "Khui (treasurer of the god) and his official Khnemhotep",
+  "title": "Inscription in the tomb of Khui, Qubbet el-Hawa",
+  "kind": "primary_text",
+  "dateFrom": -2250,
+  "dateTo": -2184,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. I: The First to the Seventeenth Dynasties (Chicago: University of Chicago Press, 1906), translation with notes; archive.org ancientrecordsof01brea",
+  "note": "Pillar text of Khnemhotep, official of Khui's household. Cited via Breasted ARE I §361. Date range = reign of Pepi II, conventional.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof01brea/ancientrecordsof01brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "deir-el-bahri-punt-reliefs",
+  "author": "Hatshepsut and her court (Deir el-Bahri temple)",
+  "title": "Punt reliefs and inscriptions, Deir el-Bahri temple of Hatshepsut",
+  "kind": "primary_text",
+  "dateFrom": -1471,
+  "dateTo": -1458,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+  "note": "Reliefs and texts of Hatshepsut's mortuary temple recording the Punt expedition completed just before her year 9. Royal monument: ideology (the queen's inscriptions were later hacked out; see Breasted II §248 n.). Cited via Breasted ARE II §§246-295.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "thutmose-iii-annals",
+  "author": "Thutmose III and his scribes (Karnak)",
+  "title": "Annals of Thutmose III, Karnak temple",
+  "kind": "primary_text",
+  "dateFrom": -1450,
+  "dateTo": -1425,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. II: The Eighteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof02breauoft",
+  "note": "Royal annals engraved on Karnak walls, selecting from the campaign journals ('what was recorded on a roll of leather'); campaign narrative degenerates into tribute lists after Megiddo (Breasted II §408). Cited via Breasted ARE II §§391-540.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof02breauoft/ancientrecordsof02breauoft_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "ramesses-ii-kadesh-poem",
+  "author": "Ramesses II and his scribes",
+  "title": "Poem of the Battle of Kadesh (Ramesses II, year 5)",
+  "kind": "primary_text",
+  "dateFrom": -1274,
+  "dateTo": -1213,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. III: The Nineteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof03brea",
+  "note": "Literary royal poem (Sallier/Raifet papyri and temple wall copies); highly colored Egyptian propaganda. Cited via Breasted ARE III §§305-315 (translation of the poem's opening and narrative; the pictured account is §§328-349).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof03brea/ancientrecordsof03brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "merneptah-great-karnak-inscription",
+  "author": "Merneptah and his scribes",
+  "title": "Great Karnak Inscription of Merneptah (Libyan war, year 5)",
+  "kind": "primary_text",
+  "dateFrom": -1208,
+  "dateTo": -1203,
+  "verification": "source_located",
+  "suggestedEdition": "J. H. Breasted, Ancient Records of Egypt, vol. III: The Nineteenth Dynasty (Chicago, 1906); archive.org ancientrecordsof03brea",
+  "note": "Cited via Breasted ARE III §§569-576, esp. the title at §574. Names of 'Northerners' are Egyptian ethnonyms; the modern identifications in Breasted's notes (Achaeans, Sardinians, Etruscans, Sicilians) are superseded and are NOT the source.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancientrecordsof03brea/ancientrecordsof03brea_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "tiglath-pileser-i-inscriptions",
+  "author": "Tiglath-pileser I (king of Assyria)",
+  "title": "Royal inscriptions of Tiglath-pileser I (Anu-Adad temple texts, Prism)",
+  "kind": "primary_text",
+  "dateFrom": -1112,
+  "dateTo": -1076,
+  "verification": "source_located",
+  "suggestedEdition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+  "note": "Royal Assyrian inscriptions (Luckenbill ARA I, here §§301-302 from the Anu-Adad temple building inscription). These are the royal record of campaigns, not independent geography.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "ashurnasirpal-ii-annals",
+  "author": "Ashurnasirpal II (king of Assyria)",
+  "title": "Annals of Ashurnasirpal II (Calah/Nimrud)",
+  "kind": "primary_text",
+  "dateFrom": -879,
+  "dateTo": -859,
+  "verification": "source_located",
+  "suggestedEdition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+  "note": "Royal annals. Cited via Luckenbill ARA I §479 (the Lebanon/Mediterranean campaign). The royal record of campaign regions, not independent geography.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "shalmaneser-iii-inscriptions",
+  "author": "Shalmaneser III (king of Assyria)",
+  "title": "Royal inscriptions of Shalmaneser III (Kurkh Monolith; Black Obelisk)",
+  "kind": "primary_text",
+  "dateFrom": -853,
+  "dateTo": -824,
+  "verification": "source_located",
+  "suggestedEdition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. I: Historical Records of Assyria from the Earliest Times to Sargon (Chicago, 1926); archive.org ancient-records-of-assyria-and-babylonia-vol-1",
+  "note": "Kurkh Monolith (campaigns to his sixth year, composed c. 853 BCE) and the Black Obelisk (reliefs and captions, composed c. 825 BCE). Cited via Luckenbill ARA I §§584-611 (§§589-591 obelisk captions; §611 Karkar). The royal record.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-1/ancient_records_assyria1_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "sargon-ii-inscriptions",
+  "author": "Sargon II (king of Assyria)",
+  "title": "Royal inscriptions of Sargon II (Annals, Eighth Campaign, Cyprus Stele)",
+  "kind": "primary_text",
+  "dateFrom": -714,
+  "dateTo": -705,
+  "verification": "source_located",
+  "suggestedEdition": "D. D. Luckenbill, Ancient Records of Assyria and Babylonia, vol. II: Historical Records of Assyria from Sargon to the End (Chicago, 1927); archive.org ancient-records-of-assyria-and-babylonia-vol-2",
+  "note": "Luckenbill ARA II §§41-44, 168-172 (Eighth Campaign letter/records), 179-186 (Cyprus Stele, c. 707 BCE). The royal record of campaign regions.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1906/1926-27 scholarly translation; scanned by Internet Archive)",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/download/ancient-records-of-assyria-and-babylonia-vol-2/ancient_records_assyria2_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "cook-journal-1768",
+  "author": "James Cook",
+  "title": "Journal of the first voyage (Endeavour, 1768-71), ed. W. J. L. Wharton, Captain Cook's Journal During His First Voyage Round the World (London: Elliot Stock, 1893)",
+  "kind": "primary_text",
+  "dateFrom": 1768,
+  "dateTo": 1771,
+  "verification": "source_located",
+  "suggestedEdition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+  "note": "Entries are located by the date of the daily entry and the bracketed section heading of the 1893 edition (the e-text has no page numbers). Wharton's footnotes (modern identifications, comments) are the editor's, not Cook's, and are named as such. Some paragraphs are marked as added from the Admiralty copy. Dates are the ship's (noon-to-noon) dates.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1893 edition); Project Gutenberg",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/8106/pg8106.txt"
+   ],
+   "identifiers": {
+    "gutenberg": "8106"
+   }
+  }
+ },
+ {
+  "id": "cook-south-pole-1777",
+  "author": "James Cook",
+  "title": "A Voyage towards the South Pole, and Round the World (London, 1777), Project Gutenberg #15777 and #15869",
+  "kind": "primary_text",
+  "dateFrom": 1772,
+  "dateTo": 1775,
+  "verification": "source_located",
+  "suggestedEdition": "James Cook, A Voyage towards the South Pole and Round the World, 2 vols (London: Strahan & Cadell, 1777), Project Gutenberg #15777 (vol. 1) and #15869 (vol. 2)",
+  "note": "The published narrative of the second voyage, written up by Cook from his journal and prepared for the press (with editorial help) before the third voyage; it is not the raw log. Located by Book and Chapter.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1777); Project Gutenberg",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/15777/pg15777.txt",
+    "https://www.gutenberg.org/cache/epub/15869/pg15869.txt"
+   ],
+   "identifiers": {
+    "gutenberg": "15777; 15869"
+   }
+  }
+ },
+ {
+  "id": "cook-pacific-1784",
+  "author": "James Cook (and James King)",
+  "title": "A Voyage to the Pacific Ocean (1784), as reprinted in The Three Voyages of Captain Cook Round the World, vol. VI (London, 1821), Project Gutenberg #62507",
+  "kind": "primary_text",
+  "dateFrom": 1776,
+  "dateTo": 1780,
+  "verification": "source_located",
+  "suggestedEdition": "The Three Voyages of Captain Cook Round the World, 7 vols (London: Longman, 1821), vol. VI, Project Gutenberg #62507",
+  "note": "Third-voyage narrative as published in 1784 (Cook's journal to late 1779 was edited for the press after his death in February 1779; later parts are by King). Only chapters in Cook's own part, written before his death, are used here. Located by chapter heading.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1821 reprint); Project Gutenberg",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/62507/pg62507.txt"
+   ],
+   "identifiers": {
+    "gutenberg": "62507"
+   }
+  }
+ },
+ {
+  "id": "humboldt-narrative",
+  "author": "Alexander von Humboldt (with Aime Bonpland)",
+  "title": "Personal Narrative of Travels to the Equinoctial Regions of the New Continent, 1799-1804, tr. Thomasina Ross (London: George Bell, 1907), vols 1 and 2",
+  "kind": "primary_text",
+  "dateFrom": 1799,
+  "dateTo": 1804,
+  "verification": "source_located",
+  "suggestedEdition": "Thomasina Ross (tr.), Personal Narrative of Travels to the Equinoctial Regions of America during the Years 1799-1804 (George Bell & Sons, 1907), vol. 1 Project Gutenberg #6322, vol. 2 #7014",
+  "note": "Written up from his diaries and published in French from 1814 (the English volume dating of individual chapters was not checked). The Gutenberg volumes do not cover his Andean travel, so the Chimborazo ascent of 1802 is not narrated in the text read here. Located by the e-text chapter label (e.g. 2.23).",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain (1907 reprint of the 19th-century translation); Project Gutenberg",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/6322/pg6322.txt",
+    "https://www.gutenberg.org/cache/epub/7014/pg7014.txt"
+   ],
+   "identifiers": {
+    "gutenberg": "6322; 7014"
+   }
+  }
+ },
+ {
+  "id": "faxian-foguoji",
+  "author": "Faxian (Fa-hien)",
+  "title": "Foguo ji (A Record of Buddhistic Kingdoms; Travels of Fa-hien)",
+  "kind": "primary_text",
+  "dateFrom": 414,
+  "dateTo": 414,
+  "verification": "source_located",
+  "suggestedEdition": "J. Legge (tr.), A Record of Buddhistic Kingdoms, being an account by the Chinese monk Fa-hien of his travels in India and Ceylon (A.D. 399-414) (Oxford: Clarendon Press, 1886), Internet Archive recordofbuddhist00fahsuoft; chapter numbers I-XL are Legge's; chapter headings and footnotes are Legge's, not Faxian's",
+  "note": "Narrative of Faxian's journey to India and Sri Lanka, written in the third person soon after his return (Legge dates the colophon to the year Keah-yin, A.D. 414, and notes an internal date error). Read in Legge's 1886 translation; Legge's chapter numbers (I-XL) are used as locators. Legge's chapter headings and footnotes are the editor's, not Faxian's. The last paragraph (concluding 'l'envoi') is by another hand according to Legge.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/recordofbuddhist00fahsuoft"
+   ],
+   "identifiers": {
+    "internet_archive": "recordofbuddhist00fahsuoft"
+   }
+  }
+ },
+ {
+  "id": "xuanzang-xiyuji",
+  "author": "Xuanzang (Hiuen Tsiang)",
+  "title": "Da Tang Xiyu ji (Great Tang Records of the Western Regions; Si-yu-ki)",
+  "kind": "primary_text",
+  "dateFrom": 646,
+  "dateTo": 646,
+  "verification": "source_located",
+  "suggestedEdition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
+  "note": "Twelve-book geographical record presented in 646 (date from Beal's note). It is written in the third person and describes many countries, some by report; it rarely states in so many words that the pilgrim visited a place. Beal's translation carries editorial notes (some citing Hwui-li's Life of Hiuen Tsiang) that say which places the pilgrim visited and which he describes from report. This package uses Beal's Introduction and notes for presence, the main text for descriptions.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Public domain",
+   "checkedOn": "2026-12-09",
+   "urls": [
+    "https://archive.org/details/siyukibuddhistre01hsuoft",
+    "https://archive.org/details/siyukibuddhistre02hsuoft"
+   ],
+   "identifiers": {
+    "internet_archive": "siyukibuddhistre01hsuoft; siyukibuddhistre02hsuoft"
    }
   }
  }

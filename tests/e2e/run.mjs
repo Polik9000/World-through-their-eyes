@@ -20,12 +20,33 @@ const check = (name, ok, extra = '') => { results.push(ok); console.log(`${ok ? 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const errors = []
 const commonsRequests = []
-const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64')
+// Offline image fixtures. A real viewer test needs an image with the map's true aspect ratio (a 1x1 pixel would be rejected by the
+// viewer's dimension check), so a small valid PNG of the right shape is generated per request. Real Commons loading is NOT exercised here:
+// it is checked separately (see docs/audits/PHASE_4_REPORT.md) because it depends on the network.
+import { deflateSync } from 'node:zlib'
+import { readFileSync } from 'node:fs'
+const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0 })
+const crc32 = (b) => { let c = 0xffffffff; for (const x of b) c = crcTable[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0 }
+const chunk = (type, data) => { const t = Buffer.from(type), len = Buffer.alloc(4), crc = Buffer.alloc(4); len.writeUInt32BE(data.length); crc.writeUInt32BE(crc32(Buffer.concat([t, data]))); return Buffer.concat([len, t, data, crc]) }
+const makePng = (w, h) => {
+  const raw = Buffer.alloc((w * 3 + 1) * h)
+  for (let y = 0; y < h; y++) { raw[y * (w * 3 + 1)] = 0; for (let x = 0; x < w; x++) { const o = y * (w * 3 + 1) + 1 + x * 3; raw[o] = 200 - (y * 60) / h; raw[o + 1] = 185 - (x * 40) / w; raw[o + 2] = 150 } }
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 2
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))])
+}
+const gmaps = JSON.parse(readFileSync('data/maps.json', 'utf8')), wmaps = JSON.parse(readFileSync('data/world_maps.json', 'utf8'))
+const dimsFor = (url) => {
+  const f = decodeURIComponent(url.split('FilePath/')[1]?.split('?')[0] ?? ''); const gm = gmaps.find((m) => m.image.file === f); const wm = gm && wmaps.find((m) => m.mapId === gm.id)
+  const { width, height } = wm ? wm.coordinateSpace : { width: 320, height: 200 }; const k = 320 / width
+  return [Math.round(width * k), Math.round(height * k)]
+}
+const pngCache = new Map()
+const fixture = (url) => { const [w, h] = dimsFor(url); const key = `${w}x${h}`; if (!pngCache.has(key)) pngCache.set(key, makePng(w, h)); return pngCache.get(key) }
 async function open(vp, hash = '#/') {
   const ctx = await browser.newContext({ viewport: vp })
   // Gallery images are hot-linked from Wikimedia Commons. Stub them so the suite is deterministic and offline-safe;
   // the test still verifies that every gallery entry requests a Special:FilePath URL.
-  await ctx.route(/commons\.wikimedia\.org|upload\.wikimedia\.org/, (route) => { commonsRequests.push(route.request().url()); return route.fulfill({ status: 200, contentType: 'image/png', body: PNG }) })
+  await ctx.route(/commons\.wikimedia\.org|upload\.wikimedia\.org/, (route) => { commonsRequests.push(route.request().url()); return route.fulfill({ status: 200, contentType: 'image/png', body: fixture(route.request().url()) }) })
   await ctx.addInitScript(() => { if (!sessionStorage.getItem('e2e-intro-test')) localStorage.setItem('wtte-intro', '1') })
   const p = await ctx.newPage()
   p.on('pageerror', (e) => errors.push(e.message))
@@ -132,13 +153,13 @@ try {
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // Through Your Eyes persona
   await d.goto(URL + '#pe=medieval-peasants,1250,0,britain'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })
-  check('persona: deep link opens with five evidence categories', (await d.locator('.persona-cat').count()) === 5)
-  check('persona: peasants have no direct evidence and say so', (await d.locator('.persona-cat.cat-direct.empty').count()) === 1)
+  check('persona: deep link opens with six evidence categories', (await d.locator('.persona-cat').count()) === 6)
+  check('persona: peasants have no documented individual knowledge and say so', (await d.locator('.persona-cat.cat-individual.empty').count()) === 1)
   { const a = await axeNow(); check('axe (persona): no serious/critical violations', a.length === 0, a.join(', ')) }
   check('persona: home place is reported', (await d.locator('[data-testid="persona-home"]').innerText()).length > 10)
   await d.goto(URL + '#pe=medieval-peasants,-3000,0,'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]')
   check('persona: unsupported combination is marked unavailable', (await d.locator('[data-testid="persona-unavailable"]').count()) === 1)
-  await d.click('[data-testid="persona-add-b"]'); check('persona: comparison renders', (await d.locator('[data-testid="persona-cmp"]').count()) === 1 && (await d.locator('[data-testid="persona-card"]').count()) === 2)
+  await d.click('[data-testid="persona-add-b"]'); check('persona: comparing an unavailable persona says it is not comparable, never an empty list', (await d.locator('[data-testid="persona-cmp-unavailable"]').count()) === 1 && (await d.locator('[data-testid="persona-cmp"]').count()) === 0 && (await d.locator('[data-testid="persona-card"]').count()) === 2)
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // Landing intro and perspective filters
   await d.evaluate(() => { localStorage.removeItem('wtte-intro'); sessionStorage.setItem('e2e-intro-test', '1') }); await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas')
@@ -217,6 +238,66 @@ try {
   await m.getByRole('button', { name: 'Overview' }).click(); await m.waitForTimeout(500)
   check('mobile: journey panel fits the viewport width', await m.evaluate(() => { const e = document.querySelector('.journey-panel'); return !!e && e.scrollWidth <= e.clientWidth + 1 }))
   await m.screenshot({ path: `${SHOTS}/mobile-journey.png` }); await m.locator('.infopanel.open .sheet-close').click(); await m.waitForTimeout(300)
+
+  // ---- Phase 4 corrective regressions (rendering is read back from the map's own feature state, not just DOM existence) ----
+  const drawn = (page) => page.evaluate(() => { const m = window.__maps.at(-1); const data = m.getSource('geo').serialize().data
+    return data.features.map((f) => ({ id: f.properties.id, st: m.getFeatureState({ source: 'geo', id: f.properties.id }), g: f.geometry })).filter((x) => x.st && x.st.on && (x.st.opacity > 0 || x.st.line)).map((x) => {
+      const xs = [], ys = []; const walk = (c) => (typeof c[0] === 'number' ? (xs.push(c[0]), ys.push(c[1])) : c.forEach(walk)); walk(x.g.coordinates)
+      return { id: x.id, dashed: !!x.st.dashed, opacity: x.st.opacity, bbox: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] } }) })
+  await d.goto(URL + '#p=greek&y=-300'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2500)
+  { const g = await drawn(d)
+    const american = g.filter((x) => x.bbox[0] > -90 && x.bbox[2] < -30 && x.bbox[3] < 15 && x.bbox[1] > -60)
+    check('Ancient Greece 300 BCE: nothing in the Americas is drawn (no French Guiana)', american.length === 0, american.map((x) => x.id).join(','))
+    const gaul = g.find((x) => x.id.startsWith('gaul')), mas = g.find((x) => x.id === 'massalia')
+    check('Gaul and Massalia: Massalia is drawn as its own point, Gaul is not coloured as visited', !!mas && (!gaul || gaul.dashed || gaul.opacity <= 0.5), JSON.stringify({ gaul, mas: !!mas }))
+    check('Gaul / Massalia: no Gaul geometry reaches an overseas department', !g.some((x) => x.id.startsWith('gaul') && x.bbox[0] < -20), '') }
+  await d.screenshot({ path: `${SHOTS}/greece-300bce.png` })
+  await d.goto(URL + '#p=greek&y=-440&m=recon'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2500)
+  { const dia = d.locator('[data-testid="cosmology-diagram"]')
+    check('Okeanos: shown as an independent diagram, not on the map', (await dia.count()) === 1 && (await dia.getAttribute('data-space').catch(() => null)) !== 'earth' && /Herodotus/.test(await dia.innerText()))
+    const hist = await d.evaluate(() => window.__maps.at(-1).getSource('hist').serialize().data.features.map((f) => JSON.stringify(f.properties || {}) + JSON.stringify(f.geometry).length))
+    check('Okeanos: no ring or diagram geometry reaches the Earth map layer', !hist.some((h) => /okeanos/i.test(h)), hist.join(',').slice(0, 120))
+    check('Okeanos: not described as what all Greeks believed', !/all (the )?greeks (believed|thought)/i.test(await dia.innerText())) }
+  await d.screenshot({ path: `${SHOTS}/okeanos-diagram.png` })
+  await d.goto(URL + '#p=latin-europe&y=1500&m=compare&b=abbasid&lay=overlay&lk=1'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2500)
+  { const g = await drawn(d)
+    check('overlay comparison: coastal knowledge is drawn as a coastal band, never the whole country', g.some((x) => x.id.endsWith('~coastal')), g.map((x) => x.id).join(',').slice(0, 200))
+    if ((await d.locator('.legend-toggle').getAttribute('aria-expanded')) !== 'true') await d.click('.legend-toggle')
+    check('overlay comparison: the coverage legend explains the narrowed drawing', (await d.locator('[data-testid="coverage-legend"]').count()) === 1) }
+  await d.screenshot({ path: `${SHOTS}/overlay-compare.png` })
+  // Cook's Pacific crossing: one connected route, split at the antimeridian, in flat and globe mode
+  await d.goto(URL + '#m=journey&p=james-cook&j=james-cook-1768-1770&jt=1769.65'); await d.reload(); await d.waitForSelector('[data-testid="journey-panel"]', { timeout: 15000 }); await d.waitForTimeout(2500)
+  const cookLeg = () => d.evaluate(() => { const f = window.__maps.at(-1).getSource('jroute').serialize().data.features.find((x) => x.properties.id === 'raiatea-poverty-bay'); return f && { type: f.geometry.type, parts: f.geometry.coordinates.map((c) => [c[0], c.at(-1)]) } })
+  { const leg = await cookLeg()
+    check("Cook: the Pacific leg is two pieces that meet exactly on the antimeridian", !!leg && leg.type === 'MultiLineString' && leg.parts.length === 2 && leg.parts[0][1][0] === -180 && leg.parts[1][0][0] === 180, JSON.stringify(leg))
+    const tr = await d.locator('.jtraveller').getAttribute('data-t'); check('Cook: the traveller marker exists mid-crossing', !!tr)
+    await d.click('[data-testid="toggle-globe"]'); await d.waitForTimeout(1500)
+    const legG = await cookLeg(); check('Cook: the same connected route is present in globe mode', JSON.stringify(legG) === JSON.stringify(leg))
+    await d.screenshot({ path: `${SHOTS}/cook-globe.png` }); await d.click('[data-testid="toggle-globe"]') }
+  await d.click('[data-seg="raiatea-poverty-bay"]'); await d.waitForTimeout(500)
+  check('Cook: the documented leg says its line is only a placeholder', (await d.locator('[data-testid="seg-connector-note"]').count()) === 1)
+  await d.screenshot({ path: `${SHOTS}/cook-pacific.png` })
+  // Humboldt after 1800 and the earliest Egyptian perspectives are inside the supported timeline
+  await d.goto(URL + '#p=humboldt&y=1803'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2500)
+  check('Humboldt 1803: knowledge is drawn and the perspective is modelled', (await drawn(d)).length > 0 && (await d.locator('.empty-state').count()) === 0)
+  for (const [p, y] of [['egypt-old-kingdom', -2480], ['harkhuf', -2290]]) {
+    await d.goto(URL + `#p=${p}&y=${y}`); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2000)
+    check(`${p} ${y}: modelled, with at least one claim shown`, (await d.locator('.empty-state').count()) === 0 && (await d.locator('.claim, [data-testid="info-panel"]').count()) >= 1)
+  }
+  // persona comparison with unavailable evidence
+  await d.goto(URL + '#pe=medieval-peasants,1250,0,&peb=medieval-peasants,100,0,'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })
+  check('persona: comparing with an unavailable persona is explained, not an empty list', (await d.locator('[data-testid="persona-cmp-unavailable"]').count()) === 1 && (await d.locator('[data-testid="persona-cmp"]').count()) === 0)
+  // historical image failure and recovery
+  const fail = (r) => r.abort()
+  await d.context().route(/Special:FilePath/, fail)
+  await d.goto(URL + '#wm=wm-idrisi&wa=idr-moon'); await d.reload(); await d.waitForSelector('[data-testid="wm-view"]', { timeout: 15000 }); await d.waitForTimeout(1500)
+  check('viewer: a failed image shows an error, hides every annotation, offers a source link and retry',
+    (await d.locator('[data-testid="wm-error"]').count()) === 1 && (await d.locator('button.wm-pin').count()) === 0 && (await d.locator('[data-testid="wm-annotation"]').count()) === 0 && (await d.locator('[data-testid="wm-source"]').getAttribute('href')).includes('commons.wikimedia.org/wiki/File:') && (await d.locator('[data-testid="wm-retry"]').count()) === 1)
+  // The aborted image request is the deliberate failure under test; the browser logs it as a console error, nothing else may.
+  errors.splice(0, errors.length, ...errors.filter((e) => !/net::ERR_FAILED/.test(e)))
+  await d.context().unroute(/Special:FilePath/, fail); await d.click('[data-testid="wm-retry"]'); await d.waitForSelector('[data-testid="wm-view"][data-status="loaded"]', { timeout: 10000 })
+  check('viewer: retry recovers and annotations appear only after the image has loaded', (await d.locator('button.wm-pin').count()) === 4 && (await d.locator('[data-testid="wm-error"]').count()) === 0)
+  await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(500)
   check('console clean', errors.length === 0, errors.slice(0, 3).join(' | '))
 } finally { await browser.close(); srv.kill() }
 const failed = results.filter((r) => !r).length

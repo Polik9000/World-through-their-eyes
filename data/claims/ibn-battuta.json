@@ -1,0 +1,1800 @@
+[
+ {
+  "id": "ibn-battuta-cairo-visited-1326",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "cairo",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1326,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. II, p. 13"
+   }
+  ],
+  "description": "Ibn Battuta says that on entering Egypt he came to Misr (Cairo), under the sultan al-Malik al-Nasir Muhammad ibn Qalawun, and describes the Nile as unlike all other rivers in flowing from south to north.",
+  "howKnown": "His own account (Lee, ch. II)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment"
+  ],
+  "earliestPossibleYear": 1325,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. II: after Alexandria and Delta towns he reaches Misr (Cairo), the principal city of its district, praises the Nile and says that when he entered Egypt the reigning prince was al-Nasir Muhammad ibn Qalawun.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "No year is given at the point of entry; 1326 is the year Lee gives for his later return to Cairo from Aidhab (AH 726). The Delta route is reduced to place-names in the epitome."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Presence is stated in the first person; the Nile remark is a comparison, not a measurement."
+ },
+ {
+  "id": "ibn-battuta-aidhab-visited-1326",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "aidhab",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1326,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. III, p. 18"
+   }
+  ],
+  "description": "Ibn Battuta says he travelled up Upper Egypt to Aidhab on the Red Sea hoping to cross to Jidda, but could not because of a war between the Beja and the Barnau; he notes that two-thirds of Aidhab's revenue then went to the Beja king and one third to the king of Egypt, and he returned to Cairo in Shaban AH 726.",
+  "howKnown": "His own account (Lee, ch. III)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1326,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. III: he reaches Aidhab, finds the passage to Jidda closed by a Beja-Barnau war, records the revenue split, and returns by Qus and the Nile to Cairo in Shaban 726 (1326).",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's footnotes identify the peoples; the original names are rendered in Lee's spelling. The revenue split is a statement about Aidhab as he found it, not checked."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Passing visit: he stays only long enough to learn the road is closed. Political control of the port is reported as he heard it."
+ },
+ {
+  "id": "ibn-battuta-mecca-visited-1328",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "mecca",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1328,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. IX, p. 51"
+   }
+  ],
+  "description": "Ibn Battuta says that in AH 729 (1328) prayers at Mecca were said for Abu Said of Iraq and then for al-Nasir of Egypt, and that he stayed on in Mecca through a third year before leaving for Yemen.",
+  "howKnown": "His own account (Lee, ch. IX)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "politics"
+  ],
+  "earliestPossibleYear": 1326,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. IX opens with the AH 729 / AD 1328 sermon prayers at Mecca, then 'I remained there during the third year also' and left Mecca to visit Yemen; the last lines of ch. VIII say he was at Mecca 'in the same year' and 'remained there during another', with the Iraq caravan arriving in the second year.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The exact length of stay and the year of arrival are stated only loosely in Lee's epitome."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. The Hajj and residence are his own experience; the political sermon formula is evidence of who was recognised at Mecca in that year, as he reports it."
+ },
+ {
+  "id": "ibn-battuta-aden-visited-1331",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "aden",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1331,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. IX, p. 55"
+   }
+  ],
+  "description": "Ibn Battuta says he went to Aden on the sea-shore, a large city without grain, water or trees, depending on rain-water reservoirs, with rich merchants and occasional ships from India.",
+  "howKnown": "His own account (Lee, ch. IX)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "environment",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1329,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. IX: from Sanaa he went to Aden, describes it as large but without seed, water or tree, with reservoirs for rain-water, rich merchants and vessels from India; then sails from Aden to Zaila.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. "
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. "
+ },
+ {
+  "id": "ibn-battuta-zaila-visited-1331",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "zaila",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1331,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. IX, p. 55"
+   }
+  ],
+  "description": "Ibn Battuta says he sailed from Aden in four days to Zaila, a city of the 'Berbers, a people of Soudan', whose food was mainly camel meat and fish, and whose streets stank of fish and camel blood.",
+  "howKnown": "His own account (Lee, ch. IX)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture",
+   "environment"
+  ],
+  "earliestPossibleYear": 1329,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. IX: after four days by sea from Aden he reached Zaila, calls its people 'Berbers' of Soudan, of the Shafii sect, though most of Zaila's own inhabitants are Rafidi, eating camel flesh and fish, with a filthy, stinking town.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. The 'Berbers' label is his; Lee's footnote notes that he links these people with the Berbers of the Sudan."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. Disgust at the smell is the visitor's response, not a neutral measure."
+ },
+ {
+  "id": "ibn-battuta-zaila-indirect-report-1331",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "zaila",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1331,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. IX, p. 55"
+   }
+  ],
+  "description": "Ibn Battuta states that the country of these 'Berbers' is a desert two months across, 'the first part termed Zaila, the last Makdashu'.",
+  "howKnown": "His statement in Lee ch. IX; informant not named",
+  "coverage": "partial",
+  "dimensions": [
+   "extent",
+   "distance"
+  ],
+  "earliestPossibleYear": 1329,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. IX gives the extent of the Berber country as two months' desert from Zaila to Makdashu, then says he travelled 15 days by sea from Zaila to Makdashu.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "He travelled between the two by sea, so the two-month figure cannot be from his own walking; no informant is named. It is attached to Zaila only as the western end."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. Treat as an unattributed distance statement, not a survey."
+ },
+ {
+  "id": "ibn-battuta-mogadishu-visited-1331",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "mogadishu",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1331,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. IX, p. 56"
+   }
+  ],
+  "description": "Ibn Battuta says that after 15 days by sea from Zaila he reached Makdashu (Mogadishu), 'an exceedingly large city', where young men meet arriving ships and each takes a merchant as guest, and where he lodged with the qadi, Burhan al-Din al-Misri, and was presented to the ruler, styled 'Sheikh', who sent rose-water and food.",
+  "howKnown": "His own account (Lee, ch. IX)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": 1329,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. IX: reception customs of Makdashu, the qadi (an Egyptian) and the sultan called Sheikh, the rice-and-stew meal with plantains, pickles and the corpulence of the people; he stays some days as the ruler's guest.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. "
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. The 'Sheikh'-style ruler and the Egyptian qadi show a mixed Muslim urban society; this is what a guest met at the top of that society, not the city as a whole."
+ },
+ {
+  "id": "ibn-battuta-east-africa-coast-visited-1331",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "east-africa-coast",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1331,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. IX, p. 57"
+   }
+  ],
+  "description": "Ibn Battuta says that after Makdashu he set out for the country of the Zanuj along the sea-shore, then took ship to the island of Mambasa and after one night went by sea to Kulwa, so linking Mogadishu, Mombasa and Kilwa by coastal sailing.",
+  "howKnown": "His own account (Lee, ch. IX)",
+  "coverage": "coastal",
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1329,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. IX gives the sequence Makdashu, the Zanuj country along the shore, boat to Mambasa, one night, sea to Kulwa; no distances or sailing times are given.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. The legs are narrated without durations. The feature is the existing coastline polyline; no inland extent is claimed."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. Evidence for Muslim coastal communication along the Swahili coast in the 1330s, from a traveller who sailed it; it says nothing about Africans' own geographical ideas."
+ },
+ {
+  "id": "ibn-battuta-mombasa-visited-1331",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "mombasa",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1331,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. IX, p. 57"
+   }
+  ],
+  "description": "Ibn Battuta says he sailed to the island of Mambasa, large, rich in bananas, lemons, citrons and a fruit called jammun, with no grain of its own, its people religious, chaste and honest and of the Shafii school; he stayed one night.",
+  "howKnown": "His own account (Lee, ch. IX)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "environment",
+   "culture"
+  ],
+  "earliestPossibleYear": 1329,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. IX: Mambasa is a large island with bananas, lemons, citrons and 'jammun', no grain (brought from elsewhere), Shafii inhabitants; he lodged one night and left by sea for Kulwa.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. Lee's footnote equates the name with Hamilton's Mombas; the identification with Mombasa island is standard but is the editor's."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. "
+ },
+ {
+  "id": "ibn-battuta-kilwa-kisiwani-visited-1331",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "kilwa-kisiwani",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1331,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. IX, p. 57"
+   }
+  ],
+  "description": "Ibn Battuta says he went by sea to Kulwa (Kilwa), a large city of wooden houses whose people were mostly Zunuj of the Shafii school, religious and peaceful.",
+  "howKnown": "His own account (Lee, ch. IX)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture"
+  ],
+  "earliestPossibleYear": 1329,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. IX: Kulwa is large, built of wooden houses, mostly Zunuj, Shafii, of religious and peaceful habits; he arrives when Abu al-Muzaffar Hasan is king.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. 'Zunuj' is the Arabic ethnonym he uses for the coastal Africans; the passage does not say the houses were the only buildings (stone building at Kilwa is known archaeologically, not from this passage)."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. "
+ },
+ {
+  "id": "ibn-battuta-kilwa-kisiwani-indirect-report-1331",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "kilwa-kisiwani",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1331,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. IX, p. 57"
+   }
+  ],
+  "description": "Ibn Battuta says Kilwa's king, Abu al-Muzaffar Hasan, had won great victories over the lands of the 'infidel Zunuj', gave generously in alms, and that the people's finest gift was ivory, seldom gold.",
+  "howKnown": "His statement in Lee ch. IX; informants not named",
+  "coverage": "point",
+  "dimensions": [
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1329,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. IX: the ruler's victories and almsgiving and the remark that ivory, not gold, was the greatest gift.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The narration is flat and unattributed; whether he witnessed any campaign is not said, so it is classed as a report."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. 'Infidel Zunuj' reflects a Muslim coastal elite's view of inland Africans; the passage is not evidence of how those inland peoples saw themselves or the coast."
+ },
+ {
+  "id": "ibn-battuta-zafar-dhofar-visited-1331",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "zafar-dhofar",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1331,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. IX, p. 58"
+   }
+  ],
+  "description": "Ibn Battuta says Zafar was the farthest city of Yemen on the Indian Ocean shore, from which horses were shipped to India (a month's voyage with a fair wind), a filthy fly-ridden fish-and-date town where animals were fed fish and coins were copper and tin.",
+  "howKnown": "His own account (Lee, ch. IX)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "connectivity",
+   "environment"
+  ],
+  "earliestPossibleYear": 1329,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. IX: sails from Kulwa to Zafar; horses carried to India in about a month; fish fed to beasts ('witnessed by me nowhere else'); half a day from the Ahkaf with its bananas, betel and coconuts.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. The distance to Aden (a month overland), Hadramawt (16 days) and Oman (20 days) are given as stated, not checked."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Lee's text gives no year for this episode; the year is an editorial placement from the sequence in Lee (Mecca in AH 729/1328 + 'third year', ch. IX) and the conventional modern dating, not stated in the passage. "
+ },
+ {
+  "id": "ibn-battuta-zafar-dhofar-visited-1347",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "zafar-dhofar",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1347,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXIV, p. 224"
+   }
+  ],
+  "description": "Ibn Battuta says that on returning from India he reached Zafar in Muharram AH 748 (April 1347) after a 28-day voyage from Calicut and found its king, al-Malik al-Nasir son of al-Malik al-Mughith, the same ruler as on his earlier visit.",
+  "howKnown": "His own account (Lee, ch. XXIV)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1347,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXIV: 28-day voyage from Kalikut to Zafar; the date AH 748 (April 1347) is given in Lee; a king named al-Nasir 'son of' the ruler of his previous visit.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's text itself states the date (AH 748; April 1347); the lineage detail follows Lee's rendering and a footnote."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. A repeat visit that lets him compare rulers; it also gives a sailing time Calicut to Dhofar of 28 days, a monsoon crossing."
+ },
+ {
+  "id": "ibn-battuta-hormuz-visited-1331",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "hormuz",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1331,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. X, p. 63"
+   }
+  ],
+  "description": "Ibn Battuta says he came to Hormuz, a city on the shore with New Hormuz (Harauna) on an island opposite, ruled by Kotb al-Din Tamahtas, son of Turan Shah, who controlled the pearl fisheries; the island lived on fish and dates.",
+  "howKnown": "His own account (Lee, ch. X)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "environment"
+  ],
+  "earliestPossibleYear": 1329,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. X: Hormuz on the shore and Harauna on the island, salt hills, no fresh water, dates imported from Basra or Oman, the fish-head marvel, the ruler Tamahtas and the pearl fisheries.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee gives no year; Hormuz appears in ch. X after the Arabia and Oman stages, so 1331 is placed by that sequence after the East African voyage and is not stated in the passage. Lee's own note says the ruler's date (before 1340) is difficult to reconcile with other lists; the year here is placed by sequence only."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Lee gives no year; Hormuz appears in ch. X after the Arabia and Oman stages, so 1331 is placed by that sequence after the East African voyage and is not stated in the passage. The 'fish as big as a hill' is his wonder-report and is not offered as fact."
+ },
+ {
+  "id": "ibn-battuta-hormuz-visited-1347",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "hormuz",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1347,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXIV, p. 224"
+   }
+  ],
+  "description": "Ibn Battuta says that on his return in AH 748 he sailed from Zafar along the Oman coast to Hormuz and stayed three days, then went on through Kuzistan and Lar to Shiraz and Baghdad.",
+  "howKnown": "His own account (Lee, ch. XXIV)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1347,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXIV: sequence Zafar, Maskit, Shiah, Kelba, Telhan (subject to Hormuz), then Hormuz three days, then overland to Shiraz and Baghdad (Shawwal 748).",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Year follows the AH 748 date given for Zafar; the stay length is the text's."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. "
+ },
+ {
+  "id": "ibn-battuta-delhi-visited-1334",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "delhi",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1334,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XVI, p. 148"
+   }
+  ],
+  "description": "Ibn Battuta says that the Sultan appointed him Judge (qadi) of Delhi and gave him a robe of honour and a horse, so that he served at the court of Muhammad Tughluq's capital until the embassy to China.",
+  "howKnown": "His own account (Lee, ch. XVI)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": 1333,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XVI (and the heading): he is appointed Judge of Dehli, receives presents and horses; Lee's earlier chapters have him crossing the Indus at Muharram 734 and reaching Delhi afterwards.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee gives no year for his arrival at Delhi. He enters Sind at Muharram 734 (Lee prints 'A.D. 1332'; AH 734 began in September 1333), so arrival is after that; 1334 is a modern editorial dating, not read in Lee."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. His role was an office in the sultan's service, not an independent view; the text also shows he feared the ruler."
+ },
+ {
+  "id": "ibn-battuta-calicut-visited-1342",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "calicut",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1342,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XVIII, p. 172"
+   }
+  ],
+  "description": "Ibn Battuta says that he came to Calicut, one of the great ports of Malabar where merchants from all parts were found, ruled by an infidel king, and that his party waited there three months for the one season in which the China sea could be sailed.",
+  "howKnown": "His own account (Lee, ch. XVIII)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1342,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XVIII: Kalikut is a great Malabar port with rich Muslim merchants; the party waits three months for the sailing season to China; thirteen junks are in port and the embassy's ships are wrecked in a storm.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee gives the departure from Delhi (17 Safar AH 743, 1342) but no explicit date for arrival at Calicut; 1342 is the earliest year, arrival is probably the same or next year."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. His account of the Indian Ocean ports is that of an external Muslim envoy tied to Delhi."
+ },
+ {
+  "id": "ibn-battuta-quanzhou-indirect-report-1342",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "quanzhou",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1342,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XVIII, p. 172"
+   }
+  ],
+  "description": "At Calicut Ibn Battuta says the great Chinese 'junks' were made nowhere except at El Zaitun in China or in Sin Kilan, rowed with huge oars, carried up to a thousand men and had gardens planted on board.",
+  "howKnown": "What he said he knew at Calicut about Chinese ships, before reaching China",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "connectivity",
+   "culture"
+  ],
+  "earliestPossibleYear": 1342,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XVIII: description of junk, zaw and kakam, their cane-mat sails, crews of up to a thousand, and that they are made only at El Zaitun or Sin Kilan.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The statement is made while he is still in India; the source of his information is not named."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Shows that El Zaitun was known to Indian Ocean Muslim traders as a shipbuilding port before he went there."
+ },
+ {
+  "id": "ibn-battuta-maldives-visited-1343",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "maldives",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1343,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XIX, p. 182"
+   }
+  ],
+  "description": "Ibn Battuta says that on reaching the Maldives (via the island of Kalnus) he was brought to the island of Mohl, where the Queen's vizier Jamal al-Din asked him to take the office of Judge, gave him a house and garden, and he married several local women before leaving for other islands.",
+  "howKnown": "His own account (Lee, ch. XIX)",
+  "coverage": "local",
+  "dimensions": [
+   "existence",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1342,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XIX: arrival by sea, the vizier Jamal al-Din (husband of the queen Khadija), the judgeship with its revenue, marriages, then departure to the outer islands (Muluk) and on to Maabar.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee gives no year; 1343-44 is placed from the 1342 departure and the 1345 China visit. Lee also says he held the office long enough to try to enforce women's covering."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. The marriage and judge material is his own experience in one island society; Lee's translation omits some phrases (footnote)."
+ },
+ {
+  "id": "ibn-battuta-maldives-reliable-1343",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "maldives",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1343,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XIX, p. 176"
+   }
+  ],
+  "description": "Ibn Battuta describes the Maldives as about two thousand islands, nearly a hundred of them so close together as to form a ring, each surrounded by sea, with coconut as the greatest tree, and a queen ruling.",
+  "howKnown": "His own description in Lee ch. XIX",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "extent",
+   "shape",
+   "environment"
+  ],
+  "earliestPossibleYear": 1342,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XIX opening: about 2000 islands, a ring of nearly a hundred; ships must show who is on board to pass between them; coconut and fish as food.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The 'two thousand' is a round estimate; the 'ring' description matches the atoll structure in general terms."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. The count is an estimate; Lee's note gives the Arabic and Sanskrit for 'thousand islands'."
+ },
+ {
+  "id": "ibn-battuta-seilan-visited-1344",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "seilan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1344,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XX, p. 183"
+   }
+  ],
+  "description": "Ibn Battuta says that after storms his ship came to the island of Ceylon, where the peak of Serendib looked like a pillar of smoke from nine days away; he was taken ashore, pretending to be a relative of the king of Maabar, and presented to the king of Battala, Ayari Shakarti, who had a strong fleet.",
+  "howKnown": "His own account (Lee, ch. XX)",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "environment",
+   "politics"
+  ],
+  "earliestPossibleYear": 1342,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XX: the mountain seen from nine days off, the harbour in the territory of an infidel prince, his landing by pretext, the king of Battala (Ayari Shakarti) and its cinnamon wood, bakam and aloes.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's footnote queries the site of Battala (Batticalo?) and the king's name; the feature is the island centre point used for Seilan, not a landing site."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Includes his own admitted trick (claiming kinship with the Maabar sultan) to land safely."
+ },
+ {
+  "id": "ibn-battuta-adams-peak-visited-1344",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "adams-peak",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1344,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XX, p. 189"
+   }
+  ],
+  "description": "Ibn Battuta says that having obtained the king's permission he climbed the mountain of Serendib (Adam's Peak) and, as they climbed, saw clouds passing between them and the mountain's foot; he describes the chains and iron pins used by pilgrims and the 'foot of Adam' at the top.",
+  "howKnown": "His own account (Lee, ch. XX)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment",
+   "cosmology"
+  ],
+  "earliestPossibleYear": 1342,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XX: he ascends the mountain and sees clouds passing between the climbers and its foot, mentions Alexander's minaret and iron chains, and the footprint at the top.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's details of the climb vary across the epitome; no date is stated."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. The attribution of the footprint to Adam is the pilgrims' belief; the author reports it as such."
+ },
+ {
+  "id": "ibn-battuta-maabar-visited-1344",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "maabar",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1344,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXI, p. 193"
+   }
+  ],
+  "description": "Ibn Battuta says that on the Maabar (Coromandel) coast the Muslim sultan defeated and killed an infidel Hindu king who besieged the town of Kian, and that he saw the king's body hanging on a town wall.",
+  "howKnown": "His own account (Lee, ch. XXI)",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": 1342,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXI: arrival at the Maabar sultan's palace, the battle against a Hindu army reported at 120,000, the Hindu king taken and killed, and 'I saw his body hanging against a wall'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The troop numbers are the epitome's reports; the individual eyewitness element is the display of the body."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. A Muslim sultanate among a Hindu population is the setting; the account takes the sultan's side."
+ },
+ {
+  "id": "ibn-battuta-samudra-visited-1345",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "samudra",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1345,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXII, p. 200"
+   }
+  ],
+  "description": "Ibn Battuta says that at the port and city of 'Sumatra' (Samudra) he was received by the Shafii ruler al-Malik al-Zahir Jamal al-Din, who was feared by his infidel neighbours and to whom those neighbours paid tribute; he stayed fifteen days and was given a junk to China.",
+  "howKnown": "His own account (Lee, ch. XXII)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1343,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXII: arrival at the port (4 miles from the city of Sumatra), the king's welcome, his Friday religious discussions, a fifteen-day stay and the gift of a junk to China.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's text first calls the island 'Java' and Lee's footnote reasons it must mean Sumatra; later 'Mul Java' is the island of Java. The year is placed by the sequence."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Lee's naming confusion is the translator's; the king is a Muslim ruler whose power over non-Muslim neighbours is as stated by the traveller."
+ },
+ {
+  "id": "ibn-battuta-samudra-visited-1346",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "samudra",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1346,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXIV, p. 223"
+   }
+  ],
+  "description": "On the return from China Ibn Battuta says he was again at Sumatra (Samudra) for two months as the king's guest, attended a royal marriage, and then sailed forty days to Kawlam and on to Calicut.",
+  "howKnown": "His own account (Lee, ch. XXIV)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1345,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXIV: two months in the island as the king's guest, a prince's marriage ceremony, voyage of forty days to Kawlam, then Kalikut.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "No year is stated; the return placement is between his China visit and the April 1347 arrival at Zafar."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. "
+ },
+ {
+  "id": "ibn-battuta-mul-java-visited-1345",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "mul-java",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1345,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXII, p. 201"
+   }
+  ],
+  "description": "Ibn Battuta says that after twenty-one days through the Sumatra ruler's lands he arrived at the city of Mul Java, the first of the infidel territories, said to extend two months' journey, where aloes, kakuli and kamari aromatics are found; Lee's footnote identifies this with the Java of the maps.",
+  "howKnown": "His own account (Lee, ch. XXII)",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "environment",
+   "extent"
+  ],
+  "earliestPossibleYear": 1343,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXII: after 21 days he reaches Mul Java and lists perfumes of the infidel lands; later he describes camphor, cloves and sacrifice for good camphor.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identification is Lee's, not the author's; 'Mul Java' may have been used for the Malay world generally. The extent 'two months' is his."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Feature left unlocated: the text names a city but no position, and the identification is a translator's note."
+ },
+ {
+  "id": "ibn-battuta-quanzhou-visited-1345",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "quanzhou",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1345,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXIII, p. 212"
+   }
+  ],
+  "description": "Ibn Battuta says that at El Zaitun (Quanzhou), its great port, he saw about a hundred large junks and innumerable small vessels, that satins were made there, that a Muslim judge and merchants received him, and that an officer lodged him in a fine house while the magistrate wrote to the Khan.",
+  "howKnown": "His own account (Lee, ch. XXIII)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "connectivity",
+   "culture"
+  ],
+  "earliestPossibleYear": 1343,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXIII: El Zaitun as port of an estuary running inland to the great river, junks and small craft, the embassy emir who had survived the wreck, the Muslim judge and Sheikh al-Islam, lodging, and the magistrate's letter to the Khan.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee gives no year; 1345 is placed from his April 1347 arrival at Zafar and the time spent in China and Sumatra on return."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Describes the Muslim community and merchant quarter he moved in; it is not the Chinese city's self-understanding."
+ },
+ {
+  "id": "ibn-battuta-sin-kalan-visited-1345",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "sin-kalan",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1345,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXIII, p. 213"
+   }
+  ],
+  "description": "Ibn Battuta says he was sent from El Zaitun by river for 27 days to Sin Kilan, one of China's greatest cities, with a great temple and hospital endowment and a Muslim quarter with a judge and Sheikh al-Islam, where he stayed fourteen days; porcelain was made there and at El Zaitun.",
+  "howKnown": "His own account (Lee, ch. XXIII)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": 1343,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXIII: voyage of 27 days on the river, the great temple with endowed apartments for the old, sick and blind, the Muslim town, fourteen days' stay.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee equates 'Sin Kilan' with 'Sin El Sin' (the Arabic name for China); the modern identification with Guangzhou is not made in the text. Twenty-seven days' travel is the text's, and Lee notes 'beyond this city' there is no other Muslim or infidel Chinese city."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Feature unlocated: identification is conventional, not in the passage."
+ },
+ {
+  "id": "ibn-battuta-gog-magog-barrier-legendary-1345",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "gog-magog-barrier",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1345,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXIII, p. 213"
+   }
+  ],
+  "description": "At Sin Kilan Ibn Battuta says he was told that the 'obstruction of Gog and Magog' lay sixty days beyond that city, inhabited by people who ate those they overcame, but that he met no one who had seen it or anyone who had seen someone who had.",
+  "howKnown": "Told at Sin Kilan; he reports it and doubts it",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "cosmology"
+  ],
+  "earliestPossibleYear": 1343,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXIII: the barrier of Gog and Magog is sixty days off, its people eat men, and 'I did not see any one ... who had either seen the obstruction himself, or who had seen one who had seen it'. Lee's note says some have thought this the Great Wall.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The equation with the Great Wall is Lee's footnote reporting others; the text does not say so."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Legendary geography taken from the Qur'anic tradition; the author's own disclaimer is part of the evidence."
+ },
+ {
+  "id": "ibn-battuta-hangzhou-visited-1345",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "hangzhou",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1345,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXIII, p. 216"
+   }
+  ],
+  "description": "Ibn Battuta says that after a ten-day river voyage from the small town of Bairam Katlu he reached El Khansa (Hangzhou), which he calls the largest city he had ever seen, three days long, made of six walled cities, with houses set in gardens, Muslim merchants among whom he stayed fifteen days, and famed for 'Khansawla' garments.",
+  "howKnown": "His own account (Lee, ch. XXIII)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "extent",
+   "culture"
+  ],
+  "earliestPossibleYear": 1343,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXIII: arrival at El Khansa; the six cities, the length of a three-day journey, the Muslim district, the fifth city of artisans, and the news of the Khan's death in civil war.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The name 'El Khansa' is his; the identification with Hangzhou follows long-standing scholarship and Lee's footnote on Asseman; the text gives no year."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. The 'three days long' size is an impression, not a measured area; the six-city structure is consistent with Hangzhou's walled quarters but is not independently checked here."
+ },
+ {
+  "id": "ibn-battuta-china-great-river-indirect-report-1345",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "china-great-river",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1345,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXIII, p. 207"
+   }
+  ],
+  "description": "Ibn Battuta says China is divided by the 'water of life' (river of Sibar), which rises in the mountains near Khan Balik, flows through the middle of China for a journey of six months past Sin El Sin, and has both banks covered with villages like the Nile of Egypt.",
+  "howKnown": "A description he gives of the river system, with no stated informant",
+  "coverage": "partial",
+  "dimensions": [
+   "extent",
+   "direction",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1343,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXIII opening: the river's source near Khan Balik in the 'mountain of the apes', its six-month course and populous banks.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "His own travel was on the lower river and canals from El Zaitun to Khansa; the source and the six-month course are not from direct observation. The river cannot be tied to one modern river with confidence."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Feature unlocated. This conflation of routes is the epitome's; Lee's footnote ties Khan Balik to Peking."
+ },
+ {
+  "id": "ibn-battuta-khanbaliq-indirect-report-1346",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "khanbaliq",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1346,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXIII, p. 219"
+   }
+  ],
+  "description": "Ibn Battuta places Khan Balik (Lee: Peking) as the Khan's seat near the source of the great river, and says that the Khan was defeated and killed in a civil war 'before I had arrived at his palace', after which Muslim leaders advised him to return to El Zaitun; the text does not say he reached Khan Balik.",
+  "howKnown": "What he was told at Khansa about the Khan, and his own stated intention to reach the palace",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1343,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXIII: rebellion against the Khan, his defeat and death before the author reached the palace, and the advice to go back to El Zaitun.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's text has no passage stating that he reached Khan Balik; his reaching it is not claimed. 'Khan Balik' is Lee's identification of the city of the river's source, with a footnote citing Asseman for Peking. The year is placed by sequence."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Deliberately not 'visited': Lee gives the journey as aborted. Modern scholars debate whether he went north at all; this claim does not decide."
+ },
+ {
+  "id": "ibn-battuta-land-of-darkness-indirect-report-1332",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "land-of-darkness",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1332,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XII, p. 78"
+   }
+  ],
+  "description": "At Bulgar Ibn Battuta says he was told of a land of darkness forty days' travel north, reached only on dog-drawn sledges over ice by rich merchants, and that he gave up the plan because of danger and little profit.",
+  "howKnown": "What he was told at Bulgar; he did not go",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "accessibility",
+   "environment"
+  ],
+  "earliestPossibleYear": 1330,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XII: heard of the land of darkness at Bulgar, a forty-day sledge journey on ice behind lead dogs, so he did not go.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee gives no year; ch. XII (Tartary) follows Anatolia (ch. XI) and precedes the Indus crossing at Muharram 734 (ch. XIV), so 1332 is placed by sequence and is not stated in the passage. He did not reach it; the description is hearsay."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. The passage is also a mention of travel customs of the northern fur trade; the passage does not explain the name 'land of darkness' or say where it lies."
+ },
+ {
+  "id": "ibn-battuta-sigilmasa-visited-1352",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "sigilmasa",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1352,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXV, p. 231"
+   }
+  ],
+  "description": "Ibn Battuta says that he came to Sigilmasa, 'a very handsome city' with excellent dates, and set out from it in Muharram AH 753 (February 1352) with a large company of merchants for the Sudan.",
+  "howKnown": "His own account (Lee, ch. XXV)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "connectivity",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1352,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXV: he goes to Sigilmasa, lodges with the theologian Muhammad al-Bashiri, and departs in Muharram 753 (February 1352) with a merchants' caravan; Lee gives the date.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee states the Hijri date and its Gregorian equivalent. The caravan is described as 'large'; its size is not stated."
+  },
+  "interpretationNotes": "Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Edge of the trans-Saharan trade from the north; the account tells us who travelled and what Sigilmasa supplied."
+ },
+ {
+  "id": "ibn-battuta-taghaza-visited-1352",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "taghaza",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1352,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXV, p. 231"
+   }
+  ],
+  "description": "Ibn Battuta says that after 25 days from Sigilmasa he reached Taghari (Taghaza), a village with nothing good, houses and mosque built of blocks of salt roofed with camel hides, where only the servants of merchants dug salt, which the people of the Sudan used as money cut to weight, and whose water was poisonous.",
+  "howKnown": "His own account (Lee, ch. XXV)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "environment",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1352,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXV: 25 days from Sigilmasa; salt houses, a salt mine, salt as currency in the Sudan, poisonous water, then a waterless stretch of twenty stages to Tas-hala.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's spelling is 'Thaghari/Taghari'; the site is debated and not drawn here. Distances are the epitome's."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. A visitor's description of a salt-mining station worked by dependants of traders; it is not the Sudan's own view of the Sahara."
+ },
+ {
+  "id": "ibn-battuta-mali-capital-visited-arrival-1352",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "mali-capital",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1352,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXV, p. 239"
+   }
+  ],
+  "description": "Ibn Battuta says that after 24 days from Abu Latin, he came to the city of Mali, the King's residence, where he lodged among the white Muslims, was entertained by the black Judge (a celebrated Hajji), and was sick for two months. Mansa Sulayman, whom he calls avaricious, first sent him a meal of three crusts of bread, fried fish and sour milk; after he protested openly he was housed, and the theologians gave him 33 mithqals of gold at Ramadan and the Sultan another hundred when he left in Muharram AH 754 (February 1353). He praises the regard for justice, the safety of the roads, the protection of dead merchants' property, attendance at prayers and the insistence on learning the Qur'an by heart.",
+  "howKnown": "His own account (Lee, ch. XXV)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "politics"
+  ],
+  "earliestPossibleYear": 1352,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXV: from Abu Latin to Mali in 24 days through safe roads under huge trees (a weaver in a trunk); arrival at the royal city after the river Sansara ten miles off; the residence of white people; the Judge; two months' sickness.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee's date for departure from Sigilmasa is Feb 1352; arrival is months later in 1352 (Lee has the Ramadan gifts and departure in Muharram 754 / February 1353), so 1352 is the arrival year; the capital's site is not identified in the text."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Feature unlocated: the text names no location, and scholarship disagrees on the Mali capital's site. The same chapter also lists customs the author condemns (including charges of nakedness and eating dead bodies); those hostile generalisations are deliberately not recorded as claims. Praise of justice and safety is what a guest valued, not an audit of Mali's government."
+ },
+ {
+  "id": "ibn-battuta-niger-river-sudan-misconception-1352",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "niger-river-sudan",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1352,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXV, p. 236"
+   }
+  ],
+  "description": "Ibn Battuta says that at Karsanju he came to 'the great river, which is the Nile', which he says descends to Kabara, Zaga, Tambactu, Kawkaw, Muli (the end of Mali's lands), Yuwi, then through Nubian lands to Dongola and the cataracts into Upper Egypt.",
+  "howKnown": "His own belief, stated in Lee ch. XXV",
+  "coverage": "partial",
+  "dimensions": [
+   "direction",
+   "connectivity",
+   "existence"
+  ],
+  "earliestPossibleYear": 1352,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXV: the river at Karsanju is stated to be the Nile, with a stage-by-stage course east to Egypt.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "What he calls the Nile is the Niger (Lee's footnote notes that Kosegarten follows Ibn Batuta; Leo Africanus doubted it). The link to Egypt's Nile is the author's belief, not geography. The route list is the traveller's account of the river course."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. A common medieval Islamic geography error (continuity of the Niger with the Nile); documented as a misconception, not a discovery."
+ },
+ {
+  "id": "ibn-battuta-timbuktu-visited-1353",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "timbuktu",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1353,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXV, p. 241"
+   }
+  ],
+  "description": "Ibn Battuta says that after some days he arrived at Tambactu (Timbuktu), most of whose people were merchants from Latham, a district of Mali, with a black magistrate appointed by the Sultan of Mali.",
+  "howKnown": "His own account (Lee, ch. XXV)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "earliestPossibleYear": 1353,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXV: arrival at Tambactu, its merchant population and the Mali magistrate, then onward to Kawkaw.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Lee gives Feb 1353 as his departure from Mali; 'after some days' brings him to Timbuktu in 1353."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. Records Mali's authority over Timbuktu as he understood it; the 'black magistrate' is the point of the sentence."
+ },
+ {
+  "id": "ibn-battuta-gao-visited-1353",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "gao",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1353,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXV, p. 241"
+   }
+  ],
+  "description": "Ibn Battuta says that he next arrived at Kawkaw (Gao), large and one of the most beautiful cities of Sudan, where business is done in cowries as in Mali.",
+  "howKnown": "His own account (Lee, ch. XXV)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture"
+  ],
+  "earliestPossibleYear": 1353,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXV: arrival at Kawkaw; cowry currency as in Mali; then Bardama and Nakda.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Identification of Kawkaw with Gao is standard, not stated in the text."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. "
+ },
+ {
+  "id": "ibn-battuta-sudan-unspecified-parts-indirect-report-1353",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "sudan-unspecified-parts",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1353,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXV, p. 241"
+   }
+  ],
+  "description": "Ibn Battuta says he was told by 'credible black Hajis' that infidels in some parts of the Sudan eat men, but only blacks, and that a sultan sending ambassadors may honour them with a slain slave; Lee adds a note that the text here may be in error.",
+  "howKnown": "Told to him by black Hajis (Lee, ch. XXV); he did not see it",
+  "coverage": "partial",
+  "dimensions": [
+   "culture"
+  ],
+  "earliestPossibleYear": 1352,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXV: the report, its alleged reason, and Lee's note that 'there must be some error in the text here'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hearsay in a single epitome, with Lee flagging possible corruption of the text; it is evidence of what a travelling Muslim was told about non-Muslim neighbours, not of the practice."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. The feature is deliberately unlocated: the text names no place. This is hearsay passing through Muslim informants about their non-Muslim neighbours, a recurrent stereotype; claim kept to record the report, and should not be taken as evidence of the practice."
+ },
+ {
+  "id": "ibn-battuta-dongola-indirect-report-1352",
+  "perspectiveId": "ibn-battuta",
+  "featureId": "dongola",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1352,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-lee-1829",
+    "locator": "ch. XXV, p. 238"
+   }
+  ],
+  "description": "Ibn Battuta says that the Nile flows on to the countries of Nubia, whose people are Christians, then to Dongola, their largest district, whose king, Ibn Kanz al-Din, became a Muslim in the time of al-Malik al-Nasir, and then to the cataracts, which divide the Sudan from Upper Egypt.",
+  "howKnown": "A description of the river's course given from Mali, not from a visit (Lee, ch. XXV)",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1352,
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/b28406084/b28406084_djvu.txt",
+   "edition": "S. Lee (tr.), The Travels of Ibn Batuta, translated from the abridged Arabic manuscript copies preserved in the Public Library of Cambridge (Oriental Translation Committee, London 1829); Internet Archive b28406084. Lee's translation of the epitome of Ibn Juzayy, as extracted by al-Bailuni.",
+   "passageNote": "Ch. XXV: the river's lower course, Nubia (Christian), Dongola, the king who converted in al-Nasir's time, and the cataracts.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Given as part of the Niger-as-Nile account; no informant named. Ibn Battuta's first-hand Egyptian experience is reflected only in Upper Egypt (see his Aidhab visit)."
+  },
+  "interpretationNotes": "External visitor's description: Ibn Battuta was a Maghribi jurist passing through, writing (via an epitome) for readers in the Islamic world; it records what a Muslim traveller noticed and was told, not the place's own geographical knowledge. Retrospective: the Rihla was dictated c. 1355 (a date not given in Lee's text) and Lee translates a double abridgement (Ibn Juzayy's epitome, extracted by al-Bailuni), so detail may be lost or compressed. A claim about Nubia that comes through a mistaken river geography; the conversion remark is a plausible report but is not from a visit."
+ }
+]

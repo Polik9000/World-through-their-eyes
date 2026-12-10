@@ -5,6 +5,13 @@ import type { Key, T } from '../i18n'
 
 const img = (file: string, w: number) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${w}`
 const MIN = 1, MAX = 8
+/** Allowed relative difference between the loaded image's aspect ratio and the one the annotations were placed on. */
+export const ASPECT_TOLERANCE = 0.03
+export function aspectOk(natW: number, natH: number, w: number, h: number): boolean {
+  if (!(natW > 0 && natH > 0)) return false
+  return Math.abs(natW / natH - w / h) / (w / h) <= ASPECT_TOLERANCE
+}
+type ImgState = 'loading' | 'loaded' | 'error' | 'aspect'
 interface Cam { k: number; x: number; y: number } // scale and translation in container pixels
 
 /** One pannable, zoomable image pane. Annotation positions are normalised image coordinates; nothing here knows about longitude/latitude. */
@@ -12,6 +19,8 @@ function Pane({ t, atlas, wm, selected, onSelect, label }: { t: T; atlas: Atlas;
   const box = useRef<HTMLDivElement>(null)
   const [cam, setCam] = useState<Cam>({ k: 1, x: 0, y: 0 })
   const [size, setSize] = useState({ w: 600, h: 400 })
+  const [imgState, setImgState] = useState<ImgState>('loading')
+  const [attempt, setAttempt] = useState(0)
   const drag = useRef<{ x: number; y: number; cx: number; cy: number } | null>(null)
   const gm = atlas.maps.find((m) => m.id === wm.mapId)
   const { width, height } = wm.coordinateSpace
@@ -45,11 +54,11 @@ function Pane({ t, atlas, wm, selected, onSelect, label }: { t: T; atlas: Atlas;
         <button onClick={() => setCam({ k: 1, x: 0, y: 0 })}>{t('wmReset')}</button>
         <span className="note" aria-live="polite">×{cam.k.toFixed(1)}</span>
       </div>
-      <div className="wm-view" ref={box} tabIndex={0} role="application" aria-label={`${wm.title}. ${t('wmKeys')}`} data-testid="wm-view"
+      <div className="wm-view" ref={box} tabIndex={0} role="application" aria-label={`${wm.title}. ${t('wmKeys')}`} data-testid="wm-view" data-status={imgState}
         onWheel={(e) => { e.preventDefault(); const r = e.currentTarget.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top) }}
         onPointerDown={(e) => { if ((e.target as HTMLElement).closest('button')) return; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); drag.current = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y } }}
         onPointerMove={(e) => { const d = drag.current; if (d) setCam((c) => clamp({ ...c, x: d.cx + e.clientX - d.x, y: d.cy + e.clientY - d.y })) }}
-        onPointerUp={() => { drag.current = null }}
+        onPointerUp={() => { drag.current = null }} onPointerCancel={() => { drag.current = null }} onLostPointerCapture={() => { drag.current = null }}
         onKeyDown={(e) => {
           const s = 40
           if (e.key === '+' || e.key === '=') zoomAt(1.3); else if (e.key === '-') zoomAt(1 / 1.3)
@@ -59,19 +68,31 @@ function Pane({ t, atlas, wm, selected, onSelect, label }: { t: T; atlas: Atlas;
           e.preventDefault()
         }}>
         <div className="wm-stage" style={{ width: iw, height: ih, left: (size.w - iw) / 2, top: (size.h - ih) / 2, transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.k})` }}>
-          {gm && <img src={img(gm.image.file, 1600)} alt={wm.altText} draggable={false} width={iw} height={ih} />}
-          {wm.annotations.map((a, i) => (
+          {gm && imgState !== 'error' && imgState !== 'aspect' && (
+            <img key={attempt} src={img(gm.image.file, 1600) + (attempt ? `&retry=${attempt}` : '')} alt={wm.altText} draggable={false} width={iw} height={ih}
+              onLoad={(e) => { const im = e.currentTarget; setImgState(aspectOk(im.naturalWidth, im.naturalHeight, width, height) ? 'loaded' : 'aspect') }}
+              onError={() => setImgState('error')} style={imgState === 'loaded' ? undefined : { opacity: 0 }} />
+          )}
+          {imgState === 'loaded' && wm.annotations.map((a, i) => (
             <button key={a.id} className={`wm-pin ${a.identification}${a.id === selected ? ' on' : ''}`} data-ann={a.id}
               style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, transform: `translate(-50%, -50%) scale(${1 / cam.k})` }}
               aria-label={`${i + 1}. ${a.label}`} aria-pressed={a.id === selected} onClick={() => { onSelect(a.id === selected ? null : a.id); focus(a) }}>{i + 1}</button>
           ))}
         </div>
       </div>
+      {imgState === 'loading' && <p className="note" role="status" data-testid="wm-loading">{t('wmImgLoading')}</p>}
+      {(imgState === 'error' || imgState === 'aspect') && (
+        <div className="wm-fail" role="alert" data-testid="wm-error">
+          <p>{imgState === 'aspect' ? t('wmImgAspect') : t('wmImgFailed')}</p>
+          <p><button onClick={() => { setImgState('loading'); setAttempt((n) => n + 1) }} data-testid="wm-retry">{t('wmRetry')}</button></p>
+        </div>
+      )}
+      {gm && <p className="note"><a href={gm.image.filePage} target="_blank" rel="noopener noreferrer" data-testid="wm-source">{t('wmOpenSource')}</a> · {gm.image.license}</p>}
       <p className="note"><b>{t('wmSpace')}:</b> {wm.coordinateSpace.orientationNote}{wm.coordinateSpace.symbolic ? ` ${t('wmSymbolic')}` : ''} {wm.coordinateSpace.transformNote}</p>
-      <ol className="wm-list">
+      {imgState === 'loaded' && <ol className="wm-list">
         {wm.annotations.map((a) => <li key={a.id}><button className={`linkish${a.id === selected ? ' on' : ''}`} onClick={() => { onSelect(a.id); focus(a) }}>{a.label}</button></li>)}
-      </ol>
-      {sel && (
+      </ol>}
+      {imgState === 'loaded' && sel && (
         <article className="wm-ann" data-testid="wm-annotation" aria-live="polite">
           <h4>{sel.label}</h4>
           <p><span className={`badge ident ${sel.identification}`}>{t(`wmId_${sel.identification}` as Key)}</span></p>

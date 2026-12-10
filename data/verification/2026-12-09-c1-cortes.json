@@ -1,0 +1,35 @@
+{
+ "batch": "2026-12-09-c1-cortes",
+ "checkedOn": "2026-12-09",
+ "checkedBy": "ai_assistant",
+ "method": "MacNutt's 1908 translation of Cortes' second letter (vol. 1) was downloaded from the Internet Archive and the cited passages read by an AI assistant. NOT reviewed by a human expert.",
+ "sources": {},
+ "claims": {
+  "latin-europe-tenochtitlan-visited-1519": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://archive.org/download/lettersofcorts01cortuoft/lettersofcorts01cortuoft_djvu.txt",
+    "edition": "Letters of Cortes: the five letters of relation to the Emperor Charles V, tr. and ed. F. A. MacNutt, 2 vols (New York/London: Putnam, 1908), vol. 1, via Internet Archive lettersofcorts01cortuoft",
+    "passageNote": "Second letter, vol. 1 pp. 237-262: after six days in the city (arrived 8 Nov 1519) Cortes describes Temixtitan on its lake, its causeways, markets (60,000 people daily) and aqueducts; he states he spent from 8 November 1519 to early May in these affairs.",
+    "checks": {
+     "locator": "partial",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Cortes' spelling in MacNutt's translation is 'Temixtitan'; the exact entry date (8 Nov) is stated in the same letter. 'Entered' is Cortes' own claim."
+   },
+   "set": {
+    "historicalName": "Temixtitan (MacNutt's rendering of Cortes' spelling)",
+    "interpretationNotes": "Cortes' second letter is the Spanish conqueror's report, not Mexica knowledge. Verified in MacNutt 1908; the exact entry date of 8 November 1519 appears in the same letter."
+   },
+   "citationLocators": {
+    "cortes": "Second letter (MacNutt vol. 1, pp. 237-262); date given on p. 'from the eighth of November, 1519'"
+   }
+  }
+ }
+}

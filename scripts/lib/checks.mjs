@@ -2,6 +2,7 @@
 // Returns { errors, warnings } so callers can fail on errors and merely report warnings.
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import Ajv from 'ajv'
 import { ROOT } from './data.mjs'
 
@@ -29,6 +30,11 @@ function checkRings(geom, where, err) {
     else { const a = ring[0], b = ring[ring.length - 1]; if (a[0] !== b[0] || a[1] !== b[1]) err(`${where}: ring is not closed`) }
   }
 }
+
+/** Canonical JSON, identical to canon() in scripts/build_geometry.py, so a committed geometry file can be checked against its source specs without Natural Earth. */
+export const canon = (x) => Array.isArray(x) ? '[' + x.map(canon).join(',') + ']' : x && typeof x === 'object' ? '{' + Object.keys(x).sort().map((k) => JSON.stringify(k) + ':' + canon(x[k])).join(',') + '}' : JSON.stringify(x)
+export const specHash = (features) => crypto.createHash('sha256').update(canon(features.map((f) => ({ id: f.id, geometry: f.geometry })))).digest('hex')
+export const scriptHash = () => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'scripts', 'build_geometry.py'))).digest('hex')
 
 export function validateAtlas(data) {
   const errors = [], warnings = []
@@ -152,7 +158,33 @@ export function validateAtlas(data) {
     walkCoords(g.geometry.coordinates, (c) => { if (!lonLatOk(c)) err(`feature "${f.id}": invalid coordinate ${JSON.stringify(c)}`) })
     checkRings(g.geometry, `feature "${f.id}"`, err)
   }
-  for (const id of geoById.keys()) if (!F.has(id)) err(`modern_geometry.json: geometry for unknown feature "${id}"`)
+  { // stale-geometry guard: the committed modern_geometry.json must have been built from these feature specs and this script
+    const meta = data.modernGeometry?.meta
+    if (data.modernGeometry?.features?.length) {
+      if (!meta) err('modern_geometry.json has no meta block (run: python3 scripts/build_geometry.py)')
+      else {
+        if (meta.specHash !== specHash(data.features)) err('modern_geometry.json is stale: the geometry specs in data/features.json changed since it was built (run: python3 scripts/build_geometry.py)')
+        if (meta.scriptSha256 !== scriptHash()) err('modern_geometry.json is stale: scripts/build_geometry.py changed since it was built (run: python3 scripts/build_geometry.py)')
+      }
+    }
+  }
+  for (const [id, g] of geoById) {
+    if (g.properties?.base) { if (!F.has(g.properties.base) || !/^[a-z0-9-]+~(coastal|point)$/.test(id)) err(`modern_geometry.json: invalid coverage variant "${id}"`); continue }
+    if (!F.has(id)) err(`modern_geometry.json: geometry for unknown feature "${id}"`)
+  }
+  // Coverage-aware drawing: a coastal claim on a polygon needs a coastal band; point/local claims on a polygon need a sourced anchor,
+  // otherwise they are drawn as an unfilled outline ("extent not specified"), which is reported so it stays visible.
+  {
+    const isPoly = (f) => f && (f.geometry?.type === 'countries' || f.geometry?.type === 'circle' || (f.geometry?.type === 'inline' && ['Polygon', 'MultiPolygon'].includes(f.geometry.geojson?.type)))
+    const noBand = new Set(), noAnchor = new Set()
+    for (const c of data.claims || []) {
+      const f = F.get(c.featureId); if (!isPoly(f)) continue
+      if (c.coverage === 'coastal' && !geoById.has(`${c.featureId}~coastal`)) noBand.add(c.featureId)
+      if ((c.coverage === 'point' || c.coverage === 'local') && !geoById.has(`${c.featureId}~point`)) noAnchor.add(c.featureId)
+    }
+    for (const id of noBand) err(`feature "${id}": a claim has coastal coverage but the shape has no coastal band (landlocked or band empty); use another coverage or a coastline feature`)
+    if (noAnchor.size) warn(`${noAnchor.size} polygon feature(s) carry point/local claims but declare no sourced \`anchor\`; they are drawn as outline only: ${[...noAnchor].join(', ')}`)
+  }
   // Misleading-geometry report (aggregated so CI output stays readable)
   const modernUsed = [...new Set((data.claims || []).filter((c) => ['visited', 'reliable'].includes(c.knowledgeType) && F.get(c.featureId)?.geometryQuality === 'modern_reference').map((c) => c.featureId))]
   if (modernUsed.length) warn(`${modernUsed.length} feature(s) draw modern country outlines for visited/reliable knowledge (shown with a "modern reference outline" label): ${modernUsed.join(', ')}`)

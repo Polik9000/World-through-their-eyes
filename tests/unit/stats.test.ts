@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { atlasStats, coverageGrid, documentedOverTime, featureOverlap } from '../../src/lib/stats'
+import { atlasStats, coverageGrid, timelineRanges, documentedOverTime, featureOverlap } from '../../src/lib/stats'
 import { claim, syntheticAtlas } from '../fixtures/synthetic'
 
 const E = 'synthetic-empire', K = 'synthetic-kingdom'
@@ -40,5 +40,34 @@ describe('changes over time and overlap', () => {
   })
   it('overlap is a dataset-overlap measure over documented features only', () => {
     expect(featureOverlap(atlas, E, 200, K, 200)).toMatchObject({ both: 1, onlyA: 1, onlyB: 0 })
+  })
+})
+
+describe('derived timeline ranges', () => {
+  const at = (...years: number[]) => syntheticAtlas(years.map((y, i) => claim({ id: `r${i}`, perspectiveId: E, featureId: 'synthetic-a', knowledgeType: 'visited', firstDocumentedYear: y })))
+  it('never leaves a published claim outside the default grid (early Egyptian, Cook 1769, Humboldt 1803)', () => {
+    for (const ys of [[-2480], [1769], [1803], [-2480, 1803]]) {
+      const a = at(...ys), rows = coverageGrid(a), cells = rows.find((r) => r.perspectiveId === E)!.cells
+      expect(cells.reduce((n, c) => n + c.claims, 0)).toBe(ys.length)
+    }
+    expect(timelineRanges(at(1803)).grid[1]).toBeGreaterThan(1803)
+    expect(timelineRanges(at(-2480)).grid[0]).toBeLessThanOrEqual(-2480)
+  })
+  it('keeps the four ranges separate', () => {
+    const r = timelineRanges(at(-2480, 1803))
+    expect(r.claims).toEqual([-2480, 1803]); expect(r.app).toEqual([-3000, 2026]); expect(r.perspectives[0]).toBe(-500)
+  })
+  it('handles an atlas with no claims: grid follows the modelled periods and every cell is no_data or not_existing', () => {
+    const a = syntheticAtlas([]); const r = timelineRanges(a); expect(r.claims).toBeNull()
+    for (const row of coverageGrid(a)) for (const c of row.cells) expect(['no_data', 'not_existing']).toContain(c.state)
+  })
+  it('puts claims at -1 and 1 in adjacent buckets and never produces a year-0 header', () => {
+    const rows = coverageGrid(at(-1, 1), -400, 400, 400), cells = rows.find((r) => r.perspectiveId === E)!.cells
+    expect(cells.map((c) => [c.from, c.to, c.claims])).toEqual([[-400, -1, 1], [1, 400, 1]])
+    for (const row of coverageGrid(at(-1, 1))) for (const c of row.cells) { expect(c.from).not.toBe(0); expect(c.to).not.toBe(0) }
+  })
+  it('marks a modelled but empty period as no_data rather than ignorance', () => {
+    const cells = coverageGrid(at(-2480), -2800, 400, 400).find((r) => r.perspectiveId === E)!.cells
+    expect(cells.some((c) => c.state === 'no_data')).toBe(true)
   })
 })

@@ -1,0 +1,637 @@
+[
+ {
+  "id": "zhang-qian-xiongnu-steppe-visited--138",
+  "perspectiveId": "zhang-qian",
+  "featureId": "xiongnu-steppe",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -138,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §4–§6, §12"
+   }
+  ],
+  "description": "Zhang Qian says he was seized by the Xiongnu on his way west and held for more than ten years, married and had a son there, and later escaped. A second detention of over a year followed on his return.",
+  "howKnown": "His own report as recorded in Shiji 123",
+  "coverage": "partial",
+  "dimensions": [
+   "existence"
+  ],
+  "earliestPossibleYear": -138,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§4–§6: sent through Xiongnu country, captured, held more than ten years; §12: held again more than a year after returning along the Nan-shan, until the shanyu died.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Years follow Hirth's chronological table (138, 128, 127, 126); the chapter gives only 'more than ten years'."
+  }
+ },
+ {
+  "id": "zhang-qian-ferghana-visited--128",
+  "perspectiveId": "zhang-qian",
+  "featureId": "ferghana",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -128,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §7–§9, §17–§22"
+   }
+  ],
+  "description": "Zhang Qian says he reached Dayuan (Ferghana), where the king gave him a guide to Kangju. His report describes Dayuan: farmers growing rice and wheat, grape wine, many good horses, about seventy walled towns.",
+  "howKnown": "His own report",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment"
+  ],
+  "earliestPossibleYear": -128,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§7–§9: after marching several tens of days west he reached Dayuan and was passed on to Kangju. §17 lists Dayuan among the countries he visited in person; §18–§22 are the description and neighbours.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identification of Dayuan with the Ferghana valley is conventional (Hirth's gloss); no capital is named."
+  }
+ },
+ {
+  "id": "zhang-qian-kangju-visited--128",
+  "perspectiveId": "zhang-qian",
+  "featureId": "kangju",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -128,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §9, §17, §27"
+   }
+  ],
+  "description": "Zhang Qian says he was sent on from Dayuan to Kangju and lists it among the countries he visited in person; he describes it as a nomad country about 2000 li north-west of Dayuan, small, with 80–90 thousand archers.",
+  "howKnown": "His own report",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": -128,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§9: Dayuan sent him on to Kangju, which sent him on to the Da Yuezhi; §17: visited in person; §27: description.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Distances are given in li by the source; the equation Kangju = Sogdiana is a modern gloss."
+  }
+ },
+ {
+  "id": "zhang-qian-yuezhi-visited--128",
+  "perspectiveId": "zhang-qian",
+  "featureId": "yuezhi",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -128,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §10–§11, §29"
+   }
+  ],
+  "description": "Zhang Qian reached the court of the Da Yuezhi, who had conquered Daxia and lived north of the Oxus; he failed to win them as allies against the Xiongnu. His report also tells how they had earlier lived between Dunhuang and the Qilian mountains until the Xiongnu beat them.",
+  "howKnown": "His own report",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": -128,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§10–§11: reached the Yuezhi, who preferred a peaceful life; §29: location north of the Gui (Oxus), neighbours, and their earlier history.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The passage places them by neighbours and distances; the river identification (Oxus) is Hirth's gloss."
+  }
+ },
+ {
+  "id": "zhang-qian-bactra-visited--128",
+  "perspectiveId": "zhang-qian",
+  "featureId": "bactra",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -128,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §11, §46–§51"
+   }
+  ],
+  "description": "Zhang Qian says he went on from the Yuezhi to Daxia (Bactria) and stayed about a year. He describes its walled cities, its lack of a great king, its shrewd traders and weak soldiers, and a population of over a million.",
+  "howKnown": "His own report",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture"
+  ],
+  "earliestPossibleYear": -128,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§11–§12: went through the Yuezhi to Daxia and stayed fully a year; §46–§51: description; capital called Lanshi.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The feature point marks Bactra (Balkh); the chapter names the country, Daxia, and a capital 'Lanshi' whose modern site is not given here."
+  }
+ },
+ {
+  "id": "zhang-qian-shendu-indirect-report--128",
+  "perspectiveId": "zhang-qian",
+  "featureId": "shendu",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -128,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §52–§53"
+   }
+  ],
+  "description": "In Bactria Zhang Qian saw bamboo and cloth from Sichuan and was told they came by trade through Shendu, which he understood to lie several thousand li south-east of Daxia, hot and damp, with elephants used in war. From this he inferred a shorter route to Bactria through Sichuan.",
+  "howKnown": "What he was told in Daxia, plus his own inference",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "connectivity",
+   "environment"
+  ],
+  "earliestPossibleYear": -128,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§53: Zhang Qian's own words: asked how Daxia got Sichuan goods, the people said they bought them in Shendu; he reasons that Shendu cannot be far from Shu.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The inference is his; the passage does not say Shendu was visited or that a Sichuan–India route existed. 'Shendu = India' is Hirth's gloss."
+  }
+ },
+ {
+  "id": "zhang-qian-anxi-parthia-indirect-report--128",
+  "perspectiveId": "zhang-qian",
+  "featureId": "anxi-parthia",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -128,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §30–§38"
+   }
+  ],
+  "description": "Zhang Qian reports on Anxi (Parthia): several thousand li west of the Da Yuezhi, close to the Oxus, farming people with grape wine, hundreds of cities, merchants travelling by cart and boat, silver coins stamped with the king's face, and writing on leather.",
+  "howKnown": "What he was told in Central Asia",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture"
+  ],
+  "earliestPossibleYear": -128,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§30–§38 give the description and directions; Zhang Qian is not said to have gone there.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The chapter places Anxi west of the Yuezhi, not (as an older atlas claim said) west of Daxia. Whether his information came from Yuezhi, Daxia or other informants is not stated."
+  }
+ },
+ {
+  "id": "zhang-qian-tiaozhi-indirect-report--128",
+  "perspectiveId": "zhang-qian",
+  "featureId": "tiaozhi",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -128,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §39–§44"
+   }
+  ],
+  "description": "Zhang Qian's report places Lixian (Hirth: Syria) and Tiaozhi (Hirth: Chaldea) several thousand li west of Anxi near the Western Sea: hot and damp, rice fields, a huge bird with eggs like jars, and clever jugglers.",
+  "howKnown": "What he was told",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment"
+  ],
+  "earliestPossibleYear": -128,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§39–§44: description of Tiaozhi and the statement that Anxi regards it as a dependency.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identifications are Hirth's glosses and are debated; the 'huge bird' is often taken to be the ostrich, which the text does not say."
+  }
+ },
+ {
+  "id": "zhang-qian-tiaozhi-legendary-ruoshui-128",
+  "perspectiveId": "zhang-qian",
+  "featureId": "tiaozhi",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": -128,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §45"
+   }
+  ],
+  "description": "The chapter records that the old men of Anxi hold a tradition that the Weak Water and the Queen Mother of the West are in Tiaozhi, though no one has seen them there.",
+  "howKnown": "A tradition reported from Anxi",
+  "coverage": "point",
+  "dimensions": [
+   "existence"
+  ],
+  "earliestPossibleYear": -128,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§45: the old people in Anxi maintain the tradition; the passage itself says they have not been seen there.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The report concerns a tradition held in Anxi; it is not evidence about Tiaozhi itself."
+  }
+ },
+ {
+  "id": "zhang-qian-yancai-mentioned-128",
+  "perspectiveId": "zhang-qian",
+  "featureId": "yancai",
+  "knowledgeType": "mentioned",
+  "firstDocumentedYear": -128,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §28"
+   }
+  ],
+  "description": "Yancai is described as a nomad state about 2000 li north-west of Kangju, with over a hundred thousand archers, near a 'great marsh' without a limit, which the text calls the Northern Sea.",
+  "howKnown": "What he was told",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "extent"
+  ],
+  "earliestPossibleYear": -128,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§28: description; the text calls the water the Northern Sea.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth glosses the marsh as the Sea of Azov, which the text does not say. The 'sea without limit' is the report's own wording."
+  }
+ },
+ {
+  "id": "zhang-qian-wusun-indirect-report--128",
+  "perspectiveId": "zhang-qian",
+  "featureId": "wusun",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -128,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §25–§26"
+   }
+  ],
+  "description": "Zhang Qian reports the Wusun as nomads about 2000 li north-east of Dayuan with tens of thousands of archers, formerly subject to the Xiongnu and now nominally so.",
+  "howKnown": "What he was told while in Central Asia and among the Xiongnu",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": -128,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§25–§26: description, distance and political status; §62 shows he also heard of them while with the Xiongnu.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth's equation of the Wusun with a Central Asian people is conventional."
+  }
+ },
+ {
+  "id": "zhang-qian-wusun-legendary-kunmo-128",
+  "perspectiveId": "zhang-qian",
+  "featureId": "wusun",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": -128,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §62–§65"
+   }
+  ],
+  "description": "Zhang Qian relates the story of the Wusun king Kunmo, abandoned as an infant in the wilderness and fed by a blackbird and nursed by a she-wolf, whom the shanyu raised as a wonder.",
+  "howKnown": "A story heard among the Xiongnu",
+  "coverage": "point",
+  "dimensions": [
+   "culture"
+  ],
+  "earliestPossibleYear": -128,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§62–§65: Zhang Qian reports the foundling story as something he heard while living among the Xiongnu.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A foundation legend repeated in an official report; it is not geographical evidence."
+  }
+ },
+ {
+  "id": "zhang-qian-wusun-visited--115",
+  "perspectiveId": "zhang-qian",
+  "featureId": "wusun",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": -115,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §67–§73"
+   }
+  ],
+  "description": "Sent back in 115 BCE with 300 men to win the Wusun as allies, Zhang Qian reached the Wusun court, and sent assistant envoys on to Dayuan, Kangju, the Yuezhi, Daxia, Anxi, Shendu and Khotan.",
+  "howKnown": "His second mission as recorded in Shiji 123",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": -115,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§67–§73: the mission, his reception by the king, the failure to persuade him, and the assistant envoys sent in several directions.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year 115 follows Hirth's table; the chapter gives no year for the mission."
+  }
+ },
+ {
+  "id": "zhang-qian-khotan-indirect-report--126",
+  "perspectiveId": "zhang-qian",
+  "featureId": "khotan",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -126,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §22–§23"
+   }
+  ],
+  "description": "In his report Zhang Qian says the rivers west of Yutian (Khotan) flow west into the Western Sea and those east of it flow east into the Salt Lake, that jade is plentiful there, and that the source of the Yellow River lies south of it.",
+  "howKnown": "Part of the report to the emperor after his return",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment"
+  ],
+  "earliestPossibleYear": -126,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§22–§23 give Yutian's position east of Dayuan, the divided drainage, jade and the Yellow River claim.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The geography is as he reported it; it is not a modern account of the Tarim drainage."
+  }
+ },
+ {
+  "id": "zhang-qian-lop-misconception--126",
+  "perspectiveId": "zhang-qian",
+  "featureId": "lop",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": -126,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "shiji",
+    "locator": "ch. 123, Hirth §23"
+   }
+  ],
+  "description": "Zhang Qian's report holds that the Salt Lake (Lop Nor) drains underground and that the Yellow River rises south of Yutian, so that the river's source lay far to the west of China.",
+  "howKnown": "Part of the report to the emperor",
+  "coverage": "point",
+  "dimensions": [
+   "environment",
+   "connectivity",
+   "distance"
+  ],
+  "earliestPossibleYear": -126,
+  "retrospective": true,
+  "evidenceYear": -99,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "passageNote": "§23: the Salt Lake flows underground; the Yellow River arises to the south of Yutian; the lake is perhaps 5000 li from Chang'an.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Classified a misconception because the Yellow River does not rise there; the report's 'underground flow' is its own wording. The Lop Nor point is the later (Polo-era) feature."
+  }
+ }
+]

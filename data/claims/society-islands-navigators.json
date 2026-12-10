@@ -1,0 +1,140 @@
+[
+ {
+  "id": "society-islands-navigators-society-islands-indirect-report-navigation-1769",
+  "perspectiveId": "society-islands-navigators",
+  "featureId": "society-islands",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1769,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Section '[August 1769. At Raiatea.]', paragraph on canoes ('In these Proes, or Pahies as they call them')"
+   }
+  ],
+  "description": "Cook writes that, from all the accounts he could learn, the people of these islands sail from island to island for several hundred leagues, steering by the sun by day and the moon and stars by night.",
+  "howKnown": "Cook's inference from accounts given by islanders; Cook did not see these voyages",
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity",
+   "distance",
+   "direction",
+   "cosmology"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'from all the accounts we can learn, these people sail in those Seas from Island to Island for several hundred Leagues, the Sun serving them for a Compass by day, and the Moon and Stars by night.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Cook relays accounts, not observations; the passage gives no detail of method, and the cultural knowledge it implies is held by navigators and pilots, not by every islander."
+  },
+  "interpretationNotes": "A secondhand European summary of how navigation was said to work; the sources named are 'accounts' from several islanders. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "profession_accessible",
+  "subgroup": "navigators and informants questioned by Cook"
+ },
+ {
+  "id": "society-islands-navigators-tupaia-chart-islands-indirect-report-1769",
+  "perspectiveId": "society-islands-navigators",
+  "featureId": "tupaia-chart-islands",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1769,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Section 'Society Islands to New Zealand' paragraph beginning 'I have before hinted that these People have an Extensive knowledge'"
+   }
+  ],
+  "description": "Cook says Tupia 'as well as several others' gave an account of upwards of 70 islands, that their locations were vague, and that the accounts of different people differed in names and numbers.",
+  "howKnown": "Cook's journal, from several informants",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "extent",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'these People have an Extensive knowledge of the Islands situated in these Seas. Tupia, as well as several others, hath given us an account of upwards of 70'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The number is a European count of names; the chart and list record only part of what the informants knew. Cook's difficulty in matching names is his, owing partly to pronunciation, as he himself says."
+  },
+  "interpretationNotes": "The knowledge is that of Tupaia and other named informants, not of every Tahitian. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "profession_accessible",
+  "subgroup": "navigators and informants questioned by Cook"
+ },
+ {
+  "id": "society-islands-navigators-boscawen-keppel-islands-indirect-report-1769",
+  "perspectiveId": "society-islands-navigators",
+  "featureId": "boscawen-keppel-islands",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1769,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Section 'Of the Austral Group' (Aug 1769), paragraph beginning 'Since we have left Ulietea Tupia hath been very desirous'"
+   }
+  ],
+  "description": "Cook records Tupia's statement that the large canoes ('Pahies') sail much faster than the ship, taking 10 or 12 days to the western islands and 30 or more to return, and concludes they may easily sail 40 leagues a day or more.",
+  "howKnown": "Cook's journal, as told by Tupia",
+  "coverage": "partial",
+  "dimensions": [
+   "distance",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'They are 10 or 12 days in going thither, and 30 or more in coming Back, and that their Pahies ... sails much faster than this Ship. All this I believe to be true, and therefore they may with Ease sail 40 Leagues a day or more.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Speed and days are Tupia's account; the 40 leagues a day is Cook's calculation from it."
+  },
+  "interpretationNotes": "Cook's own inference about speed; included because it shows what Cook understood, not as a measurement of any canoe. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
+  "attribution": "profession_accessible",
+  "subgroup": "navigators and informants questioned by Cook"
+ }
+]

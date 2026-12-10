@@ -1,0 +1,405 @@
+{
+ "batch": "2026-12-09-strabo",
+ "checkedOn": "2026-12-09",
+ "checkedBy": "ai_assistant",
+ "method": "Strabo's Geography in the Hamilton-Falconer translation (Perseus TEI tlg0099.tlg001.perseus-eng4, books 1-17) was fetched from the Perseus canonical-greekLit repository and the cited sections (and Strabo's own related sections, e.g. 2.1.9, 17.3.24-25) were read by an AI assistant. NOT reviewed by a human expert. The Jones (perseus-eng3) text cached locally covers only books 6-14, so eng4 was used throughout; its book.chapter.section numbering matches the standard Casaubon/Loeb division at the sections used. Translator footnotes are not treated as Strabo's words.",
+ "sources": {
+  "strabo": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-09",
+    "urls": [
+     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml"
+    ],
+    "identifiers": {
+     "cts": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4"
+    }
+   },
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml"
+  }
+ },
+ "corrections": [
+  "greek-sri-lanka-indirect_report--325: Onesicritus's size for Taprobane is 5000 stadia (smaller than Eratosthenes' 8000), not 'a very large figure'; description rewritten.",
+  "greek-britain-indirect_report--325: Pytheas is reported to have travelled Britain on foot with a circumference over 40,000 stadia (Strabo 2.4.1); 'circumnavigation' is not in the passage and was removed from the description.",
+  "greek-india-reliable--300: Strabo 2.1.9 calls Megasthenes one of the liars about India, so the 'reliable' classification is not supported; flagged in interpretationNotes and description reworded (knowledgeType left unchanged to keep the id).",
+  "greek-palibothra-reliable--300: Strabo 15.1.36 does not itself credit Megasthenes with the Palibothra dimensions and calls the people Prasii; description narrowed, 'Mauryan' removed, Strabo citation added.",
+  "rome-greece-visited-20: Description narrowed to Strabo 17.3.25 (Achaia a consular government); unsupported '27 BCE' and 'familiar to Roman elites' removed.",
+  "rome-anatolia-visited-20: Description rewritten from 'Strabo describes Anatolia in detail' to the provincial arrangements actually stated in 17.3.25, 12.1.4, 12.3.1.",
+  "rome-levant-visited-20: Narrowed to Commagene as a Roman province and Pompey's acts in Phoenicia and Judaea (16.2.3, .18, .46); the 64 BCE date is not in the passage.",
+  "rome-libya-visited-20: Dates 146/74 BCE removed (not in Strabo); description now states Strabo 17.3.24-25: Mediterranean coast Roman, Mauretania under Ptolemy excepted.",
+  "rome-iberia-visited-14: '197 BCE' and 'fully conquered under Augustus' not found in 3.4.20; description narrowed to the provincial arrangement and garrison.",
+  "rome-germania-visited-14: Description narrowed to what 7.1.3-4 and 7.2.4 say; 'abandoned after 9 CE' is not in Strabo.",
+  "rome-arabia-visited-14: Description narrowed: expedition reached Marsiaba and stopped two days short of the aromatic region; Strabo judges it of little use."
+ ],
+ "claims": {
+  "greek-sri-lanka-indirect_report--325": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 15.1.14 gives Eratosthenes' account of Taprobane: an island out at sea, seven days' sail south of the southernmost parts of India, about 8000 stadia long (the translators note that Groskurd reads 5000), producing elephants. 15.1.15 gives Onesicritus: 5000 stadia without separating length and breadth, twenty days' sail from the mainland, a difficult and dangerous voyage, the most southerly of several islands between it and India, with whale-like sea animals. The island is reported, not visited, by these authors. The claim's statement that Onesicritus gives 'a very large figure' is contradicted: his figure (5000) is the smaller of the two. That Onesicritus belonged to Alexander's company, and the date c. 325 BCE, are not stated in these two sections.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "not_supported",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Perspective/date: the passage reports earlier authors (Onesicritus, Eratosthenes) through Strabo, composed c. 7 BCE-23 CE; the link to Alexander's expedition is from outside the passage. Eratosthenes was not one of Alexander's companions; the 8000-stadia figure is textually uncertain."
+   },
+   "set": {
+    "description": "Strabo (15.1.14-15) reports two earlier accounts of Taprobane, a large island south of India: Eratosthenes gives about 8000 stadia in length and seven days' sail from India (the figure is textually uncertain), while Onesicritus gives 5000 stadia, twenty days' sail and a dangerous crossing. The sources disagree on size and distance; Onesicritus's figure is the smaller.",
+    "interpretationNotes": "Corrected 2026-12-09: the earlier description said Onesicritus gives a very large figure; Strabo 15.1.14-15 gives him 5000 stadia against Eratosthenes' 8000. Only Onesicritus belongs to Alexander's circle; Eratosthenes is a later scholar. All of this is retrospective report through Strabo."
+   },
+   "citationLocators": {
+    "strabo": "15.1.14-15 (Hamilton-Falconer): Eratosthenes 8000 stadia, 7 days' sail; Onesicritus 5000 stadia, 20 days' sail"
+   }
+  },
+  "greek-britain-indirect_report--325": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 2.4.1, reporting Polybius' Chorography of Europe: Pytheas states that he travelled all over Britain on foot and that the island is above 40,000 stadia in circumference; Pytheas also claims, after returning, to have traversed the coasts of Europe from Gades to the Don. 2.4.2: Polybius asks how a private man of narrow means could have done such voyages and criticises Eratosthenes for trusting him (Dicaearchus did not believe him). Strabo 1.4.3 adds that Pytheas gave Britain a length of over 20,000 stadia (Strabo says about 5000) and that he is a man on whom no reliance can be placed. So the passage supports a reported claim of travel and measurement and the later criticism. It does NOT say 'circumnavigation': the claim is on foot, with a circumference figure. The date c. 325 BCE is not given in the passages.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Pytheas's own text is lost; Strabo quotes Polybius (c. 150 BCE) who is hostile to him, so the report is doubly filtered. The voyage date (c. 330-320 BCE) comes from outside these passages."
+   },
+   "set": {
+    "description": "Pytheas of Massalia is reported (by Polybius, quoted in Strabo 2.4.1) to have claimed that he travelled all over Britain on foot and that the island is more than 40,000 stadia in circumference; Strabo (1.4.3) adds that Pytheas gave it a length of over 20,000 stadia. Polybius and Strabo reject these claims; the original account is lost."
+   },
+   "citationLocators": {
+    "strabo": "2.4.1-2 (Polybius on Pytheas); 1.4.3 (Strabo's own criticism)"
+   }
+  },
+  "greek-thule-mentioned--325": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 1.4.2: the parallel of Thule 'which Pytheas says is six days' sail north from Britain, and near the Frozen Sea'. 2.4.1 (via Polybius): Pytheas describes Thule and neighbouring places, where earth, sea and air are said to be blended into a sponge-like mass that can be neither walked nor sailed; he says he saw this himself and reports the rest from others. 1.4.3: Strabo calls Pytheas a man on whom no reliance can be placed and notes that writers who have seen Britain and Ierne make no mention of Thule. 2.4.2: Polybius rejects him. This supports the narrowed claim: Pytheas reported a land six days north of Britain and ancient critics rejected it.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Date c. 325 BCE is not in the passages. The passages give no modern location; the 'Iceland' gloss in the translation is the editors', and the atlas point (Shetland) is a modern guess, not Strabo's. Pytheas's own words are lost."
+   },
+   "set": {
+    "interpretationNotes": "Strabo 1.4.2 and 2.4.1 report Pytheas's Thule as six days' sail north of Britain, near the Frozen Sea, with a sponge-like blend of earth, sea and air; Strabo (1.4.3) and Polybius (2.4.2) reject Pytheas. The map point is a modern identification, not given in the passages. Everything is retrospective, via Polybius and Strabo."
+   },
+   "citationLocators": {
+    "strabo": "1.4.2-5 (Strabo on Pytheas and Thule); 2.4.1-2 (Polybius via Strabo)"
+   }
+  },
+  "greek-india-reliable--300": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 15.1.35: Megasthenes says the ordinary width of the Ganges is 100 stadia and its least depth twenty orguiae. 15.1.36: Palibothra stands at the confluence of the Ganges and another river, 80 stadia long and 15 broad, wooden-walled, in the country of the Prasii; Megasthenes had been sent on an embassy to the king, named Sandrocottus. 15.1.53: Megasthenes was in Sandrocottus's camp of 400,000 men and saw few thefts. 15.1.55 describes court customs (the section's attribution to Megasthenes is not written in the section itself). 15.1.37 and 15.1.57 report Megasthenes on tigers, gold-dust tax and fabulous peoples. This supports that Megasthenes' reports on the Ganges valley survive through Strabo. It does NOT support 'reliable': Strabo 2.1.9 says of the writers on India that Deimachus holds the first place among liars, Megasthenes comes next, and no faith can be placed in them, citing the fables of ears large enough to sleep in, men without mouths, and the Cranes and Pygmies; in 15.1.57 he calls Megasthenes's gold-dust account the more probable one.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "not_supported"
+    },
+    "uncertainty": "Strabo's judgement is polemical and he himself used Megasthenes. The classification 'reliable' (accurate description) is not supported by Strabo, who rates Megasthenes a liar in 2.1.9 and quotes him for some exaggerations (Ganges 100 stadia). 'Mauryan' and the date are not in the passages. The knowledgeType is left as 'reliable' pending an editorial decision because changing it would alter the claim id; 'visited' (Megasthenes was physically at Sandrocottus's court, 15.1.53, 2.1.9) fits the passages better."
+   },
+   "set": {
+    "description": "Megasthenes, envoy to the ruler Sandrocottus at Palibothra, is cited by Strabo for the Ganges' breadth (100 stadia), the location and layout of Palibothra, and Indian customs and animals. The work is lost and survives only in later authors; Strabo himself calls Megasthenes unreliable on India (2.1.9) while accepting some of his statements (15.1.57).",
+    "interpretationNotes": "Flagged 2026-12-09: Strabo 2.1.9 rates Megasthenes among the unreliable writers on India, so 'reliable' is a weak label for this claim; Megasthenes's own presence at Sandrocottus's court is stated in 15.1.53 and 2.1.9, so 'visited' would fit better (not changed here because the id encodes the knowledge type). Identification of Sandrocottus with Chandragupta Maurya is modern, not in Strabo."
+   },
+   "citationLocators": {
+    "strabo": "15.1.35-37, 15.1.53-57 (Megasthenes quoted); 2.1.9 (Strabo's judgement)"
+   }
+  },
+  "greek-palibothra-reliable--300": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 15.1.36: 'At the confluence of the Ganges and of another river ... is situated (the city) Palibothra, in length 80, and in breadth 15 stadia', wooden wall with arrow-openings, a ditch for defence and sewage, people called Prasii; the king bears the surname Palibothrus 'as the king to whom Megasthenes was sent on an embassy had the name of Sandrocottus'. Strabo here does not name Megasthenes as the source of the city's dimensions (the preceding section, 15.1.35, quotes Megasthenes on the Ganges), and he calls the people Prasii, not Mauryan; 'capital of the Mauryan kingdom' is a modern identification. 2.1.9 confirms Megasthenes was sent as ambassador to Palimbothra.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "Whether the 80x15-stadia description is Megasthenes's own is an inference (it is usually attributed to him, but that attribution is not stated in 15.1.36 and Arrian was not read). 'Mauryan' and the date c. 300 BCE are not in the passage."
+   },
+   "set": {
+    "description": "Palibothra, a city at the confluence of the Ganges and another river in the country of the Prasii, 80 stadia long and 15 broad with a wooden wall. Megasthenes was sent as envoy to its king (Sandrocottus), and Strabo 15.1.36 gives the city's description; the report is transmitted via Strabo and is probably, but not explicitly, Megasthenes's.",
+    "citations": [
+     {
+      "sourceId": "megasthenes",
+      "locator": "Fragments, as preserved in Strabo 15.1.35-36 and 2.1.9 (Megasthenes' embassy to Palibothra)"
+     },
+     {
+      "sourceId": "strabo",
+      "locator": "15.1.36 (Palibothra); 2.1.9 (Megasthenes as ambassador to Palimbothra)"
+     }
+    ]
+   }
+  },
+  "rome-italy-visited-20": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 6.4.2: the Romans possessed Italy and prepared it 'as a centre from whence to enforce their universal dominion'; the section runs through their conquest of the Latins, Tyrrheni, Gauls of the Po, Samnites and Tarentines to the rest of Italy, and describes Italy and Rome under Augustus and Tiberius. 17.3.24: Rome began from a single city and took Italy by war and prudent administration. This supports Italy as the heartland of the Roman state.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The editor's footnote dates book 6 to A.D. 18, so the c. 20 CE date is approximate. The locator was narrowed from 'Book 5' (Italy north/central) to 6.4.2 and 17.3.24, which speak of Rome and Italy as a whole; book 5 describes the geography, not read in full."
+   },
+   "set": {
+    "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Locators: 6.4.2 and 17.3.24 (Rome's possession of Italy)."
+   },
+   "citationLocators": {
+    "strabo": "6.4.2 (Rome's possession of Italy); 17.3.24 (Rome's growth from the single city to Italy); book 5 describes the peninsula (not read)"
+   }
+  },
+  "rome-greece-visited-20": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 17.3.25: in Augustus's arrangement Achaia, 'extending to Thessaly, the Aetolians, Acarnanians, and the Epirotic nations who border upon Macedonia', is the seventh of ten consular governments in Europe and the adjacent islands, with Macedonia and Illyria the fifth and sixth. The claim's '27 BCE' and 'long familiar to Roman elites' are not in the passage; Books 8-9 (the descriptive books) were not read in detail.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Narrowed to what 17.3.25 says. The 27 BCE date and elite familiarity are not in the passage."
+   },
+   "set": {
+    "description": "Achaia, from the Peloponnese north to Thessaly, Aetolia, Acarnania and the Epirote peoples bordering Macedonia, was in Strabo's time one of the ten consular governments of Europe in Augustus's arrangement (Strabo 17.3.25).",
+    "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The earlier description gave 27 BCE and 'long familiar to Roman elites'; neither is in the passage cited here."
+   },
+   "citationLocators": {
+    "strabo": "17.3.25 (Achaia as the seventh consular government); Books 8-9 describe the country (not read in detail)"
+   }
+  },
+  "rome-anatolia-visited-20": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 17.3.25: 'Asia within the Halys and Taurus' (except the Galatians and the nations under Amyntas) and Bithynia with the Propontis and parts of Pontus were consular governments. 12.1.4: on the death of King Archelaus 'Caesar and the senate decreed that it should be a Roman province' (Cappadocia). 12.3.1: Pontus lands were annexed to Bithynia 'so that out of both there was formed one province'. This supports Roman provincial rule over much of Anatolia. The original wording ('Strabo, from Pontus, describes Anatolia in detail') is true of books 12-14 but is not a claim about Roman knowledge.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Parts of the interior stayed under native rulers or tetrarchs in the passages, so rule was not uniform."
+   },
+   "set": {
+    "description": "Much of Anatolia was under Roman provincial rule in Strabo's time: Asia within the Halys and Taurus and Bithynia-Pontus were consular governments (17.3.25, 12.3.1), Cappadocia became a province after Archelaus's death (12.1.4), while Galatians and some peoples remained under native rulers.",
+    "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The earlier description only said that Strabo describes Anatolia in detail."
+   },
+   "citationLocators": {
+    "strabo": "17.3.25; 12.1.4 (Cappadocia a Roman province); 12.3.1 (Pontus joined to Bithynia); Books 12-14 describe the region"
+   }
+  },
+  "rome-levant-visited-20": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 16.2.3: Commagene, with Samosata, 'at present is a (Roman) province'. 16.2.18: Pompey destroyed the robber strongholds above Byblos and Berytus in Phoenicia. 16.2.46: Pompey curtailed the territory the Jews had seized and gave Hyrcanus the priesthood; Herod later received the title of king from Antony and Augustus. This supports Roman power in Syria-Phoenicia-Judaea; Strabo does not state that Syria became a province in 64 BCE in the sections read, and the passages do not cover Arabia (the locator also listed 'Arabia').",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Narrowed. The 64 BCE date is not in the passages; a general statement that Syria was a province was not found in the sections read."
+   },
+   "set": {
+    "description": "Roman power in Syria, Phoenicia and Judaea as described by Strabo: Commagene was a Roman province, Pompey suppressed the Phoenician robber strongholds and reduced the Jewish state, and Herod was made king through Rome (Strabo 16.2.3, 16.2.18, 16.2.46).",
+    "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The 64 BCE provincial date is not in the passages read."
+   },
+   "citationLocators": {
+    "strabo": "16.2.3, 16.2.18, 16.2.46 (Syria, Phoenicia, Judaea under Roman power)"
+   }
+  },
+  "rome-libya-visited-20": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 17.3.24: of Africa 'the whole sea-coast on the Mediterranean is in their power'; the rest is uninhabited or nomadic. 17.3.25: 'the whole of Africa in possession of the Romans', excepting the part under Juba and now his son Ptolemy, was a consular government; the eighth consular government was Crete 'with Cyrenaea'. This supports Roman administration of the Mediterranean coast including Cyrenaica, with Mauretania excepted. The dates 146 and 74 BCE are not in the passages (146 appears only in a translator's footnote).",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The dates in the original description are from outside the passage."
+   },
+   "set": {
+    "description": "The Mediterranean coast of Africa was under Roman rule in Strabo's time: Africa was a consular government (except the kingdom of Juba and then Ptolemy in Mauretania), and Cyrenaea was joined to Crete as another (Strabo 17.3.24-25).",
+    "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The earlier dates 146 and 74 BCE are not in the passages."
+   },
+   "citationLocators": {
+    "strabo": "17.3.24-25 (Africa and Cyrenaea; Mauretania under Juba's son Ptolemy)"
+   }
+  },
+  "rome-iberia-visited-14": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 3.4.20: in his own time the provinces are divided between people and emperor; Baetica belongs to the people (a praetor with quaestor and legate), Lusitania and the larger remainder of Iberia belong to the emperor, the latter governed by a consul with about three legions and three legates; the consul winters at Carthage (Nova) or Tarraco. 17.3.25: Further Spain around the Baetis was one of the two first consular governments. This supports Roman provincial administration of Iberia c. 20 CE. The claim's 197 BCE date and 'fully conquered under Augustus' are not in these passages (the passage notes Gallician, Asturian and Cantabrian peoples on the frontier, not read here); Res Gestae 26 was not checked.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Only the Strabo citation was checked; the Res Gestae citation was not read."
+   },
+   "set": {
+    "description": "Iberia was divided into Roman provinces in Strabo's time: Baetica under the people's praetor, Lusitania and the remaining majority of the peninsula under the emperor's legates, with a consul commanding about three legions (Strabo 3.4.20; 17.3.25).",
+    "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The earlier '197 BCE' and 'fully conquered' are not in Strabo 3.4.20."
+   },
+   "citationLocators": {
+    "strabo": "3.4.20 (provincial division and garrison of Iberia); 17.3.25 (Further Spain a consular government)"
+   }
+  },
+  "rome-germania-visited-14": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 7.1.3: Germans between the Rhine and the Elbe; some peoples 'transplanted by the Romans into Keltica'; Drusus Germanicus defeated the Bructeri in a naval engagement on the Ems, subdued most German tribes and the coastal islands, and died between the Sala and the Rhine. 7.1.4: these nations became known through wars with the Romans; knowledge would be greater 'if Augustus had permitted his generals to pass the Elbe'; Varus lost three legions by ambush among the Cherusci; Germanicus celebrated a triumph over German captives. 7.2.4: the Romans 'as yet' have not sailed coastwise beyond the Elbe. This supports Roman campaigns reaching the Elbe region and stopping there. Strabo does not say that the conquest was 'abandoned after 9 CE'; the Varus disaster is dated only by context, and the Res Gestae part of the claim was not checked.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. 'Visited' is again the atlas convention: the passage speaks of wars and knowledge from them."
+   },
+   "set": {
+    "description": "Roman campaigns in Germany reached the Rhine-Elbe region (Drusus beat the Bructeri on the Ems and died between the Sala and the Rhine); Augustus did not allow his generals to cross the Elbe, Varus's legions were destroyed by the Cherusci, and Germanicus triumphed over German captives (Strabo 7.1.3-4); the Romans had not sailed beyond the Elbe (7.2.4).",
+    "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. The earlier phrase 'conquest abandoned after 9 CE' is not in Strabo; the passages give Augustus's decision not to cross the Elbe and the Varus disaster, without dates."
+   },
+   "citationLocators": {
+    "strabo": "7.1.3-4; 7.2.4"
+   }
+  },
+  "rome-arabia-visited-14": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 16.4.22: Augustus sent Aelius Gallus to explore Arabia and Ethiopia, intending to conciliate or subdue the Arabians. 16.4.23: Gallus built about 80 warships and 130 transports at Cleopatris and embarked about 10,000 men (Romans and allies, incl. 500 Jews and 1000 Nabataeans), reaching Leuce-Come after hardships through the treachery of Syllaeus. 16.4.24: he marched through the lands of Aretas and the nomad Ararene, took Negrani and other cities, besieged Marsiaba (Rhammanitae, subjects of Ilasarus) for six days and gave up for want of water, 'two days' march from the aromatic region'; the outward journey took six months, the return sixty days. Strabo concludes that the expedition contributed little to knowledge of the country. So Roman forces reached the interior of southern Arabia but not the incense land itself. The dates 26-25 BCE are not in these sections.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Marsiaba's location is debated (translator's note refers to modern discussion); 'reached Arabia Felix' is therefore narrowed to 'reached Marsiaba'. The Res Gestae 26 citation was not checked. Dates not in these sections."
+   },
+   "set": {
+    "description": "Aelius Gallus's expedition for Augustus marched through Nabataean and Arabian lands to Marsiaba, a city of the Rhammanitae in southern Arabia, which he besieged for six days before giving up for lack of water, two days' march from the aromatic region; Strabo says the expedition added little to Roman knowledge (16.4.22-24).",
+    "interpretationNotes": "Narrowed 2026-12-09: Strabo's account has the army stop at Marsiaba two days short of the incense country, and he judges the expedition of little use for knowledge. The 26-25 BCE date is not in the sections read."
+   },
+   "citationLocators": {
+    "strabo": "16.4.22-24 (Aelius Gallus; Marsiaba, two days from the aromatic region)"
+   }
+  },
+  "rome-black-sea-steppe-reliable-20": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-09",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton and W. Falconer (Perseus Digital Library TEI, urn:cts:greekLit:tlg0099.tlg001.perseus-eng4, CC BY-SA). Book.chapter.section numbers are those of this edition. The translators' footnotes (dates, identifications such as 'Iceland' or 'Pataliputra') are the editors' glosses, not Strabo's words, and are not used as evidence.",
+    "passageNote": "Strabo 7.4.3-4 (Tauric Chersonese): the Chersonesite city fell under Mithridates, then the Bosporan princes, and 'after him it became subject to the Romans'. 7.3.12-13 mentions the Dacians' conflict with the Romans and the Roman transport of stores on the Danube. The sections read confirm that Book 7 describes the Pontic coast and Scythia, and that parts were under or adjacent to Rome, but they do not say that Rome's knowledge came 'from the Black Sea cities and Greek sources'. The claim therefore remains only locator-confirmed.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "unchecked"
+    },
+    "uncertainty": "The sections were sampled, not read through; the source-of-knowledge assertion is an unsupported general statement. Strabo himself comes from the Pontic region, so his own local knowledge may differ from the Roman state's."
+   },
+   "set": {
+    "interpretationNotes": "Strabo is a Greek author from Amaseia describing Roman power; the 'visited' label for the Roman state is the atlas's modelling convention for territory under Roman administration, not a statement in Strabo about visiting. Strabo's own origin on the Pontic coast makes this a poor proxy for what the Roman state knew; the passages sampled (7.4.3-4, 7.3.12-13) show Roman wars and rule at the edge of the region, not the stated source of Roman knowledge."
+   },
+   "citationLocators": {
+    "strabo": "Book 7: 7.3.12-13 (Dacians and Romans), 7.4.3-4 (Chersonese subject to Rome); sampled"
+   }
+  }
+ }
+}

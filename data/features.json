@@ -175,9 +175,15 @@
    "iso": [
     "ESP",
     "PRT"
+   ],
+   "home": [
+    -10.5,
+    35.5,
+    4.6,
+    44.2
    ]
   },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders. Overseas territories and remote islands of the modern states (e.g. French Guiana, Réunion, Canary Islands, Azores, Svalbard, Ryukyu) are removed with a `home` box; see docs/audits/GEOMETRY_AUDIT.md."
  },
  {
   "id": "gaul",
@@ -189,9 +195,23 @@
     "FRA",
     "BEL",
     "LUX"
+   ],
+   "home": [
+    -5.5,
+    41.2,
+    9.8,
+    51.2
+   ],
+   "exclude": [
+    [
+     8.4,
+     41.3,
+     9.7,
+     43.1
+    ]
    ]
   },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders. Overseas territories and remote islands of the modern states (e.g. French Guiana, Réunion, Canary Islands, Azores, Svalbard, Ryukyu) are removed with a `home` box; see docs/audits/GEOMETRY_AUDIT.md. Corsica is excluded."
  },
  {
   "id": "britain",
@@ -241,9 +261,15 @@
     "SWE",
     "DNK",
     "FIN"
+   ],
+   "home": [
+    4,
+    55,
+    32,
+    72
    ]
   },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders. Overseas territories and remote islands of the modern states (e.g. French Guiana, Réunion, Canary Islands, Azores, Svalbard, Ryukyu) are removed with a `home` box; see docs/audits/GEOMETRY_AUDIT.md."
  },
  {
   "id": "iceland",
@@ -377,9 +403,17 @@
     "PAK",
     "BGD",
     "NPL"
+   ],
+   "exclude": [
+    [
+     91.5,
+     5.5,
+     94.5,
+     14.5
+    ]
    ]
   },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders. The Andaman and Nicobar Islands (modern Indian territory) are excluded."
  },
  {
   "id": "sri-lanka",
@@ -426,9 +460,15 @@
    "type": "countries",
    "iso": [
     "JPN"
+   ],
+   "home": [
+    128,
+    30,
+    146,
+    41.7
    ]
   },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders. Overseas territories and remote islands of the modern states (e.g. French Guiana, Réunion, Canary Islands, Azores, Svalbard, Ryukyu) are removed with a `home` box; see docs/audits/GEOMETRY_AUDIT.md. Hokkaido is also excluded: it was not part of the Japanese state in the periods covered."
  },
  {
   "id": "maghreb",
@@ -556,7 +596,8 @@
    "iso": [
     "JAM",
     "PRI"
-   ]
+   ],
+   "allowDisjoint": true
   },
   "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
  },
@@ -788,45 +829,59 @@
   "modernName": "Madeira and the Azores",
   "kind": "island",
   "geometry": {
-   "type": "circle",
-   "center": [
-    -26,
-    35.5
-   ],
-   "radiusKm": 1000,
-   "clipToLand": false
+   "type": "landBoxes",
+   "boxes": [
+    [
+     -31.5,
+     36.8,
+     -24.9,
+     39.8
+    ],
+    [
+     -17.4,
+     32.3,
+     -16.2,
+     33.2
+    ]
+   ]
   },
-  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary. Covers both archipelagos and the sea between them."
+  "geometryQuality": "approximate_region",
+  "geometrySource": "Derived in scripts/build_geometry.py: Natural Earth 1:50m land inside two boxes (Azores, Madeira).",
+  "geometryMethod": "Modern island outlines used only to locate the island groups; the archipelagos' historical extents are the islands themselves. Replaces a 1,000 km circle."
  },
  {
   "id": "atlantic-ocean",
-  "modernName": "Western Ocean (open Atlantic)",
+  "modernName": "North Atlantic Ocean (open water between Iberia/West Africa and the Americas)",
   "kind": "sea",
   "geometry": {
-   "type": "circle",
-   "center": [
-    -45,
-    30
-   ],
-   "radiusKm": 2200,
-   "clipToLand": false
+   "type": "seaBox",
+   "box": [
+    -70,
+    8,
+    -12,
+    58
+   ]
   },
-  "geometryNotes": "Schematic circle over open ocean; not a region with borders."
+  "geometryQuality": "approximate_region",
+  "geometrySource": "Derived in scripts/build_geometry.py: rectangle 70°W–12°W, 8°N–58°N minus Natural Earth 1:50m land (public domain), simplified.",
+  "geometryMethod": "Approximate open-ocean area only; the medieval and early modern authors who describe it give no borders. Replaces a 2,200 km schematic circle. The Greek world-encircling Okeanos is a separate, unlocated cosmological feature (okeanos)."
  },
  {
   "id": "indian-ocean",
-  "modernName": "Indian Ocean",
+  "modernName": "Indian Ocean (open water, approximate basin)",
   "kind": "sea",
   "geometry": {
-   "type": "circle",
-   "center": [
-    72,
-    -8
-   ],
-   "radiusKm": 2600,
-   "clipToLand": false
+   "type": "seaBox",
+   "box": [
+    30,
+    -45,
+    120,
+    28
+   ]
   },
-  "geometryNotes": "Schematic circle over open ocean; not a region with borders."
+  "geometryQuality": "approximate_region",
+  "geometrySource": "Derived in scripts/build_geometry.py: rectangle 30°E–120°E, 45°S–28°N minus Natural Earth 1:50m land, largest connected part.",
+  "geometryMethod": "Approximate open-water region only. The claims concern the ocean's supposed closure or openness, not any boundary. Replaces a 2,600 km schematic circle centred at 8°S 72°E."
  },
  {
   "id": "northeast-north-america",
@@ -845,33 +900,32 @@
  },
  {
   "id": "guanahani",
-  "modernName": "Guanahani (landfall of 12 Oct 1492; identification disputed)",
+  "modernName": "Guanahani (Columbus's first landfall, October 1492)",
   "kind": "island",
   "geometry": {
-   "type": "circle",
-   "center": [
-    -74.5,
-    23.8
-   ],
-   "radiusKm": 260,
-   "clipToLand": true
+   "type": "unlocated"
   },
-  "geometryNotes": "Several Bahamian islands have been proposed (Watling/San Salvador, Samana Cay and others). The circle spans the candidates; it is not a claim."
+  "geometryNotes": "Which Bahamian island Columbus called Guanahani is disputed; this atlas does not choose one. The earlier 260 km circle suggested a precision it does not have.",
+  "disputed": true
  },
  {
   "id": "lesser-antilles",
   "modernName": "Lesser Antilles",
   "kind": "island",
   "geometry": {
-   "type": "circle",
-   "center": [
-    -61.5,
-    15
-   ],
-   "radiusKm": 450,
-   "clipToLand": true
+   "type": "landBoxes",
+   "boxes": [
+    [
+     -63.6,
+     11.8,
+     -59.3,
+     18.7
+    ]
+   ]
   },
-  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
+  "geometryQuality": "approximate_region",
+  "geometrySource": "Derived in scripts/build_geometry.py: Natural Earth 1:50m land inside one box (Windward and Leeward Islands, without Trinidad and the Virgin Islands).",
+  "geometryMethod": "Modern island outlines used only to locate the island group. Replaces a 450 km circle."
  },
  {
   "id": "rome",
@@ -2107,5 +2161,2479 @@
   "geometryQuality": "point",
   "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
   "geometryMethod": "Single point on the island; the village Amaban is not securely located."
+ },
+ {
+  "id": "kangju",
+  "modernName": "Kangju (Sogdiana?) – region, identification conventional",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Shiji gives only direction and distance (about 2000 li north-west of Dayuan). Hirth's identification as Sogdiana is conventional; no defensible location is drawn."
+ },
+ {
+  "id": "yuezhi",
+  "modernName": "Da Yuezhi after their migration, north of the Oxus – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as living north of the Gui river (Hirth: Oxus). No site is given; no location is drawn."
+ },
+ {
+  "id": "wusun",
+  "modernName": "Wusun (Ili / Issyk-Kul region?) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as about 2000 li north-east of Dayuan. Modern identification with the Ili–Issyk-Kul area is conventional, not stated in the text."
+ },
+ {
+  "id": "anxi-parthia",
+  "modernName": "Anxi (Parthia) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as several thousand li west of the Da Yuezhi. Hirth equates Anxi with Parthia; the extent of the Chinese idea of 'Anxi' is not mapped."
+ },
+ {
+  "id": "tiaozhi",
+  "modernName": "Tiaozhi (Chaldea / head of the Persian Gulf?) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth reads Tiaozhi as Chaldea (Shiji) or the coast of the Persian Gulf (Hou Hanshu); other identifications exist. Not located."
+ },
+ {
+  "id": "shendu",
+  "modernName": "Shendu (India, north-west?) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as several thousand li south-east of Daxia, a hot, damp country with elephants. Not located."
+ },
+ {
+  "id": "yancai",
+  "modernName": "Yancai (Aorsi / Alans?) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as nomads 2000 li north-west of Kangju, near a 'great marsh'. Hirth's gloss: Sea of Azov. Not located."
+ },
+ {
+  "id": "xiongnu-steppe",
+  "modernName": "Xiongnu territory (steppe north of Han) – region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The Xiongnu confederation's lands shifted over time; the text gives no places for Zhang Qian's detention. Not located."
+ },
+ {
+  "id": "massalia",
+  "modernName": "Marseille (ancient Massalia), France",
+  "kind": "settlement",
+  "pleiadesId": "148127",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     5.3825,
+     43.2969
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 148127 (Massalia/Massilia), representative point",
+  "geometryMethod": "Single point at the ancient colony, founded by Phocaean Greeks (Pleiades description: ca. 600 BCE). Used for the documented Greek presence in southern Gaul."
+ },
+ {
+  "id": "okeanos",
+  "modernName": "Okeanos, the world-encircling river (Greek cosmological belief)",
+  "kind": "mythical",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A cosmological belief, not a place in modern geography. It is drawn only in Reconstruction mode as a schematic ring (data/historical_geometry.json: greek-okeanos-ring), never on the modern map."
+ },
+ {
+  "id": "cusco",
+  "modernName": "Cusco (Cuzco), Peru",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -71.97,
+     -13.52
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Inca capital; modern city occupies the Inca centre, so the point is reasonable at regional scale."
+ },
+ {
+  "id": "quito",
+  "modernName": "Quito, Ecuador",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -78.47,
+     -0.18
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Inca-period Quito (Quitu) is poorly known; the point is the modern city."
+ },
+ {
+  "id": "tumbes",
+  "modernName": "Tumbes, Peru",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -80.45,
+     -3.57
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Cieza's Tumbez fortress site lies near the modern town; exact position not verified."
+ },
+ {
+  "id": "cajamarca",
+  "modernName": "Cajamarca, Peru",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -78.51,
+     -7.16
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Cieza's 'Caxamarca'."
+ },
+ {
+  "id": "tlatelolco",
+  "modernName": "Tlatelolco (Mexico City)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -99.1355,
+     19.4514
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Twin city of Tenochtitlan on the same island; modern Plaza de las Tres Culturas."
+ },
+ {
+  "id": "tochtepec",
+  "modernName": "Tochtepec (modern Tuxtepec), Oaxaca",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -96.12,
+     18.09
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern-town position (rounded; common gazetteer value, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the pre-Hispanic centre may lay elsewhere nearby.",
+  "geometryNotes": "Conventional identification of Tochtepec, the Mexica provincial head town and merchant base, with modern Tuxtepec; not independently verified."
+ },
+ {
+  "id": "xicalanco",
+  "modernName": "Xicalanco (Gulf coast, Campeche/Tabasco)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A Gulf-coast trading town beyond the empire; its precise site is debated, so no point is drawn."
+ },
+ {
+  "id": "xoconochco",
+  "modernName": "Xoconochco (Soconusco), Pacific coast of Chiapas",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Province on the Pacific coast conquered late in Ahuitzotl's reign; boundaries are not given in the sources."
+ },
+ {
+  "id": "tzinacantlan",
+  "modernName": "Tzinacantlan (Zinacantan region, Chiapas?)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The identification with Zinacantan in Chiapas is conventional; Sahagun's text names a land of the quetzal and the 'mountain people'. No point drawn."
+ },
+ {
+  "id": "mexica-tribute-provinces",
+  "modernName": "Triple Alliance tribute provinces (the 38 provinces of Codex Mendoza part 2)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The provinces are listed with towns but the manuscript has no territorial map; provincial boundaries are modern reconstructions. Treated as an unlocated aggregate."
+ },
+ {
+  "id": "mexica-imperial-outposts",
+  "modernName": "Distant imperial garrison towns listed on Codex Mendoza folios 17v-18r",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Seven or more far-flung towns (e.g. Tetenanco, Huaxacac, Socolan, Oztoma, Atzacan, Atlan, Xoconochco) are shown with 'governors'; they are not one place."
+ },
+ {
+  "id": "michoacan-tarascan-state",
+  "modernName": "Michoacan (Tarascan state)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A state that was not subject to the Mexica; no boundary given in the source."
+ },
+ {
+  "id": "olmeca-uixtotin-gulf-coast",
+  "modernName": "Land of the Olmeca, Uixtotin and Mixteca (Nahua term)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A Nahua ethnic-geographic term for peoples of the Gulf coast and southern lands; not the archaeological Olmec of 1200-400 BCE. No boundary given."
+ },
+ {
+  "id": "tawantinsuyu",
+  "modernName": "Tawantinsuyu (Inca empire, the four quarters)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The empire's extent is only described by direction and distance in leagues; no defensible outline is drawn."
+ },
+ {
+  "id": "chinchasuyu",
+  "modernName": "Chinchasuyu (northern quarter)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Quarter named by direction from Cuzco; its limits are given only as far as Quito."
+ },
+ {
+  "id": "collasuyu",
+  "modernName": "Collasuyu (southern quarter)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Quarter named by direction from Cuzco; Garcilaso says it reached Chile."
+ },
+ {
+  "id": "antisuyu",
+  "modernName": "Antisuyu (eastern quarter)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Quarter named from the Anti province and the eastern cordillera."
+ },
+ {
+  "id": "cuntisuyu",
+  "modernName": "Cuntisuyu (western quarter)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Quarter named from the small province Cunti, west of Cuzco."
+ },
+ {
+  "id": "inca-royal-road-network",
+  "modernName": "Inca royal road network (Qhapaq Nan), as described by Spanish writers",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A road system spanning thousands of km; no polyline from the sources is drawn here."
+ },
+ {
+  "id": "paltas-province",
+  "modernName": "Province of the Paltas (southern Ecuador / northern Peru)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described by Cieza on the road between Tumebamba and Loxa; no boundary."
+ },
+ {
+  "id": "inca-chasqui-relay-system",
+  "modernName": "Inca chasqui relay-post system along the royal roads",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Stations a quarter-league apart are described only in general; no individual station is located here."
+ },
+ {
+  "id": "inca-state-administration",
+  "modernName": "Inca administrative system (quipu records and decimal registration)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "An institution, not a place; recorded as an unlocated feature so the knowledge of administrators can be attached without implying a mapped area."
+ },
+ {
+  "id": "sanfotsi-palembang",
+  "modernName": "San-fo-ts'i (Srivijaya) - Palembang, conventional identification",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     104.76,
+     -2.99
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Hirth & Rockhill head the chapter 'Palembang (Eastern Sumatra)'; other scholars place the Song-period centre at Jambi or elsewhere, so this is a conventional placement of the polity's centre, not of its fifteen dependencies."
+ },
+ {
+  "id": "sanfotsi-straits",
+  "modernName": "Straits controlled by San-fo-ts'i - unspecified",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The text says only that the country controls 'the gullet (straits) through which ship and cart traffic must pass'; Hirth & Rockhill do not name the strait (Malacca/Sunda?). Not located."
+ },
+ {
+  "id": "shapo-java",
+  "modernName": "Sho-p'o (Java) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill's identification of Sho-p'o with Java; some scholars (Schlegel, cited in their notes) argued otherwise. The kingdom's extent and capital are not located."
+ },
+ {
+  "id": "sunda-sinto",
+  "modernName": "Sin-t'o (Sunda, Western Java) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill head the chapter 'Sunda (Western Java)'. The text gives a harbour but no site. Not located."
+ },
+ {
+  "id": "brunei-poni",
+  "modernName": "P'o-ni (Borneo / Brunei) - Brunei, conventional identification",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     114.94,
+     4.89
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Hirth & Rockhill head the chapter 'Borneo'; they note P'o-ni's king sent an envoy in 977 and read the name as Brunei elsewhere in notes. Placement at modern Brunei is conventional."
+ },
+ {
+  "id": "mai-philippines",
+  "modernName": "Ma-i (Philippines: Mindoro/Luzon?) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill, following Blumentritt and Laufer, take Ma-i as Mindoro and probably Luzon or the whole group, because Babuyan and Polillo are listed as part of it. Not located."
+ },
+ {
+  "id": "pishoye-formosa",
+  "modernName": "Pi-sho-ye (placed by Hirth & Rockhill under Southern Formosa) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill file the chapter under 'Southern Formosa' (ch. 43); other scholars have proposed the Visayas. Not located."
+ },
+ {
+  "id": "penghu",
+  "modernName": "P'ong-hu (Penghu / Pescadores)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     119.57,
+     23.57
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Identification as the Pescadores is the translators'; the text says only that P'ong-hu belongs to Tsin-kiang district of Quanzhou prefecture."
+ },
+ {
+  "id": "chenla-cambodia",
+  "modernName": "Chen-la (Kamboja / Cambodia) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill head the chapter 'Kamboja'. The capital Lu-mi is not identified here. Not located."
+ },
+ {
+  "id": "chola-chulien",
+  "modernName": "Chu-lien (Chola, Coromandel coast) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill identify Chu-lien with the Chola country, Ma'bar of the Arabs, but state only that the capital lay 5 li from the sea, between Quilon and Pagan (p. 93-97 n.); Yule proposed Kaveripattanam as the port. No capital is located."
+ },
+ {
+  "id": "nanpi-malabar",
+  "modernName": "Nan-p'i (Malabar) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill read Nan-p'i as the Nairs/Malabar and its dependencies as stretching from Nellore to Cambay; they note the Chinese text's own geography is vague. Not located."
+ },
+ {
+  "id": "quilon",
+  "modernName": "Ku-lin (Quilon / Kollam)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     76.6,
+     8.89
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Identification of Ku-lin with Quilon is Hirth & Rockhill's (Cantonese Ko-lam)."
+ },
+ {
+  "id": "gujarat-huchala",
+  "modernName": "Hu-ch'a-la (Gujarat) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill: 'the earliest mention in Chinese works of the name Guzerat'. A region of 'a hundred cities'; not located."
+ },
+ {
+  "id": "lambri",
+  "modernName": "Lan-wu-li (Lambri, north-west Sumatra) - Aceh Head area",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     95.35,
+     5.55
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Hirth & Rockhill locate Lan-wu-li on the northern part of the west coast of Sumatra near Acheh Head; point is an approximate position of that area."
+ },
+ {
+  "id": "ta-tsin",
+  "modernName": "Ta-ts'in as used in the Zhufan zhi ('Baghdad' chapter heading) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill head ch. 20 'Baghdad (Ta-ts'in)' and read the king of Ta-ts'in as the Nestorian patriarch of Baghdad; the chapter also embeds older Chinese material on Ta-ts'in (Roman Orient/Syria). Deliberately NOT placed on a Baghdad point."
+ },
+ {
+  "id": "western-sea-xihai",
+  "modernName": "'Western Sea' / where the sun goes in - cosmological",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A Chinese cosmological name for the sea beyond Arab lands; not a locatable body of water."
+ },
+ {
+  "id": "tashi-arab-lands",
+  "modernName": "Ta-shi (Arab lands) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Chinese term for the Arabs and their countries (Hirth & Rockhill: 'Arabs'); extent not defined by the source. Not located."
+ },
+ {
+  "id": "mecca",
+  "modernName": "Mecca (al-Masjid al-Haram, Hijaz)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.83,
+     21.42
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "baghdad",
+  "modernName": "Pai-ta (Baghdad)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     44.37,
+     33.31
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Hirth & Rockhill identify Pai-ta with Baghdad while doubting that the older Tang 'Po-ta' is the same."
+ },
+ {
+  "id": "wussili-misr",
+  "modernName": "Wu-ssi-li (Misr, Egypt) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill read ch. 36 Wu-ssi-li as Misr/Egypt; the same transcription is used for Mosul in ch. 33. Not located."
+ },
+ {
+  "id": "mulanpi-almoravid",
+  "modernName": "Mu-lan-p'i ('Murabit', Almoravid west) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill identify Mu-lan-p'i with the Almoravid (al-Murabitun) kingdom of north-west Africa and southern Spain; the text itself places it 100 days' sailing west of 'T'o-pan-ti' (their Damietta). Not located."
+ },
+ {
+  "id": "mokiela-maghrib",
+  "modernName": "Mo-k'ie-la (Maghrib al-Aqsa) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill read Mo-k'ie-la as the far west of the Arabs (Morocco); Zhou Qufei, they say, knew only its name. Not located."
+ },
+ {
+  "id": "mount-etna",
+  "modernName": "Etna (Sicily) - 'mountain in Ssi-kia-li-ye'",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     14.99,
+     37.75
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Volcano identified by Hirth & Rockhill as Etna; the island of Ssi-kia-li-ye is read by them as Sicily."
+ },
+ {
+  "id": "pipalo-coast",
+  "modernName": "Pi-p'a-lo (Berbera coast / Somali coast) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill identify Pi-p'a-lo with Berbera and the Somali coast generally and suggest four towns (Berbera, Zeila, Mogadishu, Brawa). Not located."
+ },
+ {
+  "id": "chungli-coast",
+  "modernName": "Chung-li (Somali coast with Socotra?) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill: no other Chinese text names it; the region is the Somali coast including perhaps Socotra. Not located."
+ },
+ {
+  "id": "tsengpa-zanj",
+  "modernName": "Ts'ong-pa (Zanj coast, 'Zanguebar') - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill identify Ts'ong-pa with the Zanj ('Blacks') coast of East Africa and guess a town such as Quiloa; they also ask whether the 'great mountain' is Kilimanjaro. Not an identification with the island of Unguja/Zanzibar, so the existing 'zanzibar' point is not reused."
+ },
+ {
+  "id": "kunlun-tsengqi",
+  "modernName": "K'un-lun-ts'ong-k'i (Pemba / Madagascar region?) - region",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Hirth & Rockhill head the section 'Islands of Pemba and Madagascar (?)' and read the name as 'Zanj of Kanbalu (Pemba)'. Identification is the editors' and doubtful; not located."
+ },
+ {
+  "id": "andaman-islands",
+  "modernName": "Yen-t'o-man (Andaman Islands)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     92.75,
+     12.0
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Identification as the Andamans is Hirth & Rockhill's; point is an approximate centre of the group."
+ },
+ {
+  "id": "weilu-eastern-abyss",
+  "modernName": "Wei-lu (the drain of the Eastern Sea) / kingdom of women - cosmological",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A Chinese mythic-geographic notion (a hole into which the ocean drains, Hirth & Rockhill Intro p. 26 n. 2); not a place."
+ },
+ {
+  "id": "mirbat",
+  "modernName": "Ma-li-pa / Ma-lo-pa (Mirbat, Hadramaut coast)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     54.69,
+     17.0
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern place conventionally identified with the historical name; the historical place may differ. Identification with Mirbat is Hirth & Rockhill's (Intro p. 25 n. 3); they say it may include Aden."
+ },
+ {
+  "id": "great-southern-ocean",
+  "modernName": "Great Southern Ocean-Sea beyond San-fo-ts'i",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Zhou Qufei's phrase for the sea south of Sumatra; not a locatable feature."
+ },
+ {
+  "id": "cairo",
+  "modernName": "Cairo (Fustat/Misr)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     31.24,
+     30.04
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "aidhab",
+  "modernName": "Aidhab (Red Sea port, Egypt-Sudan border region)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     36.5,
+     22.3
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Aidhab was a medieval Red Sea port; its ruins are on the coast near the Egypt-Sudan border. Position is approximate."
+ },
+ {
+  "id": "aden",
+  "modernName": "Aden (Yemen)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     45.03,
+     12.78
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "zaila",
+  "modernName": "Zeila (Saylac), Somaliland",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     43.47,
+     11.35
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Historical town positions are conventional; the medieval site may lie some kilometres from the modern one."
+ },
+ {
+  "id": "mogadishu",
+  "modernName": "Mogadishu (Banadir, Somalia)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     45.34,
+     2.05
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Historical town positions are conventional; the medieval site may lie some kilometres from the modern one."
+ },
+ {
+  "id": "mombasa",
+  "modernName": "Mombasa (island), Kenya",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.67,
+     -4.05
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Historical town positions are conventional; the medieval site may lie some kilometres from the modern one."
+ },
+ {
+  "id": "kilwa-kisiwani",
+  "modernName": "Kilwa Kisiwani (island), Tanzania",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.52,
+     -8.96
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Historical town positions are conventional; the medieval site may lie some kilometres from the modern one."
+ },
+ {
+  "id": "zafar-dhofar",
+  "modernName": "Zafar (al-Balid, near Salalah), Dhofar, Oman",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     54.1,
+     17.0
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Historical town positions are conventional; the medieval site may lie some kilometres from the modern one."
+ },
+ {
+  "id": "delhi",
+  "modernName": "Delhi",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     77.21,
+     28.61
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "maldives",
+  "modernName": "Maldives (point at Male; archipelago of c. 1200 islands)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     73.51,
+     4.18
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "The Maldives are an archipelago; the point stands for the island group (Male) and does not claim he visited only that island (the text names Mohl and Kalnus and outer islands)."
+ },
+ {
+  "id": "adams-peak",
+  "modernName": "Adam's Peak (Sri Pada), Sri Lanka",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     80.5,
+     6.81
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "sigilmasa",
+  "modernName": "Sijilmasa (Rissani area), Morocco",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -4.27,
+     31.28
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "timbuktu",
+  "modernName": "Timbuktu, Mali",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -3.0,
+     16.77
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "gao",
+  "modernName": "Gao, Mali",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     0.04,
+     16.27
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "dongola",
+  "modernName": "Old Dongola, Sudan",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     30.74,
+     19.17
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby."
+ },
+ {
+  "id": "sudan-unspecified-parts",
+  "modernName": "Unspecified non-Muslim parts of the Sudan (as in Ibn Battuta hearsay)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The passage says only 'some parts of Sudan'; no place can be defended."
+ },
+ {
+  "id": "taghaza",
+  "modernName": "Taghaza (Thaghari) salt-mining station, Sahara - site debated",
+  "kind": "settlement",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Lee's Thaghari/Taghari is a salt-mining village 25 days from Sigilmasa; its site is debated and is not drawn."
+ },
+ {
+  "id": "sin-kalan",
+  "modernName": "Sin Kilan (Sin el-Sin) - city named in Ibn Battuta; identification conventional",
+  "kind": "settlement",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Lee equates the name with Sin el-Sin (the Arabic 'China'); the identification with Guangzhou is conventional and not stated in the passage."
+ },
+ {
+  "id": "mul-java",
+  "modernName": "Mul Java - city or region named by Ibn Battuta, east of Sumatra",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Lee's footnote reads it as the Java of the maps; the text gives only direction and travel time."
+ },
+ {
+  "id": "gog-magog-barrier",
+  "modernName": "The barrier of Gog and Magog - legendary place in Ibn Battuta",
+  "kind": "mythical",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A legendary barrier located only by distance from Sin Kilan; some interpreters link it to the Great Wall, which the passage does not say."
+ },
+ {
+  "id": "china-great-river",
+  "modernName": "The great river of China (the 'water of life') as described by Ibn Battuta",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described only by source and length; cannot be identified with a modern river."
+ },
+ {
+  "id": "mali-capital",
+  "modernName": "Capital of the Mali empire as reached by Ibn Battuta in 1352",
+  "kind": "settlement",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The text names no position; the site of the capital is debated."
+ },
+ {
+  "id": "niger-river-sudan",
+  "modernName": "The river at Karsanju (Niger) which Ibn Battuta calls the Nile",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Not a point: described as a river course; Ibn Battuta's belief that it is the Nile is a misconception."
+ },
+ {
+  "id": "thebes-egypt",
+  "modernName": "Thebes (Luxor/Karnak, Egypt)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     32.631884,
+     25.664781
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "pleiadesId": "786017",
+  "geometrySource": "Pleiades place 786017 (reprPoint, checked 2026-12-09 at https://pleiades.stoa.org/places/786017/json; CC BY 3.0)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient place covered an area and the point is not a boundary."
+ },
+ {
+  "id": "byblos",
+  "modernName": "Byblos (Jbeil, Lebanon)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     35.646125,
+     34.119249
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "pleiadesId": "668216",
+  "geometrySource": "Pleiades place 668216 (reprPoint, checked 2026-12-09 at https://pleiades.stoa.org/places/668216/json; CC BY 3.0)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient place covered an area and the point is not a boundary.",
+  "geometryNotes": "Egyptian Kpny/Gebal, Assyrian Gubal; the Pleiades point is the tell."
+ },
+ {
+  "id": "arwad",
+  "modernName": "Arwad (Arados, Syria)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     35.859431,
+     34.857586
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "pleiadesId": "668197",
+  "geometrySource": "Pleiades place 668197 (reprPoint, checked 2026-12-09 at https://pleiades.stoa.org/places/668197/json; CC BY 3.0)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient place covered an area and the point is not a boundary.",
+  "geometryNotes": "Island city off the Syrian coast; Egyptian Arvad/Irtu, Assyrian Arvad."
+ },
+ {
+  "id": "simyra",
+  "modernName": "Simyra (Tell Kazel region, Syria)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     35.986221,
+     34.708485
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "pleiadesId": "668372",
+  "geometrySource": "Pleiades place 668372 (reprPoint, checked 2026-12-09 at https://pleiades.stoa.org/places/668372/json; CC BY 3.0)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient place covered an area and the point is not a boundary.",
+  "geometryNotes": "Pleiades title 'Simyra?': the identification of the site is itself marked uncertain there."
+ },
+ {
+  "id": "carchemish",
+  "modernName": "Carchemish (Jerablus, Turkey/Syria)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     38.014921,
+     36.829423
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "pleiadesId": "658465",
+  "geometrySource": "Pleiades place 658465 (reprPoint, checked 2026-12-09 at https://pleiades.stoa.org/places/658465/json; CC BY 3.0)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient place covered an area and the point is not a boundary."
+ },
+ {
+  "id": "kadesh-orontes",
+  "modernName": "Kadesh on the Orontes (Tell Nebi Mend, Syria)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     36.519378,
+     34.557074
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "pleiadesId": "668291",
+  "geometrySource": "Pleiades place 668291 (reprPoint, checked 2026-12-09 at https://pleiades.stoa.org/places/668291/json; CC BY 3.0)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient place covered an area and the point is not a boundary.",
+  "geometryNotes": "Pleiades place 'Laodicea ad Libanum' carries the names Qadesh/Kadesh on the Orontes and Tell Nebi Mend."
+ },
+ {
+  "id": "megiddo",
+  "modernName": "Megiddo (Tel Megiddo, Israel)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     35.183731,
+     32.583776
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "pleiadesId": "26356565",
+  "geometrySource": "Pleiades place 26356565 (reprPoint, checked 2026-12-09 at https://pleiades.stoa.org/places/26356565/json; CC BY 3.0)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient place covered an area and the point is not a boundary."
+ },
+ {
+  "id": "assur",
+  "modernName": "Assur (Qal at Sherqat, Iraq)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     43.261301,
+     35.45557
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "pleiadesId": "893945",
+  "geometrySource": "Pleiades place 893945 (reprPoint, checked 2026-12-09 at https://pleiades.stoa.org/places/893945/json; CC BY 3.0)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient place covered an area and the point is not a boundary.",
+  "geometryNotes": "Assyria's old capital and cult centre."
+ },
+ {
+  "id": "ugarit",
+  "modernName": "Ugarit (Ras Shamra, Syria)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     35.776424,
+     35.607855
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "pleiadesId": "668295",
+  "geometrySource": "Pleiades place 668295 (reprPoint, checked 2026-12-09 at https://pleiades.stoa.org/places/668295/json; CC BY 3.0)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient place covered an area and the point is not a boundary.",
+  "geometryNotes": "Pleiades place 'Leukos Limen' includes the names Ugarit, Ras Shamra, Minet el-Beida; the point is a representative one for the coast near the tell."
+ },
+ {
+  "id": "cyprus",
+  "modernName": "Cyprus (island)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     33.222467,
+     34.995435
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "pleiadesId": "707498",
+  "geometrySource": "Pleiades place 707498 (reprPoint, checked 2026-12-09 at https://pleiades.stoa.org/places/707498/json; CC BY 3.0)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient place covered an area and the point is not a boundary.",
+  "geometryNotes": "Representative point for the island (Pleiades place carries the Assyrian name Yadnana). Egyptian 'Isy' and Assyrian 'Iatnana/Yadnana' are identified with Cyprus by modern editors; the island point is not the location of any named polity."
+ },
+ {
+  "id": "musasir",
+  "modernName": "Musasir (Mergasur area, Iraqi Kurdistan)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     44.303333,
+     36.839444
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "pleiadesId": "126728263",
+  "geometrySource": "Pleiades place 126728263 (reprPoint, checked 2026-12-09 at https://pleiades.stoa.org/places/126728263/json; CC BY 3.0)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient place covered an area and the point is not a boundary.",
+  "geometryNotes": "The site of Musasir is debated; Pleiades gives this point (Mergasur) as its location. Treat as approximate.",
+  "disputed": true
+ },
+ {
+  "id": "punt",
+  "modernName": "Punt / God's-Land",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. Punt (Egyptian Pwnt, 'God's-Land') is located by scholars either on the Horn of Africa / southern Red Sea coast (Eritrea-Somalia) or on the southwest Arabian coast, or in a broad zone including both. Breasted (1906) put it on the Somali coast; that is only one hypothesis. The Egyptian texts give no coordinates, only a sea voyage and the cargoes (myrrh, ebony, ivory, gold).",
+  "disputed": true
+ },
+ {
+  "id": "yam",
+  "modernName": "Yam (Old Kingdom)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. A southern land reached from Aswan/Elephantine by a seven-to-eight-month round trip (Harkhuf). Scholars place it somewhere in Upper Nubia/Sudan (Kerma region and beyond are common proposals), but there is no consensus; Breasted's comments are only a 1906 view.",
+  "disputed": true
+ },
+ {
+  "id": "lower-nubia-chiefdoms",
+  "modernName": "Irthet, Sethu, Wawat, Mazoi (lower Nubian chiefdoms)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed as one polygon. Old Kingdom Egyptian names (Irthet, Sethu, Wawat, Mazoi) for peoples/districts upstream of the First Cataract; Breasted places Sethu just south of the first district above Aswan. Their exact extents are uncertain and their identification with later Nubian polities is not assumed."
+ },
+ {
+  "id": "temeh",
+  "modernName": "Temeh (Tjemehu, west of the Nile)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. Egyptian name for the peoples/lands west of the Nile valley (Libyan side); Harkhuf says it lay 'as far as the western corner of heaven'."
+ },
+ {
+  "id": "sand-dwellers-land",
+  "modernName": "Land of the Asiatic Sand-dwellers (Sinai-Palestinian frontier)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. Egyptian Old Kingdom term for the Asiatic peoples east and northeast of Egypt; Breasted places them in the Sinai/southern Palestine region (a modern gloss, not the text)."
+ },
+ {
+  "id": "gazelle-nose",
+  "modernName": "Gazelle-nose (Uni, Pepi I)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. Region 'on the north of the Sand-dwellers' reached by troop-ship; Breasted places it in the highlands of southern Palestine (modern editor's guess, not the text)."
+ },
+ {
+  "id": "naharin",
+  "modernName": "Naharin (Mitanni, Euphrates land)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. Egyptian name for the Euphrates-Habur lands of Mitanni; in New Kingdom royal texts it is the northeastern limit of campaigns. Its extent is not mapped here."
+ },
+ {
+  "id": "hatti",
+  "modernName": "Kheta (land of the Hittites)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed as a polygon. Egyptian Kheta = Hatti (Anatolia/northern Syria under the Hittite king); the capital Hattusa is not named in the passages used."
+ },
+ {
+  "id": "kush-land",
+  "modernName": "Kush (Upper Nubia) as tribute-payer to New Kingdom Egypt",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. Egyptian 'Kush the wretched' in Thutmose III's annals, an administrative tribute unit; its extent is not specified."
+ },
+ {
+  "id": "dilmun",
+  "modernName": "Dilmun",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. Island(s) in the Gulf 'in the sea of the rising sun'; usually identified with Bahrain/Failaka but the identification is a scholarly one, and the Assyrian text gives only a distance (30 beru)."
+ },
+ {
+  "id": "nairi-lands",
+  "modernName": "Nairi lands",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. Assyrian name for the mountain-country north and northwest of Assyria (Lake Van region and beyond); extents are not fixed."
+ },
+ {
+  "id": "amurru",
+  "modernName": "Amurru and the Great Sea (Assyrian west)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. Assyrian term for the Syrian/Lebanese lands and coast reached on the western campaigns; 'Great Sea' is the Mediterranean (editor's gloss)."
+ },
+ {
+  "id": "qarqar",
+  "modernName": "Qarqar (Karkar, royal city of Irhuleni of Hamath)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Not placed: the site is usually identified with Tell Qarqur on the Orontes, but this is a scholarly identification not checked against Pleiades."
+ },
+ {
+  "id": "musri",
+  "modernName": "Musri (land of the Musreans)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. Assyrian Musri is variously identified with Egypt or a land in northern Syria/Anatolia; Luckenbill's text offers no identification and the tribute (camels, buffalo, apes, elephants) is itself debated.",
+  "disputed": true
+ },
+ {
+  "id": "bit-humri-israel",
+  "modernName": "Bit-Humri / Israel (land of Omri)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. 'Land of Omri' (Israel) is named only through its kings (Ahab, Jehu); no extent or location is stated."
+ },
+ {
+  "id": "northerners-sea-peoples",
+  "modernName": "Lands of the Libyans and the Northerners from all lands (Merneptah)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Deliberately not placed. The inscription gives ethnonyms (Ekwesh, Teresh, Luka, Sherden, Shekelesh) with no stated homelands; modern identifications (Achaeans, Lycians, Sardinians, Etruscans, Sicilians) are speculative and are NOT the Egyptian text."
+ },
+ {
+  "id": "plymouth-sound",
+  "modernName": "Plymouth, England",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -4.14,
+     50.37
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "funchal-madeira",
+  "modernName": "Funchal, Madeira",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -16.91,
+     32.65
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "success-bay-tierra-del-fuego",
+  "modernName": "Bahia Buen Suceso, Tierra del Fuego (Cook's Bay of Success)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -65.27,
+     -54.82
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "matavai-bay-tahiti",
+  "modernName": "Matavai Bay, Tahiti",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -149.37,
+     -17.5
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's anchorage ('Royal Bay'); the Tahitian district and chiefly centres are not mapped here."
+ },
+ {
+  "id": "poverty-bay-nz",
+  "modernName": "Poverty Bay (Turanganui), North Island, New Zealand",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     178.04,
+     -38.69
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's name; the Maori name is Turanganui-a-Kiwa. Cook's journal writes longitudes as degrees west (181 deg W); this point uses modern east longitude."
+ },
+ {
+  "id": "queen-charlotte-sound",
+  "modernName": "Queen Charlotte Sound / Totaranui, South Island, New Zealand",
+  "kind": "sea",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     174.0,
+     -41.2
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's anchorage was Ship Cove (editor's gloss)."
+ },
+ {
+  "id": "botany-bay",
+  "modernName": "Botany Bay, New South Wales",
+  "kind": "sea",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     151.19,
+     -34.0
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "endeavour-river",
+  "modernName": "Endeavour River (Cooktown), Queensland",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     145.25,
+     -15.46
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "possession-island-torres-strait",
+  "modernName": "Possession Island, Torres Strait",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     142.4,
+     -10.73
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's 'Possession Island' is identified here by name only; Wharton's footnote notes the recognised track lay farther north."
+ },
+ {
+  "id": "batavia",
+  "modernName": "Batavia (Jakarta)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     106.81,
+     -6.13
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "raiatea",
+  "modernName": "Ra'iatea (Ulietea), Society Islands",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -151.43,
+     -16.83
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Island centre; Cook's anchorage and Tupaia's family lands at 'Oraotanue' are not located."
+ },
+ {
+  "id": "huahine",
+  "modernName": "Huahine, Society Islands",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -151.0,
+     -16.73
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "maupiti",
+  "modernName": "Maupiti (Cook/Tupia: Maurua), Society Islands",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -152.25,
+     -16.45
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Identification (Maurua = Maupiti) is the author's own modern reading, not stated in the journal; the journal gives a bearing from Bolabola."
+ },
+ {
+  "id": "tupai",
+  "modernName": "Tupai atoll (Cook: Tubai), Society Islands",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -151.83,
+     -16.87
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook records Tupia's name 'Tubai' and a position north of Bolabola; the identification as Tupai atoll is a modern reading by the author of this data, not stated in the journal."
+ },
+ {
+  "id": "rurutu",
+  "modernName": "Rurutu, Austral Islands (Cook/Tupia: Ohetiroa)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -151.35,
+     -22.45
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Wharton's footnote identifies Ohetiroa as Rurutu."
+ },
+ {
+  "id": "tubuai",
+  "modernName": "Tubuai, Austral Islands (Cook/Tupia: Moutou)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -149.47,
+     -23.38
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Wharton's footnote identifies Moutou as Tubuai."
+ },
+ {
+  "id": "boscawen-keppel-islands",
+  "modernName": "Tafahi and Niuatoputapu, northern Tonga (Wallis's Boscawen and Keppel islands)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -173.75,
+     -15.9
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook identifies the islands Tupia described with Wallis's 'Boscawen and Keppel's Islands'; the modern names are the author's own identification, approximate."
+ },
+ {
+  "id": "society-islands",
+  "modernName": "Society Islands (Tahiti and the Leeward islands)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A European collective name (Cook's). Not drawn: a region outline would be a modern construct."
+ },
+ {
+  "id": "manua-bird-island",
+  "modernName": "Manua ('Bird Island') of Tupia's account",
+  "kind": "island",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Cook records Tupia's 'Manua' three days' sail north-east of Ohetiroa and four days from Ra'iatea; Cook's editor says no island answers the description. Not located."
+ },
+ {
+  "id": "tupaia-chart-islands",
+  "modernName": "Islands named on Tupaia's chart (Cook's list of 74)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A list of names with bearings from Tahiti; most names are not identified with certainty. Not located."
+ },
+ {
+  "id": "nz-pa-fortified-villages",
+  "modernName": "Fortified hilltop villages (pa) seen on the New Zealand coast",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A kind of site seen at many places on Cook's coastal track; not a single place."
+ },
+ {
+  "id": "new-zealand-coast",
+  "modernName": "Coasts of the two main islands of New Zealand (Cook's charted track)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The coastline Cook sailed and charted in 1769-70; the interior is not shown. The coast was not 'discovered' in the sense of first known: it was inhabited and known to its peoples. Not drawn as an outline."
+ },
+ {
+  "id": "east-coast-new-holland",
+  "modernName": "East coast of Australia from about 38 deg S to Cape York (Cook's charted track, 1770)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The coastline Cook sailed in 1770; the interior is not shown and the coast was inhabited and known to its peoples. Not drawn as an outline."
+ },
+ {
+  "id": "southern-continent",
+  "modernName": "Hypothesised southern continent (terra australis)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A speculative land mass in European geography. Not located; Cook argued against a habitable one."
+ },
+ {
+  "id": "southern-ocean-ice-islands",
+  "modernName": "Ice islands of the Southern Ocean met in December 1772",
+  "kind": "sea",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Floating ice met on the Resolution's track near 51-52 deg S, 21 deg E; positions are Cook's noon positions, not a place."
+ },
+ {
+  "id": "resolution-antarctic-circle-1773",
+  "modernName": "Resolution at the Antarctic Circle, 17 January 1773 (about 66 deg 36 min S, 39 deg 35 min E)",
+  "kind": "sea",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.58,
+     -66.61
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's noon position (66 deg 36' 30'' S, 39 deg 35' E). A point on the open sea, not a place on land."
+ },
+ {
+  "id": "resolution-71s-1774",
+  "modernName": "Resolution at 71 deg 10 min S, 106 deg 54 min W (30 January 1774)",
+  "kind": "sea",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -106.9,
+     -71.17
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's own position when ice stopped him. A point on the open sea, not a place on land."
+ },
+ {
+  "id": "hawaiian-islands",
+  "modernName": "Hawaiian Islands (Cook's Sandwich Islands), first sighting 18 January 1778",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Cook's first sighting position was about 21 deg 12' N, 200 deg 41' E (= 159 deg W); the islands were inhabited and known to their peoples. Not located here."
+ },
+ {
+  "id": "icy-cape-alaska",
+  "modernName": "Icy Cape, Alaska",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -161.88,
+     70.33
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Cook's name; modern position approximate."
+ },
+ {
+  "id": "casiquiare-rio-negro-junction",
+  "modernName": "Mouth of the Casiquiare at the Rio Negro (near San Carlos), Venezuela",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -67.08,
+     2.02
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "orinoco-casiquiare-bifurcation",
+  "modernName": "Bifurcation of the Orinoco into the Casiquiare, Venezuela",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -65.8,
+     3.15
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "Approximate; Humboldt's own astronomical position is not quoted here."
+ },
+ {
+  "id": "esmeralda-orinoco",
+  "modernName": "Esmeralda, Upper Orinoco, Venezuela",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -65.55,
+     3.17
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby."
+ },
+ {
+  "id": "chimborazo",
+  "modernName": "Chimborazo, Ecuador",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -78.82,
+     -1.47
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate modern position, rounded to 0.01 degree; NOT checked against Pleiades or a gazetteer",
+  "geometryMethod": "Single point at the modern place; Cook's anchorage or the historical feature may lie nearby.",
+  "geometryNotes": "A volcano summit, not a settlement; 'settlement' is the nearest allowed kind."
+ },
+ {
+  "id": "amazon-rio-negro-basin",
+  "modernName": "Orinoco-Rio Negro-Amazon river system",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A river network, not a single place."
+ },
+ {
+  "id": "tuamini-pimichin-portage",
+  "modernName": "Tuamini-Pimichin portage between the Orinoco and Rio Negro basins",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A portage across an isthmus of about six thousand toises; its exact line is not given. Not located."
+ },
+ {
+  "id": "orinoco-river-course",
+  "modernName": "Course of the Orinoco as described by Humboldt",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A river course; no line is drawn."
+ },
+ {
+  "id": "zhangye",
+  "modernName": "Zhangye (Faxian's Chang-yih; identification after Legge)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     100.45,
+     38.93
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate modern town; Legge says Chang-yih 'is still the name of a district in Kan-chow department'. The Eastern Jin-period city may have lain elsewhere in the district."
+ },
+ {
+  "id": "dunhuang",
+  "modernName": "Dunhuang (T'un-hwang)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     94.66,
+     40.14
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate modern town (Legge gives lat. 39 deg 40' N, long. 94 deg 50' E); the frontier garrison town of the text may have lain nearby."
+ },
+ {
+  "id": "peshawar",
+  "modernName": "Peshawar (Purushapura)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     71.5787458,
+     34.0123846
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 569531631 (https://pleiades.stoa.org/places/569531631/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "569531631",
+  "geometryNotes": "Pleiades place 569531631 (Peshawar; OSM-based location). Legge identifies Fa-hien's Purushapura with Peshawar; the ancient city lay near but not exactly at the modern centre."
+ },
+ {
+  "id": "mathura",
+  "modernName": "Mathura (Methora in Pleiades)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     77.678846,
+     27.483527
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 59931 (https://pleiades.stoa.org/places/59931/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "59931"
+ },
+ {
+  "id": "kanyakubja",
+  "modernName": "Kanyakubja (Kannauj)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     79.92,
+     27.06
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Kannauj; both Legge and Beal identify Kanyakubja with Canouge/Kanauj. Not checked against Pleiades."
+ },
+ {
+  "id": "sravasti",
+  "modernName": "Sravasti (Sahet-Mahet)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     81.682871,
+     27.722423
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 60067 (https://pleiades.stoa.org/places/60067/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "60067"
+ },
+ {
+  "id": "kapilavastu",
+  "modernName": "Kapilavastu (Tilaurakot, identification disputed)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     83.05,
+     27.57
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of Tilaurakot in Nepal. The identification of Kapilavastu is disputed (Tilaurakot, Nepal, versus Piprahwa, India); this point marks the city region only. Not checked against Pleiades.",
+  "disputed": true
+ },
+ {
+  "id": "rajagriha",
+  "modernName": "Rajagriha (Rajgir)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     85.42,
+     25.03
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Rajgir. Fa-hien distinguishes a New City and an Old City of Rajagriha (ch. XXVIII); this point marks the area only."
+ },
+ {
+  "id": "gaya",
+  "modernName": "Gaya (Bihar)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     84.99,
+     24.8
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Gaya; Fa-hien says the city itself was empty and went on to the places of Buddha's austerities and enlightenment (ch. XXXI)."
+ },
+ {
+  "id": "varanasi",
+  "modernName": "Varanasi (Kasi)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     83.033976,
+     25.326033
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 59866 (https://pleiades.stoa.org/places/59866/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "59866",
+  "geometryNotes": "Pleiades place 59866 (Kasi), read 2026-12-09. Fa-hien's Deer Park lay more than ten li north-east of the city (ch. XXXIV)."
+ },
+ {
+  "id": "tamralipti",
+  "modernName": "Tamralipti (Tamluk)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     87.915951,
+     22.290418
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 60079 (https://pleiades.stoa.org/places/60079/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "60079",
+  "geometryNotes": "Pleiades place 60079 (Tamalites), read 2026-12-09; Legge identifies Tamalipti with modern Tam-look."
+ },
+ {
+  "id": "java-dvipa",
+  "modernName": "Java-dvipa (identified as Java by Legge; island centre point)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     110.4,
+     -7.5
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate centre of the island of Java. The text names the country 'Java-dvipa'; the identification with Java follows the translator's rendering of the name and was not tested against other proposals (e.g. Sumatra).",
+  "disputed": true
+ },
+ {
+  "id": "mount-lao",
+  "modernName": "Mount Lao (Laoshan), Shandong coast",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     120.62,
+     36.15
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of Laoshan. Legge places Mount Lao on the south of the Shandong peninsula; Fa-hien's landing was 'on the south of mount Lao'."
+ },
+ {
+  "id": "gaochang",
+  "modernName": "Gaochang (Kao-chang, near Turfan)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     89.53,
+     42.85
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of the ruins of Gaochang (Karakhoja) near Turfan, the conventional identification of Beal's Kao-chang (Turfan). Not checked against Pleiades."
+ },
+ {
+  "id": "agni-karashahr",
+  "modernName": "Agni ('O-ki-ni; Karashahr)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     86.57,
+     42.06
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Karashahr (Yanqi); Beal identifies 'O-ki-ni with Karashar. The ancient chief town lay near but not necessarily at it."
+ },
+ {
+  "id": "kucha",
+  "modernName": "Kucha (K'iu-chi; Kuqa)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     82.96,
+     41.72
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Kuqa; the ancient capital lay near it."
+ },
+ {
+  "id": "hwo-kunduz",
+  "modernName": "Hwo (Kunduz; identification by Beal)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     68.86,
+     36.73
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Kunduz; Beal says Hwo 'almost certainly is represented by Kunduz'."
+ },
+ {
+  "id": "bamiyan",
+  "modernName": "Bamiyan (Fan-yen-na): the Buddhas of Bamiyan",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     67.826667,
+     34.831944
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Pleiades place 122728089 (https://pleiades.stoa.org/places/122728089/json, representative point, read 2026-12-09)",
+  "geometryMethod": "Single representative point from the Pleiades gazetteer; the ancient site may extend beyond it.",
+  "pleiadesId": "122728089",
+  "geometryNotes": "Pleiades place 122728089 (Buddhas of Bamyan), read 2026-12-09. The point marks the cliff with the great Buddha niches; the Si-yu-ki kingdom of Fan-yen-na was about 2000 li from east to west."
+ },
+ {
+  "id": "kashmir-srinagar",
+  "modernName": "Kashmir valley (Srinagar area)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     74.8,
+     34.08
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of modern Srinagar, used only to mark the valley; the Si-yu-ki describes a kingdom about 7000 li in circuit whose capital lay on the west bank of a great river (Beal: the Vitasta). Not checked against Pleiades."
+ },
+ {
+  "id": "nalanda",
+  "modernName": "Nalanda (Bihar)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     85.44,
+     25.14
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of the Nalanda ruins; the Si-yu-ki places the monastery about 30 li north of Rajagriha."
+ },
+ {
+  "id": "kamarupa",
+  "modernName": "Kamarupa (Guwahati area, Assam)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     91.75,
+     26.18
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Approximate position of the modern town or site (rounded to 0.01 degree; compiled from common gazetteer values, NOT checked against Pleiades or GeoNames)",
+  "geometryMethod": "Single point at the modern town or site; the historical settlement may have lain nearby.",
+  "geometryNotes": "Approximate position of Guwahati, standing for the region Beal calls Kamarupa (Goalpara to Gauhati in his note). The exact site of the king's residence is not given in the text read.",
+  "disputed": true
+ },
+ {
+  "id": "shanshan",
+  "modernName": "Shen-shen (Shanshan; capital near Lop Nor per Legge)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Legge's note says the capital was 'not far from Lob or Lop Nor' but admits the kingdom cannot be identified with certainty; the text gives only 17 days and about 1500 le from Dunhuang."
+ },
+ {
+  "id": "keeh-cha",
+  "modernName": "K'eeh-ch'a (identification uncertain; Legge: probably Skardo or a city further east in Ladak)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Legge's heading says 'probably Skardo, or some city more to the east in Ladak'; Watters suggests Aktash. Not located."
+ },
+ {
+  "id": "tsung-ling-snowy-mountains",
+  "modernName": "Ts'ung-ling ('Onion') or 'Snowy' mountains crossed on the way to North India",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A mountain barrier described by Fa-hien as the range the local people call the 'Snowy mountains'; its exact crossing is not identifiable from the text."
+ },
+ {
+  "id": "udyana-woo-chang",
+  "modernName": "Woo-chang (Udyana) - region in North India",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Legge identifies Woo-chang with Udyana; the text gives only that it was entered right after crossing the Indus. Not located."
+ },
+ {
+  "id": "gandhara",
+  "modernName": "Gandhara (Fa-hien's Gandhara; region)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Described as five days east of Soo-ho-to; Legge identifies the country but no site is defensible from the text."
+ },
+ {
+  "id": "taxila-region",
+  "modernName": "Takshasila (Taxila region)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Seven days east of Gandhara in the text; Legge discusses rival sites (Eitel: near Hoosun Abdaul). Not located here."
+ },
+ {
+  "id": "dakshina-deccan",
+  "modernName": "Dakshina (the Deccan; Pigeon Monastery) - reported only",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Fa-hien describes a rock-cut monastery in 'Dakshina' from what he was told and says he could not go there; Legge says the name was an ancient name for the Deccan. Not located."
+ },
+ {
+  "id": "po-la-sse-persia",
+  "modernName": "Po-la-sse (Persia) in the Si-yu-ki - described from report",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Chinese Po-la-sse is read as Persia; Beal's note says the pilgrim did not visit it and writes from report. The text gives only a circuit of several myriad li and a chief town Surasthana. Not located."
  }
 ]

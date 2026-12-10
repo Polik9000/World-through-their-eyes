@@ -9,7 +9,6 @@
   "kind",
   "validFrom",
   "validTo",
-  "geometry",
   "basis",
   "caveat",
   "citations",
@@ -32,7 +31,8 @@
     "size_illustration",
     "computed_inference",
     "georeferenced_map_extract",
-    "scholarly_reconstruction"
+    "scholarly_reconstruction",
+    "cosmological_diagram"
    ]
   },
   "validFrom": {
@@ -94,6 +94,80 @@
     "citation_checked",
     "expert_reviewed"
    ]
+  },
+  "coordinateSpace": {
+   "enum": [
+    "earth",
+    "diagram"
+   ],
+   "description": "earth: lon/lat geometry drawn on the modern map. diagram: an independent schematic with NO geographic coordinates, drawn outside the map."
+  },
+  "diagram": {
+   "type": "object",
+   "required": [
+    "type",
+    "layers"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "concentric"
+    },
+    "layers": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "object",
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       },
+       "divisions": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
   }
- }
+ },
+ "oneOf": [
+  {
+   "required": [
+    "geometry",
+    "coordinateSpace"
+   ],
+   "properties": {
+    "coordinateSpace": {
+     "const": "earth"
+    }
+   }
+  },
+  {
+   "required": [
+    "diagram",
+    "coordinateSpace"
+   ],
+   "properties": {
+    "coordinateSpace": {
+     "const": "diagram"
+    }
+   },
+   "not": {
+    "required": [
+     "geometry"
+    ]
+   }
+  }
+ ]
 }

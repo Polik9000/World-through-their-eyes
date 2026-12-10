@@ -4,8 +4,8 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import type { Loaded } from '../lib/data'
 import type { FeatureStyle, Theme } from '../lib/palette'
 import { PALETTE } from '../lib/palette'
-import type { HistoricalGeometry, Journey, Transmission } from '../lib/types'
-import { positionAt, segmentLine, segmentState } from '../lib/journey'
+import type { EarthHistoricalGeometry, Journey, Transmission } from '../lib/types'
+import { positionAt, segmentLine, segmentState, splitAtAntimeridian } from '../lib/journey'
 import { routeProgress, slicePath } from '../lib/transmission'
 
 export interface MapViewState { center: [number, number]; zoom: number }
@@ -18,7 +18,7 @@ interface Props {
   data: Loaded; theme: Theme; actual: boolean; fog?: boolean; globe?: boolean
   styles: Map<string, FeatureStyle>; labels: Map<string, string>
   selectedId: string | null; onSelect: (id: string | null) => void
-  hist: HistoricalGeometry[]; tx: TxView[]; onSelectTx: (id: string) => void
+  hist: EarthHistoricalGeometry[]; tx: TxView[]; onSelectTx: (id: string) => void
   view?: MapViewState; onView?: (v: MapViewState) => void
   fitToken: number; ariaLabel: string; testId?: string
   journey?: JourneyMapView | null; onJourneySeg?: (id: string) => void; onJourneyStop?: (id: string) => void
@@ -42,6 +42,8 @@ function bboxOf(coords: unknown, acc: [number, number, number, number]) {
   if (typeof (coords as number[])[0] === 'number') { const [x, y] = coords as number[]; acc[0] = Math.min(acc[0], x); acc[1] = Math.min(acc[1], y); acc[2] = Math.max(acc[2], x); acc[3] = Math.max(acc[3], y) }
   else for (const c of coords as unknown[]) bboxOf(c, acc)
 }
+
+import { baseIdOf } from '../lib/coverage'
 
 export default function MapView(p: Props) {
   const box = useRef<HTMLDivElement>(null)
@@ -125,10 +127,10 @@ export default function MapView(p: Props) {
       if (jr.length && L.journey) { L.onJourneySeg?.(String(jr[0].properties!.id)); return }
       const hits = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point'] })
       const ids = [...new Set(hits.map((h) => String(h.id ?? h.properties?.id)))]
-      const withState = ids.filter((i) => L.styles.has(i))
+      const withState = ids.filter((i) => applied.current.has(i))
       const pool = withState.length ? withState : ids
       pool.sort((a, b) => (meta.get(a)?.area ?? 0) - (meta.get(b)?.area ?? 0))
-      L.onSelect(pool.length ? pool[0] : null)
+      L.onSelect(pool.length ? baseIdOf(pool[0]) : null)
     })
     map.on('mousemove', (e) => { const f = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point', 'tx-hit', 'jroute-hit'] }); map.getCanvas().style.cursor = f.length ? 'pointer' : '' })
     map.on('moveend', () => declutter())
@@ -188,13 +190,13 @@ export default function MapView(p: Props) {
     const map = mapRef.current
     if (!map || !ready) return
     const seen = new Set<string>()
+    // Styles are keyed by the DRAWN geometry id (see lib/styles.ts); an unresolved claim has opacity 0 and is an outline only.
     for (const [id, s] of p.styles) {
       seen.add(id)
-      map.setFeatureState({ source: SRC, id }, { color: s.color, line: s.line, opacity: s.opacity, pattern: s.pattern, dashed: s.dashed, on: true, selected: id === p.selectedId })
+      map.setFeatureState({ source: SRC, id }, { color: s.color, line: s.line, opacity: s.opacity, pattern: s.pattern, dashed: s.dashed, on: true, selected: s.base === p.selectedId })
     }
     for (const id of applied.current) if (!seen.has(id)) map.removeFeatureState({ source: SRC, id })
-    if (p.selectedId && !seen.has(p.selectedId)) map.setFeatureState({ source: SRC, id: p.selectedId }, { selected: true })
-    if (p.selectedId && !seen.has(p.selectedId)) seen.add(p.selectedId)
+    if (p.selectedId && ![...p.styles.values()].some((x) => x.base === p.selectedId) && !p.styles.has(p.selectedId)) { map.setFeatureState({ source: SRC, id: p.selectedId }, { selected: true }); seen.add(p.selectedId) }
     applied.current = seen
   }, [p.styles, p.selectedId, ready])
 
@@ -281,7 +283,7 @@ export default function MapView(p: Props) {
       stopMarkers.current.forEach((m) => m.remove()); stopMarkers.current.clear(); travellerMarker.current?.remove(); travellerMarker.current = null
       return
     }
-    src.setData({ type: 'FeatureCollection', features: J.showRoute ? J.j.segments.map((sg) => ({ type: 'Feature' as const, properties: { id: sg.id, certainty: sg.routeCertainty, state: segmentState(sg, J.t), sel: sg.id === J.selectedSeg }, geometry: { type: 'LineString' as const, coordinates: segmentLine(J.j, sg) } })) : [] })
+    src.setData({ type: 'FeatureCollection', features: J.showRoute ? J.j.segments.map((sg) => ({ type: 'Feature' as const, properties: { id: sg.id, certainty: sg.routeCertainty, state: segmentState(sg, J.t), sel: sg.id === J.selectedSeg }, geometry: { type: 'MultiLineString' as const, coordinates: splitAtAntimeridian(segmentLine(J.j, sg)) } })) : [] })
     const want = new Set(J.showRoute ? J.j.stops.map((st) => st.id) : []) // 'Known world only' shows no positions at all
     for (const [id, m] of stopMarkers.current) if (!want.has(id)) { m.remove(); stopMarkers.current.delete(id) }
     for (const st of J.j.stops) {

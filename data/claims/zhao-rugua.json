@@ -1,0 +1,1800 @@
+[
+ {
+  "id": "zhao-rugua-sanfotsi-palembang-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "sanfotsi-palembang",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 7, pp. 60-62 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao reports San-fo-ts'i (Hirth & Rockhill: Palembang) as lying between Chen-la and Sho-p'o, ruling fifteen dependent chou, due south of Quanzhou and reached in a little over a month with the winter monsoon via Ling-ya-men; a walled, brick capital with many people living on rafts, silver lumps as currency, and a king who sits in a boat.",
+  "howKnown": "Reports of Chinese and foreign traders (the chapter is one Hirth & Rockhill class as based exclusively on oral information from traders, Intro p. 36); not visited by Zhao.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "direction",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 7 opening paragraphs: position between Chen-la and Sho-p'o, fifteen provinces, due south of Quanzhou, a month's sail in winter, walled capital, rafts, silver lumps.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Traders' hearsay compiled by a Quanzhou official; the identification of the capital with Palembang is Hirth & Rockhill's and later scholarship debates it (Jambi). 'Due south' is a rough direction (Palembang lies SSW). Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "External description by a Chinese compiler of a foreign polity (San-fo-ts'i/Srivijaya); not Srivijaya's own knowledge of itself. Sailing time is a trader's figure. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-sanfotsi-straits-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "sanfotsi-straits",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 7, p. 62 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says San-fo-ts'i, 'lying in the ocean and controlling the straits through which the foreigners' ship and cart traffic must pass', once used an iron chain as a barrier against pirates (lowered for merchant ships; since removed and venerated), and that its boats attack merchant ships that pass by without calling - the reason it is a great shipping centre. A list of dependencies (Tan-ma-ling, Ling-ya-ssi-kia, Kia-lo-hi, Pa-lin-fong, Kien-pi, Lan-wu-li, Si-lan and others) follows.",
+  "howKnown": "Traders' reports; the chain and the compulsion to call are stories told to Chinese traders.",
+  "coverage": "partial",
+  "dimensions": [
+   "politics",
+   "accessibility",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 7 pp. 62: 'This country, lying in the ocean and controlling the straits (lit. gullet)...' with the chain, the attack on ships that do not enter, and the list of dependencies.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Control of a strait is reported as a political fact; the specific strait is not named in the text, the iron chain is a traditional tale reported as past practice, and the dependency list (including Si-lan) is contradicted by other chapters (see the Si-lan claim). Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Political control and a trader's report about it, not Zhao's presence; the claim concerns what Chinese traders told him of San-fo-ts'i's power over passing ships. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-sanfotsi-palembang-reliable-camphor-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "sanfotsi-palembang",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1242,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part II ch. 1 (Camphor), p. 193 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao corrects a common report that camphor grows in San-fo-ts'i: the country is merely an important thoroughfare where the produce of other countries is intercepted and stored for foreign ships; camphor comes from P'o-ni (Borneo) and Pin-su.",
+  "howKnown": "His own correction of a common report, apparently from trader information; no presence claimed.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "environment",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Part II ch. 1, first paragraph: 'The common report that it is also found in San-fo-ts'i is an error...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The correction is Zhao's judgement; Hirth & Rockhill give no independent check in the passage read. 'Reliable' here means an accurate distinction between entrepot and producer, flagged as the editors' inference. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Distinguishes San-fo-ts'i as an entrepot from the source regions of camphor, as reported to a Chinese compiler. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-shapo-java-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "shapo-java",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 14, pp. 75-77 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says Sho-p'o (Hirth & Rockhill: Java) lies south-east of Quanzhou, reached in about a month with the winter north wind; a broad, level farming country (rice, hemp, millet, no wheat) whose king has three deputy kings and a salaried army of 30,000; visiting traders are lodged in guest houses; the people are quick-tempered and fight San-fo-ts'i; it resumed tribute in 992.",
+  "howKnown": "Traders' reports supplemented by Zhou Qufei (the chapter is in the group Hirth & Rockhill class as traders' reports plus Zhou, Intro p. 37).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "direction",
+   "politics",
+   "culture",
+   "environment"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 14 opening paragraph (south-east of Quanzhou, a month with the north wind) and later paragraphs on government, soldiers, customs, agriculture and tribute.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Figures (30,000 soldiers) are reported, not checked; the identification Sho-p'o = Java is the translators' (Schlegel doubted it in their notes). Parts of the chapter are Zhou Qufei's, so the claim is not independent of him. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "External description of Java by a Chinese compiler; the second-hand origin and the mix of Zhao's traders' information with Zhou's text mean it cannot be treated as an eyewitness view or as Javanese self-knowledge. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-weilu-eastern-abyss-legendary-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "weilu-eastern-abyss",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1242,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 14, p. 75-76 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "In the Java chapter Zhao repeats that east of Sho-p'o lies the Ocean-Sea where the waters flow downward, with a 'kingdom of women', and still farther east the Wei-lu, 'the end of the habitable world' where the waters drain.",
+  "howKnown": "Repeated cosmological lore, also in the older Lingwai daida (Hirth & Rockhill Intro p. 26).",
+  "coverage": "local",
+  "dimensions": [
+   "cosmology",
+   "existence"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 14 first paragraph after the sailing time: 'East (of Sho-p'o) you come to the (Ocean)-Sea and to where the waters flow downward; there is the kingdom of women.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A mythic-geographic conception (a drain in the ocean), not an observation. Hirth & Rockhill call it an 'old notion of a hole in the Pacific'. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Legendary; indicates where Chinese lore placed the world's eastern edge beyond Java, not any knowledge of the eastern ocean. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-sunda-sinto-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "sunda-sinto",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 11, pp. 70-71 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao reports Sin-t'o (Sunda, Western Java) as a land with a sixty-foot-deep harbour and dwellings along both banks, with farming people and a small-grained pepper reckoned better than that of Ta-pan (Eastern Java); because it has no regular government its people are brigands, so foreign traders rarely go there.",
+  "howKnown": "Traders' reports (Sin-t'o is in Hirth & Rockhill's oral-source list, Intro p. 36).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "environment",
+   "politics",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 11: harbour, dwellings, pepper superior to Ta-pan, 'no regular government', brigands, traders rarely go.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Reported by traders who mostly did not go there; the identification as western Java is the translators'. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-brunei-poni-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "brunei-poni",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 39, pp. 155-157 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao places P'o-ni (Borneo; Hirth & Rockhill: Brunei) south-east of Quanzhou, 45 days from Sho-p'o, 40 from San-fo-ts'i and 30 from Champa or Ma-i with a fair monsoon; a town of over 10,000 behind wooden walls with fourteen dependent districts, a king with 100 war-boats, and a trade in camphor and other goods.",
+  "howKnown": "Traders' reports (Hirth & Rockhill's notes cite the Arab trader P'u Lu-sie who took a P'o-ni envoy to China).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 39 opening paragraphs: position and sailing days from Sho-p'o, San-fo-ts'i, Champa and Ma-i; wooden-walled city of 10,000; fourteen districts; fighting boats.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Sailing days are traders' figures with the north-east monsoon; the identification with Brunei specifically is conventional. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-mai-philippines-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "mai-philippines",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 40, pp. 159-160 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says Ma-i lies north of P'o-ni: over a thousand families live along a creek, bronze images lie scattered in the grass, and trade is conducted by 'savage traders' who carry foreign goods off in baskets to other islands and return after eight or nine months to pay on board; products include yellow wax, cotton, pearls, tortoise-shell and betel nuts.",
+  "howKnown": "Traders' reports (Ma-i is in the oral-source list, Intro p. 36).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 40: 'The country of Ma-i is to the north of P'o-ni', creek settlement, bronze images, barter by carrying goods to other islands.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill read Ma-i as Mindoro and probably Luzon or all the Philippines (Blumentritt, Laufer); the claim records their identification and does not assert knowledge of an archipelago. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "A Chinese official's account of the 'silent barter' reported by traders; it describes a trade contact, not Chinese knowledge of the island group's extent, and is not Philippine peoples' own knowledge. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-pishoye-formosa-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "pishoye-formosa",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 43, p. 165 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao reports that the Pi-sho-ye speak an unintelligible language, go naked and are cannibal raiders; they live so near Penghu that smoke from their land can be seen, and in 1174-1190 bands of hundreds raided the Quanzhou villages of Shui-ao and Wei-tou, valuing iron vessels and spoons.",
+  "howKnown": "Local reports from the Quanzhou coast; the raids are described as events 'during the period shun-hi (1174-1190)'.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "culture",
+   "distance",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 43: 'The language of P'i-sho-ye cannot be understood... smoke on it may be discerned.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill file Pi-sho-ye under Southern Formosa; other scholars propose the Visayas. 'Cannibalism' and the extent of raids are as told to the Chinese and are hostile outsiders' characterisation. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Hostile external characterisation; the raids on Fujian villages are reported by a Chinese official and may be reliable as events while the ethnography is not. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-penghu-reliable-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "penghu",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 43, p. 165 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao states that in the district of Quanzhou there is an island in the sea called P'ong-hu which belongs to the jurisdiction of Tsin-kiang county.",
+  "howKnown": "Administrative fact in Zhao's own jurisdiction; he does not say he went there.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "politics",
+   "location"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 43: 'In the district of Ts'iian-chou there is an island in the sea by the name of P'ong-hu... belongs to the jurisdiction of Tsin-kiang-hien.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identification with the Pescadores is the translators'. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-champa-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "champa",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 2, pp. 47-49 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao describes Chan-ch'ong (Champa): reached from Quanzhou in about twenty days with a fair wind, its sea route east leading to Canton, borders Yunnan, Chen-la and Kiau-chi; 700 li east-west by 3000 north-south; brick-walled capital Sin-chou; king rides an elephant; scented woods cut under government poll-tax; no money, barter only.",
+  "howKnown": "Traders' reports plus Zhou Qufei (Intro p. 37).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "extent",
+   "politics",
+   "culture",
+   "environment"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 2 opening: sea route, boundaries, twenty days from Quanzhou, extent, capital Sin-chou, customs, scented-wood tax.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dimensions are quoted by the text; the 'twenty days' is a trader's figure; the point 'champa' is the existing Polo coastal point and does not mark the capital Sin-chou. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-chenla-cambodia-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "chenla-cambodia",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 4, pp. 52-54 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao describes Chen-la (Kamboja) south of Champa, reached from Quanzhou in a month or more; capital Lu-mi; only the king lives in a stone palace, with a granite lotus pond with golden bridges and, in the south-west corner of the capital, a bronze tower of twenty-four pagodas; devout Buddhists, hundreds of temple dancing-girls, many war elephants; dependencies listed.",
+  "howKnown": "Traders' reports plus Zhou Qufei (Intro p. 37).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 4: borders, a month or more from Quanzhou, stone palace, bronze tower, elephants, products, tributaries.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Capital name and counts (e.g. 200,000 war elephants) are as reported; Hirth & Rockhill do not identify Lu-mi in the passages read. Not Khmer self-description. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "External description by a Chinese compiler; the bronze tower and lotus pond recall later descriptions of Angkor but the text does not name Angkor and the editors' glosses are not relied on. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-chola-chulien-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "chola-chulien",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 19, pp. 93-97 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao reports Chu-lien as 'the Southern Yin-tu of the west': its capital five li from the sea, a seven-walled city twelve li long, 'thirty-one' districts, a prince with fabled thousands of dancing-girls and elephants; traders rarely go because taxes are heavy, and one must change ships at Ku-lin (Quilon); it sent tribute in 1015 and 1077.",
+  "howKnown": "Mostly Zhou Qufei's quoted account plus Zhao's traders' notes (Intro p. 37).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "accessibility",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 19 first paragraphs (position, five li from the sea, change ships at Ku-lin, seven-fold wall) and the tribute notices of 1015 and 1077.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Numbers (e.g. 60,000 war elephants) are reported without source and may be exaggerated (this is a modelling judgement, not the editors'). Hirth & Rockhill identify Chu-lien with the Chola country/Ma'bar of the Arabs; no capital is located. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Chinese official's account of the Chola kingdom, partly quoted from Zhou Qufei; not Chola self-knowledge. 'Buddhist' in the chapter often means 'idol' (Hirth & Rockhill, p. 90 n. 5). Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-nanpi-malabar-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "nanpi-malabar",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 16, pp. 87-89 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao places Nan-p'i in the extreme south-west, a little over a month from San-fo-ts'i with the monsoon, with a king who rides an elephant, a guard of five hundred women and dependencies listed (Hu-ch'a-la, Kan-pa-i, Pi-li-sha, Ma-lo-hua, Ku-lin and others); products reach San-fo-ts'i in exchange for Chinese silks, porcelain, camphor and rhubarb; vessels rarely visit.",
+  "howKnown": "Traders' reports (Nan-p'i is in the oral-source list, Intro p. 36).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "direction",
+   "politics",
+   "culture",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 16 first paragraphs: 'The Nan-p'i country is in the extreme south-west', sailing time from San-fo-ts'i, ruler's progress, dependencies and trade goods.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill read Nan-p'i as Malabar and its dependencies as running from Nellore to Cambay, and doubt the Gujarat dependence themselves; the identification and the extent are theirs. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "External report; the 'dependencies' list and the five-hundred-woman guard are as told to Chinese traders. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-quilon-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "quilon",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 16, p. 89 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says Ku-lin is reached in five days with the monsoon from Nan-p'i, and that a Quanzhou ship needs over forty days to reach Lan-li, winters there, and sails a month further the next year; many Ta-shi live there, and ships come every year from San-fo-ts'i, Kien-pi and Ki-t'o.",
+  "howKnown": "Zhou Qufei quoted by Zhao (Hirth & Rockhill n. 13, 15, 17 mark the phrases as from the Lingwai daida with 'Kuang' changed to 'Ts'uan').",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 16 after the dependency list: 'Ku-lin may be reached in five days with the monsoon from Nan-p'i. It takes a Ts'uan-chou ship over forty days to reach Lan-li...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill remark that both Zhou and Zhao say very little of Quilon despite its importance; the identification with Quilon (Ko-lam) is theirs. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Sailing times are those of the Song trade; the voyage description is second-hand and partly copied from Zhou. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-quanzhou-reliable-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "quanzhou",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 16, p. 88-89 and n. 9 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao reports that two Malabar men, a father and son (Shi-lo-pa-chi-li-kau), were then living in the southern suburb of Quanzhou-fu, belonging to the Nan-p'i people.",
+  "howKnown": "Statement about a resident foreign community in his own city; Zhao's post at Quanzhou is attested only by the thirteenth-century catalogue quoted in Intro p. 35.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "connectivity",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 16: 'Shi-lo-pa-chi-li-kau, father and son, belong to this race of people; they are now living in the southern suburb of the city of Ts'uan-(chou-fu).'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill say the six characters' reading is uncertain; the claim is that Malabar people were resident in Quanzhou, not that Zhao met them. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Records contact between the Song port and the Malabar coast in Quanzhou itself; it reflects the Quanzhou community's knowledge, not the Malabar people's knowledge of China. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-gujarat-huchala-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "gujarat-huchala",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 17, p. 92 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says Hu-ch'a-la rules a hundred cities and more, with a four-fold walled principal city, white-skinned people, forbidden to eat flesh, with 4,000 'Buddhist' temple buildings and twenty thousand dancing-girls, over 400 war elephants and 100,000 horses; it exports indigo, red kino, myrobolans and cotton stuffs to the Ta-shi countries each year.",
+  "howKnown": "Traders' reports (Hu-ch'a-la is in the oral-source list, Intro p. 36).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "culture",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 17: 'The kingdom of Hu-ch'a-la rules over a hundred cities and more... four thousand Buddhist temple buildings... transported to the Ta-shi countries for sale.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill gloss 'Buddhist/Buddha' as 'idol' and say the temples were Hindu, not Buddhist; they could not verify the earlier claim that Hu-ch'a-la was a dependency of Nan-p'i. Numbers unchecked. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "'Buddhist' is Zhao's word for idol-worship here (editor's gloss, p. 90 n. 5, 92 n. 2); the claim does not assert Buddhism in Gujarat. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-seilan-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "seilan",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 13 (pp. 72-74) and ch. 7 (p. 62), ch. 16 (p. 89) (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao describes Si-lan (Sri Lanka) as reached in over twenty days from Lan-wu-li with a north wind, ruled by a black king whose palaces hold golden trees of gems, with a mountain bearing a huge footprint; it is said to be 'under the rule of Nan-p'i' (ch. 13), is listed as a dependency of San-fo-ts'i (ch. 7) and is said to send yearly tribute to San-fo-ts'i (ch. 13).",
+  "howKnown": "Traders' reports (Si-lan is in the oral-source list, Intro p. 36).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 13: 'With a north wind one comes within twenty odd days to the kingdom of Si-lan, which is under the rule of Nan-p'i.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The chapters give two overlords (Nan-p'i and San-fo-ts'i); Hirth & Rockhill reconcile with Chola rule in the twelfth century and Sinhalese sources, which is their reading. The 'political control' element is disputed; the footprint refers to the Si-lim-tie mountain without an editors' identification relied on. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Political control is reported, not observed; the two overlords in different chapters are an internal inconsistency rather than agreement. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-lambri-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "lambri",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 13, p. 72 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao lists Lan-wu-li's products as sappan-wood, ivory and white rattan, says its people are warlike and use poisoned arrows, and notes that Quanzhou ships spend the winter there on the way west.",
+  "howKnown": "Traders' reports (Lan-wu-li is in the oral-source list, Intro p. 36); Zhou Qufei is, per the editors, the first Chinese to mention it.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 13: products, warlike people, poisoned arrows, then the twenty-day run to Si-lan.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill locate Lan-wu-li on the north-western coast of Sumatra by the Arab 'Lamuri'; the claim records that identification. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-ta-tsin-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "ta-tsin",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 20, pp. 102-105 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "The chapter headed Ta-ts'in in Zhao's text, 'the general mart of the natives of the Western Heaven', describes a country whose king (styled Ma-lo-fu) rules in the city of An-tu, with walled cities, small white-topped carts, lions on the roads, a tunnel from palace to hall of worship, and the Sultan of the Ta-shi sending tribute; it then adds older Chinese notices of Ta-ts'in (Han, Tsin, Tang).",
+  "howKnown": "Quoted nearly verbatim from Zhou Qufei (Lingwai daida 3.1) with additions from older histories (Hirth & Rockhill n. 1, Intro p. 37).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "culture",
+   "cosmology"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 20 first paragraphs: 'The country of Ta-ts'in, also called Li-kien, is the general mart of the natives of the Western Heaven...' and notes 1-2.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill read the king as the Nestorian patriarch of Baghdad (Syriac 'patrik') and the capital An-tu as Antioch; the older Ta-ts'in of the Han annals was the Roman Orient, and the chapter fuses the two. The identification is therefore unresolved and no point is drawn. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Copied from Zhou and older histories, so it is NOT an independent Song report of Baghdad; the translators' Baghdad/Nestorian reading is an interpretation. Treat as mixed Chinese tradition about the far west. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-western-sea-xihai-legendary-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "western-sea-xihai",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1242,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 20, p. 105-106 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "In the Ta-ts'in chapter Zhao repeats that in the west of the country are the Jo-shui and Liu-sha near where the Queen Mother of the West lives and the sun goes down, and, from Tu Huan, that in the Western Sea there is a silent 'devil market' where seller and buyer lay out goods in turn without meeting.",
+  "howKnown": "Older Chinese lore and Tang citation (Tu Huan), copied into the chapter.",
+  "coverage": "local",
+  "dimensions": [
+   "cosmology",
+   "existence"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 20: 'There is a saying that in the west of this country is the Jo-shui and the Liu-sha, near the place where the Si-wang-mu resides...' and the Western Sea devil-market passage.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mythic (Weak Water, Queen Mother of the West) and a silent-trade topos; not Song-period observation. Zhao reproduces it as lore. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Legendary; the Western Sea lore is inherited from Han and Tang texts and shows what Chinese compilers believed lay at the world's western limit. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-tashi-arab-lands-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "tashi-arab-lands",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 22, pp. 114-117 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says the Ta-shi lie west and north(-west) of Quanzhou at a very great distance: ships go in about forty days to Lan-li, winter, and take some sixty days the following year; their goods are mostly brought to San-fo-ts'i and sold on to Chinese merchants; the country is powerful and warlike, with a very long list of dependencies; tribute missions reached the Song court from 986 onwards.",
+  "howKnown": "Zhou Qufei quoted at length with additions from Zhao's traders and from the Sung annals (Intro p. 37).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "connectivity",
+   "politics"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 22 opening: 'The Ta-shi are to the west and north (or north-west) of Ts'uan-chou at a very great distance...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill treat 'Ta-shi' as the Arabs; the text itself does not delimit it. The 'forty days then sixty days' is a trade itinerary, not a measurement of distance. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "A Chinese account of a distant people with whom Quanzhou traded via intermediaries; it is not the Arabs' own geography. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-tashi-arab-lands-misconception-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "tashi-arab-lands",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1242,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 22, pp. 115-116 and n. 3 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao (copying Zhou) gives the Ta-shi capital as Mi-sil-li (a note says some read it Ma-lo-pa), with a king whose palace has cornelian pillars and crystal tiles, 50-foot streets, a climate that is cold in much of the country with snow two or three feet deep, and cavalry commanders each with 20,000 horsemen.",
+  "howKnown": "Zhou Qufei quoted; 'Some make it Ma-lo-pa' is a note in the text.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment",
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 22: 'The capital of the country, called Mi-sil-li (Note: Some make it to be Ma-lo-pa), is an important centre for the trade of foreign peoples...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill identify Mi-sil-li with Misr (Egypt), where deep snow would not fall; they also record the alternative Ma-lo-pa. The description merges features of Egypt, Baghdad and other Arab lands into one 'capital'. Misconception is the modeller's judgement from the text and the editors' identification. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Compound or conflated image of a distant 'Arab capital' built from informants; flags a limit of the Chinese compilers' knowledge of Arab geography. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-mecca-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "mecca",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 23, pp. 124-125 and n. (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says Ma-kia is reached by travelling eighty days west by land from Ma-lo-pa; it is the birthplace of the 'Buddha Ma-hia-wu' (Mohammed), with a 'House of the Buddha' whose walls are of coloured precious stones, to which people from all Ta-shi countries bring gold and silver each year and whose cover is renewed in silk brocade.",
+  "howKnown": "Quoted from Zhou Qufei (3.2), who per Hirth & Rockhill is the first Chinese author to write of Mecca.",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 23 opening: 'The country of Ma-kia is reached if one travels from the country of Ma-lo-pa for eighty days westward by land.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "'Buddha' is Zhao's word for the Prophet and 'House of the Buddha' for the Kaaba (translators' gloss). The 80-day figure is a traveller's stage count. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Chinese compiler's account of a pilgrimage centre, second-hand and in Buddhist vocabulary; it does not show Chinese presence at Mecca. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-mecca-legendary-tomb-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "mecca",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1242,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 23, p. 125 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "The same chapter says the tomb of the 'Buddha' lies farther off and shines so brilliantly day and night that no one can approach without losing his sight, and that dirt from it rubbed on the breast of a dying man restores him to life.",
+  "howKnown": "Zhou Qufei copied; Hirth & Rockhill compare a Medina tradition about the Prophet's tomb (Burton).",
+  "coverage": "partial",
+  "dimensions": [
+   "cosmology",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 23: 'Farther off there is the tomb of the Buddha. Continually by day and night there is at this place such a brilliant refulgence...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A wonder story attached to a real pilgrimage site; the tomb (Medina in the translators' gloss) is not named. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Legendary elements about the Prophet's tomb as relayed to Chinese compilers. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-baghdad-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "baghdad",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 30, pp. 135-136 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao reports Pai-ta as 'the great metropolis of all the countries of the Ta-shi', about 130 days by land from Ma-lo-pa through some fifty cities, with a king who is a direct successor of the 'Buddha Ma-hia-wu' through twenty-nine generations and whom no other Ta-shi land has dared invade; well-made streets, lavish living, gold and silver, fine glassware and liquid storax as products.",
+  "howKnown": "Zhou Qufei (3.3) quoted, with the generation count added by Zhao (Hirth & Rockhill n. 2).",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 30: 'The country of Pai-ta is the great metropolis of all the countries of the Ta-shi. Travelling by land from Ma-lo-pa one comes to it after about 130 days...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill identify Pai-ta with Baghdad (founded 762) while doubting that the Tang 'Po-ta' of 747 is the same city; their dating of the book to 1242-1258 rests on the caliph-generation count in this chapter. The 130-day figure is a traveller's report. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "The statement that no one dared invade Pai-ta predates the Mongol capture of Baghdad in 1258; it records the Song view of the caliph's power, not Baghdad's own view. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-wussili-misr-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "wussili-misr",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 36, pp. 144-145 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says Wu-ssi-li (Misr, Egypt) is under the dominion of Pai-ta, with a fair king who shows himself on horseback with led horses and tigers; dry weather prevails and rain does harm; government over sixteen provinces; a clear, sweet river whose source is unknown keeps its water in drought, and 360 villages founded by Shi-su (Joseph) grow wheat for the year.",
+  "howKnown": "Traders' reports; the translators note the contents are in no earlier Chinese work (n. 1). Wu-ssi-li is in the oral-source list (Intro p. 36).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "environment",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 36: 'The country of Wu-ssi-li is under the dominion of Pai-ta. The king is fair...' and the passages on dry weather, the river and the 360 villages.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill read Wu-ssi-li here as Misr; the same transcription renders Mosul in ch. 33, so locators matter. The Joseph/360-villages story is Arab tradition, as the translators show from Edrisi. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Trader-sourced description of Egypt as understood by Quanzhou's informants; legend (Joseph, river spirit) is mixed with plausible environment (rainless land, Nile flood). Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-wussili-misr-documented-unknown-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "wussili-misr",
+  "knowledgeType": "documented_unknown",
+  "firstDocumentedYear": 1242,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 36, p. 144 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao records that the source of Egypt's sweet river 'is not known', a statement of ignorance in the report he received.",
+  "howKnown": "Statement in the chapter text.",
+  "coverage": "local",
+  "dimensions": [
+   "environment",
+   "existence"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 36: 'and the source whence springs this river is not known.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The unknown belongs to the report, not necessarily to Zhao or his informants; no inference that Chinese compilers had any means to find the Nile's source. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "An explicit 'not known' in the source; Hirth & Rockhill do not comment. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-alexandria-legendary-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "alexandria",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 37, pp. 146-147 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao tells that O-kon-t'o, belonging to Wu-ssi-li, has a vast tower built by a stranger 'Tsu-ko-ni' with two vaults for grain and weapons, two hundred chang high, whose summit mirror once revealed hostile warships until a foreigner posing as a servant threw it into the sea.",
+  "howKnown": "Reported tradition, apparently from foreign informants (O-kon-t'o is in the oral-source list, Intro p. 36).",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "culture",
+   "cosmology"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 37: 'The country of O-kon-t'o belongs to Wu-ssi-li. According to tradition, in olden times a stranger, Tsu-ko-ni by name, built on the shore of the sea a great tower...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The tower is the Pharos of Alexandria (Hirth & Rockhill; Tsu-ko-ni = Dhu'l-Qarnayn, Alexander) - a real structure; the mirror, the underground vaults and the 200-chang height are legendary or exaggerated (the editors compare Masudi's Byzantine eunuch story). Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Classified 'legendary' for the story as told; the Pharos itself existed, but this account is a reported Arab/Egyptian tradition, not Chinese observation. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-mulanpi-almoravid-misconception-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "mulanpi-almoravid",
+  "knowledgeType": "misconception",
+  "firstDocumentedYear": 1242,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 35, pp. 142-143 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao (copying Zhou) places Mu-lan-p'i west of the Ta-shi across a great sea, a hundred days' sailing due west from T'o-pan-ti, the one country reached by the Ta-shi's great ships, each carrying several thousand men, and describes extraordinary products (wheat grains three inches long, six-foot melons, fat-tailed sheep) and a far country where days are six hours long and a west wind kills the unwary of thirst.",
+  "howKnown": "Zhou Qufei, Lingwai daida 3.4, copied (with embellishment) by Zhao (Hirth & Rockhill n. 1-3).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "distance",
+   "environment",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 35: 'The country of Mu-lan-p'i is to the west of the Ta-shi country. There is a great sea...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill identify Mu-lan-p'i with the Almoravid (Al-Murabitun) kingdom of Morocco and Spain and T'o-pan-ti with Damietta, but note that its marvels 'outdo any fairy story'; Zhao actually enlarged Zhou's numbers (two inches to three). 'Murabit' is the editors' reading, not in the text. The 100-day voyage and giant produce are a blend of Atlantic/west-African hearsay and fantasy. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Misconception/fabulous elaboration of a far-western Muslim polity; the Song compilers knew it only by hearsay through Arab traders. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-mokiela-maghrib-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "mokiela-maghrib",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 38.8, p. 154 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao reports Mo-k'ie-la as a country whose king reads scripture and prays daily, rides with a copy of the Arab Prophet's book on a camel, rules over five hundred walled cities and has a million mounted soldiers; its sea is 200 feet deep and holds coral.",
+  "howKnown": "Traders' reports (Mo-k'ie-la is in the oral-source list, Intro p. 36); the editors say Zhou 'knew only its name'.",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "politics",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 38.8: 'The king of Mo-k'ie-la reads every day the Scriptures and prays to Heaven.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill identify Mo-k'ie-la with the far-west Maghrib (al-Maghrib al-Aqsa); figures (500 cities, a million horse) are reported. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-mount-etna-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "mount-etna",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 38.7, pp. 153-154 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says Ssi-kia-li-ye is an island of the sea a thousand li in breadth, near Lu-mei in customs and language, with a mountain with a deep cavern that is smoke by morning and fire by evening; stones thrown in come back as pumice, and every five years fire flows to the sea.",
+  "howKnown": "Traders' reports (Ssi-kia-li-ye is in the oral-source list, Intro p. 36).",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "environment",
+   "culture"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 38.7: 'The country of Ssi-kia-li-ye is near the frontier of Lu-mei. It is an island of the sea...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill identify the island as Sicily and the mountain as Etna, and say Zhao is the first Chinese writer to mention them. The five-year eruption cycle and the stones/trees detail are unconfirmed. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Recognisably an Etna-type volcano described at second hand; the island is described as culturally like Lu-mei ('Rum', East Roman or Rome per the editors). Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-pipalo-coast-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "pipalo-coast",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 25, pp. 128-129 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says Pi-p'a-lo has four cities and many feuding villages, whose people pray to Heaven rather than to the Buddha, live on camel and sheep flesh and milk, and export ambergris, large ivory and rhinoceros horn, with frankincense, myrrh and thick tortoise-shell; Arabs raid them constantly and they have never been subject to a foreign power.",
+  "howKnown": "Traders' reports plus Zhou Qufei and older Tang histories (Hirth & Rockhill n. 1; Intro p. 37).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "culture",
+   "politics",
+   "environment",
+   "connectivity"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 25 opening: 'The country of Pi-p'a-lo contains four cities; the other places are all villages which are constantly at feud...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill identify Pi-p'a-lo with Berbera and the Somali coast, with four towns possibly Berbera, Zeila, Mogadishu and Brawa; the claim follows their identification. 'Pray to Heaven' means Islam per the editors. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Chinese compiler's account of a Horn-of-Africa trading coast; one of the few Song texts naming it; not Somali self-description. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-pipalo-coast-reliable-fauna-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "pipalo-coast",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 25, p. 128-129 and notes 5-7 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao describes the fauna of Pi-p'a-lo: a flying 'camel-crane' six to seven feet tall, a wild 'tsu-la' with fore-legs five feet and hind-legs three and a high upturned head, and a striped mule-like animal hunted with poisoned arrows.",
+  "howKnown": "Quoted from Zhou Qufei (3.6) and earlier tradition; the translators' identifications give ostrich, giraffe and zebra.",
+  "coverage": "partial",
+  "dimensions": [
+   "environment",
+   "existence"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 25: 'The country brings forth also the (so-called) camel-crane, which measures from the ground to its crown from six to seven feet.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Recognisable animals but described at second hand; the identification of 'tsu-la' with the giraffe and the striped mule with a zebra rests on the editors' notes (n. 6, 7), and the 'can fly' detail is wrong for an ostrich. 'Reliable' is a judgement that the descriptions match real East African fauna. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Reports exotic fauna of the Horn of Africa from informants; accuracy is partial and the identifications are the editors'. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-chungli-coast-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "chungli-coast",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 27, pp. 130-131 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says Chung-li is the only Ta-shi country producing frankincense, with a bareheaded cotton-wrapped population who may not wear jackets and turbans (reserved for the elite), a king in a glazed-tile brick house, many camels and sheep, sorcerers who stop ships by charms, huge stranded whales used for oil and rafters, and a mountain or island 4,000 li round, the boundary of Pi-p'a-lo, yielding dragon's-blood, aloes, tortoise-shell and ambergris.",
+  "howKnown": "Traders' reports (Chung-li is in the oral-source list, Intro p. 36).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "environment",
+   "culture",
+   "politics"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 27: 'Among the countries of the Ta-shi this is the only one which produces frankincense.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill say the name occurs nowhere else in Chinese, and place it on the Somali coast including Socotra; the sorcery and whale details are as reported. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "An external report of a frankincense coast; no Chinese presence is stated. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-chungli-coast-documented-unknown-ambergris-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "chungli-coast",
+  "knowledgeType": "documented_unknown",
+  "firstDocumentedYear": 1242,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 27, p. 131 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao states that it is not known whence ambergris comes: it suddenly appears in lumps driven ashore or is picked up at sea by ships.",
+  "howKnown": "Statement in the chapter.",
+  "coverage": "local",
+  "dimensions": [
+   "environment",
+   "existence"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 27: 'It is not known whence ambergris comes; it suddenly appears in lumps...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The ignorance is the text's own, about origin of a trade good; it does not show the Chinese or Somali informants lacked knowledge of the source. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": " Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-tsengpa-zanj-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "tsengpa-zanj",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 24, pp. 126-127 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao says the Ts'ong-pa country is on an island of the sea south of Hu-ch'a-la and reaches west to a great mountain; its people are of Ta-shi stock and religion, wrap themselves in blue cotton, eat meal, cakes and mutton; there are many villages and wooded hills; products are ivory, native gold, ambergris and yellow sandal-wood, and every year Hu-ch'a-la and the Ta-shi coast ports send ships with cotton, porcelain, copper and red cotton to trade.",
+  "howKnown": "Traders' reports (Ts'ong-pa is in the oral-source list, Intro p. 36).",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture",
+   "connectivity",
+   "environment"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 24: 'The Ts'ong-pa country is on an island of the sea south of Hu-ch'a-la. To the west it reaches to a great mountain.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill read Ts'ong-pa as the Zanj coast (Zanguebar) and suggest Quiloa for the Ta-shi town and Kilimanjaro for the mountain; the text names an island south of Gujarat and no town. 'Island' may reflect the editors' remark that Polo too saw the coast as a great island. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Reports of Muslim-governed East African coast trade relayed by Gujarati and Arab merchants; not an identification of the later island of Zanzibar. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-kunlun-tsengqi-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "kunlun-tsengqi",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 38.2, pp. 149-150 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao (copying Zhou) says K'un-lun-ts'ong-k'i lies in the sea to the south-west, adjacent to a large island, and that its products are big elephants' tusks and rhinoceros horns.",
+  "howKnown": "Zhou Qufei 3.6, three paragraphs taken from him (translators' note 1).",
+  "coverage": "local",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 38.2: 'This country is in the sea to the south-west. It is adjacent to a large island.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill head the section 'Islands of Pemba and Madagascar (?)' and read the name as 'the Zanj of Kanbalu (Pemba)'; the location, and Madagascar, are the editors' conjecture. Zhou apparently conceived all the East African coast as one great island. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Identification debated; kept on an unlocated feature so as not to equate it with Madagascar or Pemba. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-madagascar-legendary-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "madagascar",
+  "knowledgeType": "legendary",
+  "firstDocumentedYear": 1242,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 38.2, p. 149-150 and note 1 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "The same section says great p'ong birds live on the large island, so big in flight that they shift the shadow on the sundial, and swallow a wild camel; a p'ong feather's hollow quill makes a water-butt.",
+  "howKnown": "Zhou Qufei copied.",
+  "coverage": "local",
+  "dimensions": [
+   "cosmology",
+   "environment"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 38.2: 'There are usually (there, i.e., on the great island) great p'ong birds which so mask the sun in their flight...'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The text names no island. Hirth & Rockhill read the p'ong as the roc, the island as Madagascar (?) and explain it by Aepyornis eggs and raffia/bamboo containers; those are the editors' speculations. The existing 'madagascar' feature is used only because the translators attach this lore to that island. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Legendary roc; connection with Madagascar is the editors' and disputed, so confidence is disputed. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ },
+ {
+  "id": "zhao-rugua-andaman-islands-indirect-report-1225",
+  "perspectiveId": "zhao-rugua",
+  "featureId": "andaman-islands",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1242,
+  "confidence": "uncertain",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "zhufan-zhi",
+    "locator": "Part I ch. 38.1, pp. 147-149 (Hirth & Rockhill)"
+   }
+  ],
+  "description": "Zhao reports that ships sailing from Lan-wu-li to Si-lan may be driven to Yen-t'o-man, two islands one of seventy li round, whose black islanders eat men alive, have no iron and use ground conch shell for knives; he also tells of a sacred relic, a 'corpse on a bed of rolling gold' guarded by a snake, and a spring whose gravel turns to gold.",
+  "howKnown": "Zhou Qufei-based report of sailors (Hirth & Rockhill Intro p. 37; chapter 38).",
+  "coverage": "local",
+  "dimensions": [
+   "existence",
+   "environment",
+   "culture",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1242,
+  "retrospective": false,
+  "evidenceYear": 1242,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "passageNote": "Ch. 38.1: 'When sailing from Lan-wu-li to Si-lan, if the wind is not fair, ships may be driven to a place called Yen-t'o-man.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identification as the Andamans is the translators'. The cannibalism and relic/gold-spring elements are hearsay from sailors and partly legendary. Claim year 1225 is the conventional date of composition; this edition does not state it. Hirth & Rockhill themselves date Chau Ju-kua's collecting of notes to c. 1242-1258 (Part I ch. 30 n. 2; Intro p. 35 n. 3), so the true date may be later; nothing in the claim depends on the exact year."
+  },
+  "interpretationNotes": "Outside characterisation of islanders by traders who avoided the coast; cannibalism is a stock trope. Dating corrected 2026-12-10: Hirth and Rockhill (the edition read) date Zhao's collecting of information to 1242-1258 and the work to 'about the middle of the thirteenth century'; the 1225 once used here is not stated in that edition. The claim starts in 1242, the earliest year the edition supports (id suffix kept for stability)."
+ }
+]

@@ -1,0 +1,984 @@
+[
+ {
+  "id": "james-cook-plymouth-sound-visited-1768",
+  "perspectiveId": "james-cook",
+  "featureId": "plymouth-sound",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1768,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Fri 26 Aug 1768, '[Sailed from Plymouth.]'"
+   }
+  ],
+  "description": "Cook says the Endeavour left Plymouth Sound on 26 August 1768 with 94 people on board and eighteen months' provisions.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1768,
+  "retrospective": false,
+  "evidenceYear": 1768,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook's entry for Friday 26th: 'At 2 p.m. got under Sail and put to Sea, having on board 94 Persons'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The journal itself gives the weekday and day number; the year follows the edition."
+  },
+  "attribution": "personally_documented"
+ },
+ {
+  "id": "james-cook-funchal-madeira-visited-1768",
+  "perspectiveId": "james-cook",
+  "featureId": "funchal-madeira",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1768,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Tue 13 Sep 1768, '[September 1768. Plymouth to Madeira.]'"
+   }
+  ],
+  "description": "Cook anchored in Funchal Road, Madeira, on 13 September 1768 and found a Navy ship and merchant vessels there.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1768,
+  "retrospective": false,
+  "evidenceYear": 1768,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook's entry for Tuesday 13th: 'At 8 p.m. anchored in Funchal Road in 22 fathoms.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dating by the ship's day."
+  },
+  "attribution": "personally_documented"
+ },
+ {
+  "id": "james-cook-brazil-rio-bay-visited-1768",
+  "perspectiveId": "james-cook",
+  "featureId": "brazil-rio-bay",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1768,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Mon 14 Nov 1768, '[At Rio Janeiro.]'"
+   }
+  ],
+  "description": "Cook anchored off the Isle of Cobras at Rio de Janeiro on 14 November 1768; the Portuguese viceroy restricted the crew's movements and obliged him to buy supplies through an appointed agent.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "politics",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1768,
+  "retrospective": false,
+  "evidenceYear": 1768,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook's entry: 'At 5 p.m. Anchored in 5 fathoms just above the Isle of Cobras, which lies before the City of Rio De Janeiro.' The viceroy detained the first officer and put soldiers into boats.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Rio is a point (the bay), not the colony around it."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Reuses the Rio de Janeiro bay point created for Pigafetta; Cook's own account notes Portuguese colonial control of access."
+ },
+ {
+  "id": "james-cook-success-bay-tierra-del-fuego-visited-1769",
+  "perspectiveId": "james-cook",
+  "featureId": "success-bay-tierra-del-fuego",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1769,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Mon 16 Jan 1769, '[In Success Bay.]'"
+   }
+  ],
+  "description": "Cook anchored in the Bay of Success, Tierra del Fuego, on 16 January 1769, went ashore with Banks and Solander and met some 30 or 40 people on the beach, who came on board without hesitation.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": false,
+  "evidenceYear": 1769,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'At 2 p.m. Anchored in the Bay of Success in 9 fathoms'; then went ashore and spoke to the natives assembled on the beach.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Cook's description of the people ('Dark Copper Colour', skins) is the diarist's and is not used here."
+  },
+  "attribution": "personally_documented"
+ },
+ {
+  "id": "james-cook-matavai-bay-tahiti-visited-1769",
+  "perspectiveId": "james-cook",
+  "featureId": "matavai-bay-tahiti",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1769,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Thu 13 Apr 1769, '[Arrive at Tahiti.]'; departure entry Thu 13 Jul 1769 '[Sail from Tahiti.]'"
+   }
+  ],
+  "description": "Cook anchored in Matavai ('Royal') Bay on 13 April 1769 and stayed three months; he left on 13 July 1769 taking Tupia, a chief and priest, whom he judged to know more of the geography of the islands than anyone he had met.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": false,
+  "evidenceYear": 1769,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'at 7 anchored in 13 fathoms' on 13 April; on 13 July, 'after a stay of just three Months'; 'we resolved to bring away one whose name is Tupia, a Chief and a Priest'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The island's name was learned from the Tahitians; Cook at first used Wallis's 'King George's Island'."
+  },
+  "attribution": "personally_documented"
+ },
+ {
+  "id": "james-cook-raiatea-visited-1769",
+  "perspectiveId": "james-cook",
+  "featureId": "raiatea",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1769,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Thu 20-Fri 21 Jul 1769, '[At Raiatea.]'"
+   }
+  ],
+  "description": "Cook anchored at Ra'iatea (Ulietea) on 20-21 July 1769 and, took possession of the island and those adjacent in the name of the British king, calling them by their own names.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "politics"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": false,
+  "evidenceYear": 1769,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'we stood in and Anchor'd in 22 fathoms, soft ground'; on landing, 'took possession of the Island and those adjacent in the name of His Britannick Majesty'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The act of taking possession is a European assertion, not control; Ra'iatea's own authorities are not described in this passage. The harbour is not located."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Possession here means a flag-raising ceremony; the passage shows no control over the island."
+ },
+ {
+  "id": "james-cook-tupaia-chart-islands-indirect-report-1769",
+  "perspectiveId": "james-cook",
+  "featureId": "tupaia-chart-islands",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1769,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "'[Tupia's List of Islands.]' (Section 'Speculations on a Southern Continent')"
+   }
+  ],
+  "description": "Cook copied from a chart drawn by Tupia a list of islands arranged by bearing from Tahiti and noted that Tupia had been to the asterisked ones; he reports that Tupia gave 130 islands but charted 74.",
+  "howKnown": "Cook's journal: a European copy of an Indigenous chart",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "extent"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": true,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'The above list was taken from a Chart of the Islands drawn by Tupia's own hands.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Cook's knowledge here is secondhand and he warns that most bearings cannot be depended upon. The chart itself was not read."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "The knowledge is Tupaia's; Cook's claim records only that he copied it."
+ },
+ {
+  "id": "james-cook-poverty-bay-nz-visited-1769",
+  "perspectiveId": "james-cook",
+  "featureId": "poverty-bay-nz",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1769,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Mon 9 Oct 1769, '[October 1769. At Poverty Bay...]'; entry of Wed 11 Oct, '[Leave Poverty Bay.]'"
+   }
+  ],
+  "description": "Cook anchored in Poverty Bay, North Island, on 9 October 1769 and landed; he named the bay because it afforded him nothing he wanted. In the first encounters people were killed.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "culture"
+  ],
+  "earliestPossibleYear": 1769,
+  "retrospective": false,
+  "evidenceYear": 1769,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'stood into the Bay and Anchored on the North-East side before the Entrance of a small River'; on leaving, 'which I have named Poverty Bay'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Cook's longitude for the bay is given in degrees west (181 deg 36' W); the modern east longitude is not copied from the text. Violence in the first encounters is recorded by Cook and not detailed here."
+  },
+  "attribution": "personally_documented"
+ },
+ {
+  "id": "james-cook-queen-charlotte-sound-visited-1770",
+  "perspectiveId": "james-cook",
+  "featureId": "queen-charlotte-sound",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1770,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Tue 16 Jan 1770, '[January 1770. In Queen Charlotte's Sound, New Zealand.]'"
+   }
+  ],
+  "description": "Cook anchored in a cove in Queen Charlotte Sound on 16 January 1770 and spent weeks there refitting; Tupia spoke with the people who came out in canoes.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1770,
+  "retrospective": false,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'At 2 o'Clock we anchor'd in a very Snug Cove'; the Natives who came off had 'some Conversation with Tupia'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The cove is identified as Ship Cove only by the editor."
+  },
+  "attribution": "personally_documented"
+ },
+ {
+  "id": "james-cook-new-zealand-coast-reliable-1770",
+  "perspectiveId": "james-cook",
+  "featureId": "new-zealand-coast",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1770,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "'[Description of New Zealand.]', opening paragraphs ('SOME ACCOUNT OF NEW ZEALAND')"
+   }
+  ],
+  "description": "Cook's account of New Zealand says it consists of two large islands separated by a strait four or five leagues broad, between 34 and 48 degrees south, that it was previously thought to be part of an imaginary southern continent, and that the position of few parts of the world is better determined. He sailed round both islands; the interior he did not explore.",
+  "howKnown": "Cook's own survey of the coast and his journal",
+  "coverage": "coastal",
+  "dimensions": [
+   "existence",
+   "shape",
+   "extent",
+   "location"
+  ],
+  "earliestPossibleYear": 1770,
+  "retrospective": false,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'This country, which before now was thought to be a part of the imaginary Southern Continent, consists of 2 large Islands, divided from each other by a Strait or Passage of 4 or 5 Leagues broad.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The claim is about a charted coast; Cook's account describes the interior only from what he saw from the coast and in short excursions. The passage also repeats that Tasman in 1642 'never landed upon it'. The land was inhabited and known to Maori."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Coastal knowledge only. Maori names and knowledge of the land are not in this passage."
+ },
+ {
+  "id": "james-cook-botany-bay-visited-1770",
+  "perspectiveId": "james-cook",
+  "featureId": "botany-bay",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1770,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Sun 29 Apr 1770, '[At Anchor, Botany Bay, New South Wales.]'; entry of Sat 5 May 1770"
+   }
+  ],
+  "description": "Cook anchored in Botany Bay on 29 April 1770 with Banks, Solander and Tupia; the people on the shore opposed the landing and Tupia could not understand their speech. On 5 May he went 3 or 4 miles along the coast and reported barren heath, marshes and morasses for some distance inland.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment"
+  ],
+  "earliestPossibleYear": 1770,
+  "retrospective": false,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'stood into the bay and Anchored under the South shore about 2 miles within the Entrance'; 'neither us nor Tupia could understand one word they said'; 'great part of the Country for some distance inland from the Sea Coast is mostly a barren heath'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The inland view is a short walk of 3-4 miles, not knowledge of the interior. The date is the ship's day."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "The inland statement concerns only the land a few miles from the shore."
+ },
+ {
+  "id": "james-cook-east-coast-new-holland-reliable-1770",
+  "perspectiveId": "james-cook",
+  "featureId": "east-coast-new-holland",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1770,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Wed 22 Aug 1770, '[Land upon Possession Island.]'"
+   }
+  ],
+  "description": "Cook says that he is confident the east coast of New Holland from 38 degrees south to the place he had reached was never seen or visited by any European before the Endeavour, and that he took possession of the whole of it in the king's name as 'New Wales' (New South Wales). The coast is charted; the interior is not.",
+  "howKnown": "Cook's journal",
+  "coverage": "coastal",
+  "dimensions": [
+   "existence",
+   "extent",
+   "location",
+   "politics"
+  ],
+  "earliestPossibleYear": 1770,
+  "retrospective": false,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'the Eastern Coast from the Latitude of 38 degrees South down to this place, I am confident, was never seen or Visited by any European before us'; 'took possession of the whole Eastern coast ... by the Name of New Wales'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Possession is a European assertion and does not describe control or knowledge of the interior. The coast was inhabited and known to its peoples; the passage concerns European knowledge only. Cook's own acknowledgement that the Dutch had charted the western side is in the same paragraph."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Coastal knowledge only; 'discovery' here means European charting."
+ },
+ {
+  "id": "james-cook-endeavour-river-visited-1770",
+  "perspectiveId": "james-cook",
+  "featureId": "endeavour-river",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1770,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Sun 17 Jun 1770, '[In Endeavour River, Queensland.]' (ship ashore 22 Jun)"
+   }
+  ],
+  "description": "Cook ran the damaged Endeavour into a harbour on 17 June 1770 and beached her there (22 June) to stop the leak after striking the reef; the stay lasted into August.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1770,
+  "retrospective": false,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'At 6 a.m., being pretty moderate, we weigh'd and run into the Harbour'; on the 22nd he hauled the ship ashore to stop the leak.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The harbour is named Endeavour River by Cook elsewhere; the journey stop is set to the entry of 17 June."
+  },
+  "attribution": "personally_documented"
+ },
+ {
+  "id": "james-cook-possession-island-torres-strait-visited-1770",
+  "perspectiveId": "james-cook",
+  "featureId": "possession-island-torres-strait",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1770,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Wed 22 Aug 1770, '[Land upon Possession Island.]'"
+   }
+  ],
+  "description": "On 22 August 1770 Cook landed on an island in the Torres Strait passage, climbed its highest hill, saw no land between south-west and west-south-west, and concluded there was a passage to the Indian seas; there he hoisted the English flag and took possession of the coast.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "connectivity",
+   "politics"
+  ],
+  "earliestPossibleYear": 1770,
+  "retrospective": false,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'After landing I went upon the highest hill'; 'I could see from it no land between South-West and West-South-West, so that I did not doubt but there was a passage.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Wharton's footnote says the recognised track lay in a channel farther north; the island's identity as the modern Possession Island is by name only."
+  },
+  "attribution": "personally_documented"
+ },
+ {
+  "id": "james-cook-batavia-visited-1770",
+  "perspectiveId": "james-cook",
+  "featureId": "batavia",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1770,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "Entry of Wed 10 (local Thu 11) Oct 1770, '[Arrival at Batavia.]'"
+   }
+  ],
+  "description": "Cook anchored in Batavia road on the afternoon of 10 October by the ship's reckoning (11 October by local reckoning) 1770, where the ship was repaired; the journal later records that Tupia died there.",
+  "howKnown": "Cook's own journal",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1770,
+  "retrospective": false,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'Wednesday, 10th, according to our reckoning, but by the people here Thursday, 11th. At 4 o'Clock in the P.M. Anchor'd in Batavia road'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The day differs by one between the ship's reckoning and the local calendar."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Cook's own one-day discrepancy with local dates is recorded in the entry."
+ },
+ {
+  "id": "james-cook-southern-continent-reliable-1770",
+  "perspectiveId": "james-cook",
+  "featureId": "southern-continent",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1770,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-journal-1768",
+    "locator": "'[Speculations on a Southern Continent.]' (opening paragraph)"
+   }
+  ],
+  "description": "Cook writes that he does not believe a southern continent exists unless in a high latitude, and that because the opposite opinion has long prevailed he must argue the point from the track of the ship, which left a large space unexplored.",
+  "howKnown": "Cook's journal, written on the first voyage",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "extent"
+  ],
+  "earliestPossibleYear": 1770,
+  "retrospective": false,
+  "evidenceYear": 1770,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "passageNote": "Cook: 'as to a Southern Continent, I do not believe any such thing exist, unless in a high Latitude.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "This is Cook's judgement from his track, not an observation. The following paragraphs (not quoted) argue from the extent of unexplored sea."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "An argument by a European navigator about a European hypothesis; it is not evidence about Pacific peoples' geographies."
+ },
+ {
+  "id": "james-cook-southern-ocean-ice-islands-visited-1772",
+  "perspectiveId": "james-cook",
+  "featureId": "southern-ocean-ice-islands",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1772,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-south-pole-1777",
+    "locator": "Book I, Chapter II (entry of 11-12 Dec 1772, position 51 deg 50' S, 21 deg 3' E)"
+   }
+  ],
+  "description": "On the second voyage, in December 1772 at about 51 deg 50' S and 21 deg E, Cook records ice islands (Captain Furneaux at first took one for land) and passes between two; the next day six more, some near two miles in circuit and sixty feet high, with the sea breaking over them.",
+  "howKnown": "Cook's published narrative, from his journal",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "environment",
+   "extent"
+  ],
+  "earliestPossibleYear": 1772,
+  "retrospective": true,
+  "evidenceYear": 1777,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/15777/pg15777.txt",
+   "edition": "James Cook, A Voyage towards the South Pole and Round the World (London, 1777), Project Gutenberg #15777/#15869",
+   "passageNote": "Cook: at noon 'in the latitude of 51 deg. 50' S., and longitude 21 deg. 3' E.... At this time we passed between two ice islands'; on the 12th, 'Six of these we passed this day; some of them near two miles in circuit, and sixty feet high'.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year 1772 is from the narrative's month heading; the narrative is the published, press-prepared version of 1777."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "A published narrative; some wording is editorial."
+ },
+ {
+  "id": "james-cook-resolution-antarctic-circle-1773-visited-1773",
+  "perspectiveId": "james-cook",
+  "featureId": "resolution-antarctic-circle-1773",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1773,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-south-pole-1777",
+    "locator": "Book I, Chapter II (entry of 17 Jan 1773)"
+   }
+  ],
+  "description": "On 17 January 1773, between eleven and twelve o'clock, the Resolution crossed the Antarctic Circle at 39 deg 35' E, with a noon latitude of 66 deg 36' 30'' S, and the sea soon appeared covered with ice, with 38 ice islands in sight. This is the first crossing recorded in the narrative; no land was seen.",
+  "howKnown": "Cook's published narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment"
+  ],
+  "earliestPossibleYear": 1773,
+  "retrospective": true,
+  "evidenceYear": 1777,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/15777/pg15777.txt",
+   "edition": "James Cook, A Voyage towards the South Pole and Round the World (London, 1777), Project Gutenberg #15777/#15869",
+   "passageNote": "Cook: 'on the 17th, between eleven and twelve o'clock, we crossed the Antarctic Circle in the longitude of 39 deg. 35' E., for at noon we were by observation in the latitude of 66 deg. 36' 30\" S.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The narrative is the 1777 published text. The statement 'first crossing' is not in the passage and is not claimed."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Position is Cook's observed noon position at sea."
+ },
+ {
+  "id": "james-cook-resolution-71s-1774-visited-1774",
+  "perspectiveId": "james-cook",
+  "featureId": "resolution-71s-1774",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1774,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-south-pole-1777",
+    "locator": "Book II, Chapter VI (entries of 29-30 Jan 1774)"
+   }
+  ],
+  "description": "On 30 January 1774, stopped by an impenetrable field of ice with ice hills, Cook tacked at 71 deg 10' S, 106 deg 54' W, the farthest south reached; he writes that he thought there must be land to the south behind the ice, but that it would be wholly covered with ice.",
+  "howKnown": "Cook's published narrative",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment",
+   "accessibility"
+  ],
+  "earliestPossibleYear": 1774,
+  "retrospective": true,
+  "evidenceYear": 1777,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/15777/pg15777.txt",
+   "edition": "James Cook, A Voyage towards the South Pole and Round the World (London, 1777), Project Gutenberg #15777/#15869",
+   "passageNote": "Cook: 'since, therefore, we could not proceed one inch farther to the south ... being at this time in the latitude of 71 deg. 10' S., longitude 106 deg. 54' W.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The passage says Cook 'thought there must be some' land to the south; no land was seen. 'Farthest south' is a later description, not claimed."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Cook explicitly separates the ice he saw from the land he suspected behind it."
+ },
+ {
+  "id": "james-cook-southern-continent-reliable-polar-1775",
+  "perspectiveId": "james-cook",
+  "featureId": "southern-continent",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1775,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-south-pole-1777",
+    "locator": "Book IV, Chapter VI (entry of early Feb 1775; the paragraph beginning 'I now came to the resolution to proceed to the north')"
+   }
+  ],
+  "description": "In February 1775, at the end of the southern exploration, Cook writes that no continent is to be found in the Pacific except one so far south as to be inaccessible for ice, and that, if there is a southern continent, most of it lies within the polar circle. He adds that no one will ever venture farther than he has done.",
+  "howKnown": "Cook's published narrative",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location",
+   "accessibility",
+   "extent"
+  ],
+  "earliestPossibleYear": 1775,
+  "retrospective": true,
+  "evidenceYear": 1777,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/15869/pg15869.txt",
+   "edition": "James Cook, A Voyage towards the South Pole and Round the World (London, 1777), Project Gutenberg #15777/#15869",
+   "passageNote": "Cook: 'It is true, however, that the greatest part of this southern continent (supposing there is one), must lie within the polar circle, where the sea is so pestered with ice, that the land is thereby inaccessible.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "This is Cook's inference from ice limits and the extent of his track; the passage notes he never saw the polar land. The prediction 'no man will ever venture farther' is not borne out; it is recorded as his statement."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Published narrative of 1777. No Antarctic mainland was seen by Cook; his statement is hypothetical."
+ },
+ {
+  "id": "james-cook-hawaiian-islands-reliable-1778",
+  "perspectiveId": "james-cook",
+  "featureId": "hawaiian-islands",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 1778,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-pacific-1784",
+    "locator": "Vol. VI, Chapter XI (the paragraph beginning 'However, we discovered none till day-break, in the morning of the 18th')"
+   }
+  ],
+  "description": "On the morning of 18 January 1778 the ships sighted high land, first an island bearing north-east by east and then more land to the north, at about 21 deg 12' N, 200 deg 41' E; Cook's party later landed and met the people.",
+  "howKnown": "Cook's journal as published in 1784",
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "earliestPossibleYear": 1778,
+  "retrospective": true,
+  "evidenceYear": 1784,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/62507/pg62507.txt",
+   "edition": "The Three Voyages of Captain Cook Round the World, vol. VI (London, 1821), Project Gutenberg #62507",
+   "passageNote": "'However, we discovered none till day-break, in the morning of the 18th, when an island made its appearance, bearing north-east by east; and, soon after, we saw more land bearing north'; noon position 21 deg 12' N and 200 deg 41' E.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The month (January) is from the chapter context; the year 1778 from the narrative's heading. The islands were inhabited; Cook's narrative recounts the people they met, not used here. 'Discovered' means first recorded by Cook's party."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "A European first sighting; the islands were known to their inhabitants."
+ },
+ {
+  "id": "james-cook-icy-cape-alaska-visited-1778",
+  "perspectiveId": "james-cook",
+  "featureId": "icy-cape-alaska",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1778,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cook-pacific-1784",
+    "locator": "Vol. VI, Book IV, Chapter IX (the entry of the 18th; paragraph beginning 'We gained nothing')"
+   }
+  ],
+  "description": "In 1778, coasting north along the American shore, Cook's ships met a wall of ice at about 70 deg 44' N, and the land beyond it, extending along the ice-bound point he named Icy Cape, appeared to continue the American continent.",
+  "howKnown": "Cook's journal as published",
+  "coverage": "coastal",
+  "dimensions": [
+   "existence",
+   "location",
+   "environment",
+   "extent"
+  ],
+  "earliestPossibleYear": 1778,
+  "retrospective": true,
+  "evidenceYear": 1784,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://www.gutenberg.org/cache/epub/62507/pg62507.txt",
+   "edition": "The Three Voyages of Captain Cook Round the World, vol. VI (London, 1821), Project Gutenberg #62507",
+   "passageNote": "Cook: 'We gained nothing; for on the 18th at noon our latitude was 70 deg 44'... we saw land ... The eastern extreme forms a point, which was much encumbered with ice; for which reason it obtained the name of Icy Cape.'",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The printed latitude of the cape in this e-text (79 deg 29') is a transcription error and is not used. The month and the relation to the Bering Strait are not stated in the passage."
+  },
+  "attribution": "personally_documented",
+  "interpretationNotes": "Name and position as given by Cook's party; the coast was already known to its inhabitants."
+ }
+]

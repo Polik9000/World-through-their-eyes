@@ -1,6 +1,6 @@
 import type { Atlas, Claim, Journey, JourneySegment, JourneyStop } from '../lib/types'
 import type { JourneyView } from '../lib/urlstate'
-import { claimsAtStop, currentSegmentIndex, formatJourneyTime, positionAt, segmentState, stopById } from '../lib/journey'
+import { stopKnowledge, isRetrospective, isConnector, currentSegmentIndex, formatJourneyTime, positionAt, segmentState, stopById } from '../lib/journey'
 import type { Key, T } from '../i18n'
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''))
@@ -33,7 +33,7 @@ export default function JourneyPanel(p: Props) {
     : fill(t(pos.phase === 'before' ? 'jBefore' : pos.phase === 'after' ? 'jAfter' : 'jAtStop'), { place: stops.get(pos.stopId!)!.name })
   const seg = j.segments.find((s) => s.id === p.selectedSeg) ?? null
   const stop = p.selectedStop ? stops.get(p.selectedStop) ?? null : null
-  const stopClaims = stop ? claimsAtStop(j, stop.id, p.claims) : []
+  const sk = stop ? stopKnowledge(j, stop.id, p.claims, p.time) : { acquired: [], later: [] }
   const persp = p.atlas.perspectives.find((x) => x.id === j.perspectiveId)
   return (
     <div className="journey-panel" data-testid="journey-panel">
@@ -87,6 +87,7 @@ export default function JourneyPanel(p: Props) {
             <dt>{t('jTimingUnc')}</dt><dd>±{seg.timingUncertaintyYears}</dd>
             <dt>{t('jGeometrySource')}</dt><dd>{seg.geometrySource}</dd>
           </dl>
+          {isConnector(seg) && <p className="note warn" data-testid="seg-connector-note">{t('jConnectorNote')}</p>}
           <p>{seg.note}</p>
           <h4>{t('jEvidence')}</h4><Citations atlas={p.atlas} s={seg} t={t} />
           {!!seg.alternatives?.length && <><h4>{t('jAlternatives')}</h4><ul>{seg.alternatives.map((a, i) => <li key={i}><strong>{a.label}.</strong> {a.note}</li>)}</ul></>}
@@ -99,16 +100,24 @@ export default function JourneyPanel(p: Props) {
           <p><StopMarkerGlyph presence={stop.presence} disputed={stop.disputed} /> {t(`pres_${stop.presence}` as Key)}{stop.disputed ? ` · ${t('jDisputed')}` : ''}{!stop.onRoute ? ` · ${t('jOffRoute')}` : ''}</p>
           {stop.note && <p className="note">{stop.note}</p>}
           <h4>{t('newKnowledge')}</h4>
+          {!sk.acquired.length && <p className="note" data-testid="stop-none-yet">{t('jNoneYet')}</p>}
           <ul className="claims">
-            {stopClaims.map((c) => (
+            {sk.acquired.map((c) => (
               <li key={c.id} className="claim active">
-                <header><span className="badge">{t(`cls_${c.knowledgeType === 'indirect_report' ? 'indirect' : c.knowledgeType}` as Key)}</span><span className={`badge conf ${c.confidence}`}>{t(`conf_${c.confidence}` as Key)}</span><span className={`badge cver ${c.verification.level}`}>{t(`cver_${c.verification.level}` as Key)}</span></header>
+                <header><span className="badge">{t(`cls_${c.knowledgeType === 'indirect_report' ? 'indirect' : c.knowledgeType}` as Key)}</span><span className={`badge conf ${c.confidence}`}>{t(`conf_${c.confidence}` as Key)}</span>{isRetrospective(c) && <span className="badge retro" title={t('jRetroHint')}>{t('jRetro')}</span>}<span className={`badge cver ${c.verification.level}`}>{t(`cver_${c.verification.level}` as Key)}</span></header>
                 <p>{c.description}</p>
                 <ul className="srcs">{c.citations.map((ct, i) => { const src = p.atlas.sources.find((x) => x.id === ct.sourceId); return <li key={i} className="src">{src?.author}, <cite>{src?.title}</cite> — {ct.locator}</li> })}</ul>
                 {c.verification.uncertainty && <p className="note">{c.verification.uncertainty}</p>}
               </li>
             ))}
           </ul>
+          {!!sk.later.length && (
+            <>
+              <h4>{t('jLater')}</h4>
+              <p className="note">{t('jLaterNote')}</p>
+              <ul className="claims later" data-testid="stop-later">{sk.later.map((c) => <li key={c.id} className="claim"><p>{c.description}</p><p className="note">{t('jDatedFrom')} {formatJourneyTime(c.firstDocumentedYear)}</p></li>)}</ul>
+            </>
+          )}
         </section>
       )}
 

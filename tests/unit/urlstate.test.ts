@@ -47,3 +47,12 @@ describe('URL state: stories', () => {
     expect(encodeState(DEFAULT_STATE)).not.toMatch(/st=|ss=/)
   })
 })
+
+describe('malformed journey links', () => {
+  it('ignores a non-finite or out-of-range jt', () => {
+    expect(decodeState('#j=x&jt=NaN').journeyT).toBeUndefined()
+    expect(decodeState('#j=x&jt=1e9').journeyT).toBeUndefined()
+    expect(decodeState('#j=x&jt=-99999').journeyT).toBeUndefined()
+    expect(decodeState('#j=x&jt=1275.5').journeyT).toBe(1275.5)
+  })
+})

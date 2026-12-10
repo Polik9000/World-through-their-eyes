@@ -10,12 +10,30 @@
   "citations": [
    {
     "sourceId": "thuc",
-    "locator": "Book 1, 'Archaeology' (1.2–19)"
+    "locator": "1.2-3, 1.12 (Greek lands and colonisation) [Hobbes/Perseus numbering]"
    }
   ],
   "description": "The Greek homeland and its islands: direct, continuous experience.",
   "historicalName": "Hellas",
-  "earliestPossibleYear": -800
+  "earliestPossibleYear": -800,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml",
+   "edition": "Thucydides, History of the Grecian War, tr. Thomas Hobbes (1843 ed.), Perseus TEI tlg0003.tlg001.perseus-eng4 (CC BY-SA). Hobbes's 1629 English, not a modern critical translation.",
+   "passageNote": "Thucydides 1.2-3, 1.12: Hellas was not constantly settled in early times; the fertile lands (Thessaly, Boeotia, most of the Peloponnese) changed hands; Attica, poor soil, was always held by the same people; colonies were sent to Ionia; the name Hellas is late. Supports detailed knowledge of the Greek homeland and islands. Direct, continuous experience is Thucydides's own position but is not stated in these chapters.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "The Archaeology is a reconstruction of the past, not testimony of travel; 'visited' is inferred from an Athenian writing about his own world. Date -420 is within the war years the work covers (431-404); composition spanned the war and after (source record -431 to -400)."
+  },
+  "interpretationNotes": "Thucydides 1.2-3, 1.12: knowledge of the Greek lands is assumed, not demonstrated as travel. 'Visited' is a classification for the culture's home territory; the Archaeology itself is a reasoned reconstruction. Hobbes's 1629 English was used."
  },
  {
   "id": "greek-egypt-visited--440",
@@ -101,18 +119,36 @@
   "citations": [
    {
     "sourceId": "thuc",
-    "locator": "Book 6 (6.2–5, Greek colonies in Sicily)"
+    "locator": "1.12 (Greek colonies in Italy and Sicily); 6.2-5 (Sicily; Italus, Rhegium)"
    }
   ],
   "description": "Greek colonies along the coasts of southern Italy and Sicily from the 8th century BCE.",
   "historicalName": "Sikelia, Italia (Megale Hellas)",
   "earliestPossibleYear": -750,
-  "coverage": "coastal"
+  "coverage": "coastal",
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml",
+   "edition": "Thucydides, History of the Grecian War, tr. Thomas Hobbes (1843 ed.), Perseus TEI tlg0003.tlg001.perseus-eng4 (CC BY-SA). Hobbes's 1629 English, not a modern critical translation.",
+   "passageNote": "Thucydides 6.2-5: a history of the settlement of Sicily (Sicans, Elymi, Phoenicians, Siculi from Italy; Greek colonies: Naxos, Syracuse, Leontini, Catana, Megara, Gela, Acragas, Zancle, Himera), with only passing reference to Italy: the Siculi came from Italy and Italy was named for the king Italus (6.2); Rhegium's tyrant refounds Zancle (6.4). 1.12 adds that the Peloponnesians colonised most of Italy and Sicily. The cited chapters are therefore about Sicily; support for southern Italy is indirect.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Thucydides's 'Italy' in 6.2 is the south-west tip. The claim's 8th-century dating of the colonies is not in the text (it gives only years after Syracuse's foundation). The feature 'italy' is the peninsula; Sicily is not part of it."
+  },
+  "interpretationNotes": "Thucydides 6.2-5 is about Sicily; Italy appears only for the Siculi's origin, Italus and Rhegium (6.2, 6.4), and in 1.12 (colonies in most of Italy and Sicily). The claim is supported for Greek colonial coasts but the cited chapters mostly concern Sicily, which the feature 'italy' does not cover."
  },
  {
   "id": "greek-gaul-visited--420",
   "perspectiveId": "greek",
-  "featureId": "gaul",
+  "featureId": "massalia",
   "knowledgeType": "visited",
   "firstDocumentedYear": -420,
   "confidence": "secure",
@@ -120,13 +156,67 @@
   "citations": [
    {
     "sourceId": "thuc",
-    "locator": "Book 1 (1.13, foundation of Massalia by Phocaeans)"
+    "locator": "Book 1, ch. 13 (the Phocaeans, when founding Marseilles, defeat the Carthaginians at sea)"
    }
   ],
-  "description": "Only the Mediterranean coast around the Greek colony of Massalia is attested at first hand; the interior is known as Celtic land (Keltike) by report.",
-  "historicalName": "Gallia / Keltike",
+  "description": "Phocaean Greeks were founding the city of Massalia on the Mediterranean coast of southern Gaul (modern Marseille). Thucydides mentions it only in passing, as the setting of an early sea-fight with the Carthaginians.",
+  "historicalName": "Massalia / Massilia",
   "earliestPossibleYear": -600,
-  "coverage": "coastal"
+  "coverage": "point",
+  "interpretationNotes": "Only the colony is attested here. Thucydides says nothing about the Gaulish interior; that is a separate indirect-knowledge claim (greek-gaul-indirect_report--440). Earlier versions of this atlas coloured the whole of modern France; that was wrong.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0200:book=1:chapter=13",
+   "edition": "Thucydides, History of the Grecian War, tr. Thomas Hobbes (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "1.13: 'The Phocaeans likewise, when they were building the city of Marseilles, overcame the Carthaginians in a fight at sea.' Read in the Perseus TEI text.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The passage mentions the foundation only incidentally and gives no date; ca. 600 BCE is the date given by Pleiades and modern scholarship, not by Thucydides."
+  }
+ },
+ {
+  "id": "greek-gaul-indirect_report--440",
+  "perspectiveId": "greek",
+  "featureId": "gaul",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": -440,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "hdt",
+    "locator": "2.33 (the Ister flows from the land of the Celts and the city of Pyrene)"
+   }
+  ],
+  "description": "The interior of Gaul is known only by report as the land of the Celts. Herodotus places the Celts beyond the Pillars of Heracles, next to the Cynesii, and lets the Danube rise there, near a city called Pyrene.",
+  "historicalName": "Keltoi / Keltike",
+  "coverage": "partial",
+  "interpretationNotes": "Herodotus' geography is wrong by modern standards (the Danube does not rise in the west and he puts the Celts on the Atlantic edge of Europe), so this is a report about the region, not evidence that Greeks travelled there. The modern France/Benelux outline is a coarse reference only.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=33",
+   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
+   "passageNote": "2.33: 'the Ister flows from the land of the Celts and the city of Pyrene through the very middle of Europe; now the Celts live beyond the Pillars of Heracles, being neighbors of the Cynesii, who are the westernmost of all the peoples inhabiting Europe.' Read in the Perseus TEI text.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Whether Herodotus' Celts correspond to Gaul, Iberia or both is debated; the passage does not mention Gaul by name."
+  }
  },
  {
   "id": "greek-iberia-visited--440",
@@ -505,25 +595,43 @@
   "id": "greek-india-reliable--300",
   "perspectiveId": "greek",
   "featureId": "india",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": -300,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "megasthenes",
-    "locator": "Fragments, as preserved in Strabo 15.1 and Arrian, Indica"
+    "locator": "Fragments as preserved in Strabo 15.1.35-36 (Ganges, Palibothra, Sandrocottus); 15.1.39ff. (society) not read"
    },
    {
     "sourceId": "strabo",
-    "locator": "15.1 (India, citing Megasthenes)"
+    "locator": "15.1.11, 15.1.35-36 [Hamilton-Falconer numbering]"
    }
   ],
-  "description": "Megasthenes, Seleucid envoy to the Mauryan court, described Palibothra (Pataliputra), the Ganges and Indian society; this is fragmentary and filtered through later authors.",
+  "description": "Megasthenes, envoy to the ruler Sandrocottus at Palibothra, is cited by Strabo for the Ganges' breadth (100 stadia), the location and layout of Palibothra, and Indian customs and animals. The work is lost and survives only in later authors; Strabo himself calls Megasthenes unreliable on India (2.1.9) while accepting some of his statements (15.1.57).",
   "historicalName": "India (Gangetic plain)",
   "howKnown": "Embassy of Megasthenes",
   "earliestPossibleYear": -303,
-  "coverage": "partial"
+  "coverage": "partial",
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+   "passageNote": "Strabo 15.1.35-36: Megasthenes says the Ganges' usual breadth is 100 stadia and its least depth twenty fathoms (Strabo thinks this exaggerated); at the meeting of the Ganges and another river is Palibothra, 80 stadia long and 15 wide, with a wooden wall, in the country of the Prasii; the king to whom Megasthenes was sent as envoy was called Sandrocottus. 15.1.11 gives Palibothra as the reference point for the measured royal road. Supports the Ganges and Palibothra parts of the claim; the 'Indian society' part (15.1.39 onward) was not read.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Megasthenes's own work is lost; Strabo is critical of him and quotes him at second hand. 'Mauryan' and 'Chandragupta' are modern identifications of Prasii and Sandrocottus. Arrian's Indica was not read."
+  },
+  "interpretationNotes": "Flagged 2026-12-09: Strabo 2.1.9 rates Megasthenes among the unreliable writers on India, so 'reliable' is a weak label for this claim; Megasthenes's own presence at Sandrocottus's court is stated in 15.1.53 and 2.1.9, so 'visited' would fit better (not changed here because the id encodes the knowledge type). Identification of Sandrocottus with Chandragupta Maurya is modern, not in Strabo. Reclassified 2026-12-10 from 'reliable': Strabo (2.1.9) calls Megasthenes one of those who lie about India, and the account reaches us only through Strabo, centuries later. Id suffix kept for stability."
  },
  {
   "id": "greek-palibothra-reliable--300",
@@ -536,12 +644,33 @@
   "citations": [
    {
     "sourceId": "megasthenes",
-    "locator": "Fragments, as preserved in Strabo 15.1"
+    "locator": "Fragment preserved in Strabo 15.1.36 (Hamilton-Falconer numbering)"
+   },
+   {
+    "sourceId": "strabo",
+    "locator": "15.1.36 (Palibothra); 2.1.9 (Megasthenes as ambassador to Palimbothra)"
    }
   ],
-  "description": "Capital of the Mauryan kingdom, as reported by Megasthenes.",
+  "description": "Palibothra, a city at the confluence of the Ganges and another river in the country of the Prasii, 80 stadia long and 15 broad with a wooden wall. Megasthenes was sent as envoy to its king (Sandrocottus), and Strabo 15.1.36 gives the city's description; the report is transmitted via Strabo and is probably, but not explicitly, Megasthenes's.",
   "historicalName": "Palibothra",
-  "earliestPossibleYear": -303
+  "earliestPossibleYear": -303,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+   "passageNote": "Strabo 15.1.36: Palibothra stands at the confluence of the Ganges and another river, in the territory of the Prasii, 80 stadia long and 15 broad, shaped like a parallelogram, with a timber wall pierced for arrows, a ditch for defence and sewage; the king takes the surname Palibothrus, and the king to whom Megasthenes was sent was called Sandrocottus. Supports a capital city described by the Megasthenes tradition.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Strabo does not say in so many words that the city is the capital (it is implied by the king's surname) nor does he call the kingdom Mauryan; those are modern identifications. The description is transmitted, not Megasthenes's own text."
+  }
  },
  {
   "id": "greek-sri-lanka-indirect_report--325",
@@ -554,15 +683,33 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "15.1.14–15 (Taprobane, citing Onesicritus and Eratosthenes)"
+    "locator": "15.1.14-15 (Hamilton-Falconer numbering)"
    }
   ],
-  "description": "Alexander's companions reported a large island south of India. The sources disagree about its size (Onesicritus gives a very large figure).",
+  "description": "Alexander's helmsman Onesicritus reported a large island, Taprobane, far south of India, of 5,000 stadia and twenty days' sail from the mainland; Eratosthenes later gave about 8,000 stadia in length and seven days' sail (Strabo 15.1.14-15). The reports disagree about its size and distance.",
   "historicalName": "Taprobane",
   "howKnown": "Reports from Alexander's naval officers",
   "earliestPossibleYear": -325,
   "retrospective": true,
-  "evidenceYear": -10
+  "evidenceYear": -10,
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+   "passageNote": "Strabo 15.1.14: Eratosthenes says Taprobane lies seven days' sail south of India, about 8,000 stadia long (Groskurd reads 5,000), and produces elephants. 15.1.15: Onesicritus says it is 5,000 stadia without distinction of length or breadth, twenty days' sail from the mainland, reached with difficulty, with sea animals like oxen and horses. Supports a large island south of India reported by Alexander's companion Onesicritus and, in 15.1.14, by Eratosthenes. The claim's 'very large figure' for Onesicritus is not right: his figure is smaller than Eratosthenes's.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Eratosthenes is third century BCE, not a companion of Alexander. The mismatch of figures (5,000 versus 8,000 stadia) is real. Onesicritus's own text is lost; Strabo is retrospective (about 10 BCE-20 CE)."
+  },
+  "interpretationNotes": "Correction: the earlier description called Onesicritus's size 'very large'; in Strabo 15.1.15 he gives 5,000 stadia, less than Eratosthenes's 8,000 (15.1.14; Groskurd emends to 5,000). Eratosthenes was not one of Alexander's companions."
  },
  {
   "id": "greek-nubia-sudan-indirect_report--440",
@@ -746,7 +893,7 @@
  {
   "id": "greek-atlantic-ocean-misconception--440",
   "perspectiveId": "greek",
-  "featureId": "atlantic-ocean",
+  "featureId": "okeanos",
   "knowledgeType": "misconception",
   "firstDocumentedYear": -440,
   "confidence": "secure",
@@ -754,23 +901,23 @@
   "citations": [
    {
     "sourceId": "hdt",
-    "locator": "4.36 (mockery of maps with a circular, encircling Ocean); 2.21–23"
+    "locator": "4.36 (maps drawn with a round earth encircled by the Ocean river); 4.8; 2.21 and 2.23 (Ocean 'grounded in obscurity')"
    },
    {
     "sourceId": "dilke-1985",
     "locator": "Chapters on early Greek maps"
    }
   ],
-  "description": "Archaic Greek world-maps drew the land encircled by a river Ocean. Herodotus ridicules this, noting that nobody had seen it.",
+  "description": "Some Greek map-makers and poets pictured the earth as a disc ringed by the river Okeanos. Herodotus rejects the idea: he knows of no Ocean river, suspects Homer or an older poet invented the name, and ridicules maps drawn as perfect circles.",
   "historicalName": "Okeanos",
-  "interpretationNotes": "Classified as a misconception because the source itself calls it unsupported, not merely in hindsight.",
+  "interpretationNotes": "The belief belongs to the map-makers and poets Herodotus is criticising, not to all Greeks; Herodotus himself rejects it. Classified as a misconception because the source itself calls it unsupported. Drawn only as a cosmological diagram in Reconstruction mode, never on the modern map.",
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-10",
    "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=36",
    "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
-   "passageNote": "4.36: Herodotus laughs at mapmakers who draw the world circular as if by compasses, encircled by the Ocean river, with Asia and Europe of equal size. 2.21–23: he calls the Ocean river opinion 'grounded in obscurity' and says he knows of no such river, suspecting Homer or an older poet invented the name.",
+   "passageNote": "4.36: 'they draw the world as round as if fashioned by compasses, encircled by the Ocean river'; 4.8: the Greeks say Ocean flows around the whole world 'but they cannot prove that this is so'; 2.21 and 2.23: the opinion about Ocean 'is grounded in obscurity' and Herodotus supposes Homer or an older poet invented the name. Re-read in the Perseus TEI text (Godley).",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
@@ -781,7 +928,8 @@
    },
    "uncertainty": "The belief is attributed to unnamed earlier mapmakers; no archaic map was consulted. 'Misconception' is the project's label relative to modern geography; Herodotus himself treats it as unsupported opinion."
   },
-  "subgroup": "Archaic Greek mapmakers, as reported by Herodotus"
+  "subgroup": "Archaic Greek mapmakers, as reported by Herodotus",
+  "coverage": "point"
  },
  {
   "id": "greek-scandinavia-documented_unknown--430",
@@ -871,14 +1019,14 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "2.4.1–2 (Polybius on Pytheas)"
+    "locator": "2.4.1-2 (Polybius on Pytheas); 1.4.3 (Britain, Kent) [Hamilton-Falconer]"
    },
    {
     "sourceId": "cunliffe-2001",
     "locator": "Chapters on Pytheas's Britain"
    }
   ],
-  "description": "The Massaliote navigator Pytheas reported a circumnavigation of Britain and measurements of its size. Later critics (Polybius, Strabo) doubted him; the original account is lost.",
+  "description": "The Massaliote navigator Pytheas reported that he had travelled all over Britain on foot and gave its circumference as over 40,000 stadia (Strabo 2.4.1, quoting Polybius), and its length as over 20,000 stadia (1.4.3). Later critics (Polybius, Strabo) doubted him; the original account is lost.",
   "historicalName": "Pretannike / Albion",
   "howKnown": "Pytheas of Massalia (voyage c. 325 BCE)",
   "earliestPossibleYear": -330,
@@ -888,7 +1036,24 @@
   "transmissionId": "pytheas-voyage",
   "retrospective": true,
   "evidenceYear": -10,
-  "interpretationNotes": " The voyage is dated only to c. 330–320 BCE; −325 is a conventional midpoint, not a measured date. All surviving evidence is retrospective (Polybius, Strabo, Pliny); Pytheas's own text is lost."
+  "interpretationNotes": " The voyage is dated only to c. 330-320 BCE; -325 is a conventional midpoint, not a measured date. All surviving evidence is retrospective (Polybius, Strabo, Pliny); Pytheas's own text is lost. Correction: Strabo 2.4.1 says Pytheas went over Britain 'on foot' with a circumference above 40,000 stadia; it does not say he circumnavigated it. Cunliffe was not read.",
+  "verification": {
+   "level": "locator_confirmed",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+   "passageNote": "Strabo 2.4.1-2 (Polybius quoted): Pytheas states he travelled all over Britain on foot and that its circumference is above 40,000 stadia; Polybius asks how a private man could have made such expeditions and Strabo sides with the doubters. Strabo 1.4.3: Pytheas gives Britain's length as over 20,000 stadia and Kent as some days' sail from France; Strabo says this is false and 'no reliance can be placed' on him. The cited Strabo text does not say that Pytheas circumnavigated Britain. Cunliffe (2001) was not read.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Circumnavigation appears in other ancient reports not read here. Hamilton-Falconer's bracketed glosses and notes are the translators' words. Dating of the voyage (c. 330-320) is not in the passage."
+  }
  },
  {
   "id": "greek-thule-mentioned--325",
@@ -901,7 +1066,7 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "2.4.1–2; 1.4.2–5 (Polybius and Strabo on Thule)"
+    "locator": "1.4.2-3; 2.4.1-2 [Hamilton-Falconer]"
    },
    {
     "sourceId": "cunliffe-2001",
@@ -914,6 +1079,24 @@
   "earliestPossibleYear": -330,
   "transmissionId": "pytheas-voyage",
   "retrospective": true,
-  "evidenceYear": -10
+  "evidenceYear": -10,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-09",
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+   "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+   "passageNote": "Strabo 1.4.2: the parallel of Thule 'which Pytheas says is six days' sail north from Britain, and near the Frozen Sea'; 1.4.3: Strabo calls Pytheas unreliable; 2.4.1: Pytheas describes Thule and places where earth, sea and air blend into a sea-lung-like mass; Pytheas says he saw this himself and reports the rest from others. Supports Pytheas's report and the critics' rejection.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The translators' gloss 'Thule = Iceland' is editorial, not Strabo's. The date is not in the passage. Pytheas's own text is lost; all this is Strabo's and Polybius's report."
+  },
+  "interpretationNotes": "Strabo 1.4.2, 2.4.1: Thule is six days' sail north of Britain, near the frozen sea, per Pytheas; Strabo and Polybius reject him. The Hamilton-Falconer footnote 'Iceland' is the translators' guess. Retrospective: Strabo wrote 300+ years after the voyage."
  }
 ]

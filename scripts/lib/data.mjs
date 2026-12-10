@@ -74,5 +74,5 @@ export function normalise(raw) {
     ...j,
     stops: j.stops.map((st) => { const g = featById.get(st.featureId)?.geometry; const c = g?.type === 'inline' && g.geojson.type === 'Point' ? g.geojson.coordinates : g?.type === 'point' ? g.coordinates : null; return { ...st, name: featById.get(st.featureId)?.modernName ?? st.featureId, coordinates: c } }),
   }))
-  return { ...raw, claims, features, journeys, modernGeometry: { type: 'FeatureCollection', features: [...base.filter((g) => !inlineIds.has(g.id ?? g.properties?.id)), ...inline] } }
+  return { ...raw, claims, features, journeys, modernGeometry: { type: 'FeatureCollection', meta: raw.modernGeometry?.meta, features: [...base.filter((g) => !inlineIds.has(g.id ?? g.properties?.id)), ...inline] } }
 }

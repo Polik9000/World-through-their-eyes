@@ -225,7 +225,7 @@ export const cs: Partial<Record<Key, string>> = {
   p6HistoricalPerspective: 'Historická perspektiva',
   p6EndComparison: 'Ukončit srovnání',
   p6Record: 'Doklad',
-  p6OverviewMap: 'Přehled',
+  p6OverviewMap: 'Přehledová mapa',
   p6Detail: 'Detail',
   p6FocusMap: 'Nerušená mapa',
   p6GreyLandNoRelevantEvidence: 'Šedá země · v datasetu chybí relevantní doklad. Obrysy jsou orientační.',

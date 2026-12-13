@@ -24,5 +24,6 @@
 .kc-documented_attribution { border-inline-start:4px double currentColor; }
 .kc-insufficient_evidence { border-inline-start:2px dashed currentColor; }
 .kc-documented { border-inline-start:2px solid currentColor; }
-/* Mobile: the Equal Earth zoom bar sits bottom-left and spans most of the width; move the projection switcher to the top of the map so neither covers the other. */
-@media(max-width:600px){.phase6 .stage:has(.world) .map-tools{top:8px;bottom:auto}}
+/* Zoom bar sits top-left of the map: bottom-left collides with the legend toggle, and on phones the bottom-right projection switcher spans the rest of the width. */
+.phase6 .world-nav{top:10px;bottom:auto}
+.phase6 .world>small{right:auto!important;left:8px}

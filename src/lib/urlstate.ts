@@ -1,4 +1,5 @@
 import { isValidYear, MIN_YEAR, MAX_YEAR } from './years'
+import { DEFAULT_ROLE, encodePos, isRole, parsePos, type FigurePos, type RoleId } from './figure'
 
 export type Mode = 'known' | 'recon' | 'actual' | 'transmission' | 'compare' | 'journey'
 export type JourneyView = 'both' | 'location' | 'knowledge'
@@ -11,8 +12,10 @@ export interface AppState {
   scenario: string | null; scenarioB: string | null
   chain: string | null; chainStage: number
   story: string | null; storyStep: number
+  /** the figure placed on the map (null = none) and the shared role lens */
+  figure: FigurePos | null; role: RoleId
 }
-export const DEFAULT_STATE: AppState = { perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null, worldMapId: null, worldMapAnn: null, persona: null, personaB: null, scenario: null, scenarioB: null, chain: null, chainStage: 0, story: null, storyStep: 0 }
+export const DEFAULT_STATE: AppState = { perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null, worldMapId: null, worldMapAnn: null, persona: null, personaB: null, scenario: null, scenarioB: null, chain: null, chainStage: 0, story: null, storyStep: 0, figure: null, role: DEFAULT_ROLE }
 
 const MODES: Mode[] = ['known', 'recon', 'actual', 'transmission', 'compare', 'journey']
 const JVIEWS: JourneyView[] = ['both', 'location', 'knowledge']
@@ -34,6 +37,7 @@ export function encodeState(s: AppState): string {
   if (s.scenario) { p.set('sc', s.scenario); if (s.scenarioB) p.set('scb', s.scenarioB) }
   if (s.chain) { p.set('ch', s.chain); if (s.chainStage > 0) p.set('chs', String(s.chainStage)) }
   if (s.story) { p.set('st', s.story); if (s.storyStep) p.set('ss', String(s.storyStep)) }
+  if (s.figure) { p.set('fg', encodePos(s.figure)); if (s.role !== DEFAULT_ROLE) p.set('rl', s.role) }
   return p.toString()
 }
 export function decodeState(hash: string): Partial<AppState> {
@@ -60,6 +64,7 @@ export function decodeState(hash: string): Partial<AppState> {
   if (p.get('ch') && /^[a-z0-9-]+$/.test(p.get('ch')!)) { out.chain = p.get('ch'); const n = parseInt(p.get('chs') ?? '0', 10); out.chainStage = Number.isInteger(n) && n >= 0 && n < 50 ? n : 0 }
   if (p.get('sc')) out.scenario = p.get('sc'); if (p.get('scb')) out.scenarioB = p.get('scb')
   if (p.get('st')) { out.story = p.get('st'); const n = parseInt(p.get('ss') ?? '0', 10); out.storyStep = Number.isInteger(n) && n >= 0 ? n : 0 }
+  const fg = parsePos(p.get('fg')); if (fg) { out.figure = fg; const rl = p.get('rl'); if (isRole(rl)) out.role = rl }
   return out
 }
 

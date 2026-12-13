@@ -17,6 +17,9 @@ const ScenarioPanel = lazy(() => import('./components/ScenarioPanel'))
 const ChainPanel = lazy(() => import('./components/ChainPanel'))
 const WorldMapViewer = lazy(() => import('./components/WorldMapViewer'))
 import About from './components/About'
+import FigurePanel from './components/FigurePanel'
+import { perspectiveName } from './i18n/names'
+import { figureAt, followPerspective, ROLES, type FigurePos, type RoleId } from './lib/figure'
 import CoveragePanel from './components/CoveragePanel'
 import CompareSummary from './components/CompareSummary'
 import { loadAll, loadJourneys, type Loaded } from './lib/data'
@@ -30,7 +33,7 @@ import { DEFAULT_STATE, decodeState, encodeState, type AppState, type Mode } fro
 import type { Theme } from './lib/palette'
 import type { Key } from './i18n'
 import { LANGS, makeT, type Lang } from './i18n'
-import { MAX_YEAR, MIN_YEAR, addYears, formatYear, fromAstronomical, toAstronomical } from './lib/years'
+import { MAX_YEAR, MIN_YEAR, addYears, formatYear, setYearLocale, fromAstronomical, toAstronomical } from './lib/years'
 import type { FeatureStyle } from './lib/palette'
 
 const MODES: { id: Mode; key: 'modeKnown' | 'modeReconstruction' | 'modeActual' | 'modeTransmission' | 'modeCompare' | 'modeJourney'; hint: 'modeKnownHint' | 'modeReconHint' | 'modeActualHint' | 'modeTransHint' | 'modeCompareHint' | 'modeJourneyHint' }[] = [
@@ -41,11 +44,14 @@ const EMPTY = new Map<string, FeatureStyle>()
 const fade = (m: Map<string, FeatureStyle>, k: number) => new Map([...m].map(([id, s]) => [id, { ...s, opacity: s.opacity * k }]))
 
 export default function App() {
-  const [data, setData] = useState<Loaded | null>(null)
+  const [dataRaw, setData] = useState<Loaded | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [s, setS] = useState<AppState>(() => ({ ...DEFAULT_STATE, ...(!location.hash || location.hash === '#/' ? {perspectiveId: 'greek', year: -300} : {}), ...decodeState(location.hash) }))
   const [theme, setTheme] = useState<Theme>(() => localStorage.getItem('wtte-theme') === 'light' ? 'light' : 'dark')
   const [lang, setLang] = useState<Lang>(() => localStorage.getItem('wtte-lang') === 'cs' || (!localStorage.getItem('wtte-lang') && navigator.language.toLowerCase().startsWith('cs')) ? 'cs' : 'en')
+  // Perspective labels are localised here once, so every panel shows the same Czech names; the historical data itself stays English.
+  const data = useMemo<Loaded | null>(() => dataRaw && lang === 'cs' ? { ...dataRaw, atlas: { ...dataRaw.atlas, perspectives: dataRaw.atlas.perspectives.map((p) => ({ ...p, ...perspectiveName(p, 'cs') })) } } : dataRaw, [dataRaw, lang])
+  const [placing, setPlacing] = useState(false)
   const [sheet, setSheet] = useState<'none' | 'persp' | 'info'>(()=>decodeState(location.hash).featureId?'info':'none')
   const [panel, setPanel] = useState<'persp' | 'discover' | 'layers' | 'settings' | 'time' | 'roles' | 'help' | null>(null)
   const [detailHidden, setDetailHidden] = useState(false)
@@ -68,13 +74,14 @@ export default function App() {
   const [view, setView] = useState<MapViewState | undefined>()
   const [fit, setFit] = useState(0)
   const [toast, setToast] = useState<string | null>(null)
+  setYearLocale(lang)
   const t = useMemo(() => makeT(lang), [lang])
 
   useEffect(() => { loadAll().then(setData).catch((e) => setError(String(e))) }, [])
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('wtte-theme', theme) }, [theme])
   useEffect(() => { document.documentElement.lang = lang; localStorage.setItem('wtte-lang', lang) }, [lang])
   // While a journey plays the URL is not rewritten every frame; it is updated when playback pauses.
-  const routeKey = (x: AppState) => JSON.stringify([x.perspectiveId,x.mode,x.featureId,x.compareB,x.layout,x.journeyId,x.journeySeg,x.worldMapId,x.worldMapAnn,x.persona,x.personaB,x.scenario,x.scenarioB,x.chain,x.chainStage,x.story,x.storyStep])
+  const routeKey = (x: AppState) => JSON.stringify([x.perspectiveId,x.mode,x.featureId,x.compareB,x.layout,x.journeyId,x.journeySeg,x.worldMapId,x.worldMapAnn,x.persona,x.personaB,x.scenario,x.scenarioB,x.chain,x.chainStage,x.story,x.storyStep,x.role])
   const lastRoute = useRef('')
   useEffect(() => {
     const restore = () => { const next = {...DEFAULT_STATE, ...decodeState(location.hash)}
@@ -119,6 +126,11 @@ export default function App() {
   const yearB = s.linkDates ? s.year : s.yearB
   const resA = useMemo(() => (index ? resolveKnowledge(index, s.perspectiveId, s.year, opts) : null), [index, s.perspectiveId, s.year, opts])
   const resB = useMemo(() => (index && s.mode === 'compare' ? resolveKnowledge(index, s.compareB, yearB, opts) : null), [index, s.mode, s.compareB, yearB, opts])
+  const figureRes = useMemo(() => (index && data && s.figure ? figureAt(index, data.geometry, s.figure, s.year, s.role) : null), [index, data, s.figure, s.year, s.role])
+  // The figure drives the perspective: moving it or the timeline switches to the best documented perspective, and nothing is invented when there is none.
+  const follow = figureRes ? followPerspective(figureRes) : null
+  useEffect(() => { if (follow && follow !== s.perspectiveId && s.mode !== 'journey') setS((o) => (o.figure ? { ...o, perspectiveId: follow, featureId: null } : o)) }, [follow]) // eslint-disable-line
+  const placeFigure = useCallback((p: FigurePos) => { setPlacing(false); setS((o) => ({ ...o, figure: p })) }, [])
   const names = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f.modernName])), [data])
   const featureMap = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f])), [data])
   const cat = useMemo(() => catalogOf(data?.geometry ?? { features: [] }), [data])
@@ -161,14 +173,14 @@ export default function App() {
     if (y < p.existsFrom || y > p.existsTo) {
       const cy = changeYears(index, id).filter((c) => c >= p.existsFrom && c <= p.existsTo)
       const target = y < p.existsFrom ? (cy[0] ?? p.existsFrom) : (cy[cy.length - 1] ?? p.existsTo)
-      setToast(`${p.shortName} is modelled for ${formatYear(p.existsFrom)} – ${formatYear(p.existsTo)}; jumped to ${formatYear(target)}.`)
+      setToast(t('p6JumpedToast').replace('{name}', p.shortName).replace('{from}', displayYear(p.existsFrom)).replace('{to}', displayYear(p.existsTo)).replace('{year}', displayYear(target)))
       y = target
     }
     setTxSel(null)
     setS((o) => ({ ...o, perspectiveId: id, year: y, ...(o.linkDates ? { yearB: y } : {}), featureId: null,
       ...(o.mode === 'journey' ? (jEntry ? { journeyId: jEntry.id, journeyT: jEntry.startYear, journeySeg: null } : { mode: 'known' as Mode, journeyId: null, journeyT: null, journeySeg: null }) : {}) }))
     setSheet('none'); setPanel(null); setCam(home); setDetailHidden(false); setFit((n) => n + 1)
-  }, [data, index, s.year, s.mode])
+  }, [data, index, s.year, s.mode, t, lang])
 
   // ---- events ----
   const relevantEvents = useMemo(() => {
@@ -254,7 +266,7 @@ export default function App() {
   } : null
   const onJourneySeg = (id: string) => { setDetailHidden(false); setTxSel(null); patch({ journeySeg: id, featureId: null }); setSheet('info') }
   const onJourneyStop = (id: string) => { const st = journey?.stops.find((x) => x.id === id); if (st) { setDetailHidden(false); setTxSel(null); patch({ featureId: st.featureId, journeySeg: null }); setSheet('info') } }
-  const mapProps = { fog, globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.filter(isEarthReferenced), tx, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
+  const mapProps = { figure: s.figure, placing, onFigure: placeFigure, figureLabel: t('fgFigure'), fog, globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.filter(isEarthReferenced), tx, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
   const modeHint = t(MODES.find((m) => m.id === s.mode)!.hint)
   const jumpYear = (() => { const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return s.year < perspective.existsFrom ? cy[0] ?? perspective.existsFrom : cy[cy.length - 1] ?? perspective.existsTo })()
   const share = async () => { try { await navigator.clipboard.writeText(location.href); setToast(t('copied')) } catch { setToast(location.href) } }
@@ -296,6 +308,10 @@ export default function App() {
       <main className="main">
         <section className="stage" id="main-map" tabIndex={-1}>
           <div className="chart-head">
+            <div className="figure-bar" role="group" aria-label={t('fgFigure')}>
+              <label><small>{t('fgRole')}</small><select data-testid="role-select" value={s.role} title={t('fgRoleHint')} onChange={(e) => patch({ role: e.target.value as RoleId })}>{ROLES.map((r) => <option key={r} value={r}>{t(`fgRole_${r}` as Key)}</option>)}</select></label>
+              <button data-testid="figure-place" aria-pressed={placing} onClick={() => { dismissIntro(); setPlacing((v) => !v) }}>{placing ? '✕' : '☺'} {s.figure ? t('fgMove') : t('fgPlace')}</button>
+            </div>
             <div className="perspective-title"><small>{t('p6HistoricalPerspective')}</small><button data-testid="choose-perspective" onClick={()=>open('persp')}>{perspective.shortName} <span>⌄</span></button></div>
             <button className="yearlink" data-testid="expand-time" onClick={()=>s.mode==='journey'?info():open('time')}>{displayYear(s.year)}</button>
             <div className="head-tools"><button data-testid="open-layers" onClick={()=>open('layers')}>{t(MODES.find(m=>m.id===s.mode)!.key)} ⌄</button>
@@ -309,7 +325,7 @@ export default function App() {
               </label>
               <label className="chk"><input type="checkbox" checked={s.linkDates} onChange={(e) => patch({ linkDates: e.target.checked, yearB: s.year })} /> {t('linkDates')}</label>
               {!s.linkDates && <span><span className="lbl">B:</span> <YearField t={t} year={s.yearB} onYear={(y) => patch({ yearB: y })} id="year-b" /></span>}
-              <span className="seg" role="group" aria-label="Layout">
+              <span className="seg" role="group" aria-label={t('p6Layout')}>
                 <button className={s.layout === 'side' ? 'on' : ''} aria-pressed={s.layout === 'side'} onClick={() => patch({ layout: 'side' })}>{t('sideBySide')}</button>
                 <button className={s.layout === 'overlay' ? 'on' : ''} aria-pressed={s.layout === 'overlay'} onClick={() => patch({ layout: 'overlay' })}>{t('overlay')}</button>
               </span>
@@ -319,7 +335,7 @@ export default function App() {
           <div className={`maps${compare && !overlay ? ' two' : ''}`}>
             <div className="pane">
               {compare && !overlay && <div className="pane-title">A · {perspective.shortName} · {formatYear(s.year)}</div>}
-              {world ? <World data={data} styles={stylesA} labels={labelsA} selected={s.featureId} onSelect={onSelect} cam={cam} onCam={setCam} lang={lang} title={perspective.name} frameKey={perspective.id} /> : <MapView {...mapProps} actual={s.mode === 'actual'} styles={stylesA} labels={labelsA} ariaLabel={`Map: ${perspective.name}, ${formatYear(s.year)}`} testId="map-a" />}
+              {world ? <World data={data} styles={stylesA} labels={labelsA} selected={s.featureId} onSelect={onSelect} cam={cam} onCam={setCam} lang={lang} title={perspective.name} frameKey={perspective.id} figure={s.figure} placing={placing} onFigure={placeFigure} figureLabel={t('fgFigure')} /> : <MapView {...mapProps} actual={s.mode === 'actual'} styles={stylesA} labels={labelsA} ariaLabel={t('p6MapAria').replace('{name}', perspective.name).replace('{year}', formatYear(s.year))} testId="map-a" />}
               {!resA.exists && s.mode !== 'actual' && (
                 <div className="empty-state" role="status"><h2>{t('notExistTitle')}</h2><p>{resA.reason}</p><button onClick={() => goTo(perspective.id, jumpYear)}>{t('jumpTo')} {formatYear(jumpYear)}</button></div>
               )}
@@ -327,7 +343,7 @@ export default function App() {
             {compare && !overlay && resB && (
               <div className="pane">
                 <div className="pane-title">B · {perspB.shortName} · {formatYear(yearB)}</div>
-                <MapView {...mapProps} actual={false} styles={stylesB} labels={labelsB} hist={[]} tx={[]} ariaLabel={`Map: ${perspB.name}, ${formatYear(yearB)}`} testId="map-b" />
+                <MapView {...mapProps} actual={false} styles={stylesB} labels={labelsB} hist={[]} tx={[]} ariaLabel={t('p6MapAria').replace('{name}', perspB.name).replace('{year}', formatYear(yearB))} testId="map-b" />
                 {!resB.exists && <div className="empty-state" role="status"><h2>{t('notExistTitle')}</h2><p>{resB.reason}</p></div>}
               </div>
             )}
@@ -351,6 +367,10 @@ export default function App() {
             </div>
           )}
           {toast && <div className="toast" role="status">{toast}</div>}
+          {placing && <div className="figure-hint" role="status" data-testid="figure-hint">{t('fgPlacing')}</div>}
+          {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} pos={s.figure} year={s.year} yearLabel={displayYear(s.year)} role={s.role} result={figureRes} current={s.perspectiveId}
+            onFollow={(id) => goTo(id)} onRemove={() => patch({ figure: null })}
+            onScenario={(id) => patch({ scenario: 't~' + id + '~' + s.year + '~' + (id === 'roman-reader-pliny' ? 'literate' : 'unspecified') + '~*~', scenarioB: null })} />}
           <div className="map-key"><div className="keyline">{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key)).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}</div><div className="mapnote"><span>{s.mode==='known'?t('p6GreyLandNoRelevantEvidence'):modeHint}</span><button onClick={info}>{t('p6Index')} ({resA.features.size}) ↗</button></div></div>
         </section>
 

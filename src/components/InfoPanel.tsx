@@ -124,7 +124,7 @@ export default function InfoPanel(p: Props) {
             </p>
             {f.cls === 'documented_unknown' && <p className="note">{t('clsHint_documented_unknown')}</p>}
             {f.via === 'community' && <p className="note warn">{t('via_community')}</p>}
-            {f.contributors.length > 1 || per.type === 'aggregate' ? <p className="note">Contributing perspectives: {f.contributors.map((id) => atlas.perspectives.find((x) => x.id === id)?.shortName).join(', ')}</p> : null}
+            {f.contributors.length > 1 || per.type === 'aggregate' ? <p className="note">{t('ipContributing')}: {f.contributors.map((id) => atlas.perspectives.find((x) => x.id === id)?.shortName).join(', ')}</p> : null}
             <h3>{t('whatTheyBelieved')}</h3>
             <p>{f.primary.claim.description}</p>
             {f.primary.claim.howKnown && <p><strong>{t('howKnown')}:</strong> {f.primary.claim.howKnown}</p>}
@@ -140,7 +140,7 @@ export default function InfoPanel(p: Props) {
             <p><span className="badge cls" style={{ ['--c' as string]: PALETTE[p.theme].border }}><i aria-hidden />{t('cls_no_evidence')}</span></p>
             <h3>{t('noEvidenceTitle')}</h3>
             <p>{t('noEvidenceBody')}</p>
-            {first && <p className="note">The dataset has claims for this place in {per.shortName} starting in {formatYear(claimStart(first))}.</p>}
+            {first && <p className="note">{fill(t('ipFirstClaim'), { name: per.shortName, year: formatYear(claimStart(first)) })}</p>}
           </section>
         )}
 
@@ -153,16 +153,16 @@ export default function InfoPanel(p: Props) {
                 return (
                   <li key={c.id} className={`claim ${st}`} data-claim={c.id}>
                     <header>
-                      <button className="yr" onClick={() => p.onYear(claimStart(c))} title="Go to this year">{formatYear(claimStart(c))}</button>
+                      <button className="yr" onClick={() => p.onYear(claimStart(c))} title={t('ipGoToYear')}>{formatYear(claimStart(c))}</button>
                       <Badge cls={clsOf(c.knowledgeType)} theme={p.theme} t={t} />
-                      <span className="state">{st === 'active' ? 'in effect now' : st === 'possible' ? 'possible, undocumented' : st === 'inferred' ? t('stateInferred') : st === 'lapsed' ? t('stateLapsed') : st === 'ended' ? `ended ${formatYear(c.validUntilYear!)}${c.endKind ? ' (' + c.endKind.replace(/_/g, ' ') + ')' : ''}` : 'later'}</span>
+                      <span className="state">{st === 'active' ? t('ipInEffect') : st === 'possible' ? t('ipPossible') : st === 'inferred' ? t('stateInferred') : st === 'lapsed' ? t('stateLapsed') : st === 'ended' ? fill(t('ipEnded'), { year: formatYear(c.validUntilYear!) }) + (c.endKind ? ' (' + c.endKind.replace(/_/g, ' ') + ')' : '') : t('ipLater')}</span>
                     </header>
                     <p>{c.historicalName ? <strong>{c.historicalName}. </strong> : null}{c.description}</p>
                     <p className="chips">
                       <span className={`badge conf ${c.confidence}`}>{t(`conf_${c.confidence}` as Key)}</span>
                       <span className="badge">{t(`ev_${c.evidenceType}` as Key)}</span>
-                      {c.earliestPossibleYear != null && c.earliestPossibleYear !== claimStart(c) && <span className="badge">possible from {formatYear(c.earliestPossibleYear)}</span>}
-                      {c.supersedes.length > 0 && <span className="badge">revises earlier belief</span>}
+                      {c.earliestPossibleYear != null && c.earliestPossibleYear !== claimStart(c) && <span className="badge">{fill(t('ipPossibleFrom'), { year: formatYear(c.earliestPossibleYear) })}</span>}
+                      {c.supersedes.length > 0 && <span className="badge">{t('ipRevises')}</span>}
                       {per.type === 'aggregate' && <span className="badge">{atlas.perspectives.find((x) => x.id === c.perspectiveId)?.shortName}</span>}
                     </p>
                     <ClaimNotes c={c} year={p.year} t={t} state={st} />

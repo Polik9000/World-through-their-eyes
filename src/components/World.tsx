@@ -16,8 +16,9 @@ export const detailCamera=(c:WorldCamera,s:Size):MapViewState=>{
  return {center,zoom:clamp(Math.log2(viewportScale(s)*c.k*scaleAt(center[1])*360/512),.6,8)}
 }
 export const overviewCamera=(v:MapViewState,s:Size):WorldCamera=>{
- const [x,y]=projection(v.center)??[home.x,home.y]
- return {x,y,k:clamp(512*2**v.zoom/(viewportScale(s)*360*scaleAt(v.center[1])),1,12)}
+ const center:[number,number]=[clamp(v.center[0],-180,180),clamp(v.center[1],-80,80)]
+ const [x,y]=projection(center)??[home.x,home.y]
+ return {x,y,k:clamp(512*2**v.zoom/(viewportScale(s)*360*scaleAt(center[1])),1,12)}
 }
 // D3 uses spherical clockwise exterior rings. Normalize only the drawing copy, never the atlas geometry.
 export function forProjection(g:GeoJSON.Geometry):GeoJSON.Geometry {
@@ -57,7 +58,7 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  for(const [id,s] of [...rows].sort(([a],[b])=>rank(b)-rank(a)||a.localeCompare(b))){
    const name=labels.get(id);if(!name)continue;const [ax,ay]=shapes.get(id)!.xy,x=(ax-cam.x)*scale+size.width/2,y=(ay-cam.y)*scale+size.height/2
    if(x<0||y<0||x>size.width||y>size.height)continue
-   const text=name+(uncertain.has(s.base)?' ?':''),w=text.length*7+8
+   const text=name+(uncertain.has(s.base)?' ?':''),w=text.length*7.5+10
    for(const [dx,dy] of [[10,-9],[10,21],[-w-10,-9],[-w-10,21]]){
      const left=x+dx,top=y+dy;if(left<4||left+w>size.width-4||top<20||top>size.height-65||boxes.some(b=>left<b.x+b.w&&left+w>b.x&&Math.abs(top-b.y)<19))continue
      boxes.push({x:left,y:top,w});callouts.push({id,text,x:cam.x+(left-size.width/2)/scale,y:cam.y+(top-size.height/2)/scale,ax,ay});break

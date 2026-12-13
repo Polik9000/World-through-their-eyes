@@ -42,16 +42,16 @@ const dimsFor = (url) => {
 }
 const pngCache = new Map()
 const fixture = (url) => { const [w, h] = dimsFor(url); const key = `${w}x${h}`; if (!pngCache.has(key)) pngCache.set(key, makePng(w, h)); return pngCache.get(key) }
-async function open(vp, hash = '#/') {
+async function open(vp, hash = '#/', renderer = 'detail') {
   const ctx = await browser.newContext({ viewport: vp })
   // Gallery images are hot-linked from Wikimedia Commons. Stub them so the suite is deterministic and offline-safe;
   // the test still verifies that every gallery entry requests a Special:FilePath URL.
   await ctx.route(/commons\.wikimedia\.org|upload\.wikimedia\.org/, (route) => { commonsRequests.push(route.request().url()); return route.fulfill({ status: 200, contentType: 'image/png', body: fixture(route.request().url()) }) })
-  await ctx.addInitScript(() => { if (!sessionStorage.getItem('e2e-intro-test')) localStorage.setItem('wtte-intro', '1') })
+  await ctx.addInitScript((renderer) => { if (!sessionStorage.getItem('e2e-intro-test')) localStorage.setItem('wtte-intro', '1'); if(!localStorage.getItem('wtte-projection'))localStorage.setItem('wtte-projection',renderer) },renderer)
   const p = await ctx.newPage()
   p.on('pageerror', (e) => errors.push(e.message))
   p.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
-  await p.goto(URL + hash); await p.waitForSelector('.maplibregl-canvas', { timeout: 15000 }); await p.waitForTimeout(1500)
+  await p.goto(URL + hash); await p.waitForSelector(renderer==='world'?'[data-testid="equal-earth"]':'.maplibregl-canvas', { timeout: 15000 }); await p.waitForTimeout(1500)
   return p
 }
 try {
@@ -64,6 +64,7 @@ try {
   await yi.fill('300'); await d.locator('.era-select').first().selectOption('BCE'); await yi.press('Enter'); await d.waitForTimeout(500)
   check('BCE year shown', (await d.locator('.tl-readout').innerText()).includes('300 BCE'))
   // perspective validity: Columbus not selectable in 300 BCE
+  await d.click('[data-testid="choose-perspective"]');
   await d.getByText('Christopher Columbus').first().click({ trial: false }).catch(() => {})
   await d.waitForTimeout(400)
   const hash = await d.evaluate(() => location.hash)
@@ -73,12 +74,12 @@ try {
   await yi.fill('abc'); await yi.press('Enter'); check('invalid year shows error', (await d.locator('.err').count()) >= 1)
   // modes
   for (const [i, n] of [[2, 'reconstruction'], [3, 'actual'], [4, 'transmission'], [5, 'compare']]) {
-    await d.click(`.modes button:nth-child(${i})`); await d.waitForTimeout(600)
-    check(`mode ${n} switches`, (await d.locator(`.modes button:nth-child(${i}).on`).count()) === 1)
+    await d.click('[data-testid="open-layers"]'); await d.click(`.modes button:nth-child(${i})`); await d.waitForTimeout(600)
+    check(`mode ${n} switches`, (await d.evaluate(()=>new URLSearchParams(location.hash.slice(1)).get('m'))) === ({reconstruction:'recon',actual:'actual',transmission:'transmission',compare:'compare'}[n]))
   }
   check('compare shows two panes', (await d.locator('.pane').count()) === 2)
   // keyboard: tab reaches controls, slider responds to arrows
-  await d.click('.modes button:nth-child(1)')
+  await d.click('[data-testid="open-layers"]'); await d.click('.modes button:nth-child(1)')
   const before = await d.locator('.tl-readout').innerText()
   await d.locator('.tl-range').first().focus(); await d.keyboard.press('ArrowRight'); await d.keyboard.press('ArrowRight')
   check('slider keyboard works', (await d.locator('.tl-readout').innerText()) !== before)
@@ -103,25 +104,26 @@ try {
   await d.screenshot({ path: `${SHOTS}/transmission.png` })
   // feature -> info panel with citations (via search)
   await d.goto(URL + '#p=ptolemy&y=150&m=known'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(1500)
-  await d.locator('.search input').fill('Taprobane'); await d.waitForTimeout(400)
+  await d.click('[data-testid="open-settings"]'); await d.locator('.search input').fill('Taprobane'); await d.waitForTimeout(400)
   const hit = d.locator('.search-list li').first(); const hits = await d.locator('.search-list li').count()
   check('search finds Taprobane', hits > 0)
-  if (hits) { await hit.click(); await d.waitForTimeout(1200) }
+  if (hits) { await hit.click(); await d.waitForTimeout(1200); if(await d.locator('[data-testid="evidence-level-2"]').count())await d.click('[data-testid="evidence-level-2"]') }
   const cites = await d.locator('.infopanel .srcs li').count()
   check('info panel shows claims with sources', cites > 0, `${cites} source lines`)
   check('citation has locator text', /\S/.test(await d.locator('.infopanel .srcs li').first().innerText().catch(() => '')))
   await d.screenshot({ path: `${SHOTS}/feature-info.png` })
   // claim-level verification and geometry quality are visible in the info panel
   await d.goto(URL + '#p=greek&y=-430&m=known'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(1500)
-  await d.locator('.places button[data-id="levant"]').click(); await d.waitForTimeout(600)
+  await d.click('[data-testid="open-index"]'); await d.locator('.places button[data-id="levant"]').click(); await d.waitForTimeout(600); if(await d.locator('[data-testid="evidence-level-2"]').count())await d.click('[data-testid="evidence-level-2"]')
   check('claim shows a verification badge (passage read, AI check)', (await d.locator('.infopanel .verif[data-ver="passage_supports"]').count()) >= 1)
   check('AI verification is never labelled expert review', (await d.locator('.infopanel .verif[data-ver="expert_reviewed"]').count()) === 0 && /not expert/i.test(await d.locator('.infopanel .badge.cver').first().innerText()))
   await d.locator('.infopanel .verif summary').first().click(); await d.waitForTimeout(200)
   check('verification details list the edition and what the passage says', /Edition consulted/.test(await d.locator('.infopanel .verif dl').first().innerText()) && /What the passage says/.test(await d.locator('.infopanel .verif dl').first().innerText()))
   await d.goto(URL + '#p=rome&y=20&m=known&f=anatolia'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(1500)
+  if(await d.locator('[data-testid="evidence-level-2"]').count())await d.click('[data-testid="evidence-level-2"]')
   check('Anatolia is an approximate region, labelled as such', (await d.locator('.infopanel .badge.gq[data-gq="approximate_region"]').count()) === 1)
   // coverage panel
-  await d.click('[data-testid="open-coverage"]'); await d.waitForTimeout(300)
+  await d.click('[data-testid="open-settings"]'); await d.click('[data-testid="open-coverage"]'); await d.waitForTimeout(300)
   check('coverage panel opens with a table', (await d.locator('[data-testid="coverage-panel"] table.cov tbody tr').count()) >= 10)
   check('coverage panel separates non-existence from missing data', (await d.locator('.cell.not_existing').count()) > 0 && (await d.locator('.cell.no_data').count()) > 0)
   await d.screenshot({ path: `${SHOTS}/coverage.png` }); await d.keyboard.press('Escape'); await d.waitForTimeout(200)
@@ -162,16 +164,16 @@ try {
   await d.click('[data-testid="persona-add-b"]'); check('persona: comparing an unavailable persona says it is not comparable, never an empty list', (await d.locator('[data-testid="persona-cmp-unavailable"]').count()) === 1 && (await d.locator('[data-testid="persona-cmp"]').count()) === 0 && (await d.locator('[data-testid="persona-card"]').count()) === 2)
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // Landing intro and perspective filters
-  await d.evaluate(() => { localStorage.removeItem('wtte-intro'); sessionStorage.setItem('e2e-intro-test', '1') }); await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas')
-  check('intro: shown on first visit with three ways in', (await d.locator('[data-testid="intro"]').count()) === 1 && (await d.locator('.intro-actions button').count()) === 4)
+  await d.evaluate(() => { localStorage.removeItem('wtte-intro'); sessionStorage.setItem('e2e-intro-test', '1') }); await d.goto(URL + '?fresh=1'); await d.waitForSelector('[data-testid="intro"]', { timeout: 15000 })
+  check('intro: first visit offers a concrete question and an optional dismissal', (await d.locator('[data-testid="intro"]').count()) === 1 && (await d.locator('[data-testid="intro"] button').count()) === 2)
   await d.click('[data-testid="intro-skip"]'); await d.reload(); await d.waitForSelector('.maplibregl-canvas')
   check('intro: dismissal is remembered', (await d.locator('[data-testid="intro"]').count()) === 0)
   await d.evaluate(() => sessionStorage.removeItem('e2e-intro-test'))
-  await d.click('.persp-types [data-type="individual"]')
+  await d.click('[data-testid="choose-perspective"]'); await d.click('.persp-types [data-type="individual"]')
   check('filters: individuals only', (await d.locator('.persp-item').count()) >= 5 && (await d.locator('.persp-group h3').allInnerTexts()).every((x) => /individuals/i.test(x)))
   await d.click('.persp-types [data-type="all"]')
   // Explore History stories
-  await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.click('[data-testid="open-stories"]'); await d.waitForSelector('.story-open')
+  await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.click('[data-testid="open-discover"]'); await d.click('[data-testid="open-stories"]'); await d.waitForSelector('.story-open')
   check('stories: menu lists the stories', (await d.locator('.story-open').count()) >= 4)
   await d.click('[data-story="polo-seen-and-heard"]'); await d.waitForSelector('[data-testid="story-card"]')
   { const a = await axeNow(); check('axe (story): no serious/critical violations', a.length === 0, a.join(', ')) }
@@ -183,7 +185,7 @@ try {
   await d.click('[data-testid="story-next"]'); await d.waitForTimeout(300); check('stories: next step switches the map annotation', (await d.locator('[data-testid="wm-annotation"]').innerText()).includes('AMERICA'))
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // gallery
-  await d.click('text=Map gallery'); check('gallery opens', await d.locator('.modal').isVisible())
+  await d.click('[data-testid="open-discover"]'); await d.click('[data-testid="open-gallery"]'); check('gallery opens', await d.locator('.modal').isVisible())
   for (const img of await d.locator('.modal img').all()) { await img.scrollIntoViewIfNeeded(); await d.waitForTimeout(1200) } // images are loading="lazy"
   await d.waitForTimeout(1500)
   check('gallery shows at least one image for Ptolemy', (await d.locator('.modal img').count()) >= 1)
@@ -228,14 +230,14 @@ try {
   // mobile
   const m = await open({ width: 390, height: 844 })
   check('mobile: no horizontal overflow', await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  await m.getByRole('button', { name: 'Overview' }).click(); await m.waitForTimeout(400)
+  await m.click('[data-testid="open-index"]'); await m.waitForTimeout(400)
   check('mobile: info sheet opens', (await m.locator('.infopanel.open').count()) === 1)
   await m.screenshot({ path: `${SHOTS}/mobile-sheet.png` })
   await m.locator('.infopanel.open .sheet-close').click(); await m.waitForTimeout(400)
   await m.click('button[aria-label^="Theme"]'); await m.waitForTimeout(800); await m.screenshot({ path: `${SHOTS}/mobile-${await m.evaluate(() => document.documentElement.dataset.theme)}.png` })
   await m.goto(URL + '#m=journey&p=marco-polo&y=1274'); await m.reload(); await m.waitForSelector('.maplibregl-canvas'); await m.waitForTimeout(1500)
   check('mobile: journey mode has no horizontal overflow', await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  await m.getByRole('button', { name: 'Overview' }).click(); await m.waitForTimeout(500)
+  await m.click('[data-testid="open-index"]'); await m.waitForTimeout(500)
   check('mobile: journey panel fits the viewport width', await m.evaluate(() => { const e = document.querySelector('.journey-panel'); return !!e && e.scrollWidth <= e.clientWidth + 1 }))
   await m.screenshot({ path: `${SHOTS}/mobile-journey.png` }); await m.locator('.infopanel.open .sheet-close').click(); await m.waitForTimeout(300)
 
@@ -282,6 +284,7 @@ try {
   check('Humboldt 1803: knowledge is drawn and the perspective is modelled', (await drawn(d)).length > 0 && (await d.locator('.empty-state').count()) === 0)
   for (const [p, y] of [['egypt-old-kingdom', -2480], ['harkhuf', -2290]]) {
     await d.goto(URL + `#p=${p}&y=${y}`); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2000)
+    await d.click('[data-testid="open-index"]');
     check(`${p} ${y}: modelled, with at least one claim shown`, (await d.locator('.empty-state').count()) === 0 && (await d.locator('.claim, [data-testid="info-panel"]').count()) >= 1)
   }
   // persona comparison with unavailable evidence
@@ -289,7 +292,7 @@ try {
   check('persona: comparing with an unavailable persona is explained, not an empty list', (await d.locator('[data-testid="persona-cmp-unavailable"]').count()) === 1 && (await d.locator('[data-testid="persona-cmp"]').count()) === 0)
   // ---- Phase 5: scenarios and knowledge chains ----
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas')
-  await d.click('[data-testid="open-scenarios"]'); await d.waitForSelector('[data-testid="scenario-panel"]', { timeout: 15000 })
+  await d.click('[data-testid="open-discover"]'); await d.click('[data-testid="open-scenarios"]'); await d.click('[data-testid="role-red-sea-merchant-mariner"]'); await d.waitForSelector('[data-testid="scenario-panel"]', { timeout: 15000 })
   check('scenarios: the panel opens with a result for the default role and year', (await d.locator('[data-testid="scenario-panel"] .persona-card').count()) >= 1)
   await d.screenshot({ path: `${SHOTS}/scenarios.png` })
   const scAxe = (await axeNow()).map((x) => x)
@@ -338,6 +341,32 @@ try {
   await d.context().unroute(/Special:FilePath/, fail); await d.click('[data-testid="wm-retry"]'); await d.waitForSelector('[data-testid="wm-view"][data-status="loaded"]', { timeout: 10000 })
   check('viewer: retry recovers and annotations appear only after the image has loaded', (await d.locator('button.wm-pin').count()) === 4 && (await d.locator('[data-testid="wm-error"]').count()) === 0)
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(500)
+  // Phase 6 overview is exercised separately from the retained MapLibre rendering regressions.
+  const w = await open({width:1440,height:900},'#p=greek&y=-300&m=known','world')
+  const ids = await w.locator('[data-testid="equal-earth"] [data-geo]').evaluateAll(es=>es.map(e=>e.getAttribute('data-geo')))
+  check('Equal Earth renders resolved coverage variants, not invented geography',ids.includes('massalia')&&ids.length>10&&!ids.includes('okeanos'),ids.join(','))
+  check('overview labels are dynamic and drawn from resolved features',await w.locator('.map-callout').count()>0)
+  await w.screenshot({path:SHOTS+'/phase6-overview.png'})
+  await w.locator('[data-testid="equal-earth"] [data-geo="massalia"]').click({force:true})
+  await w.waitForSelector('[data-testid="evidence-preview"]')
+  check('overview selection opens progressive evidence', (await w.evaluate(()=>location.hash)).includes('f=massalia'))
+  await w.click('[data-testid="evidence-level-2"]')
+  check('progressive evidence retains full historical sources',await w.locator('.infopanel .srcs li').count()>0)
+  await w.click('[data-testid="projection-detail"]');await w.waitForSelector('.maplibregl-canvas')
+  check('overview to MapLibre preserves feature selection',(await w.evaluate(()=>location.hash)).includes('f=massalia'))
+  await w.click('[data-testid="projection-world"]');await w.waitForSelector('[data-testid="equal-earth"]')
+  check('MapLibre to overview preserves feature selection',(await w.evaluate(()=>location.hash)).includes('f=massalia'))
+  await w.click('.dossier .sheet-close');await w.click('[data-testid="choose-perspective"]')
+  await w.locator('.persp-item').filter({hasText:'Roman'}).first().click();await w.waitForTimeout(300)
+  check('changing perspective updates the overview data',!(await w.evaluate(()=>location.hash)).includes('p=greek'))
+  await w.goBack();await w.waitForTimeout(300)
+  check('browser back restores the selected historical perspective',(await w.evaluate(()=>location.hash)).includes('p=greek'))
+  const wm=await open({width:390,height:844},'#p=greek&y=-300&m=known','world')
+  check('mobile overview has no horizontal overflow',await wm.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  check('mobile overview initially fits evidence',Number(await wm.locator('[data-testid="equal-earth"]').getAttribute('data-zoom'))>1)
+  await wm.getByRole('button',{name:'Whole world',exact:true}).click()
+  check('mobile whole-world reset works',Number(await wm.locator('[data-testid="equal-earth"]').getAttribute('data-zoom'))===1)
+  await wm.screenshot({path:SHOTS+'/phase6-mobile-overview.png'})
   check('console clean', errors.length === 0, errors.slice(0, 3).join(' | '))
 } finally { await browser.close(); srv.kill() }
 const failed = results.filter((r) => !r).length

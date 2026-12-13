@@ -26,7 +26,7 @@ export function YearField({ t, year, onYear, id }: { t: T; year: number; onYear:
         onChange={(e) => setText(e.target.value)} onFocus={(e) => e.target.select()} onBlur={() => commit(text, era)}
         onKeyDown={(e) => { if (e.key === 'Enter') commit(text, era) }} />
       <select aria-label={t('era')} className="era-select" value={era} onChange={(e) => { const typed = Number(text); const n = Number.isInteger(typed) && typed > 0 ? typed : Math.abs(year); const y = e.target.value === 'BCE' ? -n : n; onYear(Math.max(MIN_YEAR, Math.min(MAX_YEAR, y))) }}>
-        <option>BCE</option><option>CE</option>
+        <option value="BCE">{t('p6EraBce')}</option><option value="CE">{t('p6EraCe')}</option>
       </select>
       {bad && <span id={`${id}-err`} className="err" role="alert">{t('invalidYear')}</span>}
     </span>
@@ -51,9 +51,9 @@ export default function Timeline(p: Props) {
   return (
     <section className={`timeline${p.compact ? ' compact' : ''}`} aria-label={p.label ?? t('timeline')}>
       <div className="tl-row">
-        <button className="icon-btn" onClick={p.onPrev} aria-label={t('prevEvent')} title={`${t('prevEvent')} (,)`}>⏮</button>
-        <button className="icon-btn play" onClick={() => p.onPlay(!p.playing)} aria-label={p.playing ? t('pause') : t('play')} aria-pressed={p.playing} title={`${p.playing ? t('pause') : t('play')} (P)`}>{p.playing ? '⏸' : '▶'}</button>
-        <button className="icon-btn" onClick={p.onNext} aria-label={t('nextEvent')} title={`${t('nextEvent')} (.)`}>⏭</button>
+        <button className="icon-btn" onClick={p.onPrev} aria-label={t('prevEvent')} title={`${t('prevEvent')} (,)`}>‹</button>
+        <button className="icon-btn play" onClick={() => p.onPlay(!p.playing)} aria-label={p.playing ? t('pause') : t('play')} aria-pressed={p.playing} title={`${p.playing ? t('pause') : t('play')} (P)`}>{p.playing ? 'Ⅱ' : '▷'}</button>
+        <button className="icon-btn" onClick={p.onNext} aria-label={t('nextEvent')} title={`${t('nextEvent')} (.)`}>›</button>
         <YearField t={t} year={p.year} onYear={p.onYear} id={`year-${p.label ?? 'a'}`} />
         {!p.hideSpeed && <label className="speed">
           <span className="sr">{t('speed')}</span>

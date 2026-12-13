@@ -50,6 +50,11 @@ export default function ScenarioPanel({ t, atlas, land, scenario, scenarioB, onC
   const setB = (s: ScenarioSideState | null) => onChange(scenario, s ? encodeScenarioSide(s) : null)
   const resA = resolveScenario(file, atlas, { templateId: A.templateId, year: A.year, literacy: A.literacy, networks: A.networks, hypotheticalTravel: A.travel })
   const resB = sb?.kind === 't' ? resolveScenario(file, atlas, { templateId: sb.templateId, year: sb.year, literacy: sb.literacy, networks: sb.networks, hypotheticalTravel: sb.travel }) : null
+  const tplA = file.templates.find(x => x.id === A.templateId)
+  const tplB = sb?.kind === 't' ? file.templates.find(x => x.id === sb.templateId) : undefined
+  const sharedStart = tplA && tplB ? Math.max(tplA.validFrom,tplA.evidenceFrom,tplB.validFrom,tplB.evidenceFrom) : Infinity
+  const sharedEnd = tplA && tplB ? Math.min(tplA.validTo,tplB.validTo) : -Infinity
+  const sharedYear = sharedStart <= sharedEnd && sb?.kind === 't' ? Math.max(sharedStart,Math.min(sharedEnd,Math.max(A.year,sb.year))) : null
   const persB = sb?.kind === 'p' ? buildPersona(index, { perspectiveId: sb.perspectiveId, year: sb.year, includeCommunity: false }) : null
   const persName = sb?.kind === 'p' ? atlas.perspectives.find((p) => p.id === sb.perspectiveId)?.shortName ?? sb.perspectiveId : ''
   const nm = (id: string) => atlas.features.find((f) => f.id === id)?.modernName.replace(/ \(.*$/, '') ?? id
@@ -88,6 +93,7 @@ export default function ScenarioPanel({ t, atlas, land, scenario, scenarioB, onC
             <button onClick={() => setB({ kind: 'p', perspectiveId: individuals[0].id, year: individuals[0].existsFrom })} data-testid="sc-add-individual">{t('scCompareIndividual')}</button></>
             : <button onClick={() => setB(null)}>{t('peStopCompare')}</button>}
         </p>
+        {sb?.kind === 't' && sharedYear !== null && (A.year !== sharedYear || sb.year !== sharedYear) && <p className="sc-align"><button data-testid="sc-common-year" onClick={() => onChange(encodeScenarioSide({...A,year:sharedYear}),encodeScenarioSide({...sb,year:sharedYear}))}>{t('p6CompareSharedYear')}: {formatYear(sharedYear)}</button></p>}
         {resB && <Comparison t={t} a={resA} b={resB} cmp={compareScenarios(resA, resB)} />}
         {sb?.kind === 'p' && persB && (() => { const c = compareWithIndividual(resA, persB); return !c.comparable
           ? <div className="persona-cmp" data-testid="scenario-cmp-unavailable"><h3>{t('peDiff')}</h3><p role="status"><b>{t('peNotComparable')}</b> {c.reason}</p></div>

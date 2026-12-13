@@ -5,21 +5,22 @@ import type { T } from '../i18n'
 const thumb = (m: HistoricalMap, w: number) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(m.image.file)}?width=${w}`
 
 function Detail({ m, t }: { m: HistoricalMap; t: T }) {
+  const [failed, setFailed] = useState(false)
   return (
     <article className="map-card">
       <h3>{m.title}</h3>
-      <img src={thumb(m, 900)} alt={`${m.title} (${m.dateLabel})`} loading="lazy" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
-      <dl>
-        <dt>Author</dt><dd>{m.author}</dd><dt>Date</dt><dd>{m.dateLabel}</dd><dt>Associated with</dt><dd>{m.civilization}</dd><dt>Coverage</dt><dd>{m.coverage}</dd>
-        <dt>Orientation &amp; projection</dt><dd>{m.orientationProjection}</dd><dt>Context</dt><dd>{m.historicalContext}</dd><dt>Known limitations</dt><dd>{m.limitations}</dd>
-        <dt>Licence</dt><dd>{m.image.license} · <a href={m.image.filePage} target="_blank" rel="noreferrer">Commons file page</a><br /><small>{m.image.licenseCheck}</small></dd>
-      </dl>
-      <p className="note">{m.kind === 'modern_reconstruction' ? 'Modern reconstruction — not a map made in the period.' : 'Contemporary or traditional map.'} {m.overlayNote}</p>
+      {failed ? <p role="status">{t('p6GalFailed')} <button onClick={() => setFailed(false)}>{t('p6GalRetry')}</button></p> : <img src={thumb(m, 900)} alt={`${m.title} (${m.dateLabel})`} loading="lazy" onError={() => setFailed(true)} />}
+      <details><summary>{t('p6GalDetails')}</summary><dl>
+        <dt>{t('p6GalAuthor')}</dt><dd>{m.author}</dd><dt>{t('p6GalDate')}</dt><dd>{m.dateLabel}</dd><dt>{t('p6GalAssoc')}</dt><dd>{m.civilization}</dd><dt>{t('p6GalCoverage')}</dt><dd>{m.coverage}</dd>
+        <dt>{t('p6GalOrient')}</dt><dd>{m.orientationProjection}</dd><dt>{t('p6GalContext')}</dt><dd>{m.historicalContext}</dd><dt>{t('p6GalLimits')}</dt><dd>{m.limitations}</dd>
+        <dt>{t('p6GalLicence')}</dt><dd>{m.image.license} · <a href={m.image.filePage} target="_blank" rel="noreferrer">{t('p6GalCommons')}</a><br /><small>{m.image.licenseCheck}</small></dd>
+      </dl></details>
+      <p className="note">{t(m.kind === 'modern_reconstruction' ? 'p6GalReconstruction' : 'p6GalContemporary')} {m.overlayNote}</p>
     </article>
   )
 }
 
-export default function Gallery({ t, atlas, perspectiveId, onClose }: { t: T; atlas: Atlas; perspectiveId: string; onClose: () => void }) {
+export default function Gallery({ t, atlas, perspectiveId, onClose, onViewer }: { t: T; atlas: Atlas; perspectiveId: string; onClose: () => void; onViewer?: (id: string) => void }) {
   const [filter, setFilter] = useState<'perspective' | 'all'>('perspective')
   const [pick, setPick] = useState<string[]>([])
   const ref = useRef<HTMLDivElement>(null)
@@ -33,21 +34,22 @@ export default function Gallery({ t, atlas, perspectiveId, onClose }: { t: T; at
     <div className="modal" role="dialog" aria-modal="true" aria-label={t('gallery')} onKeyDown={(e) => { if (e.key === 'Escape') onClose() }} ref={ref}>
       <div className="modal-body wide">
         <header><h2>{t('gallery')}</h2><button className="close" onClick={onClose} aria-label={t('close')}>✕</button></header>
-        <p className="note">{t('galleryIntro')} Maps are shown side by side for comparison; none are overlaid on the modern map, because their projections and conventions are incompatible and an overlay would mislead.</p>
+        <p className="note">{t('galleryIntro')} {t('p6GalIntro2')}</p>
         <div className="toolbar">
-          <label><input type="radio" name="gf" checked={filter === 'perspective'} onChange={() => setFilter('perspective')} /> For {per?.shortName}</label>
-          <label><input type="radio" name="gf" checked={filter === 'all'} onChange={() => setFilter('all')} /> All maps</label>
-          <span className="note">Select up to two to compare ({pick.length}/2)</span>
+          <label><input type="radio" name="gf" checked={filter === 'perspective'} onChange={() => setFilter('perspective')} /> {t('p6GalFor')} {per?.shortName}</label>
+          <label><input type="radio" name="gf" checked={filter === 'all'} onChange={() => setFilter('all')} /> {t('p6GalAll')}</label>
+          <span className="note">{t('p6GalSelect')} ({pick.length}/2)</span>
         </div>
         {chosen.length === 2 ? (
-          <div className="compare-maps">{chosen.map((m) => <Detail key={m.id} m={m} t={t} />)}<button className="linkish" onClick={() => setPick([])}>Clear comparison</button></div>
+          <div className="compare-maps">{chosen.map((m) => <Detail key={m.id} m={m} t={t} />)}<button className="linkish" onClick={() => setPick([])}>{t('p6GalClear')}</button></div>
         ) : (
           <ul className="map-grid">
-            {maps.length === 0 && <li className="note">No maps are catalogued for this perspective yet.</li>}
+            {maps.length === 0 && <li className="note">{t('p6GalNone')}</li>}
             {maps.map((m) => (
               <li key={m.id} className={pick.includes(m.id) ? 'on' : ''}>
                 <label className="pick"><input type="checkbox" checked={pick.includes(m.id)} onChange={() => toggle(m.id)} /> Compare</label>
                 <Detail m={m} t={t} />
+                {onViewer && atlas.worldMapIndex?.find(w=>w.mapId===m.id) && <button onClick={()=>onViewer(atlas.worldMapIndex!.find(w=>w.mapId===m.id)!.id)}>{t('wmTitle')} →</button>}
               </li>
             ))}
           </ul>

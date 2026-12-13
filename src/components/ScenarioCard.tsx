@@ -36,7 +36,8 @@ export default function ScenarioCard({ t, atlas, file, land, side, onChange, lab
   const nets = tpl ? activeNetworks(tpl, query) : []
   const fname = (id: string) => atlas.features.find((f) => f.id === id)?.modernName ?? id
   const shown = selected ? r.items.filter((i) => i.featureId === selected) : r.items
-  const setTemplate = (id: string) => { const n = file.templates.find((x) => x.id === id)!; onChange({ kind: 't', templateId: id, year: Math.max(n.validFrom, Math.min(n.validTo, side.year)), literacy: n.inputs.literacy.supported.includes(side.literacy) ? side.literacy : n.inputs.literacy.supported.includes('unspecified') ? 'unspecified' : n.inputs.literacy.supported[0], networks: null, travel: [] }); setSelected(null) }
+  const lead = shown.find(i => i.category !== 'uncertain_assumption' && i.category !== 'insufficient_evidence' && i.category !== 'user_hypothetical') ?? shown[0]
+  const setTemplate = (id: string) => { const n = file.templates.find((x) => x.id === id)!; onChange({ kind: 't', templateId: id, year: side.year, literacy: n.inputs.literacy.supported.includes(side.literacy) ? side.literacy : n.inputs.literacy.supported.includes('unspecified') ? 'unspecified' : n.inputs.literacy.supported[0], networks: null, travel: [] }); setSelected(null) }
   const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id])
   return (
     <section className="persona-card scenario-card" aria-label={label} data-testid={testId}>
@@ -48,7 +49,8 @@ export default function ScenarioCard({ t, atlas, file, land, side, onChange, lab
       </div>
       {tpl && <p className="note"><b>{tpl.title}</b>: {tpl.summary}</p>}
       {tpl && <p className="note">{t('scWindow').replace('{a}', formatYear(tpl.validFrom)).replace('{b}', formatYear(tpl.validTo))} {tpl.region.label}. {tpl.culture}.</p>}
-      <div className="sc-controls">
+      {r.available && lead && <blockquote className="first-evidence"><small>{t(`scCat_${lead.category}` as Key)}</small><p lang="en">{lead.statement}</p>{lead.featureId && <button className="linkish" onClick={() => setSelected(lead.featureId!)}>{fname(lead.featureId)} ↗</button>}</blockquote>}
+      <details className="sc-tuning" open={undefined}><summary>{t('scNetworks')} · {t('scTravel')}</summary><div className="sc-controls">
       {tpl && tpl.inputs.networks.length > 0 && (
         <fieldset className="sc-fieldset"><legend>{t('scNetworks')}</legend>
           {tpl.inputs.networks.map((n) => (
@@ -59,9 +61,9 @@ export default function ScenarioCard({ t, atlas, file, land, side, onChange, lab
           <p className="note">{t('scTravelNote')}</p>
           {tpl.inputs.hypotheticalTravel.map((h) => <label key={h.featureId} className="chk" title={h.note}><input type="checkbox" checked={side.travel.includes(h.featureId)} onChange={() => onChange({ ...side, travel: toggle(side.travel, h.featureId) })} data-travel={h.featureId} /> {fname(h.featureId)}</label>)}
         </fieldset>)}
-      </div>
+      </div></details>
       {!r.available ? (
-        <div className="unavailable" role="status" data-testid={`${testId}-unavailable`}><p><b>{t('scUnsupported')}</b> {r.detail}</p></div>
+        <div className="unavailable" role="status" data-testid={`${testId}-unavailable`}><p><b>{t('scUnsupported')}</b> {r.detail}</p>{tpl && <button onClick={() => onChange({...side,year:tpl.defaultYear ?? Math.max(tpl.evidenceFrom,tpl.validFrom)})}>{t('jumpTo')} {tpl.defaultYear ?? Math.max(tpl.evidenceFrom,tpl.validFrom)}</button>}</div>
       ) : (
         <>
           <p className="note" data-testid={`${testId}-summary`}>{t('scSummary').replace('{n}', String(r.items.length)).replace('{y}', formatYear(side.year))} {t('scWeakest')}: <span className={`vbadge v-${r.verification}`}>{r.verification === 'unreviewed' ? t('peUnreviewed') : r.verification === 'expert_reviewed' ? t('peExpert') : t('peAiChecked')}</span></p>

@@ -3,7 +3,7 @@ import type { Perspective, PerspectiveType } from '../lib/types'
 import { formatYear } from '../lib/years'
 import { perspectiveExistsAt } from '../lib/resolve'
 import type { Atlas } from '../lib/types'
-import type { T } from '../i18n'
+import type { T, Key } from '../i18n'
 
 const GROUPS: { type: PerspectiveType; label: string; short: string }[] = [
   { type: 'aggregate', label: 'Aggregate', short: 'All peoples' }, { type: 'civilization', label: 'Civilizations & political entities', short: 'Civilizations' }, { type: 'community', label: 'Cultural communities', short: 'Communities' },
@@ -24,7 +24,7 @@ export default function PerspectivePanel(p: Props) {
     <nav className="persp" aria-label={p.label ?? p.t('perspectives')}>
       <input className="persp-filter" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={p.t('filterPerspectives')} aria-label={p.t('filterPerspectives')} />
       <div className="persp-types" role="group" aria-label={p.t('filterByType')}>
-        {(['all', ...GROUPS.map((g) => g.type)] as const).map((k) => <button key={k} className={tf === k ? 'on' : ''} aria-pressed={tf === k} onClick={() => setTf(k)} data-type={k}>{k === 'all' ? p.t('filterAll') : GROUPS.find((g) => g.type === k)!.short}</button>)}
+        {(['all', ...GROUPS.map((g) => g.type)] as const).map((k) => <button key={k} className={tf === k ? 'on' : ''} aria-pressed={tf === k} onClick={() => setTf(k)} data-type={k}>{k === 'all' ? p.t('filterAll') : p.t(`p6Persp_${k}_short` as Key)}</button>)}
       </div>
       {!any && <p className="note">{p.t('noPerspectiveMatch')}</p>}
       {GROUPS.map((g) => {
@@ -32,7 +32,7 @@ export default function PerspectivePanel(p: Props) {
         if (!items.length) return null
         return (
           <div key={g.type} className="persp-group">
-            <h3>{g.label}</h3>
+            <h3>{p.t(`p6Persp_${g.type}_label` as Key)}</h3>
             <ul>
               {items.map((x: Perspective) => {
                 const here = perspectiveExistsAt(x, p.year, p.atlas)
@@ -40,7 +40,7 @@ export default function PerspectivePanel(p: Props) {
                   <li key={x.id}>
                     <button className={`persp-item${x.id === p.selected ? ' on' : ''}${here ? '' : ' away'}`} aria-pressed={x.id === p.selected} onClick={() => p.onSelect(x.id)} data-id={x.id}>
                       <span className="pname">{x.name}</span>
-                      <span className="pyears">{formatYear(x.existsFrom)} – {formatYear(x.existsTo)} · {nClaims(x.id)} {p.t('peCitations').replace('citations','claims')}{here ? '' : ' · jump'}</span>
+                      <span className="pyears">{formatYear(x.existsFrom)} – {formatYear(x.existsTo)} · {nClaims(x.id)} {p.t('peCitations').replace('citations','claims')}{here ? '' : ' · '+p.t('p6Jump')}</span>
                     </button>
                   </li>
                 )

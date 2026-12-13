@@ -35,13 +35,13 @@ export default function ChainPanel({ t, atlas, chain, stage, onChange, onShowFea
       </div>
       <section aria-label={ch.title}>
         <h3>{ch.title}</h3>
-        <p>{ch.summary}</p>
+        <details><summary>{t('p6HistoricalContext')}</summary><p lang="en">{ch.summary}</p></details>
         <p className="note" data-testid="chain-counts">{CERTAINTY_ORDER.filter((c) => counts[c]).map((c) => `${counts[c]} × ${cl(c)}`).join(' · ')}</p>
         <ol className="kc-flow" aria-label={t('kcStages')}>
           {ch.stages.map((s, i) => (
             <li key={s.id} className={`kc-node kc-${s.certainty}${i === idx ? ' on' : ''}`}>
               <button onClick={() => onChange(ch.id, i)} aria-current={i === idx ? 'step' : undefined} data-stage={i}>
-                <span className="kc-n">{i + 1}</span><span className="kc-lab">{s.from.name} → {s.to.name}</span><span className="kc-badge">{cl(s.certainty)}</span>
+                <span className="kc-n">{i + 1} · {t(`kcM_${s.medium}` as Key)}</span><span className="kc-lab">{s.from.name} → {s.to.name}</span><span className="kc-badge">{cl(s.certainty)}</span>
               </button>
             </li>))}
         </ol>

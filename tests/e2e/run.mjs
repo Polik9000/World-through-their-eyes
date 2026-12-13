@@ -164,7 +164,7 @@ try {
   await d.click('[data-testid="persona-add-b"]'); check('persona: comparing an unavailable persona says it is not comparable, never an empty list', (await d.locator('[data-testid="persona-cmp-unavailable"]').count()) === 1 && (await d.locator('[data-testid="persona-cmp"]').count()) === 0 && (await d.locator('[data-testid="persona-card"]').count()) === 2)
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // Landing intro and perspective filters
-  await d.evaluate(() => { localStorage.removeItem('wtte-intro'); sessionStorage.setItem('e2e-intro-test', '1') }); await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas')
+  await d.evaluate(() => { localStorage.removeItem('wtte-intro'); sessionStorage.setItem('e2e-intro-test', '1') }); await d.goto(URL + '?fresh=1'); await d.waitForSelector('[data-testid="intro"]', { timeout: 15000 })
   check('intro: first visit offers a concrete question and an optional dismissal', (await d.locator('[data-testid="intro"]').count()) === 1 && (await d.locator('[data-testid="intro"] button').count()) === 2)
   await d.click('[data-testid="intro-skip"]'); await d.reload(); await d.waitForSelector('.maplibregl-canvas')
   check('intro: dismissal is remembered', (await d.locator('[data-testid="intro"]').count()) === 0)

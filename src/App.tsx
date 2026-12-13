@@ -18,7 +18,7 @@ const ChainPanel = lazy(() => import('./components/ChainPanel'))
 const WorldMapViewer = lazy(() => import('./components/WorldMapViewer'))
 import About from './components/About'
 import FigurePanel from './components/FigurePanel'
-import { perspectiveName } from './i18n/names'
+import { loadCsDict, setDataLocale, translate, type Dict } from './lib/l10n'
 import { figureAt, followPerspective, ROLES, type FigurePos, type RoleId } from './lib/figure'
 import CoveragePanel from './components/CoveragePanel'
 import CompareSummary from './components/CompareSummary'
@@ -49,8 +49,10 @@ export default function App() {
   const [s, setS] = useState<AppState>(() => ({ ...DEFAULT_STATE, ...(!location.hash || location.hash === '#/' ? {perspectiveId: 'greek', year: -300} : {}), ...decodeState(location.hash) }))
   const [theme, setTheme] = useState<Theme>(() => localStorage.getItem('wtte-theme') === 'light' ? 'light' : 'dark')
   const [lang, setLang] = useState<Lang>(() => localStorage.getItem('wtte-lang') === 'cs' || (!localStorage.getItem('wtte-lang') && navigator.language.toLowerCase().startsWith('cs')) ? 'cs' : 'en')
-  // Perspective labels are localised here once, so every panel shows the same Czech names; the historical data itself stays English.
-  const data = useMemo<Loaded | null>(() => dataRaw && lang === 'cs' ? { ...dataRaw, atlas: { ...dataRaw.atlas, perspectives: dataRaw.atlas.perspectives.map((p) => ({ ...p, ...perspectiveName(p, 'cs') })) } } : dataRaw, [dataRaw, lang])
+  // Czech text for the whole dataset: the dictionary is fetched once; until it arrives the English text shows.
+  const [csDict, setCsDict] = useState<Dict | null>(null)
+  useEffect(() => { if (lang === 'cs' && !csDict) loadCsDict().then(setCsDict).catch(() => {}) }, [lang, csDict])
+  const data = useMemo<Loaded | null>(() => dataRaw && lang === 'cs' && csDict ? { ...dataRaw, atlas: translate(dataRaw.atlas, csDict) } : dataRaw, [dataRaw, lang, csDict])
   const [placing, setPlacing] = useState(false)
   const [sheet, setSheet] = useState<'none' | 'persp' | 'info'>(()=>decodeState(location.hash).featureId?'info':'none')
   const [panel, setPanel] = useState<'persp' | 'discover' | 'layers' | 'settings' | 'time' | 'roles' | 'help' | null>(null)
@@ -74,7 +76,7 @@ export default function App() {
   const [view, setView] = useState<MapViewState | undefined>()
   const [fit, setFit] = useState(0)
   const [toast, setToast] = useState<string | null>(null)
-  setYearLocale(lang)
+  setYearLocale(lang); setDataLocale(lang)
   const t = useMemo(() => makeT(lang), [lang])
 
   useEffect(() => { loadAll().then(setData).catch((e) => setError(String(e))) }, [])

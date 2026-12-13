@@ -26,6 +26,8 @@ atlas.meta = { schemaVersion: 2, datasetStatus: 'draft', builtFrom: 'data/*.json
   counts: { ...Object.fromEntries(Object.entries(atlas).filter(([k, v]) => Array.isArray(v) && k !== 'journeyIndex' && k !== 'worldMapIndex' && k !== 'storyIndex' && k !== 'scenarioIndex' && k !== 'chainIndex').map(([k, v]) => [k, v.length])), journeys: journeys.length, worldMaps: worldMaps.length, stories: stories.length, scenarios: scenarios.templates.length, knowledgeChains: knowledgeChains.chains.length, unsupportedScenarioRoles: scenarios.unsupportedRoles.length } }
 fs.mkdirSync(path.join(ROOT, 'public', 'data'), { recursive: true })
 fs.writeFileSync(path.join(ROOT, 'public', 'data', 'geometry.json'), JSON.stringify(modernGeometry))
+const csPath = path.join(ROOT, 'data', 'i18n', 'cs.json')
+fs.writeFileSync(path.join(ROOT, 'public', 'data', 'cs.json'), fs.existsSync(csPath) ? JSON.stringify(JSON.parse(fs.readFileSync(csPath, 'utf8'))) : '{}')
 fs.writeFileSync(path.join(ROOT, 'public', 'data', 'journeys.json'), JSON.stringify(journeys))
 fs.writeFileSync(path.join(ROOT, 'public', 'data', 'worldmaps.json'), JSON.stringify(worldMaps))
 fs.writeFileSync(path.join(ROOT, 'public', 'data', 'stories.json'), JSON.stringify(stories))

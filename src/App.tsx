@@ -54,7 +54,6 @@ export default function App() {
   const [projection, setProjection] = useState<'world' | 'detail' | 'globe'>(() => localStorage.getItem('wtte-projection') === 'detail' ? 'detail' : 'world')
   const [evidenceLevel, setEvidenceLevel] = useState(0)
   useEffect(()=>{localStorage.setItem('wtte-projection',projection==='world'?'world':'detail')},[projection])
-  const L = (cs: string, en: string) => lang === 'cs' ? cs : en
   const displayYear = (year: number) => lang === 'cs' ? Math.abs(year) + (year < 0 ? ' př. n. l.' : ' n. l.') : formatYear(year)
   // The perspective catalogue is opened contextually instead of occupying a permanent sidebar.
   const [legendOpen, setLegendOpen] = useState(false)
@@ -275,16 +274,16 @@ export default function App() {
   const current = resA.features.get(s.featureId ?? ''), selected = featureMap.get(s.featureId ?? '')
   const primary = current?.primary.claim
   const showInfo = (s.mode === 'journey' && !detailHidden) || !!txSel || (!detailHidden && (!!selected || sheet === 'info'))
-  const panelTitle = {persp:t('perspectives'),discover:L('Objevovat','Discover'),layers:L('Zobrazení mapy','Map layers'),settings:L('Nástroje atlasu','Atlas tools'),time:L('Čas a doklady','Time & evidence'),roles:L('Tvýma očima','Through your eyes'),help:L('Jak číst atlas','Reading the atlas')}
+  const panelTitle = {persp:t('perspectives'),discover:t('p6Discover'),layers:t('p6MapLayers'),settings:t('p6AtlasTools'),time:t('p6TimeEvidence'),roles:t('p6ThroughYourEyes'),help:t('p6ReadingTheAtlas')}
   const askThule = () => {dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet('info');setCam(home);setPlaying(false);patch({perspectiveId:'greek',year:-300,mode:'known',featureId:'thule',...(s.linkDates?{yearB:-300}:{})})}
   const closeInfo = () => {setDetailHidden(true);setSheet('none');setTxSel(null)}
   const info = () => {setDetailHidden(false);setEvidenceLevel(2);setSheet('info')}
   return (
     <div className={`app phase6 no-sidebar${showInfo?' with-detail':''}${quiet?' quiet':''}`} data-theme={theme}>
-      <a className="skip" href="#main-map" onClick={e=>{e.preventDefault();document.getElementById('main-map')?.focus()}}>{L('Přejít na mapu','Skip to map')}</a>
+      <a className="skip" href="#main-map" onClick={e=>{e.preventDefault();document.getElementById('main-map')?.focus()}}>{t('p6SkipToMap')}</a>
       <header className="mast">
         <h1 className="wordmark"><span aria-hidden="true">✧</span> World Through Their Eyes</h1>
-        <nav aria-label={L('Hlavní navigace','Main navigation')}>
+        <nav aria-label={t('p6MainNavigation')}>
           <button onClick={()=>{setPanel(null);dismissIntro();changeMode('known')}}>Atlas</button>
           <button data-testid="open-discover" onClick={()=>open('discover')}>{panelTitle.discover}</button>
         </nav>
@@ -297,11 +296,11 @@ export default function App() {
       <main className="main">
         <section className="stage" id="main-map" tabIndex={-1}>
           <div className="chart-head">
-            <div className="perspective-title"><small>{L('Historická perspektiva','Historical perspective')}</small><button data-testid="choose-perspective" onClick={()=>open('persp')}>{perspective.shortName} <span>⌄</span></button></div>
+            <div className="perspective-title"><small>{t('p6HistoricalPerspective')}</small><button data-testid="choose-perspective" onClick={()=>open('persp')}>{perspective.shortName} <span>⌄</span></button></div>
             <button className="yearlink" data-testid="expand-time" onClick={()=>s.mode==='journey'?info():open('time')}>{displayYear(s.year)}</button>
             <div className="head-tools"><button data-testid="open-layers" onClick={()=>open('layers')}>{t(MODES.find(m=>m.id===s.mode)!.key)} ⌄</button>
-            <button onClick={()=>goMode(compare?'known':'compare')}>{compare?L('Ukončit srovnání','End comparison'):t('compare')} ⇄</button>
-            <button data-testid="open-index" onClick={info}>{s.featureId?L('Doklad','Record'):t('overview')}</button></div>
+            <button onClick={()=>goMode(compare?'known':'compare')}>{compare?t('p6EndComparison'):t('compare')} ⇄</button>
+            <button data-testid="open-index" onClick={info}>{s.featureId?t('p6Record'):t('overview')}</button></div>
           </div>
           {compare && (
             <div className="compare-bar" role="group" aria-label={t('compare')}>
@@ -336,11 +335,11 @@ export default function App() {
           {compare && cmp && <CompareSummary t={t} entries={cmp} names={names} />}
           <div className="map-tools">
             {!world&&<button onClick={() => setFit((n) => n + 1)}>{t('fitKnown')}</button>}
-            {s.mode==='known'&&<button data-testid="projection-world" aria-pressed={world} onClick={()=>chooseProjection('world')}>{L('Přehled','Overview map')}</button>}
-            {s.mode==='known'&&<button data-testid="projection-detail" aria-pressed={projection==='detail'} onClick={()=>chooseProjection('detail')}>{L('Detail','Detail')}</button>}
+            {s.mode==='known'&&<button data-testid="projection-world" aria-pressed={world} onClick={()=>chooseProjection('world')}>{t('p6OverviewMap')}</button>}
+            {s.mode==='known'&&<button data-testid="projection-detail" aria-pressed={projection==='detail'} onClick={()=>chooseProjection('detail')}>{t('p6Detail')}</button>}
             {!world&&<button aria-pressed={fog} onClick={() => setFog((v) => !v)} title={t('fogHint')} data-testid="toggle-fog">{t('fog')}</button>}
             <button aria-pressed={globe} onClick={() => s.mode==='known'?chooseProjection(globe?'detail':'globe'):setGlobe(v=>!v)} title={t('globeHint')} data-testid="toggle-globe">{t('globe')}</button>
-            <button data-testid="focus-map" aria-pressed={quiet} aria-label={L('Nerušená mapa','Focus map')} onClick={()=>setQuiet(v=>!v)}>{quiet?'↙':'⛶'}</button>
+            <button data-testid="focus-map" aria-pressed={quiet} aria-label={t('p6FocusMap')} onClick={()=>setQuiet(v=>!v)}>{quiet?'↙':'⛶'}</button>
           </div>
           <Legend t={t} theme={theme} mode={s.mode} open={legendOpen} onToggle={() => setLegendOpen((v) => !v)} layout={s.layout} />
           {s.mode === 'recon' && (
@@ -352,12 +351,12 @@ export default function App() {
             </div>
           )}
           {toast && <div className="toast" role="status">{toast}</div>}
-          <div className="map-key"><div className="keyline">{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key)).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}</div><div className="mapnote"><span>{s.mode==='known'?L('Šedá země · v datasetu chybí relevantní doklad. Obrysy jsou orientační.','Grey land · no relevant evidence in this dataset. Outlines are approximate.'):modeHint}</span><button onClick={info}>{L('Rejstřík','Index')} ({resA.features.size}) ↗</button></div></div>
+          <div className="map-key"><div className="keyline">{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key)).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}</div><div className="mapnote"><span>{s.mode==='known'?t('p6GreyLandNoRelevantEvidence'):modeHint}</span><button onClick={info}>{t('p6Index')} ({resA.features.size}) ↗</button></div></div>
         </section>
 
-        {showInfo&&<aside className={`infopanel dossier${sheet === 'info' || (selected && !detailHidden) ? ' open' : ''}`} aria-label={L('Historické doklady','Historical evidence')}>
-          <div className="dossier-top"><span>{s.mode==='journey'?t('modeJourney'):L('Z atlasu','Atlas record')}</span><button className="sheet-close" onClick={closeInfo} aria-label={t('close')}>×</button></div>
-          {s.mode==='known'&&selected&&primary&&current&&<article className="reading" data-testid="evidence-preview"><h2>{primary.historicalName||selected.modernName}</h2><p className="note">{perspective.shortName} · {displayYear(s.year)}</p><div className="reading-tabs" role="group" aria-label={L('Úroveň detailu','Evidence detail')}>{[L('Objevit','Discover'),L('Vysvětlit','Explain'),L('Výzkum','Research')].map((x,i)=><button key={x} data-testid={'evidence-level-'+i} aria-pressed={evidenceLevel===i} onClick={()=>setEvidenceLevel(i)}>{x}</button>)}</div><p className="note">{t(('cls_'+current.cls) as Key)} · {t(('conf_'+primary.confidence) as Key)} · {t(('cver_'+primary.verification.level) as Key)}</p>{lang==='cs'&&<small>Datový komentář · anglicky</small>}<p lang="en" className="lead">{primary.description}</p>{current.status!=='documented'&&<p className="note warn">{current.status}</p>}{selected.geometryNotes&&<p className="note">{selected.geometryNotes}</p>}{evidenceLevel>=1&&<><p>{primary.howKnown||primary.interpretationNotes||primary.verification.passageNote}</p><p className="note">{L('První doložení','First attestation')}: {displayYear(primary.firstDocumentedYear)} · {L('Datace svědectví','Evidence date')}: {displayYear(primary.evidenceYear)}</p>{primary.citations.map((c,i)=><p key={i}><cite>{atlas.sources.find(x=>x.id===c.sourceId)?.title}</cite> — {c.locator}</p>)}</>}{evidenceLevel<2&&<button onClick={()=>setEvidenceLevel(evidenceLevel+1)}>{evidenceLevel===0?L('Odkud zpráva pochází?','Where did this account come from?'):L('Úplný záznam a citace','Full record and citations')} →</button>}</article>}
+        {showInfo&&<aside className={`infopanel dossier${sheet === 'info' || (selected && !detailHidden) ? ' open' : ''}`} aria-label={t('p6HistoricalEvidence')}>
+          <div className="dossier-top"><span>{s.mode==='journey'?t('modeJourney'):t('p6AtlasRecord')}</span><button className="sheet-close" onClick={closeInfo} aria-label={t('close')}>×</button></div>
+          {s.mode==='known'&&selected&&primary&&current&&<article className="reading" data-testid="evidence-preview"><h2>{primary.historicalName||selected.modernName}</h2><p className="note">{perspective.shortName} · {displayYear(s.year)}</p><div className="reading-tabs" role="group" aria-label={t('p6EvidenceDetail')}>{[t('p6Discover19'),t('p6Explain'),t('p6Research')].map((x,i)=><button key={x} data-testid={'evidence-level-'+i} aria-pressed={evidenceLevel===i} onClick={()=>setEvidenceLevel(i)}>{x}</button>)}</div><p className="note">{t(('cls_'+current.cls) as Key)} · {t(('conf_'+primary.confidence) as Key)} · {t(('cver_'+primary.verification.level) as Key)}</p>{lang==='cs'&&<small>{t('p6DataCommentEnglish')}</small>}<p lang="en" className="lead">{primary.description}</p>{current.status!=='documented'&&<p className="note warn">{current.status}</p>}{selected.geometryNotes&&<p className="note">{selected.geometryNotes}</p>}{evidenceLevel>=1&&<><p>{primary.howKnown||primary.interpretationNotes||primary.verification.passageNote}</p><p className="note">{t('p6FirstAttestation')}: {displayYear(primary.firstDocumentedYear)} · {t('p6EvidenceDate')}: {displayYear(primary.evidenceYear)}</p>{primary.citations.map((c,i)=><p key={i}><cite>{atlas.sources.find(x=>x.id===c.sourceId)?.title}</cite> — {c.locator}</p>)}</>}{evidenceLevel<2&&<button onClick={()=>setEvidenceLevel(evidenceLevel+1)}>{evidenceLevel===0?t('p6WhereDidThisAccountCome'):t('p6FullRecordAndCitations')} →</button>}</article>}
           {s.mode === 'journey' && !journey && <p className="note" role="status">{t('jLoading')}</p>}
           {s.mode === 'journey' && journey && (
             <JourneyPanel t={t} atlas={atlas} journey={journey} claims={claimsById} time={jt} view={s.journeyView} onView={(v) => patch({ journeyView: v })}
@@ -370,19 +369,19 @@ export default function App() {
       </main>
 
       {s.mode!=='journey'&&<footer className="tl-wrap clock" ref={tlRef}>
-        <button className="clock-label" onClick={()=>open('time')}>{L('Časová osa','Timeline')} ⌃</button>
+        <button className="clock-label" onClick={()=>open('time')}>{t('p6Timeline')} ⌃</button>
         <Timeline t={t} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed} onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} hideSpeed />
       </footer>}
       {intro && !panel && !s.story && !s.persona && !s.scenario && !s.chain && !s.worldMapId && !storyMenu && (
         <aside className="question" role="region" aria-label={t('introTitle')} data-testid="intro">
-          <button className="q-close" aria-label={t('close')} data-testid="intro-skip" onClick={dismissIntro}>×</button><small>{L('Otázka k mapě','A question for the map')}</small>
-          <h2>{L('Kam až na sever dohlédl řecký svět?','How far north did the Greek world reach?')}</h2>
-          <button className="textlink" onClick={askThule}>{L('Prozkoumat zprávu o Thúlé','Explore the account of Thule')} →</button>
+          <button className="q-close" aria-label={t('close')} data-testid="intro-skip" onClick={dismissIntro}>×</button><small>{t('p6AQuestionForTheMap')}</small>
+          <h2>{t('p6HowFarNorthDidThe')}</h2>
+          <button className="textlink" onClick={askThule}>{t('p6ExploreTheAccountOfThule')} →</button>
         </aside>)}
       {panel&&<Folio title={panelTitle[panel]} closeLabel={t('close')} onClose={()=>setPanel(null)}>
         {panel==='persp'&&<PerspectivePanel t={t} atlas={atlas} year={s.year} selected={s.perspectiveId} onSelect={id=>goTo(id)} includeCommunity={s.includeCommunity} includePossible={s.includePossible} onCommunity={v=>patch({includeCommunity:v})} onPossible={v=>patch({includePossible:v})}/>}
         {panel==='layers'&&<div className="modes" role="group" aria-label={panelTitle.layers}>{MODES.map(m=><button key={m.id} data-mode={m.id} className={s.mode===m.id?'on':''} aria-pressed={s.mode===m.id} onClick={()=>goMode(m.id)}>{t(m.key)}<small>{t(m.hint)}</small></button>)}</div>}
-        {panel==='discover'&&<><div className="editorial"><small>{L('Historická otázka','Historical question')}</small><h3>{L('Kam až na sever dohlédl řecký svět?','How far north did the Greek world reach?')}</h3><button onClick={askThule}>{L('Prozkoumat Thúlé','Explore Thule')} →</button></div><div className="contents">
+        {panel==='discover'&&<><div className="editorial"><small>{t('p6HistoricalQuestion')}</small><h3>{t('p6HowFarNorthDidThe')}</h3><button onClick={askThule}>{t('p6ExploreThule')} →</button></div><div className="contents">
           <button onClick={()=>open('persp')}>{t('perspectives')} ↗</button>
           <button data-testid="open-stories" onClick={()=>{setPanel(null);setStoryMenu(true)}}>{t('stButton')} ↗</button>
           <button onClick={()=>goMode('journey')}>{t('modeJourney')} ↗</button>
@@ -392,11 +391,11 @@ export default function App() {
           <button data-testid="open-chains" onClick={()=>{setPanel(null);patch({chain:atlas.chainIndex?.[0]?.id??'tupaia-to-endeavour',chainStage:0})}}>{t('kcButton')} ↗</button>
           <button onClick={()=>goMode('transmission')}>{t('modeTransmission')} ↗</button>
         </div></>}
-        {panel==='roles'&&<><p>{L('Vyber roli. Prameny ukazují, co měli srovnatelní lidé doložené a k jakým informacím mohli mít přístup.','Choose a role to explore documented evidence and conditional access.')}</p><div className="contents">{atlas.scenarioIndex?.map(r=><button key={r.id} data-testid={`role-${r.id}`} onClick={()=>{const years:Record<string,number>={'roman-reader-pliny':80,'red-sea-merchant-mariner':80,'florentine-factor-bardi':1340,'song-trade-inspector':1225,'mexica-pochteca':1500};setPanel(null);patch({scenario:'t~'+r.id+'~'+(years[r.id]??Math.round((r.validFrom+r.validTo)/2))+'~'+(r.id==='roman-reader-pliny'?'literate':'unspecified')+'~*~',scenarioB:null})}}>{r.title}<small>{displayYear(r.validFrom)} – {displayYear(r.validTo)}</small></button>)}
-          <button data-testid="open-persona" onClick={()=>{setPanel(null);patch({persona:'medieval-peasants,1250,0,'})}}>{L('Starší rejstřík osobních dokladů','Earlier personal evidence index')}</button></div></>}
+        {panel==='roles'&&<><p>{t('p6ChooseARoleToExplore')}</p><div className="contents">{atlas.scenarioIndex?.map(r=><button key={r.id} data-testid={`role-${r.id}`} onClick={()=>{const years:Record<string,number>={'roman-reader-pliny':80,'red-sea-merchant-mariner':80,'florentine-factor-bardi':1340,'song-trade-inspector':1225,'mexica-pochteca':1500};setPanel(null);patch({scenario:'t~'+r.id+'~'+(years[r.id]??Math.round((r.validFrom+r.validTo)/2))+'~'+(r.id==='roman-reader-pliny'?'literate':'unspecified')+'~*~',scenarioB:null})}}>{r.title}<small>{displayYear(r.validFrom)} – {displayYear(r.validTo)}</small></button>)}
+          <button data-testid="open-persona" onClick={()=>{setPanel(null);patch({persona:'medieval-peasants,1250,0,'})}}>{t('p6EarlierPersonalEvidenceIndex')}</button></div></>}
         {panel==='settings'&&<div className="contents"><SearchBox t={t} atlas={atlas} perspectiveId={s.perspectiveId} onPick={onSelect}/><button data-testid="open-coverage" onClick={()=>{setPanel(null);setCoverage(true)}}>{t('coveragePanel')}</button><button onClick={()=>{setPanel(null);setAbout(true)}}>{t('about')}</button><button onClick={()=>{setPanel(null);void share()}}>{t('share')}</button><button onClick={()=>open('help')}>{panelTitle.help}</button><label>{t('language')} <select value={lang} onChange={e=>setLang(e.target.value as Lang)}>{LANGS.map(l=><option key={l.id} value={l.id}>{l.label}</option>)}</select></label></div>}
-        {panel==='help'&&<><p>{L('Vyber perspektivu nad mapou, posuň rok a klepni na místo nebo otevři rejstřík. Šedá země znamená mezeru v této databázi, nikoliv prokázanou neznalost.','Choose a perspective above the map, move through time and select a place or open the index. Grey land means a gap in this dataset, not demonstrated ignorance.')}</p><button onClick={askThule}>{L('Zkusit otázku o Thúlé','Try the Thule question')} →</button></>}
-        {panel==='time'&&<><YearField t={t} year={s.year} onYear={setYear} id="expanded-year"/><p>{L('Modelované období','Modelled period')}: {displayYear(perspective.existsFrom)} – {displayYear(perspective.existsTo)}</p><h3>{L('Roky doložení v datasetu','Attestation years in the dataset')}</h3><p className="note">{L('Datum pramene nemusí být datem získání znalosti.','The date of a source need not be the date knowledge was acquired.')}</p><div className="dates">{changeYears(index,perspective.id).map(y=><button key={y} aria-pressed={s.year===y} onClick={()=>setYear(y)}>{displayYear(y)}</button>)}</div><h3>{L('Historické události','Historical events')}</h3><div className="contents">{relevantEvents.list.filter(x=>relevantEvents.rel.has(x.id)).map(e=><button key={e.id} onClick={()=>setYear(e.year)}>{e.title}<small>{displayYear(e.year)}</small></button>)}</div><label>{t('speed')} <select value={speed} onChange={e=>setSpeed(+e.target.value)}>{[10,25,50,100,250].map(v=><option key={v} value={v}>{v} {t('yearsPerSecond')}</option>)}</select></label></>}
+        {panel==='help'&&<><p>{t('p6ChooseAPerspectiveAboveThe')}</p><button onClick={askThule}>{t('p6TryTheThuleQuestion')} →</button></>}
+        {panel==='time'&&<><YearField t={t} year={s.year} onYear={setYear} id="expanded-year"/><p>{t('p6ModelledPeriod')}: {displayYear(perspective.existsFrom)} – {displayYear(perspective.existsTo)}</p><h3>{t('p6AttestationYearsInTheDataset')}</h3><p className="note">{t('p6TheDateOfASource')}</p><div className="dates">{changeYears(index,perspective.id).map(y=><button key={y} aria-pressed={s.year===y} onClick={()=>setYear(y)}>{displayYear(y)}</button>)}</div><h3>{t('p6HistoricalEvents')}</h3><div className="contents">{relevantEvents.list.filter(x=>relevantEvents.rel.has(x.id)).map(e=><button key={e.id} onClick={()=>setYear(e.year)}>{e.title}<small>{displayYear(e.year)}</small></button>)}</div><label>{t('speed')} <select value={speed} onChange={e=>setSpeed(+e.target.value)}>{[10,25,50,100,250].map(v=><option key={v} value={v}>{v} {t('yearsPerSecond')}</option>)}</select></label></>}
       </Folio>}
       {(storyMenu || s.story) && <Suspense fallback={null}><StoryPanel t={t} atlas={atlas} storyId={storyMenu ? null : s.story} step={s.storyStep}
         onOpen={(id) => { setStoryMenu(false); patch({ story: id, storyStep: 0 }) }}

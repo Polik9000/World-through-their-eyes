@@ -1,5 +1,6 @@
 import { useEffect,useId,useMemo,useRef,useState } from 'react'
 import { geoArea,geoEqualEarth,geoGraticule10,geoPath } from 'd3-geo'
+import { makeT,type Lang } from '../i18n'
 import type { Loaded } from '../lib/data'
 import type { FeatureStyle } from '../lib/palette'
 import type { MapViewState } from './MapView'
@@ -65,7 +66,7 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
    }
    if(callouts.length>=Math.min(32,Math.ceil(size.width/285)+Math.ceil(cam.k*1.6)))break
  }
- const L=(cs:string,en:string)=>lang==='cs'?cs:en
+ const t=makeT(lang as Lang)
  return <div className="world" data-testid="equal-earth" data-zoom={cam.k}><svg ref={ref} tabIndex={0} role="group" aria-label={title+' · Equal Earth'} viewBox={`${cam.x-550/cam.k} ${cam.y-267.5/cam.k} ${1100/cam.k} ${535/cam.k}`} onDoubleClick={()=>zoom(1.7)}
  onKeyDown={e=>{const d=50/cam.k;if(e.key==='+'||e.key==='=')zoom(1.5);else if(e.key==='-')zoom(1/1.5);else if(e.key==='Home')onCam(home);else if(e.key.startsWith('Arrow'))set(cam.x+(e.key==='ArrowRight'?d:e.key==='ArrowLeft'?-d:0),cam.y+(e.key==='ArrowDown'?d:e.key==='ArrowUp'?-d:0),cam.k);else return;e.preventDefault()}}
  onPointerDown={e=>{points.current.set(e.pointerId,[e.clientX,e.clientY]);drag.current={...metrics(),c:cam};moved.current=false}}
@@ -75,5 +76,5 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  <path d={path({type:'Sphere'})??''} fill="var(--ocean)" stroke="var(--map-line)"/><path d={land??''} fill="var(--land)" stroke="var(--coast)" strokeWidth=".65" vectorEffect="non-scaling-stroke"/><path d={grid??''} fill="none" stroke="var(--map-line)" opacity=".55" strokeWidth=".7" vectorEffect="non-scaling-stroke"/>
  {rows.map(([id,s])=>{const g=shapes.get(id)!,point=g.type==='Point',hot=selected===s.base;return <g className="territory" key={id} data-geo={id} onClick={()=>{if(!moved.current)onSelect(s.base)}}><title>{labels.get(id)||s.base}</title>{point?<><circle cx={g.xy[0]} cy={g.xy[1]} r={20/scale} fill="transparent"/><circle cx={g.xy[0]} cy={g.xy[1]} r={(hot?5:3.6)/scale} stroke="var(--text)" strokeWidth={1/scale} fill={s.color}/></>:<><path d={g.d} fill={g.type.includes('Line')?'none':s.color} fillOpacity={s.unresolved?0:s.opacity*.83} stroke={hot?'var(--text)':s.line} strokeWidth={hot?2:1.1} strokeDasharray={s.dashed?'3 2':undefined} vectorEffect="non-scaling-stroke"/>{s.pattern&&!s.unresolved&&!g.type.includes('Line')&&<path d={g.d} opacity=".7" fill={`url(#${uid+s.pattern})`}/>}</>}</g>})}
  {callouts.map(l=><g key={l.id} className="map-callout" data-label={l.id} pointerEvents="none"><path d={`M${l.ax} ${l.ay}L${l.x} ${l.y}`} stroke="var(--muted)" strokeWidth={.65/scale}/><text x={l.x} y={l.y} fontSize={13/scale}>{l.text}</text></g>)}
- </svg><div className="world-nav"><button onClick={()=>zoom(1.6)} aria-label={L('Přiblížit','Zoom in')}>＋</button><button onClick={()=>zoom(1/1.6)} aria-label={L('Oddálit','Zoom out')}>−</button><button onClick={()=>onCam(home)} aria-label={L('Celý svět','Whole world')}>◎</button><button onClick={fitEvidence} disabled={!rows.length}>{L('Přiblížit doklady','Fit evidence')}</button></div><small style={{position:'absolute',right:8,bottom:3,fontSize:10}}>{L('Referenční geometrie: Natural Earth · Pleiades','Reference geometry: Natural Earth · Pleiades')}</small></div>
+ </svg><div className="world-nav"><button onClick={()=>zoom(1.6)} aria-label={t('p6ZoomIn')}>＋</button><button onClick={()=>zoom(1/1.6)} aria-label={t('p6ZoomOut')}>−</button><button onClick={()=>onCam(home)} aria-label={t('p6WholeWorld')}>◎</button><button onClick={fitEvidence} disabled={!rows.length}>{t('p6FitEvidence')}</button></div><small style={{position:'absolute',right:8,bottom:3,fontSize:10}}>{t('p6ReferenceGeometryNaturalEarthPleiades')}</small></div>
 }

@@ -93,7 +93,7 @@ export default function ScenarioPanel({ t, atlas, land, scenario, scenarioB, onC
             <button onClick={() => setB({ kind: 'p', perspectiveId: individuals[0].id, year: individuals[0].existsFrom })} data-testid="sc-add-individual">{t('scCompareIndividual')}</button></>
             : <button onClick={() => setB(null)}>{t('peStopCompare')}</button>}
         </p>
-        {sb?.kind === 't' && sharedYear !== null && (A.year !== sharedYear || sb.year !== sharedYear) && <p className="sc-align"><button data-testid="sc-common-year" onClick={() => onChange(encodeScenarioSide({...A,year:sharedYear}),encodeScenarioSide({...sb,year:sharedYear}))}>{document.documentElement.lang === 'cs' ? 'Porovnat ve společném roce' : 'Compare in a shared year'}: {formatYear(sharedYear)}</button></p>}
+        {sb?.kind === 't' && sharedYear !== null && (A.year !== sharedYear || sb.year !== sharedYear) && <p className="sc-align"><button data-testid="sc-common-year" onClick={() => onChange(encodeScenarioSide({...A,year:sharedYear}),encodeScenarioSide({...sb,year:sharedYear}))}>{t('p6CompareSharedYear')}: {formatYear(sharedYear)}</button></p>}
         {resB && <Comparison t={t} a={resA} b={resB} cmp={compareScenarios(resA, resB)} />}
         {sb?.kind === 'p' && persB && (() => { const c = compareWithIndividual(resA, persB); return !c.comparable
           ? <div className="persona-cmp" data-testid="scenario-cmp-unavailable"><h3>{t('peDiff')}</h3><p role="status"><b>{t('peNotComparable')}</b> {c.reason}</p></div>

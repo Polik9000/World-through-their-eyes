@@ -19,7 +19,7 @@ function Detail({ m, t }: { m: HistoricalMap; t: T }) {
   )
 }
 
-export default function Gallery({ t, atlas, perspectiveId, onClose }: { t: T; atlas: Atlas; perspectiveId: string; onClose: () => void }) {
+export default function Gallery({ t, atlas, perspectiveId, onClose, onViewer }: { t: T; atlas: Atlas; perspectiveId: string; onClose: () => void; onViewer?: (id: string) => void }) {
   const [filter, setFilter] = useState<'perspective' | 'all'>('perspective')
   const [pick, setPick] = useState<string[]>([])
   const ref = useRef<HTMLDivElement>(null)
@@ -48,6 +48,7 @@ export default function Gallery({ t, atlas, perspectiveId, onClose }: { t: T; at
               <li key={m.id} className={pick.includes(m.id) ? 'on' : ''}>
                 <label className="pick"><input type="checkbox" checked={pick.includes(m.id)} onChange={() => toggle(m.id)} /> Compare</label>
                 <Detail m={m} t={t} />
+                {onViewer && atlas.worldMapIndex?.find(w=>w.mapId===m.id) && <button onClick={()=>onViewer(atlas.worldMapIndex!.find(w=>w.mapId===m.id)!.id)}>{t('wmTitle')} →</button>}
               </li>
             ))}
           </ul>

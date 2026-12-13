@@ -408,7 +408,7 @@ export default function App() {
       {s.scenario && <Suspense fallback={null}><ScenarioPanel t={t} atlas={atlas} land={data.land} scenario={s.scenario} scenarioB={s.scenarioB} onChange={(a, b) => patch({ scenario: a, scenarioB: b })} onClose={() => patch({ scenario: null, scenarioB: null })} /></Suspense>}
       {s.worldMapId && <Suspense fallback={null}><WorldMapViewer t={t} atlas={atlas} mapId={s.worldMapId} annId={s.worldMapAnn} onChange={(m, an) => patch({ worldMapId: m, worldMapAnn: an })}
         onShowOnMap={(id) => { patch({ worldMapId: null, worldMapAnn: null, featureId: id }); setSheet('info') }} onClose={() => patch({ worldMapId: null, worldMapAnn: null })} /></Suspense>}
-      {gallery && <Gallery t={t} atlas={atlas} perspectiveId={s.perspectiveId} onClose={() => setGallery(false)} />}
+      {gallery && <Gallery t={t} atlas={atlas} perspectiveId={s.perspectiveId} onClose={() => setGallery(false)} onViewer={id=>{setGallery(false);patch({worldMapId:id,worldMapAnn:null})}} />}
       {coverage && <CoveragePanel t={t} atlas={atlas} onClose={() => setCoverage(false)} />}
       {about && <About t={t} atlas={atlas} onClose={() => setAbout(false)} />}
     </div>

@@ -13,3 +13,14 @@
 @media(max-width:600px){.phase6 .mast{height:48px;gap:6px;padding:0 10px}.wordmark{font-size:16px;white-space:normal}.wordmark span{display:none}.mast nav{margin-left:auto}.mast nav button{font-size:13px;padding:5px}.mast nav button:first-child{display:none}.utility{margin-left:0;gap:0}.utility button{min-width:36px;padding:3px}.phase6 .chart-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.yearlink{font-size:15px;padding:0 4px 0 8px}.perspective-title button{font-size:23px}.head-tools{grid-column:span 2;margin:0;gap:5px}.head-tools button{padding:3px 7px;min-height:36px}.map-key{padding:7px 12px}.keyline{gap:3px 10px;font-size:11px}.mapnote{font-size:10.5px;line-height:1.3;gap:2px}.mapnote span{max-width:75%}.phase6 .clock{padding:5px 12px;gap:6px}.clock-label{font-size:13px}.question{top:160px;bottom:auto;left:12px;right:auto;width:calc(100% - 24px);padding:8px 12px;max-width:390px}.question h2{font-size:18px;margin:2px 26px 0 0}.folio{width:100%;max-width:100vw;margin:auto 0 0;max-height:82dvh}.folio-body{padding:15px}.folio h2{font-size:24px}.phase6 .map-tools{bottom:110px;font-size:11px}.phase6 .map-tools button{font-size:11px}.phase6 .legend{bottom:110px}.phase6 .banner{font-size:10px;line-height:1.3}.phase6 .compare-bar select{max-width:145px}}
 
 .phase6 .main,.phase6 .chart-head,.phase6 .mast,.phase6 .clock,.phase6 .head-tools{min-width:0}.phase6 .folio .modes button.on{color:var(--accent-ink)}.phase6.quiet .map-tools{bottom:14px}.phase6 .world-nav{z-index:2}.phase6 .map-tools{z-index:6}.phase6 .dossier .reading small{display:block;color:var(--muted)}@media(max-width:899px){.phase6 .dossier{max-height:min(53dvh,470px);overflow-y:auto}.phase6 .clock .timeline{min-width:0}.phase6 .map-tools button{min-height:44px}.phase6 .world-nav button{min-width:44px}}
+
+/* Progressive scenario evidence, and distinct relationship marks. */
+.first-evidence { margin: 1rem 0; padding: 1rem 1.15rem; border-inline-start: 3px solid var(--accent); background: var(--surface); }
+.first-evidence small { display:block; font-weight:600; }
+.first-evidence p { margin:.4rem 0; line-height:1.55; }
+.sc-tuning { margin:.75rem 0; }
+.sc-tuning summary { cursor:pointer; padding:.5rem 0; }
+.sc-align { margin:1rem 0; }
+.kc-documented_attribution { border-inline-start:4px double currentColor; }
+.kc-insufficient_evidence { border-inline-start:2px dashed currentColor; }
+.kc-documented { border-inline-start:2px solid currentColor; }

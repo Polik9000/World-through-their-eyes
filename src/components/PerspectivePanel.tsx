@@ -9,11 +9,19 @@ const GROUPS: { type: PerspectiveType; label: string; short: string }[] = [
   { type: 'aggregate', label: 'Aggregate', short: 'All peoples' }, { type: 'civilization', label: 'Civilizations & political entities', short: 'Civilizations' }, { type: 'community', label: 'Cultural communities', short: 'Communities' },
   { type: 'social_group', label: 'Social & professional groups', short: 'Groups' }, { type: 'individual', label: 'Historical individuals', short: 'Individuals' },
 ]
+const GROUPS_CS: Record<PerspectiveType,{label:string;short:string}> = {
+  aggregate:{label:'Souhrnné pohledy',short:'Všechny národy'},
+  civilization:{label:'Civilizace a politické celky',short:'Civilizace'},
+  community:{label:'Kulturní komunity',short:'Komunity'},
+  social_group:{label:'Společenské a profesní skupiny',short:'Skupiny'},
+  individual:{label:'Historické osobnosti',short:'Osobnosti'}
+}
 interface Props {
   t: T; atlas: Atlas; year: number; selected: string; onSelect: (id: string) => void; includeCommunity: boolean; includePossible: boolean
   onCommunity: (v: boolean) => void; onPossible: (v: boolean) => void; label?: string; hideToggles?: boolean
 }
 export default function PerspectivePanel(p: Props) {
+  const cs = document.documentElement.lang === 'cs'
   const sel = p.atlas.perspectives.find((x) => x.id === p.selected)
   const [q, setQ] = useState('')
   const [tf, setTf] = useState<PerspectiveType | 'all'>('all')
@@ -24,7 +32,7 @@ export default function PerspectivePanel(p: Props) {
     <nav className="persp" aria-label={p.label ?? p.t('perspectives')}>
       <input className="persp-filter" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={p.t('filterPerspectives')} aria-label={p.t('filterPerspectives')} />
       <div className="persp-types" role="group" aria-label={p.t('filterByType')}>
-        {(['all', ...GROUPS.map((g) => g.type)] as const).map((k) => <button key={k} className={tf === k ? 'on' : ''} aria-pressed={tf === k} onClick={() => setTf(k)} data-type={k}>{k === 'all' ? p.t('filterAll') : GROUPS.find((g) => g.type === k)!.short}</button>)}
+        {(['all', ...GROUPS.map((g) => g.type)] as const).map((k) => <button key={k} className={tf === k ? 'on' : ''} aria-pressed={tf === k} onClick={() => setTf(k)} data-type={k}>{k === 'all' ? p.t('filterAll') : (cs ? GROUPS_CS[k].short : GROUPS.find((g) => g.type === k)!.short)}</button>)}
       </div>
       {!any && <p className="note">{p.t('noPerspectiveMatch')}</p>}
       {GROUPS.map((g) => {
@@ -32,7 +40,7 @@ export default function PerspectivePanel(p: Props) {
         if (!items.length) return null
         return (
           <div key={g.type} className="persp-group">
-            <h3>{g.label}</h3>
+            <h3>{cs ? GROUPS_CS[g.type].label : g.label}</h3>
             <ul>
               {items.map((x: Perspective) => {
                 const here = perspectiveExistsAt(x, p.year, p.atlas)
@@ -40,7 +48,7 @@ export default function PerspectivePanel(p: Props) {
                   <li key={x.id}>
                     <button className={`persp-item${x.id === p.selected ? ' on' : ''}${here ? '' : ' away'}`} aria-pressed={x.id === p.selected} onClick={() => p.onSelect(x.id)} data-id={x.id}>
                       <span className="pname">{x.name}</span>
-                      <span className="pyears">{formatYear(x.existsFrom)} – {formatYear(x.existsTo)} · {nClaims(x.id)} {p.t('peCitations').replace('citations','claims')}{here ? '' : ' · jump'}</span>
+                      <span className="pyears">{formatYear(x.existsFrom)} – {formatYear(x.existsTo)} · {nClaims(x.id)} {p.t('peCitations').replace('citations','claims')}{here ? '' : cs ? ' · přejít' : ' · jump'}</span>
                     </button>
                   </li>
                 )

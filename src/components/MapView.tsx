@@ -133,7 +133,7 @@ export default function MapView(p: Props) {
       L.onSelect(pool.length ? baseIdOf(pool[0]) : null)
     })
     map.on('mousemove', (e) => { const f = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point', 'tx-hit', 'jroute-hit'] }); map.getCanvas().style.cursor = f.length ? 'pointer' : '' })
-    map.on('moveend', () => declutter())
+    map.on('moveend', () => { declutter(); if (!syncing.current) { const c = map.getCenter(); live.current.onView?.({ center: [c.lng, c.lat], zoom: map.getZoom() }) } })
     map.on('move', (e) => {
       if (syncing.current || !(e as { originalEvent?: unknown }).originalEvent) return
       const c = map.getCenter(); live.current.onView?.({ center: [c.lng, c.lat], zoom: map.getZoom() })
@@ -335,9 +335,12 @@ export default function MapView(p: Props) {
   }, [p.fitToken])
 
   // ---- fly to selection ----
+  const lastSelected = useRef(p.view ? p.selectedId : null) // a restored camera must not be overridden by the existing selection
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready || !p.selectedId) return
+    if (lastSelected.current === p.selectedId) return
+    lastSelected.current = p.selectedId
     const m = meta.get(p.selectedId); if (!m) return
     const inView = map.getBounds().contains(m.label)
     if (!inView) map.easeTo({ center: m.label, duration: reduced() ? 0 : 600 })

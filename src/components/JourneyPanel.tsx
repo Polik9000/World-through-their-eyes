@@ -40,9 +40,9 @@ export default function JourneyPanel(p: Props) {
       <h2>{j.title}</h2>
       <p>{j.summary}</p>
       <div className="jcontrols" role="group" aria-label={t('journey')}>
-        <button className="icon-btn" onClick={p.onPrev} aria-label={t('stepPrevStop')} title={t('stepPrevStop')} data-testid="j-prev">⏮</button>
-        <button className="icon-btn play" onClick={() => p.onPlay(!p.playing)} aria-pressed={p.playing} aria-label={p.playing ? t('jPause') : t('jPlay')} data-testid="j-play">{p.playing ? '⏸' : '▶'}</button>
-        <button className="icon-btn" onClick={p.onNext} aria-label={t('stepNextStop')} title={t('stepNextStop')} data-testid="j-next">⏭</button>
+        <button className="icon-btn" onClick={p.onPrev} aria-label={t('stepPrevStop')} title={t('stepPrevStop')} data-testid="j-prev">‹</button>
+        <button className="icon-btn play" onClick={() => p.onPlay(!p.playing)} aria-pressed={p.playing} aria-label={p.playing ? t('jPause') : t('jPlay')} data-testid="j-play">{p.playing ? 'Ⅱ' : '▷'}</button>
+        <button className="icon-btn" onClick={p.onNext} aria-label={t('stepNextStop')} title={t('stepNextStop')} data-testid="j-next">›</button>
         <label className="speed"><span className="sr">{t('journeySpeed')}</span>
           <select aria-label={t('journeySpeed')} value={p.speed} onChange={(e) => p.onSpeed(Number(e.target.value))}>{JSPEEDS.map((s) => <option key={s} value={s}>{s} {t('yearsPerSecond')}</option>)}</select>
         </label>

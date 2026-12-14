@@ -61,7 +61,7 @@ try {
   check('draft banner visible', await d.locator('.banner').isVisible())
   // BCE input
   const yi = d.locator('.year-input').first()
-  await yi.fill('300'); await d.locator('.era-select').first().selectOption('BCE'); await yi.press('Enter'); await d.waitForTimeout(500)
+  await yi.fill('300'); await d.locator('.era-btn').first().click(); await yi.press('Enter'); await d.waitForTimeout(500)
   check('BCE year shown', (await d.locator('.tl-readout').innerText()).includes('300 BCE'))
   // perspective validity: Columbus not selectable in 300 BCE
   await d.click('[data-testid="choose-perspective"]');
@@ -165,7 +165,7 @@ try {
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // Landing intro and perspective filters
   await d.evaluate(() => { localStorage.removeItem('wtte-intro'); sessionStorage.setItem('e2e-intro-test', '1') }); await d.goto(URL + '?fresh=1'); await d.waitForSelector('[data-testid="intro"]', { timeout: 15000 })
-  check('intro: first visit offers a concrete question and an optional dismissal', (await d.locator('[data-testid="intro"]').count()) === 1 && (await d.locator('[data-testid="intro"] button').count()) === 2)
+  check('intro: first visit offers a concrete question and an optional dismissal', (await d.locator('[data-testid="intro"]').count()) === 1 && (await d.locator('[data-testid="intro"] button').count()) === 3)
   await d.click('[data-testid="intro-skip"]'); await d.reload(); await d.waitForSelector('.maplibregl-canvas')
   check('intro: dismissal is remembered', (await d.locator('[data-testid="intro"]').count()) === 0)
   await d.evaluate(() => sessionStorage.removeItem('e2e-intro-test'))
@@ -196,6 +196,7 @@ try {
   await d.keyboard.press('Escape'); await d.waitForTimeout(300); check('Escape closes gallery', (await d.locator('.modal').count()) === 0)
   // compare: B defaults to a perspective that exists at the date
   await d.goto(URL + '#p=latin-europe&y=1491&m=compare'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2500)
+  await d.locator('[data-testid="compare-toggle"]').click().catch(() => {})
   check('compare summary explains absence of evidence', /never reported as ignorance/i.test(await d.locator('[data-testid="compare-summary"]').innerText().catch(() => '')))
   check('compare: no "not modelled" pane by default', (await d.locator('.empty-state').count()) === 0)
   await d.screenshot({ path: `${SHOTS}/compare.png` })
@@ -285,7 +286,7 @@ try {
   for (const [p, y] of [['egypt-old-kingdom', -2480], ['harkhuf', -2290]]) {
     await d.goto(URL + `#p=${p}&y=${y}`); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2000)
     await d.click('[data-testid="open-index"]');
-    check(`${p} ${y}: modelled, with at least one claim shown`, (await d.locator('.empty-state').count()) === 0 && (await d.locator('.claim, [data-testid="info-panel"]').count()) >= 1)
+    check(`${p} ${y}: modelled (an empty map before the first claim gets its own explanation, not "not modelled")`, (await d.locator('.empty-state:not(.soft)').count()) === 0 && (await d.locator('.claim, [data-testid="info-panel"]').count()) >= 1)
   }
   // persona comparison with unavailable evidence
   await d.goto(URL + '#pe=medieval-peasants,1250,0,&peb=medieval-peasants,100,0,'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })

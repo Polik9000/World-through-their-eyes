@@ -34,7 +34,8 @@ export function formatYear(y: number, opts: { era?: 'long' | 'short' } = {}): st
 
 /** Parse "440 BCE", "-440", "44 bc", "1492", "1492 CE", "AD 1492", "1492 AD". Returns null if invalid or year 0. */
 export function parseYear(text: string, defaultEra: 'BCE' | 'CE' = 'CE'): number | null {
-  const s = text.trim().toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ')
+  // Czech era suffixes ("př. n. l.", "př. Kr.", "n. l.") are accepted next to the English ones.
+  const s = text.trim().toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').replace(/\bp[řr] ?(n ?l|kr)\b/g, 'bce').replace(/\b(n ?l|po ?kr)\b/g, 'ce').trim()
   if (!s) return null
   const m = s.match(/^(?:(ad|ce|bc|bce)\s*)?([+-]?)(\d{1,5})\s*(ad|ce|bc|bce)?$/)
   if (!m) return null

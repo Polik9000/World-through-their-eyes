@@ -95,6 +95,8 @@ export default function MapView(p: Props) {
     map.touchZoomRotate.disableRotation()
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Reference geometry: Natural Earth (public domain) · Place coordinates: Pleiades (CC BY 3.0)' }), 'bottom-right')
+    // the compact attribution opens by default and covers small panes; keep it behind its (i) button until asked
+    requestAnimationFrame(() => map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'))
     map.on('load', () => {
       const L = live.current, pl = PALETTE[L.theme]
       for (const k of ['hatch', 'dots', 'cross', 'recon'] as const) map.addImage(`pat-${k}`, pattern(k, k === 'recon' ? pl.recon : pl.pattern), { pixelRatio: 2 })

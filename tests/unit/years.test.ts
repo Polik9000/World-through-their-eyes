@@ -45,3 +45,11 @@ describe('BCE/CE year handling (no year 0)', () => {
     expect(sliderToYear(yearToSlider(-440))).toBe(-440)
   })
 })
+
+describe('typed years (Czech and English suffixes)', () => {
+  it('treats a year without suffix as CE', () => { expect(parseYear('1000', 'CE')).toBe(1000); expect(parseYear('300')).toBe(300) })
+  it('accepts Czech and English era suffixes', () => {
+    expect(parseYear('500 př. n. l.')).toBe(-500); expect(parseYear('500 př.n.l.')).toBe(-500); expect(parseYear('500 pr n l')).toBe(-500)
+    expect(parseYear('44 př. Kr.')).toBe(-44); expect(parseYear('1492 n. l.')).toBe(1492); expect(parseYear('440 BCE')).toBe(-440); expect(parseYear('0 př. n. l.')).toBeNull()
+  })
+})

@@ -4,7 +4,7 @@ export const TRANSLATABLE_KEYS = new Set([
   'name', 'shortName', 'existenceNote', 'description', 'modernName', 'geometryNotes', 'title', 'summary', 'text', 'caution', 'caveats', 'note', 'label',
   'statement', 'carries', 'limits', 'effect', 'basis', 'caveat', 'coverage', 'orientationProjection', 'historicalContext', 'limitations', 'overlayNote',
   'altText', 'orientationNote', 'transformNote', 'modernEquivalent', 'identificationNote', 'commentary', 'dateNote', 'culture', 'setting', 'placeName',
-  'interpretationNotes', 'unsupportedConditions', 'role', 'occupation', 'region',
+  'interpretationNotes', 'unsupportedConditions', 'role', 'occupation', 'region', 'historicalName',
 ])
 // Subtrees that are research records, not prose for readers.
 export const SKIP_KEYS = new Set(['verification', 'citations', 'evidence', 'image', 'geometry', 'coordinates', 'state', 'sources'])

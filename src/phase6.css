@@ -139,3 +139,12 @@
 @media(max-width:899px){.phase6 .dossier.snap-half{--snap-h:42dvh}}
 @media(max-width:600px){.phase6 .keyline,.phase6 .mapnote>span{display:none}.phase6 .map-key{padding:2px 12px}.phase6 .mapnote{justify-content:flex-end}.phase6 .mapnote button{min-height:36px}}
 @media(max-width:899px){.phase6 .figure-panel{position:static;width:auto;max-height:40%;margin:0;border-radius:0;border-width:1px 0 0;flex-shrink:0;padding:4px 14px}.phase6 .figure-panel header{min-height:40px}}
+
+/* phone header: the title takes two balanced lines instead of three cut-off ones; the "?" help button stays on wider screens (help is also in the menu) */
+@media(max-width:600px){
+.phase6 .wordmark{flex:1 1 0;min-width:0;font-size:15px;line-height:1.12;white-space:normal;text-wrap:balance;overflow:visible;padding-left:2px}
+.phase6 .utility [data-testid=open-intro]{display:none}
+.phase6 .mast{overflow:visible}
+}
+@media(max-width:380px){.phase6 .mast{gap:2px;padding:0 6px}.phase6 .mast nav button{font-size:12px;padding:4px 3px}.phase6 .utility .lang-switch button{min-width:28px;padding:0 3px}.phase6 .utility button.icon-btn{min-width:32px;padding:0}.phase6 .wordmark{font-size:14px}}
+@media(max-width:380px) and (pointer:coarse){.phase6 .utility .lang-switch button{min-width:36px}.phase6 .utility button.icon-btn{min-width:36px}}

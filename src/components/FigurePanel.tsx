@@ -1,18 +1,23 @@
+import { useState } from 'react'
 import type { Atlas } from '../lib/types'
 import type { FigurePos, FigureResult, RoleId } from '../lib/figure'
 import { formatPos } from '../lib/figure'
 import type { Key, T } from '../i18n'
+import { baseIdOf } from '../lib/coverage'
 
 /** What the atlas can say about the figure's place, year and role. It never turns a gap in the evidence into ignorance. */
 export default function FigurePanel({ t, atlas, pos, year, yearLabel, role, result, current, onFollow, onScenario, onRemove }: {
   t: T; atlas: Atlas; pos: FigurePos; year: number; yearLabel: string; role: RoleId; result: FigureResult; current: string
   onFollow: (id: string) => void; onScenario: (id: string) => void; onRemove: () => void
 }) {
-  const names = result.here.map((id) => atlas.features.find((f) => f.id === id)?.modernName ?? id)
+  // coverage variants such as `italy~coastal` are drawn shapes, never names; map them to their feature and drop anything unnamed
+  const names = [...new Set(result.here.map((id) => atlas.features.find((f) => f.id === baseIdOf(id))?.modernName).filter((n): n is string => !!n))]
+  // On phones the card starts collapsed to its header line so the map stays visible.
+  const [open, setOpen] = useState(() => !window.matchMedia('(max-width: 899px)').matches)
   const pname = (id: string) => atlas.perspectives.find((p) => p.id === id)?.shortName ?? id
   return (
-    <aside className="figure-panel" role="region" aria-label={t('fgFigure')} data-testid="figure-panel">
-      <header><strong>{t('fgAt').replace('{pos}', formatPos(pos)).replace('{year}', yearLabel)}</strong><button className="linkish" onClick={onRemove} data-testid="figure-remove">{t('fgRemove')}</button></header>
+    <aside className={`figure-panel${open ? '' : ' collapsed'}`} role="region" aria-label={t('fgFigure')} data-testid="figure-panel">
+      <header><strong>{names.length ? t('fgAtPlace').replace('{name}', names[0]).replace('{year}', yearLabel) : t('fgAt').replace('{pos}', formatPos(pos)).replace('{year}', yearLabel)}</strong><span className="fig-actions"><button className="linkish fig-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? t('figCollapse') : t('figExpand')}</button><button className="linkish" onClick={onRemove} data-testid="figure-remove">{t('fgRemove')}</button></span></header>
       <p className="note">{names.length ? t('fgHere').replace('{names}', names.slice(0, 4).join(', ')) : t('fgNoPlace')}</p>
       <h4>{t('fgMatchesTitle')}</h4>
       {result.matches.length === 0 ? <p className="unavailable" role="status" data-testid="figure-none">{t('fgNoEvidence').replace('{year}', yearLabel)}</p> : (

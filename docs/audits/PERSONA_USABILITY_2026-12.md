@@ -150,3 +150,16 @@ Chybová obrazovka s tlačítkem „Zkusit znovu“; neplatný odkaz už nezůst
 
 ## Zbývá (nejčastěji opakované)
 Bottom sheet se snap polohami a handle; skutečný úvod/„Jak číst atlas“ a viditelný přepínač jazyka; rok bez přípony jako n. l.; výchozí perspektiva podle roku; Compare na mobilu; tlačítka Citovat/Kopírovat odkaz; popisky ikon ◫ ⇄ ≣; zjednodušený text panáčka.
+
+## Opraveno v navazujícím PR (chyby z natáčení + zbývající nálezy)
+
+- Česká data: `historicalName` se teď překládá (např. „Chan (velitelství a království)“); „Si-an — Polovo Kenjanfu“; v kartě panáčka a v souhrnu porovnání se už nikdy neukáže interní id (`italy~coastal`), druh místa je česky.
+- Porovnání: tlačítka ⇄ a „Vedle sebe“ měla text i pozadí ve stejné barvě (prázdný oranžový obdélník); souhrn je sbalený do jednoho řádku pod mapami a nezakrývá je; „Kopírovat odkaz“ a „Citovat“ i zde.
+- Přehrávání: začíná prvním rokem s doklady a při přepnutí perspektivy panáčkem se rozsah nemění ani se rok nevrací zpět.
+- Prázdná mapa v rozsahu perspektivy (Řecko 500 př. n. l., Chan před 100 př. n. l.): vysvětlení, tlačítko na první doložený rok a nabídka perspektiv, které v daném roce doklady mají. Totéž u roku mimo rozsah.
+- Rok napsaný bez přípony = n. l.; přípony „př. n. l.“, „př. Kr.“, „n. l.“ se berou; přepínač př. n. l. / n. l. jsou dvě tlačítka; rok mimo rozsah perspektivy přepne perspektivu a řekne to.
+- Mobil: spodní panel záznamu se třemi polohami (náhled / půl / plný, držadlo, tažení nebo klepnutí), karta panáčka sbalená v řádku pod mapou, legenda už nepřekrývá „Přehledová mapa / Detail“, Role se schová, dokud není panáček, banner kratší a zavíratelný.
+- Skutečný úvod (věta o atlasu, 3 kroky, tlačítko „Vyzkoušet“), znovu otevřitelný přes „?“; přepínač CS/EN v hlavičce; popisky u ikon ◫ ⇄ ≣.
+- Citace: tlačítko „Citovat“ zkopíruje větu s popisem, odkazem a datem přístupu (u záznamu a u porovnání).
+
+Zůstává: seskupování událostí na ose, dvouúrovňové filtrování porovnání podle regionu, vzory v legendě, ověřené citace (data).

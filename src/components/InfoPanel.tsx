@@ -111,7 +111,7 @@ export default function InfoPanel(p: Props) {
       <div className="info" data-testid="info-panel" data-feature={feature.id}>
         <button className="back" onClick={() => p.onFeature(null)}>← {t('overview')}</button>
         <h2>{feature.modernName}</h2>
-        <p className="meta">{t('modernName')} · {feature.kind}</p>
+        <p className="meta">{t('modernName')} · {t(`kind_${feature.kind}` as Key)}</p>
         {names.length > 0 && <p><strong>{t('historicalNames')}:</strong> {names.join(' · ')}</p>}
         <p className="ctx">{per.shortName}, {formatYear(p.year)}</p>
         {f ? (

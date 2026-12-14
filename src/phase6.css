@@ -39,3 +39,11 @@
 @media(max-width:600px){.figure-panel{bottom:calc(var(--tl-h,90px) + 8px);max-height:30%;font-size:12px;padding:8px 10px}.figure-panel h4{margin:6px 0 2px}.phase6 .chart-head .figure-bar{grid-column:1 / -1;order:3}.figure-bar select{max-width:100%}.figure-bar label{flex:1 1 140px}}
 .tool-btn{min-width:40px}.tool-btn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}.tool-label{display:none;margin-left:6px;font-size:13px}
 @media(min-width:1100px){.tool-btn:first-child .tool-label{display:inline}}
+
+/* Usability fixes from persona testing */
+.tl-event::after{content:"";position:absolute;inset:-9px}
+.splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
+.splash button{min-height:44px;padding:8px 18px}
+.phase6 .banner,.keyline,.mapnote{font-size:max(12px,1em)}
+@media(pointer:coarse){.phase6 button,.phase6 .yearlink,.phase6 select{min-height:44px;min-width:44px}.phase6 .head-tools button,.phase6 .map-tools button,.phase6 .utility button{min-height:44px}}
+@media(max-height:500px) and (orientation:landscape){.phase6 .banner,.phase6 .legend,.phase6 .question,.phase6 .map-key{display:none}.phase6 .chart-head{padding-block:4px}.phase6 .maps{min-height:60dvh}}

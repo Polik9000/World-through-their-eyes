@@ -43,6 +43,7 @@ export const cs: Partial<Record<Key, string>> = {
   theme: 'Vzhled', light: 'Světlý', dark: 'Tmavý', language: 'Jazyk',
   about: 'O projektu a metodě', close: 'Zavřít', fitKnown: 'Přiblížit na známé oblasti', share: 'Kopírovat odkaz', copied: 'Odkaz zkopírován',
   timeline: 'Časová osa', yearInput: 'Rok (např. 440 př. n. l. nebo 1492)', invalidYear: 'Zadejte rok jako 440 BCE nebo 1492 (rok 0 neexistuje).',
+  retry: 'Zkusit znovu', unknownPerspective: 'Tento odkaz vede na pohled, který atlas nemá.', resetView: 'Otevřít atlas od začátku',
   loading: 'Načítám atlas…', loadError: 'Data atlasu se nepodařilo načíst.',
   shortcuts: 'Klávesy: ← → o rok (Shift = 10, Ctrl = 100) · , . předchozí/další událost · P přehrát',
   // ---- Phase 2 ----

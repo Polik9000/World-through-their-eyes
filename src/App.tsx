@@ -68,6 +68,7 @@ export default function App() {
   const [gallery, setGallery] = useState(false), [about, setAbout] = useState(false), [coverage, setCoverage] = useState(false)
   const [storyMenu, setStoryMenu] = useState(false)
   const [intro, setIntro] = useState(() => !localStorage.getItem('wtte-intro') && !location.hash.replace('#', '').replace('/', ''))
+  useEffect(() => { if (!intro) return; const id = window.setTimeout(() => setIntro(false), 12000); return () => window.clearTimeout(id) }, [intro])
   const [fog, setFog] = useState(false), [globe, setGlobe] = useState(false)
   const [playing, setPlaying] = useState(false), [speed, setSpeed] = useState(50)
   const [txSel, setTxSel] = useState<string | null>(null)
@@ -246,7 +247,8 @@ export default function App() {
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
   }, [stepEvent])
 
-  if (error) return <div className="splash" role="alert">{t('loadError')} {error}</div>
+  if (error) return <div className="splash" role="alert"><p>{t('loadError')}</p><button onClick={() => location.reload()}>{t('retry')}</button></div>
+  if (data && index && resA && !perspective) return <div className="splash" role="alert"><p>{t('unknownPerspective')}</p><button onClick={() => { location.hash = ''; location.reload() }}>{t('resetView')}</button></div>
   if (!data || !index || !resA || !perspective) return <div className="splash" role="status">{t('loading')}</div>
 
   const atlas = data.atlas

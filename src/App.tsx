@@ -316,9 +316,9 @@ export default function App() {
             </div>
             <div className="perspective-title"><small>{t('p6HistoricalPerspective')}</small><button data-testid="choose-perspective" onClick={()=>open('persp')}>{perspective.shortName} <span>⌄</span></button></div>
             <button className="yearlink" data-testid="expand-time" onClick={()=>s.mode==='journey'?info():open('time')}>{displayYear(s.year)}</button>
-            <div className="head-tools"><button data-testid="open-layers" onClick={()=>open('layers')}>{t(MODES.find(m=>m.id===s.mode)!.key)} ⌄</button>
-            <button onClick={()=>goMode(compare?'known':'compare')}>{compare?t('p6EndComparison'):t('compare')} ⇄</button>
-            <button data-testid="open-index" onClick={info}>{s.featureId?t('p6Record'):t('overview')}</button></div>
+            <div className="head-tools"><button className="icon-btn tool-btn" data-testid="open-layers" onClick={()=>open('layers')} aria-label={t(MODES.find(m=>m.id===s.mode)!.key)} title={t(MODES.find(m=>m.id===s.mode)!.key)}>◫<span className="tool-label">{t(MODES.find(m=>m.id===s.mode)!.key)}</span></button>
+            <button className="icon-btn tool-btn" aria-pressed={compare} onClick={()=>goMode(compare?'known':'compare')} aria-label={compare?t('p6EndComparison'):t('compare')} title={compare?t('p6EndComparison'):t('compare')}>⇄</button>
+            <button className="icon-btn tool-btn" data-testid="open-index" onClick={info} aria-label={s.featureId?t('p6Record'):t('overview')} title={s.featureId?t('p6Record'):t('overview')}>≣</button></div>
           </div>
           {compare && (
             <div className="compare-bar" role="group" aria-label={t('compare')}>

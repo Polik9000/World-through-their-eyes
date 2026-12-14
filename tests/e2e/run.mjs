@@ -184,6 +184,11 @@ try {
   check('stories: map step opens the viewer at its annotation, story card stays reachable', (await d.locator('[data-testid="story-card"]').isVisible()) && (await d.locator('[data-testid="wm-annotation"]').innerText()).includes('Mountain of the Moon'))
   await d.click('[data-testid="story-next"]'); await d.waitForTimeout(300); check('stories: next step switches the map annotation', (await d.locator('[data-testid="wm-annotation"]').innerText()).includes('AMERICA'))
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
+  // first-visit quick starts in Discover
+  await d.click('[data-testid="open-discover"]'); check('discover shows first-visit block', await d.locator('[data-testid="first-visit"]').isVisible())
+  await d.click('[data-testid="fv-compare"]'); await d.waitForTimeout(800); check('first-visit compare deep-links to Rome vs Han 100 CE', /m=compare/.test(await d.evaluate(() => location.hash)) && /b=rome/.test(await d.evaluate(() => location.hash)))
+  await d.click('[data-testid="open-discover"]'); await d.click('[data-testid="fv-journey"]'); await d.waitForTimeout(800); check('first-visit journey opens Marco Polo', /j=marco-polo/.test(await d.evaluate(() => location.hash)))
+  await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // gallery
   await d.click('[data-testid="open-discover"]'); await d.click('[data-testid="open-gallery"]'); check('gallery opens', await d.locator('.modal').isVisible())
   for (const img of await d.locator('.modal img').all()) { await img.scrollIntoViewIfNeeded(); await d.waitForTimeout(1200) } // images are loading="lazy"

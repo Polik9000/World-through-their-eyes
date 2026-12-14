@@ -1,4 +1,19 @@
-# Phase 6 — atlas UX integration (draft)
+# Phase 6 — atlas UX integration and beta handoff
+
+## Current status (14 December 2026)
+
+**Phase 6 implementation is merged; Phase 7 beta preparation is substantially complete.** This report preserves the chronological implementation and review notes below; their references to pending tests and draft status describe earlier commits, not the current branch.
+
+- PR #5 merged on 13 December after independent review and follow-up corrections in PRs #6–7.
+- PR #8 added the map figure, shared role lenses and the Czech dataset translation overlay; PR #9 addressed initial simulated-persona usability findings; PR #10 corrected issues found during promo recording and completed further usability fixes.
+- PR #11 fixed the mobile title layout and was merged on 14 December. Application baseline for this documentation update: `7d897c3e77787ab7b217b070a785262fd17930e3`.
+- PR #10 reported 257 passing unit tests and 123/123 browser checks. PR #11's pre-merge CI succeeded ([run 49236436949](https://github.com/Polik9000/World-through-their-eyes/actions/runs/49236436949)). The main-branch deployment of the PR #11 merge succeeded ([deployment 49312188948](https://github.com/Polik9000/World-through-their-eyes/actions/runs/49312188948)); its CI had passed validation, unit tests and build, with browser checks still in progress at the time of this documentation review ([run 49312188697](https://github.com/Polik9000/World-through-their-eyes/actions/runs/49312188697)).
+- The current dataset contains 31 perspectives, 570 claims, 307 features and 111 sources. The generated verification report records 369 passage-support checks (AI-assisted), 20 locator-confirmed claims, 181 unreviewed claims and no expert-reviewed claims. The passage-verification queue contains 201 claims.
+- The beta does not depend on importing all prototype assets. Offline historical reproductions, remaining prototype-only refinements, physical-device and screen-reader testing, real-user usability feedback and expert historical review remain open. The five simulated personas were not real human participants.
+
+See [the roadmap](../../ROADMAP.md) and [the usability audit](PERSONA_USABILITY_2026-12.md) for the remaining work. This update changes documentation only; it is not a new independent test execution or historical verification pass.
+
+## Implementation and review history
 
 Base: 29245381e16e9621c9e4c2b046aca0b67048bd18. Reference: the user-approved World-Through-Their-Eyes-final.zip, including Technicka-mapa.md and the final D/E prototype. This is a production adaptation, not a byte-for-byte import of the standalone HTML.
 

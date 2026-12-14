@@ -1,70 +1,107 @@
 # World Through Their Eyes
 
-An interactive atlas of **what people believed the world looked like** — not what it was. Pick a perspective (a civilization, a community, a social group, a single person, or all of them together), pick a year (BCE or CE), and see which parts of the world that perspective had documented knowledge of, and how.
+**What did people in the past know about the world — and what did they only imagine?**
 
-> **Status: working atlas with a partly verified draft dataset.** Every claim carries a source and a locator. Verification is recorded **per claim**: of 307 claims, 75 had their passage read in an accessible edition (`passage_supports`, an AI-assisted check, **not** expert review), 1 has a confirmed locator, and 231 are still `unreviewed`. No claim has been reviewed by a human expert. Treat unreviewed claims as leads to check, not settled fact. See [docs/audits/VERIFICATION_REPORT.md](docs/audits/VERIFICATION_REPORT.md) [docs/audits/PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md) and [docs/audits/PHASE_3_REPORT.md](docs/audits/PHASE_3_REPORT.md).
+World Through Their Eyes is an interactive historical atlas of documented geographical knowledge, beliefs and misconceptions. Explore the world through the perspectives of civilizations, communities, travellers and historical individuals, from ancient Egypt to the early nineteenth century.
 
-## Run it
+**[Explore the atlas →](https://polik9000.github.io/World-through-their-eyes/)** · English / Čeština · Desktop and mobile · Free to explore
+
+> **Public beta — research dataset in progress.** The atlas is available to explore, but it is not an authoritative historical reference. Every claim has a source and locator; the quality and extent of verification vary. No claim has been reviewed by a qualified human expert. Feedback and corrections are welcome.
+
+## Explore
+
+- **Choose a perspective and year:** compare geographical knowledge across societies and centuries. Move the timeline or play it to see the documented record change.
+- **Place a figure on the map:** select a location, year and role (ordinary inhabitant, merchant or traveller, official, scholar or reader). The atlas finds relevant documented perspectives and, where supported, researched role scenarios. It does not simulate an actual person's knowledge.
+- **Inspect the evidence:** select a place for a short explanation, uncertainty, source references and the full research record. Copy a link or citation to revisit the evidence.
+- **Compare perspectives:** see two perspectives side by side or as an overlay, at the same or different dates.
+- **Follow journeys:** explore Marco Polo, Ibn Battuta, Faxian, Xuanzang and James Cook through documented stops and schematic connectors.
+- **Discover historical maps, stories and knowledge chains:** inspect annotated reproductions in their original image space and explore how information was recorded and transmitted.
+- **Choose a map view:** Equal Earth overview, detailed MapLibre map and globe; light and dark themes; shareable deep links; Czech and English interface and dataset translations.
+
+## How to read the map
+
+| Mode | What it shows |
+|---|---|
+| Known world | Documented categories of knowledge: visited, reliable, indirect, mentioned, legendary, misconception and documented-unknown. |
+| Reconstruction | Labelled modern reconstructions or independent cosmological diagrams, not authentic maps. |
+| Actual world | Modern reference geography, not historical political borders. |
+| Transmission | Evidence and uncertainty about how information moved. |
+| Compare | Two perspectives or periods, side by side or overlaid. |
+| Journey | Documented stops and schematic connectors, not reconstructed exact routes. |
+
+**Grey does not mean ignorance.** It means the selected dataset has no relevant evidence for that place and perspective at that time. The coloured areas show different kinds of evidence, not territory controlled by a civilization or a precise boundary of what everyone knew. Approximate, coastal and local geometries are distinguished where the evidence allows.
+
+The figure and role features are evidence lookups, not a reconstruction of a typical person's mind. Five researched role templates keep documented facts, conditional access, hypotheses and missing evidence separate. Where the required evidence is absent, the atlas explains the limitation instead of generating an answer.
+
+## Dataset at a glance
+
+Snapshot: 14 December 2026.
+
+| Content | Count |
+|---|---:|
+| Perspectives (including the aggregate perspective) | 31 |
+| Historical claims | 570 |
+| Geographical features | 307 |
+| Sources | 111 |
+| Historical events | 33 |
+| Transmission records | 14 |
+| Historical map gallery entries / annotated viewer maps | 8 / 5 |
+| Journeys / guided stories | 5 / 7 |
+| Researched role scenarios / knowledge chains | 5 / 3 |
+
+The current claim chronology extends approximately from 2480 BCE to 1803 CE. Coverage is uneven; selecting a year within the timeline does not imply that relevant claims exist for that year.
+
+### Evidence and verification
+
+| Claim verification level | Claims |
+|---|---:|
+| Passage checked with AI assistance | 369 |
+| Locator confirmed only | 20 |
+| Unreviewed | 181 |
+| Expert reviewed | 0 |
+
+An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **201 claims still await passage-level verification** (including the 20 locator-confirmed claims).
+
+The dataset is Eurasia-centred, with more limited evidence for Africa, the Americas and the Pacific. Some geographical shapes are approximate modern outlines or schematic circles. Historical reproductions are currently loaded from external Wikimedia Commons URLs and may fail to load. The Czech dataset text is a translation overlay; consult the cited original editions for research.
+
+See the generated [verification report](docs/audits/VERIFICATION_REPORT.md), [historical methodology](docs/HISTORICAL_METHODOLOGY.md), [research workflow](docs/RESEARCH_WORKFLOW.md) and [expert-review guide](docs/EXPERT_REVIEW.md).
+
+## Development
+
+Requires Node.js 20+. No API keys or basemap tile service are needed. The atlas uses React, TypeScript, Vite, MapLibre GL and D3 Geo over local GeoJSON. Historical map images are external; the rest of the map does not require a tile server.
 
 ```bash
-npm install
-npm run dev          # builds data, serves http://localhost:5173
-npm test             # data build + unit/data tests
-npm run e2e:install            # once: Chromium for Playwright
-npm run build && npm run e2e   # production build + browser tests (Playwright)
-npm run data:validate          # dataset validator only
-npm run research:queue         # regenerate the verification queue
-npm run research:report        # regenerate docs/audits/VERIFICATION_REPORT.md
-npm run research:probe         # which research sources are reachable today
+npm ci
+npm run dev               # builds data and starts the development server
+npm run check             # data validation, unit tests and production build
+npm run e2e:install       # install Chromium once
+npm run e2e               # browser checks against the production build
+npm run research:queue    # regenerate the passage-verification queue
+npm run research:report   # regenerate the verification report
 ```
 
-Requires Node 20+. No API keys, no tile servers: the map uses a blank MapLibre style over local GeoJSON. Rebuilding the reference geometry (`scripts/build_geometry.py`) needs Python 3 with `shapely` and the Natural Earth files from `scripts/fetch_reference.sh`; the generated files are committed, so you normally don't need to.
+The PR #10 verification report recorded 257 passing unit tests and 123/123 browser checks. GitHub Actions runs data validation, tests, production build and accessibility checks; consult the current [CI runs](https://github.com/Polik9000/World-through-their-eyes/actions) for the latest commit.
 
-## What you can do
+Generated reference geometry is committed. To rebuild it, use Python 3, Shapely and the Natural Earth files obtained by `scripts/fetch_reference.sh`, then run `scripts/build_geometry.py`. See [architecture](docs/ARCHITECTURE.md).
 
-| Mode | Shows |
-|---|---|
-| **Known world** | Modern shapes as a reference layer, coloured by the *kind* of knowledge the perspective documented (visited, reliable, indirect, mentioned, legendary, misconception, documented-unknown). Grey = *no surviving evidence* — never "didn't know". |
-| **Reconstruction** | Separate geometry for how the perspective *imagined* a place (Ptolemy's stretched Indian Ocean, Columbus's Cipango). Always labelled a modern reconstruction with a caveat; never an authentic map. |
-| **Actual world** | Modern reference geometry only. |
-| **Transmission** | How knowledge moved between perspectives (e.g. Ptolemy → al-Idrisi → Latin Europe), with uncertainty. |
-| **Compare** | Two perspectives/years side by side (synced) or overlaid. |
-| **Journey** | A traveller's itinerary (Marco Polo, Ibn Battuta, Faxian, Xuanzang, Cook) as stops and dashed connectors, with presence and route certainty shown separately from what the source claims. No real route geometry is drawn. |
+## Feedback and contributions
 
-Plus panels: **Historical maps** (Hereford, al-Idrisi, Waldseemüller in their own image space, with cited annotations; never warped onto a modern map), **Through your eyes** (an evidence lookup, not a simulation of ordinary people: it sorts documented claims into individual, collective, community-access, scholarly, estimate and unknown categories, shows each claim's verification level, and says when the data cannot support a combination or a comparison) and **Stories** (guided walks built only from verified data).
+Found an inaccurate claim, translation, missing source or confusing interaction? Please [open an issue](https://github.com/Polik9000/World-through-their-eyes/issues/new). Include the shareable atlas URL, the perspective and year, what you expected, and a relevant source or screenshot if possible.
 
-Also: timeline with BCE/CE input, play/pause with speed, event markers and prev/next; a **map gallery** of real historical maps (public-domain Commons images, never forcibly overlaid); search; light/dark theme; keyboard navigation; mobile bottom sheets; shareable URL state; English and Czech UI (complete dictionaries, enforced by a test). New in Phase 5: **Role scenarios** (five researched roles, seven separate evidence categories, a deterministic engine, a two-scenario comparison, refusals with reasons; see `docs/SCENARIOS.md`) and **Knowledge chains** (three chains with a certainty class and evidence per stage; see `docs/KNOWLEDGE_CHAINS.md`), an expert-review workflow (`docs/EXPERT_REVIEW.md`), a design handoff (`docs/DESIGN_HANDOFF_CONTEXT.md`) and a report that says what was *not* done (`docs/audits/PHASE_5_REPORT.md`). New in Phase 4: 17 more perspectives (Zhang Qian, Faxian, Xuanzang, Zhao Rugua, Ibn Battuta, Mexica, Inca, Egypt, Assyria, Tupaia, Cook, Humboldt and others), 570 claims in all, four more journeys, two more historical maps, three more stories, and a geometry fix so that modern overseas territories no longer colour historical regions (see `docs/audits/PHASE_4_REPORT.md`). New in Phase 2: per-claim verification badges, a coverage panel (documented features over time and a coarse grid, deliberately not a "% of the Earth known" figure), a fog-of-war toggle, a compare summary, a perspective filter, dashed outlines for approximate shapes, and an optional globe projection.
+Historical corrections and contributions are especially welcome. Edit JSON under `data/`, preserve identifiers and cite precise source locators. Years are signed integers (−44 = 44 BCE); there is no year zero. See [CONTRIBUTING.md](CONTRIBUTING.md), [data model](docs/DATA_MODEL.md) and [historical data standards](docs/HISTORICAL_DATA_STANDARDS.md).
 
-## Perspectives (31)
+## Project status and documentation
 
-Civilizations and political entities (Ancient Greece, Roman Republic/Empire, Han China, Abbasid Caliphate, Latin Christian Europe, Norse North Atlantic, Old and New Kingdom Egypt, Assyria, Mexica, Inca) · communities and social groups (medieval Latin peasants, the pochteca, Society Islands navigators, Song maritime China) · 15 individuals (Ptolemy, al-Idrisi, Columbus, Herodotus, Marco Polo, Pigafetta, Zhang Qian, Faxian, Xuanzang, Zhao Rugua, Ibn Battuta, Harkhuf, Tupaia, James Cook, Humboldt) · an aggregate of all community perspectives. 570 claims (369 passage-checked by an AI assistant, 20 locator-confirmed, 181 unreviewed, **0 expert-reviewed**), 307 features, 109 sources, 33 events, 14 transmissions, 8 gallery maps, 5 viewer maps, 5 journeys, 7 stories, 5 role scenarios, 3 knowledge chains.
+The main atlas, redesigned interface and initial beta usability fixes are in production. Public feedback, real-device and screen-reader testing, and scholarly review remain ongoing work.
 
-Known limits: 31 features still draw a modern country outline and 10 are schematic circles (both labelled in the app and flagged by the validator); narrower coverage (coastal, point) is drawn narrower or as an outline only, and the Greek Okeanos is an independent diagram, never an Earth region; coverage is Eurasia-centred; Americas, Pacific and early Egyptian perspectives exist but rest largely on outside observers; no claim is expert reviewed. See [docs/audits/PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md).
-
-## Add data
-
-Edit JSON under `data/`, then run `npm run data:validate`. See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/DATA_MODEL.md](docs/DATA_MODEL.md). A claim:
-
-```json
-{
-  "id": "ptolemy-alexandria-visited-127",
-  "perspectiveId": "ptolemy",
-  "featureId": "alexandria",
-  "knowledgeType": "visited",
-  "firstDocumentedYear": 127,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
-  "citations": [{ "sourceId": "almagest", "locator": "Observations dated 127–141 CE" }],
-  "description": "Ptolemy made his astronomical observations at Alexandria; there is no evidence that he travelled widely."
-}
-```
-
-Years are signed integers (`-44` = 44 BCE); there is no year 0.
-
-## Documents
-
-[docs/RESEARCH.md](docs/RESEARCH.md) · [docs/RESEARCH_WORKFLOW.md](docs/RESEARCH_WORKFLOW.md) · [docs/SOURCE_VERIFICATION_GUIDE.md](docs/SOURCE_VERIFICATION_GUIDE.md) · [docs/HISTORICAL_DATA_STANDARDS.md](docs/HISTORICAL_DATA_STANDARDS.md) · [docs/RESEARCH_SOURCES.md](docs/RESEARCH_SOURCES.md) · [docs/LICENSING.md](docs/LICENSING.md) · [docs/EXPANSION_RESEARCH.md](docs/EXPANSION_RESEARCH.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATA_MODEL.md](docs/DATA_MODEL.md) · [docs/HISTORICAL_METHODOLOGY.md](docs/HISTORICAL_METHODOLOGY.md) · [ROADMAP.md](ROADMAP.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
+- [Roadmap](ROADMAP.md)
+- [Phase 6 integration and review](docs/audits/PHASE_6_REPORT.md)
+- [Simulated-user usability audit](docs/audits/PERSONA_USABILITY_2026-12.md)
+- [Role scenarios](docs/SCENARIOS.md) and [knowledge chains](docs/KNOWLEDGE_CHAINS.md)
+- [Research sources](docs/RESEARCH_SOURCES.md), [source verification guide](docs/SOURCE_VERIFICATION_GUIDE.md) and [licensing](docs/LICENSING.md)
 
 ## Licences
 
-Software: MIT (`LICENSE`). Original historical dataset and original documentation: **CC BY 4.0** (`LICENSE-CC-BY-4.0.txt`). Third-party material keeps its own licence and is not relicensed; see [docs/LICENSING.md](docs/LICENSING.md). Reference geometry: Natural Earth, public domain. Place coordinates: Pleiades, CC BY 3.0 (attributed in the map). Gallery images: Wikimedia Commons, reported public domain — licence names were read from the Commons API and should be confirmed on each file page before redistribution.
+Software: [MIT](LICENSE). Original historical data and documentation: [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Third-party materials keep their own licences and are not relicensed. Natural Earth reference geometry is public domain; Pleiades coordinates retain CC BY 3.0. The gallery's eight Wikimedia Commons images are recorded as seven public-domain files and one CC0 file; check the original file page and attribution before reuse. See [licensing and attribution](docs/LICENSING.md).
+
+Credit original data and documentation to **World Through Their Eyes contributors**, link this repository and the licence, and identify any changes.

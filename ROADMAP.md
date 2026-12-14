@@ -1,34 +1,63 @@
 # Roadmap
 
-Phase 5 status (what was and was not done) is in [docs/audits/PHASE_5_REPORT.md](docs/audits/PHASE_5_REPORT.md). Phase 4 status is in [docs/audits/PHASE_4_REPORT.md](docs/audits/PHASE_4_REPORT.md) and the geometry audit in [docs/audits/GEOMETRY_AUDIT.md](docs/audits/GEOMETRY_AUDIT.md). Phase 3 status is in [docs/audits/PHASE_3_REPORT.md](docs/audits/PHASE_3_REPORT.md) (Phase 2: [PHASE_2_REPORT.md](docs/audits/PHASE_2_REPORT.md)). Items below are **not done** unless stated.
+Status snapshot: **14 December 2026 — public beta**.
 
-**Data trust (highest priority)**
-- Verify the remaining 181 unreviewed claims against editions (queue: `data/research/queue.json`, ranked by risk). Start with interpretive classes and "secure" claims.
-- Expert review of the 369 passage-checked claims and all sources (none exist yet; workflow in [docs/EXPERT_REVIEW.md](docs/EXPERT_REVIEW.md)). Phase 5 passage-checked only 7 more claims against a target of 50.
-- Maps still not added (Commons API was rate-limited in Phase 5; LoC item pages challenged): the maps not yet added (Kangnido, Da Ming Hun Yi Tu, Fra Mauro, Catalan Atlas, Cantino, Ulm Ptolemy); Maya, Taíno and Tasman perspectives (sources not yet read); Pleiades checks for the new approximate points (including the Phase 5 ports and Silk Road towns); further role scenarios (Moravia/Bohemia, Venetian merchant, Islamic scholar, Indian Ocean sailor, Han official, Mexica commoner) once sources are read.
-- Re-verify each Commons image licence on its file page.
-- ~~Owner decision on the dataset licence~~ Decided 2026-12-10: CC BY 4.0 for original data and documentation, MIT for software ([docs/LICENSING.md](docs/LICENSING.md)).
+The atlas is deployed and suitable for exploratory use. Software readiness and historical verification are separate: no claim has received qualified human expert review. The beta is a starting point for feedback, not a declaration that all historical data are correct or complete.
 
-**Geometry**
-- Replace the 31 modern country outlines used for visited/reliable knowledge and the 10 schematic circles with points, routes, coasts or defensible regions.
-- Optional historical-borders layer (e.g. from a licensed historical dataset), never implying knowledge.
-- Georeferenced overlays only where a projection allows, with distortion warnings.
+## Completed milestones
 
-**Coverage** (researched in [docs/EXPANSION_RESEARCH.md](docs/EXPANSION_RESEARCH.md); none added yet beyond Herodotus)
-- Southern hemisphere, Africa, Americas, Pacific, South and Southeast Asia, Central Asia.
-- More individuals, and social groups (sailors, merchants, women) with explicit evidence categories.
-- Extend past 1600 CE and earlier than 800 BCE.
+| Phase | Result |
+|---|---|
+| 1 — Atlas foundation | Interactive perspectives, timeline and map. |
+| 2 — Evidence and accuracy | Per-claim verification, coverage distinctions, improved knowledge resolver. [Report](docs/audits/PHASE_2_REPORT.md) |
+| 3 — Exploration | Journeys, annotated historical maps, stories and personal evidence lookup. [Report](docs/audits/PHASE_3_REPORT.md) |
+| 4 — Global expansion | 31 perspectives, 570 claims, broader chronological and geographical coverage, overseas-territory geometry fix. [Report](docs/audits/PHASE_4_REPORT.md) |
+| 5 — Research features | Five role scenarios, three knowledge chains, expert-review workflow, design handoff and licensing decision. [Report](docs/audits/PHASE_5_REPORT.md) |
+| 6 — UX integration | Approved interactive design adapted into production; Equal Earth overview, contextual navigation, progressive evidence and mobile improvements. PRs #5–7 merged. [Report](docs/audits/PHASE_6_REPORT.md) |
+| 7 — Beta preparation | Figure on the map, shared roles, Czech dataset overlay and usability fixes in PRs #8–11. Initial simulated-user and browser testing completed; real-user feedback and further validation remain open. [Audit](docs/audits/PERSONA_USABILITY_2026-12.md) |
 
-**Product**
-- Journeys: add Pigafetta/Magellan, Zhang Qian, Humboldt and longer Ibn Battuta and Cook legs with sourced route geometry (Marco Polo exists, with straight connectors only); transmission-network upgrades; Evidence / Immersive / Historical display modes.
-- Historical viewer: more maps (Ptolemy, Fra Mauro, Catalan Atlas) and georeferencing from collected control points, with distortion shown.
-- Role scenarios: more templates (clergy, women, farmers) and per-claim links from the atlas to scenarios and chains. Done in Phase 5: five templates, engine, comparison.
-- Knowledge chains: Pytheas, Ptolemy → al-Idrisi → Latin Europe, Polo → Fra Mauro, Arabic geography into Latin Europe. Done in Phase 5: three chains.
-- Spatial accuracy: claim-specific geometry for Egypt, Mesopotamia, Levant, India, Iberia, Italy, Britain, Ferghana, Tarim, Guanahani; evidence / immersive / independent display modes; post-1803 content (surveying, polar, ocean-floor, aerial, satellite). Not started in Phase 5.
-- Ptolemy catalogue reconstruction in its own coordinate space (Berggren & Jones tables); Waldseemüller from the Library of Congress IIIF service with provenance fields.
-- Timeline extension toward 3000 BCE: only with data.
-- Browser-based claim editor (design in the expansion doc).
-- Offline PWA.
-- Screen-reader pass on the map and viewer (axe-core runs in CI for the base map, journey mode, viewer, persona and story panels).
-- Further translations (Czech is complete).
-- World Historical Gazetteer sync once its API is reachable.
+## Current beta priorities
+
+- Collect feedback from real visitors, students, educators and historians; distinguish observed real-user issues from simulated persona findings.
+- Test the deployed interface on physical phones, including small screens and landscape, and conduct a screen-reader review.
+- Fix reproducible usability and accessibility regressions before adding major features. Remaining items from the simulated-user audit include timeline event clustering, regional filtering in comparisons, and pattern cues in the legend.
+- Keep promotional examples and screenshots consistent with the production interface. Use the existing evidence caveats; do not imply expert verification.
+- Maintain data validation, regression tests and GitHub Pages deployment. The PR #10 report records 257 unit tests and 123 browser checks; use [Actions](https://github.com/Polik9000/World-through-their-eyes/actions) for current results.
+
+## Historical research and trust — ongoing highest content priority
+
+- Verify the 201 claims still awaiting passage-level checks (181 unreviewed and 20 locator-confirmed), using the risk-ranked [research queue](data/research/queue.json). Start with interpretive claims and claims labelled secure.
+- Seek qualified human expert review of the 369 AI-assisted passage checks and other claims; no expert-reviewed claims currently exist. Follow [the expert-review workflow](docs/EXPERT_REVIEW.md).
+- Locate the 61 sources marked unreviewed in the generated report. Improve precise locators, chronology, identification and the treatment of conflicting interpretations. See [verification report](docs/audits/VERIFICATION_REPORT.md).
+- Retain the distinction between absent evidence, documented ignorance, uncertainty, legends and misconceptions.
+- Check approximate place coordinates (including Phase 5 ports and Silk Road towns) against appropriate gazetteers.
+- Expand researched role templates only when sources support them: Moravia/Bohemia, Venetian merchants, Islamic scholars, Indian Ocean sailors, Han officials, Mexica commoners, clergy, women and farmers.
+- Review historical image file pages and attribution before redistribution. The Commons API licence names have been rechecked, but offline reproduction import is not complete.
+
+## Geography and coverage
+
+- Replace remaining modern-country outlines and schematic circles with evidence-appropriate points, coasts, routes or defensible regions where possible. See [geometry audit](docs/audits/GEOMETRY_AUDIT.md).
+- Improve claim-specific geography for Egypt, Mesopotamia, Levant, India, Iberia, Italy, Britain, Ferghana, Tarim and Guanahani.
+- Extend coverage of Africa, the Americas, Pacific, southern hemisphere, Central Asia, South and Southeast Asia, including Maya, Taíno and Tasman perspectives when relevant sources have been read.
+- Add more individuals and social groups with explicit evidence categories.
+- Expand beyond the existing approximately 2480 BCE–1803 CE claim chronology only when evidence supports the expansion (including polar exploration, surveys, ocean-floor mapping, aerial and satellite knowledge).
+
+## Future product work
+
+These are candidates, not commitments or release blockers for the current beta.
+
+- Extend the five existing journeys with Pigafetta/Magellan, Zhang Qian, Humboldt and additional Ibn Battuta/Cook legs; use sourced route geometry only where justified.
+- Add knowledge chains for Pytheas, Ptolemy → al-Idrisi → Latin Europe, Polo → Fra Mauro and Arabic geography into Latin Europe.
+- Add per-claim links from the atlas to relevant role scenarios and knowledge chains.
+- Extend the historical map collection (Kangnido, Da Ming Hun Yi Tu, Fra Mauro, Catalan Atlas, Cantino, Ulm Ptolemy) with verified provenance and annotations.
+- Reconstruct Ptolemy's catalogue in its own coordinate space from appropriate editions; investigate the Library of Congress IIIF Waldseemüller reproduction.
+- Integrate optimized offline reproductions when licences, source identity and annotation alignment have been checked. Consider an offline PWA separately.
+- Optional historical-border layer and carefully justified georeferenced overlays, with explicit distortion/knowledge caveats.
+- Evidence, immersive and independent historical presentation improvements; a browser-based claim editor; further translations; World Historical Gazetteer synchronization when accessible.
+
+## Standing decisions
+
+- No claim is invented to fill a geographical or chronological gap.
+- Historical research, source verification and user-interface improvements are tracked separately.
+- Software is MIT; original data and documentation are CC BY 4.0 (owner decision, 10 December 2026). Third-party licences remain in force. [Licensing](docs/LICENSING.md)
+- The public atlas is a living project. Prioritize user feedback and verified evidence over feature count.

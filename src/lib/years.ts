@@ -21,10 +21,14 @@ export const addYears = (y: number, n: number): number => fromAstronomical(toAst
 
 export const clampYear = (y: number, min = MIN_YEAR, max = MAX_YEAR): number => Math.min(max, Math.max(min, y))
 
+let locale: 'en' | 'cs' = 'en'
+/** Display language for era labels. Set once by the app shell; the default stays English so data tools and tests are unaffected. */
+export const setYearLocale = (l: 'en' | 'cs') => { locale = l }
 export function formatYear(y: number, opts: { era?: 'long' | 'short' } = {}): string {
   if (!isValidYear(y)) return '—'
   const bce = y < 0
   const n = Math.abs(y)
+  if (locale === 'cs') return `${n} ${bce ? 'př. n. l.' : 'n. l.'}`
   return `${n} ${bce ? 'BCE' : opts.era === 'long' ? 'CE' : 'CE'}`
 }
 

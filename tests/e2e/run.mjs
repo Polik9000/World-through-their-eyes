@@ -367,6 +367,18 @@ try {
   await wm.getByRole('button',{name:'Whole world',exact:true}).click()
   check('mobile whole-world reset works',Number(await wm.locator('[data-testid="equal-earth"]').getAttribute('data-zoom'))===1)
   await wm.screenshot({path:SHOTS+'/phase6-mobile-overview.png'})
+  // Figure on the map: place a figure, the shared role lens, the evidence card, and the URL
+  const wf=await open({width:1280,height:800},'#p=rome&y=80&m=known','world')
+  await wf.locator('[data-testid="figure-place"]').click()
+  const fb=await wf.locator('[data-testid="equal-earth"] svg').boundingBox()
+  await wf.mouse.click(fb.x+fb.width*.52,fb.y+fb.height*.3)
+  await wf.locator('[data-testid="figure-panel"]').waitFor()
+  check('figure is placed and shown on the Equal Earth map',await wf.locator('[data-testid="figure-pawn"]').count()===1)
+  check('figure position is stored in the URL',(await wf.evaluate(()=>location.hash)).includes('fg='))
+  await wf.locator('[data-testid="role-select"]').selectOption('merchant')
+  check('role is shared and stored in the URL',(await wf.evaluate(()=>location.hash)).includes('rl=merchant'))
+  await wf.locator('[data-testid="figure-remove"]').click()
+  check('figure can be removed',await wf.locator('[data-testid="figure-pawn"]').count()===0)
   check('console clean', errors.length === 0, errors.slice(0, 3).join(' | '))
 } finally { await browser.close(); srv.kill() }
 const failed = results.filter((r) => !r).length

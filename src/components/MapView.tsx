@@ -21,6 +21,7 @@ interface Props {
   hist: EarthHistoricalGeometry[]; tx: TxView[]; onSelectTx: (id: string) => void
   view?: MapViewState; onView?: (v: MapViewState) => void
   fitToken: number; ariaLabel: string; testId?: string
+  figure?: { lon: number; lat: number } | null; placing?: boolean; onFigure?: (p: { lon: number; lat: number }) => void; figureLabel?: string
   journey?: JourneyMapView | null; onJourneySeg?: (id: string) => void; onJourneyStop?: (id: string) => void
 }
 
@@ -54,7 +55,23 @@ export default function MapView(p: Props) {
   const histMarkers = useRef<maplibregl.Marker[]>([])
   const stopMarkers = useRef(new Map<string, maplibregl.Marker>())
   const travellerMarker = useRef<maplibregl.Marker | null>(null)
+  const figureMarker = useRef<maplibregl.Marker | null>(null)
   const live = useRef(p); live.current = p
+
+  // The figure ("panáček") is a draggable marker; its position is owned by the app state.
+  useEffect(() => {
+    const map = mapRef.current; if (!map || !ready) return
+    if (!p.figure) { figureMarker.current?.remove(); figureMarker.current = null; return }
+    if (!figureMarker.current) {
+      const el = document.createElement('div'); el.className = 'figure-marker'; el.dataset.testid = 'figure-pawn'; el.setAttribute('role', 'img')
+      el.innerHTML = '<svg viewBox="-12 -26 24 32" width="28" height="36" aria-hidden="true"><circle cx="0" cy="-17" r="5.5"/><path d="M0 -11 C-8 -11 -9 -2 -7 5 L7 5 C9 -2 8 -11 0 -11Z"/></svg>'
+      const m = new maplibregl.Marker({ element: el, anchor: 'bottom', draggable: true }).setLngLat([p.figure.lon, p.figure.lat]).addTo(map)
+      m.on('dragend', () => { const ll = m.getLngLat(); live.current.onFigure?.({ lon: ll.lng, lat: Math.max(-85, Math.min(85, ll.lat)) }) })
+      figureMarker.current = m
+    } else figureMarker.current.setLngLat([p.figure.lon, p.figure.lat])
+    figureMarker.current.getElement().setAttribute('aria-label', p.figureLabel ?? 'Figure')
+  }, [ready, p.figure?.lon, p.figure?.lat, p.figureLabel]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const c = mapRef.current?.getCanvas(); if (c && p.placing) c.style.cursor = 'crosshair' }, [p.placing, ready])
   const syncing = useRef(false)
 
   const meta = useMemo(() => {
@@ -121,6 +138,7 @@ export default function MapView(p: Props) {
     })
     map.on('click', (e) => {
       const L = live.current
+      if (L.placing && L.onFigure) { L.onFigure({ lon: Math.max(-180, Math.min(180, e.lngLat.lng)), lat: Math.max(-85, Math.min(85, e.lngLat.lat)) }); return }
       const tx = map.queryRenderedFeatures(e.point, { layers: ['tx-hit'] })
       if (tx.length) { L.onSelectTx(String(tx[0].properties!.id)); return }
       const jr = map.queryRenderedFeatures(e.point, { layers: ['jroute-hit'] })
@@ -140,7 +158,7 @@ export default function MapView(p: Props) {
     })
     mapRef.current = map
     ;(window as unknown as { __maps?: maplibregl.Map[] }).__maps = [...((window as unknown as { __maps?: maplibregl.Map[] }).__maps ?? []), map]
-    return () => { map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; applied.current.clear() }
+    return () => { map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarker.current = null; applied.current.clear() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

@@ -44,6 +44,7 @@ export const en = {
   theme: 'Theme', light: 'Light', dark: 'Dark', language: 'Language',
   about: 'About & method', close: 'Close', fitKnown: 'Fit to known areas', share: 'Copy link', copied: 'Link copied',
   timeline: 'Timeline', yearInput: 'Year (e.g. 440 BCE or 1492)', invalidYear: 'Enter a year such as 440 BCE or 1492 (there is no year 0).',
+  retry: 'Try again', unknownPerspective: 'This link points to a view the atlas does not have.', resetView: 'Open the atlas from the start',
   loading: 'Loading atlas…', loadError: 'The atlas data could not be loaded.',
   shortcuts: 'Keyboard: ← → step a year (Shift = 10, Ctrl = 100) · , . previous/next event · P play',
   // ---- Phase 2 ----

@@ -8,6 +8,17 @@ World Through Their Eyes is an interactive historical atlas of documented geogra
 
 > **Public beta — research dataset in progress.** The atlas is available to explore, but it is not an authoritative historical reference. Every claim has a source and locator; the quality and extent of verification vary. No claim has been reviewed by a qualified human expert. Feedback and corrections are welcome.
 
+## Preview
+
+Rome and Han China compared in the same year (100 CE). Coloured areas show kinds of documented evidence; grey means the dataset holds no relevant evidence, not that people did not know the place. A second preview shows Marco Polo's documented journey on a phone.
+
+<p>
+  <img src="docs/readme/compare-rome-han-100ce.jpg" alt="Atlas comparing Han China and Rome in 100 CE side by side on two maps, with the timeline at the bottom" width="640">
+  <img src="docs/readme/journey-marco-polo-mobile.jpg" alt="Marco Polo's journey across Eurasia on a phone-sized atlas screen" width="190">
+</p>
+
+In the atlas, open **Discover → Start here** for a ready-made Rome and Han China comparison or the Marco Polo journey. The screenshots are real captures of the atlas in its working-version state.
+
 ## Explore
 
 - **Choose a perspective and year:** compare geographical knowledge across societies and centuries. Move the timeline or play it to see the documented record change.

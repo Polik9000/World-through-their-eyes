@@ -148,3 +148,4 @@
 }
 @media(max-width:380px){.phase6 .mast{gap:2px;padding:0 6px}.phase6 .mast nav button{font-size:12px;padding:4px 3px}.phase6 .utility .lang-switch button{min-width:28px;padding:0 3px}.phase6 .utility button.icon-btn{min-width:32px;padding:0}.phase6 .wordmark{font-size:14px}}
 @media(max-width:380px) and (pointer:coarse){.phase6 .utility .lang-switch button{min-width:36px}.phase6 .utility button.icon-btn{min-width:36px}}
+.first-visit{margin:18px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:2px}.first-visit h3{margin:0 0 6px}.first-visit .fv-actions{display:grid;gap:8px;margin:12px 0}.first-visit .fv-actions button{background:var(--accent);color:var(--accent-ink);padding:10px 14px;text-align:left;min-height:44px;white-space:normal}.first-visit .note{font-size:13px;line-height:1.5;margin:8px 0 0}

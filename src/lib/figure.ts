@@ -68,7 +68,7 @@ export function figureAt(ctx: LocalCtx, land: Land, pos: FigurePos, year: number
   // A manual choice among the candidates (zone id) is honoured while it is still a candidate; otherwise the model's best.
   const picked = pick ? candidates.find((z) => z.id === pick) : undefined
   const zone = located.status === 'ok' ? picked ?? located.primary : null
-  const observer = zone ? buildObserver(ctx, zone, year, role, evidence, lang) : null
+  const observer = zone ? buildObserver(ctx, zone, year, role, evidence, lang, pos) : null
   const reports: FigureReport[] = []
   // The sources-about-this-place list costs a resolution of every perspective: skipped while the timeline plays (a year changes many times a second).
   for (const p of withReports ? index.atlas.perspectives : []) {

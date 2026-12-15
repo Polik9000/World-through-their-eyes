@@ -1,0 +1,18 @@
+{
+ "$id": "settlement_island",
+ "title": "Island mask: where an island or atoll lies, for islands the coarse land outline omits. Open sea inside an island region is never inhabited land",
+ "type": "object",
+ "required": ["id", "areaId", "name", "lon", "lat", "radiusKm"],
+ "properties": {
+  "id": { "type": "string" },
+  "areaId": { "type": "string" },
+  "name": { "type": "object", "required": ["en", "cs"], "properties": { "en": { "type": "string", "minLength": 2 }, "cs": { "type": "string", "minLength": 2 } } },
+  "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+  "lat": { "type": "number", "minimum": -85, "maximum": 85 },
+  "radiusKm": { "type": "number", "minimum": 5, "maximum": 150 },
+  "settledFrom": { "type": "integer", "not": { "const": 0 } },
+  "bbox": { "type": "array" },
+  "note": { "type": "object", "required": ["en", "cs"], "properties": { "en": { "type": "string" }, "cs": { "type": "string" } } }
+ },
+ "additionalProperties": false
+}

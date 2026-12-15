@@ -1,0 +1,487 @@
+[
+ {
+  "id": "samoa",
+  "areaId": "western-polynesia",
+  "name": {
+   "en": "Samoa (Upolu and Savai'i)",
+   "cs": "Samoa (Upolu a Savai'i)"
+  },
+  "lon": -172.1,
+  "lat": -13.75,
+  "radiusKm": 75,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "tutuila",
+  "areaId": "western-polynesia",
+  "name": {
+   "en": "Tutuila",
+   "cs": "Tutuila"
+  },
+  "lon": -170.7,
+  "lat": -14.3,
+  "radiusKm": 30,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "tonga-tongatapu",
+  "areaId": "western-polynesia",
+  "name": {
+   "en": "Tongatapu",
+   "cs": "Tongatapu"
+  },
+  "lon": -175.2,
+  "lat": -21.15,
+  "radiusKm": 40,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "tonga-haapai",
+  "areaId": "western-polynesia",
+  "name": {
+   "en": "Ha'apai group",
+   "cs": "Souostroví Ha'apai"
+  },
+  "lon": -174.5,
+  "lat": -19.8,
+  "radiusKm": 40,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "tonga-vavau",
+  "areaId": "western-polynesia",
+  "name": {
+   "en": "Vava'u group",
+   "cs": "Souostroví Vava'u"
+  },
+  "lon": -173.95,
+  "lat": -18.65,
+  "radiusKm": 40,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "tokelau",
+  "areaId": "western-polynesia",
+  "name": {
+   "en": "Tokelau atolls",
+   "cs": "Atoly Tokelau"
+  },
+  "lon": -171.8,
+  "lat": -9.2,
+  "radiusKm": 30,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "tuvalu",
+  "areaId": "melanesia",
+  "name": {
+   "en": "Tuvalu atolls",
+   "cs": "Atoly Tuvalu"
+  },
+  "lon": 179.2,
+  "lat": -8.5,
+  "radiusKm": 35,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "santa-cruz",
+  "areaId": "melanesia",
+  "name": {
+   "en": "Santa Cruz Islands",
+   "cs": "Ostrovy Santa Cruz"
+  },
+  "lon": 166.9,
+  "lat": -10.7,
+  "radiusKm": 40,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "aitutaki",
+  "areaId": "eastern-polynesia",
+  "name": {
+   "en": "Aitutaki",
+   "cs": "Aitutaki"
+  },
+  "lon": -159.8,
+  "lat": -18.85,
+  "radiusKm": 30,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "raiatea",
+  "areaId": "eastern-polynesia",
+  "name": {
+   "en": "Raiatea, Taha'a and Huahine",
+   "cs": "Raiatea, Taha'a a Huahine"
+  },
+  "lon": -151.3,
+  "lat": -16.8,
+  "radiusKm": 45,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "bora-bora",
+  "areaId": "eastern-polynesia",
+  "name": {
+   "en": "Bora Bora",
+   "cs": "Bora Bora"
+  },
+  "lon": -151.75,
+  "lat": -16.5,
+  "radiusKm": 30,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "rangiroa",
+  "areaId": "eastern-polynesia",
+  "name": {
+   "en": "Rangiroa atoll (Tuamotu)",
+   "cs": "Atol Rangiroa (Tuamotu)"
+  },
+  "lon": -147.65,
+  "lat": -15.1,
+  "radiusKm": 45,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "fakarava",
+  "areaId": "eastern-polynesia",
+  "name": {
+   "en": "Fakarava atoll (Tuamotu)",
+   "cs": "Atol Fakarava (Tuamotu)"
+  },
+  "lon": -145.6,
+  "lat": -16.3,
+  "radiusKm": 45,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "makemo",
+  "areaId": "eastern-polynesia",
+  "name": {
+   "en": "Makemo atoll (Tuamotu)",
+   "cs": "Atol Makemo (Tuamotu)"
+  },
+  "lon": -143.6,
+  "lat": -16.6,
+  "radiusKm": 35,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "hao",
+  "areaId": "eastern-polynesia",
+  "name": {
+   "en": "Hao atoll (Tuamotu)",
+   "cs": "Atol Hao (Tuamotu)"
+  },
+  "lon": -141.0,
+  "lat": -18.2,
+  "radiusKm": 35,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "rurutu",
+  "areaId": "eastern-polynesia",
+  "name": {
+   "en": "Rurutu (Austral Islands)",
+   "cs": "Rurutu (Australské ostrovy)"
+  },
+  "lon": -151.35,
+  "lat": -22.45,
+  "radiusKm": 30,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "raivavae",
+  "areaId": "eastern-polynesia",
+  "name": {
+   "en": "Raivavae (Austral Islands)",
+   "cs": "Raivavae (Australské ostrovy)"
+  },
+  "lon": -147.65,
+  "lat": -23.9,
+  "radiusKm": 30,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "mangareva",
+  "areaId": "eastern-polynesia",
+  "name": {
+   "en": "Mangareva (Gambier Islands)",
+   "cs": "Mangareva (Gambierovy ostrovy)"
+  },
+  "lon": -134.95,
+  "lat": -23.1,
+  "radiusKm": 30,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "yap",
+  "areaId": "micronesia",
+  "name": {
+   "en": "Yap",
+   "cs": "Yap"
+  },
+  "lon": 138.1,
+  "lat": 9.55,
+  "radiusKm": 35,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "chuuk",
+  "areaId": "micronesia",
+  "name": {
+   "en": "Chuuk (Truk) lagoon",
+   "cs": "Laguna Chuuk (Truk)"
+  },
+  "lon": 151.8,
+  "lat": 7.4,
+  "radiusKm": 45,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "kosrae",
+  "areaId": "micronesia",
+  "name": {
+   "en": "Kosrae",
+   "cs": "Kosrae"
+  },
+  "lon": 163.0,
+  "lat": 5.3,
+  "radiusKm": 25,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "saipan-tinian",
+  "areaId": "micronesia",
+  "name": {
+   "en": "Saipan and Tinian",
+   "cs": "Saipan a Tinian"
+  },
+  "lon": 145.7,
+  "lat": 15.1,
+  "radiusKm": 30,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "kwajalein",
+  "areaId": "micronesia",
+  "name": {
+   "en": "Kwajalein atoll (Marshall Islands)",
+   "cs": "Atol Kwajalein (Marshallovy ostrovy)"
+  },
+  "lon": 167.5,
+  "lat": 9.2,
+  "radiusKm": 40,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "tarawa",
+  "areaId": "micronesia",
+  "name": {
+   "en": "Tarawa atoll (Kiribati)",
+   "cs": "Atol Tarawa (Kiribati)"
+  },
+  "lon": 173.0,
+  "lat": 1.45,
+  "radiusKm": 35,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "lucayan-grand-bahama",
+  "areaId": "greater-antilles",
+  "name": {
+   "en": "Grand Bahama and Abaco",
+   "cs": "Grand Bahama a Abaco"
+  },
+  "lon": -77.8,
+  "lat": 26.6,
+  "radiusKm": 55,
+  "settledFrom": 700,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "lucayan-new-providence",
+  "areaId": "greater-antilles",
+  "name": {
+   "en": "New Providence and Eleuthera",
+   "cs": "New Providence a Eleuthera"
+  },
+  "lon": -76.6,
+  "lat": 25.05,
+  "radiusKm": 50,
+  "settledFrom": 700,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "lucayan-long-island",
+  "areaId": "greater-antilles",
+  "name": {
+   "en": "Long Island",
+   "cs": "Long Island"
+  },
+  "lon": -75.2,
+  "lat": 23.2,
+  "radiusKm": 30,
+  "settledFrom": 700,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "lucayan-crooked",
+  "areaId": "greater-antilles",
+  "name": {
+   "en": "Crooked and Acklins",
+   "cs": "Crooked a Acklins"
+  },
+  "lon": -74.0,
+  "lat": 22.4,
+  "radiusKm": 30,
+  "settledFrom": 700,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "turks-caicos",
+  "areaId": "greater-antilles",
+  "name": {
+   "en": "Turks and Caicos",
+   "cs": "Turks a Caicos"
+  },
+  "lon": -71.6,
+  "lat": 21.7,
+  "radiusKm": 40,
+  "settledFrom": 700,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "st-kitts",
+  "areaId": "lesser-antilles",
+  "name": {
+   "en": "St Kitts and Nevis",
+   "cs": "Svatý Kryštof a Nevis"
+  },
+  "lon": -62.75,
+  "lat": 17.35,
+  "radiusKm": 22,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "guadeloupe",
+  "areaId": "lesser-antilles",
+  "name": {
+   "en": "Guadeloupe",
+   "cs": "Guadeloupe"
+  },
+  "lon": -61.55,
+  "lat": 16.2,
+  "radiusKm": 40,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ },
+ {
+  "id": "tobago",
+  "areaId": "lesser-antilles",
+  "name": {
+   "en": "Tobago",
+   "cs": "Tobago"
+  },
+  "lon": -60.65,
+  "lat": 11.25,
+  "radiusKm": 22,
+  "note": {
+   "en": "Approximate position and extent (a disc covering the island, reef or lagoon and a small click tolerance); the coarse land outline omits it.",
+   "cs": "Přibližná poloha a rozsah (kruh pokrývající ostrov, útes či lagunu a malou toleranci kliknutí); hrubý obrys pevniny jej neobsahuje."
+  }
+ }
+]

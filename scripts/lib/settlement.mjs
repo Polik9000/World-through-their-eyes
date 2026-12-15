@@ -20,11 +20,19 @@ export const ECONOMY = {
 const readIf = (p, d) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : d)
 export function loadSettlementRaw(dataDir = path.join(ROOT, 'data')) {
   const d = path.join(dataDir, 'settlement')
-  return { areas: readIf(path.join(d, 'areas.json'), []), zones: readIf(path.join(d, 'zones.json'), []), networks: readIf(path.join(d, 'networks.json'), []), uninhabited: readIf(path.join(d, 'uninhabited.json'), []) }
+  return { areas: readIf(path.join(d, 'areas.json'), []), zones: readIf(path.join(d, 'zones.json'), []), networks: readIf(path.join(d, 'networks.json'), []), uninhabited: readIf(path.join(d, 'uninhabited.json'), []), islands: readIf(path.join(d, 'islands.json'), []) }
 }
 const bboxOf = (rings) => { let w = 181, s = 91, e = -181, n = -91; for (const r of rings) for (const [x, y] of r) { if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y } return [w, s, e, n] }
+/** Bounding box of an island disc (degrees; the longitude span widens towards the poles). */
+const discBox = (i) => { const dl = i.radiusKm / 111.2, dx = dl / Math.max(0.2, Math.cos((i.lat * Math.PI) / 180)); return [i.lon - dx, i.lat - dl, i.lon + dx, i.lat + dl] }
+/** A disc of radius radiusKm around an island as a closed ring (24 points). */
+export const discRing = (i, n = 24) => { const ring = []; for (let k = 0; k < n; k++) { const a = (2 * Math.PI * k) / n, dl = i.radiusKm / 111.2; ring.push([Math.round((i.lon + (dl * Math.sin(a)) / Math.max(0.2, Math.cos((i.lat * Math.PI) / 180))) * 1e4) / 1e4, Math.round((i.lat + dl * Math.cos(a)) * 1e4) / 1e4]) } ring.push(ring[0]); return ring }
 const ringArea = (r) => { let a = 0; for (let i = 0; i + 1 < r.length; i++) a += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return Math.abs(a) / 2 }
 const sizeOf = (polys) => polys.reduce((t, p) => t + ringArea(p), 0)
+
+/** Network members may be written as plain area ids; the runtime shape is always an object with a contact level (core: probable, extended: hypothetical, unless the data says otherwise). */
+const member = (m, dflt) => (typeof m === 'string' ? { area: m, contact: dflt } : { ...m, contact: m.contact ?? dflt })
+const normaliseNetwork = (n) => ({ ...n, core: n.core.map((m) => member(m, 'probable')), extended: n.extended.map((m) => member(m, 'hypothetical')) })
 
 /** Expand authored data into the runtime shape: generic regional zones from area phases, adjacency from overlapping areas, bounding boxes and sizes. */
 export function buildSettlement(raw) {
@@ -48,18 +56,23 @@ export function buildSettlement(raw) {
   }
   for (const z of raw.zones) zones.push({ ...z, generic: false })
   const full = zones.map((z) => { const polys = polysOf(z); return { ...z, bbox: bboxOf(polys), size: sizeOf(polys) } })
-  return { range: MODEL_RANGE, areas: areas.map(({ phases, ...a }) => ({ ...a, phases })), zones: full, networks: raw.networks, uninhabited: raw.uninhabited.map((u) => ({ ...u, bbox: bboxOf([u.polygon]) })) }
+  return { range: MODEL_RANGE, areas: areas.map(({ phases, ...a }) => ({ ...a, phases })), zones: full, networks: raw.networks.map(normaliseNetwork), islands: (raw.islands ?? []).map((i) => ({ ...i, bbox: discBox(i) })), uninhabited: raw.uninhabited.map((u) => ({ ...u, bbox: bboxOf([u.polygon]) })) }
 }
 
-/** Area polygons clipped to land: map shapes with ids `area-<id>`. Island areas keep their own outline when the coarse land data has no island there. */
+/** Area polygons clipped to land: map shapes with ids `area-<id>`. Island regions are drawn as their islands (land outline + island masks), never as the whole rectangle. */
 export function areaFeatures(settlement, landFeature) {
   const landCoords = landFeature?.geometry?.coordinates
+  const sz = (poly) => Math.abs(poly[0].reduce((t, c, i, r) => (i + 1 < r.length ? t + c[0] * r[i + 1][1] - r[i + 1][0] * c[1] : t), 0))
   return settlement.areas.map((a) => {
-    let coords
-    try { coords = landCoords ? polygonClipping.intersection([a.polygon], landCoords) : [[a.polygon]] } catch { coords = [[a.polygon]] }
+    const isles = (settlement.islands ?? []).filter((i) => i.areaId === a.id)
+    let coords = []
+    try { coords = landCoords ? polygonClipping.intersection([a.polygon], landCoords) : a.island ? [] : [[a.polygon]] } catch { coords = a.island ? [] : [[a.polygon]] }
+    // Island regions are mostly sea: the shape is the islands (coarse land inside the region, plus the island masks the land outline lacks), never the whole rectangle.
+    if (isles.length) { try { coords = polygonClipping.union(coords, ...isles.map((i) => [discRing(i)])) } catch { coords = [...coords, ...isles.map((i) => [discRing(i)])] } }
+    if (!coords.length) coords = a.island ? [] : [[a.polygon]]
     // the largest piece first: its centroid anchors the label
-    const sz = (poly) => Math.abs(poly[0].reduce((t, c, i, r) => (i + 1 < r.length ? t + c[0] * r[i + 1][1] - r[i + 1][0] * c[1] : t), 0))
-    const geometry = coords.length ? { type: 'MultiPolygon', coordinates: [...coords].sort((x, y) => sz(y) - sz(x)) } : { type: 'Polygon', coordinates: [a.polygon] }
+    const geometry = coords.length ? { type: 'MultiPolygon', coordinates: [...coords].sort((x, y) => sz(y) - sz(x)) } : null
+    if (!geometry) throw new Error(`area "${a.id}" has no land shape: add its islands to data/settlement/islands.json`)
     const props = inlineProps({ id: `area-${a.id}`, modernName: a.name.en, kind: 'region' }, geometry)
     return { type: 'Feature', id: `area-${a.id}`, properties: { ...props, kind: 'area', approximate: true }, geometry }
   })

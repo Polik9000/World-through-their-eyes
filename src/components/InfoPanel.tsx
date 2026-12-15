@@ -1,4 +1,4 @@
-import type { Atlas, Citation, Claim, Feature } from '../lib/types'
+import type { Atlas, Citation, Claim, Feature, Perspective } from '../lib/types'
 import { isApproximate } from '../lib/styles'
 import { CLASS_ORDER, claimState, claimStart, coverageStats, type Index, type Resolution } from '../lib/resolve'
 import { PALETTE, type Theme } from '../lib/palette'
@@ -68,13 +68,16 @@ function SourceRef({ atlas, c, t }: { atlas: Atlas; c: Citation; t: T }) {
 interface Props {
   t: T; theme: Theme; atlas: Atlas; index: Index; res: Resolution; year: number; perspectiveId: string
   featureId: string | null; txId: string | null
+  /** A synthetic (local) perspective is not in the atlas: the app passes it, the documented perspectives it draws on, and the features incl. knowledge areas. */
+  persp?: Perspective; members?: string[]; features?: Map<string, Feature>
   onFeature: (id: string | null) => void; onTx: (id: string | null) => void; onYear: (y: number) => void; onPerspective: (id: string, year: number) => void; onGallery: () => void
 }
 
 export default function InfoPanel(p: Props) {
   const { t, atlas, res } = p
-  const per = atlas.perspectives.find((x) => x.id === p.perspectiveId)!
-  const memberIds = per.type === 'aggregate' ? per.members! : [per.id]
+  const per = p.persp ?? atlas.perspectives.find((x) => x.id === p.perspectiveId)!
+  const memberIds = p.members ?? (per.type === 'aggregate' ? per.members! : [per.id])
+  const featureOf = (id: string) => p.features?.get(id) ?? atlas.features.find((x) => x.id === id)
 
   if (p.txId) {
     const tx = atlas.transmissions.find((x) => x.id === p.txId)!
@@ -96,7 +99,7 @@ export default function InfoPanel(p: Props) {
   }
 
   if (p.featureId) {
-    const feature = atlas.features.find((x) => x.id === p.featureId) as Feature
+    const feature = featureOf(p.featureId) as Feature
     const f = res.features.get(p.featureId)
     const mine = atlas.claims.filter((c) => c.featureId === feature.id && memberIds.includes(c.perspectiveId)).sort((a, b) => claimStart(a) - claimStart(b))
     const others = atlas.claims.filter((c) => c.featureId === feature.id && !memberIds.includes(c.perspectiveId))
@@ -114,7 +117,16 @@ export default function InfoPanel(p: Props) {
         <p className="meta">{t('modernName')} · {t(`kind_${feature.kind}` as Key)}</p>
         {names.length > 0 && <p><strong>{t('historicalNames')}:</strong> {names.join(' · ')}</p>}
         <p className="ctx">{per.shortName}, {formatYear(p.year)}</p>
-        {f ? (
+        {f && f.status === 'reconstructed' ? (
+          <section data-testid="recon-block" data-tier={f.tier}>
+            <p><span className="badge recon-badge">{f.tier === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical')}</span> <span className="badge">{t('reconNotRecord')}</span></p>
+            <h3>{t('reconWhyTitle')}</h3>
+            <p>{t(`reconRing_${f.primary.claim.recon?.ring ?? 'home'}` as Key)}</p>
+            <p className="note warn">{t('fgReconWarn').replace('{tier}', f.tier === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical'))}</p>
+            {f.primary.claim.interpretationNotes && <p className="note">{f.primary.claim.interpretationNotes}</p>}
+            <p className="note">{t('fgNotCitations')}</p>
+          </section>
+        ) : f ? (
           <section>
             <p>
               <Badge cls={f.cls} theme={p.theme} t={t} status={f.status} />{' '}
@@ -206,10 +218,11 @@ export default function InfoPanel(p: Props) {
 
   // ---- overview ----
   const stats = coverageStats(res)
-  const located = [...res.features.values()].filter((f) => atlas.features.find((x) => x.id === f.featureId)?.geometry.type !== 'unlocated')
+  const estimated = [...res.features.values()].filter((f) => f.status === 'reconstructed')
+  const located = [...res.features.values()].filter((f) => f.status !== 'reconstructed' && atlas.features.find((x) => x.id === f.featureId)?.geometry.type !== 'unlocated')
     .sort((a, b) => CLASS_ORDER.indexOf(a.cls) - CLASS_ORDER.indexOf(b.cls) || a.featureId.localeCompare(b.featureId))
   const unlocated = [...res.features.values()].filter((f) => atlas.features.find((x) => x.id === f.featureId)?.geometry.type === 'unlocated')
-  const nameOf = (id: string) => atlas.features.find((x) => x.id === id)!.modernName
+  const nameOf = (id: string) => featureOf(id)?.modernName ?? id
   const label = (f: (typeof located)[number]) => (f.primary.claim.historicalName ?? nameOf(f.featureId)).split(' / ')[0]
   return (
     <div className="info" data-testid="info-panel">
@@ -228,6 +241,8 @@ export default function InfoPanel(p: Props) {
           <ul className="places">{located.map((f) => (
             <li key={f.featureId}><button onClick={() => p.onFeature(f.featureId)} data-id={f.featureId}><i style={{ background: PALETTE[p.theme][f.cls], opacity: f.status === 'possible' ? 0.4 : 1 }} aria-hidden />{label(f)}<small>{nameOf(f.featureId)}</small></button></li>
           ))}</ul>
+          {estimated.length > 0 && (<section data-testid="estimates-list"><h3>{t('reconListTitle')} ({estimated.length})</h3><p className="note">{t('reconListNote')}</p>
+            <ul className="places">{estimated.sort((a, b) => (a.tier === b.tier ? a.featureId.localeCompare(b.featureId) : a.tier === 'probable' ? -1 : 1)).map((f) => <li key={f.featureId}><button onClick={() => p.onFeature(f.featureId)} data-id={f.featureId}><i style={{ background: PALETTE[p.theme].recon, opacity: f.tier === 'probable' ? 0.6 : 0.35 }} aria-hidden />{nameOf(f.featureId)}<small>{f.tier === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical')}</small></button></li>)}</ul></section>)}
           {unlocated.length > 0 && (<><h3>{t('unlocated')}</h3><p className="note">{t('unlocatedHint')}</p>
             <ul className="places">{unlocated.map((f) => <li key={f.featureId}><button onClick={() => p.onFeature(f.featureId)}><i style={{ background: PALETTE[p.theme][f.cls] }} aria-hidden />{label(f)}</button></li>)}</ul></>)}
         </>

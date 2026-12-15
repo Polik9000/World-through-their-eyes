@@ -20,6 +20,12 @@ export function styleResolution(res: Resolution, theme: Theme, features: Map<str
     const community = f.via === 'community'
     const cov = f.primary.claim.coverage
     const t = drawTarget(id, cov, cat)
+    if (f.status === 'reconstructed') {
+      // A modelled estimate, never a record: its own colour, dashed outline, lighter fill; the weaker the estimate, the lighter and the more patterned.
+      const probable = f.tier === 'probable'
+      out.set(t.id, { base: id, coverage: cov, unresolved: false, color: pal.recon, line: pal.recon, opacity: probable ? 0.34 : 0.2, pattern: probable ? '' : 'recon', dashed: true })
+      continue
+    }
     out.set(t.id, {
       base: id, coverage: cov, unresolved: t.unresolved,
       color, line: color,
@@ -43,6 +49,8 @@ export function styleCompare(a: Resolution, b: Resolution, theme: Theme, cat: Ge
     const color = pal[kind]
     styles.set(t.id, { base: t.baseId, coverage: cov, unresolved: t.unresolved, color, line: color, opacity: t.unresolved ? 0 : kind === 'both' ? 0.72 : 0.78, pattern: hatch ? 'hatch' : '', dashed: t.narrowed || t.unresolved || cov === 'partial' })
   }
+  // Anything that rests on a modelled estimate is drawn lighter, dashed and with its own pattern: never as plainly as a record.
+  const estimate = (id: string) => { const x = styles.get(id); if (x) styles.set(id, { ...x, opacity: Math.min(x.opacity, 0.4), pattern: 'recon', dashed: true }) }
   for (const [id, s] of state) {
     const fa: ResolvedFeature | undefined = a.features.get(id), fb: ResolvedFeature | undefined = b.features.get(id)
     const ca = fa?.primary.claim.coverage, cb = fb?.primary.claim.coverage
@@ -54,6 +62,7 @@ export function styleCompare(a: Resolution, b: Resolution, theme: Theme, cat: Ge
       else { put(ta, 'onlyA', false, ca); if (tb.id !== ta.id) put(tb, 'onlyB', false, cb) }
     } else if (s.state === 'onlyA' && ta) put(ta, 'onlyA', false, ca)
     else if (s.state === 'onlyB' && tb) put(tb, 'onlyB', false, cb)
+    if (s.recon) { if (ta) estimate(ta.id); if (tb) estimate(tb.id) }
   }
   return { styles, state }
 }

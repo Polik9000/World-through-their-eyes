@@ -12,7 +12,7 @@ export function Swatch({ cls, theme }: { cls: KnowledgeClass | 'possible' | 'fog
   return <span className="swatch" style={{ background: `${pat === 'none' ? '' : pat + ','}${color}`, opacity: op, borderStyle: cls === 'possible' ? 'dashed' : 'solid', borderColor: cls === 'fog' ? pal.border : color, ['--pat' as string]: pal.pattern }} aria-hidden />
 }
 
-export default function Legend({ t, theme, mode, open, onToggle, layout }: { t: T; theme: Theme; mode: Mode; open: boolean; onToggle: () => void; layout: 'side' | 'overlay' }) {
+export default function Legend({ t, theme, mode, open, onToggle, layout, estimates }: { t: T; theme: Theme; mode: Mode; open: boolean; onToggle: () => void; layout: 'side' | 'overlay'; estimates?: { probable: boolean; hypothetical: boolean } }) {
   const compareOverlay = mode === 'compare' && layout === 'overlay'
   return (
     <aside className="legend" aria-label={t('legend')}>
@@ -40,9 +40,12 @@ export default function Legend({ t, theme, mode, open, onToggle, layout }: { t: 
               {CLASS_KEYS.map((c) => <li key={c} title={t(`clsHint_${c}` as Key) !== `clsHint_${c}` ? t(`clsHint_${c}` as Key) : undefined}><Swatch cls={c} theme={theme} />{t(`cls_${c}` as Key)}</li>)}
               <li><Swatch cls="possible" theme={theme} />{t('cls_possible')}</li>
               <li title={t('clsHint_no_evidence')}><Swatch cls="fog" theme={theme} />{t('cls_no_evidence')}</li>
+              {estimates?.probable && <li data-testid="legend-probable"><Swatch cls="recon" theme={theme} />{t('legendRecon')}</li>}
+              {estimates?.hypothetical && <li data-testid="legend-hypothetical"><Swatch cls="recon" theme={theme} />{t('legendReconHyp')}</li>}
               {mode === 'recon' && <li><Swatch cls="recon" theme={theme} />Reconstruction (not an authentic map)</li>}
             </ul>
           )}
+          {(estimates?.probable || estimates?.hypothetical) && <p className="legend-note" data-testid="legend-recon-note">{t('legendReconNote')}</p>}
           {mode !== 'actual' && <p className="legend-note">{t('clsHint_no_evidence')}</p>}
           {mode !== 'actual' && <p className="legend-note">{t('gqHint_approximate_region')} · {t('gqHint_modern_reference')}</p>}
         </div>

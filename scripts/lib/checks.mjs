@@ -205,6 +205,7 @@ export function validateAtlas(data) {
   for (const t of data.scenarios?.templates || []) { for (const i of t.items || []) addC(i.citations); for (const n of t.inputs?.networks || []) addC(n.evidence); for (const h of t.inputs?.hypotheticalTravel || []) addC(h.evidence); for (const x of [...(t.institutions || []), ...(t.mobilityEvidence || []), ...(t.educationEvidence || [])]) addC(x.citations) }
   for (const j of data.journeys || []) for (const sg of j.segments || []) addC(sg.citations)
   if ((data.features || []).some((f) => f.pleiadesId)) cited.add('pleiades')
+  for (const id of data.settlementRefs || []) cited.add(id)
   for (const s of data.sources || []) if (!cited.has(s.id)) warn(`source "${s.id}" is never cited`)
 
   // 7. Historical geometry
@@ -420,5 +421,53 @@ export function validateAtlas(data) {
       if (!(ch.stages || []).some((st) => ['documented', 'documented_attribution'].includes(st.certainty))) err(`${w}: a chain needs at least one documented or documented-attribution stage`)
     }
   }
+  return { errors, warnings }
+}
+
+/**
+ * Settlement layer checks (data/settlement/*): the local-perspective model must never rest on modern borders or on a traveller, every zone says why it is
+ * there (references to real sources in sources.json), years follow the no-year-0 convention, and the model never claims years beyond its own range.
+ */
+export function validateSettlement(S, data) {
+  const errors = [], warnings = []
+  const err = (m) => errors.push(m), warn = (m) => warnings.push(m)
+  const P = new Map((data.perspectives || []).map((p) => [p.id, p])), SRC = new Set((data.sources || []).map((x) => x.id))
+  const A = new Map(S.areas.map((a) => [a.id, a])), Z = new Map(), ECON = ['foragers', 'farmers', 'pastoralists', 'chiefdoms', 'states', 'maritime', 'mixed']
+  const year = (y, w) => { if (!Number.isInteger(y) || y === 0) err(`${w}: year ${y} is invalid (integer, no year 0)`); else if (y < S.range.from || y > S.range.to) err(`${w}: year ${y} is outside the model range ${S.range.from}..${S.range.to}`) }
+  const ring = (r, w) => { if (!Array.isArray(r) || r.length < 4) return err(`${w}: ring needs at least 4 points`); const f = r[0], l = r[r.length - 1]; if (f[0] !== l[0] || f[1] !== l[1]) err(`${w}: ring is not closed`); for (const [x, y] of r) if (!(x >= -180 && x <= 180 && y >= -90 && y <= 90)) err(`${w}: coordinate out of range`) }
+  const bi = (t, w) => { if (!t || !t.en || !t.cs) err(`${w}: needs both English and Czech text`) }
+  const refs = new Set()
+  for (const a of S.areas) {
+    const w = `area "${a.id}"`; bi(a.name, w); ring(a.polygon, w)
+    if (!a.phases?.length) err(`${w}: needs at least one phase`)
+    const ph = [...(a.phases || [])].sort((x, y) => x.from - y.from)
+    ph.forEach((p, i) => { year(p.from, w); year(p.to, w); if (p.from > p.to) err(`${w}: phase from > to`); if (!ECON.includes(p.economy)) err(`${w}: unknown economy "${p.economy}"`); if (i && ph[i - 1].to > p.from) err(`${w}: phases overlap`) })
+  }
+  for (const z of S.zones) {
+    const w = `zone "${z.id}"`
+    if (Z.has(z.id)) err(`${w}: duplicate id`); Z.set(z.id, z)
+    bi(z.name, w); year(z.from, w); year(z.to, w)
+    if (z.from > z.to) err(`${w}: from > to`)
+    if (!['core', 'probable', 'uncertain'].includes(z.certainty)) err(`${w}: unknown certainty`)
+    if (!ECON.includes(z.economy)) err(`${w}: unknown economy`)
+    if (!z.areaIds?.length) err(`${w}: needs areaIds (the geographic areas it belongs to)`)
+    for (const id of z.areaIds || []) if (!A.has(id)) err(`${w}: unknown area "${id}"`)
+    for (const r of z.polygons || []) ring(r, w)
+    if (!z.generic && !(z.refs || []).length) err(`${w}: a named culture zone must cite at least one reference`)
+    for (const r of z.refs || []) { if (!SRC.has(r)) err(`${w}: unknown source "${r}"`); refs.add(r) }
+    for (const id of [z.documentedPerspectiveId, ...Object.values(z.roleDocumented || {})].filter(Boolean)) {
+      const p = P.get(id); if (!p) err(`${w}: unknown perspective "${id}"`)
+      else if (p.type === 'individual') err(`${w}: perspective "${id}" is an individual (travellers and authors never stand in for the local population)`)
+    }
+  }
+  for (const z of S.zones) if (z.successorOf && !Z.has(z.successorOf)) err(`zone "${z.id}": unknown successorOf "${z.successorOf}"`)
+  for (const n of S.networks) {
+    const w = `network "${n.id}"`; bi(n.name, w); year(n.from, w); year(n.to, w)
+    for (const id of [...n.core, ...n.extended]) if (!A.has(id)) err(`${w}: unknown area "${id}"`)
+    if (!(n.refs || []).length) err(`${w}: needs references`)
+    for (const r of n.refs || []) { if (!SRC.has(r)) err(`${w}: unknown source "${r}"`); refs.add(r) }
+  }
+  for (const u of S.uninhabited) { const w = `uninhabited "${u.id}"`; bi(u.name, w); bi(u.reason, w); ring(u.polygon, w); year(u.from, w); year(u.to, w) }
+  data.settlementRefs = [...refs]
   return { errors, warnings }
 }

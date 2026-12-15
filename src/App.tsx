@@ -4,7 +4,7 @@ import { CLASS_KEYS, PALETTE } from './lib/palette'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import MapView, { type JourneyMapView, type MapViewState, type TxView } from './components/MapView'
 import JourneyPanel from './components/JourneyPanel'
-import Timeline, { YearField } from './components/Timeline'
+import Timeline, { YearField, type StripBar } from './components/Timeline'
 import PerspectivePanel from './components/PerspectivePanel'
 import InfoPanel from './components/InfoPanel'
 import Legend from './components/Legend'
@@ -19,7 +19,10 @@ const WorldMapViewer = lazy(() => import('./components/WorldMapViewer'))
 import About from './components/About'
 import FigurePanel from './components/FigurePanel'
 import { loadCsDict, setDataLocale, translate, type Dict } from './lib/l10n'
-import { figureAt, followPerspective, ROLES, type FigurePos, type RoleId } from './lib/figure'
+import { figureAt, figureChangeYears, ROLES, type FigurePos, type RoleId } from './lib/figure'
+import { buildObserver, isLocalId, localIdOf, areaFeatureId, observerChangeYears, observerFromId, perspectiveFor, zoneIdOf, type LocalCtx, type Observer } from './lib/local'
+import { activeAt, areaOf, cultureStrip, locate, nearestHabitable, txt, zoneOf } from './lib/settlement'
+import type { Feature, Perspective } from './lib/types'
 import CoveragePanel from './components/CoveragePanel'
 import CompareSummary from './components/CompareSummary'
 import CompareKey from './components/CompareKey'
@@ -132,31 +135,63 @@ export default function App() {
   }, [s.mode, journeys, data, s.journeyId, s.journeyT, s.perspectiveId, s.journeySeg, s.year])
   const opts = useMemo(() => ({ includeCommunity: s.includeCommunity, includePossible: s.includePossible }), [s.includeCommunity, s.includePossible])
   const yearB = s.linkDates ? s.year : s.yearB
-  const resA = useMemo(() => (index ? resolveKnowledge(index, s.perspectiveId, s.year, opts) : null), [index, s.perspectiveId, s.year, opts])
-  const resB = useMemo(() => (index && s.mode === 'compare' ? resolveKnowledge(index, s.compareB, yearB, opts) : null), [index, s.mode, s.compareB, yearB, opts])
-  const figureRes = useMemo(() => (index && data && s.figure ? figureAt(index, data.geometry, s.figure, s.year, s.role) : null), [index, data, s.figure, s.year, s.role])
-  // The figure drives the perspective: moving it or the timeline switches to the best documented perspective, and nothing is invented when there is none.
-  const follow = figureRes ? followPerspective(figureRes) : null
-  // Local only (src/lib/anchors.ts): where no perspective is documented the map keeps its last view, and says so instead of passing it off as the observer's.
-  // A manual choice only holds while it is the perspective on the map: any other way of changing the perspective (journey, quick start, a link) ends it.
-  const lock = s.figure && s.figureLock && s.figureLock === s.perspectiveId ? s.figureLock : null
-  useEffect(() => { if (s.figureLock && (!s.figure || s.figureLock !== s.perspectiveId)) setS((o) => (o.figureLock && (!o.figure || o.figureLock !== o.perspectiveId) ? { ...o, figureLock: null } : o)) }, [s.figureLock, s.figure, s.perspectiveId])
-  // Only the modes that draw the chosen perspective's own knowledge are the figure's view; in compare, journey and actual the map is something else.
-  const observerView = s.mode === 'known' || s.mode === 'recon' || s.mode === 'transmission'
-  const figureStale = !!figureRes && observerView && figureRes.status === 'none' && !lock
-  const lockedLocal = !!lock && !!figureRes?.matches.some((m) => m.perspectiveId === lock && m.locality !== 'report' && m.type !== 'individual' && m.type !== 'aggregate')
+  // ---- who is looking: the perspective is DERIVED, never stored and patched by an effect ----------------------------------------------------------------
+  // With a figure on the map (and no hand-made choice of a documented perspective) the perspective is the local person at that place, year and role.
+  // Where no one lived (open sea, ice, not yet settled, beyond the model's range) there is NO perspective: the map says so and shows nothing of the previous one.
+  const localCtx = useMemo<LocalCtx | null>(() => (index && data ? { index, S: data.settlement, geometry: data.geometry } : null), [index, data])
+  const lock = s.figure ? s.figureLock : null
+  const lockDoc = lock && !isLocalId(lock) ? lock : null
+  const figureRes = useMemo(() => (localCtx && data && s.figure ? figureAt(localCtx, data.land, s.figure, s.year, s.role, s.evidence, lang, lock && isLocalId(lock) ? zoneIdOf(lock) : null) : null), [localCtx, data, s.figure, s.year, s.role, s.evidence, lang, lock])
+  const lockLocalOk = !!lock && isLocalId(lock) && !!figureRes?.candidates.some((z) => z.id === zoneIdOf(lock))
+  // A hand-made choice only holds while it is the perspective on the map (documented) or still applies here and now (local).
+  useEffect(() => { if (s.figureLock && (!s.figure || (lockDoc && lockDoc !== s.perspectiveId) || (isLocalId(s.figureLock) && figureRes && !lockLocalOk))) setS((o) => (o.figureLock ? { ...o, figureLock: null } : o)) }, [s.figureLock, s.figure, s.perspectiveId, figureRes, lockDoc, lockLocalOk])
+  // Journey mode shows a traveller's own route; a documented perspective chosen by hand is not the figure's view either.
+  const figureDrives = !!s.figure && s.mode !== 'journey' && !lockDoc
+  const NONE_ID = 'local:none'
+  const nonePerspective = useMemo<Perspective>(() => ({ id: NONE_ID, type: 'community', name: t('fgNoPerspName'), shortName: t('fgNoPerspShort'), existsFrom: MIN_YEAR, existsTo: MAX_YEAR, existenceNote: '', description: '' }), [t])
+  const pidA = figureDrives ? (figureRes?.observer?.id ?? NONE_ID) : lockDoc ?? s.perspectiveId
+  // One side of the map (A, or B in compare): a documented perspective, a local person of a society, or nobody.
+  const resolveSide = useCallback((id: string, year: number, given: Observer | null): { res: Resolution; persp?: Perspective; obs: Observer | null } => {
+    if (!index || !data || !localCtx) return { res: { perspectiveId: id, year, exists: false, features: new Map() }, obs: null }
+    if (given) return { res: given.resolution, persp: given.perspective, obs: given }
+    if (id === NONE_ID) return { res: { perspectiveId: id, year, exists: true, features: new Map() }, persp: nonePerspective, obs: null }
+    if (isLocalId(id)) {
+      const zone = zoneOf(data.settlement, zoneIdOf(id))
+      if (!zone) return { res: { perspectiveId: id, year, exists: false, reason: 'Unknown perspective', features: new Map() }, obs: null }
+      const persp = perspectiveFor(zone, data.settlement, lang)
+      if (!activeAt(zone, year)) return { res: { perspectiveId: id, year, exists: false, reason: `${persp.name} is only modelled for ${formatYear(zone.from)} – ${formatYear(zone.to)}`, features: new Map() }, persp, obs: null }
+      const obs = buildObserver(localCtx, zone, year, s.role, s.evidence, lang)
+      return { res: obs.resolution, persp: obs.perspective, obs }
+    }
+    return { res: resolveKnowledge(index, id, year, opts), persp: data.atlas.perspectives.find((p) => p.id === id), obs: null }
+  }, [index, data, localCtx, nonePerspective, opts, lang, s.role, s.evidence])
+  const sideA = useMemo(() => resolveSide(pidA, s.year, figureDrives ? figureRes?.observer ?? null : null), [resolveSide, pidA, s.year, figureDrives, figureRes])
+  const sideB = useMemo(() => (s.mode === 'compare' ? resolveSide(s.compareB, yearB, null) : null), [resolveSide, s.mode, s.compareB, yearB])
+  const resA = index ? sideA.res : null, resB = sideB?.res ?? null
+  // Only the modes that draw the chosen perspective's own knowledge are the figure's view; in journey and actual the map is something else.
+  const observerView = s.mode === 'known' || s.mode === 'recon' || s.mode === 'transmission' || s.mode === 'compare'
+  const noPerspective = figureDrives && !figureRes?.observer
+  // Placing or moving the figure hands control back to the observer: any manual choice is cleared, and a running comparison keeps A as the figure.
+  const placeFigure = useCallback((p: FigurePos) => { setPlacing(false); setS((o) => ({ ...o, figure: p, figureLock: null })) }, [])
+  // A place where nobody lived (open sea, ice sheet) cannot hold the figure: once it is dropped there it hops to the nearest meaningful place and says so.
+  const yearRef0 = useRef(s.year); yearRef0.current = s.year
   useEffect(() => {
-    if (!follow || s.mode === 'journey' || s.mode === 'compare') return
-    setS((o) => (o.figure && !o.figureLock && o.perspectiveId !== follow && o.mode !== 'journey' && o.mode !== 'compare' ? { ...o, perspectiveId: follow, featureId: null } : o))
-  }, [follow, s.figureLock, s.figure, s.mode, s.perspectiveId])
-  // Placing or moving the figure hands control back to the observer: any manual choice is cleared, and a running comparison ends with a clear message.
-  const placeFigure = useCallback((p: FigurePos) => {
-    setPlacing(false)
-    if (s.mode === 'compare') setToast(t('fgLeftCompare'))
-    setS((o) => ({ ...o, figure: p, figureLock: null, ...(o.mode === 'compare' ? { mode: 'known' as Mode } : {}) }))
-  }, [t, s.mode])
-  const names = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f.modernName])), [data])
-  const featureMap = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f])), [data])
+    if (!data || !s.figure) return
+    const id = setTimeout(() => {
+      const r = locate(data.settlement, data.land, s.figure!, yearRef0.current)
+      if (r.status === 'ok' || r.status === 'out_of_range') return
+      const n = nearestHabitable(data.settlement, data.land, s.figure!, yearRef0.current)
+      if (n) { setToast(t('fgSnapped').replace('{why}', txt(r.reason, lang)).replace('{km}', String(n.km))); setS((o) => ({ ...o, figure: { lon: n.lon, lat: n.lat }, figureLock: null })) }
+    }, 650)
+    return () => clearTimeout(id)
+  }, [data, s.figure?.lon, s.figure?.lat]) // eslint-disable-line react-hooks/exhaustive-deps
+  // Knowledge areas of the reconstruction layer are map features too: they get a name (in the interface language) and an approximate-region record.
+  const names = useMemo(() => new Map<string, string>([...(data?.atlas.features ?? []).map((f) => [f.id, f.modernName] as [string, string]), ...(data?.settlement.areas ?? []).map((a) => [areaFeatureId(a.id), txt(a.name, lang)] as [string, string])]), [data, lang])
+  const featureMap = useMemo(() => {
+    const m = new Map<string, Feature>((data?.atlas.features ?? []).map((f) => [f.id, f]))
+    for (const a of data?.settlement.areas ?? []) m.set(areaFeatureId(a.id), { id: areaFeatureId(a.id), modernName: txt(a.name, lang), geometryRef: areaFeatureId(a.id), geometryQuality: 'approximate_region', geometryNotes: '' } as unknown as Feature)
+    return m
+  }, [data, lang])
   const cat = useMemo(() => catalogOf(data?.geometry ?? { features: [] }), [data])
   const cmp = useMemo(() => (resA && resB ? compareResolutions(resA, resB) : null), [resA, resB])
   // Styles are memoised: during journey playback the page re-renders every frame, and feature-state must not be rewritten each time.
@@ -172,26 +207,43 @@ export default function App() {
     }
     return { stylesA, stylesB, labelsA, labelsB }
   }, [resA, resB, data, s.mode, s.layout, s.journeyView, theme, featureMap, names, cat])
-  const perspective = data?.atlas.perspectives.find((p) => p.id === s.perspectiveId)
+  const perspective = sideA.persp
+  // Years at which the picture changes for this perspective (documented claims, or for a figure: the societies, exchange networks and records at that place).
+  const yearsOf = useCallback((id: string): number[] => {
+    if (!index || !localCtx || !data) return []
+    if (figureDrives && s.figure) return figureChangeYears(localCtx, data.land, s.figure, s.role)
+    if (isLocalId(id)) { const z = id === NONE_ID ? undefined : zoneOf(data.settlement, zoneIdOf(id)); return z ? observerChangeYears(localCtx, z) : [] }
+    return changeYears(index, id)
+  }, [index, localCtx, data, figureDrives, s.figure, s.role])
   // First year with documented claims inside the modelled period: before it the map is empty because nothing is recorded, not because nothing was known.
-  const firstEvidence = useMemo(() => { if (!index || !perspective) return null; const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return cy[0] ?? null }, [index, perspective])
-  const playFrom = perspective ? Math.max(MIN_YEAR, perspective.existsFrom, firstEvidence ?? perspective.existsFrom) : MIN_YEAR
+  const firstEvidence = useMemo(() => { if (!index || !perspective || figureDrives) return null; const cy = yearsOf(perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return cy[0] ?? null }, [index, perspective, yearsOf, figureDrives])
+  // A figure stays where it is while time runs over the whole range of the model: the society changes, not the place.
+  const playFrom = figureDrives && data ? data.settlement.range.from : perspective ? Math.max(MIN_YEAR, perspective.existsFrom, firstEvidence ?? perspective.existsFrom) : MIN_YEAR
   // Perspectives that do have evidence in the chosen year: offered when the current one shows an empty map.
-  const emptyMap = !!resA && (!resA.exists || resA.features.size === 0)
+  const emptyMap = !!resA && (!resA.exists || resA.features.size === 0) && !figureDrives
   const alternatives = useMemo(() => {
     if (!index || !data || !emptyMap || s.mode === 'actual') return []
-    return data.atlas.perspectives.filter((p) => p.type !== 'aggregate' && p.id !== s.perspectiveId && p.existsFrom <= s.year && s.year <= p.existsTo)
+    return data.atlas.perspectives.filter((p) => p.type !== 'aggregate' && p.id !== pidA && p.existsFrom <= s.year && s.year <= p.existsTo)
       .map((p) => ({ p, n: resolveKnowledge(index, p.id, s.year, opts).features.size })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 4).map((x) => x.p)
-  }, [index, data, emptyMap, s.year, s.perspectiveId, s.mode, opts])
+  }, [index, data, emptyMap, s.year, pidA, s.mode, opts])
+  // Whose people lived at the figure's place over the centuries (colour strip under the timeline).
+  const strip = useMemo<StripBar[]>(() => {
+    if (!data || !s.figure || !figureDrives) return []
+    return cultureStrip(data.settlement, data.land, s.figure).map((g) => {
+      const z = g.zoneId ? zoneOf(data.settlement, g.zoneId) : undefined
+      const area = z?.generic ? areaOf(data.settlement, z.areaIds[0]) : undefined
+      return { from: g.from, to: g.to, id: g.zoneId, certainty: g.certainty, generic: g.generic, name: z ? (area ? txt(area.name, lang) : txt(z.name, lang)) : t('fgNoPerspShort'), current: s.year >= g.from && s.year <= g.to }
+    })
+  }, [data, s.figure, figureDrives, s.year, lang, t])
   const tlRef = useRef<HTMLDivElement>(null)
   useEffect(() => { const el = tlRef.current; if (!el) return; const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--tl-h', el.offsetHeight + 'px')); ro.observe(el); return () => ro.disconnect() })
   // Entering compare: collapse the legend, and never default pane B to a perspective that does not exist at that date.
   useEffect(() => { if (s.mode === 'compare') setLegendOpen(false); else if(s.mode==='transmission') setLegendOpen(true) }, [s.mode])
   useEffect(() => {
     if (!data || s.mode !== 'compare') return
-    const ok = (id: string) => { const q = data.atlas.perspectives.find((x) => x.id === id); return !!q && q.existsFrom <= yearB && yearB <= q.existsTo }
-    if (ok(s.compareB) && s.compareB !== s.perspectiveId) return
-    const alt = data.atlas.perspectives.find((x) => x.type !== 'aggregate' && x.id !== s.perspectiveId && ok(x.id))
+    const ok = (id: string) => { if (isLocalId(id)) { const z = zoneOf(data.settlement, zoneIdOf(id)); return !!z && activeAt(z, yearB) } const q = data.atlas.perspectives.find((x) => x.id === id); return !!q && q.existsFrom <= yearB && yearB <= q.existsTo }
+    if (ok(s.compareB) && s.compareB !== pidA) return
+    const alt = data.atlas.perspectives.find((x) => x.type !== 'aggregate' && x.id !== pidA && ok(x.id))
     if (alt) patch({ compareB: alt.id })
     // deliberately only on entering compare: later explicit choices of B are respected (pane shows "not modelled")
   }, [data, s.mode]) // eslint-disable-line
@@ -218,35 +270,43 @@ export default function App() {
 
   // A year typed into the field that lies outside the current perspective switches to one that exists then (the one with most evidence), and says so.
   const typedYear = useCallback((y: number) => {
-    const p = data?.atlas.perspectives.find((x) => x.id === s.perspectiveId)
-    if (!data || !index || !p || (y >= p.existsFrom && y <= p.existsTo)) { setYear(y); return }
+    const p = data?.atlas.perspectives.find((x) => x.id === pidA)
+    // A figure's perspective follows the year by itself: any year of the model is fine, nothing to switch.
+    if (!data || !index || !p || figureDrives || (y >= p.existsFrom && y <= p.existsTo)) { setYear(y); return }
     const best = data.atlas.perspectives.filter((x) => x.type !== 'aggregate' && x.existsFrom <= y && y <= x.existsTo)
       .map((x) => ({ x, n: resolveKnowledge(index, x.id, y, opts).features.size })).sort((a, b) => b.n - a.n)[0]
     if (!best) { setYear(y); return }
     setToast(t('yearSwitched').replace('{year}', displayYear(y)).replace('{from}', p.shortName).replace('{to}', best.x.shortName))
     goTo(best.x.id, y, true)
-  }, [data, index, s.perspectiveId, opts, setYear, goTo, t, lang]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [data, index, pidA, figureDrives, opts, setYear, goTo, t, lang]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- events ----
   const relevantEvents = useMemo(() => {
     if (!data || !perspective) return { rel: new Set<string>(), list: [] as typeof data extends null ? never : Loaded['atlas']['events'] }
-    const ids = perspective.type === 'aggregate' ? new Set(perspective.members) : new Set([perspective.id])
+    const ids = perspective.type === 'aggregate' ? new Set(perspective.members) : new Set([perspective.id, ...(sideA.obs?.documentedFrom ?? [])])
     const rel = new Set(data.atlas.events.filter((e) => !e.perspectiveIds || e.perspectiveIds.some((x) => ids.has(x))).map((e) => e.id))
     return { rel, list: [...data.atlas.events].sort((a, b) => a.year - b.year) }
-  }, [data, perspective])
+  }, [data, perspective, sideA])
   const stepEvent = useCallback((dir: 1 | -1) => {
     if (s.mode === 'journey' && journey) { setJT(stepFrom(journey, s.journeyT ?? journey.startYear, dir)); return }
+    // With a figure, "next" is the next change at that place: a society begins or ends, an exchange network or a record appears.
+    if (figureDrives && localCtx && data && s.figure) {
+      const ys = figureChangeYears(localCtx, data.land, s.figure, s.role), toA = toAstronomical
+      const nx = dir === 1 ? ys.find((y) => toA(y) > toA(s.year)) : [...ys].reverse().find((y) => toA(y) < toA(s.year))
+      if (nx != null) setYear(nx)
+      return
+    }
     const pool = relevantEvents.list.filter((e) => relevantEvents.rel.has(e.id))
     const cand = dir === 1 ? pool.filter((e) => e.year > s.year) : pool.filter((e) => e.year < s.year).reverse()
     if (cand[0]) setYear(cand[0].year)
-  }, [relevantEvents, s.year, setYear, s.mode, journey, s.journeyT, setJT])
+  }, [relevantEvents, s.year, setYear, s.mode, journey, s.journeyT, setJT, figureDrives, localCtx, data, s.figure, s.role])
 
   // ---- playback ----
   const yearRef = useRef(s.year); yearRef.current = s.year
   // Playback runs over the range of the perspective it was started on. A placed figure may switch the perspective mid-play;
   // that must neither restart nor pull the year back, so the range is read once per start. Playback begins at the first
   // year that has documented evidence (earlier years are an empty map).
-  const rangeRef = useRef({ lo: MIN_YEAR, hi: MAX_YEAR }); rangeRef.current = { lo: playFrom, hi: perspective ? Math.min(MAX_YEAR, perspective.existsTo) : MAX_YEAR }
+  const rangeRef = useRef({ lo: MIN_YEAR, hi: MAX_YEAR }); rangeRef.current = { lo: playFrom, hi: figureDrives && data ? data.settlement.range.to : perspective ? Math.min(MAX_YEAR, perspective.existsTo) : MAX_YEAR }
   useEffect(() => {
     if (!playing || s.mode === 'journey') return
     const { lo, hi } = rangeRef.current
@@ -299,7 +359,7 @@ export default function App() {
 
   const atlas = data.atlas
   const compare = s.mode === 'compare'
-  const figNotice = !s.figure || !figureRes ? null : !observerView ? t('fgNoticeMode') : lock ? (lockedLocal ? null : t('fgNoticeLocked').replace('{name}', perspective.shortName).replace('{year}', displayYear(s.year))) : figureRes.status === 'none' ? t('fgNoticeNone').replace('{year}', displayYear(s.year)) : null
+  const figNotice = !s.figure || !figureRes ? null : !observerView ? t('fgNoticeMode') : lockDoc ? t('fgNoticeLocked').replace('{name}', perspective.shortName).replace('{year}', displayYear(s.year)) : null
   const overlay = compare && s.layout === 'overlay' && resB
   const { stylesA, stylesB, labelsA, labelsB } = vis!
   const memberIds = perspective.type === 'aggregate' ? perspective.members! : [perspective.id]
@@ -322,11 +382,11 @@ export default function App() {
   const jumpYear = (() => { const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return s.year < perspective.existsFrom ? cy[0] ?? perspective.existsFrom : cy[cy.length - 1] ?? perspective.existsTo })()
   const share = async () => { try { await navigator.clipboard.writeText(location.href); setToast(t('copied')) } catch { setToast(location.href) } }
   const reasonText = (r: Resolution, p: typeof perspective) => (r.reason?.includes('only modelled for') ? t('notModelledFor').replace('{name}', p.shortName).replace('{from}', displayYear(p.existsFrom)).replace('{to}', displayYear(p.existsTo)) : r.reason ?? '')
-  const perspB = atlas.perspectives.find((p) => p.id === s.compareB) ?? perspective
+  const perspB = sideB?.persp ?? perspective
 
   const dismissIntro = () => {setIntro(false);localStorage.setItem('wtte-intro','1')}
   const open = (next: typeof panel) => {dismissIntro();setPlaying(false);setPanel(next)}
-  const quickStart = (p: Partial<AppState>) => {dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet('info');setCam(home);setPlaying(false);patch({featureId:null,figureLock:null,...p})}
+  const quickStart = (p: Partial<AppState>) => {dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet('info');setCam(home);setPlaying(false);patch({featureId:null,figure:null,figureLock:null,...p})}
   const askRomeChina = () => quickStart({perspectiveId:'han-china',year:100,mode:'compare',compareB:'rome',yearB:100,linkDates:true,layout:'overlay'})
   const askPolo = () => quickStart({perspectiveId:'marco-polo',year:1280,mode:'journey',journeyId:'marco-polo-1271-1295',journeyT:1280})
   const goMode = (mode: Mode) => {setPanel(null);dismissIntro();setDetailHidden(false);changeMode(mode)}
@@ -342,7 +402,7 @@ export default function App() {
   const primary = current?.primary.claim
   const showInfo = (s.mode === 'journey' && !detailHidden) || !!txSel || (!detailHidden && (!!selected || sheet === 'info'))
   const panelTitle = {persp:t('perspectives'),discover:t('p6Discover'),layers:t('p6MapLayers'),settings:t('p6AtlasTools'),time:t('p6TimeEvidence'),roles:t('p6ThroughYourEyes'),help:t('p6ReadingTheAtlas')}
-  const askThule = () => {dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet('info');setCam(home);setPlaying(false);patch({perspectiveId:'greek',year:-300,mode:'known',featureId:'thule',...(s.linkDates?{yearB:-300}:{})})}
+  const askThule = () => {dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet('info');setCam(home);setPlaying(false);patch({figure:null,figureLock:null,perspectiveId:'greek',year:-300,mode:'known',featureId:'thule',...(s.linkDates?{yearB:-300}:{})})}
   const closeInfo = () => {setDetailHidden(true);setSheet('none');setTxSel(null)}
   const info = () => {setDetailHidden(false);setEvidenceLevel(2);setSheet('info');setSnap('half')}
   const cycleSnap = (dir: 1 | -1 | 0) => { const order = ['peek', 'half', 'full'] as const, i = order.indexOf(snap)
@@ -375,7 +435,7 @@ export default function App() {
       </header>
       {bannerOpen && <div className="banner" role="note"><span className="banner-long">{t('draftBanner')}</span><span className="banner-short" title={t('draftBanner')}>{t('bannerShort')}</span><button className="banner-x" aria-label={t('bannerClose')} onClick={() => { localStorage.setItem('wtte-banner', 'closed'); setBannerOpen(false) }}>×</button></div>}
       <main className="main">
-        <section className={`stage${figureStale ? ' fig-stale' : ''}`} id="main-map" tabIndex={-1}>
+        <section className="stage" data-reliability={sideA.obs?.reliability ?? ''} id="main-map" tabIndex={-1}>
           <div className="chart-head">
             <div className="figure-bar" data-has={!!s.figure} role="group" aria-label={t('fgFigure')}>
               <label><small>{t('fgRole')}</small><select data-testid="role-select" value={s.role} title={t('fgRoleHint')} onChange={(e) => patch({ role: e.target.value as RoleId })}>{ROLES.map((r) => <option key={r} value={r}>{t(`fgRole_${r}` as Key)}</option>)}</select></label>
@@ -387,11 +447,12 @@ export default function App() {
             <button className="icon-btn tool-btn" aria-pressed={compare} onClick={()=>goMode(compare?'known':'compare')} aria-label={compare?t('p6EndComparison'):t('compare')} title={compare?t('p6EndComparison'):t('compare')}>⇄<span className="tool-label">{compare?t('p6EndComparison'):t('compare')}</span></button>
             <button className="icon-btn tool-btn" data-testid="open-index" onClick={info} aria-label={s.featureId?t('p6Record'):t('overview')} title={s.featureId?t('p6Record'):t('overview')}>≣<span className="tool-label">{s.featureId?t('p6Record'):t('overview')}</span></button></div>
           </div>
-          {figNotice && <div className="fig-notice" role="status" data-testid="figure-notice" data-kind={!observerView ? 'mode' : lock ? 'locked' : 'none'}>{figNotice}</div>}
+          {figNotice && <div className="fig-notice" role="status" data-testid="figure-notice" data-kind={!observerView ? 'mode' : 'locked'}>{figNotice}</div>}
           {compare && (
             <div className="compare-bar" role="group" aria-label={t('compare')}>
               <label>{t('perspectiveB')}
-                <select value={s.compareB} onChange={(e) => patch({ compareB: e.target.value })} data-testid="compare-b">{atlas.perspectives.filter((p) => p.type !== 'aggregate').map((p) => <option key={p.id} value={p.id}>{p.shortName}</option>)}</select>
+                <select value={s.compareB} onChange={(e) => patch({ compareB: e.target.value })} data-testid="compare-b"><optgroup label={t('cmpDocumented')}>{atlas.perspectives.filter((p) => p.type !== 'aggregate').map((p) => <option key={p.id} value={p.id}>{p.shortName}</option>)}</optgroup>
+                  <optgroup label={t('cmpLocal')}>{data.settlement.zones.filter((z) => !z.generic && activeAt(z, yearB)).sort((a, b) => txt(a.name, lang).localeCompare(txt(b.name, lang), lang)).map((z) => <option key={z.id} value={localIdOf(z.id)}>{txt(z.name, lang)}</option>)}</optgroup></select>
               </label>
               <label className="chk"><input type="checkbox" checked={s.linkDates} onChange={(e) => patch({ linkDates: e.target.checked, yearB: s.year })} /> {t('linkDates')}</label>
               {!s.linkDates && <span><span className="lbl">B:</span> <YearField t={t} year={s.yearB} onYear={(y) => patch({ yearB: y })} id="year-b" /></span>}
@@ -411,7 +472,14 @@ export default function App() {
                 <div className="empty-state" role="status"><h2>{t('notExistTitle')}</h2><p>{reasonText(resA, perspective)}</p><button onClick={() => goTo(perspective.id, jumpYear)}>{t('jumpTo')} {formatYear(jumpYear)}</button>
                   {alternatives.length > 0 && <><p className="note">{t('tryPerspective')}</p><div className="alt-persp">{alternatives.map((p) => <button key={p.id} className="alt" onClick={() => goTo(p.id, s.year)}>{p.shortName}</button>)}</div></>}</div>
               )}
-              {resA.exists && resA.features.size === 0 && s.mode !== 'actual' && s.mode !== 'journey' && (
+              {noPerspective && figureRes && s.mode !== 'actual' && (
+                <div className="empty-state" role="status" data-testid="no-perspective"><h2>{t('fgNoPerspTitle')}</h2><p>{txt(figureRes.located.status === 'ok' ? { en: '', cs: '' } : figureRes.located.reason, lang)}</p>
+                  {figureRes.nearest && <button data-testid="figure-nearest" onClick={() => setS((o) => ({ ...o, figure: { lon: figureRes.nearest!.lon, lat: figureRes.nearest!.lat }, figureLock: null }))}>{t('fgGoNearest').replace('{km}', String(figureRes.nearest.km))}</button>}</div>
+              )}
+              {resA.exists && resA.features.size === 0 && !noPerspective && figureDrives && s.mode !== 'actual' && s.mode !== 'journey' && (
+                <div className="empty-state soft" role="status" data-testid="no-evidence"><h2>{t('yearEmptyTitle')}</h2><p>{s.evidence === 'attested' ? t('fgAttestedEmpty') : t('fgReconEmpty')}</p></div>
+              )}
+              {resA.exists && resA.features.size === 0 && !figureDrives && s.mode !== 'actual' && s.mode !== 'journey' && (
                 <div className="empty-state soft" role="status" data-testid="no-evidence"><h2>{t('yearEmptyTitle')}</h2>
                   <p>{(firstEvidence != null ? t('noEvidenceText') : t('noEvidenceAtAll')).replace('{name}', perspective.shortName).replace('{year}', displayYear(s.year)).replace('{first}', firstEvidence != null ? displayYear(firstEvidence) : '')}</p>
                   {firstEvidence != null && <button onClick={() => setYear(firstEvidence)}>{t('jumpTo')} {displayYear(firstEvidence)}</button>}
@@ -436,7 +504,7 @@ export default function App() {
             <button aria-pressed={globe} onClick={() => s.mode==='known'?chooseProjection(globe?'detail':'globe'):setGlobe(v=>!v)} title={t('globeHint')} data-testid="toggle-globe">{t('globe')}</button>
             <button data-testid="focus-map" aria-pressed={quiet} aria-label={t('p6FocusMap')} onClick={()=>setQuiet(v=>!v)}>{quiet?'↙':'⛶'}</button>
           </div>
-          {!compare && <Legend t={t} theme={theme} mode={s.mode} open={legendOpen} onToggle={() => setLegendOpen((v) => !v)} layout={s.layout} />}
+          {!compare && <Legend t={t} theme={theme} mode={s.mode} open={legendOpen} onToggle={() => setLegendOpen((v) => !v)} layout={s.layout} estimates={{ probable: [...resA.features.values()].some((f) => f.tier === 'probable'), hypothetical: [...resA.features.values()].some((f) => f.tier === 'hypothetical') }} />}
           {s.mode === 'recon' && (
             <div className="recon-panel" role="region" aria-label={t('modeReconstruction')}>
               {hist.length === 0 ? <p>{t('reconNone')}</p> : hist.map((h) => (
@@ -447,10 +515,11 @@ export default function App() {
           )}
           {toast && <div className="toast" role="status">{toast}</div>}
           {placing && <div className="figure-hint" role="status" data-testid="figure-hint">{t('fgPlacing')}</div>}
-          {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} pos={s.figure} year={s.year} yearLabel={displayYear(s.year)} role={s.role} result={figureRes}
-            onFollow={(id) => goTo(id)} locked={lock} lang={lang} mode={s.mode} onAuto={() => patch({ figureLock: null })} current={s.perspectiveId} onRemove={() => patch({ figure: null, figureLock: null })}
+          {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
+            onFollow={(id) => goTo(id)} onPick={(zoneId) => patch({ figureLock: localIdOf(zoneId) })} onAuto={() => patch({ figureLock: null })} onEvidence={(e) => patch({ evidence: e })} onRemove={() => patch({ figure: null, figureLock: null })}
+            onNearest={(n) => setS((o) => ({ ...o, figure: { lon: n.lon, lat: n.lat }, figureLock: null }))}
             onScenario={(id) => patch({ scenario: 't~' + id + '~' + s.year + '~' + (id === 'roman-reader-pliny' ? 'literate' : 'unspecified') + '~*~', scenarioB: null })} />}
-          <div className="map-key"><div className="keyline">{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key)).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}</div><div className="mapnote"><span>{s.mode==='known'?t('p6GreyLandNoRelevantEvidence'):modeHint}</span><button onClick={info}>{t('p6Index')} ({resA.features.size}) ↗</button></div></div>
+          <div className="map-key"><div className="keyline">{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key&&f.status!=='reconstructed')).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}{s.mode==='known'&&[...resA.features.values()].some(f=>f.status==='reconstructed')&&<span data-testid="keyline-estimate"><i style={{background:PALETTE[theme].recon,opacity:.6,outline:'1px dashed '+PALETTE[theme].recon}}/>{t('legendRecon').replace(/:.*/,'')}</span>}</div><div className="mapnote"><span>{s.mode==='known'?t('p6GreyLandNoRelevantEvidence'):modeHint}</span><button onClick={info}>{t('p6Index')} ({resA.features.size}) ↗</button></div></div>
         </section>
 
         {showInfo&&<aside className={`infopanel dossier snap-${snap}${sheet === 'info' || (selected && !detailHidden) ? ' open' : ''}`} aria-label={t('p6HistoricalEvidence')}>
@@ -459,21 +528,21 @@ export default function App() {
             onPointerUp={(e) => { const d = sheetDrag.current; sheetDrag.current = null; if (!d) return; const dy = e.clientY - d.y; if (Math.abs(dy) < 12) cycleSnap(0); else cycleSnap(dy < 0 ? 1 : -1) }}
             onKeyDown={(e) => { if (e.key === 'ArrowUp') { e.preventDefault(); cycleSnap(1) } else if (e.key === 'ArrowDown') { e.preventDefault(); cycleSnap(-1) } }}><i aria-hidden="true" /></button>
           <div className="dossier-top"><span>{s.mode==='journey'?t('modeJourney'):selected?(primary?.historicalName||selected.modernName):t('p6AtlasRecord')}</span><span className="dossier-actions"><button className="linkish" onClick={() => void share()}>{t('share')}</button><button className="linkish" data-testid="cite" onClick={() => void cite()}>{t('citeBtn')}</button><button className="sheet-close" onClick={closeInfo} aria-label={t('close')}>×</button></span></div>
-          {s.mode==='known'&&selected&&primary&&current&&<article className="reading" data-testid="evidence-preview"><h2>{primary.historicalName||selected.modernName}</h2><p className="note">{perspective.shortName} · {displayYear(s.year)}</p><div className="reading-tabs" role="group" aria-label={t('p6EvidenceDetail')}>{[t('p6Discover19'),t('p6Explain'),t('p6Research')].map((x,i)=><button key={x} data-testid={'evidence-level-'+i} aria-pressed={evidenceLevel===i} onClick={()=>setEvidenceLevel(i)}>{x}</button>)}</div><p className="note">{t(('cls_'+current.cls) as Key)} · {t(('conf_'+primary.confidence) as Key)} · {t(('cver_'+primary.verification.level) as Key)}</p>{lang==='cs'&&<small>{t('p6DataCommentEnglish')}</small>}<p lang="en" className="lead">{primary.description}</p>{current.status!=='documented'&&<p className="note warn">{current.status}</p>}{selected.geometryNotes&&<p className="note">{selected.geometryNotes}</p>}{evidenceLevel>=1&&<><p>{primary.howKnown||primary.interpretationNotes||primary.verification.passageNote}</p><p className="note">{t('p6FirstAttestation')}: {displayYear(primary.firstDocumentedYear)} · {t('p6EvidenceDate')}: {displayYear(primary.evidenceYear)}</p>{primary.citations.map((c,i)=><p key={i}><cite>{atlas.sources.find(x=>x.id===c.sourceId)?.title}</cite> — {c.locator}</p>)}</>}{evidenceLevel<2&&<button onClick={()=>setEvidenceLevel(evidenceLevel+1)}>{evidenceLevel===0?t('p6WhereDidThisAccountCome'):t('p6FullRecordAndCitations')} →</button>}</article>}
+          {s.mode==='known'&&selected&&primary&&current&&<article className="reading" data-testid="evidence-preview"><h2>{primary.historicalName||selected.modernName}</h2><p className="note">{perspective.shortName} · {displayYear(s.year)}</p><div className="reading-tabs" role="group" aria-label={t('p6EvidenceDetail')}>{[t('p6Discover19'),t('p6Explain'),t('p6Research')].map((x,i)=><button key={x} data-testid={'evidence-level-'+i} aria-pressed={evidenceLevel===i} onClick={()=>setEvidenceLevel(i)}>{x}</button>)}</div><p className="note">{t(('cls_'+current.cls) as Key)} · {t(('conf_'+primary.confidence) as Key)} · {t(('cver_'+primary.verification.level) as Key)}</p>{lang==='cs'&&<small>{t('p6DataCommentEnglish')}</small>}<p lang="en" className="lead">{primary.description}</p>{current.status==='reconstructed'?<p className="note warn" data-testid="recon-warning">{t('fgReconWarn').replace('{tier}',current.tier==='probable'?t('fgTierProbable'):t('fgTierHypothetical'))}</p>:current.status!=='documented'&&<p className="note warn">{current.status}</p>}{selected.geometryNotes&&<p className="note">{selected.geometryNotes}</p>}{evidenceLevel>=1&&<><p>{primary.howKnown||primary.interpretationNotes||primary.verification.passageNote}</p><p className="note">{t('p6FirstAttestation')}: {displayYear(primary.firstDocumentedYear)} · {t('p6EvidenceDate')}: {displayYear(primary.evidenceYear)}</p>{primary.citations.map((c,i)=><p key={i}><cite>{atlas.sources.find(x=>x.id===c.sourceId)?.title}</cite> — {c.locator}</p>)}</>}{evidenceLevel<2&&<button onClick={()=>setEvidenceLevel(evidenceLevel+1)}>{evidenceLevel===0?t('p6WhereDidThisAccountCome'):t('p6FullRecordAndCitations')} →</button>}</article>}
           {s.mode === 'journey' && !journey && <p className="note" role="status">{t('jLoading')}</p>}
           {s.mode === 'journey' && journey && (
             <JourneyPanel t={t} atlas={atlas} journey={journey} claims={claimsById} time={jt} view={s.journeyView} onView={(v) => patch({ journeyView: v })}
               playing={playing} onPlay={setPlaying} speed={jspeed} onSpeed={setJspeed} onTime={setJT} onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)}
               selectedSeg={s.journeySeg} onSeg={(id) => patch({ journeySeg: id })} selectedStop={jStopOf?.id ?? null} onStop={(id) => patch({ featureId: id ? journey.stops.find((x) => x.id === id)?.featureId ?? null : null })} />
           )}
-          {(s.mode !== 'journey' || (s.featureId && !jStopOf)) && (s.mode!=='known'||!selected||!primary||evidenceLevel===2) && <InfoPanel t={t} theme={theme} atlas={atlas} index={index} res={resA} year={s.year} perspectiveId={s.perspectiveId} featureId={s.featureId} txId={txSel}
+          {(s.mode !== 'journey' || (s.featureId && !jStopOf)) && (s.mode!=='known'||!selected||!primary||evidenceLevel===2) && <InfoPanel t={t} theme={theme} atlas={atlas} index={index} res={resA} year={s.year} perspectiveId={pidA} persp={perspective} members={sideA.obs ? sideA.obs.documentedFrom : undefined} features={featureMap} featureId={s.featureId} txId={txSel}
             onFeature={(id) => { setTxSel(null); patch({ featureId: id }) }} onTx={setTxSel} onYear={setYear} onPerspective={(id, y) => goTo(id, y)} onGallery={() => setGallery(true)} />}
         </aside>}
       </main>
 
       {s.mode!=='journey'&&<footer className="tl-wrap clock" ref={tlRef}>
         <button className="clock-label" onClick={()=>open('time')}>{t('p6Timeline')} ⌃</button>
-        <Timeline t={t} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed} onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} hideSpeed onTyped={typedYear} />
+        <Timeline t={t} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed} onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} hideSpeed onTyped={typedYear} strip={strip} />
       </footer>}
       {intro && !panel && !s.story && !s.persona && !s.scenario && !s.chain && !s.worldMapId && !storyMenu && (
 <>
@@ -486,7 +555,7 @@ export default function App() {
           <div className="welcome-actions"><button className="primary" onClick={askThule}>{t('introTry')} →</button><button className="textlink" onClick={dismissIntro}>{t('introExplore')}</button></div>
         </aside></>)}
       {panel&&<Folio title={panelTitle[panel]} closeLabel={t('close')} onClose={()=>setPanel(null)}>
-        {panel==='persp'&&<PerspectivePanel t={t} atlas={atlas} year={s.year} selected={s.perspectiveId} onSelect={id=>goTo(id)} includeCommunity={s.includeCommunity} includePossible={s.includePossible} onCommunity={v=>patch({includeCommunity:v})} onPossible={v=>patch({includePossible:v})}/>}
+        {panel==='persp'&&<PerspectivePanel t={t} atlas={atlas} year={s.year} selected={lockDoc ?? s.perspectiveId} onSelect={id=>goTo(id)} includeCommunity={s.includeCommunity} includePossible={s.includePossible} onCommunity={v=>patch({includeCommunity:v})} onPossible={v=>patch({includePossible:v})}/>}
         {panel==='layers'&&<div className="modes" role="group" aria-label={panelTitle.layers}>{MODES.map(m=><button key={m.id} data-mode={m.id} className={s.mode===m.id?'on':''} aria-pressed={s.mode===m.id} onClick={()=>goMode(m.id)}>{t(m.key)}<small>{t(m.hint)}</small></button>)}</div>}
         {panel==='discover'&&<><div className="editorial"><small>{t('p6HistoricalQuestion')}</small><h3>{t('p6HowFarNorthDidThe')}</h3><button onClick={askThule}>{t('p6ExploreThule')} →</button></div>
           <section className="first-visit" data-testid="first-visit" aria-labelledby="fv-title"><h3 id="fv-title">{t('fvTitle')}</h3><p>{t('fvLead')}</p>
@@ -506,11 +575,11 @@ export default function App() {
           <button data-testid="open-persona" onClick={()=>{setPanel(null);patch({persona:'medieval-peasants,1250,0,'})}}>{t('p6EarlierPersonalEvidenceIndex')}</button></div></>}
         {panel==='settings'&&<div className="contents"><SearchBox t={t} atlas={atlas} perspectiveId={s.perspectiveId} onPick={onSelect}/><button data-testid="open-coverage" onClick={()=>{setPanel(null);setCoverage(true)}}>{t('coveragePanel')}</button><button onClick={()=>{setPanel(null);setAbout(true)}}>{t('about')}</button><button onClick={()=>{setPanel(null);void share()}}>{t('share')}</button><button onClick={()=>open('help')}>{panelTitle.help}</button><label>{t('language')} <select value={lang} onChange={e=>setLang(e.target.value as Lang)}>{LANGS.map(l=><option key={l.id} value={l.id}>{l.label}</option>)}</select></label></div>}
         {panel==='help'&&<><p>{t('introLead')}</p><ol><li>{t('introStep1')}</li><li>{t('introStep2')}</li><li>{t('introStep3')}</li></ol><p>{t('p6ChooseAPerspectiveAboveThe')}</p><button onClick={askThule}>{t('p6TryTheThuleQuestion')} →</button></>}
-        {panel==='time'&&<><YearField t={t} year={s.year} onYear={setYear} onTyped={typedYear} id="expanded-year"/><p>{t('p6ModelledPeriod')}: {displayYear(perspective.existsFrom)} – {displayYear(perspective.existsTo)}</p><h3>{t('p6AttestationYearsInTheDataset')}</h3><p className="note">{t('p6TheDateOfASource')}</p><div className="dates">{changeYears(index,perspective.id).map(y=><button key={y} aria-pressed={s.year===y} onClick={()=>setYear(y)}>{displayYear(y)}</button>)}</div><h3>{t('p6HistoricalEvents')}</h3><div className="contents">{relevantEvents.list.filter(x=>relevantEvents.rel.has(x.id)).map(e=><button key={e.id} onClick={()=>setYear(e.year)}>{e.title}<small>{displayYear(e.year)}</small></button>)}</div><label>{t('speed')} <select value={speed} onChange={e=>setSpeed(+e.target.value)}>{[10,25,50,100,250].map(v=><option key={v} value={v}>{v} {t('yearsPerSecond')}</option>)}</select></label></>}
+        {panel==='time'&&<><YearField t={t} year={s.year} onYear={setYear} onTyped={typedYear} id="expanded-year"/><p>{t('p6ModelledPeriod')}: {displayYear(perspective.existsFrom)} – {displayYear(perspective.existsTo)}</p><h3>{t('p6AttestationYearsInTheDataset')}</h3><p className="note">{t('p6TheDateOfASource')}</p><div className="dates">{yearsOf(perspective.id).map(y=><button key={y} aria-pressed={s.year===y} onClick={()=>setYear(y)}>{displayYear(y)}</button>)}</div><h3>{t('p6HistoricalEvents')}</h3><div className="contents">{relevantEvents.list.filter(x=>relevantEvents.rel.has(x.id)).map(e=><button key={e.id} onClick={()=>setYear(e.year)}>{e.title}<small>{displayYear(e.year)}</small></button>)}</div><label>{t('speed')} <select value={speed} onChange={e=>setSpeed(+e.target.value)}>{[10,25,50,100,250].map(v=><option key={v} value={v}>{v} {t('yearsPerSecond')}</option>)}</select></label></>}
       </Folio>}
       {(storyMenu || s.story) && <Suspense fallback={null}><StoryPanel t={t} atlas={atlas} storyId={storyMenu ? null : s.story} step={s.storyStep}
         onOpen={(id) => { setStoryMenu(false); patch({ story: id, storyStep: 0 }) }}
-        onStep={(story, n) => { const st = story.steps[n].state; setTxSel(null); setS((o) => ({ ...o, story: story.id, storyStep: n, mode: (st.mode as Mode) ?? 'known', perspectiveId: st.perspectiveId ?? o.perspectiveId, year: st.year ?? o.year, featureId: st.featureId ?? null,
+        onStep={(story, n) => { const st = story.steps[n].state; setTxSel(null); setS((o) => ({ ...o, figure: null, figureLock: null, story: story.id, storyStep: n, mode: (st.mode as Mode) ?? 'known', perspectiveId: st.perspectiveId ?? o.perspectiveId, year: st.year ?? o.year, featureId: st.featureId ?? null,
           worldMapId: st.worldMapId ?? null, worldMapAnn: st.worldMapAnn ?? null, persona: st.persona ?? null, personaB: st.personaB ?? null })); setFit((x) => x + 1) }}
         onClose={() => { setStoryMenu(false); patch({ story: null, storyStep: 0 }) }} /></Suspense>}
       {s.persona && <Suspense fallback={null}><PersonaPanel t={t} atlas={atlas} persona={s.persona} personaB={s.personaB} onChange={(p, b) => patch({ persona: p, personaB: b })} onClose={() => patch({ persona: null, personaB: null })} onScenarios={() => patch({ persona: null, personaB: null, scenario: 't~red-sea-merchant-mariner~70~unspecified~*~', scenarioB: null })} /></Suspense>}

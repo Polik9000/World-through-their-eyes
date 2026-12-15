@@ -3,13 +3,21 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { loadRaw, normalise, ROOT } from './lib/data.mjs'
-import { validateAtlas } from './lib/checks.mjs'
+import { validateAtlas, validateSettlement } from './lib/checks.mjs'
+import { areaFeatures, buildSettlement, loadSettlementRaw } from './lib/settlement.mjs'
 
 const data = normalise(loadRaw())
+const settlement = buildSettlement(loadSettlementRaw())
+const setCheck = validateSettlement(settlement, data)
 const { errors, warnings } = validateAtlas(data)
+errors.push(...setCheck.errors); warnings.push(...setCheck.warnings)
 warnings.forEach((w) => console.warn('warning:', w))
 if (errors.length) { errors.forEach((e) => console.error('ERROR:  ', e)); console.error(`\nData build failed: ${errors.length} error(s).`); process.exit(1) }
-const { modernGeometry, journeys, worldMaps, stories, scenarios, knowledgeChains, ...atlas } = data
+// Settlement layer: culture zones, areas and networks. Area shapes (clipped to land) are drawn first, beneath the documented features.
+data.modernGeometry = { ...data.modernGeometry, features: [...areaFeatures(settlement, JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'land.json'), 'utf8'))), ...data.modernGeometry.features] }
+fs.mkdirSync(path.join(ROOT, 'public', 'data'), { recursive: true })
+fs.writeFileSync(path.join(ROOT, 'public', 'data', 'settlement.json'), JSON.stringify(settlement))
+const { modernGeometry, settlementRefs, journeys, worldMaps, stories, scenarios, knowledgeChains, ...atlas } = data
 // Journeys are written to their own file and loaded on demand; the atlas keeps only a small index.
 atlas.journeyIndex = journeys.map((j) => ({ id: j.id, perspectiveId: j.perspectiveId, title: j.title, startYear: j.startYear, endYear: j.endYear, segments: j.segments.length, stops: j.stops.length }))
 atlas.worldMapIndex = worldMaps.map((w) => ({ id: w.id, mapId: w.mapId, title: w.title, annotations: w.annotations.length }))

@@ -30,7 +30,11 @@ export interface Claim {
   /** Year the surviving evidence was composed; later than firstDocumentedYear for retrospective testimony. */
   evidenceYear: number; retrospective: boolean; lastAttestedYear: number | null; persistence: 'assumed_continuous' | 'attested_period'; endKind: EndKind | null
   attribution: Attribution; subgroup: string | null; dimensions: Dimension[]; verification: ClaimVerification
+  /** Only on modelled (never authored) claims of the local-perspective layer: how the estimate was made. */
+  recon?: ReconBasis
 }
+export type ReconRing = 'home' | 'adjacent' | 'network' | 'network_extended' | 'society'
+export interface ReconBasis { tier: 'probable' | 'hypothetical'; ring: ReconRing; zoneId: string; role: string; networkId?: string; basisKinds: string[] }
 export interface Perspective {
   id: string; type: PerspectiveType; name: string; shortName: string; existsFrom: number; existsTo: number; existenceNote: string; description: string
   communityIds?: string[]; members?: string[]

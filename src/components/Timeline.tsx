@@ -8,7 +8,10 @@ interface Props {
   t: T; year: number; onYear: (y: number) => void; perspective?: Perspective; events: HistoricalEvent[]; relevant: Set<string>
   playing: boolean; onPlay: (p: boolean) => void; speed: number; onSpeed: (s: number) => void; onPrev: () => void; onNext: () => void
   label?: string; compact?: boolean; hideSpeed?: boolean; onTyped?: (y: number) => void
+  /** Who lived at the figure's place over time (one colour per society). Empty when there is no figure. */
+  strip?: StripBar[]
 }
+export interface StripBar { from: number; to: number; name: string; certainty: 'core' | 'probable' | 'uncertain' | null; generic: boolean; current: boolean; id: string | null }
 
 export function YearField({ t, year, onYear, onTyped, id }: { t: T; year: number; onYear: (y: number) => void; onTyped?: (y: number) => void; id: string }) {
   const [text, setText] = useState(String(Math.abs(year)))
@@ -52,6 +55,7 @@ export default function Timeline(p: Props) {
   const band = per ? { left: yearToSlider(per.existsFrom) * 100, width: Math.max(0.3, (yearToSlider(per.existsTo) - yearToSlider(per.existsFrom)) * 100) } : null
   const ticks = [-3000, -2000, -1000, 1, 1000, 2000]
   const rangeRef = useRef<HTMLInputElement>(null)
+  const eraAt = (yearToSlider(-1) + yearToSlider(1)) / 2
   return (
     <section className={`timeline${p.compact ? ' compact' : ''}`} aria-label={p.label ?? t('timeline')}>
       <div className="tl-row">
@@ -72,6 +76,8 @@ export default function Timeline(p: Props) {
         <input ref={rangeRef} type="range" className="tl-range" min={minA} max={maxA} step={1} value={toAstronomical(p.year)}
           aria-label={t('year')} aria-valuetext={formatYear(p.year)} onKeyDown={step}
           onChange={(e) => p.onYear(fromAstronomical(Number(e.target.value)))} />
+        {/* Point zero: there is no year 0, 1 BCE is followed by 1 CE. The divider sits exactly between them. */}
+        <div className="tl-era" style={{ left: `${eraAt * 100}%` }} aria-hidden data-testid="era-divider"><i /><span className="bce">{t('p6EraBce')} ◂</span><span className="ce">▸ {t('p6EraCe')}</span></div>
         <div className="tl-events">
           {p.events.map((ev) => (
             <button key={ev.id} className={`tl-event${p.relevant.has(ev.id) ? ' rel' : ''}`} style={{ left: `${yearToSlider(ev.year) * 100}%` }}
@@ -79,6 +85,14 @@ export default function Timeline(p: Props) {
           ))}
         </div>
       </div>
+      {p.strip && p.strip.length > 0 && (
+        <div className="tl-strip" role="img" aria-label={t('tlStripLabel')} data-testid="culture-strip">
+          {p.strip.map((b) => {
+            const l = yearToSlider(b.from), r = yearToSlider(b.to) + 1 / (toAstronomical(MAX_YEAR) - toAstronomical(MIN_YEAR))
+            return <button key={b.from} type="button" className={`tl-seg${b.id ? '' : ' none'}${b.generic ? ' generic' : ''}${b.current ? ' current' : ''}`} data-cert={b.certainty ?? ''} data-zone={b.id ?? ''}
+              style={{ left: `${l * 100}%`, width: `${Math.max(0.4, (Math.min(1, r) - l) * 100)}%` }} title={`${b.name} · ${formatYear(b.from)} – ${formatYear(b.to)}`} onClick={() => p.onYear(b.from)}><span>{b.name}</span></button>
+          })}
+        </div>)}
       <div className="tl-ticks" aria-hidden>{ticks.map((y) => <span key={y} style={{ left: `${yearToSlider(y) * 100}%`, transform: yearToSlider(y) < 0.04 ? 'none' : yearToSlider(y) > 0.96 ? 'translateX(-100%)' : undefined }}>{formatYear(y)}</span>)}</div>
     </section>
   )

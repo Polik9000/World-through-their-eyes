@@ -113,7 +113,7 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'borders', type: 'line', source: 'borders', layout: { visibility: 'none' }, paint: { 'line-color': pl.border, 'line-width': 0.6 } })
       map.addLayer({ id: 'geo-hit', type: 'fill', source: SRC, paint: { 'fill-color': pl.land, 'fill-opacity': 0.02 } })
       map.addLayer({ id: 'geo-fill', type: 'fill', source: SRC, paint: { 'fill-color': fs('color', 'rgba(0,0,0,0)'), 'fill-opacity': fs('opacity', 0) } })
-      for (const k of ['hatch', 'dots', 'cross'] as const)
+      for (const k of ['hatch', 'dots', 'cross', 'recon'] as const)
         map.addLayer({ id: `geo-pat-${k}`, type: 'fill', source: SRC, paint: { 'fill-pattern': `pat-${k}`, 'fill-opacity': ['case', ['==', ['feature-state', 'pattern'], k], 0.85, 0] } })
       map.addLayer({ id: 'geo-line', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': fs('line', 'rgba(0,0,0,0)'), 'line-width': 1.3, 'line-opacity': ['case', ['==', ['feature-state', 'dashed'], true], 0, 0.95] } })
       map.addLayer({ id: 'geo-line-dash', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': fs('line', 'rgba(0,0,0,0)'), 'line-width': 1.6, 'line-dasharray': [2, 2], 'line-opacity': ['case', ['==', ['feature-state', 'dashed'], true], 1, 0] } })

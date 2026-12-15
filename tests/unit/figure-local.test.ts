@@ -5,142 +5,164 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 // @ts-expect-error plain ESM script modules
 import { loadRaw, normalise } from '../../scripts/lib/data.mjs'
-import { buildIndex, compareResolutions, differentExtent, resolveKnowledge } from '../../src/lib/resolve'
-import { figureAt, followPerspective } from '../../src/lib/figure'
-import { ANCHORS } from '../../src/lib/anchors'
+import { buildIndex, compareResolutions, coverageStats, differentExtent, resolveKnowledge } from '../../src/lib/resolve'
+import { figureAt, figureChangeYears } from '../../src/lib/figure'
 import { catalogOf } from '../../src/lib/coverage'
 import { styleCompare, styleResolution } from '../../src/lib/styles'
 import { DEFAULT_STATE, decodeState, encodeState } from '../../src/lib/urlstate'
 import { makeT } from '../../src/i18n'
 import CompareKey, { overlayKinds } from '../../src/components/CompareKey'
 import FigurePanel from '../../src/components/FigurePanel'
+import { buildObserver, localIdOf, type Evidence, type LocalCtx } from '../../src/lib/local'
+import { zoneOf, type Land, type Settlement } from '../../src/lib/settlement'
 import type { Atlas } from '../../src/lib/types'
 
 const raw = normalise(loadRaw()) as Record<string, unknown>
 const atlas = raw as unknown as Atlas
 atlas.scenarioIndex = (raw.scenarios as { templates: any[] }).templates.map((t) => ({ id: t.id, title: t.title, role: t.role.label, regionFeatureId: t.region.featureId, validFrom: t.validFrom, validTo: t.validTo, items: t.items.length }))
 const index = buildIndex(atlas)
-// the app uses public/data/geometry.json (with historical helper shapes such as han-core)
+// the app uses public/data/geometry.json (with historical helper shapes and the knowledge areas of the reconstruction layer)
 const geo = JSON.parse(fs.readFileSync('public/data/geometry.json', 'utf8')) as GeoJSON.FeatureCollection
-const ROME = { lon: 12.5, lat: 41.9 }, LUOYANG = { lon: 112.45, lat: 34.62 }
-const at = (p: { lon: number; lat: number }, y: number, role: any = 'commoner') => figureAt(index, geo, p, y, role)
+const S = JSON.parse(fs.readFileSync('public/data/settlement.json', 'utf8')) as Settlement
+const land = JSON.parse(fs.readFileSync('public/data/land.json', 'utf8')) as Land
+const ctx: LocalCtx = { index, S, geometry: geo }
+const ROME = { lon: 12.5, lat: 41.9 }, LUOYANG = { lon: 112.45, lat: 34.62 }, ATHENS = { lon: 23.73, lat: 37.98 }, TENOCH = { lon: -99.13, lat: 19.43 }, CHICAGO = { lon: -87.6, lat: 41.9 }, BEIJING = { lon: 116.4, lat: 39.9 }
+const at = (p: { lon: number; lat: number }, y: number, role: any = 'commoner', ev: Evidence = 'reconstruction') => figureAt(ctx, land, p, y, role, ev, 'en')
+const who = (p: { lon: number; lat: number }, y: number) => at(p, y).observer?.perspective.name ?? '[none]'
+const nRecon = (r: ReturnType<typeof at>) => [...(r.observer?.resolution.features.values() ?? [])].filter((f) => f.status === 'reconstructed').length
 
-describe('figure as observer: local perspective', () => {
-  it('Rome and Han Luoyang in the year 100 give different local perspectives, so the whole map switches', () => {
-    const r = at(ROME, 100), c = at(LUOYANG, 100)
-    expect(followPerspective(r)).toBe('rome'); expect(r.status).toBe('local')
-    expect(followPerspective(c)).toBe('han-china'); expect(c.status).toBe('local')
-    expect(resolveKnowledge(index, 'rome', 100).features.size).toBeGreaterThan(0)
-  })
-  it('a perspective that only wrote about the place is never chosen over a local one', () => {
-    const c = at(LUOYANG, 100)
-    const rome = c.matches.find((m) => m.perspectiveId === 'rome')
-    expect(rome?.locality).toBe('report'); expect(c.follow).not.toBe('rome')
-  })
-  it('moving the timeline moves the observer at the same place, and gives none where nothing is documented', () => {
-    expect(followPerspective(at(ROME, 100))).toBe('rome')
-    expect(followPerspective(at(ROME, -509))).toBe('rome')
-    expect(followPerspective(at(ROME, -600))).toBeNull() // before the Roman perspective; no Greek colony at Rome
-    expect(followPerspective(at(ROME, 800))).toBeNull() // the atlas anchors no medieval perspective at Rome
-    expect(at(LUOYANG, 1200).follow).toBeNull()
-  })
-  it('regression: the Sahara in 100 and Rome in -600 never get a Roman or Greek perspective', () => {
-    const sahara = at({ lon: 10, lat: 25 }, 100), r600 = at(ROME, -600)
-    for (const r of [sahara, r600]) { expect(r.status).toBe('none'); expect(r.follow).toBeNull(); expect(r.matches.filter((m) => m.locality !== 'report')).toEqual([]) }
-  })
-  it('whole modern macro-regions are never local: Greece, Sicily, Anatolia, Britain, Iberia, Mesopotamia, Iceland, medieval Europe and China', () => {
-    const cases: [string, { lon: number; lat: number }, number][] = [
-      ['Athens -400', { lon: 23.73, lat: 37.97 }, -400], ['Sicily -400', { lon: 14, lat: 37.5 }, -400], ['Anatolia 100', { lon: 32.8, lat: 39.9 }, 100],
-      ['Britain 100', { lon: -1.5, lat: 52.5 }, 100], ['Iberia 100', { lon: -3.7, lat: 40.4 }, 100], ['Mesopotamia 900', { lon: 44.4, lat: 33.3 }, 900],
-      ['Iceland 1000', { lon: -19, lat: 64.9 }, 1000], ['Paris 1200', { lon: 2.35, lat: 48.85 }, 1200], ['Beijing 1200', { lon: 116.4, lat: 39.9 }, 1200],
-      ['Naples 100', { lon: 14.27, lat: 40.85 }, 100], ['Tarim basin 100', { lon: 80, lat: 39 }, 100], ['Cairo 900', { lon: 31.2, lat: 30.05 }, 900],
-    ]
-    for (const [name, p, y] of cases) { const r = at(p, y); expect(r.status, name).toBe('none'); expect(r.follow, name).toBeNull() }
-  })
-  it('uses a clear "none" state where no local perspective is documented', () => {
-    const andes = at({ lon: -72, lat: -13 }, 100)
-    expect(andes.status).toBe('none'); expect(andes.follow).toBeNull(); expect(andes.ambiguous).toBe(false)
-    expect(followPerspective(at(ROME, -2900))).toBeNull()
-  })
-  it('keeps the places that rest on atlas claims: Cusco 1500, Tenochtitlan 1500, Assur -800, Thebes -1400', () => {
-    expect(at({ lon: -71.97, lat: -13.52 }, 1500).follow).toBe('inca')
-    expect(at({ lon: -99.13, lat: 19.43 }, 1500).follow).toBe('mexica')
-    expect(at({ lon: 43.26, lat: 35.46 }, -800).follow).toBe('assyria'); expect(at({ lon: 43.26, lat: 35.46 }, -900).follow).toBeNull()
-    expect(at({ lon: 32.63, lat: 25.66 }, -1400).follow).toBe('egypt-new-kingdom')
-    expect(at({ lon: -71.97, lat: -13.52 }, 1600).follow).toBeNull() // after the window of the claim
-  })
-  it('flags uncertain areas of rule as "sphere", not as home (checked with a temporary anchor)', () => {
-    ANCHORS.push({ perspectiveId: 'greek', kind: 'sphere', featureIds: ['rome'], radiusKm: 50, from: -800, to: -30, basis: { en: 'test', cs: 'test' }, evidence: [], gap: 'test' })
-    try { const r = at(ROME, -600); expect(r.status).toBe('sphere'); expect(r.follow).toBe('greek') } finally { ANCHORS.pop() }
-  })
-  it('asks the person to choose when two perspectives of the same rank are local (temporary anchor)', () => {
-    ANCHORS.push({ perspectiveId: 'greek', kind: 'home', featureIds: ['rome'], radiusKm: 50, from: -800, to: -30, basis: { en: 'test', cs: 'test' }, evidence: [], gap: 'test' })
-    try { const r = at(ROME, -100); expect(r.ambiguous).toBe(true); expect(r.matches.filter((m) => m.locality === 'home').length).toBeGreaterThan(1) } finally { ANCHORS.pop() }
-    expect(at(ROME, -100).ambiguous).toBe(false)
-  })
-  it('roles never invent an individual: scenarios exist only where researched, the collective perspective stays', () => {
-    const m = at({ lon: 34.9, lat: 23.9 }, 70, 'merchant')
-    expect(m.scenarios.map((s) => s.id)).toContain('red-sea-merchant-mariner')
-    for (const role of ['official', 'scholar'] as const) expect(at(ROME, 800, role).scenarios).toEqual([])
-    expect(at(ROME, 100, 'official').follow).toBe('rome'); expect(at(ROME, 100, 'official').collectiveOnly).toBe(false)
-  })
-  it('keeps every anchor consistent with the data and its evidence', () => {
-    const feat = new Map(atlas.features.map((f) => [f.id, f])), geoById = new Map(geo.features.map((f) => [String(f.id ?? f.properties?.id), f])), geoIds = new Set(geoById.keys())
-    const P = new Map(atlas.perspectives.map((p) => [p.id, p])), claims = new Map((atlas.claims as any[]).map((c) => [c.id, c]))
-    expect(ANCHORS.length).toBeGreaterThan(0)
-    for (const a of ANCHORS) {
-      const p = P.get(a.perspectiveId)!; expect(p, a.perspectiveId).toBeTruthy()
-      expect(a.basis.en.length).toBeGreaterThan(10); expect(a.basis.cs.length).toBeGreaterThan(10); expect(a.gap.length).toBeGreaterThan(0)
-      expect(a.from).toBeLessThanOrEqual(a.to); expect(a.from).not.toBe(0); expect(a.to).not.toBe(0)
-      expect(a.from, a.perspectiveId).toBeGreaterThanOrEqual(p.existsFrom); expect(a.to, a.perspectiveId).toBeLessThanOrEqual(p.existsTo)
-      expect(a.featureIds.length).toBeGreaterThan(0); expect(a.evidence.length, a.perspectiveId).toBeGreaterThan(0)
-      let polygons = 0
-      for (const id of a.featureIds) {
-        const f = feat.get(id)!; expect(f, id).toBeTruthy(); expect(geoIds.has(id), id).toBe(true)
-        const g = f.geometry.type // never a modern country outline, a schematic circle or a box
-        expect(['point', 'inline'], `${id}: ${g}`).toContain(g)
-        const shape = geoById.get(id)!.geometry.type
-        if (shape === 'Point') { expect(a.radiusKm, id).toBeGreaterThan(0); expect(a.radiusKm, id).toBeLessThanOrEqual(50) } else { polygons++; expect(shape, id).toBe('Polygon'); expect(a.radiusKm).toBe(0) }
-      }
-      expect(polygons, a.perspectiveId).toBeLessThanOrEqual(1)
-      for (const cid of a.evidence) {
-        const c = claims.get(cid); expect(c, cid).toBeTruthy(); expect(c.perspectiveId, cid).toBe(a.perspectiveId)
-        if (!a.featureIds.includes(c.featureId)) expect(a.gap, `${cid} is on ${c.featureId}, so the gap must say so`).toMatch(/claim/i)
-        if (c.earliestPossibleYear != null) expect(a.from, cid).toBeGreaterThanOrEqual(c.earliestPossibleYear)
-      }
+describe('figure as observer: a local person, derived from place and year', () => {
+  it('the person comes from who lived there: Athens, Mexica, Philadelphia, Chicago and Beijing, never a traveller or a stale perspective', () => {
+    expect(who(ATHENS, -400)).toMatch(/Athenians/)
+    expect(who(TENOCH, 1500)).toMatch(/Mexica/)
+    expect(who({ lon: -75.16, lat: 39.95 }, 1790)).toMatch(/United States/)
+    expect(who(CHICAGO, 1400)).not.toBe('[none]'); expect(who(CHICAGO, 1400)).not.toMatch(/Greek|Athen/)
+    expect(who(BEIJING, 1500)).toMatch(/Ming|Chin/)
+    for (const [p, y] of [[ROME, 100], [LUOYANG, 100], [CHICAGO, 1400], [BEIJING, 1500], [{ lon: 135, lat: -25 }, 1000]] as const) {
+      const o = at(p, y).observer!; expect(o, `${p.lon},${p.lat}@${y}`).toBeTruthy()
+      expect(o.id.startsWith('local:')).toBe(true); expect(o.resolution.exists).toBe(true)
     }
   })
-  it('keeps the manual choice in the URL and drops malformed values', () => {
-    const s = { ...DEFAULT_STATE, figure: ROME, figureLock: 'greek' }
-    expect(decodeState(encodeState(s))).toMatchObject({ figure: ROME, figureLock: 'greek' })
-    expect(encodeState({ ...DEFAULT_STATE, figureLock: 'greek' })).not.toMatch(/fgp=/)
-    expect(decodeState('#fg=12.5,41.9&fgp=<x>').figureLock).toBeUndefined()
-    expect(encodeState({ ...DEFAULT_STATE, figure: ROME })).not.toMatch(/fgp=/)
+  it('moving the figure Greece -> America -> Asia changes the whole perspective each time, and no step leaves the previous one behind', () => {
+    const a = at(ATHENS, -400).observer!, b = at(CHICAGO, 1400).observer!, c = at(BEIJING, 1500).observer!
+    expect(new Set([a.id, b.id, c.id]).size).toBe(3)
+    for (const o of [b, c]) { expect(o.perspective.existsFrom).toBeLessThanOrEqual(o.year); expect(o.perspective.existsTo).toBeGreaterThanOrEqual(o.year); expect(o.resolution.features.size).toBeGreaterThan(0) }
+    expect(b.zone.areaIds.length + (b.zone.polygons?.length ?? 0)).toBeGreaterThan(0)
+  })
+  it('at a fixed place, changing the year changes the society (Tenochtitlan 1300, 1500, 1530, 1700) and the place does not move', () => {
+    const ids = [1300, 1500, 1530, 1700].map((y) => at(TENOCH, y).zone?.id)
+    expect(ids.every(Boolean)).toBe(true); expect(new Set(ids).size).toBeGreaterThanOrEqual(3)
+    expect(who(TENOCH, 1530)).toMatch(/Nahua|Spanish|New Spain/)
+    const ys = figureChangeYears(ctx, land, TENOCH, 'commoner'); expect(ys.length).toBeGreaterThan(2); expect(ys).not.toContain(0)
+    expect([...ys].sort((x, y) => (x < 0 ? x + 1 : x) - (y < 0 ? y + 1 : y))).toEqual(ys)
+  })
+  it('1 BCE and 1 CE are neighbouring years: both resolve, there is no year 0', () => {
+    const a = at(ROME, -1), b = at(ROME, 1)
+    expect(a.observer).toBeTruthy(); expect(b.observer).toBeTruthy()
+    expect(a.observer!.year).toBe(-1); expect(b.observer!.year).toBe(1)
+    expect(figureChangeYears(ctx, land, ROME, 'commoner').every((y) => y !== 0)).toBe(true)
+  })
+  it('where nobody lived there is no perspective, a reason, and (where possible) the nearest inhabited place; the model stops at 1800', () => {
+    const sea = at({ lon: -30, lat: 0 }, 500); expect(sea.observer).toBeNull(); expect(sea.located.status).toBe('ocean')
+    expect(at({ lon: 0, lat: -80 }, 500).observer).toBeNull()
+    const ice = at({ lon: -165, lat: 20 }, 500); expect(ice.observer).toBeNull()
+    expect(at({ lon: -20, lat: 65 }, 500).nearest).toBeTruthy()
+    expect(at(ROME, 1900).located.status).toBe('out_of_range'); expect(at(ROME, 1900).observer).toBeNull()
+  })
+  it('never makes an individual traveller the local person', () => {
+    const ind = new Set(atlas.perspectives.filter((p) => p.type === 'individual').map((p) => p.id))
+    expect(ind.size).toBeGreaterThan(0)
+    for (const z of S.zones) { if (z.documentedPerspectiveId) expect(ind.has(z.documentedPerspectiveId), z.id).toBe(false); for (const v of Object.values(z.roleDocumented ?? {})) expect(ind.has(v!), z.id).toBe(false) }
+    for (const [p, y] of [[ROME, 100], [TENOCH, 1500], [{ lon: -155.5, lat: 19.6 }, 1500]] as const) for (const r of at(p, y).reports) if (ind.has(r.perspectiveId)) expect(at(p, y).observer?.id).not.toBe(r.perspectiveId)
+  })
+})
+
+describe('evidence modes: reconstruction vs documented only', () => {
+  it('documented-only has no estimate at all; reconstruction adds clearly marked estimates and leaves the documented part untouched', () => {
+    for (const [p, y] of [[TENOCH, 1500], [CHICAGO, 1400], [ROME, 100], [BEIJING, 1500]] as const) {
+      const rec = at(p, y, 'commoner', 'reconstruction'), att = at(p, y, 'commoner', 'attested')
+      expect(nRecon(att), 'attested').toBe(0); expect(nRecon(rec), 'reconstruction').toBeGreaterThan(0)
+      expect(coverageStats(att.observer!.resolution), 'coverageStats is documented-only in both modes').toEqual(coverageStats(rec.observer!.resolution))
+      for (const f of rec.observer!.resolution.features.values()) if (f.status === 'reconstructed') { expect(['probable', 'hypothetical']).toContain(f.tier); expect(f.primary.claim.isReconstruction).toBe(true); expect(f.primary.claim.evidenceType).toBe('reasoned_inference') }
+    }
+  })
+  it('an ordinary inhabitant is not handed the knowledge of the whole society: a merchant (with a documented trade perspective) knows more, and reaches further', () => {
+    const c = at(TENOCH, 1500, 'commoner').observer!, m = at(TENOCH, 1500, 'merchant').observer!
+    expect(m.documentedFrom).toContain('pochteca'); expect(c.documentedFrom).not.toContain('pochteca')
+    expect(m.counts.documented).toBeGreaterThan(c.counts.documented)
+    expect(m.counts.probable + m.counts.hypothetical).toBeGreaterThan(c.counts.probable + c.counts.hypothetical)
+  })
+  it('generic regional models are labelled low reliability; a documented core society is not', () => {
+    let n = 0
+    for (let lat = -50; lat <= 60; lat += 22) for (let lon = -150; lon <= 150; lon += 25) {
+      const o = at({ lon, lat }, 1000).observer; if (!o?.zone.generic) continue
+      n++; expect(o.reliability, `${lon},${lat}`).toBe('low')
+    }
+    expect(n).toBeGreaterThan(3)
+    expect(at(ROME, 100).observer!.reliability).not.toBe('low')
+  })
+  it('a hand-picked society is honoured while it still applies, and the chosen society is the observer', () => {
+    const r = at(TENOCH, 1500); const other = r.candidates.find((z) => z.id !== r.zone!.id)
+    if (other) { const p = figureAt(ctx, land, TENOCH, 1500, 'commoner', 'reconstruction', 'en', other.id); expect(p.zone!.id).toBe(other.id); expect(p.observer!.id).toBe(localIdOf(other.id)) }
+    expect(figureAt(ctx, land, TENOCH, 1500, 'commoner', 'reconstruction', 'en', 'no-such-zone').zone!.id).toBe(r.zone!.id)
+  })
+})
+
+describe('figure in the URL', () => {
+  it('keeps the figure, role, evidence mode and a manual society, and drops malformed values', () => {
+    const s = { ...DEFAULT_STATE, figure: ROME, figureLock: 'local:rome-republic-empire', evidence: 'attested' as const }
+    expect(decodeState(encodeState(s))).toMatchObject({ figure: ROME, figureLock: 'local:rome-republic-empire', evidence: 'attested' })
+    expect(encodeState({ ...DEFAULT_STATE, figure: ROME })).not.toMatch(/fgp=|ev=/)
+    expect(decodeState('#fg=12.5,41.9&fgp=<x>').figureLock).toBeUndefined(); expect(decodeState('#ev=bogus').evidence).toBeUndefined()
+    expect(decodeState(encodeState({ ...DEFAULT_STATE, figureLock: 'greek', figure: ROME }))).toMatchObject({ figureLock: 'greek' })
   })
 })
 
 describe('figure panel states', () => {
-  const panel = (lang: 'en' | 'cs', o: { pos?: any; year?: number; locked?: string | null; mode?: string; current?: string }) => {
-    const year = o.year ?? 100, pos = o.pos ?? ROME
-    return renderToStaticMarkup(createElement(FigurePanel, { t: makeT(lang), atlas, pos, year, yearLabel: String(year), role: 'commoner', result: at(pos, year), current: o.current ?? 'rome', locked: o.locked ?? null, lang, mode: o.mode ?? 'known', onAuto() {}, onFollow() {}, onScenario() {}, onRemove() {} }))
+  const panel = (lang: 'en' | 'cs', o: { pos?: any; year?: number; manual?: string | null; mode?: string; ev?: Evidence }) => {
+    const year = o.year ?? 100, pos = o.pos ?? ROME, ev = o.ev ?? 'reconstruction'
+    return renderToStaticMarkup(createElement(FigurePanel, { t: makeT(lang), atlas, settlement: S, pos, yearLabel: String(year), role: 'commoner', evidence: ev, result: figureAt(ctx, land, pos, year, 'commoner', ev, lang), lang, mode: o.mode ?? 'known', manual: o.manual ?? null,
+      onAuto: () => {}, onPick: () => {}, onFollow: () => {}, onEvidence: () => {}, onNearest: () => {}, onScenario: () => {}, onRemove: () => {} }))
   }
-  it('a manual lock is shown as chosen by hand and never as the automatic local perspective', () => {
-    const h = panel('en', { pos: LUOYANG, locked: 'rome', current: 'rome' })
-    expect(h).toContain('data-status="locked"'); expect(h).toContain('Chosen by hand: Rome'); expect(h).toContain('not documented as local'); expect(h).toContain('Automatic choice here would be')
-    expect(h).not.toContain('Local perspective:')
-    const ok = panel('en', { locked: 'rome' }); expect(ok).toContain('documented as local to this place'); expect(ok).not.toContain('not documented as local')
+  it('shows who the figure is, marks it automatic, and states what is documented vs estimated and how reliable', () => {
+    const h = panel('en', {})
+    expect(h).toContain('data-testid="figure-auto-badge"'); expect(h).toContain('data-status="local"'); expect(h).toContain('data-testid="figure-knowledge"'); expect(h).toContain('data-testid="figure-reliability"')
+    expect(h).toContain('estimate'); expect(h).toContain('data-tier="probable"')
+    expect(panel('en', { ev: 'attested' })).not.toContain('data-tier="probable"')
   })
-  it('without a lock the local perspective and its basis are shown, in Czech too', () => {
-    const cz = panel('cs', {}); expect(cz).toContain('Místní perspektiva'); expect(cz).toContain('Strabón'); expect(cz).not.toContain('Strabo,')
-    expect(panel('en', {})).toContain('Strabo')
+  it('works in Czech too', () => {
+    const cz = panel('cs', {}); expect(cz).toContain('Jste'); expect(cz).toContain('automaticky'); expect(cz).toContain('Spolehlivost rekonstrukce'); expect(cz).not.toContain('You are')
   })
-  it('in compare, journey and actual the panel says the map is not the figure\'s view', () => {
-    for (const mode of ['compare', 'journey', 'actual']) { const h = panel('en', { mode, current: 'han-china' }); expect(h, mode).toContain('data-testid="figure-mode-note"'); expect(h, mode).toMatch(/not the figure(&#x27;|')s view/) }
+  it('a hand-made choice is labelled as such, with a way back to automatic', () => {
+    const h = panel('en', { manual: localIdOf('rome-republic-empire') }); expect(h).toContain('data-testid="figure-manual-badge"'); expect(h).toContain('data-testid="figure-auto"')
+    const d = panel('en', { manual: 'greek' }); expect(d).toContain('data-status="manual-doc"'); expect(d).toContain('Chosen by hand')
+  })
+  it('in journey and actual the panel says the map is not the figure\'s view', () => {
+    for (const mode of ['journey', 'actual']) expect(panel('en', { mode }), mode).toContain('data-testid="figure-mode-note"')
     expect(panel('en', { mode: 'known' })).not.toContain('figure-mode-note')
   })
-  it('where nothing is local the panel says so and that the map is not the figure\'s view', () => {
-    const h = panel('en', { pos: { lon: 10, lat: 25 }, current: 'rome' })
-    expect(h).toContain('data-status="none"'); expect(h).toContain('No local perspective is documented'); expect(h).toContain('still shows')
+  it('where nobody lived the panel says so and offers the nearest place', () => {
+    const h = panel('en', { pos: { lon: -20, lat: 65 }, year: 500 })
+    expect(h).toContain('data-status="none"'); expect(h).toContain('No local perspective here'); expect(h).toContain('figure-nearest-panel')
+  })
+})
+
+describe('comparison of reconstructed local perspectives', () => {
+  const cat = catalogOf(geo)
+  it('two local people can be compared; every entry that rests on an estimate is flagged, drawn lighter and dashed, and kept apart from documented relations', () => {
+    const a = at(ROME, 100).observer!.resolution, b = at(LUOYANG, 100).observer!.resolution
+    const state = compareResolutions(a, b), { styles } = styleCompare(a, b, 'dark', cat)
+    const est = [...state].filter(([, e]) => e.recon)
+    expect(est.length).toBeGreaterThan(0)
+    for (const [id, e] of est) { expect(e.relation).toBe('involves_reconstruction'); for (const x of [...styles.values()].filter((v) => v.base === id)) { expect(x.pattern).toBe('recon'); expect(x.dashed).toBe(true); expect(x.opacity).toBeLessThanOrEqual(0.4) } }
+    const attA = at(ROME, 100, 'commoner', 'attested').observer!.resolution, attB = at(LUOYANG, 100, 'commoner', 'attested').observer!.resolution
+    expect([...compareResolutions(attA, attB).values()].some((e) => e.recon)).toBe(false)
+  })
+  it('the key names the estimate when one is drawn', () => {
+    const a = at(ROME, 100).observer!.resolution, b = at(LUOYANG, 100).observer!.resolution, c = styleCompare(a, b, 'dark', cat).styles
+    expect(overlayKinds(c, 'dark').estimate).toBe(true)
+    const html = renderToStaticMarkup(createElement(CompareKey, { t: makeT('en'), theme: 'dark', overlay: true, nameA: 'A', nameB: 'B', yearA: '100', yearB: '100', entries: compareResolutions(a, b), resA: a, resB: b, stylesA: c, stylesB: styleResolution(b, 'dark', undefined, cat) }))
+    expect(html).toContain('data-key="estimate"')
   })
 })
 

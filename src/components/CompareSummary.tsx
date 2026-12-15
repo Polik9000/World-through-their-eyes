@@ -7,7 +7,7 @@ export default function CompareSummary({ t, entries, names }: { t: T; entries: M
   const [open, setOpen] = useState(false)
   const by = new Map<CompareRelation, string[]>()
   for (const [id, e] of entries) by.set(e.relation, [...(by.get(e.relation) ?? []), names.get(id) ?? names.get(id.split('~')[0]) ?? id.split('~')[0].replace(/-/g, ' ')])
-  const order: CompareRelation[] = ['both_agree', 'both_differ', 'one_misconception_a', 'one_misconception_b', 'both_misconception', 'one_legendary_a', 'one_legendary_b', 'same_feature_different_extent', 'only_a', 'only_b', 'a_explicit_unknown', 'b_explicit_unknown']
+  const order: CompareRelation[] = ['both_agree', 'both_differ', 'one_misconception_a', 'one_misconception_b', 'both_misconception', 'one_legendary_a', 'one_legendary_b', 'same_feature_different_extent', 'involves_reconstruction', 'only_a', 'only_b', 'a_explicit_unknown', 'b_explicit_unknown']
   return (
     <section className={`cmp-summary${open ? ' open' : ''}`} aria-label={t('cmpHeading')} data-testid="compare-summary">
       <button type="button" className="cmp-toggle" data-testid="compare-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? `× ${t('cmpHide')}` : `${t('cmpShow')} (${entries.size})`}</button>

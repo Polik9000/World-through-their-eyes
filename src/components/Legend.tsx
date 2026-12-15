@@ -3,7 +3,7 @@ import type { Mode } from '../lib/urlstate'
 import type { KnowledgeClass } from '../lib/types'
 import type { Key, T } from '../i18n'
 
-function Swatch({ cls, theme }: { cls: KnowledgeClass | 'possible' | 'fog' | 'both' | 'onlyA' | 'onlyB' | 'recon'; theme: Theme }) {
+export function Swatch({ cls, theme }: { cls: KnowledgeClass | 'possible' | 'fog' | 'both' | 'onlyA' | 'onlyB' | 'recon'; theme: Theme }) {
   const pal = PALETTE[theme]
   const color = cls === 'fog' ? pal.land : cls === 'possible' ? pal.visited : cls === 'recon' ? pal.recon : pal[cls]
   const op = cls === 'fog' ? 1 : cls === 'possible' ? 0.25 : cls === 'recon' ? 0.4 : (['both', 'onlyA', 'onlyB'].includes(cls) ? 0.8 : fillOpacity(cls as KnowledgeClass))

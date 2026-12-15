@@ -22,6 +22,7 @@ import { loadCsDict, setDataLocale, translate, type Dict } from './lib/l10n'
 import { figureAt, followPerspective, ROLES, type FigurePos, type RoleId } from './lib/figure'
 import CoveragePanel from './components/CoveragePanel'
 import CompareSummary from './components/CompareSummary'
+import CompareKey from './components/CompareKey'
 import { loadAll, loadJourneys, type Loaded } from './lib/data'
 import { knownStopIds, reachedStopIds, stepFrom } from './lib/journey'
 import { isEarthReferenced, type Journey } from './lib/types'
@@ -136,8 +137,18 @@ export default function App() {
   const figureRes = useMemo(() => (index && data && s.figure ? figureAt(index, data.geometry, s.figure, s.year, s.role) : null), [index, data, s.figure, s.year, s.role])
   // The figure drives the perspective: moving it or the timeline switches to the best documented perspective, and nothing is invented when there is none.
   const follow = figureRes ? followPerspective(figureRes) : null
-  useEffect(() => { if (follow && follow !== s.perspectiveId && s.mode !== 'journey') setS((o) => (o.figure ? { ...o, perspectiveId: follow, featureId: null } : o)) }, [follow]) // eslint-disable-line
-  const placeFigure = useCallback((p: FigurePos) => { setPlacing(false); setS((o) => ({ ...o, figure: p })) }, [])
+  // Local only (src/lib/anchors.ts): where no perspective is documented the map keeps its last view, and says so instead of passing it off as the observer's.
+  const figureStale = !!figureRes && figureRes.status === 'none' && !s.figureLock
+  useEffect(() => {
+    if (!follow || s.mode === 'journey' || s.mode === 'compare') return
+    setS((o) => (o.figure && !o.figureLock && o.perspectiveId !== follow && o.mode !== 'journey' && o.mode !== 'compare' ? { ...o, perspectiveId: follow, featureId: null } : o))
+  }, [follow, s.figureLock, s.figure, s.mode, s.perspectiveId])
+  // Placing or moving the figure hands control back to the observer: any manual choice is cleared, and a running comparison ends with a clear message.
+  const placeFigure = useCallback((p: FigurePos) => {
+    setPlacing(false)
+    if (s.mode === 'compare') setToast(t('fgLeftCompare'))
+    setS((o) => ({ ...o, figure: p, figureLock: null, ...(o.mode === 'compare' ? { mode: 'known' as Mode } : {}) }))
+  }, [t, s.mode])
   const names = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f.modernName])), [data])
   const featureMap = useMemo(() => new Map((data?.atlas.features ?? []).map((f) => [f.id, f])), [data])
   const cat = useMemo(() => catalogOf(data?.geometry ?? { features: [] }), [data])
@@ -180,7 +191,7 @@ export default function App() {
   }, [data, s.mode]) // eslint-disable-line
 
   // ---- selecting perspectives: out-of-range selections jump to a year inside the modelled period, and say so ----
-  const goTo = useCallback((id: string, year?: number) => {
+  const goTo = useCallback((id: string, year?: number, auto = false) => {
     if (!data || !index) return
     const p = data.atlas.perspectives.find((x) => x.id === id)
     if(!p) return
@@ -194,7 +205,7 @@ export default function App() {
       y = target
     }
     setTxSel(null)
-    setS((o) => ({ ...o, perspectiveId: id, year: y, ...(o.linkDates ? { yearB: y } : {}), featureId: null,
+    setS((o) => ({ ...o, perspectiveId: id, year: y, ...(o.linkDates ? { yearB: y } : {}), featureId: null, ...(auto ? {} : { figureLock: o.figure ? id : null }),
       ...(o.mode === 'journey' ? (jEntry ? { journeyId: jEntry.id, journeyT: jEntry.startYear, journeySeg: null } : { mode: 'known' as Mode, journeyId: null, journeyT: null, journeySeg: null }) : {}) }))
     setSheet('none'); setPanel(null); setCam(home); setDetailHidden(false); setFit((n) => n + 1)
   }, [data, index, s.year, s.mode, t, lang])
@@ -207,7 +218,7 @@ export default function App() {
       .map((x) => ({ x, n: resolveKnowledge(index, x.id, y, opts).features.size })).sort((a, b) => b.n - a.n)[0]
     if (!best) { setYear(y); return }
     setToast(t('yearSwitched').replace('{year}', displayYear(y)).replace('{from}', p.shortName).replace('{to}', best.x.shortName))
-    goTo(best.x.id, y)
+    goTo(best.x.id, y, true)
   }, [data, index, s.perspectiveId, opts, setYear, goTo, t, lang]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- events ----
@@ -309,7 +320,7 @@ export default function App() {
   const dismissIntro = () => {setIntro(false);localStorage.setItem('wtte-intro','1')}
   const open = (next: typeof panel) => {dismissIntro();setPlaying(false);setPanel(next)}
   const quickStart = (p: Partial<AppState>) => {dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet('info');setCam(home);setPlaying(false);patch({featureId:null,...p})}
-  const askRomeChina = () => quickStart({perspectiveId:'han-china',year:100,mode:'compare',compareB:'rome',yearB:100,linkDates:true,layout:'side'})
+  const askRomeChina = () => quickStart({perspectiveId:'han-china',year:100,mode:'compare',compareB:'rome',yearB:100,linkDates:true,layout:'overlay'})
   const askPolo = () => quickStart({perspectiveId:'marco-polo',year:1280,mode:'journey',journeyId:'marco-polo-1271-1295',journeyT:1280})
   const goMode = (mode: Mode) => {setPanel(null);dismissIntro();setDetailHidden(false);changeMode(mode)}
   const chooseProjection = (next: typeof projection) => {
@@ -357,7 +368,7 @@ export default function App() {
       </header>
       {bannerOpen && <div className="banner" role="note"><span className="banner-long">{t('draftBanner')}</span><span className="banner-short" title={t('draftBanner')}>{t('bannerShort')}</span><button className="banner-x" aria-label={t('bannerClose')} onClick={() => { localStorage.setItem('wtte-banner', 'closed'); setBannerOpen(false) }}>×</button></div>}
       <main className="main">
-        <section className="stage" id="main-map" tabIndex={-1}>
+        <section className={`stage${figureStale ? ' fig-stale' : ''}`} id="main-map" tabIndex={-1}>
           <div className="chart-head">
             <div className="figure-bar" data-has={!!s.figure} role="group" aria-label={t('fgFigure')}>
               <label><small>{t('fgRole')}</small><select data-testid="role-select" value={s.role} title={t('fgRoleHint')} onChange={(e) => patch({ role: e.target.value as RoleId })}>{ROLES.map((r) => <option key={r} value={r}>{t(`fgRole_${r}` as Key)}</option>)}</select></label>
@@ -407,6 +418,7 @@ export default function App() {
               </div>
             )}
           </div>
+          {compare && resA && <CompareKey t={t} theme={theme} overlay={!!overlay} nameA={perspective.shortName} nameB={perspB.shortName} yearA={displayYear(s.year)} yearB={displayYear(yearB)} entries={cmp} resA={resA} resB={resB} />}
           {compare && cmp && <CompareSummary t={t} entries={cmp} names={names} />}
           <div className="map-tools">
             {!world&&<button onClick={() => setFit((n) => n + 1)}>{t('fitKnown')}</button>}
@@ -427,8 +439,8 @@ export default function App() {
           )}
           {toast && <div className="toast" role="status">{toast}</div>}
           {placing && <div className="figure-hint" role="status" data-testid="figure-hint">{t('fgPlacing')}</div>}
-          {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} pos={s.figure} year={s.year} yearLabel={displayYear(s.year)} role={s.role} result={figureRes} current={s.perspectiveId}
-            onFollow={(id) => goTo(id)} onRemove={() => patch({ figure: null })}
+          {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} pos={s.figure} year={s.year} yearLabel={displayYear(s.year)} role={s.role} result={figureRes}
+            onFollow={(id) => goTo(id)} locked={s.figureLock} onAuto={() => patch({ figureLock: null })} current={s.perspectiveId} onRemove={() => patch({ figure: null, figureLock: null })}
             onScenario={(id) => patch({ scenario: 't~' + id + '~' + s.year + '~' + (id === 'roman-reader-pliny' ? 'literate' : 'unspecified') + '~*~', scenarioB: null })} />}
           <div className="map-key"><div className="keyline">{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key)).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}</div><div className="mapnote"><span>{s.mode==='known'?t('p6GreyLandNoRelevantEvidence'):modeHint}</span><button onClick={info}>{t('p6Index')} ({resA.features.size}) ↗</button></div></div>
         </section>

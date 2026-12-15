@@ -1,5 +1,5 @@
 import { extentOf } from './coverage'
-import type { Atlas, Attribution, Claim, Dimension, KnowledgeClass, Perspective } from './types'
+import type { Atlas, Attribution, Claim, Coverage, Dimension, KnowledgeClass, Perspective } from './types'
 import { formatYear } from './years'
 
 /**
@@ -166,6 +166,9 @@ export type CompareRelation =
 export interface CompareEntry { state: CompareState; sameClass: boolean; relation: CompareRelation }
 const holds = (f: ResolvedFeature | undefined) => !!f && f.cls !== 'documented_unknown' && (f.status === 'documented' || f.status === 'inferred')
 
+/** Same drawn shape does not mean same area: coast vs region, place vs region, or a part (`partial`) vs the whole are different extents. */
+export const differentExtent = (a?: Coverage, b?: Coverage): boolean => extentOf(a) !== extentOf(b) || ((a ?? 'full') === 'partial') !== ((b ?? 'full') === 'partial')
+
 export function compareResolutions(a: Resolution, b: Resolution): Map<string, CompareEntry> {
   const out = new Map<string, CompareEntry>()
   for (const id of new Set([...a.features.keys(), ...b.features.keys()])) {
@@ -179,7 +182,7 @@ export function compareResolutions(a: Resolution, b: Resolution): Map<string, Co
       else if (cb === 'misconception') relation = 'one_misconception_b'
       else if (ca === 'legendary' && cb !== 'legendary') relation = 'one_legendary_a'
       else if (cb === 'legendary' && ca !== 'legendary') relation = 'one_legendary_b'
-      else if (extentOf(fa!.primary.claim.coverage) !== extentOf(fb!.primary.claim.coverage)) relation = 'same_feature_different_extent' // same name, different part: never reported as shared knowledge
+      else if (differentExtent(fa!.primary.claim.coverage, fb!.primary.claim.coverage)) relation = 'same_feature_different_extent' // same name, different part: never reported as shared knowledge
       out.set(id, { state: 'both', sameClass: ca === cb, relation })
     } else if (ka) out.set(id, { state: 'onlyA', sameClass: false, relation: fb?.cls === 'documented_unknown' && fb.status === 'documented' ? 'b_explicit_unknown' : 'only_a' })
     else out.set(id, { state: 'onlyB', sameClass: false, relation: fa?.cls === 'documented_unknown' && fa.status === 'documented' ? 'a_explicit_unknown' : 'only_b' })

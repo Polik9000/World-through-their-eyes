@@ -187,6 +187,7 @@ try {
   // first-visit quick starts in Discover
   await d.click('[data-testid="open-discover"]'); check('discover shows first-visit block', await d.locator('[data-testid="first-visit"]').isVisible())
   await d.click('[data-testid="fv-compare"]'); await d.waitForTimeout(800); check('first-visit compare deep-links to Rome vs Han 100 CE', /m=compare/.test(await d.evaluate(() => location.hash)) && /b=rome/.test(await d.evaluate(() => location.hash)))
+  check('first-visit compare opens as overlay with a key naming A and B', /lay=overlay/.test(await d.evaluate(() => location.hash)) && (await d.locator('[data-testid="compare-key"]').getAttribute('data-layout')) === 'overlay' && (await d.locator('[data-testid="compare-key"]').innerText()).includes('Han China'))
   await d.click('[data-testid="open-discover"]'); await d.click('[data-testid="fv-journey"]'); await d.waitForTimeout(800); check('first-visit journey opens Marco Polo', /j=marco-polo/.test(await d.evaluate(() => location.hash)))
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // gallery
@@ -385,6 +386,42 @@ try {
   check('role is shared and stored in the URL',(await wf.evaluate(()=>location.hash)).includes('rl=merchant'))
   await wf.locator('[data-testid="figure-remove"]').click()
   check('figure can be removed',await wf.locator('[data-testid="figure-pawn"]').count()===0)
+  // Figure as observer: the whole map follows the local perspective of the place and year
+  const hashOf = (pg) => pg.evaluate(() => location.hash)
+  const fo = await open({ width: 1280, height: 800 }, '#p=han-china&y=100&m=known&fg=12.5,41.9', 'world')
+  await fo.waitForTimeout(600)
+  check('figure at Rome in 100 switches the map to Rome', /p=rome/.test(await hashOf(fo)) && (await fo.locator('[data-testid="figure-status"]').getAttribute('data-status')) === 'local')
+  check('perspective title follows the figure', (await fo.locator('[data-testid="choose-perspective"]').innerText()).includes('Rome'))
+  await fo.evaluate(() => { location.hash = '#p=rome&y=100&m=known&fg=112.45,34.62' }); await fo.waitForTimeout(900)
+  check('figure moved to Han Luoyang switches the map to Han China', /p=han-china/.test(await hashOf(fo)) && (await fo.locator('[data-testid="choose-perspective"]').innerText()).includes('Han'))
+  await fo.evaluate(() => { location.hash = '#p=han-china&y=800&m=known&fg=12.5,41.9' }); await fo.waitForTimeout(900)
+  check('timeline year moves the observer at the same place (Rome 800: Latin Europe)', /p=latin-europe/.test(await hashOf(fo)))
+  await fo.evaluate(() => { location.hash = '#p=han-china&y=100&m=known&fg=-72,-13' }); await fo.waitForTimeout(900)
+  check('no documented local perspective: clear state and a stale-map notice', (await fo.locator('[data-testid="figure-status"]').getAttribute('data-status')) === 'none' && (await fo.locator('.stage.fig-stale').count()) === 1 && /p=han-china/.test(await hashOf(fo)))
+  await fo.evaluate(() => { location.hash = '#p=rome&y=-100&m=known&fg=23.7,37.97&fgp=rome' }); await fo.waitForTimeout(900)
+  check('manual choice is respected, shown as chosen by hand and kept in the URL', /p=rome/.test(await hashOf(fo)) && /fgp=rome/.test(await hashOf(fo)) && (await fo.locator('[data-testid="figure-status"]').getAttribute('data-status')) === 'locked')
+  await fo.locator('[data-testid="figure-auto"]').click(); await fo.waitForTimeout(700)
+  check('automatic choice can be restored (Athens -100: Greece is local)', /p=greek/.test(await hashOf(fo)) && !/fgp=/.test(await hashOf(fo)))
+  // placing the figure while comparing ends the comparison with a message
+  await fo.evaluate(() => { location.hash = '#p=han-china&y=100&m=compare&b=rome&yb=100&lk=1&lay=overlay' }); await fo.waitForTimeout(900)
+  await fo.locator('[data-testid="figure-place"]').click()
+  const fb2 = await fo.locator('.maplibregl-canvas').first().boundingBox()
+  await fo.mouse.click(fb2.x + fb2.width * .52, fb2.y + fb2.height * .3); await fo.waitForTimeout(700)
+  check('placing the figure in compare mode returns to the observer mode with a message', /m=known/.test(await hashOf(fo)) && (await fo.locator('.toast').count()) === 1)
+  // Comparison: key for overlay and side by side, independent years
+  await fo.evaluate(() => { location.hash = '#p=han-china&y=100&m=compare&b=rome&yb=100&lk=1&lay=overlay' }); await fo.waitForTimeout(900)
+  const key = fo.locator('[data-testid="compare-key"]')
+  check('overlay key names A and B, the extent case and grey', await key.getAttribute('data-layout') === 'overlay' && (await key.innerText()).includes('Han China') && (await key.innerText()).includes('Rome') && (await key.locator('[data-key="grey"]').count()) === 1 && (await key.locator('[data-key="extent"]').count()) === 1)
+  await fo.evaluate(() => { location.hash = '#p=han-china&y=100&m=compare&b=rome&yb=-50&lk=0&lay=side' }); await fo.waitForTimeout(900)
+  check('side-by-side layout has its own key and independent years', await key.getAttribute('data-layout') === 'side' && (await key.locator('[data-pane="B"]').count()) === 1 && /lk=0/.test(await hashOf(fo)) && /yb=-50/.test(await hashOf(fo)))
+  // Phone: the map renders after the draft banner is closed
+  const ph = await open({ width: 540, height: 960 }, '#p=greek&y=-300&m=known', 'detail')
+  await ph.locator('.banner-x').click(); await ph.waitForTimeout(800)
+  check('map still has a size after closing the draft banner at 540x960', await ph.evaluate(() => { const c = document.querySelector('.maplibregl-canvas'); const r = c && c.getBoundingClientRect(); return !!r && r.width > 300 && r.height > 300 }))
+  const pd = await open({ width: 1920, height: 1080 }, '#p=greek&y=-300&m=known', 'detail')
+  await pd.locator('.banner-x').click(); await pd.waitForTimeout(800)
+  check('map still has a size after closing the draft banner at 1920x1080', await pd.evaluate(() => { const c = document.querySelector('.maplibregl-canvas'); const r = c && c.getBoundingClientRect(); return !!r && r.width > 600 && r.height > 500 }))
+  await fo.screenshot({ path: SHOTS + '/figure-compare-key.png' })
   check('console clean', errors.length === 0, errors.slice(0, 3).join(' | '))
 } finally { await browser.close(); srv.kill() }
 const failed = results.filter((r) => !r).length

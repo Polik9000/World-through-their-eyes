@@ -18,7 +18,7 @@ export const NEAR_KM = 300
 export interface FigurePos { lon: number; lat: number }
 /** `home`: the perspective's own people lived here in this year; `sphere`: part of its area of rule or settlement (uncertain); `report`: it only wrote about this place. */
 export type Locality = 'home' | 'sphere' | 'report'
-export interface FigureMatch { perspectiveId: string; best: KnowledgeClass; featureIds: string[]; type: string; locality: Locality; basis?: string }
+export interface FigureMatch { perspectiveId: string; best: KnowledgeClass; featureIds: string[]; type: string; locality: Locality; basis?: { en: string; cs: string }; evidence?: string[] }
 /** local = a perspective whose own people lived here; sphere = only within a perspective's area of rule or settlement; none = no documented local perspective. */
 export type FigureStatus = 'local' | 'sphere' | 'none'
 export interface FigureResult {
@@ -49,6 +49,15 @@ function shapesOf(fc: GeoJSON.FeatureCollection): Shape[] {
   }
   return s
 }
+/** True when the figure is inside an anchor: within its radius of a point feature, or inside its (historical, inline) polygon. Modern outlines never count. */
+export function inAnchor(fc: GeoJSON.FeatureCollection, a: Anchor, pos: FigurePos): boolean {
+  const shapes = shapesOf(fc)
+  return a.featureIds.some((id) => {
+    const s = shapes.find((x) => x.id === id); if (!s) return false
+    if (s.point) { const c = (s.g as GeoJSON.Point).coordinates; return geoDistance([c[0], c[1]], [pos.lon, pos.lat]) * 6371 <= a.radiusKm }
+    return geoContains(s.g as never, [pos.lon, pos.lat])
+  })
+}
 /** Feature ids at a point: containing polygons plus point features within NEAR_KM. */
 export function featuresAt(fc: GeoJSON.FeatureCollection, pos: FigurePos): string[] {
   const out: string[] = []
@@ -63,12 +72,12 @@ const COLLECTIVE = (type: string) => type !== 'individual' && type !== 'aggregat
 export function figureAt(index: Index, fc: GeoJSON.FeatureCollection, pos: FigurePos, year: number, role: RoleId): FigureResult {
   const here = featuresAt(fc, pos), set = new Set(here), matches: FigureMatch[] = []
   // Where the figure is "at home": the anchors of each collective perspective alive in this year (src/lib/anchors.ts), never who merely wrote about it.
-  const localKind = new Map<string, { kind: Locality; basis: string }>()
+  const localKind = new Map<string, { kind: Locality; basis: { en: string; cs: string }; evidence: string[] }>()
   for (const p of index.atlas.perspectives) {
     if (!COLLECTIVE(p.type) || !perspectiveExistsAt(p, year, index.atlas)) continue
-    const hits = anchorsFor(p.id, year).filter((a: Anchor) => a.featureIds.some((f) => set.has(f)) || (a.places ?? []).some((q) => geoDistance([q.lon, q.lat], [pos.lon, pos.lat]) * 6371 <= q.radiusKm))
+    const hits = anchorsFor(p.id, year).filter((a: Anchor) => inAnchor(fc, a, pos))
     const a = hits.find((h) => h.kind === 'home') ?? hits[0]
-    if (a) localKind.set(p.id, { kind: a.kind, basis: a.basis })
+    if (a) localKind.set(p.id, { kind: a.kind, basis: a.basis, evidence: a.evidence })
   }
   for (const p of index.atlas.perspectives) {
     if (p.type === 'aggregate' || !perspectiveExistsAt(p, year, index.atlas)) continue
@@ -77,7 +86,7 @@ export function figureAt(index: Index, fc: GeoJSON.FeatureCollection, pos: Figur
     hit.sort((a, b) => CLASS_ORDER.indexOf(a.cls) - CLASS_ORDER.indexOf(b.cls))
     const loc = localKind.get(p.id)
     if (!hit.length && !loc) continue
-    matches.push({ perspectiveId: p.id, best: hit[0]?.cls ?? 'no_evidence', featureIds: hit.map((h) => h.featureId).sort(), type: p.type, locality: loc?.kind ?? 'report', basis: loc?.basis })
+    matches.push({ perspectiveId: p.id, best: hit[0]?.cls ?? 'no_evidence', featureIds: hit.map((h) => h.featureId).sort(), type: p.type, locality: loc?.kind ?? 'report', basis: loc?.basis, evidence: loc?.evidence })
   }
   // Local perspectives first (home, then sphere), then those that only wrote about the place; inside a group the strongest evidence leads.
   const rank = (m: FigureMatch) => LOCALITY_RANK[m.locality] * 100 + CLASS_ORDER.indexOf(m.best) * 10 + (m.type === 'individual' ? 5 : 0)

@@ -154,3 +154,4 @@
 @media(max-width:600px){.cmp-key{font-size:11px;max-height:16%}}
 /* Fixed grid rows: with the draft banner closed the page has one child fewer, and auto-placement would move the main area into the "auto" row and the timeline into the 1fr row (the map collapsed to 0 px). */
 .phase6.app:not(.quiet)>.mast{grid-row:1}.phase6.app:not(.quiet)>.banner{grid-row:2}.phase6.app:not(.quiet)>.main{grid-row:3}.phase6.app:not(.quiet)>.tl-wrap{grid-row:4}
+.fig-notice{flex-shrink:0;padding:5px clamp(14px,3vw,54px);background:var(--panel,#1c2a3a);border-block:1px solid var(--accent,#c58a4a);font-size:13px;line-height:1.35}

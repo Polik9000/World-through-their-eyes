@@ -138,7 +138,13 @@ export default function App() {
   // The figure drives the perspective: moving it or the timeline switches to the best documented perspective, and nothing is invented when there is none.
   const follow = figureRes ? followPerspective(figureRes) : null
   // Local only (src/lib/anchors.ts): where no perspective is documented the map keeps its last view, and says so instead of passing it off as the observer's.
-  const figureStale = !!figureRes && figureRes.status === 'none' && !s.figureLock
+  // A manual choice only holds while it is the perspective on the map: any other way of changing the perspective (journey, quick start, a link) ends it.
+  const lock = s.figure && s.figureLock && s.figureLock === s.perspectiveId ? s.figureLock : null
+  useEffect(() => { if (s.figureLock && (!s.figure || s.figureLock !== s.perspectiveId)) setS((o) => (o.figureLock && (!o.figure || o.figureLock !== o.perspectiveId) ? { ...o, figureLock: null } : o)) }, [s.figureLock, s.figure, s.perspectiveId])
+  // Only the modes that draw the chosen perspective's own knowledge are the figure's view; in compare, journey and actual the map is something else.
+  const observerView = s.mode === 'known' || s.mode === 'recon' || s.mode === 'transmission'
+  const figureStale = !!figureRes && observerView && figureRes.status === 'none' && !lock
+  const lockedLocal = !!lock && !!figureRes?.matches.some((m) => m.perspectiveId === lock && m.locality !== 'report' && m.type !== 'individual' && m.type !== 'aggregate')
   useEffect(() => {
     if (!follow || s.mode === 'journey' || s.mode === 'compare') return
     setS((o) => (o.figure && !o.figureLock && o.perspectiveId !== follow && o.mode !== 'journey' && o.mode !== 'compare' ? { ...o, perspectiveId: follow, featureId: null } : o))
@@ -205,7 +211,7 @@ export default function App() {
       y = target
     }
     setTxSel(null)
-    setS((o) => ({ ...o, perspectiveId: id, year: y, ...(o.linkDates ? { yearB: y } : {}), featureId: null, ...(auto ? {} : { figureLock: o.figure ? id : null }),
+    setS((o) => ({ ...o, perspectiveId: id, year: y, ...(o.linkDates ? { yearB: y } : {}), featureId: null, ...(auto ? { figureLock: null } : { figureLock: o.figure ? id : null }),
       ...(o.mode === 'journey' ? (jEntry ? { journeyId: jEntry.id, journeyT: jEntry.startYear, journeySeg: null } : { mode: 'known' as Mode, journeyId: null, journeyT: null, journeySeg: null }) : {}) }))
     setSheet('none'); setPanel(null); setCam(home); setDetailHidden(false); setFit((n) => n + 1)
   }, [data, index, s.year, s.mode, t, lang])
@@ -293,6 +299,7 @@ export default function App() {
 
   const atlas = data.atlas
   const compare = s.mode === 'compare'
+  const figNotice = !s.figure || !figureRes ? null : !observerView ? t('fgNoticeMode') : lock ? (lockedLocal ? null : t('fgNoticeLocked').replace('{name}', perspective.shortName).replace('{year}', displayYear(s.year))) : figureRes.status === 'none' ? t('fgNoticeNone').replace('{year}', displayYear(s.year)) : null
   const overlay = compare && s.layout === 'overlay' && resB
   const { stylesA, stylesB, labelsA, labelsB } = vis!
   const memberIds = perspective.type === 'aggregate' ? perspective.members! : [perspective.id]
@@ -319,7 +326,7 @@ export default function App() {
 
   const dismissIntro = () => {setIntro(false);localStorage.setItem('wtte-intro','1')}
   const open = (next: typeof panel) => {dismissIntro();setPlaying(false);setPanel(next)}
-  const quickStart = (p: Partial<AppState>) => {dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet('info');setCam(home);setPlaying(false);patch({featureId:null,...p})}
+  const quickStart = (p: Partial<AppState>) => {dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet('info');setCam(home);setPlaying(false);patch({featureId:null,figureLock:null,...p})}
   const askRomeChina = () => quickStart({perspectiveId:'han-china',year:100,mode:'compare',compareB:'rome',yearB:100,linkDates:true,layout:'overlay'})
   const askPolo = () => quickStart({perspectiveId:'marco-polo',year:1280,mode:'journey',journeyId:'marco-polo-1271-1295',journeyT:1280})
   const goMode = (mode: Mode) => {setPanel(null);dismissIntro();setDetailHidden(false);changeMode(mode)}
@@ -380,6 +387,7 @@ export default function App() {
             <button className="icon-btn tool-btn" aria-pressed={compare} onClick={()=>goMode(compare?'known':'compare')} aria-label={compare?t('p6EndComparison'):t('compare')} title={compare?t('p6EndComparison'):t('compare')}>⇄<span className="tool-label">{compare?t('p6EndComparison'):t('compare')}</span></button>
             <button className="icon-btn tool-btn" data-testid="open-index" onClick={info} aria-label={s.featureId?t('p6Record'):t('overview')} title={s.featureId?t('p6Record'):t('overview')}>≣<span className="tool-label">{s.featureId?t('p6Record'):t('overview')}</span></button></div>
           </div>
+          {figNotice && <div className="fig-notice" role="status" data-testid="figure-notice" data-kind={!observerView ? 'mode' : lock ? 'locked' : 'none'}>{figNotice}</div>}
           {compare && (
             <div className="compare-bar" role="group" aria-label={t('compare')}>
               <label>{t('perspectiveB')}
@@ -418,7 +426,7 @@ export default function App() {
               </div>
             )}
           </div>
-          {compare && resA && <CompareKey t={t} theme={theme} overlay={!!overlay} nameA={perspective.shortName} nameB={perspB.shortName} yearA={displayYear(s.year)} yearB={displayYear(yearB)} entries={cmp} resA={resA} resB={resB} />}
+          {compare && resA && <CompareKey t={t} theme={theme} overlay={!!overlay} nameA={perspective.shortName} nameB={perspB.shortName} yearA={displayYear(s.year)} yearB={displayYear(yearB)} entries={cmp} resA={resA} resB={resB} stylesA={stylesA} stylesB={stylesB} />}
           {compare && cmp && <CompareSummary t={t} entries={cmp} names={names} />}
           <div className="map-tools">
             {!world&&<button onClick={() => setFit((n) => n + 1)}>{t('fitKnown')}</button>}
@@ -428,7 +436,7 @@ export default function App() {
             <button aria-pressed={globe} onClick={() => s.mode==='known'?chooseProjection(globe?'detail':'globe'):setGlobe(v=>!v)} title={t('globeHint')} data-testid="toggle-globe">{t('globe')}</button>
             <button data-testid="focus-map" aria-pressed={quiet} aria-label={t('p6FocusMap')} onClick={()=>setQuiet(v=>!v)}>{quiet?'↙':'⛶'}</button>
           </div>
-          <Legend t={t} theme={theme} mode={s.mode} open={legendOpen} onToggle={() => setLegendOpen((v) => !v)} layout={s.layout} />
+          {!compare && <Legend t={t} theme={theme} mode={s.mode} open={legendOpen} onToggle={() => setLegendOpen((v) => !v)} layout={s.layout} />}
           {s.mode === 'recon' && (
             <div className="recon-panel" role="region" aria-label={t('modeReconstruction')}>
               {hist.length === 0 ? <p>{t('reconNone')}</p> : hist.map((h) => (
@@ -440,7 +448,7 @@ export default function App() {
           {toast && <div className="toast" role="status">{toast}</div>}
           {placing && <div className="figure-hint" role="status" data-testid="figure-hint">{t('fgPlacing')}</div>}
           {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} pos={s.figure} year={s.year} yearLabel={displayYear(s.year)} role={s.role} result={figureRes}
-            onFollow={(id) => goTo(id)} locked={s.figureLock} onAuto={() => patch({ figureLock: null })} current={s.perspectiveId} onRemove={() => patch({ figure: null, figureLock: null })}
+            onFollow={(id) => goTo(id)} locked={lock} lang={lang} mode={s.mode} onAuto={() => patch({ figureLock: null })} current={s.perspectiveId} onRemove={() => patch({ figure: null, figureLock: null })}
             onScenario={(id) => patch({ scenario: 't~' + id + '~' + s.year + '~' + (id === 'roman-reader-pliny' ? 'literate' : 'unspecified') + '~*~', scenarioB: null })} />}
           <div className="map-key"><div className="keyline">{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key)).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}</div><div className="mapnote"><span>{s.mode==='known'?t('p6GreyLandNoRelevantEvidence'):modeHint}</span><button onClick={info}>{t('p6Index')} ({resA.features.size}) ↗</button></div></div>
         </section>

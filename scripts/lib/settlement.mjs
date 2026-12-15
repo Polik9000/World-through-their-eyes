@@ -4,7 +4,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import polygonClipping from 'polygon-clipping'
-import { ROOT } from './data.mjs'
+import { ROOT, inlineProps } from './data.mjs'
 
 /** Years the local-perspective model covers. The atlas timeline is longer; beyond this the model says so instead of guessing. */
 export const MODEL_RANGE = { from: -3000, to: 1800 }
@@ -57,8 +57,11 @@ export function areaFeatures(settlement, landFeature) {
   return settlement.areas.map((a) => {
     let coords
     try { coords = landCoords ? polygonClipping.intersection([a.polygon], landCoords) : [[a.polygon]] } catch { coords = [[a.polygon]] }
-    const geometry = coords.length ? { type: 'MultiPolygon', coordinates: coords } : { type: 'Polygon', coordinates: [a.polygon] }
-    return { type: 'Feature', id: `area-${a.id}`, properties: { id: `area-${a.id}`, kind: 'area', approximate: true }, geometry }
+    // the largest piece first: its centroid anchors the label
+    const sz = (poly) => Math.abs(poly[0].reduce((t, c, i, r) => (i + 1 < r.length ? t + c[0] * r[i + 1][1] - r[i + 1][0] * c[1] : t), 0))
+    const geometry = coords.length ? { type: 'MultiPolygon', coordinates: [...coords].sort((x, y) => sz(y) - sz(x)) } : { type: 'Polygon', coordinates: [a.polygon] }
+    const props = inlineProps({ id: `area-${a.id}`, modernName: a.name.en, kind: 'region' }, geometry)
+    return { type: 'Feature', id: `area-${a.id}`, properties: { ...props, kind: 'area', approximate: true }, geometry }
   })
 }
 export function writeSettlement(root = ROOT, raw = loadSettlementRaw(path.join(root, 'data'))) {

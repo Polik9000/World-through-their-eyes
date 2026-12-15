@@ -48,12 +48,6 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
         </>}
         {!observerView && <p className="note" data-testid="figure-mode-note">{t('fgNoteMode').replace('{name}', obs?.perspective.shortName ?? '')}</p>}
       </div>
-      {(result.ambiguous || others.length > 0) && !manualDoc && obs && <div className="fig-others" data-testid={result.ambiguous ? 'figure-ambiguous' : 'figure-others'}>
-        <h4>{result.ambiguous ? t('fgAmbiguousTitle') : t('fgAlsoHere')}</h4>
-        {result.ambiguous && <p className="note">{t('fgAmbiguous')}</p>}
-        <ul>{[...(result.ambiguous ? [result.zone!] : []), ...others].slice(0, 5).map((z) => (
-          <li key={z.id} data-testid={`figure-candidate-${z.id}`}><span>{txt(z.name, lang)}</span>{z.id === result.zone?.id ? <small>✓ {t('fgShown')}</small> : <button className="linkish" onClick={() => onPick(z.id)}>{t('fgShowThis')}</button>}</li>))}</ul>
-      </div>}
       {obs && !manualDoc && <section className="fig-know" data-testid="figure-knowledge">
         <h4>{t('fgKnowTitle')}</h4>
         <ul className="fig-counts">
@@ -78,6 +72,12 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
         <button data-testid="evidence-reconstruction" aria-pressed={evidence === 'reconstruction'} onClick={() => onEvidence('reconstruction')} title={t('fgEvReconHint')}>{t('fgEvRecon')}</button>
         <button data-testid="evidence-attested" aria-pressed={evidence === 'attested'} onClick={() => onEvidence('attested')} title={t('fgEvAttestedHint')}>{t('fgEvAttested')}</button>
       </div>
+      {(result.ambiguous || others.length > 0) && !manualDoc && obs && <details className="fig-others fig-details" open={result.ambiguous} data-testid={result.ambiguous ? 'figure-ambiguous' : 'figure-others'}>
+        <summary>{result.ambiguous ? t('fgAmbiguousTitle') : `${t('fgAlsoHere')} (${others.length})`}</summary>
+        {result.ambiguous && <p className="note">{t('fgAmbiguous')}</p>}
+        <ul>{[...(result.ambiguous ? [result.zone!] : []), ...others].slice(0, 5).map((z) => (
+          <li key={z.id} data-testid={`figure-candidate-${z.id}`}><span>{txt(z.name, lang)}</span>{z.id === result.zone?.id ? <small>✓ {t('fgShown')}</small> : <button className="linkish" onClick={() => onPick(z.id)}>{t('fgShowThis')}</button>}</li>))}</ul>
+      </details>}
       {reports.length > 0 && <details className="fig-details" data-testid="figure-reports"><summary>{t('fgReports')} ({result.reports.length})</summary>
         <p className="note">{t('fgReportsNote')}</p>
         <ul>{reports.map((m) => (

@@ -167,3 +167,5 @@
 .fig-counts{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0}.fig-counts li{display:block;padding:0}.fig-counts b{font-size:15px}.fig-evidence{display:flex;gap:6px;margin:8px 0 4px}.fig-evidence button{flex:1;padding:4px 6px;font-size:12px}
 .fig-evidence button[aria-pressed=true]{background:var(--accent);color:var(--bg)}.fig-details summary{cursor:pointer;margin:4px 0}.fig-rel[data-level=low] strong{color:var(--warn)}
 .stage .maps{transition:opacity .15s}
+/* while placing the figure the map must take the click, whatever empty-state is showing */
+.stage.placing .empty-state{display:none}

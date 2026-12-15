@@ -436,6 +436,9 @@ export function validateSettlement(S, data) {
   const year = (y, w) => { if (!Number.isInteger(y) || y === 0) err(`${w}: year ${y} is invalid (integer, no year 0)`); else if (y < S.range.from || y > S.range.to) err(`${w}: year ${y} is outside the model range ${S.range.from}..${S.range.to}`) }
   const ring = (r, w) => { if (!Array.isArray(r) || r.length < 4) return err(`${w}: ring needs at least 4 points`); const f = r[0], l = r[r.length - 1]; if (f[0] !== l[0] || f[1] !== l[1]) err(`${w}: ring is not closed`); for (const [x, y] of r) if (!(x >= -180 && x <= 180 && y >= -90 && y <= 90)) err(`${w}: coordinate out of range`) }
   const bi = (t, w) => { if (!t || !t.en || !t.cs) err(`${w}: needs both English and Czech text`) }
+  // structural shape of the raw authored records (the built extras such as bbox and adjacency are allowed)
+  for (const [list, name] of [[S.areas, 'settlement_area'], [S.zones.filter((z) => !z.generic), 'settlement_zone'], [S.networks, 'settlement_network']])
+    for (const x of list) if (!validators[name](x)) err(`${name} "${x.id}": ${ajv.errorsText(validators[name].errors)}`)
   const refs = new Set()
   for (const a of S.areas) {
     const w = `area "${a.id}"`; bi(a.name, w); ring(a.polygon, w)

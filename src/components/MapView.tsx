@@ -344,15 +344,17 @@ export default function MapView(p: Props) {
   }, [p.fitToken, ready])
 
   // ---- fit to known areas ----
+  const fitted = useRef(0) // a request that arrives before the map is ready is applied when it is, once
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !ready || p.fitToken === 0 || live.current.journey) return
+    if (!map || !ready || p.fitToken === 0 || live.current.journey || fitted.current === p.fitToken) return
+    fitted.current = p.fitToken
     const bb: [number, number, number, number] = [180, 90, -180, -90]
     for (const id of live.current.styles.keys()) { const m = meta.get(id); if (m) { bb[0] = Math.min(bb[0], m.bbox[0]); bb[1] = Math.min(bb[1], m.bbox[1]); bb[2] = Math.max(bb[2], m.bbox[2]); bb[3] = Math.max(bb[3], m.bbox[3]) } }
     if (bb[0] > bb[2]) return
     map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 48, maxZoom: 4.5, duration: reduced() ? 0 : 700 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.fitToken])
+  }, [p.fitToken, ready])
 
   // ---- fly to selection ----
   const lastSelected = useRef(p.view ? p.selectedId : null) // a restored camera must not be overridden by the existing selection

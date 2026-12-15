@@ -21,3 +21,7 @@ research/*.mjs|py ──▶ data/research/*.json, docs/audits/VERIFICATION_REPOR
 - **Synthetic fixtures** live only in `tests/fixtures/` and are never imported by the app or the data build.
 - **Fog / globe:** `MapView` hides base land under fog and switches projection with `setProjection` (MapLibre 5).
 - **CI:** `.github/workflows/ci.yml` validates data, runs unit tests, builds, installs Chromium, runs Playwright e2e and checks that the committed research queue/report are reproducible.
+
+## Local perspective of the figure
+
+`src/lib/settlement.ts` (who lived here: `locate`, `candidatesAt`, `cultureStrip`, `nearestHabitable`), `src/lib/local.ts` (`buildObserver`: role-gated documented claims plus labelled estimates, a synthetic `Perspective` with id `local:<zone>`), `src/lib/figure.ts` (`figureAt`, `figureChangeYears`). `App.tsx` derives the perspective from place, year, role and evidence mode instead of storing it. Data: `data/settlement/*.json` → `scripts/lib/settlement.mjs` (adjacency, generic regional zones, knowledge-area geometry clipped to land) → `public/data/settlement.json` and area features in `geometry.json`. See `docs/LOCAL_PERSPECTIVE.md`.

@@ -53,3 +53,16 @@ describe('settlement: examples from the brief', () => {
     expect(n).not.toBeNull()
   })
 })
+
+describe('knowledge-area geometry', () => {
+  it('every map feature (including the area features) has a finite label anchor, area and kind: the detail map places label markers from them', () => {
+    const geo = JSON.parse(fs.readFileSync('public/data/geometry.json', 'utf8')) as GeoJSON.FeatureCollection
+    const areas = geo.features.filter((f) => String(f.id).startsWith('area-'))
+    expect(areas.length).toBe(S.areas.length)
+    for (const f of geo.features) {
+      const pr = f.properties as { label?: number[]; area?: number; kind?: string }
+      expect(Array.isArray(pr.label) && pr.label.length === 2 && pr.label.every(Number.isFinite), String(f.id)).toBe(true)
+      expect(Number.isFinite(pr.area) && !!pr.kind, String(f.id)).toBe(true)
+    }
+  })
+})

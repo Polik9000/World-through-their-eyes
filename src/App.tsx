@@ -235,6 +235,14 @@ export default function App() {
       return { from: g.from, to: g.to, id: g.zoneId, certainty: g.certainty, generic: g.generic, name: z ? (area ? txt(area.name, lang) : txt(z.name, lang)) : t('fgNoPerspShort'), current: s.year >= g.from && s.year <= g.to }
     })
   }, [data, s.figure, figureDrives, s.year, lang, t])
+  // A new local society is a new picture: frame what that person probably knew (the detail map; the overview map frames itself per perspective).
+  const framedFor = useRef<string | null>(null)
+  useEffect(() => {
+    if (!figureDrives || pidA === NONE_ID) { framedFor.current = null; return }
+    const first = framedFor.current === null; framedFor.current = pidA
+    if (first && view) return // a link with its own camera keeps it
+    setFit((n) => n + 1)
+  }, [pidA, figureDrives]) // eslint-disable-line react-hooks/exhaustive-deps
   const tlRef = useRef<HTMLDivElement>(null)
   useEffect(() => { const el = tlRef.current; if (!el) return; const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--tl-h', el.offsetHeight + 'px')); ro.observe(el); return () => ro.disconnect() })
   // Entering compare: collapse the legend, and never default pane B to a perspective that does not exist at that date.
@@ -435,7 +443,7 @@ export default function App() {
       </header>
       {bannerOpen && <div className="banner" role="note"><span className="banner-long">{t('draftBanner')}</span><span className="banner-short" title={t('draftBanner')}>{t('bannerShort')}</span><button className="banner-x" aria-label={t('bannerClose')} onClick={() => { localStorage.setItem('wtte-banner', 'closed'); setBannerOpen(false) }}>×</button></div>}
       <main className="main">
-        <section className="stage" data-reliability={sideA.obs?.reliability ?? ''} id="main-map" tabIndex={-1}>
+        <section className={`stage${placing ? ' placing' : ''}`} data-reliability={sideA.obs?.reliability ?? ''} id="main-map" tabIndex={-1}>
           <div className="chart-head">
             <div className="figure-bar" data-has={!!s.figure} role="group" aria-label={t('fgFigure')}>
               <label><small>{t('fgRole')}</small><select data-testid="role-select" value={s.role} title={t('fgRoleHint')} onChange={(e) => patch({ role: e.target.value as RoleId })}>{ROLES.map((r) => <option key={r} value={r}>{t(`fgRole_${r}` as Key)}</option>)}</select></label>

@@ -463,4 +463,8 @@ export const cs: Partial<Record<Key, string>> = {
   reconListTitle: "Modelované odhady",
   reconListNote: "Nejsou to záznamy. Každé je odhad toho, co místní člověk pravděpodobně nebo možná znal.",
   tlStripLabel: "Čí lidé žili na místě panáčka v čase",
+  fgRoleIn_commoner: "obyčejný obyvatel",
+  fgRoleIn_merchant: "obchodník nebo cestovatel",
+  fgRoleIn_official: "úředník",
+  fgRoleIn_scholar: "učenec nebo čtenář",
 }

@@ -37,7 +37,7 @@ Each society has a **home** ring (its own areas), an **adjacent** ring (areas to
 | Official | probable | probable | hypothetical | – |
 | Scholar or reader | probable | hypothetical | hypothetical | – |
 
-A trade route is **not** knowledge of the whole route: networks give at most `hypothetical` for the extended ring. Documented claims are gated by role the same way (a community-accessible claim reaches everyone; collective traditions and personal experiences are not assumed for an ordinary inhabitant unless the place is near). Documented claims withheld for a role are counted and explained in the panel.
+A trade route is **not** knowledge of the whole route: networks give at most `hypothetical` for the extended ring. Documented claims are gated by role the same way (a community-accessible claim reaches everyone; profession-bound claims reach non-commoners or people living near the place; collective traditions reach officials and scholars, or people living near the place; personal-experience and personally documented claims reach officials and scholars only). Documented claims withheld for a role are counted and explained in the panel.
 
 Estimates are synthetic claims with `isReconstruction: true`, `evidenceType: reasoned_inference`, status `reconstructed` and a tier. They are excluded from `coverageStats`, from the evidence lists and citations of the record view, and from "documented only" mode. Compare mode works between reconstructed perspectives: any entry that rests on an estimate is flagged, drawn lighter and dashed, and listed under its own relation, never as shared documented knowledge.
 

@@ -464,5 +464,9 @@ export const en = {
   reconListTitle: "Modelled estimates",
   reconListNote: "Not records. Each is an estimate of what a local person probably or possibly knew.",
   tlStripLabel: "Whose people lived at the figure's place over time",
+  fgRoleIn_commoner: "an ordinary inhabitant",
+  fgRoleIn_merchant: "a merchant or traveller",
+  fgRoleIn_official: "an official",
+  fgRoleIn_scholar: "a scholar or reader",
 } as const
 export type Key = keyof typeof en

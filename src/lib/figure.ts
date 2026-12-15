@@ -60,7 +60,7 @@ export function featuresAt(fc: GeoJSON.FeatureCollection, pos: FigurePos): strin
   }
   return out
 }
-export function figureAt(ctx: LocalCtx, land: Land, pos: FigurePos, year: number, role: RoleId, evidence: Evidence, lang: Lang | string, pick?: string | null): FigureResult {
+export function figureAt(ctx: LocalCtx, land: Land, pos: FigurePos, year: number, role: RoleId, evidence: Evidence, lang: Lang | string, pick?: string | null, withReports = true): FigureResult {
   const { index, S, geometry } = ctx
   const here = featuresAt(geometry, pos), set = new Set(here)
   const located = locate(S, land, pos, year)
@@ -70,7 +70,8 @@ export function figureAt(ctx: LocalCtx, land: Land, pos: FigurePos, year: number
   const zone = located.status === 'ok' ? picked ?? located.primary : null
   const observer = zone ? buildObserver(ctx, zone, year, role, evidence, lang) : null
   const reports: FigureReport[] = []
-  for (const p of index.atlas.perspectives) {
+  // The sources-about-this-place list costs a resolution of every perspective: skipped while the timeline plays (a year changes many times a second).
+  for (const p of withReports ? index.atlas.perspectives : []) {
     if (p.type === 'aggregate' || !perspectiveExistsAt(p, year, index.atlas)) continue
     const hit = [...resolveKnowledge(index, p.id, year).features.values()].filter((f) => set.has(f.featureId) && f.cls !== 'no_evidence' && f.cls !== 'documented_unknown')
     if (!hit.length) continue

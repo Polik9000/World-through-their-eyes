@@ -37,7 +37,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
           <p><strong>{t('fgLockedAs').replace('{name}', pname(manualDoc))}</strong></p>
           <p className="note"><button className="linkish" data-testid="figure-auto" onClick={onAuto}>{t('fgAuto')}</button></p>
         </> : obs ? <>
-          <p className="fig-who" data-testid="figure-who"><strong>{t('fgYouAre').replace('{role}', t(`fgRole_${role}` as Key)).replace('{society}', obs.perspective.name)}</strong>
+          <p className="fig-who" data-testid="figure-who"><strong>{t('fgYouAre').replace('{role}', t(`fgRoleIn_${role}` as Key)).replace('{society}', obs.perspective.name)}</strong>
             {' '}<span className={`fig-badge ${manual ? 'manual' : 'auto'}`} data-testid={manual ? 'figure-manual-badge' : 'figure-auto-badge'}>{manual ? t('fgManual') : t('fgAutoBadge')}</span></p>
           <p className="note">{t('fgWhereWhen').replace('{place}', names[0] ?? formatPos(pos)).replace('{year}', yearLabel)}{obs.zone.generic ? ' ' + t('fgGenericNote') : ''}</p>
           {trans && <p className="note" data-testid="figure-transition">{(trans.kind === 'to' ? t('fgTransTo') : t('fgTransFrom')).replace('{name}', txt(trans.zone.name, lang))}</p>}

@@ -416,6 +416,13 @@ try {
   check('dropped on open sea: the figure hops to the nearest inhabited place with a message; no stale map and no Han China', (await fo.locator('.toast').count()) === 1 && !decodeURIComponent(await hashOf(fo)).includes('fg=-30,0') && (await fo.locator('.stage.fig-stale').count()) === 0 && !/Han/.test(await title(fo)))
   await go(fo, '#p=han-china&y=500&m=known&fg=-155.5,19.6')
   check('Hawaii 500 (not yet settled): no perspective', (await fo.locator('[data-testid="no-perspective"]').count()) === 1)
+  const stuck = (await fo.locator('[data-testid="no-perspective"]').count()) === 1
+  const hp = await fo.locator('[data-testid="figure-pawn"]').boundingBox(), hawaiiFg = decodeURIComponent(await hashOf(fo)).match(/fg=([^&]+)/)[1]
+  await fo.mouse.move(hp.x + hp.width / 2, hp.y + hp.height / 2); await fo.mouse.down(); await fo.mouse.move(hp.x + 520, hp.y - 60, { steps: 10 }); await fo.mouse.up(); await fo.waitForTimeout(1200)
+  check('the pawn is not trapped by the no-perspective card: it can be dragged out of an unsettled place', stuck && decodeURIComponent(await hashOf(fo)).match(/fg=([^&]+)/)[1] !== hawaiiFg)
+  await go(fo, '#p=han-china&y=500&m=known&fg=-155.5,19.6')
+  await fo.locator('[data-testid="figure-remove"]').click(); await fo.waitForTimeout(500)
+  check('"Remove figure" is clickable in the no-perspective state', (await fo.locator('[data-testid="figure-pawn"]').count()) === 0 && !/fg=/.test(await hashOf(fo)))
   await go(fo, '#p=han-china&y=1900&m=known&fg=12.5,41.9')
   check('1900 is beyond the model: no perspective and the reason says so', (await fo.locator('[data-testid="no-perspective"]').count()) === 1)
   await go(fo, '#p=han-china&y=100&m=known&fg=10,25')
@@ -437,7 +444,7 @@ try {
   await go(fo, '#p=han-china&y=100&m=compare&b=rome&yb=100&lk=1&lay=overlay&fg=12.5,41.9')
   check('compare with a figure: A is the figure\'s local perspective, B is chosen, no dimming', (await fo.locator('.stage.fig-stale').count()) === 0 && (await fo.locator('[data-testid="compare-key"]').count()) === 1 && /Rome|Roman/.test(await title(fo)))
   await go(fo, '#p=han-china&y=100&m=compare&b=local:han-empire&yb=100&lk=1&lay=overlay&fg=12.5,41.9')
-  check('compare between two reconstructed local perspectives is distinguished from documented knowledge', (await fo.locator('[data-testid="compare-key"] [data-key="estimate"]').count()) === 1 || (await fo.locator('[data-testid="compare-b"] option[value^="local:"]').count()) > 5)
+  check('compare between two reconstructed local perspectives is distinguished from documented knowledge', (await fo.locator('[data-testid="compare-key"] [data-key="estimate"]').count()) === 1 && (await fo.locator('[data-testid="compare-b"] option[value^="local:"]').count()) > 5)
   await go(fo, '#p=han-china&y=100&m=actual&fg=-72,-13')
   check('actual mode with a figure: no dimming, a mode notice', (await fo.locator('.stage.fig-stale').count()) === 0 && (await fo.locator('[data-testid="figure-notice"][data-kind="mode"]').count()) === 1)
   // placing the figure while comparing keeps the comparison: A becomes the figure's local person

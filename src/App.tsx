@@ -141,7 +141,7 @@ export default function App() {
   const localCtx = useMemo<LocalCtx | null>(() => (index && data ? { index, S: data.settlement, geometry: data.geometry } : null), [index, data])
   const lock = s.figure ? s.figureLock : null
   const lockDoc = lock && !isLocalId(lock) ? lock : null
-  const figureRes = useMemo(() => (localCtx && data && s.figure ? figureAt(localCtx, data.land, s.figure, s.year, s.role, s.evidence, lang, lock && isLocalId(lock) ? zoneIdOf(lock) : null) : null), [localCtx, data, s.figure, s.year, s.role, s.evidence, lang, lock])
+  const figureRes = useMemo(() => (localCtx && data && s.figure ? figureAt(localCtx, data.land, s.figure, s.year, s.role, s.evidence, lang, lock && isLocalId(lock) ? zoneIdOf(lock) : null, !playing) : null), [localCtx, data, s.figure, s.year, s.role, s.evidence, lang, lock, playing])
   const lockLocalOk = !!lock && isLocalId(lock) && !!figureRes?.candidates.some((z) => z.id === zoneIdOf(lock))
   // A hand-made choice only holds while it is the perspective on the map (documented) or still applies here and now (local).
   useEffect(() => { if (s.figureLock && (!s.figure || (lockDoc && lockDoc !== s.perspectiveId) || (isLocalId(s.figureLock) && figureRes && !lockLocalOk))) setS((o) => (o.figureLock ? { ...o, figureLock: null } : o)) }, [s.figureLock, s.figure, s.perspectiveId, figureRes, lockDoc, lockLocalOk])
@@ -236,13 +236,16 @@ export default function App() {
     })
   }, [data, s.figure, figureDrives, s.year, lang, t])
   // A new local society is a new picture: frame what that person probably knew (the detail map; the overview map frames itself per perspective).
-  const framedFor = useRef<string | null>(null)
+  // Only a new PLACE re-frames the map: while time moves at a fixed place the camera stays where it is.
+  const framedAt = useRef<string | null>(null)
   useEffect(() => {
-    if (!figureDrives || pidA === NONE_ID) { framedFor.current = null; return }
-    const first = framedFor.current === null; framedFor.current = pidA
+    if (!figureDrives || !s.figure || !figureRes?.observer) { if (!figureDrives) framedAt.current = null; return }
+    const key = `${s.figure.lon},${s.figure.lat}`
+    if (framedAt.current === key) return
+    const first = framedAt.current === null; framedAt.current = key
     if (first && view) return // a link with its own camera keeps it
     setFit((n) => n + 1)
-  }, [pidA, figureDrives]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [s.figure?.lon, s.figure?.lat, figureDrives, !!figureRes?.observer]) // eslint-disable-line react-hooks/exhaustive-deps
   const tlRef = useRef<HTMLDivElement>(null)
   useEffect(() => { const el = tlRef.current; if (!el) return; const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--tl-h', el.offsetHeight + 'px')); ro.observe(el); return () => ro.disconnect() })
   // Entering compare: collapse the legend, and never default pane B to a perspective that does not exist at that date.
@@ -481,7 +484,7 @@ export default function App() {
                   {alternatives.length > 0 && <><p className="note">{t('tryPerspective')}</p><div className="alt-persp">{alternatives.map((p) => <button key={p.id} className="alt" onClick={() => goTo(p.id, s.year)}>{p.shortName}</button>)}</div></>}</div>
               )}
               {noPerspective && figureRes && s.mode !== 'actual' && (
-                <div className="empty-state" role="status" data-testid="no-perspective"><h2>{t('fgNoPerspTitle')}</h2><p>{txt(figureRes.located.status === 'ok' ? { en: '', cs: '' } : figureRes.located.reason, lang)}</p>
+                <div className="empty-state soft" role="status" data-testid="no-perspective"><h2>{t('fgNoPerspTitle')}</h2><p>{txt(figureRes.located.status === 'ok' ? { en: '', cs: '' } : figureRes.located.reason, lang)}</p>
                   {figureRes.nearest && <button data-testid="figure-nearest" onClick={() => setS((o) => ({ ...o, figure: { lon: figureRes.nearest!.lon, lat: figureRes.nearest!.lat }, figureLock: null }))}>{t('fgGoNearest').replace('{km}', String(figureRes.nearest.km))}</button>}</div>
               )}
               {resA.exists && resA.features.size === 0 && !noPerspective && figureDrives && s.mode !== 'actual' && s.mode !== 'journey' && (

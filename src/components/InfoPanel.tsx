@@ -66,6 +66,8 @@ function SourceRef({ atlas, c, t }: { atlas: Atlas; c: Citation; t: T }) {
 }
 
 interface Props {
+  /** General survey works named for the figure's society (background reading for modelled estimates; never evidence for one). */
+  background?: string[]
   t: T; theme: Theme; atlas: Atlas; index: Index; res: Resolution; year: number; perspectiveId: string
   featureId: string | null; txId: string | null
   /** A synthetic (local) perspective is not in the atlas: the app passes it, the documented perspectives it draws on, and the features incl. knowledge areas. */
@@ -122,9 +124,12 @@ export default function InfoPanel(p: Props) {
             <p><span className="badge recon-badge">{f.tier === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical')}</span> <span className="badge">{t('reconNotRecord')}</span></p>
             <h3>{t('reconWhyTitle')}</h3>
             <p>{t(`reconRing_${f.primary.claim.recon?.ring ?? 'home'}` as Key)}</p>
+            {f.primary.claim.recon?.distanceKm != null && f.primary.claim.recon.distanceKm > 0 && <p className="note">{t('reconDistance').replace('{km}', String(f.primary.claim.recon.distanceKm))}</p>}
+            {f.primary.claim.recon?.contact && <p className="note" data-testid="recon-contact">{t(`reconContact_${f.primary.claim.recon.contact}` as Key)}</p>}
             <p className="note warn">{t('fgReconWarn').replace('{tier}', f.tier === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical'))}</p>
             {f.primary.claim.interpretationNotes && <p className="note">{f.primary.claim.interpretationNotes}</p>}
             <p className="note">{t('fgNotCitations')}</p>
+            {(p.background?.length ?? 0) > 0 && <details data-testid="recon-background"><summary>{t('reconBackground')}</summary><ul>{p.background!.map((x) => <li key={x}><cite>{p.atlas.sources.find((y) => y.id === x)?.title ?? x}</cite></li>)}</ul></details>}
           </section>
         ) : f ? (
           <section>

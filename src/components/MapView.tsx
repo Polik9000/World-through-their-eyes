@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { circleRing } from '../lib/reach'
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { Loaded } from '../lib/data'
@@ -22,6 +23,8 @@ interface Props {
   view?: MapViewState; onView?: (v: MapViewState) => void
   fitToken: number; ariaLabel: string; testId?: string
   figure?: { lon: number; lat: number } | null; placing?: boolean; onFigure?: (p: { lon: number; lat: number }) => void; figureLabel?: string
+  /** Reach circle around the figure (km): the immediate surroundings of a reconstructed person. A scale, not a border. */
+  reach?: { lon: number; lat: number; km: number } | null
   journey?: JourneyMapView | null; onJourneySeg?: (id: string) => void; onJourneyStop?: (id: string) => void
 }
 
@@ -71,6 +74,11 @@ export default function MapView(p: Props) {
     } else figureMarker.current.setLngLat([p.figure.lon, p.figure.lat])
     figureMarker.current.getElement().setAttribute('aria-label', p.figureLabel ?? 'Figure')
   }, [ready, p.figure?.lon, p.figure?.lat, p.figureLabel]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const map = mapRef.current; if (!map || !ready) return
+    const src = map.getSource('reach') as maplibregl.GeoJSONSource | undefined; if (!src) return
+    src.setData({ type: 'FeatureCollection', features: p.reach ? [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [circleRing(p.reach, p.reach.km)] } }] : [] })
+  }, [ready, p.reach?.lon, p.reach?.lat, p.reach?.km]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const c = mapRef.current?.getCanvas(); if (c && p.placing) c.style.cursor = 'crosshair' }, [p.placing, ready])
   const syncing = useRef(false)
 
@@ -103,6 +111,7 @@ export default function MapView(p: Props) {
       map.addSource('land', { type: 'geojson', data: L.data.land })
       map.addSource('borders', { type: 'geojson', data: L.data.borders })
       map.addSource(SRC, { type: 'geojson', data: L.data.geometry, promoteId: 'id' })
+      map.addSource('reach', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('hist', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('tx', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('txpts', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
@@ -121,6 +130,8 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'geo-point', type: 'circle', source: SRC, filter: ['==', ['geometry-type'], 'Point'], paint: {
         'circle-radius': ['case', ['==', ['feature-state', 'selected'], true], 9, 6], 'circle-color': fs('color', 'rgba(0,0,0,0)'),
         'circle-stroke-color': pl.text, 'circle-stroke-width': ['case', ['==', ['feature-state', 'selected'], true], 3, 1.5], 'circle-opacity': ['case', ['==', ['feature-state', 'on'], true], 1, 0], 'circle-stroke-opacity': ['case', ['==', ['feature-state', 'on'], true], 1, 0] } })
+      map.addLayer({ id: 'reach-fill', type: 'fill', source: 'reach', paint: { 'fill-color': pl.text, 'fill-opacity': 0.05 } })
+      map.addLayer({ id: 'reach-line', type: 'line', source: 'reach', paint: { 'line-color': pl.text, 'line-width': 1.6, 'line-dasharray': [1.5, 2.5], 'line-opacity': 0.75 } })
       map.addLayer({ id: 'hist-fill', type: 'fill', source: 'hist', paint: { 'fill-color': pl.recon, 'fill-opacity': 0.22 } })
       map.addLayer({ id: 'hist-pat', type: 'fill', source: 'hist', paint: { 'fill-pattern': 'pat-recon', 'fill-opacity': 0.7 } })
       map.addLayer({ id: 'hist-line', type: 'line', source: 'hist', paint: { 'line-color': pl.recon, 'line-width': 2.2, 'line-dasharray': [3, 2] } })

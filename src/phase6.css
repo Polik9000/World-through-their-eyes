@@ -169,3 +169,8 @@
 .stage .maps{transition:opacity .15s}
 /* while placing the figure the map must take the click, whatever empty-state is showing */
 .stage.placing .empty-state{display:none}
+
+/* review fixes: confirmed move of the figure, reach circle note */
+.fig-move{background:var(--accent,#1d4ed8);color:#fff;border:0;border-radius:6px;padding:.5rem .8rem;min-height:44px;cursor:pointer;font:inherit}
+.toast.toast-undo{bottom:4.5rem}
+.toast .linkish{color:inherit;text-decoration:underline;margin-left:.5rem;min-height:32px}

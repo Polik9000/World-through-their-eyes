@@ -7,7 +7,15 @@ import { loadRaw, normalise } from '../../scripts/lib/data.mjs'
 import { buildIndex, resolveKnowledge } from '../../src/lib/resolve'
 import { attestationDate, buildObserver, observerFromId, localIdOf, type LocalCtx } from '../../src/lib/local'
 import { activeAt, areaOf, isLand, locate, nearestHabitable, zoneOf, type Land, type Settlement } from '../../src/lib/settlement'
-import type { Atlas } from '../../src/lib/types'
+import { claimAccess } from '../../src/lib/local'
+import { reachKm, ROLE_REACH_FACTOR } from '../../src/lib/reach'
+import { figureAt } from '../../src/lib/figure'
+import { decodeState, encodeState, DEFAULT_STATE } from '../../src/lib/urlstate'
+// @ts-expect-error plain ESM script modules
+import { loadSettlementRaw, buildSettlement } from '../../scripts/lib/settlement.mjs'
+// @ts-expect-error plain ESM script modules
+import { validateSettlement } from '../../scripts/lib/checks.mjs'
+import type { Atlas, Claim } from '../../src/lib/types'
 
 const raw = normalise(loadRaw()) as Record<string, unknown>
 const atlas = raw as unknown as Atlas
@@ -150,4 +158,63 @@ describe('5. observerFromId respects the validity of the zone', () => {
     expect(observerFromId(ctx, localIdOf(z.id), y, 'commoner', 'reconstruction', 'en')).not.toBeNull()
   })
 })
-void resolveKnowledge
+
+describe('the validator catches the defects the review found', () => {
+  const data = normalise(loadRaw()) as Record<string, unknown>
+  const fresh = () => buildSettlement(JSON.parse(JSON.stringify(loadSettlementRaw())))
+  const errs = (X: unknown) => validateSettlement(X, data).errors.join('\n') as string
+  it('a network member linked before its area was settled is an error', () => {
+    const X = fresh(); const n = X.networks.find((q: any) => q.id === 'pacific-voyaging'); n.extended = n.extended.map((m: any) => (m.area === 'hawaii' ? { area: 'hawaii', contact: 'hypothetical' } : m))
+    expect(errs(X)).toMatch(/anachronism.*hawaii|hawaii.*anachronism/)
+  })
+  it('every authored network passes (no member precedes the first settlement of its area)', () => { expect(errs(fresh())).not.toMatch(/anachronism/) })
+  it('contact "attested" needs references, an island centre must lie in its area, and settlement dates may not precede the area', () => {
+    const X = fresh(); X.networks[0].core[0] = { ...X.networks[0].core[0], contact: 'attested' }; expect(errs(X)).toMatch(/attested.*refs/)
+    const Y = fresh(); Y.islands[0].lon += 90; expect(errs(Y)).toMatch(/outside area/)
+    const Z = fresh(); const i = Z.islands.find((q: any) => q.areaId === 'western-polynesia'); i.settledFrom = -2000; expect(errs(Z)).toMatch(/precedes/)
+  })
+})
+
+describe('what a historical individual recorded is not what a typical person knew', () => {
+  const claim = (attribution: string) => ({ attribution } as unknown as Claim)
+  it('group-level attributions reach by role; personal ones never count as group knowledge', () => {
+    expect(claimAccess(claim('community_accessible'), 'commoner', false)).toBe('group')
+    expect(claimAccess(claim('profession_accessible'), 'commoner', false)).toBe('none')
+    expect(claimAccess(claim('profession_accessible'), 'merchant', false)).toBe('group')
+    for (const r of ['commoner', 'merchant', 'official', 'scholar'] as const) for (const a of ['personally_experienced', 'personally_documented']) expect(claimAccess(claim(a), r, true)).toBe('individual')
+  })
+  it('in reconstruction mode an individual-only record shows as a hypothesis labelled so, in strict mode it is absent', () => {
+    const z = S.zones.filter((q) => q.documentedPerspectiveId).find((q) => { const y = Math.round((Math.max(q.from, -3000) + q.to) / 2) || 1; return buildObserver(ctx, q, y, 'scholar', 'reconstruction', 'en').counts.individualOnly > 0 })
+    if (!z) return // data without individual-only claims: nothing to show
+    const y = Math.round((Math.max(z.from, -3000) + z.to) / 2) || 1
+    const rec = buildObserver(ctx, z, y, 'scholar', 'reconstruction', 'en'), strict = buildObserver(ctx, z, y, 'scholar', 'attested', 'en')
+    expect(rec.individualIds.every((id) => rec.resolution.features.get(id)?.status === 'reconstructed' || rec.resolution.features.get(id)?.primary.claim.recon?.ring === 'individual')).toBe(true)
+    expect(strict.individualIds.some((id) => strict.resolution.features.has(id))).toBe(false)
+  })
+})
+
+describe('reach scale and position', () => {
+  it('the role changes how far a person reaches; a merchant reaches further than a commoner of the same way of life', () => {
+    expect(reachKm('farmers', 'merchant')).toBeGreaterThan(reachKm('farmers', 'commoner'))
+    expect(ROLE_REACH_FACTOR.commoner).toBe(1)
+  })
+  it('position changes the estimate but the society (who the person is) stays the same across a small move', () => {
+    const a = figureAt(ctx, land, { lon: 100, lat: 62 }, 500, 'commoner', 'reconstruction', 'en'), b = figureAt(ctx, land, { lon: 100.05, lat: 62 }, 500, 'commoner', 'reconstruction', 'en')
+    expect(a.zone?.id).toBe(b.zone?.id); expect(a.observer?.positionBased).toBe(true)
+    const f = (r: typeof a) => [...r.observer!.resolution.features.keys()].sort().join()
+    expect(f(a)).toBe(f(b))
+  })
+  it('performance: an observer with a position is built in a few milliseconds', () => {
+    const t0 = performance.now(); for (let i = 0; i < 60; i++) figureAt(ctx, land, { lon: 100 + i * 0.1, lat: 62 }, 500, 'merchant', 'reconstruction', 'en', null, false)
+    expect((performance.now() - t0) / 60).toBeLessThan(25)
+  })
+})
+
+describe('shared links', () => {
+  it('a local pick and the evidence mode survive a round trip, and an unknown pick falls back to the best society', () => {
+    const st = { ...DEFAULT_STATE, figure: { lon: 100, lat: 62 }, figureLock: 'local:no-such-zone', evidence: 'attested' as const, year: 500 }
+    const back = decodeState(encodeState(st)); expect(back.evidence).toBe('attested'); expect(back.figureLock).toBe('local:no-such-zone')
+    const r = figureAt(ctx, land, { lon: 100, lat: 62 }, 500, 'commoner', 'reconstruction', 'en', 'no-such-zone')
+    expect(r.zone).not.toBeNull()
+  })
+})

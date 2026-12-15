@@ -6,6 +6,7 @@ import type { Key, T } from '../i18n'
 import { baseIdOf } from '../lib/coverage'
 import { areaOf, txt, type Settlement, type Pos } from '../lib/settlement'
 import { isLocalId, type Evidence } from '../lib/local'
+import { REGION_FACTOR, roundReach } from '../lib/reach'
 
 /** "Who am I here and now": the local person the figure stands for, what that person probably knew, and how far that can be trusted.
  *  The facts come from three separate layers (who lived here, what is documented, what is estimated); this card keeps them apart. */
@@ -44,7 +45,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
           {manual && <p className="note"><button className="linkish" data-testid="figure-auto" onClick={onAuto}>{t('fgAuto')}</button></p>}
         </> : <>
           <p className="unavailable" data-testid="figure-none"><strong>{t('fgNoPerspTitle')}</strong> {loc.status !== 'ok' ? txt(loc.reason, lang) : ''}</p>
-          {result.nearest && <p className="note"><button className="linkish" data-testid="figure-nearest-panel" onClick={() => onNearest(result.nearest!)}>{t('fgGoNearest').replace('{km}', String(result.nearest.km))}</button></p>}
+          {result.nearest && <p className="note"><button className="fig-move" data-testid="figure-nearest-panel" onClick={() => onNearest(result.nearest!)}>{t('fgGoNearest').replace('{km}', String(result.nearest.km))}</button></p>}
         </>}
         {!observerView && <p className="note" data-testid="figure-mode-note">{t('fgNoteMode').replace('{name}', obs?.perspective.shortName ?? '')}</p>}
       </div>
@@ -56,16 +57,22 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
           {evidence === 'reconstruction' && <li data-tier="hypothetical"><b>{obs.counts.hypothetical}</b> <span>{t('fgTierHypothetical')}</span></li>}
         </ul>
         <p className="note fig-rel" data-testid="figure-reliability" data-level={obs.reliability}>{t('fgReliability')}: <strong>{t(`fgRel_${obs.reliability}` as Key)}</strong></p>
+        {obs.counts.documented > 0 && <p className="note" data-testid="figure-attested-note">{t('fgAttestedNote')}</p>}
         {evidence === 'attested' && obs.counts.documented === 0 && <p className="note" data-testid="figure-attested-empty">{t('fgAttestedEmpty')}</p>}
+        {obs.counts.individualOnly > 0 && <p className="note" data-testid="figure-individual-only">{t('fgIndividualNote').replace('{n}', String(obs.counts.individualOnly))}</p>}
         {obs.counts.withheld > 0 && <p className="note" data-testid="figure-withheld">{t('fgWithheld').replace('{n}', String(obs.counts.withheld))}</p>}
         <details className="fig-details"><summary>{t('fgHowEstimated')}</summary>
           <p>{t('fgMethod')}</p>
+          <p className="note" data-testid="figure-reach">{obs.positionBased ? t('fgPositionBased') : t('fgNoPosition')}{obs.positionBased && evidence === 'reconstruction' ? ' ' + t('fgReach').replace('{near}', String(roundReach(obs.reachKm))).replace('{region}', String(roundReach(obs.reachKm * REGION_FACTOR))) : ''}</p>
           <ul>
             <li><b>{t('fgRingHome')}:</b> {list(obs.homeAreas)}</li>
-            {evidence === 'reconstruction' && obs.adjacentAreas.length > 0 && <li><b>{t('fgRingAdjacent')}:</b> {list(obs.adjacentAreas)}</li>}
+            {evidence === 'reconstruction' && obs.bands.near.filter((a) => !obs.homeAreas.includes(a)).length > 0 && obs.positionBased && <li><b>{t('fgRingNear')}:</b> {list(obs.bands.near.filter((a) => !obs.homeAreas.includes(a)))}</li>}
+            {evidence === 'reconstruction' && (obs.positionBased ? obs.bands.region.length > 0 : obs.adjacentAreas.length > 0) && <li><b>{obs.positionBased ? t('fgRingWider') : t('fgRingAdjacent')}:</b> {list(obs.positionBased ? obs.bands.region : obs.adjacentAreas)}</li>}
             {evidence === 'reconstruction' && obs.networks.length > 0 && <li><b>{t('fgRingNetwork')}:</b> {obs.networks.map((n) => txt(n.name, lang)).join('; ')}</li>}
           </ul>
           <p className="note">{t('fgNotCitations')}</p>
+          {obs.backgroundRefs.length > 0 && <details data-testid="figure-background"><summary>{t('reconBackground')} ({obs.backgroundRefs.length})</summary>
+            <ul>{obs.backgroundRefs.map((id) => <li key={id}><cite>{atlas.sources.find((x) => x.id === id)?.title ?? id}</cite></li>)}</ul></details>}
         </details>
       </section>}
       <div className="fig-evidence" role="group" aria-label={t('fgEvidenceMode')}>

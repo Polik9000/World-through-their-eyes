@@ -48,7 +48,9 @@ export function styleCompare(a: Resolution, b: Resolution, theme: Theme, cat: Ge
     const ca = fa?.primary.claim.coverage, cb = fb?.primary.claim.coverage
     const ta = fa ? drawTarget(id, ca, cat) : null, tb = fb ? drawTarget(id, cb, cat) : null
     if (s.state === 'both' && ta && tb) {
-      if (ta.id === tb.id && !ta.unresolved) put(ta, 'both', !s.sameClass, ca)
+      // The same drawn shape is not proof of the same area: when the claims cover different extents it is drawn faint and dashed, never as plainly shared.
+      if (ta.id === tb.id && !ta.unresolved && s.relation === 'same_feature_different_extent') { put(ta, 'both', false, ca); const x = styles.get(ta.id)!; styles.set(ta.id, { ...x, opacity: 0.35, dashed: true }) }
+      else if (ta.id === tb.id && !ta.unresolved) put(ta, 'both', !s.sameClass, ca)
       else { put(ta, 'onlyA', false, ca); if (tb.id !== ta.id) put(tb, 'onlyB', false, cb) }
     } else if (s.state === 'onlyA' && ta) put(ta, 'onlyA', false, ca)
     else if (s.state === 'onlyB' && tb) put(tb, 'onlyB', false, cb)

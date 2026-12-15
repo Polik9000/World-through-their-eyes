@@ -5,6 +5,7 @@ import { geoContains, geoDistance } from 'd3-geo'
 import { forProjection } from '../components/World'
 import { CLASS_ORDER, perspectiveExistsAt, resolveKnowledge, type Index } from './resolve'
 import type { KnowledgeClass, ScenarioIndexEntry } from './types'
+import { anchorsFor, type Anchor } from './anchors'
 
 export const ROLES = ['commoner', 'merchant', 'official', 'scholar'] as const
 export type RoleId = (typeof ROLES)[number]
@@ -15,7 +16,11 @@ const SCENARIO_ROLE: Record<string, RoleId> = { 'red-sea-merchant-mariner': 'mer
 /** Places closer than this to a point feature (settlement, island) count as "here". */
 export const NEAR_KM = 300
 export interface FigurePos { lon: number; lat: number }
-export interface FigureMatch { perspectiveId: string; best: KnowledgeClass; featureIds: string[]; type: string }
+/** `home`: the perspective's own people lived here in this year; `sphere`: part of its area of rule or settlement (uncertain); `report`: it only wrote about this place. */
+export type Locality = 'home' | 'sphere' | 'report'
+export interface FigureMatch { perspectiveId: string; best: KnowledgeClass; featureIds: string[]; type: string; locality: Locality; basis?: { en: string; cs: string }; evidence?: string[] }
+/** local = a perspective whose own people lived here; sphere = only within a perspective's area of rule or settlement; none = no documented local perspective. */
+export type FigureStatus = 'local' | 'sphere' | 'none'
 export interface FigureResult {
   here: string[]
   /** Perspectives with documented knowledge of this place in this year, strongest evidence first. */
@@ -24,6 +29,11 @@ export interface FigureResult {
   scenarios: ScenarioIndexEntry[]
   /** True when the role is `commoner`: only collective evidence exists, never an ordinary person's own account. */
   collectiveOnly: boolean
+  status: FigureStatus
+  /** More than one perspective of the same rank is local here: the person should choose. */
+  ambiguous: boolean
+  /** The perspective the map should show for this observer, or null when none is documented. */
+  follow: string | null
 }
 type Shape = { id: string; g: GeoJSON.Geometry; point: boolean }
 const shapeCache = new WeakMap<object, Shape[]>()
@@ -39,6 +49,15 @@ function shapesOf(fc: GeoJSON.FeatureCollection): Shape[] {
   }
   return s
 }
+/** True when the figure is inside an anchor: within its radius of a point feature, or inside its (historical, inline) polygon. Modern outlines never count. */
+export function inAnchor(fc: GeoJSON.FeatureCollection, a: Anchor, pos: FigurePos): boolean {
+  const shapes = shapesOf(fc)
+  return a.featureIds.some((id) => {
+    const s = shapes.find((x) => x.id === id); if (!s) return false
+    if (s.point) { const c = (s.g as GeoJSON.Point).coordinates; return geoDistance([c[0], c[1]], [pos.lon, pos.lat]) * 6371 <= a.radiusKm }
+    return geoContains(s.g as never, [pos.lon, pos.lat])
+  })
+}
 /** Feature ids at a point: containing polygons plus point features within NEAR_KM. */
 export function featuresAt(fc: GeoJSON.FeatureCollection, pos: FigurePos): string[] {
   const out: string[] = []
@@ -48,26 +67,38 @@ export function featuresAt(fc: GeoJSON.FeatureCollection, pos: FigurePos): strin
   }
   return out
 }
+const LOCALITY_RANK: Record<Locality, number> = { home: 0, sphere: 1, report: 2 }
+const COLLECTIVE = (type: string) => type !== 'individual' && type !== 'aggregate'
 export function figureAt(index: Index, fc: GeoJSON.FeatureCollection, pos: FigurePos, year: number, role: RoleId): FigureResult {
   const here = featuresAt(fc, pos), set = new Set(here), matches: FigureMatch[] = []
+  // Where the figure is "at home": the anchors of each collective perspective alive in this year (src/lib/anchors.ts), never who merely wrote about it.
+  const localKind = new Map<string, { kind: Locality; basis: { en: string; cs: string }; evidence: string[] }>()
+  for (const p of index.atlas.perspectives) {
+    if (!COLLECTIVE(p.type) || !perspectiveExistsAt(p, year, index.atlas)) continue
+    const hits = anchorsFor(p.id, year).filter((a: Anchor) => inAnchor(fc, a, pos))
+    const a = hits.find((h) => h.kind === 'home') ?? hits[0]
+    if (a) localKind.set(p.id, { kind: a.kind, basis: a.basis, evidence: a.evidence })
+  }
   for (const p of index.atlas.perspectives) {
     if (p.type === 'aggregate' || !perspectiveExistsAt(p, year, index.atlas)) continue
     const res = resolveKnowledge(index, p.id, year)
     const hit = [...res.features.values()].filter((f) => set.has(f.featureId) && f.cls !== 'no_evidence' && f.cls !== 'documented_unknown')
-    if (!hit.length) continue
     hit.sort((a, b) => CLASS_ORDER.indexOf(a.cls) - CLASS_ORDER.indexOf(b.cls))
-    matches.push({ perspectiveId: p.id, best: hit[0].cls, featureIds: hit.map((h) => h.featureId).sort(), type: p.type })
+    const loc = localKind.get(p.id)
+    if (!hit.length && !loc) continue
+    matches.push({ perspectiveId: p.id, best: hit[0]?.cls ?? 'no_evidence', featureIds: hit.map((h) => h.featureId).sort(), type: p.type, locality: loc?.kind ?? 'report', basis: loc?.basis, evidence: loc?.evidence })
   }
-  // role lens: the individual perspectives are named people, so they only stay for roles that have a researched scenario
-  const rank = (m: FigureMatch) => CLASS_ORDER.indexOf(m.best) * 10 + (m.type === 'individual' ? 5 : 0)
+  // Local perspectives first (home, then sphere), then those that only wrote about the place; inside a group the strongest evidence leads.
+  const rank = (m: FigureMatch) => LOCALITY_RANK[m.locality] * 100 + CLASS_ORDER.indexOf(m.best) * 10 + (m.type === 'individual' ? 5 : 0)
   matches.sort((a, b) => rank(a) - rank(b) || a.perspectiveId.localeCompare(b.perspectiveId))
   const scenarios = (index.atlas.scenarioIndex ?? []).filter((r) => SCENARIO_ROLE[r.id] === role && year >= r.validFrom && year <= r.validTo && set.has(r.regionFeatureId))
-  return { here, matches, scenarios, collectiveOnly: role === 'commoner' }
+  const local = matches.filter((m) => m.locality !== 'report' && COLLECTIVE(m.type))
+  const top = local[0]
+  const status: FigureStatus = !top ? 'none' : top.locality === 'home' ? 'local' : 'sphere'
+  return { here, matches, scenarios, collectiveOnly: role === 'commoner', status, ambiguous: !!top && local.filter((m) => m.locality === top.locality).length > 1, follow: top?.perspectiveId ?? null }
 }
-/** The perspective the timeline should follow: the best collective match (civilisation, community or group) when one exists. */
-export function followPerspective(r: FigureResult): string | null {
-  return (r.matches.find((m) => m.type !== 'individual') ?? r.matches[0])?.perspectiveId ?? null
-}
+/** The perspective the timeline should follow: the best LOCAL collective perspective, or null when none is documented here and then. */
+export function followPerspective(r: FigureResult): string | null { return r.follow }
 export const formatPos = (p: FigurePos) => `${Math.abs(p.lat).toFixed(1)}° ${p.lat >= 0 ? 'N' : 'S'}, ${Math.abs(p.lon).toFixed(1)}° ${p.lon >= 0 ? 'E' : 'W'}`
 export const parsePos = (v: string | null): FigurePos | null => {
   if (!v) return null

@@ -429,9 +429,46 @@ try {
   await go(fo, '#p=han-china&y=500&m=known&fg=-155.5,19.6')
   check('Hawaii 500 (not yet settled): no perspective', (await fo.locator('[data-testid="no-perspective"]').count()) === 1)
   const stuck = (await fo.locator('[data-testid="no-perspective"]').count()) === 1
-  const hp = await fo.locator('[data-testid="figure-pawn"]').boundingBox(), hawaiiFg = decodeURIComponent(await hashOf(fo)).match(/fg=([^&]+)/)[1]
-  await fo.mouse.move(hp.x + hp.width / 2, hp.y + hp.height / 2); await fo.mouse.down(); await fo.mouse.move(hp.x + 520, hp.y - 60, { steps: 10 }); await fo.mouse.up(); await fo.waitForTimeout(1200)
-  check('the pawn is not trapped by the no-perspective card: it can be dragged out of an unsettled place', stuck && decodeURIComponent(await hashOf(fo)).match(/fg=([^&]+)/)[1] !== hawaiiFg)
+  // The figure must not be hidden or covered by any overlay (panel or card): geometric overlap of their boxes with the figure's, and what receives a click at its centre.
+  const topAtPawn = (pg) => pg.evaluate(() => {
+    const pr = document.querySelector('[data-testid="figure-pawn"]').getBoundingClientRect(), hit = (e) => { if (!e || getComputedStyle(e).display === 'none') return false; const r = e.getBoundingClientRect(); return r.width > 0 && pr.left < r.right && pr.right > r.left && pr.top < r.bottom && pr.bottom > r.top }
+    const panel = document.querySelector('.figure-panel'), card = document.querySelector('[data-testid="no-perspective"]')
+    if (panel && getComputedStyle(panel).position === 'absolute' && hit(panel)) return 'panel'
+    if (hit(card)) return 'card'
+    const e = document.elementFromPoint(pr.x + pr.width / 2, pr.y + pr.height / 2)
+    return e && (e.closest('.figure-panel') || e.closest('.empty-state')) ? 'overlay' : 'clear'
+  })
+  const dragPawn = async (pg, dx, dy) => {
+    const b = await pg.locator('[data-testid="figure-pawn"]').boundingBox(), before = decodeURIComponent(await hashOf(pg)).match(/fg=([^&]+)/)[1]
+    await pg.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await pg.mouse.down(); await pg.mouse.move(b.x + b.width / 2 + dx, b.y + b.height / 2 + dy, { steps: 10 }); await pg.mouse.up()
+    await pg.waitForFunction((h) => { const m = decodeURIComponent(location.hash).match(/fg=([^&]+)/); return !!m && m[1] !== h }, before, { timeout: 8000 }).catch(() => {})
+    return { before, after: decodeURIComponent(await hashOf(pg)).match(/fg=([^&]+)/)?.[1] }
+  }
+  const hawaiiFg = decodeURIComponent(await hashOf(fo)).match(/fg=([^&]+)/)[1], coveredBy = await topAtPawn(fo)
+  const dragged = await dragPawn(fo, 520, -60)
+  check('the pawn is not trapped by the no-perspective card: it can be dragged out of an unsettled place', stuck && coveredBy === 'clear' && dragged.after !== hawaiiFg, `what covers the pawn: ${coveredBy}; ${dragged.before} -> ${dragged.after}`)
+  if (!(stuck && coveredBy === 'clear' && dragged.after !== hawaiiFg)) await fo.screenshot({ path: SHOTS + '/pawn-trapped.png' })
+  // Fonts differ between machines (the CI runner wraps the card text differently): a taller card must never end up on top of the figure and swallow the drag.
+  const tall = await open({ width: 1280, height: 800 }, '#p=han-china&y=500&m=known&fg=-155.5,19.6', 'world'); await tall.addStyleTag({ content: '.figure-panel{font-size:18px}.empty-state.soft{font-size:18px}' }); await tall.waitForTimeout(1200)
+  const tallCover = await topAtPawn(tall), tallDrag = await dragPawn(tall, 300, 80)
+  check('with larger text (a taller card) the figure is still not covered and can be dragged out', tallCover === 'clear' && tallDrag.after !== tallDrag.before, `what covers the pawn: ${tallCover}; ${tallDrag.before} -> ${tallDrag.after}`)
+  for (const [w, h] of [[1280, 720], [1366, 768], [1024, 700]]) {
+    const vp = await open({ width: w, height: h }, '#p=han-china&y=500&m=known&fg=-155.5,19.6', 'world'); await vp.waitForTimeout(1500)
+    check(`the pawn is not hidden by the figure card or the no-perspective card at ${w}x${h}`, (await topAtPawn(vp)) === 'clear')
+  }
+  // Phone: an unsettled place keeps the figure controllable
+  const pm = await open({ width: 390, height: 844 }, '#p=han-china&y=500&m=known&fg=-155.5,19.6', 'world'); await pm.waitForTimeout(1500)
+  const fits = async (sel) => { const b = await pm.locator(sel).first().boundingBox(); return !!b && b.x >= -1 && b.y >= -1 && b.x + b.width <= 391 && b.y + b.height <= 845 }
+  check('phone, unsettled place: card shown, figure on top of it, controls inside the screen, no horizontal overflow', (await pm.locator('[data-testid="no-perspective"]').count()) === 1 && (await topAtPawn(pm)) === 'clear' && (await fits('[data-testid="figure-remove"]')) && (await pm.evaluate(() => document.documentElement.scrollWidth <= 391)))
+  await pm.screenshot({ path: SHOTS + '/phone-unsettled.png' })
+  const pdr = await dragPawn(pm, 140, 60)
+  check("phone, unsettled place: the figure can be dragged", pdr.after !== pdr.before, `${pdr.before} -> ${pdr.after}`)
+  await go(pm, '#p=han-china&y=500&m=known&fg=-30,0'); await pm.waitForTimeout(500)
+  check('phone, open sea: the move button is on screen and the figure is on top', (await fits('[data-testid="figure-nearest"]')) && (await topAtPawn(pm)) === 'clear')
+  await pm.locator('[data-testid="figure-nearest"]').click(); await pm.waitForTimeout(700)
+  check('phone, open sea: the move to the nearest inhabited place works and can be undone', (await pm.locator('[data-testid="no-perspective"]').count()) === 0 && (await pm.locator('[data-testid="move-undo"]').count()) === 1)
+  await pm.locator('[data-testid="move-undo"]').click(); await pm.waitForTimeout(500); await pm.locator('[data-testid="figure-remove"]').click(); await pm.waitForTimeout(500)
+  check('phone, unsettled place: Remove figure is reachable', (await pm.locator('[data-testid="figure-pawn"]').count()) === 0)
   await go(fo, '#p=han-china&y=500&m=known&fg=-155.5,19.6')
   await fo.locator('[data-testid="figure-remove"]').click(); await fo.waitForTimeout(500)
   check('"Remove figure" is clickable in the no-perspective state', (await fo.locator('[data-testid="figure-pawn"]').count()) === 0 && !/fg=/.test(await hashOf(fo)))

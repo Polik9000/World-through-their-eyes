@@ -174,3 +174,9 @@
 .fig-move{background:var(--accent,#1d4ed8);color:#fff;border:0;border-radius:6px;padding:.5rem .8rem;min-height:44px;cursor:pointer;font:inherit}
 .toast.toast-undo{bottom:4.5rem}
 .toast .linkish{color:inherit;text-decoration:underline;margin-left:.5rem;min-height:32px}
+
+/* the figure's panel and the no-perspective card never hide or trap the figure (see src/lib/useAvoidPawn.ts) */
+.figure-panel[data-side="right"]{left:auto;right:12px}
+.empty-state.soft[data-pos="bottom"]{top:auto;bottom:12px}
+.empty-state.soft{pointer-events:none}.empty-state.soft button,.empty-state.soft a{pointer-events:auto}
+@media(max-width:600px){.empty-state.soft{padding:8px 10px;gap:4px;max-height:40%}.empty-state.soft h2,.empty-state.soft p.note{display:none}.empty-state.soft p{margin:0;font-size:12px}.empty-state.soft button{font-size:13px;padding:6px 10px;min-height:40px}}

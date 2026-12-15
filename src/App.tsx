@@ -19,6 +19,7 @@ const WorldMapViewer = lazy(() => import('./components/WorldMapViewer'))
 import About from './components/About'
 import FigurePanel from './components/FigurePanel'
 import { loadCsDict, setDataLocale, translate, type Dict } from './lib/l10n'
+import { useAvoidPawn } from './lib/useAvoidPawn'
 import { figureAt, figureChangeYears, formatPos, ROLES, type FigurePos, type RoleId } from './lib/figure'
 import { buildObserver, isLocalId, localIdOf, areaFeatureId, observerChangeYears, observerFromId, perspectiveFor, zoneIdOf, type LocalCtx, type Observer } from './lib/local'
 import { activeAt, areaOf, cultureStrip, locate, nearestHabitable, txt, zoneOf } from './lib/settlement'
@@ -172,6 +173,7 @@ export default function App() {
   const observerView = s.mode === 'known' || s.mode === 'recon' || s.mode === 'transmission' || s.mode === 'compare'
   const noPerspective = figureDrives && !figureRes?.observer
   // Placing or moving the figure hands control back to the observer: any manual choice is cleared, and a running comparison keeps A as the figure.
+  useAvoidPawn()
   const placeFigure = useCallback((p: FigurePos) => { setPlacing(false); setS((o) => ({ ...o, figure: p, figureLock: null })) }, [])
   // A place where nobody lived (open sea, ice sheet) keeps the figure where the person put it, so that such places can be explored; the move to the nearest inhabited place is offered, never forced.
   const [undoMove, setUndoMove] = useState<{ from: FigurePos; msg: string } | null>(null)

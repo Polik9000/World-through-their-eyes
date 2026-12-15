@@ -50,3 +50,10 @@ An external review found five groups of problems. Each was **reproduced on commi
 Verified: `npm run check` (data validation 0 errors; unit tests; tsc; build); the real app in Chromium (desktop 1280×800 and phone 390×844) through the e2e suite and the screenshots in `docs/screenshots/local-perspective-review/`; the old build was run side by side for the "before" screenshots.
 
 Not verified: historical accuracy of any estimate (no expert review), the island coordinates (rounded from general geography, `unreviewed`), the reach scales (conservative heuristics without a source), and any link as `attested` (none is marked). Positions use coarse area polygons; the reach circle is not clipped to land.
+
+## CI follow-up: pawn covered by overlays (run 49639478476)
+
+**Symptom.** GitHub CI e2e 163/164: "the pawn is not trapped by the no-perspective card: it can be dragged out of an unsettled place" failed (locally it passed).
+**Cause.** The figure panel (absolute, bottom-left) and the no-perspective card (absolute, top-centre) are drawn over the map. In Hawaii 500 the pawn sits ~3 px above the default panel top at 1280x800, so with slightly taller text (different fonts on the runner) the panel covered the pawn and swallowed `mouse.down`. On a 390x844 phone the card covered the pawn completely. This was a real usability bug, not only a flaky test.
+**Fix.** `src/lib/useAvoidPawn.ts` moves the panel to the right / the card to the bottom when they would overlap the pawn; the card ignores pointer events except on its buttons; on phones the card is compacted. The test assertions were not weakened: it still requires the pawn not to be covered and `fg=` to change after the drag; waiting is now on that condition instead of a fixed delay. New checks cover larger text, 1280x720 / 1366x768 / 1024x700 and a 390x844 phone.
+**Verification (local).** The new checks fail on the previous commit (39/47 in the focused section) and pass on the fix; 7 repeated focused runs 47/47; 2 full e2e runs 173/173; unit 318/318; research queue/report regenerate with no diff, twice.

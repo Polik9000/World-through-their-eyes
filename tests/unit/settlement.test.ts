@@ -42,8 +42,8 @@ describe('settlement: examples from the brief', () => {
     expect(at(-155.5, 19.6, 1000 - 1).status).toBe('uninhabited')
     expect(at(-19, 65, 500).status).toBe('uninhabited')
   })
-  it('there is no model beyond 1800, and the year changes the society while the place stays', () => {
-    expect(at(-99.13, 19.43, 1900).status).toBe('out_of_range')
+  it('there is no model beyond 2026, and the year changes the society while the place stays', () => {
+    expect(at(-99.13, 19.43, 2027).status).toBe('out_of_range')
     const strip = cultureStrip(S, land, { lon: -99.13, lat: 19.43 })
     expect(strip.length).toBeGreaterThan(4)
     expect(strip[0].from).toBe(-3000)

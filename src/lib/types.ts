@@ -33,7 +33,7 @@ export interface Claim {
   /** Only on modelled (never authored) claims of the local-perspective layer: how the estimate was made. */
   recon?: ReconBasis
 }
-export type ReconRing = 'home' | 'adjacent' | 'network' | 'network_extended' | 'society' | 'individual'
+export type ReconRing = 'information' | 'home' | 'adjacent' | 'network' | 'network_extended' | 'society' | 'individual'
 export interface ReconBasis { tier: 'probable' | 'hypothetical'; ring: ReconRing; zoneId: string; role: string; networkId?: string; basisKinds: string[]
   /** Distance from the figure to the nearest edge of the area (0 inside), when the estimate depends on where the figure stands. */
   distanceKm?: number

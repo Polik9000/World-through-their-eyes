@@ -75,7 +75,11 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
    el.setAttribute('transform',fig.current.original)
    fig.current=null
  }
- const toLonLat=(cx:number,cy:number)=>{const el=ref.current;const m=el?.getScreenCTM();if(!el||!m)return null;const pt=el.createSVGPoint();pt.x=cx;pt.y=cy;const q=pt.matrixTransform(m.inverse()),ll=projection.invert!([q.x,q.y]);return ll&&Number.isFinite(ll[0])&&Number.isFinite(ll[1])&&Math.abs(ll[1])<=85?{lon:ll[0],lat:ll[1]}:null}
+ const toLonLat=(cx:number,cy:number)=>{const el=ref.current;const m=el?.getScreenCTM();if(!el||!m)return null;const pt=el.createSVGPoint();pt.x=cx;pt.y=cy;const q=pt.matrixTransform(m.inverse()),ll=projection.invert!([q.x,q.y]);if(!ll||!ll.every(Number.isFinite)||Math.abs(ll[1])>85)return null
+   // D3 can wrap a coordinate in the outer margin through the antimeridian.
+   const projected=projection(ll)
+   return projected&&Math.hypot(projected[0]-q.x,projected[1]-q.y)<.01?{lon:ll[0],lat:ll[1]}:null
+ }
  const reachD=reach?path(geoCircle().center([reach.lon,reach.lat]).radius(reach.km/111.2)()):null
  const figXY=figure?projection([figure.lon,figure.lat]):null
  return <div className="world" data-testid="equal-earth" data-zoom={cam.k}><svg ref={ref} tabIndex={0} role="group" aria-label={title+' · Equal Earth'} viewBox={`${cam.x-550/cam.k} ${cam.y-267.5/cam.k} ${1100/cam.k} ${535/cam.k}`} onDoubleClick={()=>{if(!placing)zoom(1.7)}} onClick={e=>{if(placing&&onFigure&&!moved.current){const ll=toLonLat(e.clientX,e.clientY);if(ll)onFigure(ll)}}} data-placing={placing?'1':undefined}

@@ -86,7 +86,7 @@ export default function Timeline(p: Props) {
         </div>
       </div>
       {p.strip && p.strip.length > 0 && (
-        <div className="tl-strip" role="img" aria-label={t('tlStripLabel')} data-testid="culture-strip">
+        <div className="tl-strip" role="group" aria-label={t('tlStripLabel')} data-testid="culture-strip">
           {p.strip.map((b) => {
             const l = yearToSlider(b.from), r = yearToSlider(b.to) + 1 / (toAstronomical(MAX_YEAR) - toAstronomical(MIN_YEAR))
             return <button key={b.from} type="button" className={`tl-seg${b.id ? '' : ' none'}${b.generic ? ' generic' : ''}${b.current ? ' current' : ''}`} data-cert={b.certainty ?? ''} data-zone={b.id ?? ''}

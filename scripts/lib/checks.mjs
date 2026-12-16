@@ -495,6 +495,35 @@ export function validateSettlement(S, data) {
   }
   for (const a of S.areas) if (a.island && !(S.islands || []).some((i) => i.areaId === a.id) && !LAND_ISLAND_REGIONS.has(a.id)) warn(`area "${a.id}": island region without island masks (it must then rely on the coarse land outline)`)
   for (const u of S.uninhabited) { const w = `uninhabited "${u.id}"`; bi(u.name, w); bi(u.reason, w); ring(u.polygon, w); year(u.from, w); year(u.to, w) }
+  let start = 1801
+  for (const era of S.epochs) {
+    if (era.from !== start || !(era.km > 0)) err('invalid modern epoch or gap')
+    start = era.to + 1
+  }
+  if (start !== S.range.to + 1) err('incomplete modern epochs')
+  for (const row of [...S.epochs,...S.channels]) {
+    const w = row.name?.en || 'information'
+    year(row.from,w); year(row.to,w); bi(row.name,w)
+    if (row.from > row.to || !row.refs?.length) err(w + ': invalid duration or missing context')
+    for (const key of row.refs ?? []) {
+      const ref = S.bibliography[key]
+      if (!ref?.title || !ref.url?.startsWith('https://')) err(w + ': unknown context ' + key)
+    }
+  }
+  for (const c of S.channels) {
+    const origins = [c.zones?.length, c.areas?.length, c.international === true].filter(Boolean)
+    if (!c.targets?.length || origins.length !== 1 || !c.roles || (!c.international && !Object.keys(c.roles).length))
+      err('incomplete information channel')
+    if (c.international && Object.values(c.roles ?? {}).some(t => t !== 'hypothetical'))
+      err('international media can only support hypotheses')
+    for (const id of c.zones ?? []) {
+      const z = S.zones.find(q => q.id === id)
+      if (!z || z.from > c.to || z.to < c.from) err('inactive origin ' + id)
+    }
+    for (const id of [...(c.areas ?? []),...(c.targets ?? [])]) if (!A.has(id)) err('unknown information area ' + id)
+    for (const [role,tier] of Object.entries(c.roles ?? {}))
+      if (!['commoner','merchant','official','scholar'].includes(role) || !['probable','hypothetical'].includes(tier)) err('invalid information role or tier')
+  }
   data.settlementRefs = [...refs]
   return { errors, warnings }
 }

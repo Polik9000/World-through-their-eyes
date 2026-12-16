@@ -3,7 +3,7 @@
 //   R (km) = scale of the way of life  x  multiplier of the role
 //   within R of the figure         -> the immediate surroundings (a person of that role knows them first-hand)
 //   between R and 3R               -> the wider home region and neighbours (known by hearsay, trade and kinship)
-//   beyond 3R                      -> distant: only exchange networks can make it a hypothesis, and not for every role
+//   beyond 3R                      -> distant: requires an exchange network or a dated information channel
 import type { Economy, Pos, Ring } from './settlement'
 import type { RoleId } from './roles'
 

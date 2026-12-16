@@ -62,12 +62,12 @@ describe('figure as observer: a local person, derived from place and year', () =
     expect(a.observer!.year).toBe(-1); expect(b.observer!.year).toBe(1)
     expect(figureChangeYears(ctx, land, ROME, 'commoner').every((y) => y !== 0)).toBe(true)
   })
-  it('where nobody lived there is no perspective, a reason, and (where possible) the nearest inhabited place; the model stops at 1800', () => {
+  it('where nobody lived there is no perspective, a reason, and (where possible) the nearest inhabited place; the model stops at 2026', () => {
     const sea = at({ lon: -30, lat: 0 }, 500); expect(sea.observer).toBeNull(); expect(sea.located.status).toBe('ocean')
     expect(at({ lon: 0, lat: -80 }, 500).observer).toBeNull()
     const ice = at({ lon: -165, lat: 20 }, 500); expect(ice.observer).toBeNull()
     expect(at({ lon: -20, lat: 65 }, 500).nearest).toBeTruthy()
-    expect(at(ROME, 1900).located.status).toBe('out_of_range'); expect(at(ROME, 1900).observer).toBeNull()
+    expect(at(ROME, 2027).located.status).toBe('out_of_range'); expect(at(ROME, 2027).observer).toBeNull()
   })
   it('never makes an individual traveller the local person', () => {
     const ind = new Set(atlas.perspectives.filter((p) => p.type === 'individual').map((p) => p.id))
@@ -251,6 +251,65 @@ describe('comparison', () => {
       const part = html.split(`data-pane="${pane}"`)[1].split('</ul>')[0]
       const drawn = new Set([...st.values()].filter((s) => s.opacity > 0).map((s) => res.features.get(s.base)?.cls))
       for (const c of ['visited', 'reliable', 'indirect', 'mentioned', 'legendary', 'misconception', 'documented_unknown']) expect(part.includes(`data-key="${c}"`), `${pane} ${c}`).toBe(drawn.has(c as any))
+    }
+  })
+})
+
+describe('Directed information channels', () => {
+  const east = {lon:-75.16,lat:39.95}
+  it('distinguishes Philadelphia, Indigenous neighbours, and the Plains', () => {
+    const target = 'area-british-isles'
+    expect(at(east,1360,'merchant').observer?.resolution.features.has(target)).toBe(false)
+    for (const year of [1700,1791,1800]) {
+      const o = at(east,year,'merchant').observer!
+      expect(o.resolution.features.get(target)?.primary.claim.recon?.ring).toBe('information')
+      expect(o.networks.some(n=>n.id.includes('plains'))).toBe(false)
+      expect(o.resolution.features.has('area-italy')).toBe(false)
+      expect(at(east,year,'scholar','attested').observer!.resolution.features.has(target)).toBe(false)
+    }
+    const reader=at(east,1791,'scholar').observer!
+    expect(reader.resolution.features.get('area-gaul-france')?.tier).toBe('probable')
+    expect(reader.reachKm).toBeLessThan(500)
+    const lenape=figureAt(ctx,land,east,1700,'scholar','reconstruction','en','lenape')
+    expect(lenape.zone?.id).toBe('lenape')
+    expect(lenape.observer!.resolution.features.has(target)).toBe(false)
+  })
+  it('distinguishes colonial society from Nahua intermediaries', () => {
+    const target='area-iberia'
+    for (const [id,tier] of [['nahua-new-spain','hypothetical'],['new-spain-colonial','probable']]) {
+      const person=figureAt(ctx,land,TENOCH,1700,'official','reconstruction','en',id)
+      expect(person.zone?.id).toBe(id)
+      expect(person.observer?.resolution.features.get(target)?.tier).toBe(tier)
+    }
+    expect(at(TENOCH,1700).observer?.resolution.features.has(target)).toBe(false)
+  })
+  it('communication does not require travel or imply personal knowledge', () => {
+    const pos={lon:47.51,lat:-18.88}
+    const person=(year:number,access:LocalCtx['access'],ev:Evidence='reconstruction') =>
+      figureAt({...ctx,access},land,pos,year,'commoner',ev,'cs').observer!
+    const link='area-british-isles'
+    expect(person(1931,'connected').resolution.features.has(link)).toBe(false)
+    expect(person(1932,'connected').resolution.features.get(link)?.tier).toBe('hypothetical')
+    expect(person(2026,'restricted').resolution.features.has(link)).toBe(false)
+    expect(person(2026,'connected','attested').resolution.features.size).toBe(0)
+    expect(person(2026,'connected').reachKm).toBe(person(2026,'restricted').reachKm)
+    expect(person(2026,'connected').resolution.features.size).toBeLessThan(S.areas.length/2)
+    expect(decodeState(encodeState({...DEFAULT_STATE,figure:pos,access:'connected'})).access).toBe('connected')
+    expect(figureChangeYears(ctx,land,pos)).toEqual(expect.arrayContaining([1801,1850,1900,1932,1950,1960,1990,2023]))
+  })
+  it('compares the same sites across six inhabited continents and Madagascar', () => {
+    for(const [lon,lat] of [[-75.16,39.95],[-38.43,-12.9],[12.5,41.9],[47.51,-18.88],[139.7,35.7],[151.1,-33.9],[31.23,30.04]]) {
+      const series = [500,1500,1800,1900,1950,2000,2026].map(y=>{
+        const o=at({lon,lat},y,'scholar').observer!
+        expect(o,lon+','+lat+'@'+y).toBeTruthy()
+        if(y>1800){
+          expect(o.epoch).toBeDefined()
+          expect(o.counts.documented).toBe(0)
+          expect(o.zone.generic).toBe(true)
+        }
+        return [o.zone.id,o.counts.documented,o.counts.probable,o.counts.hypothetical]
+      })
+      if(import.meta.env.VITE_REPORT) console.log('SERIES',JSON.stringify({lon,lat,series}))
     }
   })
 })

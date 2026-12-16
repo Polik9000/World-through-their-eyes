@@ -141,7 +141,7 @@ export default function App() {
   const localCtx = useMemo<LocalCtx | null>(() => (index && data ? { index, S: data.settlement, geometry: data.geometry } : null), [index, data])
   const lock = s.figure ? s.figureLock : null
   const lockDoc = lock && !isLocalId(lock) ? lock : null
-  const figureRes = useMemo(() => (localCtx && data && s.figure ? figureAt(localCtx, data.land, s.figure, s.year, s.role, s.evidence, lang, lock && isLocalId(lock) ? zoneIdOf(lock) : null, !playing) : null), [localCtx, data, s.figure, s.year, s.role, s.evidence, lang, lock, playing])
+  const figureRes = useMemo(() => (localCtx && data && s.figure ? figureAt({...localCtx, access:s.access}, data.land, s.figure, s.year, s.role, s.evidence, lang, lock && isLocalId(lock) ? zoneIdOf(lock) : null, !playing) : null), [localCtx, data, s.figure, s.year, s.role, s.evidence, lang, lock, playing, s.access])
   const lockLocalOk = !!lock && isLocalId(lock) && !!figureRes?.candidates.some((z) => z.id === zoneIdOf(lock))
   // A hand-made choice only holds while it is the perspective on the map (documented) or still applies here and now (local).
   useEffect(() => { if (s.figureLock && (!s.figure || (lockDoc && lockDoc !== s.perspectiveId) || (isLocalId(s.figureLock) && figureRes && !lockLocalOk))) setS((o) => (o.figureLock ? { ...o, figureLock: null } : o)) }, [s.figureLock, s.figure, s.perspectiveId, figureRes, lockDoc, lockLocalOk])
@@ -231,7 +231,6 @@ export default function App() {
       return { from: g.from, to: g.to, id: g.zoneId, certainty: g.certainty, generic: g.generic, name: z ? (area ? txt(area.name, lang) : txt(z.name, lang)) : t('fgNoPerspShort'), current: s.year >= g.from && s.year <= g.to }
     })
   }, [data, s.figure, figureDrives, s.year, lang, t])
-  // A new local society is a new picture: frame what that person probably knew (the detail map; the overview map frames itself per perspective).
   const tlRef = useRef<HTMLDivElement>(null)
   useEffect(() => { const el = tlRef.current; if (!el) return; const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--tl-h', el.offsetHeight + 'px')); ro.observe(el); return () => ro.disconnect() })
   // Entering compare: collapse the legend, and never default pane B to a perspective that does not exist at that date.
@@ -464,7 +463,7 @@ export default function App() {
           )}
           {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
             onFollow={(id) => goTo(id)} onPick={(zoneId) => patch({ figureLock: localIdOf(zoneId) })} onAuto={() => patch({ figureLock: null })} onEvidence={(e) => patch({ evidence: e })} onRemove={() => patch({ figure: null, figureLock: null })}
-            onNearest={moveToNearest}
+            onAccess={(access) => patch({access})} onNearest={moveToNearest}
             onScenario={(id) => patch({ scenario: 't~' + id + '~' + s.year + '~' + (id === 'roman-reader-pliny' ? 'literate' : 'unspecified') + '~*~', scenarioB: null })} />}
           <div className={`maps${compare && !overlay ? ' two' : ''}`}>
             <div className="pane">

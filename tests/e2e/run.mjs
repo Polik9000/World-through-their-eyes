@@ -476,7 +476,7 @@ try {
   await fo.locator('[data-testid="figure-remove"]').click(); await fo.waitForTimeout(500)
   check('"Remove figure" is clickable in the no-perspective state', (await fo.locator('[data-testid="figure-pawn"]').count()) === 0 && !/fg=/.test(await hashOf(fo)))
   await go(fo, '#p=han-china&y=1900&m=known&fg=12.5,41.9')
-  check('1900 is beyond the model: no perspective and the reason says so', (await fo.locator('[data-testid="no-perspective"]').count()) === 1)
+  check('Rome in 1900 resolves as a regional reconstruction', await fo.getByTestId('figure-status').getAttribute('data-status') === 'local')
   await go(fo, '#p=han-china&y=100&m=known&fg=10,25')
   check('Sahara 100 is inhabited: a local (low-reliability) perspective, not "nobody lived here"', (await fo.locator('[data-testid="figure-status"]').getAttribute('data-status')) === 'local' && ['low', 'medium'].includes(await fo.locator('[data-testid="figure-reliability"]').getAttribute('data-level')))
   await go(fo, '#p=han-china&y=1500&m=known&fg=-99.13,19.43')

@@ -20,7 +20,19 @@ export interface Network { id: string; name: Text; kind: string; from: number; t
 /** An island or atoll the coarse land outline omits (or a settlement date of its own): a disc around it. Sea elsewhere in an island region is never land. */
 export interface Island { id: string; areaId: string; name: Text; lon: number; lat: number; radiusKm: number; settledFrom?: number; note?: Text; bbox: number[] }
 export interface Uninhabited { id: string; name: Text; polygon: Ring; from: number; to: number; reason: Text; bbox: number[] }
-export interface Settlement { range: { from: number; to: number }; areas: Area[]; zones: Zone[]; networks: Network[]; islands: Island[]; uninhabited: Uninhabited[] }
+export interface InformationPeriod { from: number; to: number; name: Text; refs: string[] }
+export interface Channel extends InformationPeriod {
+  international?: boolean
+  zones?: string[]
+  areas?: string[]
+  targets: string[]
+  roles: Partial<Record<import('./roles').RoleId, 'probable' | 'hypothetical'>>
+}
+export interface Settlement {
+  epochs: (InformationPeriod & {km: number})[]
+  channels: Channel[]
+  bibliography: Record<string, {title:string; url:string}>
+  range: { from: number; to: number }; areas: Area[]; zones: Zone[]; networks: Network[]; islands: Island[]; uninhabited: Uninhabited[] }
 export interface Pos { lon: number; lat: number }
 
 export const txt = (t: Text, lang: Lang | string) => (lang === 'cs' ? t.cs : t.en)

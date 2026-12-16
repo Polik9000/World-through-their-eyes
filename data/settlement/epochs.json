@@ -1,0 +1,7 @@
+[
+ {"from":1801,"to":1849,"km":80,"name":{"en":"Letters, migration and print. Literacy and postal routes limited access.","cs":"Dopisy, migrace a tisk. Přístup omezovala gramotnost a poštovní spojení."},"refs":["literacy","migration","school"]},
+ {"from":1850,"to":1899,"km":110,"name":{"en":"Industrial transport, steamships, telegraph and colonial networks expanded unevenly.","cs":"Průmyslová doprava, parníky, telegraf a koloniální sítě se šířily nerovnoměrně."},"refs":["steam","itu","cable"]},
+ {"from":1900,"to":1949,"km":130,"name":{"en":"Mass print and schooling, later radio. Access depended on language, receivers and censorship.","cs":"Masový tisk a školství, později rozhlas. Záleželo na jazyce, přijímačích a cenzuře."},"refs":["literacy","itu"]},
+ {"from":1950,"to":1989,"km":160,"name":{"en":"Decolonisation, schooling, radio and television changed who could follow distant events.","cs":"Dekolonizace, školství, rozhlas a televize měnily přístup ke zprávám ze světa."},"refs":["decolonisation","itu","literacy"]},
+ {"from":1990,"to":2026,"km":180,"name":{"en":"Broadcasts, education and the spread of the internet. Connectivity and language still limit access.","cs":"Vysílání, vzdělání a šíření internetu. Přístup stále omezuje dostupnost připojení i jazyk."},"refs":["itu","access","radio","kit"]}
+]

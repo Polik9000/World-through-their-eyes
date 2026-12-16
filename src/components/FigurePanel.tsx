@@ -121,4 +121,3 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
     </aside>
   )
 }
-

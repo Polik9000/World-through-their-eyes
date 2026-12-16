@@ -54,3 +54,7 @@ Full semantics of the temporal, attribution, geometry and verification fields: [
 - `data/knowledge_chains.json` (schema `schema/knowledge_chain.schema.json`): `certaintyClasses` and `chains[].stages[]` (`from`, `to`, `medium`, years, place, `carries`, `certainty`, `evidence`, `claimIds`, `limits`). Validated by section 14. See [KNOWLEDGE_CHAINS.md](KNOWLEDGE_CHAINS.md).
 - Build outputs `public/data/scenarios.json` and `public/data/knowledge_chains.json` (git-ignored); `atlas.json` gains `scenarioIndex` and `chainIndex`.
 - URL parameters `sc`, `scb` (scenario sides) and `ch`, `chs` (chain, stage).
+
+## Settlement layer (`data/settlement/`)
+
+`areas.json` (coarse polygons + economy phases), `zones.json` (named societies: `id`, bilingual `name`, `from`/`to` (no year 0), `certainty`, `areaIds` or `polygons`, `precedence`, optional `successorOf`, `documentedPerspectiveId`, `roleDocumented`, `refs` to `sources.json`), `networks.json` (exchange networks: core and extended areas), `uninhabited.json`. Generic regional zones are generated at build for every area phase. Reconstructed knowledge is generated at run time as synthetic claims (`Claim.recon`, status `reconstructed`, tier `probable|hypothetical`) and is never stored in `claims/`. See `docs/LOCAL_PERSPECTIVE.md`.

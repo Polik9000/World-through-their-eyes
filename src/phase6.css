@@ -150,8 +150,33 @@
 @media(max-width:380px) and (pointer:coarse){.phase6 .utility .lang-switch button{min-width:36px}.phase6 .utility button.icon-btn{min-width:36px}}
 .first-visit{margin:18px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:2px}.first-visit h3{margin:0 0 6px}.first-visit .fv-actions{display:grid;gap:8px;margin:12px 0}.first-visit .fv-actions button{background:var(--accent);color:var(--accent-ink);padding:10px 14px;text-align:left;min-height:44px;white-space:normal}.first-visit .note{font-size:13px;line-height:1.5;margin:8px 0 0}
 .cmp-key{padding:4px clamp(14px,3vw,54px);border-top:1px solid var(--line);font-size:12px;flex-shrink:0;max-height:20%;overflow:auto}.cmp-key ul{display:flex;flex-wrap:wrap;gap:2px 14px;list-style:none;margin:2px 0;padding:0}.cmp-key li{display:flex;align-items:center;gap:5px}.cmp-key .note{margin:2px 0;opacity:.8}.swatch.extent{border:2px dashed var(--accent,#c58a4a);background:transparent;opacity:.8}
-.fig-status{margin:6px 0}.fig-status p{margin:3px 0}.stage.fig-stale .maps{opacity:.55;filter:grayscale(.6)}
+.fig-status{margin:6px 0}.fig-status p{margin:3px 0}
 @media(max-width:600px){.cmp-key{font-size:11px;max-height:16%}}
 /* Fixed grid rows: with the draft banner closed the page has one child fewer, and auto-placement would move the main area into the "auto" row and the timeline into the 1fr row (the map collapsed to 0 px). */
 .phase6.app:not(.quiet)>.mast{grid-row:1}.phase6.app:not(.quiet)>.banner{grid-row:2}.phase6.app:not(.quiet)>.main{grid-row:3}.phase6.app:not(.quiet)>.tl-wrap{grid-row:4}
 .fig-notice{flex-shrink:0;padding:5px clamp(14px,3vw,54px);background:var(--panel,#1c2a3a);border-block:1px solid var(--accent,#c58a4a);font-size:13px;line-height:1.35}
+
+/* ---- BCE | CE divider and culture strip ---- */
+.tl-era{position:absolute;top:0;bottom:0;width:0;pointer-events:none;z-index:2}.tl-era i{position:absolute;left:-1px;top:2px;bottom:0;width:2px;background:var(--accent);opacity:.9}
+.tl-era span{position:absolute;top:-1px;font:700 9.5px system-ui,sans-serif;letter-spacing:.04em;color:var(--accent);white-space:nowrap;background:var(--panel)}.tl-era .bce{right:5px}.tl-era .ce{left:5px}
+.tl-strip{position:relative;height:16px;margin:0 0 2px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--muted) 14%,transparent)}
+.tl-seg{position:absolute;top:0;bottom:0;padding:0 3px;border:0;border-right:1px solid var(--panel);border-radius:0;background:color-mix(in srgb,var(--accent) 38%,transparent);color:var(--text);font-size:10px;line-height:16px;text-align:left;overflow:hidden;white-space:nowrap;cursor:pointer}
+.tl-seg:nth-child(even){background:color-mix(in srgb,var(--accent) 22%,transparent)}.tl-seg.generic{background-image:repeating-linear-gradient(45deg,transparent 0 4px,color-mix(in srgb,var(--text) 18%,transparent) 4px 5px)}
+.tl-seg.none{background:transparent;color:var(--muted);font-style:italic}.tl-seg.current{outline:2px solid var(--accent);outline-offset:-2px;font-weight:700}.tl-seg span{pointer-events:none}
+.fig-badge{font-size:10.5px;padding:1px 6px;border-radius:9px;border:1px solid var(--accent);color:var(--accent);white-space:nowrap}.fig-badge.manual{border-style:dashed}
+.fig-counts{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0}.fig-counts li{display:block;padding:0}.fig-counts b{font-size:15px}.fig-evidence{display:flex;gap:6px;margin:8px 0 4px}.fig-evidence button{flex:1;padding:4px 6px;font-size:12px}
+.fig-evidence button[aria-pressed=true]{background:var(--accent);color:var(--bg)}.fig-details summary{cursor:pointer;margin:4px 0}.fig-rel[data-level=low] strong{color:var(--warn)}
+.stage .maps{transition:opacity .15s}
+/* while placing the figure the map must take the click, whatever empty-state is showing */
+.stage.placing .empty-state{display:none}
+
+/* review fixes: confirmed move of the figure, reach circle note */
+.fig-move{background:var(--accent,#1d4ed8);color:#fff;border:0;border-radius:6px;padding:.5rem .8rem;min-height:44px;cursor:pointer;font:inherit}
+.toast.toast-undo{bottom:4.5rem}
+.toast .linkish{color:inherit;text-decoration:underline;margin-left:.5rem;min-height:32px}
+
+/* the figure's panel and the no-perspective card never hide or trap the figure (see src/lib/useAvoidPawn.ts) */
+.figure-panel[data-side="right"]{left:auto;right:12px}
+.empty-state.soft[data-pos="bottom"]{top:auto;bottom:12px}
+.empty-state.soft{pointer-events:none}.empty-state.soft button,.empty-state.soft a{pointer-events:auto}
+@media(max-width:600px){.empty-state.soft{padding:8px 10px;gap:4px;max-height:40%}.empty-state.soft h2,.empty-state.soft p.note{display:none}.empty-state.soft p{margin:0;font-size:12px}.empty-state.soft button{font-size:13px;padding:6px 10px;min-height:40px}}

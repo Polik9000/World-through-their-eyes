@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { circleRing } from '../lib/reach'
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { Loaded } from '../lib/data'
@@ -22,6 +23,8 @@ interface Props {
   view?: MapViewState; onView?: (v: MapViewState) => void
   fitToken: number; ariaLabel: string; testId?: string
   figure?: { lon: number; lat: number } | null; placing?: boolean; onFigure?: (p: { lon: number; lat: number }) => void; figureLabel?: string
+  /** Reach circle around the figure (km): the immediate surroundings of a reconstructed person. A scale, not a border. */
+  reach?: { lon: number; lat: number; km: number } | null
   journey?: JourneyMapView | null; onJourneySeg?: (id: string) => void; onJourneyStop?: (id: string) => void
 }
 
@@ -71,6 +74,11 @@ export default function MapView(p: Props) {
     } else figureMarker.current.setLngLat([p.figure.lon, p.figure.lat])
     figureMarker.current.getElement().setAttribute('aria-label', p.figureLabel ?? 'Figure')
   }, [ready, p.figure?.lon, p.figure?.lat, p.figureLabel]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const map = mapRef.current; if (!map || !ready) return
+    const src = map.getSource('reach') as maplibregl.GeoJSONSource | undefined; if (!src) return
+    src.setData({ type: 'FeatureCollection', features: p.reach ? [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [circleRing(p.reach, p.reach.km)] } }] : [] })
+  }, [ready, p.reach?.lon, p.reach?.lat, p.reach?.km]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const c = mapRef.current?.getCanvas(); if (c && p.placing) c.style.cursor = 'crosshair' }, [p.placing, ready])
   const syncing = useRef(false)
 
@@ -103,6 +111,7 @@ export default function MapView(p: Props) {
       map.addSource('land', { type: 'geojson', data: L.data.land })
       map.addSource('borders', { type: 'geojson', data: L.data.borders })
       map.addSource(SRC, { type: 'geojson', data: L.data.geometry, promoteId: 'id' })
+      map.addSource('reach', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('hist', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('tx', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('txpts', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
@@ -113,7 +122,7 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'borders', type: 'line', source: 'borders', layout: { visibility: 'none' }, paint: { 'line-color': pl.border, 'line-width': 0.6 } })
       map.addLayer({ id: 'geo-hit', type: 'fill', source: SRC, paint: { 'fill-color': pl.land, 'fill-opacity': 0.02 } })
       map.addLayer({ id: 'geo-fill', type: 'fill', source: SRC, paint: { 'fill-color': fs('color', 'rgba(0,0,0,0)'), 'fill-opacity': fs('opacity', 0) } })
-      for (const k of ['hatch', 'dots', 'cross'] as const)
+      for (const k of ['hatch', 'dots', 'cross', 'recon'] as const)
         map.addLayer({ id: `geo-pat-${k}`, type: 'fill', source: SRC, paint: { 'fill-pattern': `pat-${k}`, 'fill-opacity': ['case', ['==', ['feature-state', 'pattern'], k], 0.85, 0] } })
       map.addLayer({ id: 'geo-line', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': fs('line', 'rgba(0,0,0,0)'), 'line-width': 1.3, 'line-opacity': ['case', ['==', ['feature-state', 'dashed'], true], 0, 0.95] } })
       map.addLayer({ id: 'geo-line-dash', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': fs('line', 'rgba(0,0,0,0)'), 'line-width': 1.6, 'line-dasharray': [2, 2], 'line-opacity': ['case', ['==', ['feature-state', 'dashed'], true], 1, 0] } })
@@ -121,6 +130,8 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'geo-point', type: 'circle', source: SRC, filter: ['==', ['geometry-type'], 'Point'], paint: {
         'circle-radius': ['case', ['==', ['feature-state', 'selected'], true], 9, 6], 'circle-color': fs('color', 'rgba(0,0,0,0)'),
         'circle-stroke-color': pl.text, 'circle-stroke-width': ['case', ['==', ['feature-state', 'selected'], true], 3, 1.5], 'circle-opacity': ['case', ['==', ['feature-state', 'on'], true], 1, 0], 'circle-stroke-opacity': ['case', ['==', ['feature-state', 'on'], true], 1, 0] } })
+      map.addLayer({ id: 'reach-fill', type: 'fill', source: 'reach', paint: { 'fill-color': pl.text, 'fill-opacity': 0.05 } })
+      map.addLayer({ id: 'reach-line', type: 'line', source: 'reach', paint: { 'line-color': pl.text, 'line-width': 1.6, 'line-dasharray': [1.5, 2.5], 'line-opacity': 0.75 } })
       map.addLayer({ id: 'hist-fill', type: 'fill', source: 'hist', paint: { 'fill-color': pl.recon, 'fill-opacity': 0.22 } })
       map.addLayer({ id: 'hist-pat', type: 'fill', source: 'hist', paint: { 'fill-pattern': 'pat-recon', 'fill-opacity': 0.7 } })
       map.addLayer({ id: 'hist-line', type: 'line', source: 'hist', paint: { 'line-color': pl.recon, 'line-width': 2.2, 'line-dasharray': [3, 2] } })
@@ -344,15 +355,17 @@ export default function MapView(p: Props) {
   }, [p.fitToken, ready])
 
   // ---- fit to known areas ----
+  const fitted = useRef(0) // a request that arrives before the map is ready is applied when it is, once
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !ready || p.fitToken === 0 || live.current.journey) return
+    if (!map || !ready || p.fitToken === 0 || live.current.journey || fitted.current === p.fitToken) return
+    fitted.current = p.fitToken
     const bb: [number, number, number, number] = [180, 90, -180, -90]
     for (const id of live.current.styles.keys()) { const m = meta.get(id); if (m) { bb[0] = Math.min(bb[0], m.bbox[0]); bb[1] = Math.min(bb[1], m.bbox[1]); bb[2] = Math.max(bb[2], m.bbox[2]); bb[3] = Math.max(bb[3], m.bbox[3]) } }
     if (bb[0] > bb[2]) return
     map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 48, maxZoom: 4.5, duration: reduced() ? 0 : 700 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.fitToken])
+  }, [p.fitToken, ready])
 
   // ---- fly to selection ----
   const lastSelected = useRef(p.view ? p.selectedId : null) // a restored camera must not be overridden by the existing selection

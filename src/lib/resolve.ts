@@ -20,16 +20,18 @@ import { formatYear } from './years'
  */
 export interface ResolveOptions { includeCommunity?: boolean; includePossible?: boolean }
 export type ClaimTemporalState = 'active' | 'inferred' | 'possible' | 'lapsed' | 'ended' | 'future'
-export type FeatureStatus = 'documented' | 'inferred' | 'possible' | 'lapsed'
+/** `reconstructed`: a modelled estimate of what a local inhabitant probably (or hypothetically) knew. It is never a documented fact and is kept out of coverage statistics. */
+export type FeatureStatus = 'documented' | 'inferred' | 'possible' | 'lapsed' | 'reconstructed'
+export type ReconTier = 'probable' | 'hypothetical'
 export interface ClaimView {
-  claim: Claim; state: 'active' | 'inferred' | 'possible' | 'lapsed'; via: 'own' | 'community' | 'member'; viaPerspectiveId: string
+  claim: Claim; state: 'active' | 'inferred' | 'possible' | 'lapsed' | 'reconstructed'; via: 'own' | 'community' | 'member'; viaPerspectiveId: string
   /** Effective attribution: community-sourced views are always community_accessible, whatever the claim says. */
   attribution: Attribution
   /** Active only because continuity is assumed: no surviving evidence is later than this year. */
   continuityAssumedSince: number | null
 }
 export interface ResolvedFeature {
-  featureId: string; cls: KnowledgeClass; status: FeatureStatus; via: 'own' | 'community' | 'member'
+  featureId: string; cls: KnowledgeClass; status: FeatureStatus; tier?: ReconTier; via: 'own' | 'community' | 'member'
   primary: ClaimView; claims: ClaimView[]; multiple: boolean; conflict: boolean; contributors: string[]; dimensions: Dimension[]
 }
 export interface Resolution {
@@ -162,9 +164,10 @@ export function resolveKnowledge(index: Index, perspectiveId: string, year: numb
 export type CompareState = 'both' | 'onlyA' | 'onlyB'
 export type CompareRelation =
   | 'both_agree' | 'both_differ' | 'one_misconception_a' | 'one_misconception_b' | 'both_misconception'
-  | 'one_legendary_a' | 'one_legendary_b' | 'same_feature_different_extent' | 'only_a' | 'only_b' | 'a_explicit_unknown' | 'b_explicit_unknown'
-export interface CompareEntry { state: CompareState; sameClass: boolean; relation: CompareRelation }
-const holds = (f: ResolvedFeature | undefined) => !!f && f.cls !== 'documented_unknown' && (f.status === 'documented' || f.status === 'inferred')
+  | 'one_legendary_a' | 'one_legendary_b' | 'same_feature_different_extent' | 'only_a' | 'only_b' | 'involves_reconstruction' | 'a_explicit_unknown' | 'b_explicit_unknown'
+/** `recon`: at least one side of the entry is a modelled estimate (a reconstructed local perspective), not a record. It is kept apart from every documented relation. */
+export interface CompareEntry { state: CompareState; sameClass: boolean; relation: CompareRelation; recon?: boolean }
+const holds = (f: ResolvedFeature | undefined) => !!f && f.cls !== 'documented_unknown' && (f.status === 'documented' || f.status === 'inferred' || f.status === 'reconstructed')
 
 /** Same drawn shape does not mean same area: coast vs region, place vs region, or a part (`partial`) vs the whole are different extents. */
 export const differentExtent = (a?: Coverage, b?: Coverage): boolean => extentOf(a) !== extentOf(b) || ((a ?? 'full') === 'partial') !== ((b ?? 'full') === 'partial')
@@ -174,6 +177,8 @@ export function compareResolutions(a: Resolution, b: Resolution): Map<string, Co
   for (const id of new Set([...a.features.keys(), ...b.features.keys()])) {
     const fa = a.features.get(id), fb = b.features.get(id), ka = holds(fa), kb = holds(fb)
     if (!ka && !kb) continue
+    const rc = (ka && fa!.status === 'reconstructed') || (kb && fb!.status === 'reconstructed')
+    if (rc) { out.set(id, { state: ka && kb ? 'both' : ka ? 'onlyA' : 'onlyB', sameClass: ka && kb && fa!.cls === fb!.cls, relation: 'involves_reconstruction', recon: true }); continue }
     if (ka && kb) {
       const ca = fa!.cls, cb = fb!.cls
       let relation: CompareRelation = ca === cb ? 'both_agree' : 'both_differ'

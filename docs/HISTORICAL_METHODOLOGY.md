@@ -18,3 +18,7 @@
 - **Geometry honesty:** shapes carry a quality grade; modern outlines and schematic circles are labelled and counted, approximate shapes are dashed.
 - **Comparison:** explicit relations (e.g. `only_a`, `a_explicit_unknown`); a feature known to one side and without evidence on the other is *not* reported as the other side's ignorance.
 - **Statistics:** counts of documented features per perspective over time. No "percentage of Earth known": that number would depend on arbitrary area weighting and on which features happen to be modelled.
+
+## Estimates of a local person's knowledge
+
+Estimates (probable / hypothetical) come from settlement, neighbouring areas and exchange networks. They are not evidence of any source's statement, carry only general-survey references marked `unreviewed`, are excluded from coverage statistics and citations, and are removed by the *Documented only* mode. Whole-society documented knowledge is not credited to every inhabitant: role gating applies. See `docs/LOCAL_PERSPECTIVE.md`.

@@ -1,7 +1,8 @@
 import { localized } from './l10n'
+import type { Settlement } from './settlement'
 import type { KnowledgeChainFile, Atlas, Journey, ScenarioFile, Story, WorldMap } from './types'
 
-export interface Loaded { atlas: Atlas; geometry: GeoJSON.FeatureCollection; land: GeoJSON.Feature; borders: GeoJSON.FeatureCollection }
+export interface Loaded { atlas: Atlas; geometry: GeoJSON.FeatureCollection; land: GeoJSON.Feature; borders: GeoJSON.FeatureCollection; settlement: Settlement }
 export async function loadAll(): Promise<Loaded> {
   const base = import.meta.env.BASE_URL
   const get = async <T,>(name: string): Promise<T> => {
@@ -9,8 +10,8 @@ export async function loadAll(): Promise<Loaded> {
     if (!r.ok) throw new Error(`${name}: ${r.status}`)
     return r.json()
   }
-  const [atlas, geometry, land, borders] = await Promise.all([get<Atlas>('atlas.json'), get<GeoJSON.FeatureCollection>('geometry.json'), get<GeoJSON.Feature>('land.json'), get<GeoJSON.FeatureCollection>('borders.json')])
-  return { atlas, geometry, land, borders }
+  const [atlas, geometry, land, borders, settlement] = await Promise.all([get<Atlas>('atlas.json'), get<GeoJSON.FeatureCollection>('geometry.json'), get<GeoJSON.Feature>('land.json'), get<GeoJSON.FeatureCollection>('borders.json'), get<Settlement>('settlement.json')])
+  return { atlas, geometry, land, borders, settlement }
 }
 
 /** Story steps are loaded only when a story is opened. */

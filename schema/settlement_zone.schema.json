@@ -1,0 +1,21 @@
+{
+ "$id": "settlement_zone",
+ "title": "Settlement zone: whose people lived in these areas in these years",
+ "type": "object",
+ "required": ["id", "name", "from", "to", "certainty", "economy", "precedence", "refs"],
+ "properties": {
+  "id": { "type": "string", "pattern": "^[a-z0-9:_-]+$" },
+  "name": { "type": "object", "required": ["en", "cs"], "properties": { "en": { "type": "string", "minLength": 2 }, "cs": { "type": "string", "minLength": 2 } } },
+  "from": { "type": "integer", "not": { "const": 0 } },
+  "to": { "type": "integer", "not": { "const": 0 } },
+  "certainty": { "enum": ["core", "probable", "uncertain"] },
+  "areaIds": { "type": "array", "items": { "type": "string" } },
+  "economy": { "enum": ["foragers", "farmers", "pastoralists", "chiefdoms", "states", "maritime", "mixed"] },
+  "precedence": { "type": "integer" },
+  "documentedPerspectiveId": { "type": "string", "description": "A civilization/community perspective of the atlas; never an individual traveller." },
+  "roleDocumented": { "type": "object", "additionalProperties": { "type": "string" } },
+  "successorOf": { "type": "string" },
+  "refs": { "type": "array", "items": { "type": "string" }, "description": "Ids in sources.json: general surveys, no passage claimed." },
+  "note": { "type": "string" }
+ }
+}

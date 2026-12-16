@@ -1,0 +1,166 @@
+// Layer 1 of the local-perspective model: who lived where, and when. Pure functions over public/data/settlement.json.
+// Nothing here knows about knowledge, sources of geographic information or travellers: it only answers "which society's people lived at this
+// place in this year?", with overlapping candidates, uncertainty and transitions, and says plainly when nobody did (open sea, ice, not yet settled).
+import type { Lang } from '../i18n'
+
+export type Certainty = 'core' | 'probable' | 'uncertain'
+export type Economy = 'foragers' | 'farmers' | 'pastoralists' | 'chiefdoms' | 'states' | 'maritime' | 'mixed'
+export interface Text { en: string; cs: string }
+export type Ring = number[][]
+export interface Area { id: string; name: Text; polygon: Ring; island?: boolean; phases: { from: number; to: number; economy: Economy }[]; adjacent: string[]; bbox: number[] }
+export interface Zone {
+  id: string; name: Text; from: number; to: number; certainty: Certainty; areaIds: string[]; polygons?: Ring[]; economy: Economy
+  documentedPerspectiveId?: string; roleDocumented?: Partial<Record<string, string>>; precedence: number; successorOf?: string; refs: string[]; note?: string
+  generic: boolean; bbox: number[]; size: number
+}
+export type Contact = 'attested' | 'probable' | 'hypothetical'
+/** A member area of an exchange network, with its own dates (an area joins only once it is settled) and the level of contact. */
+export interface NetMember { area: string; from?: number; to?: number; contact: Contact; refs?: string[] }
+export interface Network { id: string; name: Text; kind: string; from: number; to: number; core: NetMember[]; extended: NetMember[]; refs: string[] }
+/** An island or atoll the coarse land outline omits (or a settlement date of its own): a disc around it. Sea elsewhere in an island region is never land. */
+export interface Island { id: string; areaId: string; name: Text; lon: number; lat: number; radiusKm: number; settledFrom?: number; note?: Text; bbox: number[] }
+export interface Uninhabited { id: string; name: Text; polygon: Ring; from: number; to: number; reason: Text; bbox: number[] }
+export interface Settlement { range: { from: number; to: number }; areas: Area[]; zones: Zone[]; networks: Network[]; islands: Island[]; uninhabited: Uninhabited[] }
+export interface Pos { lon: number; lat: number }
+
+export const txt = (t: Text, lang: Lang | string) => (lang === 'cs' ? t.cs : t.en)
+const dec = (y: number) => (y === 1 ? -1 : y - 1)
+export const activeAt = (x: { from: number; to: number }, year: number) => year >= x.from && year <= x.to
+
+const inRing = (x: number, y: number, r: Ring): boolean => {
+  let c = false
+  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [xi, yi] = r[i], [xj, yj] = r[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c
+  }
+  return c
+}
+const inBox = (b: number[], x: number, y: number) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]
+export const inAnyRing = (rings: Ring[], p: Pos) => rings.some((r) => inRing(p.lon, p.lat, r))
+
+/** A land mask is the land feature of the atlas (coarse Natural Earth land). */
+export type Land = GeoJSON.Feature
+const landCache = new WeakMap<object, { box: number[]; polys: number[][][][] }[]>()
+export function isLand(land: Land, p: Pos): boolean {
+  let polys = landCache.get(land)
+  if (!polys) {
+    const g = land.geometry as GeoJSON.MultiPolygon | GeoJSON.Polygon
+    const list = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates]
+    polys = list.map((rings) => { let w = 181, s = 91, e = -181, n = -91; for (const [x, y] of rings[0]) { if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y } return { box: [w, s, e, n], polys: rings as number[][][] } as never })
+    landCache.set(land, polys as never)
+  }
+  for (const q of polys as unknown as { box: number[]; polys: number[][][] }[]) {
+    if (!inBox(q.box, p.lon, p.lat)) continue
+    if (inRing(p.lon, p.lat, q.polys[0]) && !q.polys.slice(1).some((h) => inRing(p.lon, p.lat, h))) return true
+  }
+  return false
+}
+
+const kmBetween = (a: Pos, b: Pos) => { const r = Math.PI / 180, dl = (b.lon - a.lon) * r, f1 = a.lat * r, f2 = b.lat * r; return 6371 * Math.acos(Math.min(1, Math.sin(f1) * Math.sin(f2) + Math.cos(f1) * Math.cos(f2) * Math.cos(dl))) }
+/** The island mask a point falls in, if any (islands the coarse land outline lacks, or with a settlement date of their own). */
+export function isleAt(s: Settlement, p: Pos): Island | undefined {
+  for (const i of s.islands ?? []) if (inBox(i.bbox, p.lon, p.lat) && kmBetween(p, i) <= i.radiusKm) return i
+  return undefined
+}
+/** Land of any kind: the coarse land outline or an island mask. Open sea inside an island region is not land. */
+export const isLandOrIsle = (s: Settlement, land: Land, p: Pos) => isLand(land, p) || !!isleAt(s, p)
+
+const areaById = new WeakMap<Settlement, Map<string, Area>>()
+export function areaOf(s: Settlement, id: string): Area | undefined {
+  let m = areaById.get(s)
+  if (!m) { m = new Map(s.areas.map((a) => [a.id, a])); areaById.set(s, m) }
+  return m.get(id)
+}
+const zoneById = new WeakMap<Settlement, Map<string, Zone>>()
+export function zoneOf(s: Settlement, id: string): Zone | undefined {
+  let m = zoneById.get(s)
+  if (!m) { m = new Map(s.zones.map((z) => [z.id, z])); zoneById.set(s, m) }
+  return m.get(id)
+}
+/** The rings that define where a zone's people lived (its own polygons, or its areas). */
+export function zoneRings(s: Settlement, z: Zone): Ring[] { return z.polygons?.length ? z.polygons : z.areaIds.map((id) => areaOf(s, id)!.polygon) }
+export const zoneContains = (s: Settlement, z: Zone, p: Pos) => inBox(z.bbox, p.lon, p.lat) && inAnyRing(zoneRings(s, z), p)
+
+/** Is the area settled in this year (any of its phases covers it)? */
+export const areaSettledAt = (a: Area | undefined, year: number) => !!a && a.phases.some((p) => activeAt(p, year))
+/** A network reaches an area in a year only if the network, the member's own dates and the area's settlement all cover that year. */
+export const memberActive = (s: Settlement, n: Network, m: NetMember, year: number) => activeAt(n, year) && (m.from == null || year >= m.from) && (m.to == null || year <= m.to) && areaSettledAt(areaOf(s, m.area), year)
+
+export interface Candidate { zone: Zone; contested: boolean }
+export type NotInhabited = { status: 'uninhabited' | 'ocean' | 'out_of_range' | 'no_model'; reason: Text; nearest?: Pos & { km: number }; settledFrom?: number }
+export type Transition = { kind: 'from' | 'to'; zone: Zone }
+export type Located = { status: 'ok'; primary: Zone; others: Zone[]; ambiguous: boolean; transition?: Transition } | NotInhabited
+const CERT: Record<Certainty, number> = { core: 0, probable: 1, uncertain: 2 }
+/** Higher precedence wins; then more certain; then the smaller (more specific) shape; then the later zone, so a successor wins in the year of change. */
+const order = (a: Zone, b: Zone) => b.precedence - a.precedence || CERT[a.certainty] - CERT[b.certainty] || a.size - b.size || b.from - a.from || a.id.localeCompare(b.id)
+const NEAR_TRANSITION = 30
+
+export function locate(s: Settlement, land: Land, p: Pos, year: number): Located {
+  if (year > s.range.to || year < s.range.from) {
+    return { status: 'out_of_range', reason: { en: `The local-perspective model covers ${Math.abs(s.range.from)} BCE – ${s.range.to} CE; it does not extend to this year.`, cs: `Model místní perspektivy pokrývá období ${Math.abs(s.range.from)} př. n. l. – ${s.range.to} n. l.; na tento rok nesahá.` } }
+  }
+  const isle = isleAt(s, p)
+  if (!isLand(land, p) && !isle) return { status: 'ocean', reason: { en: 'Open sea: no permanent community lived here.', cs: 'Otevřené moře: nežila zde žádná stálá komunita.' } }
+  for (const u of s.uninhabited) if (activeAt(u, year) && inBox(u.bbox, p.lon, p.lat) && inRing(p.lon, p.lat, u.polygon)) return { status: 'uninhabited', reason: u.reason }
+  if (isle?.settledFrom != null && year < isle.settledFrom) return { status: 'uninhabited', settledFrom: isle.settledFrom, reason: { en: `Not yet settled: people reached ${isle.name.en} around ${isle.settledFrom < 0 ? `${-isle.settledFrom} BCE` : `${isle.settledFrom} CE`}.`, cs: `Zatím neosídleno: lidé dorazili na ${isle.name.cs} kolem roku ${isle.settledFrom < 0 ? `${-isle.settledFrom} př. n. l.` : `${isle.settledFrom} n. l.`}` } }
+  const cands = s.zones.filter((z) => activeAt(z, year) && zoneContains(s, z, p)).sort(order)
+  if (!cands.length) {
+    // Not yet settled: the place lies in an area whose first phase starts later (islands settled in historical times, for example).
+    const areas = s.areas.filter((a) => inBox(a.bbox, p.lon, p.lat) && inRing(p.lon, p.lat, a.polygon))
+    const first = areas.map((a) => Math.min(...a.phases.map((x) => x.from))).filter((f) => f > year).sort((a, b) => a - b)[0]
+    if (first != null) return { status: 'uninhabited', settledFrom: first, reason: { en: `Not yet settled: people reached this place around ${first < 0 ? `${-first} BCE` : `${first} CE`}.`, cs: `Zatím neosídleno: lidé sem dorazili kolem roku ${first < 0 ? `${-first} př. n. l.` : `${first} n. l.`}` } }
+    return { status: 'no_model', reason: { en: 'The model has no settlement data for this place.', cs: 'Model pro toto místo nemá data o osídlení.' } }
+  }
+  const primary = cands[0]
+  const others: Zone[] = []
+  for (const z of cands.slice(1)) if (z.id !== primary.id && !others.some((o) => o.id === z.id)) others.push(z)
+  // Equal precedence between two named societies that neither succeeds the other: the place is genuinely shared or disputed, so the person should choose.
+  const second = cands.find((z, i) => i > 0 && !z.generic && z.successorOf !== primary.id && primary.successorOf !== z.id)
+  const ambiguous = !primary.generic && !!second && second.precedence === primary.precedence
+  let transition: Transition | undefined
+  if (primary.successorOf) { const pre = zoneOf(s, primary.successorOf); if (pre && year - primary.from <= NEAR_TRANSITION) transition = { kind: 'from', zone: pre } }
+  if (!transition) { const next = s.zones.find((z) => z.successorOf === primary.id && z.from - primary.to <= NEAR_TRANSITION && z.from > year && zoneContains(s, z, p) && primary.to - year <= NEAR_TRANSITION); if (next) transition = { kind: 'to', zone: next } }
+  return { status: 'ok', primary, others, ambiguous, transition }
+}
+
+/** All zones that could apply at a place in a year, best first (used for "also here"). */
+export function candidatesAt(s: Settlement, p: Pos, year: number): Zone[] { return s.zones.filter((z) => activeAt(z, year) && zoneContains(s, z, p)).sort(order) }
+
+const km = kmBetween
+/** Nearest place on land where the model can give a local perspective in this year (searched on a 1° grid, up to ~2000 km). */
+export function nearestHabitable(s: Settlement, land: Land, p: Pos, year: number): (Pos & { km: number }) | null {
+  // islands the 1° grid could miss (atolls, small islands) are tried first by centre
+  let isleBest: (Pos & { km: number }) | null = null
+  for (const i of s.islands ?? []) { const d = km(p, i); if (d <= 2000 && (!isleBest || d < isleBest.km) && locate(s, land, i, year).status === 'ok') isleBest = { lon: i.lon, lat: i.lat, km: Math.round(d) } }
+  for (let r = 1; r <= 18; r++) {
+    let best: (Pos & { km: number }) | null = null
+    for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue
+      const q = { lon: Math.round(p.lon) + dx, lat: Math.round(p.lat) + dy }
+      if (q.lat > 83 || q.lat < -83 || q.lon > 180 || q.lon < -180) continue
+      if (locate(s, land, q, year).status !== 'ok') continue
+      const d = km(p, q); if (!best || d < best.km) best = { ...q, km: Math.round(d) }
+    }
+    if (best) return isleBest && isleBest.km < best.km ? isleBest : best
+  }
+  return isleBest
+}
+
+/** Zone changes at a place over the whole model range: the "culture strip" of the timeline. */
+export interface StripSegment { from: number; to: number; zoneId: string | null; certainty: Certainty | null; generic: boolean }
+export function cultureStrip(s: Settlement, land: Land, p: Pos): StripSegment[] {
+  const cuts = new Set<number>([s.range.from])
+  const touch = (z: { from: number; to: number }) => { cuts.add(z.from); if (z.to < s.range.to) cuts.add(z.to === -1 ? 1 : z.to + 1) }
+  for (const z of s.zones) if (zoneContains(s, z, p)) touch(z)
+  for (const u of s.uninhabited) if (inBox(u.bbox, p.lon, p.lat) && inRing(p.lon, p.lat, u.polygon)) touch(u)
+  const ys = [...cuts].filter((y) => y >= s.range.from && y <= s.range.to && y !== 0).sort((a, b) => a - b)
+  const out: StripSegment[] = []
+  ys.forEach((y, i) => {
+    const to = i + 1 < ys.length ? dec(ys[i + 1]) : s.range.to
+    const r = locate(s, land, p, y)
+    const seg: StripSegment = r.status === 'ok' ? { from: y, to, zoneId: r.primary.id, certainty: r.primary.certainty, generic: r.primary.generic } : { from: y, to, zoneId: null, certainty: null, generic: false }
+    const last = out[out.length - 1]
+    if (last && last.zoneId === seg.zoneId) last.to = seg.to; else out.push(seg)
+  })
+  return out
+}

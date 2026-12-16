@@ -32,11 +32,11 @@
 .figure-bar select,.figure-bar button{font:inherit;padding:6px 10px;border:1px solid var(--line,var(--map-line));border-radius:6px;background:transparent;color:var(--text)}
 .figure-bar button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 .figure-hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:6;padding:6px 12px;border-radius:6px;background:var(--panel,#222);color:var(--text);border:1px solid var(--accent);font-size:13px}
-.figure-panel{position:absolute;left:12px;bottom:calc(var(--tl-h,90px) + 64px);z-index:6;width:min(360px,calc(100% - 24px));max-height:46%;overflow:auto;padding:12px 14px;border-radius:8px;background:var(--panel,#1b1b1b);color:var(--text);border:1px solid var(--map-line);font-size:13px}
+.figure-panel{position:static;width:auto;max-height:min(30%,192px);flex-shrink:0;overflow:auto;padding:8px 14px;border-radius:0;background:var(--panel,#1b1b1b);color:var(--text);border:solid var(--map-line);border-width:0 0 1px;font-size:13px}
 .figure-panel header{display:flex;justify-content:space-between;gap:8px}.figure-panel h4{margin:10px 0 4px}.figure-panel ul{list-style:none;padding:0;margin:0}.figure-panel li{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
 .figure-marker svg{fill:var(--accent);stroke:#000;stroke-width:1.2;filter:drop-shadow(0 1px 2px #0008);cursor:grab}
 .world svg[data-placing]{cursor:crosshair}.figure-pawn{filter:drop-shadow(0 1px 2px #0008)}
-@media(max-width:600px){.figure-panel{bottom:calc(var(--tl-h,90px) + 8px);max-height:30%;font-size:12px;padding:8px 10px}.figure-panel h4{margin:6px 0 2px}.phase6 .chart-head .figure-bar{grid-column:1 / -1;order:3}.figure-bar select{max-width:100%}.figure-bar label{flex:1 1 140px}}
+@media(max-width:600px){.figure-panel{font-size:12px;padding:4px 10px}.figure-panel h4{margin:6px 0 2px}.phase6 .chart-head .figure-bar{grid-column:1 / -1;order:3}.figure-bar select{max-width:100%}.figure-bar label{flex:1 1 140px}}
 .tool-btn{min-width:40px}.tool-btn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}.tool-label{display:none;margin-left:6px;font-size:13px}
 @media(min-width:1100px){.tool-btn:first-child .tool-label{display:inline}}
 
@@ -96,9 +96,9 @@
 .dossier-top>span:first-child{font:600 14px/1.3 var(--sans);letter-spacing:.03em;text-transform:none;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .dossier-top span.dossier-actions{display:inline-flex;align-items:center;gap:2px;font:inherit;letter-spacing:0;text-transform:none;color:inherit}
 .fig-actions{display:inline-flex;gap:10px;flex-shrink:0}.fig-toggle{display:inline}
-/* The collapsed figure controls are a slim in-flow row, never a floating map overlay. */
+/* Figure details, expanded or collapsed, reserve their own space above the map. */
 .figure-panel.collapsed>:not(header){display:none}
-.phase6 .figure-panel.collapsed{position:static;width:auto;max-height:none;overflow:visible;margin:0;padding:4px 14px;border-radius:0;border-width:1px 0 0;flex-shrink:0}
+.phase6 .figure-panel.collapsed{position:static;width:auto;max-height:none;overflow:visible;margin:0;padding:4px 14px;border-radius:0;border-width:0 0 1px;flex-shrink:0}
 .figure-panel.collapsed header{align-items:center;min-height:32px;flex-wrap:wrap}
 .figure-panel.collapsed header>strong{font-size:12px;color:var(--muted)}
 
@@ -143,7 +143,7 @@
 @media(max-width:600px){.phase6.is-compare .map-tools{display:none}}
 @media(max-width:899px){.phase6 .dossier.snap-half{--snap-h:42dvh}}
 @media(max-width:600px){.phase6 .keyline,.phase6 .mapnote>span{display:none}.phase6 .map-key{padding:2px 12px}.phase6 .mapnote{justify-content:flex-end}.phase6 .mapnote button{min-height:36px}}
-@media(max-width:899px){.phase6 .figure-panel{position:static;width:auto;max-height:40%;margin:0;border-radius:0;border-width:1px 0 0;flex-shrink:0;padding:4px 14px}.phase6 .figure-panel header{min-height:40px}}
+@media(max-width:899px){.phase6 .figure-panel{max-height:min(30%,160px);padding:4px 14px}.phase6 .figure-panel header{min-height:40px}}
 
 /* phone header: the title takes two balanced lines instead of three cut-off ones; the "?" help button stays on wider screens (help is also in the menu) */
 @media(max-width:600px){
@@ -180,8 +180,10 @@
 .toast.toast-undo{bottom:4.5rem}
 .toast .linkish{color:inherit;text-decoration:underline;margin-left:.5rem;min-height:32px}
 
-/* the figure's panel and the no-perspective card never hide or trap the figure (see src/lib/useAvoidPawn.ts) */
-.figure-panel[data-side="right"]{left:auto;right:12px}
-.empty-state.soft[data-pos="bottom"]{top:auto;bottom:12px}
+/* No-perspective feedback is also in-flow: it must never cover the draggable pawn. */
+.fig-no-perspective{position:static;display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-shrink:0;max-height:min(22%,100px);overflow:auto;padding:5px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;line-height:1.35}
+.fig-no-perspective>div{flex:1;min-width:0;overflow-wrap:anywhere}.fig-no-perspective p{margin:2px 0}.fig-no-perspective button{flex-shrink:0;max-width:48%;color:var(--accent-ink);font-size:12px}
+.stage.placing .fig-no-perspective{display:none}
+@media(max-width:600px){.fig-no-perspective{padding:4px 10px;max-height:min(20%,100px)}.fig-no-perspective p.note{display:none}}
 .empty-state.soft{pointer-events:none}.empty-state.soft button,.empty-state.soft a{pointer-events:auto}
 @media(max-width:600px){.empty-state.soft{padding:8px 10px;gap:4px;max-height:40%}.empty-state.soft h2,.empty-state.soft p.note{display:none}.empty-state.soft p{margin:0;font-size:12px}.empty-state.soft button{font-size:13px;padding:6px 10px;min-height:40px}}

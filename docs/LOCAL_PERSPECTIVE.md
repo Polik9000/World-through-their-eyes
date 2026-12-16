@@ -21,17 +21,17 @@ Layer 1 knows nothing about knowledge; layer 2 is untouched by the model; layer 
 ### Layer 1: settlement
 
 * 95 **areas** (hand-drawn coarse polygons, clipped to the land mask at build time; modern borders are not used), each with phases of economy. Areas whose phases start after year -3000 (Hawaii 1000 CE, Aotearoa 1250 CE, Iceland 870 CE, Madagascar 400 CE, Eastern Polynesia 800 CE, ...) are "not yet settled" before that.
-* 159 **named zones** (Mexica, Inca, Mississippian Cahokia, Athens, ...; certainty `core`, `probable`, `uncertain`; precedence; successor links such as Mexica → Nahua under New Spain) plus 153 **generic regional zones** generated per area and phase (`certainty: uncertain`, flagged *general regional model*). Zones overlap; when two named societies have equal standing the figure is `ambiguous` and the UI offers both. Near a transition the panel says so.
+* 161 **named zones** (Mexica, Inca, Mississippian Cahokia, Athens, ...; certainty `core`, `probable`, `uncertain`; precedence; successor links such as Mexica → Nahua under New Spain) plus 248 **generic regional zones** generated per area and phase (`certainty: uncertain`, flagged *general regional model*). Zones overlap; when two named societies have equal standing the figure is `ambiguous` and the UI offers both. Near a transition the panel says so.
 * 6 narrow **uninhabited** regions: Antarctica, the Greenland ice sheet, Arctic Svalbard, early Remote Melanesia, early Lesser Antilles and Bahamas. Deserts (the Sahara!) are inhabited. Open sea has no local perspective: the figure **stays where it was dropped**, a card says why, and offers a button to move it to the nearest inhabited place (with Undo). Nothing moves automatically, so uninhabited places can be explored.
 * 32 **island masks** (`data/settlement/islands.json`): the coarse land outline lacks many islands and atolls (Samoa, Chuuk, the Tuamotus, the Bahamas, ...). Each is an approximate disc (position and radius are rounded, `unreviewed`) around a real island; some carry a `settledFrom` of their own. Island regions (Polynesia, Micronesia, Melanesia, the Antilles) are **never** treated as land rectangles: open sea inside them has no inhabitants. The same masks build the map shapes of those regions, so a region never draws as its whole rectangle.
-* Model range **-3000 … 1800**. Beyond it the app says "outside the model" instead of inventing a perspective.
+* Model range **-3000 … 2026**. Beyond it the app says "outside the model" instead of inventing a perspective.
 * A sweep test (`tests/unit/settlement.test.ts`) checks every land point on a 2° grid in eight years: it resolves or is explicitly uninhabited.
 
 ### Layer 3: estimates, tiers, roles and position
 
 The estimate depends on **where exactly the figure stands**, not only on its society (`buildObserver(..., pos)`).
 
-1. **Reach.** A scale `R = way of life × role` (`src/lib/reach.ts`): foragers 120 km, farmers 60, chiefdoms 100, states 150, pastoralists 350, maritime 300, mixed 120; times 1 for an ordinary inhabitant, 1.5 scholar, 2 official, 3 merchant. These are order-of-magnitude scales (an annual round of a foraging band, the catchment of a market, seasonal herding, coastal sailing), **not historical boundaries and not probabilities**; the panel rounds them and says so. Within `R` of the figure: immediate surroundings (first-hand); within `3R`: wider region (hearsay, kin, exchange); beyond: nothing, unless an exchange network applies.
+1. **Reach.** Through 1800 the scale is `R = way of life × role` (`src/lib/reach.ts`): foragers 120 km, farmers 60, chiefdoms 100, states 150, pastoralists 350, maritime 300, mixed 120; times 1 for an ordinary inhabitant, 1.5 scholar, 2 official, 3 merchant. These are order-of-magnitude scales (an annual round of a foraging band, the catchment of a market, seasonal herding, coastal sailing), **not historical boundaries and not probabilities**; the panel rounds them and says so. Within `R` of the figure: immediate surroundings (first-hand); within `3R`: wider region (hearsay, kin, exchange); more distant estimates require an exchange network or a dated information channel.
 2. **Distance, not just membership.** Each area settled in that year gets its distance from the figure (0 = the figure stands in it). Two people of the same society hundreds or thousands of km apart therefore get different regions. An area much larger than `R` (more than 4R across) is lowered one step, because only part of it is within reach; the dashed **reach circle** on the map shows the actual immediate surroundings.
 3. **Tiers by role:**
 
@@ -47,15 +47,31 @@ The estimate depends on **where exactly the figure stands**, not only on its soc
 
 Estimates are synthetic claims with `isReconstruction: true`, `evidenceType: reasoned_inference`, status `reconstructed`, a tier, the distance and the contact level. They have **no first-attestation date and no citation** (nothing in a source states them); general surveys of the region are listed only as background reading. They are excluded from `coverageStats`, from the evidence lists and citations of the record view, and from "documented only" mode. Compare mode works between reconstructed perspectives (without a place, a society is shown as a general picture, and the panel says so); any entry that rests on an estimate is flagged, drawn lighter and dashed, and listed under a separate relation.
 
+### Travel and access to information
+
+The model keeps 1800 as the last common baseline. From 1801, a region with an active final settlement phase receives an uncertain population proxy. No premodern economy, population identity, empire, source claim or exchange network is carried forward by that rule. The technical economy value `mixed` is a placeholder for these proxies. Travel uses the period scale below times the existing role factor. An area can still be inhabited without a named state. Conflicting histories and changes within the region remain unresolved.
+
+| Inclusive years | Illustrative base km | Communication context |
+|---|---:|---|
+| 1801–1849 | 80 | Letters, migration, printed geography, uneven literacy |
+| 1850–1899 | 110 | Steam transport, colonial administration, cable routes |
+| 1900–1949 | 130 | Schooling, newspapers and later international radio |
+| 1950–1989 | 160 | Decolonisation, broadcast news, television |
+| 1990–2026 | 180 | International reporting, digital collections and unequal connectivity |
+
+All five numbers are heuristic scenarios. They represent potential mobility. They do not measure actual journeys or the historical mean for a country. The same role may learn about a distant place without travelling. Each entry in `channels.json` has dates, one origin scope, targets, role tiers, bilingual context and bibliography keys. Named communities use zone IDs. Regional channels use the selected zone's areas. International examples are conditional and capped at hypothetical. There is no recursive diffusion. Contact with London cannot unlock a second route via Britain.
+
+With baseline access, an absent role means context only. Restricted access suppresses the information layer while preserving local distance, exchange and documentary evidence. Connected access adds missing links at most as hypotheses. These are deliberately contrasting scenarios. They cannot establish reception, personal experience, literacy or comprehension. Only a source claim can count as documented. A date on a channel bounds a scenario and need not be the first or last year of a real connection. The [report](audits/FIGURE_2026.md) gives examples, caveats and comparisons.
+
 ### Modes and reliability
 
 * **Probable reconstruction** (default): documented + probable + hypothetical, visually separated (documented solid colours; estimates purple and dashed, hypothetical lighter and patterned).
-* **Documented only**: only claims that have a source. The persona stays; the map shows the documented part (possibly nothing), and the panel explains that grey is not ignorance.
+* **Documented only**: only resolved features with documented status. Inferred features are excluded. The persona stays; the map shows the documented part (possibly nothing), and the panel explains that grey is not ignorance.
 * Reliability (low / medium / higher, never "certain") rises with a core zone that has documented records and falls for generic regional models.
 
 ### Sources
 
-Most sources named for areas, zones and networks are general surveys (`data/sources.json`, verification `unreviewed`); they show where a reader can start, not what an individual knew. The two late Great Plains exchange networks have specifically located historical background: [Hanson (1987)](https://digitalcommons.unl.edu/greatplainsquarterly/333/), [Parks Canada](https://www.parks.canada.ca/lhn-nhs/mb/forks/culture/histoire-history/contact) and [Hämäläinen](https://plainshumanities.unl.edu/encyclopedia/doc/egp.ha.042.html). The northern network begins conservatively in 1738, the southern one in 1786 (Comanche–New Mexican trade agreements). Britain/France and Iberia are **hypothetical distant contacts only**, respectively; the sources support contact and commerce, not knowledge of European geography. Earlier contacts existed; these start dates describe the conservative model, not first contact. The figure's role and evidence-mode gates remain unchanged.
+Most sources named for areas, zones and networks are general surveys (`data/sources.json`, verification `unreviewed`); they show where a reader can start, not what an individual knew. The two late Great Plains exchange networks have specifically located historical background: [Hanson (1987)](https://digitalcommons.unl.edu/greatplainsquarterly/333/), [Parks Canada](https://www.parks.canada.ca/lhn-nhs/mb/forks/culture/histoire-history/contact) and [Hämäläinen](https://plainshumanities.unl.edu/encyclopedia/doc/egp.ha.042.html). The northern network begins conservatively in 1738, the southern one in 1786 (Comanche–New Mexican trade agreements). Britain/France and Iberia are **hypothetical distant contacts only**, respectively; the sources support contact and commerce, not knowledge of European geography. Earlier contacts existed; these start dates describe the conservative model, not first contact. Only the relevant Plains home area activates each of these two networks.
 
 ### Known gaps (honest list)
 
@@ -66,7 +82,7 @@ Most sources named for areas, zones and networks are general surveys (`data/sour
 * The Sahara, Amazon, Siberia, central Africa and much of Australia use generic or continent-scale zones with high uncertainty; Aboriginal Australia is modelled in five very large regional zones.
 * Colonial transitions are staged for the Americas (Mexico 1521, Peru 1532, New France/British colonies, the United States 1776+), Cape, Sydney; elsewhere (West Africa 1800 range, South Asia, Southeast Asia) the transition is simplified.
 * Tiers are a model, not a measurement. No expert has reviewed zones or ring assumptions.
-* The model ends in 1800; 1800–present is not modelled.
+* The model after 1800 is a regional approximation. Many places lack a locally researched communication link.
 
 ### Adding a place
 
@@ -88,7 +104,7 @@ Umístěte panáčka kamkoli na světě, zvolte rok a atlas ukáže svět tak, j
 
 Odhad závisí na tom, **kde přesně panáček stojí**, nikoli jen na společnosti (`buildObserver(..., pos)`).
 
-1. **Dosah.** Míra `R = způsob života × role` (`src/lib/reach.ts`): lovci-sběrači 120 km, zemědělci 60, náčelnictví 100, státy 150, pastevci 350, námořníci 300, smíšené 120; krát 1 běžný obyvatel, 1,5 učenec, 2 úředník, 3 obchodník. Jde o řády (roční okruh tlupy, spádovost trhu, sezónní pastva, pobřežní plavba), **ne o historické hranice ani pravděpodobnosti**; panel čísla zaokrouhluje a říká to. Do vzdálenosti `R`: bezprostřední okolí (z první ruky); do `3R`: širší region (zprávy, příbuzní, výměna); dál nic, pokud neplatí výměnná síť.
+1. **Dosah.** Do roku 1800 platí `R = způsob života × role` (`src/lib/reach.ts`): lovci-sběrači 120 km, zemědělci 60, náčelnictví 100, státy 150, pastevci 350, námořníci 300, smíšené 120; krát 1 běžný obyvatel, 1,5 učenec, 2 úředník, 3 obchodník. Jde o řády (roční okruh tlupy, spádovost trhu, sezónní pastva, pobřežní plavba), **ne o historické hranice ani pravděpodobnosti**; panel čísla zaokrouhluje a říká to. Do vzdálenosti `R`: bezprostřední okolí (z první ruky); do `3R`: širší region (zprávy, příbuzní, výměna); pro vzdálenější místa je třeba výměnná síť nebo časově vymezený informační zdroj.
 2. **Vzdálenost, ne jen příslušnost.** Každá v daném roce osídlená oblast má vzdálenost od panáčka (0 = panáček v ní stojí). Dva lidé téže společnosti vzdálení stovky či tisíce km proto dostanou různé oblasti. Oblast mnohem větší než `R` (přes 4R) se snižuje o stupeň, protože v dosahu je jen její část; čárkovaný **kruh dosahu** na mapě ukazuje skutečné bezprostřední okolí.
 3. **Úrovně dle role** (tabulka výše v anglické části: obyčejný obyvatel – okolí pravděpodobné, širší region hypotetický; obchodník – oboje pravděpodobné, jádro sítě pravděpodobné, rozšíření sítě hypotetické; úředník – sítě hypotetické jen v jádru; učenec – širší region i jádro sítě hypoteticky).
 4. **Výměnné sítě respektují čas.** Člen sítě (oblast) má vlastní data a **úroveň kontaktu**: `attested` (vyžaduje reference), `probable` (výchozí pro jádro) nebo `hypothetical` (výchozí pro rozšíření; omezuje úroveň odhadu). Člen je aktivní jen tehdy, když rok pokrývá síť, člen i osídlení oblasti: tichomořská síť tak sahá do západní Polynésie až od asi -900, východní od 800, na Havaj od 1000, na Nový Zéland od 1250; síť Indického oceánu na Madagaskar od 400. Validátor odmítne každou síť (kontrolováno všech 18), která oblast propojí dřív, než byla osídlena. Panáček je v síti jen tehdy, leží-li aktivní člen v jeho dosahu. Obchodní cesta **neznamená** znalost celé trasy. Žádné spojení zatím není označeno `attested`: prameny na úrovni spojení nebyly sebrány.
@@ -96,11 +112,17 @@ Odhad závisí na tom, **kde přesně panáček stojí**, nikoli jen na společn
 
 Odhady jsou syntetická tvrzení (`isReconstruction`), mají úroveň, vzdálenost a úroveň kontaktu, **nemají datum prvního doložení ani citaci**; obecné přehledy oblasti jsou uvedeny jen jako literatura k pozadí. Do `coverageStats`, citací ani režimu „Pouze doložené“ nevstupují. V porovnání bez zvoleného místa se společnost ukazuje jako obecný obraz (panel to uvádí).
 
+### Cesty a přístup ke zprávám
+
+Rok 1800 zůstává posledním rokem původního modelu. Od roku 1801 má každá z 95 oblastí obecnou regionální perspektivu s nízkou jistotou. Starší politické útvary, způsob obživy ani obchodní sítě se automaticky nepřenášejí. Odhad osobního pohybu používá násobek podle role a orientační základ 80, 110, 130, 160 a 180 km pro období začínající roky 1801, 1850, 1900, 1950 a 1990. Čísla jsou předpoklady scénářů. Přímou zkušenost konkrétního člověka z nich určit nelze.
+
+Přístup k dopisům, mapám, tisku, výuce, vysílání a internetu se počítá zvlášť. Vazba platí pro zvolené společenství, oblast nebo mezinárodní příklad v určitém období. Zpráva z jednoho přístavu neotevírá všechny jeho další kontakty. Při volbě „Podle role“ rozhoduje tabulka u konkrétní vazby. „Bez přístupu“ vypne tuto vrstvu zpráv. Místní pohyb a výměnné sítě zůstanou. „Rozšířený přístup“ doplní další možnosti nejvýše jako hypotézy. Záznam o dostupnosti média nedokládá, kdo zprávu přijal nebo jí rozuměl. [Příklady, srovnání a limity](audits/FIGURE_2026.md).
+
 ### Režimy
 
 * **Pravděpodobná historická rekonstrukce** (výchozí): doložené + pravděpodobné + hypotetické, vizuálně oddělené (odhady fialově a čárkovaně).
-* **Pouze doložené**: jen znalosti s pramenem; persona zůstává, šedá neznamená nevědomost.
+* **Pouze doložené**: jen položky se stavem doloženo, bez časových inferencí; persona zůstává, šedá neznamená nevědomost.
 
 ### Pokrytí a mezery
 
-95 oblastí, 159 pojmenovaných společností, 153 obecných regionálních modelů, 18 výměnných sítí, 6 úzce vymezených neobydlených oblastí (Sahara je obydlená), 32 ostrovních masek (Samoa, Chuuk, Tuamotu, Bahamy, …): moře uvnitř ostrovních regionů není pevnina a panáček tam zůstává na místě s nabídkou přesunu (s Zpět). Model pokrývá roky -3000 … 1800; za nimi atlas hlásí, že je mimo model. Polygony jsou hrubé; většina zdrojů u odhadů jsou obecné přehledy; pro výměnné sítě Velkých planin po roce 1738 (sever) a 1786 (jih) jsou doplněny konkrétní historické zdroje, které dokládají obchodní kontakt, nikoli geografické znalosti Evropy; Britské ostrovy, Francie a Pyrenejský poloostrov se proto zobrazují podle sítě pouze jako vzdálené hypotézy; Austrálie, Amazonie, Sibiř a střední Afrika jsou modelovány velmi hrubě; žádný odborník zóny ani předpoklady neposuzoval.
+95 oblastí, 161 pojmenovaných společností, 248 obecných regionálních modelů, 18 výměnných sítí, 6 úzce vymezených neobydlených oblastí (Sahara je obydlená), 32 ostrovních masek (Samoa, Chuuk, Tuamotu, Bahamy, …): moře uvnitř ostrovních regionů není pevnina a panáček tam zůstává na místě s nabídkou přesunu (s Zpět). Model pokrývá roky -3000 … 2026; za nimi atlas hlásí, že je mimo model. Polygony jsou hrubé; většina zdrojů u odhadů jsou obecné přehledy; pro výměnné sítě Velkých planin po roce 1738 (sever) a 1786 (jih) jsou doplněny konkrétní historické zdroje, které dokládají obchodní kontakt, nikoli geografické znalosti Evropy; Britské ostrovy, Francie a Pyrenejský poloostrov se proto zobrazují podle sítě pouze jako vzdálené hypotézy; Austrálie, Amazonie, Sibiř a střední Afrika jsou modelovány velmi hrubě; žádný odborník zóny ani předpoklady neposuzoval.

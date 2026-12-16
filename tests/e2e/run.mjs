@@ -394,7 +394,7 @@ try {
   await fo.waitForTimeout(600)
   check('desktop: figure details start collapsed and do not overlay the map', (await fo.locator('[data-testid="figure-panel"].collapsed').count()) === 1 && await fo.locator('[data-testid="figure-panel"]').evaluate(el => getComputedStyle(el).position === 'static') && await fo.locator('[data-testid="figure-knowledge"]').isHidden())
   await fo.locator('[data-testid="figure-details-toggle"]').click()
-  check('the visitor can explicitly open the figure details', await fo.locator('[data-testid="figure-knowledge"]').isVisible())
+  check('the visitor can explicitly open the figure details without overlaying the map', await fo.locator('[data-testid="figure-knowledge"]').isVisible() && await fo.locator('[data-testid="figure-panel"]').evaluate(el => { const map = document.querySelector('.maps'); return getComputedStyle(el).position === 'static' && el.getBoundingClientRect().bottom <= map.getBoundingClientRect().top + 1 }))
   check('Athens 400 BCE: the figure is an Athenian, derived from place and year (the header is not the previously chosen perspective)', /Athen/.test(await title(fo)) && (await fo.locator('[data-testid="figure-status"]').getAttribute('data-status')) === 'local' && (await fo.locator('[data-testid="figure-auto-badge"]').count()) === 1)
   await go(fo, '#p=han-china&y=1400&m=known&fg=-87.6,41.9')
   check('Greece -> America (Chicago 1400): a local perspective, no ancient Greece, map not greyed, an empty-state is not shown', !/Greek|Athen/.test(await title(fo)) && (await fo.locator('.stage.fig-stale').count()) === 0 && (await fo.locator('.empty-state').count()) === 0 && (await fo.locator('[data-testid="figure-status"]').getAttribute('data-status')) === 'local')
@@ -436,10 +436,10 @@ try {
   const topAtPawn = (pg) => pg.evaluate(() => {
     const pr = document.querySelector('[data-testid="figure-pawn"]').getBoundingClientRect(), hit = (e) => { if (!e || getComputedStyle(e).display === 'none') return false; const r = e.getBoundingClientRect(); return r.width > 0 && pr.left < r.right && pr.right > r.left && pr.top < r.bottom && pr.bottom > r.top }
     const panel = document.querySelector('.figure-panel'), card = document.querySelector('[data-testid="no-perspective"]')
-    if (panel && getComputedStyle(panel).position === 'absolute' && hit(panel)) return 'panel'
+    if (hit(panel)) return 'panel'
     if (hit(card)) return 'card'
     const e = document.elementFromPoint(pr.x + pr.width / 2, pr.y + pr.height / 2)
-    return e && (e.closest('.figure-panel') || e.closest('.empty-state')) ? 'overlay' : 'clear'
+    return e && (e.closest('.figure-panel') || e.closest('.empty-state') || e.closest('.fig-no-perspective')) ? 'overlay' : 'clear'
   })
   const dragPawn = async (pg, dx, dy) => {
     const b = await pg.locator('[data-testid="figure-pawn"]').boundingBox(), before = decodeURIComponent(await hashOf(pg)).match(/fg=([^&]+)/)[1]
@@ -452,7 +452,7 @@ try {
   check('the pawn is not trapped by the no-perspective card: it can be dragged out of an unsettled place', stuck && coveredBy === 'clear' && dragged.after !== hawaiiFg, `what covers the pawn: ${coveredBy}; ${dragged.before} -> ${dragged.after}`)
   if (!(stuck && coveredBy === 'clear' && dragged.after !== hawaiiFg)) await fo.screenshot({ path: SHOTS + '/pawn-trapped.png' })
   // Fonts differ between machines (the CI runner wraps the card text differently): a taller card must never end up on top of the figure and swallow the drag.
-  const tall = await open({ width: 1280, height: 800 }, '#p=han-china&y=500&m=known&fg=-155.5,19.6', 'world'); await tall.locator('[data-testid="figure-details-toggle"]').click(); await tall.addStyleTag({ content: '.figure-panel{font-size:18px}.empty-state.soft{font-size:18px}' }); await tall.waitForTimeout(1200)
+  const tall = await open({ width: 1280, height: 800 }, '#p=han-china&y=500&m=known&fg=-155.5,19.6', 'world'); await tall.locator('[data-testid="figure-details-toggle"]').click(); await tall.addStyleTag({ content: '.figure-panel{font-size:18px}.fig-no-perspective{font-size:18px}' }); await tall.waitForTimeout(1200)
   const tallCover = await topAtPawn(tall), tallDrag = await dragPawn(tall, 300, 80)
   check('with larger text (a taller card) the figure is still not covered and can be dragged out', tallCover === 'clear' && tallDrag.after !== tallDrag.before, `what covers the pawn: ${tallCover}; ${tallDrag.before} -> ${tallDrag.after}`)
   for (const [w, h] of [[1280, 720], [1366, 768], [1024, 700]]) {

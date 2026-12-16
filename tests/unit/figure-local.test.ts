@@ -164,7 +164,7 @@ describe('figure panel states', () => {
   })
   it('where nobody lived the panel says so and offers the nearest place', () => {
     const h = panel('en', { pos: { lon: -20, lat: 65 }, year: 500 })
-    expect(h).toContain('data-status="none"'); expect(h).toContain('No local perspective here'); expect(h).toContain('figure-nearest-panel')
+    expect(h).toContain('data-status="none"'); expect(h).toContain('No local perspective here'); expect(h).toContain('figure-nearest')
   })
 })
 

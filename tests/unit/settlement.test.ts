@@ -66,3 +66,16 @@ describe('knowledge-area geometry', () => {
     }
   })
 })
+
+describe('coastlines in the shipped land mask', () => {
+  it.each([[47.51,-18.88],[48.24,-21.596],[43.316,-22.587],[49.4,-18.15],[50.105,-13.809]])('Malagasy land %f %f', (lon,lat) => {
+    expect(at(lon,lat,1800)).toMatchObject({status:'ok',primary:{id:'malagasy'}})
+  })
+  it.each([[42,-19],[50.8,-19],[48.5,-21.6],[43.05,-22.59],[49,-25],[45,-13]])('offshore %f %f', (lon,lat) => {
+    expect(at(lon,lat,1800).status).toBe('ocean')
+  })
+  it.each([[80.6,7.3],[138,36],[114,0],[145,-6],[-4,53],[-19,65],[175,-39],[-78,21],[101,0]])('major island %f %f', (lon,lat) => {
+    expect(isLand(land,{lon,lat})).toBe(true)
+    expect(at(lon,lat,1800).status).toBe('ok')
+  })
+})

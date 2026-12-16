@@ -52,8 +52,8 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  const rows=[...styles].filter(([id])=>shapes.has(id)).sort(([a],[b])=>Number(shapes.get(a)!.type==='Point')-Number(shapes.get(b)!.type==='Point'))
  const fitEvidence=()=>{const p=rows.map(([id])=>shapes.get(id)!.xy);if(!p.length)return;const xs=p.map(x=>x[0]),ys=p.map(x=>x[1]),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);set((a+b)/2,(c+d)/2,Math.min(8,(size.width-54)/base/Math.max(1,b-a),(size.height-100)/base/Math.max(1,d-c)))}
  useEffect(()=>{const el=ref.current!;const measure=()=>{const r=el.getBoundingClientRect();setSize({width:r.width,height:r.height})};measure();const ro=new ResizeObserver(measure);ro.observe(el);return()=>ro.disconnect()},[])
- useEffect(()=>{if(!size.width||!size.height||framed.current===frameKey)return;framed.current=frameKey;if(size.width<600)fitEvidence()},[frameKey,size.width,size.height])
- useEffect(()=>{const el=ref.current!;const wheel=(e:WheelEvent)=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-450,450)*.002))};el.addEventListener('wheel',wheel,{passive:false});return()=>el.removeEventListener('wheel',wheel)},[cam])
+ useEffect(()=>{if(!size.width||!size.height||framed.current===frameKey)return;framed.current=frameKey;if(!figure&&size.width<600)fitEvidence()},[frameKey,size.width,size.height])
+ useEffect(()=>{const el=ref.current!;const wheel=(e:WheelEvent)=>{e.preventDefault();if(fig.current)return;zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-450,450)*.002))};el.addEventListener('wheel',wheel,{passive:false});return()=>el.removeEventListener('wheel',wheel)},[cam])
  const metrics=()=>{const p=[...points.current.values()];return {x:p.reduce((a,v)=>a+v[0],0)/p.length,y:p.reduce((a,v)=>a+v[1],0)/p.length,dist:p.length>1?Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]):0}}
  const boxes:{x:number;y:number;w:number}[]=[],callouts:{id:string;text:string;x:number;y:number;ax:number;ay:number}[]=[]
  const rank=(id:string)=>{const s=styles.get(id)!;return (s.base===selected?1000:0)+(shapes.get(id)!.type==='Point'?30:0)+(s.unresolved?0:10)+s.opacity}
@@ -68,24 +68,53 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
    if(callouts.length>=Math.min(32,Math.ceil(size.width/285)+Math.ceil(cam.k*1.6)))break
  }
  const t=makeT(lang as Lang)
- const fig=useRef<{id:number}|null>(null)
+ // Keep the grab offset in screen pixels. Only a drop changes the atlas and its layout.
+ const fig=useRef<{id:number;dx:number;dy:number;original:string;drop?:{lon:number;lat:number}}|null>(null)
+ const cancelFigure=(el:SVGGElement,id:number)=>{
+   if(fig.current?.id!==id)return
+   el.setAttribute('transform',fig.current.original)
+   fig.current=null
+ }
  const toLonLat=(cx:number,cy:number)=>{const el=ref.current;const m=el?.getScreenCTM();if(!el||!m)return null;const pt=el.createSVGPoint();pt.x=cx;pt.y=cy;const q=pt.matrixTransform(m.inverse()),ll=projection.invert!([q.x,q.y]);return ll&&Number.isFinite(ll[0])&&Number.isFinite(ll[1])&&Math.abs(ll[1])<=85?{lon:ll[0],lat:ll[1]}:null}
  const reachD=reach?path(geoCircle().center([reach.lon,reach.lat]).radius(reach.km/111.2)()):null
  const figXY=figure?projection([figure.lon,figure.lat]):null
  return <div className="world" data-testid="equal-earth" data-zoom={cam.k}><svg ref={ref} tabIndex={0} role="group" aria-label={title+' · Equal Earth'} viewBox={`${cam.x-550/cam.k} ${cam.y-267.5/cam.k} ${1100/cam.k} ${535/cam.k}`} onDoubleClick={()=>{if(!placing)zoom(1.7)}} onClick={e=>{if(placing&&onFigure&&!moved.current){const ll=toLonLat(e.clientX,e.clientY);if(ll)onFigure(ll)}}} data-placing={placing?'1':undefined}
  onKeyDown={e=>{const d=50/cam.k;if(e.key==='+'||e.key==='=')zoom(1.5);else if(e.key==='-')zoom(1/1.5);else if(e.key==='Home')onCam(home);else if(e.key.startsWith('Arrow'))set(cam.x+(e.key==='ArrowRight'?d:e.key==='ArrowLeft'?-d:0),cam.y+(e.key==='ArrowDown'?d:e.key==='ArrowUp'?-d:0),cam.k);else return;e.preventDefault()}}
- onPointerDown={e=>{points.current.set(e.pointerId,[e.clientX,e.clientY]);drag.current={...metrics(),c:cam};moved.current=false}}
+ onPointerDown={e=>{if(fig.current)return;points.current.set(e.pointerId,[e.clientX,e.clientY]);drag.current={...metrics(),c:cam};moved.current=false}}
  onPointerMove={e=>{if(!points.current.has(e.pointerId)||!drag.current)return;points.current.set(e.pointerId,[e.clientX,e.clientY]);const p=metrics(),d=drag.current,dx=p.x-d.x,dy=p.y-d.y;if(Math.abs(dx)+Math.abs(dy)>4||p.dist)moved.current=true;if(!moved.current)return;e.currentTarget.setPointerCapture(e.pointerId);const r=e.currentTarget.getBoundingClientRect(),s=viewportScale({width:r.width,height:r.height})*d.c.k;set(d.c.x-dx/s,d.c.y-dy/s,d.c.k*(p.dist&&d.dist?p.dist/d.dist:1))}}
  onPointerUp={e=>{points.current.delete(e.pointerId);drag.current=points.current.size?{...metrics(),c:cam}:null}} onPointerCancel={()=>{points.current.clear();drag.current=null}} onPointerLeave={e=>{if(e.buttons===0){points.current.clear();drag.current=null}}}>
  <defs>{['hatch','dots','cross','recon'].map(k=><pattern key={k} id={uid+k} width={6/cam.k} height={6/cam.k} patternUnits="userSpaceOnUse">{k==='dots'?<circle cx={2/cam.k} cy={2/cam.k} r={1/cam.k} fill="var(--text)"/>:<path d={`M0 0l${6/cam.k} ${6/cam.k}`+(k==='cross'?`M0 ${6/cam.k}l${6/cam.k} -${6/cam.k}`:'')} stroke="var(--text)" strokeWidth={.75/cam.k}/>}</pattern>)}</defs>
  <path d={path({type:'Sphere'})??''} fill="var(--ocean)" stroke="var(--map-line)"/><path d={land??''} fill="var(--land)" stroke="var(--coast)" strokeWidth=".65" vectorEffect="non-scaling-stroke"/><path d={grid??''} fill="none" stroke="var(--map-line)" opacity=".55" strokeWidth=".7" vectorEffect="non-scaling-stroke"/>
  {rows.map(([id,s])=>{const g=shapes.get(id)!,point=g.type==='Point',hot=selected===s.base;return <g className="territory" key={id} data-geo={id} tabIndex={0} role="button" aria-label={labels.get(id)||s.base} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!placing)onSelect(s.base)}}} onClick={()=>{if(!moved.current&&!placing)onSelect(s.base)}}><title>{labels.get(id)||s.base}</title>{point?<><circle cx={g.xy[0]} cy={g.xy[1]} r={20/scale} fill="transparent"/><circle cx={g.xy[0]} cy={g.xy[1]} r={(hot?5:3.6)/scale} stroke="var(--text)" strokeWidth={1/scale} fill={s.color}/></>:<><path d={g.d} fill={g.type.includes('Line')?'none':s.color} fillOpacity={s.unresolved?0:s.opacity*.83} stroke={hot?'var(--text)':s.line} strokeWidth={hot?2:1.1} strokeDasharray={s.dashed?'3 2':undefined} vectorEffect="non-scaling-stroke"/>{s.pattern&&!s.unresolved&&!g.type.includes('Line')&&<path d={g.d} opacity=".7" fill={`url(#${uid+s.pattern})`}/>}</>}</g>})}
  {reachD&&<path data-testid="reach-circle" d={reachD} fill="var(--text)" fillOpacity=".05" stroke="var(--text)" strokeOpacity=".75" strokeDasharray="2 4" strokeWidth="1.6" vectorEffect="non-scaling-stroke" pointerEvents="none"/>}
- {figXY&&figure&&<g className="figure-pawn" data-testid="figure-pawn" role="img" aria-label={figureLabel} transform={`translate(${figXY[0]} ${figXY[1]}) scale(${1/scale})`} style={{cursor:'grab'}}
-   onPointerDown={e=>{e.stopPropagation();fig.current={id:e.pointerId};(e.currentTarget as SVGGElement).setPointerCapture(e.pointerId)}}
-   onPointerMove={e=>{if(fig.current?.id!==e.pointerId||!onFigure)return;const ll=toLonLat(e.clientX,e.clientY);if(ll)onFigure(ll)}}
-   onPointerUp={e=>{if(fig.current?.id===e.pointerId)fig.current=null;e.stopPropagation()}} onClick={e=>e.stopPropagation()}>
-   <circle r="15" fill="transparent"/><circle cx="0" cy="-17" r="5.5" fill="var(--accent)" stroke="var(--bg,#000)" strokeWidth="1.5"/><path d="M0 -11 C-8 -11 -9 -2 -7 5 L7 5 C9 -2 8 -11 0 -11Z" fill="var(--accent)" stroke="var(--bg,#000)" strokeWidth="1.5"/><circle r="2.2" fill="var(--bg,#000)"/></g>}
  {callouts.map(l=><g key={l.id} className="map-callout" data-label={l.id} pointerEvents="none"><path d={`M${l.ax} ${l.ay}L${l.x} ${l.y}`} stroke="var(--muted)" strokeWidth={.65/scale}/><text x={l.x} y={l.y} fontSize={13/scale}>{l.text}</text></g>)}
+ {figXY&&figure&&<g className="figure-pawn" data-testid="figure-pawn" role="img" aria-label={figureLabel} transform={`translate(${figXY[0]} ${figXY[1]}) scale(${1/scale})`} style={{cursor:'grab'}}
+   onPointerDown={e=>{
+     e.stopPropagation()
+     const el=e.currentTarget, m=el.getScreenCTM()
+     if(!m||fig.current||points.current.size||e.button!==0)return
+     fig.current={id:e.pointerId,dx:m.e-e.clientX,dy:m.f-e.clientY,original:el.getAttribute('transform')!}
+     el.setPointerCapture(e.pointerId)
+   }}
+   onPointerMove={e=>{
+     const f=fig.current
+     if(!f||f.id!==e.pointerId)return
+     const ll=toLonLat(e.clientX+f.dx,e.clientY+f.dy)
+     if(!ll)return
+     const xy=projection([ll.lon,ll.lat])!
+     f.drop=ll
+     e.currentTarget.setAttribute('transform',`translate(${xy[0]} ${xy[1]}) scale(${1/scale})`)
+   }}
+   onPointerCancel={e=>cancelFigure(e.currentTarget,e.pointerId)}
+   onLostPointerCapture={e=>cancelFigure(e.currentTarget,e.pointerId)}
+   onDoubleClick={e=>e.stopPropagation()}
+   onPointerUp={e=>{
+     e.stopPropagation()
+     const f=fig.current
+     if(f?.id!==e.pointerId)return
+     fig.current=null
+     if(f.drop)onFigure?.(f.drop)
+   }} onClick={e=>e.stopPropagation()}>
+   <circle r="15" fill="transparent"/><circle cx="0" cy="-17" r="5.5" fill="var(--accent)" stroke="var(--bg,#000)" strokeWidth="1.5"/><path d="M0 -11 C-8 -11 -9 -2 -7 5 L7 5 C9 -2 8 -11 0 -11Z" fill="var(--accent)" stroke="var(--bg,#000)" strokeWidth="1.5"/><circle r="2.2" fill="var(--bg,#000)"/></g>}
  </svg><div className="world-nav"><button onClick={()=>zoom(1.6)} aria-label={t('p6ZoomIn')}>＋</button><button onClick={()=>zoom(1/1.6)} aria-label={t('p6ZoomOut')}>−</button><button onClick={()=>onCam(home)} aria-label={t('p6WholeWorld')}>◎</button><button onClick={fitEvidence} disabled={!rows.length}>{t('p6FitEvidence')}</button></div><small style={{position:'absolute',right:8,bottom:3,fontSize:10}}>{t('p6ReferenceGeometryNaturalEarthPleiades')}</small></div>
 }

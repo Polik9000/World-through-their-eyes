@@ -232,16 +232,6 @@ export default function App() {
     })
   }, [data, s.figure, figureDrives, s.year, lang, t])
   // A new local society is a new picture: frame what that person probably knew (the detail map; the overview map frames itself per perspective).
-  // Only a new PLACE re-frames the map: while time moves at a fixed place the camera stays where it is.
-  const framedAt = useRef<string | null>(null)
-  useEffect(() => {
-    if (!figureDrives || !s.figure || !figureRes?.observer) { if (!figureDrives) framedAt.current = null; return }
-    const key = `${s.figure.lon},${s.figure.lat}`
-    if (framedAt.current === key) return
-    const first = framedAt.current === null; framedAt.current = key
-    if (first && view) return // a link with its own camera keeps it
-    setFit((n) => n + 1)
-  }, [s.figure?.lon, s.figure?.lat, figureDrives, !!figureRes?.observer]) // eslint-disable-line react-hooks/exhaustive-deps
   const tlRef = useRef<HTMLDivElement>(null)
   useEffect(() => { const el = tlRef.current; if (!el) return; const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--tl-h', el.offsetHeight + 'px')); ro.observe(el); return () => ro.disconnect() })
   // Entering compare: collapse the legend, and never default pane B to a perspective that does not exist at that date.
@@ -472,12 +462,6 @@ export default function App() {
               <span className="cmp-actions"><button className="linkish" onClick={() => void share()}>{t('share')}</button><button className="linkish" data-testid="cite-compare" onClick={() => void cite()}>{t('citeBtn')}</button></span>
             </div>
           )}
-          {noPerspective && figureRes && s.mode !== 'actual' && (
-            <div className="fig-no-perspective" role="status" data-testid="no-perspective">
-              <div><strong>{t('fgNoPerspTitle')}</strong> <span>{txt(figureRes.located.status === 'ok' ? { en: '', cs: '' } : figureRes.located.reason, lang)}</span><p className="note">{t('fgNoPerspBody')}</p></div>
-              {figureRes.nearest && <button className="fig-move" data-testid="figure-nearest" onClick={() => moveToNearest(figureRes.nearest!)}>{t('fgGoNearest').replace('{km}', String(figureRes.nearest.km))}</button>}
-            </div>
-          )}
           {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
             onFollow={(id) => goTo(id)} onPick={(zoneId) => patch({ figureLock: localIdOf(zoneId) })} onAuto={() => patch({ figureLock: null })} onEvidence={(e) => patch({ evidence: e })} onRemove={() => patch({ figure: null, figureLock: null })}
             onNearest={moveToNearest}
@@ -485,7 +469,7 @@ export default function App() {
           <div className={`maps${compare && !overlay ? ' two' : ''}`}>
             <div className="pane">
               {compare && !overlay && <div className="pane-title">A · {perspective.shortName} · {displayYear(s.year)}</div>}
-              {world ? <World reach={reach} data={data} styles={stylesA} labels={labelsA} selected={s.featureId} onSelect={onSelect} cam={cam} onCam={setCam} lang={lang} title={perspective.name} frameKey={perspective.id} figure={s.figure} placing={placing} onFigure={placeFigure} figureLabel={t('fgFigure')} /> : <MapView {...mapProps} actual={s.mode === 'actual'} styles={stylesA} labels={labelsA} ariaLabel={t('p6MapAria').replace('{name}', perspective.name).replace('{year}', formatYear(s.year))} testId="map-a" />}
+              {world ? <World reach={reach} data={data} styles={stylesA} labels={labelsA} selected={s.featureId} onSelect={onSelect} cam={cam} onCam={setCam} lang={lang} title={perspective.name} frameKey={s.figure ? 'figure' : perspective.id} figure={s.figure} placing={placing} onFigure={placeFigure} figureLabel={t('fgFigure')} /> : <MapView {...mapProps} actual={s.mode === 'actual'} styles={stylesA} labels={labelsA} ariaLabel={t('p6MapAria').replace('{name}', perspective.name).replace('{year}', formatYear(s.year))} testId="map-a" />}
               {!resA.exists && s.mode !== 'actual' && (
                 <div className="empty-state" role="status"><h2>{t('notExistTitle')}</h2><p>{reasonText(resA, perspective)}</p><button onClick={() => goTo(perspective.id, jumpYear)}>{t('jumpTo')} {formatYear(jumpYear)}</button>
                   {alternatives.length > 0 && <><p className="note">{t('tryPerspective')}</p><div className="alt-persp">{alternatives.map((p) => <button key={p.id} className="alt" onClick={() => goTo(p.id, s.year)}>{p.shortName}</button>)}</div></>}</div>

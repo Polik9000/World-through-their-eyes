@@ -32,7 +32,10 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
   const trans = loc.status === 'ok' ? loc.transition : undefined
   return (
     <aside className={`figure-panel${open ? '' : ' collapsed'}`} role="region" aria-label={t('fgFigure')} data-testid="figure-panel">
-      <header><strong>{names.length ? t('fgAtPlace').replace('{name}', names[0]).replace('{year}', yearLabel) : t('fgAt').replace('{pos}', formatPos(pos)).replace('{year}', yearLabel)}</strong><span className="fig-actions"><button className="linkish fig-toggle" data-testid="figure-details-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? t('figCollapse') : t('figExpand')}</button><button className="linkish" onClick={onRemove} data-testid="figure-remove">{t('fgRemove')}</button></span></header>
+      <header>{loc.status !== 'ok' && !manualDoc ? <span className="fig-no-perspective" role="status" data-testid="no-perspective">
+        <strong title={txt(loc.reason,lang)}>{t(loc.status === 'ocean' ? 'fgOcean' : loc.status === 'uninhabited' ? 'fgUnsettled' : 'fgNoPerspTitle')}</strong>
+        {result.nearest && <button className="fig-move" data-testid="figure-nearest" aria-label={t('fgGoNearest').replace('{km}', String(result.nearest.km))} onClick={() => onNearest(result.nearest!)}>{t('fgNearestShort')} {result.nearest.km} km</button>}
+      </span> : <strong>{names.length ? t('fgAtPlace').replace('{name}', names[0]).replace('{year}', yearLabel) : t('fgAt').replace('{pos}', formatPos(pos)).replace('{year}', yearLabel)}</strong>}<span className="fig-actions"><button className="linkish fig-toggle" data-testid="figure-details-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? t('figCollapse') : t('figExpand')}</button><button className="linkish" onClick={onRemove} data-testid="figure-remove">{t('fgRemove')}</button></span></header>
       <div className="fig-status" data-testid="figure-status" data-status={manualDoc ? 'manual-doc' : obs ? (manual ? 'manual' : 'local') : 'none'} data-view={observerView ? 'observer' : 'other'} role="status">
         {manualDoc ? <>
           <p><strong>{t('fgLockedAs').replace('{name}', pname(manualDoc))}</strong></p>
@@ -45,7 +48,6 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
           {manual && <p className="note"><button className="linkish" data-testid="figure-auto" onClick={onAuto}>{t('fgAuto')}</button></p>}
         </> : <>
           <p className="unavailable" data-testid="figure-none"><strong>{t('fgNoPerspTitle')}</strong> {loc.status !== 'ok' ? txt(loc.reason, lang) : ''}</p>
-          {result.nearest && <p className="note"><button className="fig-move" data-testid="figure-nearest-panel" onClick={() => onNearest(result.nearest!)}>{t('fgGoNearest').replace('{km}', String(result.nearest.km))}</button></p>}
         </>}
         {!observerView && <p className="note" data-testid="figure-mode-note">{t('fgNoteMode').replace('{name}', obs?.perspective.shortName ?? '')}</p>}
       </div>
@@ -99,3 +101,4 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
     </aside>
   )
 }
+

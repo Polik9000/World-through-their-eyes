@@ -181,9 +181,19 @@
 .toast .linkish{color:inherit;text-decoration:underline;margin-left:.5rem;min-height:32px}
 
 /* No-perspective feedback is also in-flow: it must never cover the draggable pawn. */
-.fig-no-perspective{position:static;display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-shrink:0;max-height:min(22%,100px);overflow:auto;padding:5px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;line-height:1.35}
-.fig-no-perspective>div{flex:1;min-width:0;overflow-wrap:anywhere}.fig-no-perspective p{margin:2px 0}.fig-no-perspective button{flex-shrink:0;max-width:48%;color:var(--accent-ink);font-size:12px}
-.stage.placing .fig-no-perspective{display:none}
-@media(max-width:600px){.fig-no-perspective{padding:4px 10px;max-height:min(20%,100px)}.fig-no-perspective p.note{display:none}}
+
+.phase6 .figure-panel header{flex-wrap:nowrap;min-height:44px}
+.figure-panel header>strong,.fig-no-perspective strong,.stage:has(.figure-panel) .perspective-title button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}
+.stage:has(.figure-panel) .perspective-title{min-width:0;flex:1}
+.fig-no-perspective{display:flex;align-items:center;min-width:0;gap:6px;font-size:12px}
+.fig-no-perspective button{flex-shrink:0;color:var(--accent-ink);padding:0 6px}
+.phase6 .figure-panel:not(.collapsed){height:min(30%,192px)}
+@media(max-width:500px){
+ .phase6 .figure-panel header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ .fig-no-perspective{flex-direction:column;align-items:start;gap:0}
+ .fig-no-perspective button{min-height:26px}
+ .fig-actions{gap:6px}
+}
+
 .empty-state.soft{pointer-events:none}.empty-state.soft button,.empty-state.soft a{pointer-events:auto}
 @media(max-width:600px){.empty-state.soft{padding:8px 10px;gap:4px;max-height:40%}.empty-state.soft h2,.empty-state.soft p.note{display:none}.empty-state.soft p{margin:0;font-size:12px}.empty-state.soft button{font-size:13px;padding:6px 10px;min-height:40px}}

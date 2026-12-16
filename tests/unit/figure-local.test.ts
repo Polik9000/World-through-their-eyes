@@ -13,7 +13,7 @@ import { DEFAULT_STATE, decodeState, encodeState } from '../../src/lib/urlstate'
 import { makeT } from '../../src/i18n'
 import CompareKey, { overlayKinds } from '../../src/components/CompareKey'
 import FigurePanel from '../../src/components/FigurePanel'
-import { buildObserver, localIdOf, type Evidence, type LocalCtx } from '../../src/lib/local'
+import { areaFeatureId, buildObserver, localIdOf, type Evidence, type LocalCtx } from '../../src/lib/local'
 import { zoneOf, type Land, type Settlement } from '../../src/lib/settlement'
 import type { Atlas } from '../../src/lib/types'
 
@@ -92,6 +92,26 @@ describe('evidence modes: reconstruction vs documented only', () => {
     expect(m.counts.documented).toBeGreaterThan(c.counts.documented)
     expect(m.counts.probable + m.counts.hypothetical).toBeGreaterThan(c.counts.probable + c.counts.hypothetical)
   })
+  it('late Plains merchants can have hypothetical overseas contacts, never before the modelled network or in attested-only mode', () => {
+    const north = { lon: -100, lat: 47 }, south = { lon: -100, lat: 34 }
+    for (const [pos, start, areas, source] of [
+      [north, 1738, ['british-isles', 'gaul-france'], 'parks-canada-forks-contact'],
+      [south, 1786, ['iberia'], 'hamalainen-spanish-comanche-treaties'],
+    ] as const) {
+      const modern = at(pos, 1791, 'merchant').observer!, before = at(pos, start - 1, 'merchant').observer!
+      const attested = at(pos, 1791, 'merchant', 'attested').observer!, ordinary = at(pos, 1791, 'commoner').observer!
+      for (const area of areas) {
+        const id = areaFeatureId(area), f = modern.resolution.features.get(id)
+        expect(f?.tier, area).toBe('hypothetical')
+        expect(f?.status, area).toBe('reconstructed')
+        expect(f?.primary.claim.citations, area).toEqual([])
+        expect(before.resolution.features.has(id), area).toBe(false)
+        expect(attested.resolution.features.has(id), area).toBe(false)
+        expect(ordinary.resolution.features.has(id), area).toBe(false)
+      }
+      expect(modern.backgroundRefs).toContain(source)
+    }
+  })
   it('generic regional models are labelled low reliability; a documented core society is not', () => {
     let n = 0
     for (let lat = -50; lat <= 60; lat += 22) for (let lon = -150; lon <= 150; lon += 25) {
@@ -126,6 +146,7 @@ describe('figure panel states', () => {
   }
   it('shows who the figure is, marks it automatic, and states what is documented vs estimated and how reliable', () => {
     const h = panel('en', {})
+    expect(h).toContain('figure-panel collapsed'); expect(h).toContain('aria-expanded="false"')
     expect(h).toContain('data-testid="figure-auto-badge"'); expect(h).toContain('data-status="local"'); expect(h).toContain('data-testid="figure-knowledge"'); expect(h).toContain('data-testid="figure-reliability"')
     expect(h).toContain('estimate'); expect(h).toContain('data-tier="probable"')
     expect(panel('en', { ev: 'attested' })).not.toContain('data-tier="probable"')

@@ -215,7 +215,7 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
   const reliability: Observer['reliability'] = zone.generic || zone.certainty === 'uncertain' ? 'low' : zone.certainty === 'core' && documentedFrom.length ? 'higher' : 'medium'
   return { id: pid, zone, role, evidence, year, perspective, resolution: { perspectiveId: pid, year, exists: true, features }, homeAreas, adjacentAreas, networks, documentedFrom,
     counts: { documented, probable, hypothetical, withheld: withheldIds.length, individualOnly: individualIds.length }, withheldIds, individualIds, reliability,
-    positionBased: positional, pos, reachKm: R, bands, backgroundRefs: zone.refs, networkContacts }
+    positionBased: positional, pos, reachKm: R, bands, backgroundRefs: [...new Set([...zone.refs, ...(evidence === 'reconstruction' ? networks.flatMap((n) => n.refs) : [])])], networkContacts }
 }
 
 /** Observer for a stored local id such as `local:<zoneId>` (compare mode and shared links). Null when the zone does not exist or is not modelled in that year. */

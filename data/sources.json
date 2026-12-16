@@ -2155,5 +2155,68 @@
   "verification": "unreviewed",
   "suggestedEdition": "Edinburgh University Press",
   "note": "General survey cited for the coarse settlement zones of the local-perspective model (data/settlement/). Not a primary source; no passage or page was checked."
+ },
+ {
+  "id": "hanson-1987-plains-fur-trade",
+  "author": "James A. Hanson",
+  "title": "Early Fur Trade on the Northern Plains: Canadian Traders among the Mandan and Hidatsa Indians, 1738–1818",
+  "kind": "secondary_academic",
+  "dateFrom": 1987,
+  "dateTo": 1987,
+  "verification": "source_located",
+  "suggestedEdition": "Great Plains Quarterly 7:1 (Winter 1987)",
+  "url": "https://digitalcommons.unl.edu/greatplainsquarterly/333/",
+  "note": "Repository abstract and article metadata located; documents Canadian and other colonial traders in the Upper Missouri trade system. Background for a conservative 1738 onward model, not a record of what an individual knew about Europe.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Copyright Center for Great Plains Studies; linked for reference",
+   "checkedOn": "2026-12-16",
+   "urls": [
+    "https://digitalcommons.unl.edu/greatplainsquarterly/333/"
+   ]
+  }
+ },
+ {
+  "id": "parks-canada-forks-contact",
+  "author": "Parks Canada",
+  "title": "Indigenous-European contact at The Forks: 1734–60",
+  "kind": "reference_work",
+  "dateFrom": 2024,
+  "dateTo": 2024,
+  "verification": "source_located",
+  "suggestedEdition": "The Forks National Historic Site, page revised 26 February 2024",
+  "url": "https://www.parks.canada.ca/lhn-nhs/mb/forks/culture/histoire-history/contact",
+  "note": "Official historical overview describes Assiniboin intermediaries in the Hudson's Bay Company trade and French trading posts by 1738. Supports exchange contact only; European geography remains a reconstruction.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Government of Canada; linked for reference",
+   "checkedOn": "2026-12-16",
+   "urls": [
+    "https://www.parks.canada.ca/lhn-nhs/mb/forks/culture/histoire-history/contact"
+   ]
+  }
+ },
+ {
+  "id": "hamalainen-spanish-comanche-treaties",
+  "author": "Pekka Hämäläinen",
+  "title": "Spanish-Comanche Treaties",
+  "kind": "reference_work",
+  "dateFrom": 2011,
+  "dateTo": 2011,
+  "verification": "source_located",
+  "suggestedEdition": "Encyclopedia of the Great Plains, University of Nebraska–Lincoln, web edition © 2011",
+  "url": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.ha.042.html",
+  "note": "Describes the 1786 agreement opening New Mexican markets to western Comanches. Contact with the Spanish colonial world is supported; knowledge of Iberian geography is only a hypothesis.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "license": "Copyright University of Nebraska–Lincoln; linked for reference",
+   "checkedOn": "2026-12-16",
+   "urls": [
+    "https://plainshumanities.unl.edu/encyclopedia/doc/egp.ha.042.html"
+   ]
+  }
  }
 ]

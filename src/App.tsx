@@ -19,7 +19,6 @@ const WorldMapViewer = lazy(() => import('./components/WorldMapViewer'))
 import About from './components/About'
 import FigurePanel from './components/FigurePanel'
 import { loadCsDict, setDataLocale, translate, type Dict } from './lib/l10n'
-import { useAvoidPawn } from './lib/useAvoidPawn'
 import { figureAt, figureChangeYears, formatPos, ROLES, type FigurePos, type RoleId } from './lib/figure'
 import { buildObserver, isLocalId, localIdOf, areaFeatureId, observerChangeYears, observerFromId, perspectiveFor, zoneIdOf, type LocalCtx, type Observer } from './lib/local'
 import { activeAt, areaOf, cultureStrip, locate, nearestHabitable, txt, zoneOf } from './lib/settlement'
@@ -173,7 +172,6 @@ export default function App() {
   const observerView = s.mode === 'known' || s.mode === 'recon' || s.mode === 'transmission' || s.mode === 'compare'
   const noPerspective = figureDrives && !figureRes?.observer
   // Placing or moving the figure hands control back to the observer: any manual choice is cleared, and a running comparison keeps A as the figure.
-  useAvoidPawn()
   const placeFigure = useCallback((p: FigurePos) => { setPlacing(false); setS((o) => ({ ...o, figure: p, figureLock: null })) }, [])
   // A place where nobody lived (open sea, ice sheet) keeps the figure where the person put it, so that such places can be explored; the move to the nearest inhabited place is offered, never forced.
   const [undoMove, setUndoMove] = useState<{ from: FigurePos; msg: string } | null>(null)
@@ -474,6 +472,16 @@ export default function App() {
               <span className="cmp-actions"><button className="linkish" onClick={() => void share()}>{t('share')}</button><button className="linkish" data-testid="cite-compare" onClick={() => void cite()}>{t('citeBtn')}</button></span>
             </div>
           )}
+          {noPerspective && figureRes && s.mode !== 'actual' && (
+            <div className="fig-no-perspective" role="status" data-testid="no-perspective">
+              <div><strong>{t('fgNoPerspTitle')}</strong> <span>{txt(figureRes.located.status === 'ok' ? { en: '', cs: '' } : figureRes.located.reason, lang)}</span><p className="note">{t('fgNoPerspBody')}</p></div>
+              {figureRes.nearest && <button className="fig-move" data-testid="figure-nearest" onClick={() => moveToNearest(figureRes.nearest!)}>{t('fgGoNearest').replace('{km}', String(figureRes.nearest.km))}</button>}
+            </div>
+          )}
+          {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
+            onFollow={(id) => goTo(id)} onPick={(zoneId) => patch({ figureLock: localIdOf(zoneId) })} onAuto={() => patch({ figureLock: null })} onEvidence={(e) => patch({ evidence: e })} onRemove={() => patch({ figure: null, figureLock: null })}
+            onNearest={moveToNearest}
+            onScenario={(id) => patch({ scenario: 't~' + id + '~' + s.year + '~' + (id === 'roman-reader-pliny' ? 'literate' : 'unspecified') + '~*~', scenarioB: null })} />}
           <div className={`maps${compare && !overlay ? ' two' : ''}`}>
             <div className="pane">
               {compare && !overlay && <div className="pane-title">A · {perspective.shortName} · {displayYear(s.year)}</div>}
@@ -481,10 +489,6 @@ export default function App() {
               {!resA.exists && s.mode !== 'actual' && (
                 <div className="empty-state" role="status"><h2>{t('notExistTitle')}</h2><p>{reasonText(resA, perspective)}</p><button onClick={() => goTo(perspective.id, jumpYear)}>{t('jumpTo')} {formatYear(jumpYear)}</button>
                   {alternatives.length > 0 && <><p className="note">{t('tryPerspective')}</p><div className="alt-persp">{alternatives.map((p) => <button key={p.id} className="alt" onClick={() => goTo(p.id, s.year)}>{p.shortName}</button>)}</div></>}</div>
-              )}
-              {noPerspective && figureRes && s.mode !== 'actual' && (
-                <div className="empty-state soft" role="status" data-testid="no-perspective"><h2>{t('fgNoPerspTitle')}</h2><p>{txt(figureRes.located.status === 'ok' ? { en: '', cs: '' } : figureRes.located.reason, lang)}</p><p className="note">{t('fgNoPerspBody')}</p>
-                  {figureRes.nearest && <button data-testid="figure-nearest" onClick={() => moveToNearest(figureRes.nearest!)}>{t('fgGoNearest').replace('{km}', String(figureRes.nearest.km))}</button>}</div>
               )}
               {resA.exists && resA.features.size === 0 && !noPerspective && figureDrives && s.mode !== 'actual' && s.mode !== 'journey' && (
                 <div className="empty-state soft" role="status" data-testid="no-evidence"><h2>{t('yearEmptyTitle')}</h2><p>{s.evidence === 'attested' ? t('fgAttestedEmpty') : t('fgReconEmpty')}</p></div>
@@ -526,10 +530,6 @@ export default function App() {
           {toast && <div className="toast" role="status">{toast}</div>}
           {undoMove && <div className="toast toast-undo" role="status" data-testid="move-toast">{undoMove.msg} <button className="linkish" data-testid="move-undo" onClick={() => { setS((o) => ({ ...o, figure: undoMove.from, figureLock: null })); setUndoMove(null) }}>{t('fgUndo')}</button></div>}
           {placing && <div className="figure-hint" role="status" data-testid="figure-hint">{t('fgPlacing')}</div>}
-          {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
-            onFollow={(id) => goTo(id)} onPick={(zoneId) => patch({ figureLock: localIdOf(zoneId) })} onAuto={() => patch({ figureLock: null })} onEvidence={(e) => patch({ evidence: e })} onRemove={() => patch({ figure: null, figureLock: null })}
-            onNearest={moveToNearest}
-            onScenario={(id) => patch({ scenario: 't~' + id + '~' + s.year + '~' + (id === 'roman-reader-pliny' ? 'literate' : 'unspecified') + '~*~', scenarioB: null })} />}
           <div className="map-key"><div className="keyline">{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key&&f.status!=='reconstructed')).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}{s.mode==='known'&&[...resA.features.values()].some(f=>f.status==='reconstructed')&&<span data-testid="keyline-estimate"><i style={{background:PALETTE[theme].recon,opacity:.6,outline:'1px dashed '+PALETTE[theme].recon}}/>{t('legendRecon').replace(/:.*/,'')}</span>}</div><div className="mapnote"><span>{s.mode==='known'?t('p6GreyLandNoRelevantEvidence'):modeHint}</span><button onClick={info}>{t('p6Index')} ({resA.features.size}) ↗</button></div></div>
         </section>
 

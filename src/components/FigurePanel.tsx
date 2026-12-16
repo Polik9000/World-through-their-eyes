@@ -19,8 +19,8 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
 }) {
   // coverage variants such as `italy~coastal` are drawn shapes, never names; map them to their feature and drop anything unnamed
   const names = [...new Set(result.here.map((id) => atlas.features.find((f) => f.id === baseIdOf(id))?.modernName).filter((n): n is string => !!n))]
-  // On phones the card starts collapsed to its header line so the map stays visible.
-  const [open, setOpen] = useState(() => typeof window === 'undefined' || !window.matchMedia('(max-width: 899px)').matches)
+  // The map stays unobstructed until the visitor explicitly asks for details, on desktop as well as mobile.
+  const [open, setOpen] = useState(false)
   const obs = result.observer, loc = result.located
   const observerView = mode === 'known' || mode === 'recon' || mode === 'transmission' || mode === 'compare'
   const manualDoc = manual && !isLocalId(manual) ? manual : null
@@ -32,7 +32,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
   const trans = loc.status === 'ok' ? loc.transition : undefined
   return (
     <aside className={`figure-panel${open ? '' : ' collapsed'}`} role="region" aria-label={t('fgFigure')} data-testid="figure-panel">
-      <header><strong>{names.length ? t('fgAtPlace').replace('{name}', names[0]).replace('{year}', yearLabel) : t('fgAt').replace('{pos}', formatPos(pos)).replace('{year}', yearLabel)}</strong><span className="fig-actions"><button className="linkish fig-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? t('figCollapse') : t('figExpand')}</button><button className="linkish" onClick={onRemove} data-testid="figure-remove">{t('fgRemove')}</button></span></header>
+      <header><strong>{names.length ? t('fgAtPlace').replace('{name}', names[0]).replace('{year}', yearLabel) : t('fgAt').replace('{pos}', formatPos(pos)).replace('{year}', yearLabel)}</strong><span className="fig-actions"><button className="linkish fig-toggle" data-testid="figure-details-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? t('figCollapse') : t('figExpand')}</button><button className="linkish" onClick={onRemove} data-testid="figure-remove">{t('fgRemove')}</button></span></header>
       <div className="fig-status" data-testid="figure-status" data-status={manualDoc ? 'manual-doc' : obs ? (manual ? 'manual' : 'local') : 'none'} data-view={observerView ? 'observer' : 'other'} role="status">
         {manualDoc ? <>
           <p><strong>{t('fgLockedAs').replace('{name}', pname(manualDoc))}</strong></p>

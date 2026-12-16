@@ -203,3 +203,25 @@
 .figure-panel [data-testid=information] select{max-width:100%}
 .figure-panel [data-testid=information] a{overflow-wrap:anywhere}
 .figure-marker{z-index:3;touch-action:none}
+/* On a narrow map even the projection controls can cover an island. Dock
+   them below the viewport, with the collapsed legend beside the index. */
+@media(max-width:899px){
+ .phase6:not(.quiet) .stage:has(.figure-panel) .map-tools{
+   position:static;max-width:100%;flex:none;flex-wrap:nowrap;justify-content:safe center;
+   overflow-x:auto;padding:3px 6px;background:var(--panel)
+ }
+ .stage:has(.figure-panel) .map-tools button{flex:none;white-space:nowrap}
+ .phase6 .figure-bar[data-has=true]{flex-wrap:nowrap;min-width:0;font-size:13px}
+ .figure-bar[data-has=true] label,.figure-bar[data-has=true] select{min-width:0;width:100%}
+ .figure-bar[data-has=true] button{flex-shrink:0}
+}
+@media(max-width:600px){
+ .phase6:not(.is-compare) .stage:has(.figure-panel) .legend{bottom:5px}
+ .phase6 .figure-panel.collapsed header{height:52px}
+ .phase6 .fig-actions{max-width:52vw;flex-wrap:wrap;justify-content:flex-end;gap:0 6px}
+ .phase6 .fig-actions button{min-height:25px;padding:0 3px}
+ .phase6 .fig-no-perspective button{white-space:nowrap}
+ .stage:has(.figure-panel) .world>svg{margin-top:42px;height:calc(100% - 42px)}
+ .phase6 .stage:has(.figure-panel) .world-nav{top:0;left:4px}
+ .phase6 .stage:has(.figure-panel) .world-nav button{min-height:38px}
+}

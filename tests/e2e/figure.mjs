@@ -10,16 +10,17 @@ const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,
 const hash = (pos,year,role='scholar',suffix='') => '#p=greek&m=known&fg='+pos+'&y='+year+'&rl='+role+suffix
 const pawn = p => p.getByTestId('figure-pawn')
 async function open(phone,projection='world') {
-  const page = await browser.newPage({viewport:phone?{width:390,height:844}:{width:1280,height:800},hasTouch:phone,reducedMotion:'reduce'})
+  const page = await browser.newPage({viewport:phone?{width:360,height:844}:{width:1280,height:800},hasTouch:phone,reducedMotion:'reduce'})
   page.setDefaultTimeout(45000)
-  await page.addInitScript(projection=>{
+  await page.addInitScript(({projection,phone})=>{
+    if(phone)localStorage.setItem('wtte-lang','cs')
     localStorage.setItem('wtte-intro','1')
     localStorage.setItem('wtte-projection',projection)
     localStorage.setItem('wtte-banner','closed')
-  },projection)
+  },{projection,phone})
   await page.goto(url+hash('47.51,-18.88',1800))
   await pawn(page).waitFor()
-  await page.waitForFunction(()=>document.querySelector('[data-testid=figure-who]')?.textContent.includes('Malagasy'))
+  await page.waitForFunction(()=>document.querySelector('[data-testid=figure-who]')?.textContent.match(/Malagasy|Malgašové/))
   return page
 }
 async function audit(p) {
@@ -64,13 +65,14 @@ async function drag(p,phone,mode) {
   await p.waitForTimeout(850)
   assert.deepEqual(await snapshot(),before)
   assert.ok(await p.getByTestId('figure-nearest').isVisible())
+  assert.ok(await p.evaluate(([x,y])=>!!document.elementFromPoint(x,y)?.closest('[data-testid=figure-pawn]'),[x+dx,y]),'pawn must stay on top after drop')
   console.log('coast',phone?'touch':'mouse',mode,decodeURIComponent(p.url()))
 }
 async function contacts(p) {
   for(const [pos,y,role,area] of [
     ['-100,47',1791,'merchant','british-isles'],['-100,34',1800,'merchant','iberia'],
     ['-75.16,39.95',1800,'scholar','gaul-france'],['-71.08,42.35',1700,'merchant','british-isles'],
-    ['-71.3,46.85',1700,'merchant','gaul-france'],['-38.43,-12.9',1800,'merchant','iberia']]) {
+    ['-71.25,46.8',1700,'merchant','gaul-france'],['-38.5,-12.97',1800,'merchant','iberia']]) {
     await p.goto(url+hash(pos,y,role))
     const path=p.locator('[data-geo="area-'+area+'"] path').first()
     await path.waitFor({timeout:5000})

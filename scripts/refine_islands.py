@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-from shapely.geometry import shape, mapping, Polygon
+from shapely.geometry import shape, mapping, Polygon, Point
 
 root = Path(__file__).resolve().parents[1]
 out = root / 'public/data'
@@ -25,4 +25,19 @@ for i, rings in enumerate(coords):
             coords[i] = [[[round(x, 4), round(y, 4)] for x, y in ring]
                          for ring in mapping(fine)['coordinates']]
             break
+# The 50m reference itself omits land near the Atlantic ports and western
+# Madagascar. Replace entire corresponding components, including Montreal
+# Island. Interior anchors select polygons, never the land/water classification.
+detail = root / 'data/reference/ne_10m_land.geojson'
+if hashlib.sha256(detail.read_bytes()).hexdigest() != '1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416':
+    raise ValueError('Unexpected Natural Earth 10m land revision')
+parts = []
+for f in json.loads(detail.read_text())['features']:
+    geom = shape(f['geometry'])
+    parts.extend(geom.geoms if geom.geom_type == 'MultiPolygon' else [geom])
+for anchor, tolerance in [(Point(47, -19), .006), (Point(-97, 39), .035), (Point(-73.7, 45.55), .003)]:
+    idx, = [i for i, rings in enumerate(coords) if Polygon(rings[0], rings[1:]).contains(anchor)]
+    component, = [p for p in parts if p.contains(anchor)]
+    coords[idx] = [[[round(x, 4), round(y, 4)] for x, y in ring]
+                   for ring in mapping(component.simplify(tolerance))['coordinates']]
 (out / 'land.json').write_text(json.dumps(land, separators=(',', ':')))

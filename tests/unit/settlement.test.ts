@@ -9,7 +9,7 @@ const at = (lon: number, lat: number, y: number) => locate(S, land, { lon, lat }
 const name = (r: ReturnType<typeof at>) => (r.status === 'ok' ? r.primary.name.en : `[${r.status}]`)
 
 describe('settlement: every inhabited place gets a local model (no anchors)', () => {
-  it('sweep: every land point on a 4-degree grid resolves, or is explicitly uninhabited, in every sampled year', () => {
+  it('sweep: every land point on a 2-degree grid resolves, or is explicitly uninhabited, in every sampled year', () => {
     const years = [-3000, -1000, -1, 1, 500, 1000, 1500, 1790]
     const gaps: string[] = []
     for (let lat = -84; lat <= 83; lat += 2) for (let lon = -180; lon <= 180; lon += 2) {
@@ -68,7 +68,7 @@ describe('knowledge-area geometry', () => {
 })
 
 describe('coastlines in the shipped land mask', () => {
-  it.each([[47.51,-18.88],[48.24,-21.596],[43.316,-22.587],[49.4,-18.15],[50.105,-13.809]])('Malagasy land %f %f', (lon,lat) => {
+  it.each([[47.51,-18.88],[44.28,-20.28],[46.33,-15.71],[48.24,-21.596],[43.316,-22.587],[49.4,-18.15],[50.105,-13.809]])('Malagasy land %f %f', (lon,lat) => {
     expect(at(lon,lat,1800)).toMatchObject({status:'ok',primary:{id:'malagasy'}})
   })
   it.each([[42,-19],[50.8,-19],[48.5,-21.6],[43.05,-22.59],[49,-25],[45,-13]])('offshore %f %f', (lon,lat) => {
@@ -78,4 +78,8 @@ describe('coastlines in the shipped land mask', () => {
     expect(isLand(land,{lon,lat})).toBe(true)
     expect(at(lon,lat,1800).status).toBe('ok')
   })
+})
+
+it.each([[-71.25,46.8],[-73.57,45.51],[-38.5,-12.97],[-43.2,-22.9]])('Atlantic settlements near water %f %f', (lon,lat) => {
+  expect(at(lon,lat,1700).status).toBe('ok')
 })

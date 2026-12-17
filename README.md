@@ -22,7 +22,7 @@ In the atlas, open **Discover → Start here** for a ready-made Rome and Han Chi
 ## Explore
 
 - **Choose a perspective and year:** compare geographical knowledge across societies and centuries. Move the timeline or play it to see the documented record change.
-- **Place a figure on the map:** drop the figure anywhere, pick a year and a role (ordinary inhabitant, merchant or traveller, official, scholar or reader). The perspective is derived automatically: the atlas shows who lived there (a settlement and culture layer covering the inhabited world from 3000 BCE to 2026 CE), what surviving sources document that society knowing, and, in the default *probable reconstruction* mode, clearly marked **estimates** of what an ordinary local person probably knew. *Documented only* mode removes every estimate. Where nobody lived (open sea, ice, a place before its settlement) there is no perspective and the app offers the nearest inhabited place; it never keeps a previous perspective. Estimates are a model, not records: see [docs/LOCAL_PERSPECTIVE.md](docs/LOCAL_PERSPECTIVE.md) (English and Czech) for method, tiers, sources, coverage and known gaps. *(Česky: panáček se kamkoli na světě a v libovolném roce automaticky stane místním obyvatelem; odhady jsou vždy označené a režim „Pouze doložené“ je odstraní.)*
+- **Place a figure on the map:** drop the figure anywhere, pick a year and a role (ordinary inhabitant, merchant, traveller, official, scholar or reader). The perspective is derived automatically: the atlas shows who lived there (a settlement and culture layer covering the inhabited world from 3000 BCE to 2026 CE), what surviving sources document that society knowing, and, in the default *probable reconstruction* mode, clearly marked **estimates** of what an ordinary local person probably knew. *Documented only* mode removes every estimate. Where nobody lived (open sea, ice, a place before its settlement) there is no perspective and the app offers the nearest inhabited place; it never keeps a previous perspective. Estimates are a model, not records: see [docs/LOCAL_PERSPECTIVE.md](docs/LOCAL_PERSPECTIVE.md) (English and Czech) for method, tiers, sources, coverage and known gaps. *(Česky: panáček se kamkoli na světě a v libovolném roce automaticky stane místním obyvatelem; odhady jsou vždy označené a režim „Pouze doložené“ je odstraní.)*
 - **Inspect the evidence:** select a place for a short explanation, uncertainty, source references and the full research record. Copy a link or citation to revisit the evidence.
 - **Compare perspectives:** see two perspectives side by side or as an overlay, at the same or different dates.
 - **Follow journeys:** explore Marco Polo, Ibn Battuta, Faxian, Xuanzang and James Cook through documented stops and schematic connectors.
@@ -52,7 +52,7 @@ The figure combines three separate layers (settlement, documented knowledge, lab
 
 ## Dataset at a glance
 
-Snapshot from 16 December 2026.
+Snapshot from 17 December 2026.
 
 | Content | Count |
 |---|---:|
@@ -60,7 +60,7 @@ Snapshot from 16 December 2026.
 | Historical claims | 570 |
 | Geographical features | 307 |
 | Atlas sources | 154 |
-| Settlement areas / dated information channels | 95 / 36 |
+| Settlement areas / dated information channels | 95 / 38 |
 | Historical events | 33 |
 | Transmission records | 14 |
 | Historical map gallery entries / annotated viewer maps | 8 / 5 |

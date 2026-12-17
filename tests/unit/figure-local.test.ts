@@ -257,6 +257,31 @@ describe('comparison', () => {
 
 describe('Directed information channels', () => {
   const east = {lon:-75.16,lat:39.95}
+  it('separates travel, membership and correspondence', () => {
+    const target='area-british-isles'
+    const plains={lon:-100,lat:47}
+    const travel=at(plains,1791,'traveller').observer!
+    expect(travel.reachKm).toBe(at(plains,1791,'merchant').observer!.reachKm)
+    expect(travel.resolution.features.has(target)).toBe(false)
+    expect(at(east,1800,'traveller').observer!.resolution.features.get(target)?.tier).toBe('hypothetical')
+    expect(at(east,1800,'merchant').observer!.resolution.features.get(target)?.tier).toBe('probable')
+    expect(decodeState(encodeState({...DEFAULT_STATE,figure:east,role:'traveller'})).role).toBe('traveller')
+  })
+  it('does not generalise the 1710 delegation to a society or other years', () => {
+    const person=(year:number,ev:Evidence='reconstruction') =>
+      figureAt(ctx,land,{lon:-75,lat:43},year,'official',ev,'en','haudenosaunee').observer!
+    expect(person(1710).zone.id).toBe('haudenosaunee')
+    expect(person(1710).resolution.features.get('area-british-isles')?.tier).toBe('hypothetical')
+    for(const o of [person(1709),person(1711),person(1710,'attested')])
+      expect(o.resolution.features.has('area-british-isles')).toBe(false)
+  })
+  it('limits news of the cable to the event year', () => {
+    const london={lon:-.12,lat:51.51}
+    const news=(y:number)=>at(london,y,'scholar').observer!.resolution.features.get('area-northeast-woodlands')
+    expect(news(1865)).toBeUndefined()
+    expect(news(1866)?.tier).toBe('hypothetical')
+    expect(news(1867)).toBeUndefined()
+  })
   it('distinguishes Philadelphia, Indigenous neighbours, and the Plains', () => {
     const target = 'area-british-isles'
     expect(at(east,1360,'merchant').observer?.resolution.features.has(target)).toBe(false)

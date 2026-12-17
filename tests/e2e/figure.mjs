@@ -88,6 +88,7 @@ async function drag(p,phone,mode) {
 async function contacts(p) {
   for(const [pos,y,role,area] of [
     ['-100,47',1791,'merchant','british-isles'],['-100,34',1800,'merchant','iberia'],
+    ['-75.16,39.95',1800,'traveller','british-isles'],
     ['-75.16,39.95',1800,'scholar','gaul-france'],['-71.08,42.35',1700,'merchant','british-isles'],
     ['-71.25,46.8',1700,'merchant','gaul-france'],['-38.5,-12.97',1800,'merchant','iberia']]) {
     await p.goto(url+hash(pos,y,role))

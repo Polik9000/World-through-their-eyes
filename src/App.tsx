@@ -138,10 +138,10 @@ export default function App() {
   // ---- who is looking: the perspective is DERIVED, never stored and patched by an effect ----------------------------------------------------------------
   // With a figure on the map (and no hand-made choice of a documented perspective) the perspective is the local person at that place, year and role.
   // Where no one lived (open sea, ice, not yet settled, beyond the model's range) there is NO perspective: the map says so and shows nothing of the previous one.
-  const localCtx = useMemo<LocalCtx | null>(() => (index && data ? { index, S: data.settlement, geometry: data.geometry } : null), [index, data])
+  const localCtx = useMemo<LocalCtx | null>(() => (index && data ? { index, S: data.settlement, geometry: data.geometry, access: s.access } : null), [index, data, s.access])
   const lock = s.figure ? s.figureLock : null
   const lockDoc = lock && !isLocalId(lock) ? lock : null
-  const figureRes = useMemo(() => (localCtx && data && s.figure ? figureAt({...localCtx, access:s.access}, data.land, s.figure, s.year, s.role, s.evidence, lang, lock && isLocalId(lock) ? zoneIdOf(lock) : null, !playing) : null), [localCtx, data, s.figure, s.year, s.role, s.evidence, lang, lock, playing, s.access])
+  const figureRes = useMemo(() => (localCtx && data && s.figure ? figureAt(localCtx, data.land, s.figure, s.year, s.role, s.evidence, lang, lock && isLocalId(lock) ? zoneIdOf(lock) : null, !playing) : null), [localCtx, data, s.figure, s.year, s.role, s.evidence, lang, lock, playing])
   const lockLocalOk = !!lock && isLocalId(lock) && !!figureRes?.candidates.some((z) => z.id === zoneIdOf(lock))
   // A hand-made choice only holds while it is the perspective on the map (documented) or still applies here and now (local).
   useEffect(() => { if (s.figureLock && (!s.figure || (lockDoc && lockDoc !== s.perspectiveId) || (isLocalId(s.figureLock) && figureRes && !lockLocalOk))) setS((o) => (o.figureLock ? { ...o, figureLock: null } : o)) }, [s.figureLock, s.figure, s.perspectiveId, figureRes, lockDoc, lockLocalOk])

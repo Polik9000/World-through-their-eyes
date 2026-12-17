@@ -522,7 +522,7 @@ export function validateSettlement(S, data) {
     }
     for (const id of [...(c.areas ?? []),...(c.targets ?? [])]) if (!A.has(id)) err('unknown information area ' + id)
     for (const [role,tier] of Object.entries(c.roles ?? {}))
-      if (!['commoner','merchant','official','scholar'].includes(role) || !['probable','hypothetical'].includes(tier)) err('invalid information role or tier')
+      if (!['commoner','merchant','traveller','official','scholar'].includes(role) || !['probable','hypothetical'].includes(tier)) err('invalid information role or tier')
   }
   data.settlementRefs = [...refs]
   return { errors, warnings }

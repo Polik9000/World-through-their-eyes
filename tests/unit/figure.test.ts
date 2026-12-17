@@ -24,7 +24,7 @@ describe('figure on the map', () => {
     expect(merchant.scenarios.map((s) => s.id)).toContain('red-sea-merchant-mariner')
     expect(figureAtOld(index, geo, { lon: 34.9, lat: 23.9 }, 70, 'official').scenarios).toEqual([])
     expect(figureAtOld(index, geo, { lon: 34.9, lat: 23.9 }, 700, 'merchant').scenarios).toEqual([])
-      expect(ROLES.length).toBe(4)
+      expect(ROLES).toContain('traveller')
   })
   it('round-trips the figure and role in the URL and ignores malformed values', () => {
     const s = { ...DEFAULT_STATE, figure: { lon: 12.5, lat: 41.9 }, role: 'scholar' as const }

@@ -36,6 +36,8 @@ type Tier = ReconTier | null
 export const ROLE_REACH: Record<RoleId, [Tier, Tier, Tier, Tier]> = {
   commoner: ['probable', 'hypothetical', null, null],
   merchant: ['probable', 'probable', 'probable', 'hypothetical'],
+  // Mobility alone implies neither membership nor a distant trading partner.
+  traveller: ['probable', 'probable', null, null],
   official: ['probable', 'probable', 'hypothetical', null],
   scholar: ['probable', 'hypothetical', 'hypothetical', null],
 }
@@ -74,7 +76,7 @@ export type Access = 'group' | 'individual' | 'none'
 export function claimAccess(c: Claim, role: RoleId, near: boolean): Access {
   switch (c.attribution) {
     case 'community_accessible': return 'group'
-    case 'profession_accessible': return role !== 'commoner' || near ? 'group' : 'none'
+    case 'profession_accessible': return (role !== 'commoner' && role !== 'traveller') || near ? 'group' : 'none'
     case 'collective_tradition': return role === 'official' || role === 'scholar' || near ? 'group' : 'none'
     case 'personally_experienced': case 'personally_documented': return 'individual'
     default: return 'none'

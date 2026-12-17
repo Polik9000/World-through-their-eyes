@@ -10,7 +10,7 @@ import type { RoleId } from './roles'
 /** Scale of everyday and seasonal movement by way of life, in km. Round numbers on purpose (see docs/LOCAL_PERSPECTIVE.md for the reasoning). */
 export const ECONOMY_REACH_KM: Record<Economy, number> = { foragers: 120, farmers: 60, chiefdoms: 100, states: 150, pastoralists: 350, maritime: 300, mixed: 120 }
 /** A trader or messenger moves further than a villager; an official travels on administrative roads; a scholar's reach is mostly through texts and correspondents. */
-export const ROLE_REACH_FACTOR: Record<RoleId, number> = { commoner: 1, scholar: 1.5, official: 2, merchant: 3 }
+export const ROLE_REACH_FACTOR: Record<RoleId, number> = { commoner: 1, scholar: 1.5, official: 2, merchant: 3, traveller: 3 }
 export const REGION_FACTOR = 3
 /** An area much larger than the reach is not "known" as a whole: its estimate is lowered one step (the figure's surroundings are shown by the reach circle instead). */
 export const VAST_FACTOR = 4

@@ -66,6 +66,23 @@ async function drag(p,phone,mode) {
   assert.deepEqual(await snapshot(),before)
   assert.ok(await p.getByTestId('figure-nearest').isVisible())
   assert.ok(await p.evaluate(([x,y])=>!!document.elementFromPoint(x,y)?.closest('[data-testid=figure-pawn]'),[x+dx,y]),'pawn must stay on top after drop')
+  // Start a second gesture with the ocean header mounted. Releasing it must
+  // restore the original society without shifting the map or the camera.
+  if(phone) {
+    await send('touchStart',dx)
+    await send('touchMove',dx/2)
+    await send('touchMove',0)
+    await send('touchEnd')
+  } else {
+    await p.mouse.down()
+    await p.mouse.move(x,y,{steps:4})
+    await p.mouse.up()
+  }
+  await p.waitForFunction(()=>document.querySelector('[data-testid=figure-who]')?.textContent.match(/Malagasy|Malgašové/),null,{timeout:5000})
+  await p.waitForTimeout(850)
+  assert.deepEqual(await snapshot(),before)
+  const back=await pawn(p).boundingBox()
+  assert.ok(Math.hypot(back.x-b.x,back.y-b.y)<3,'return drop drifted')
   console.log('coast',phone?'touch':'mouse',mode,decodeURIComponent(p.url()))
 }
 async function contacts(p) {

@@ -16,6 +16,7 @@ export interface JourneyMapView {
   stopLabel: (presence: string, disputed: boolean) => string; travellerLabel: string
 }
 interface Props {
+  onWebGLUnavailable: () => void
   data: Loaded; theme: Theme; actual: boolean; fog?: boolean; globe?: boolean
   styles: Map<string, FeatureStyle>; labels: Map<string, string>
   selectedId: string | null; onSelect: (id: string | null) => void
@@ -95,11 +96,19 @@ export default function MapView(p: Props) {
   // ---- init (once) ----
   useEffect(() => {
     const pal = PALETTE[p.theme]
-    const map = new maplibregl.Map({
-      container: box.current!, center: p.view?.center ?? [25, 28], zoom: p.view?.zoom ?? 1.5, minZoom: 0.6, maxZoom: 8, renderWorldCopies: false,
-      attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
-      style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': pal.ocean } }] },
-    })
+    let map: maplibregl.Map
+    try {
+      map = new maplibregl.Map({
+        container: box.current!, center: p.view?.center ?? [25, 28], zoom: p.view?.zoom ?? 1.5, minZoom: 0.6, maxZoom: 8, renderWorldCopies: false,
+        attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+        style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': pal.ocean } }] },
+      })
+    } catch (error) {
+      // Only recover from renderer startup failures, not invalid map options.
+      if (!(error instanceof Error) || !/webgl/i.test(error.message)) throw error
+      p.onWebGLUnavailable()
+      return
+    }
     map.touchZoomRotate.disableRotation()
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Reference geometry: Natural Earth (public domain) · Place coordinates: Pleiades (CC BY 3.0)' }), 'bottom-right')

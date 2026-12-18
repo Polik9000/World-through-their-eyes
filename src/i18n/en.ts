@@ -227,6 +227,7 @@ export const en = {
   p6HistoricalPerspective: 'Historical perspective',
   p6EndComparison: 'End comparison',
   p6Record: 'Record',
+  webglFallback: 'WebGL is unavailable. The atlas switched to the Known world overview map.',
   p6OverviewMap: 'Overview map',
   p6Detail: 'Detail',
   p6FocusMap: 'Focus map',

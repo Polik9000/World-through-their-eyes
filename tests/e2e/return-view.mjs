@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict'
+import { preview } from 'vite'
+import { chromium } from 'playwright'
+
+const server = await preview({ preview: { host: '127.0.0.1', port: 4192 } })
+const url = server.resolvedUrls.local[0]
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--disable-webgl'] })
+try {
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 }, locale: 'cs-CZ', isMobile: true, hasTouch: true })
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  // Simulate a browser that still has the old schema at the public URL.
+  const urls = []
+  page.on('request', request => { if (request.url().endsWith('/settlement.json')) urls.push(request.url()) })
+  await page.route('**/data/settlement.json', route => route.fulfill({ json: { zones: [] } }))
+  const world = page.getByTestId('equal-earth')
+  await page.goto(url + '#p=rome&y=100&m=known')
+  await world.waitFor()
+  assert.match(urls[0], /assets\/[a-f0-9]{16}\/settlement\.json$/)
+  await page.locator('.year-input').fill('117')
+  await page.locator('.year-input').press('Enter')
+  await page.waitForURL(/p=rome&y=117/)
+  await page.evaluate(() => localStorage.setItem('wtte-intro', '1'))
+  await page.goto('about:blank')
+  await page.goto(url)
+  await world.waitFor()
+  await page.waitForURL(/p=rome&y=117/)
+  assert.equal(await page.locator('.year-input').inputValue(), '117')
+  for (const [width, height] of [[320, 640], [360, 800], [390, 844], [768, 1024]]) {
+    await page.setViewportSize({ width, height })
+    const bounds = await page.evaluate(() => {
+      const rect = selector => document.querySelector(selector).getBoundingClientRect()
+      const svg = rect('.world svg'), tools = rect('.map-tools')
+      return [document.documentElement.scrollWidth <= innerWidth, svg.height > 60, tools.top >= svg.bottom - 1,
+        tools.bottom <= innerHeight, rect('.legend').bottom <= tools.top || rect('.legend').top >= tools.bottom - 1]
+    })
+    console.log(width, bounds)
+    assert.ok(bounds.every(Boolean))
+  }
+  await page.getByTestId('projection-detail').click()
+  await page.getByText(/WebGL/).waitFor()
+  await world.waitFor()
+  assert.match(page.url(), /p=rome&y=117/)
+  await page.goto(url + '#p=greek&y=-300&m=known')
+  await page.waitForFunction(() => document.querySelector('.year-input')?.value === '300')
+  await page.goto(url + '#p=han-china&y=100&m=compare&b=rome')
+  await page.waitForURL(/p=han-china&y=100&m=known/)
+  await world.waitFor()
+  await page.goto(url + '#p=greek&y=-300&m=known&fg=14.42,50.08')
+  await page.getByTestId('figure-pawn').waitFor()
+  await page.goto('about:blank')
+  await page.goto(url)
+  await page.getByTestId('figure-pawn').waitFor()
+  await page.waitForURL(/fg=14.42%2C50.08/)
+  await page.getByTestId('figure-remove').click()
+  await page.getByTestId('figure-place').click()
+  const box = await page.locator('.world svg').boundingBox()
+  await page.touchscreen.tap(box.x + box.width * .52, box.y + box.height * .3)
+  await page.getByTestId('figure-pawn').waitFor()
+  await page.goto('about:blank')
+  await page.goto(url + '#p=han-china&y=100&m=compare&b=rome')
+  await page.waitForURL(/p=han-china&y=100&m=known/)
+  await world.waitFor()
+  assert.deepEqual(errors, [])
+  await page.route('**/assets/*/settlement.json', route => route.fulfill({ json: { zones: [] } }))
+  await page.reload()
+  await page.getByRole('alert').getByRole('button').waitFor()
+  assert.deepEqual(errors, [])
+  console.log('PASS return visit, mobile controls, deep link and WebGL fallback')
+} finally {
+  await browser.close()
+  await server.close()
+}

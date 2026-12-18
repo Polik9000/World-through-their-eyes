@@ -226,6 +226,7 @@ export const cs: Partial<Record<Key, string>> = {
   p6HistoricalPerspective: 'Historická perspektiva',
   p6EndComparison: 'Ukončit srovnání',
   p6Record: 'Doklad',
+  webglFallback: 'WebGL není k dispozici. Atlas se přepnul na přehledovou mapu známého světa.',
   p6OverviewMap: 'Přehledová mapa',
   p6Detail: 'Detail',
   p6FocusMap: 'Nerušená mapa',

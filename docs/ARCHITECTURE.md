@@ -25,3 +25,23 @@ research/*.mjs|py ──▶ data/research/*.json, docs/audits/VERIFICATION_REPOR
 ## Local perspective of the figure
 
 `src/lib/settlement.ts` (who lived here: `locate`, `candidatesAt`, `cultureStrip`, `nearestHabitable`), `src/lib/local.ts` (`buildObserver`: role-gated documented claims plus labelled estimates, a synthetic `Perspective` with id `local:<zone>`), `src/lib/figure.ts` (`figureAt`, `figureChangeYears`). `App.tsx` derives the perspective from place, year, role and evidence mode instead of storing it. Data: `data/settlement/*.json` → `scripts/lib/settlement.mjs` (adjacency, generic regional zones, knowledge-area geometry clipped to land) → `public/data/settlement.json` and area features in `geometry.json`. See `docs/LOCAL_PERSPECTIVE.md`.
+
+## Data versions and return visits
+
+The production Vite build emits each dataset as `assets/<content hash>/<name>.json`.
+The browser resolves these paths through `src/lib/dataUrl.ts`. Unversioned
+`data/` URLs remain available for research links and development. This prevents
+an older cached settlement file without epochs or information channels from
+reaching the observer calculation after an upgrade. Incompatible settlement
+data triggers the loading error and retry control before the map renders.
+
+A bare address or `#/` restores the primary perspective and year from
+`wtte-view-v1` in local storage. A placed figure also retains its map coordinates,
+role, manual choice, evidence and information access. These are atlas coordinates.
+No device location is requested. Links with a state use their own values.
+A subsequent bare visit resumes that view. Playback, panels, comparison and
+selected features do not reopen. Clearing site data resets the saved view.
+With storage disabled the atlas still works via URLs.
+
+When MapLibre cannot initialize WebGL, the atlas switches to the SVG Known
+world overview and explains the change. Reload to try WebGL again.

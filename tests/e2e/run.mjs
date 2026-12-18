@@ -189,7 +189,7 @@ try {
   await d.click('[data-testid="fv-compare"]'); await d.waitForTimeout(800); check('first-visit compare deep-links to Rome vs Han 100 CE', /m=compare/.test(await d.evaluate(() => location.hash)) && /b=rome/.test(await d.evaluate(() => location.hash)))
   check('first-visit compare opens as overlay with a key naming A and B', /lay=overlay/.test(await d.evaluate(() => location.hash)) && (await d.locator('[data-testid="compare-key"]').getAttribute('data-layout')) === 'overlay' && (await d.locator('[data-testid="compare-key"]').innerText()).includes('Han China'))
   await d.click('[data-testid="open-discover"]'); await d.click('[data-testid="fv-journey"]'); await d.waitForTimeout(800); check('first-visit journey opens Marco Polo', /j=marco-polo/.test(await d.evaluate(() => location.hash)))
-  await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
+  await d.goto(URL + '#p=ptolemy&y=150&m=known'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // gallery
   await d.click('[data-testid="open-discover"]'); await d.click('[data-testid="open-gallery"]'); check('gallery opens', await d.locator('.modal').isVisible())
   for (const img of await d.locator('.modal img').all()) { await img.scrollIntoViewIfNeeded(); await d.waitForTimeout(1200) } // images are loading="lazy"

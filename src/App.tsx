@@ -33,6 +33,7 @@ import { buildIndex, changeYears, compareResolutions, resolveKnowledge, type Res
 import { styleCompare, styleResolution, labelFor, labelsForStyles } from './lib/styles'
 import CosmologyDiagram from './components/CosmologyDiagram'
 import { catalogOf } from './lib/coverage'
+import { bare, firstView, openView, preferences, savedView, VIEW_KEY } from './lib/preferences'
 import { DEFAULT_STATE, decodeState, encodeState, type AppState, type Mode } from './lib/urlstate'
 import type { Theme } from './lib/palette'
 import type { Key } from './i18n'
@@ -50,9 +51,9 @@ const fade = (m: Map<string, FeatureStyle>, k: number) => new Map([...m].map(([i
 export default function App() {
   const [dataRaw, setData] = useState<Loaded | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [s, setS] = useState<AppState>(() => ({ ...DEFAULT_STATE, ...(!location.hash || location.hash === '#/' ? {perspectiveId: 'greek', year: -300} : {}), ...decodeState(location.hash) }))
-  const [theme, setTheme] = useState<Theme>(() => localStorage.getItem('wtte-theme') === 'light' ? 'light' : 'dark')
-  const [lang, setLang] = useState<Lang>(() => localStorage.getItem('wtte-lang') === 'cs' || (!localStorage.getItem('wtte-lang') && navigator.language.toLowerCase().startsWith('cs')) ? 'cs' : 'en')
+  const [s, setS] = useState<AppState>(() => bare(location.hash) ? firstView : { ...DEFAULT_STATE, ...decodeState(location.hash) })
+  const [theme, setTheme] = useState<Theme>(() => preferences.getItem('wtte-theme') === 'light' ? 'light' : 'dark')
+  const [lang, setLang] = useState<Lang>(() => preferences.getItem('wtte-lang') === 'cs' || (!preferences.getItem('wtte-lang') && navigator.language.toLowerCase().startsWith('cs')) ? 'cs' : 'en')
   // Czech text for the whole dataset: the dictionary is fetched once; until it arrives the English text shows.
   const [csDict, setCsDict] = useState<Dict | null>(null)
   useEffect(() => { if (lang === 'cs' && !csDict) loadCsDict().then(setCsDict).catch(() => {}) }, [lang, csDict])
@@ -63,16 +64,16 @@ export default function App() {
   const [detailHidden, setDetailHidden] = useState(false)
   const [quiet, setQuiet] = useState(false)
   const [cam, setCam] = useState<WorldCamera>(home)
-  const [projection, setProjection] = useState<'world' | 'detail' | 'globe'>(() => localStorage.getItem('wtte-projection') === 'detail' ? 'detail' : 'world')
+  const [projection, setProjection] = useState<'world' | 'detail' | 'globe'>(() => preferences.getItem('wtte-projection') === 'detail' ? 'detail' : 'world')
   const [evidenceLevel, setEvidenceLevel] = useState(0)
-  useEffect(()=>{localStorage.setItem('wtte-projection',projection==='world'?'world':'detail')},[projection])
+  useEffect(()=>{preferences.setItem('wtte-projection',projection==='world'?'world':'detail')},[projection])
   const displayYear = (year: number) => lang === 'cs' ? Math.abs(year) + (year < 0 ? ' př. n. l.' : ' n. l.') : formatYear(year)
   // The perspective catalogue is opened contextually instead of occupying a permanent sidebar.
   const [legendOpen, setLegendOpen] = useState(false)
   const [gallery, setGallery] = useState(false), [about, setAbout] = useState(false), [coverage, setCoverage] = useState(false)
   const [storyMenu, setStoryMenu] = useState(false)
-  const [intro, setIntro] = useState(() => !localStorage.getItem('wtte-intro') && !location.hash.replace('#', '').replace('/', ''))
-  const [bannerOpen, setBannerOpen] = useState(() => localStorage.getItem('wtte-banner') !== 'closed')
+  const [intro, setIntro] = useState(() => !preferences.getItem('wtte-intro') && !location.hash.replace('#', '').replace('/', ''))
+  const [bannerOpen, setBannerOpen] = useState(() => preferences.getItem('wtte-banner') !== 'closed')
   // Bottom sheet on phones: peek (name only) / half / full. Ignored on wide screens, where the record is a side column.
   const narrow = () => window.matchMedia('(max-width: 899px)').matches
   const [snap, setSnap] = useState<'peek' | 'half' | 'full'>(() => (narrow() ? 'peek' : 'half'))
@@ -84,29 +85,59 @@ export default function App() {
   const [jspeed, setJspeed] = useState(1)
   const [view, setView] = useState<MapViewState | undefined>()
   const [fit, setFit] = useState(0)
+  const [noWebGL, setNoWebGL] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   setYearLocale(lang); setDataLocale(lang)
   const t = useMemo(() => makeT(lang), [lang])
 
-  useEffect(() => { loadAll().then(setData).catch((e) => setError(String(e))) }, [])
-  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('wtte-theme', theme) }, [theme])
-  useEffect(() => { document.documentElement.lang = lang; localStorage.setItem('wtte-lang', lang) }, [lang])
+  const known = useCallback((id: string) => !!dataRaw?.atlas.perspectives.some(p => p.id === id), [dataRaw])
+  useEffect(() => {
+    let cancelled = false
+    loadAll().then(loaded => {
+      if (cancelled) return
+      setS(openView(location.hash, id => loaded.atlas.perspectives.some(p => p.id === id)))
+      setData(loaded)
+    }).catch(e => { if (!cancelled) setError(String(e)) })
+    return () => { cancelled = true }
+  }, [])
+  useEffect(() => {
+    if (!dataRaw || playing) return
+    const value = savedView(s, known)
+    if (value && value !== preferences.getItem(VIEW_KEY)) preferences.setItem(VIEW_KEY, value)
+  }, [known, dataRaw, playing, s])
+  useEffect(() => { document.documentElement.dataset.theme = theme; preferences.setItem('wtte-theme', theme) }, [theme])
+  useEffect(() => { document.documentElement.lang = lang; preferences.setItem('wtte-lang', lang) }, [lang])
   // While a journey plays the URL is not rewritten every frame; it is updated when playback pauses.
   const routeKey = (x: AppState) => JSON.stringify([x.perspectiveId,x.mode,x.featureId,x.compareB,x.layout,x.journeyId,x.journeySeg,x.worldMapId,x.worldMapAnn,x.persona,x.personaB,x.scenario,x.scenarioB,x.chain,x.chainStage,x.story,x.storyStep,x.role])
   const lastRoute = useRef('')
   useEffect(() => {
-    const restore = () => { const next = {...DEFAULT_STATE, ...decodeState(location.hash)}
+    const restore = () => { const next = openView(location.hash, known)
       lastRoute.current = routeKey(next); setPlaying(false); setIntro(false); setPanel(null); setDetailHidden(false); setSheet(next.featureId ? 'info' : 'none'); setS(next) }
     window.addEventListener('popstate',restore); window.addEventListener('hashchange',restore)
     return () => {window.removeEventListener('popstate',restore);window.removeEventListener('hashchange',restore)}
-  },[])
-  useEffect(() => { if (playing) return
+  },[known])
+  useEffect(() => { if (!dataRaw || playing) return
     const key = routeKey(s), hash = '#' + encodeState(s)
-    if (location.hash !== hash) history[lastRoute.current && key !== lastRoute.current ? 'pushState' : 'replaceState'](null,'',hash)
+    if (location.hash !== hash) {
+      // Do not trap Back on an unsupported projection or comparison.
+      const recovering = noWebGL && s.mode === 'known' && decodeState(location.hash).mode !== 'known'
+      history[!recovering && lastRoute.current && key !== lastRoute.current ? 'pushState' : 'replaceState'](null,'',hash)
+    }
     lastRoute.current=key
-  },[s,playing])
+  },[s,playing,dataRaw,noWebGL])
   useEffect(() => {setEvidenceLevel(0);setDetailHidden(false)},[s.featureId])
   useEffect(() => { if (!toast) return; const id = setTimeout(() => setToast(null), 4500); return () => clearTimeout(id) }, [toast])
+  // The same hash navigation can dispatch both popstate and hashchange.
+  // Keep the fallback active even if a second event restores the failed mode.
+  useEffect(() => {
+    if (!noWebGL || (projection === 'world' && s.mode === 'known')) return
+    setPlaying(false)
+    setTxSel(null)
+    setProjection('world')
+    setGlobe(false)
+    setS(old => ({ ...old, mode: 'known' }))
+    setToast(t('webglFallback'))
+  }, [noWebGL, projection, s, t])
   const patch = useCallback((p: Partial<AppState>) => setS((o) => ({ ...o, ...p })), [])
   const setYear = useCallback((y: number) => setS((o) => {
     const yy = Math.max(MIN_YEAR, Math.min(MAX_YEAR, y))
@@ -374,14 +405,15 @@ export default function App() {
   const onJourneySeg = (id: string) => { setDetailHidden(false); setTxSel(null); patch({ journeySeg: id, featureId: null }); setSheet('info') }
   const onJourneyStop = (id: string) => { const st = journey?.stops.find((x) => x.id === id); if (st) { setDetailHidden(false); setTxSel(null); patch({ featureId: st.featureId, journeySeg: null }); setSheet('info') } }
   const reach = figureDrives && sideA.obs?.positionBased && s.evidence === 'reconstruction' && s.figure && observerView ? { lon: s.figure.lon, lat: s.figure.lat, km: sideA.obs.reachKm } : null
-  const mapProps = { reach, figure: s.figure, placing, onFigure: placeFigure, figureLabel: t('fgFigure'), fog, globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.filter(isEarthReferenced), tx, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
+  const onWebGLUnavailable = () => setNoWebGL(true)
+  const mapProps = { onWebGLUnavailable, reach, figure: s.figure, placing, onFigure: placeFigure, figureLabel: t('fgFigure'), fog, globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.filter(isEarthReferenced), tx, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
   const modeHint = t(MODES.find((m) => m.id === s.mode)!.hint)
   const jumpYear = (() => { const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return s.year < perspective.existsFrom ? cy[0] ?? perspective.existsFrom : cy[cy.length - 1] ?? perspective.existsTo })()
   const share = async () => { try { await navigator.clipboard.writeText(location.href); setToast(t('copied')) } catch { setToast(location.href) } }
   const reasonText = (r: Resolution, p: typeof perspective) => (r.reason?.includes('only modelled for') ? t('notModelledFor').replace('{name}', p.shortName).replace('{from}', displayYear(p.existsFrom)).replace('{to}', displayYear(p.existsTo)) : r.reason ?? '')
   const perspB = sideB?.persp ?? perspective
 
-  const dismissIntro = () => {setIntro(false);localStorage.setItem('wtte-intro','1')}
+  const dismissIntro = () => {setIntro(false);preferences.setItem('wtte-intro','1')}
   const open = (next: typeof panel) => {dismissIntro();setPlaying(false);setPanel(next)}
   const quickStart = (p: Partial<AppState>) => {dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet('info');setCam(home);setPlaying(false);patch({featureId:null,figure:null,figureLock:null,...p})}
   const askRomeChina = () => quickStart({perspectiveId:'han-china',year:100,mode:'compare',compareB:'rome',yearB:100,linkDates:true,layout:'overlay'})
@@ -394,7 +426,7 @@ export default function App() {
     if (next !== 'world' && projection === 'world') {setView(detailCamera(cam,size));setFit(0)}
     setGlobe(next === 'globe');setProjection(next)
   }
-  const world = s.mode === 'known' && projection === 'world'
+  const world = noWebGL || (s.mode === 'known' && projection === 'world')
   const current = resA.features.get(s.featureId ?? ''), selected = featureMap.get(s.featureId ?? '')
   const primary = current?.primary.claim
   const showInfo = (s.mode === 'journey' && !detailHidden) || !!txSel || (!detailHidden && (!!selected || sheet === 'info'))
@@ -425,12 +457,12 @@ export default function App() {
         </nav>
         <div className="utility">
           <div className="lang-switch" role="group" aria-label={t('langSwitch')}>{LANGS.map((l) => <button key={l.id} aria-pressed={lang === l.id} lang={l.id} onClick={() => setLang(l.id)} title={l.label}>{l.id.toUpperCase()}</button>)}</div>
-          <button className="icon-btn" data-testid="open-intro" aria-label={t('introOpenHelp')} title={t('introOpenHelp')} onClick={() => { setPlaying(false); setPanel(null); localStorage.removeItem('wtte-intro'); setIntro(true) }}>?</button>
+          <button className="icon-btn" data-testid="open-intro" aria-label={t('introOpenHelp')} title={t('introOpenHelp')} onClick={() => { setPlaying(false); setPanel(null); preferences.removeItem('wtte-intro'); setIntro(true) }}>?</button>
           <button className="icon-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`${t('theme')}: ${theme === 'dark' ? t('light') : t('dark')}`} title={t('theme')}>{theme === 'dark' ? '☼' : '☾'}</button>
           <button className="icon-btn" aria-label={panelTitle.settings} data-testid="open-settings" onClick={()=>open('settings')}>☰</button>
         </div>
       </header>
-      {bannerOpen && <div className="banner" role="note"><span className="banner-long">{t('draftBanner')}</span><span className="banner-short" title={t('draftBanner')}>{t('bannerShort')}</span><button className="banner-x" aria-label={t('bannerClose')} onClick={() => { localStorage.setItem('wtte-banner', 'closed'); setBannerOpen(false) }}>×</button></div>}
+      {bannerOpen && <div className="banner" role="note"><span className="banner-long">{t('draftBanner')}</span><span className="banner-short" title={t('draftBanner')}>{t('bannerShort')}</span><button className="banner-x" aria-label={t('bannerClose')} onClick={() => { preferences.setItem('wtte-banner', 'closed'); setBannerOpen(false) }}>×</button></div>}
       <main className="main">
         <section className={`stage${placing ? ' placing' : ''}`} data-reliability={sideA.obs?.reliability ?? ''} id="main-map" tabIndex={-1}>
           <div className="chart-head">
@@ -483,7 +515,7 @@ export default function App() {
                   {alternatives.length > 0 && <><p className="note">{t('tryPerspective')}</p><div className="alt-persp">{alternatives.map((p) => <button key={p.id} className="alt" onClick={() => goTo(p.id, s.year)}>{p.shortName}</button>)}</div></>}</div>
               )}
             </div>
-            {compare && !overlay && resB && (
+            {!noWebGL && compare && !overlay && resB && (
               <div className="pane">
                 <div className="pane-title">B · {perspB.shortName} · {displayYear(yearB)}</div>
                 <MapView {...mapProps} reach={null} actual={false} styles={stylesB} labels={labelsB} hist={[]} tx={[]} ariaLabel={t('p6MapAria').replace('{name}', perspB.name).replace('{year}', formatYear(yearB))} testId="map-b" />

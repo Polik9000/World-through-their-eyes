@@ -228,13 +228,29 @@
 @media(max-width:600px){
  /* Keep the legend in the index row. Preserve the live year for screen readers
     without repeating the year field on a third row. */
- .phase6 .stage:has(.world) .map-key{min-height:50px;display:grid;align-items:center}
+ .phase6 .stage:has(.world) .map-key{min-height:50px;padding-block:6px}
  .phase6:not(.is-compare) .stage:has(.world) .legend{bottom:2px;max-height:100%;overflow:auto}
  .phase6 .clock .tl-readout{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .phase6 .clock .tl-row{gap:4px}
- .phase6 .clock .tl-event{min-width:0;min-height:0}
 }
 @media(min-width:601px) and (max-width:899px){
  .phase6:not(.quiet) .stage:has(.world) .map-key{padding-left:110px;min-height:54px}
  .phase6:not(.quiet) .stage:has(.world) .legend{bottom:4px;max-height:100%;overflow:auto}
+}
+/* Coarse-pointer button sizes would turn tiny event diamonds into overlapping
+   44px squares. The existing pseudo-element still extends the touch target. */
+@media(pointer:coarse){
+ .phase6 .clock .tl-event{min-width:0;min-height:0}
+}
+@media(max-width:600px) and (max-height:740px){
+ .phase6 .chart-head{padding:4px 8px;gap:3px}
+ .phase6 .perspective-title small{display:none}
+ /* The header year opens the same timeline sheet. */
+ .phase6:has(.world):not(.quiet) .clock-label{display:none}
+ .phase6 .clock{padding-inline:6px}
+ .phase6 .clock .tl-row{justify-content:center;gap:3px}
+ .phase6 .clock .year-input{width:4em;padding-inline:4px}
+ .phase6 .clock .era-btn{padding-inline:5px}
+ .phase6 .clock .yearfield,.phase6 .clock .era-toggle{margin-left:0;gap:0}
+ .phase6 .figure-bar small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }

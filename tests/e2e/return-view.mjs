@@ -31,7 +31,7 @@ try {
     const bounds = await page.evaluate(() => {
       const rect = selector => document.querySelector(selector).getBoundingClientRect()
       const svg = rect('.world svg'), tools = rect('.map-tools')
-      return [document.documentElement.scrollWidth <= innerWidth, svg.height > 60, tools.top >= svg.bottom - 1,
+      return [document.documentElement.scrollWidth <= innerWidth, svg.height > 120, tools.top >= svg.bottom - 1,
         tools.bottom <= innerHeight, rect('.legend').bottom <= tools.top || rect('.legend').top >= tools.bottom - 1]
     })
     console.log(width, bounds)

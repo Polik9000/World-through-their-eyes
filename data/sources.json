@@ -2218,5 +2218,18 @@
     "https://plainshumanities.unl.edu/encyclopedia/doc/egp.ha.042.html"
    ]
   }
- }
+ },
+ {
+  "id": "strum-brazil",
+  "access": {"exists":"confirmed","accessible":"paywalled","checkedOn":"2026-12-16","license":"Oxford University Press","urls":["https://doi.org/10.1093/acrefore/9780199366439.013.645"]},
+  "author": "Daniel Strum",
+  "title": "Atlantic Sugar Trade in 17th-century Brazil",
+  "kind": "reference_work",
+  "dateFrom": 2021,
+  "dateTo": 2021,
+  "verification": "source_located",
+  "suggestedEdition": "Oxford Research Encyclopedia of Latin American History",
+  "url": "https://doi.org/10.1093/acrefore/9780199366439.013.645",
+  "note": "Abstract consulted. Context for Portuguese trade, not evidence of personal knowledge or exact port extents."
+}
 ]

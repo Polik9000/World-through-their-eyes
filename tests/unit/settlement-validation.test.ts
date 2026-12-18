@@ -21,3 +21,13 @@ describe('settlement data validation', () => {
     const S5 = fresh(); S5.areas[0].polygon = S5.areas[0].polygon.slice(0, -1); expect(errorsOf(S5).join('\n')).toMatch(/ring|closed|polygon/)
   })
 })
+
+it('rejects invented evidence, invalid origins and chronology gaps in information channels',()=>{
+  const S=fresh()
+  S.channels[0].roles.scholar='documented'
+  S.channels[0].zones=['missing']
+  S.channels[0].refs.push('invalid-context')
+  S.epochs[1].from++
+  const problems=errorsOf(S).join('\n')
+  for(const reason of ['invalid information','inactive origin','unknown context','epoch']) expect(problems).toContain(reason)
+})

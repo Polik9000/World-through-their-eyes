@@ -100,4 +100,5 @@ export const parsePos = (v: string | null): FigurePos | null => {
   const [lon, lat] = v.split(',').map(Number)
   return Number.isFinite(lon) && Number.isFinite(lat) && Math.abs(lon) <= 180 && Math.abs(lat) <= 85 ? { lon, lat } : null
 }
-export const encodePos = (p: FigurePos) => `${Math.round(p.lon * 100) / 100},${Math.round(p.lat * 100) / 100}`
+// A rounded URL can move a coastal observer across the land mask on reload.
+export const encodePos = (p: FigurePos) => `${p.lon},${p.lat}`

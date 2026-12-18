@@ -6,8 +6,8 @@ import path from 'node:path'
 import polygonClipping from 'polygon-clipping'
 import { ROOT, inlineProps } from './data.mjs'
 
-/** Years the local-perspective model covers. The atlas timeline is longer; beyond this the model says so instead of guessing. */
-export const MODEL_RANGE = { from: -3000, to: 1800 }
+/** Years the local-perspective model covers. Keep the limit explicit even when the atlas timeline advances. */
+export const MODEL_RANGE = { from: -3000, to: 2026 }
 export const ECONOMY = {
   foragers: { en: 'hunter-gatherer and fishing communities', cs: 'komunity lovců, sběračů a rybářů' },
   farmers: { en: 'farming communities', cs: 'zemědělské komunity' },
@@ -20,7 +20,11 @@ export const ECONOMY = {
 const readIf = (p, d) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : d)
 export function loadSettlementRaw(dataDir = path.join(ROOT, 'data')) {
   const d = path.join(dataDir, 'settlement')
-  return { areas: readIf(path.join(d, 'areas.json'), []), zones: readIf(path.join(d, 'zones.json'), []), networks: readIf(path.join(d, 'networks.json'), []), uninhabited: readIf(path.join(d, 'uninhabited.json'), []), islands: readIf(path.join(d, 'islands.json'), []) }
+  return {
+    channels: readIf(path.join(d,'channels.json'), []),
+    epochs: readIf(path.join(d,'epochs.json'), []),
+    bibliography: readIf(path.join(d,'information-sources.json'), {}),
+    areas: readIf(path.join(d, 'areas.json'), []), zones: readIf(path.join(d, 'zones.json'), []), networks: readIf(path.join(d, 'networks.json'), []), uninhabited: readIf(path.join(d, 'uninhabited.json'), []), islands: readIf(path.join(d, 'islands.json'), []) }
 }
 const bboxOf = (rings) => { let w = 181, s = 91, e = -181, n = -91; for (const r of rings) for (const [x, y] of r) { if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y } return [w, s, e, n] }
 /** Bounding box of an island disc (degrees; the longitude span widens towards the poles). */
@@ -37,6 +41,12 @@ const normaliseNetwork = (n) => ({ ...n, core: n.core.map((m) => member(m, 'prob
 /** Expand authored data into the runtime shape: generic regional zones from area phases, adjacency from overlapping areas, bounding boxes and sizes. */
 export function buildSettlement(raw) {
   const areas = raw.areas.map((a) => ({ ...a, bbox: bboxOf([a.polygon]), adjacent: [] }))
+  // The regional footprint is a coarse settlement proxy. Historical economies,
+  // polities and exchange networks retain their original end dates.
+  for (const a of areas) {
+    if (a.phases.at(-1)?.to === 1800)
+      a.phases = [...a.phases, { from: 1801, to: MODEL_RANGE.to, economy: 'mixed' }]
+  }
   const byId = new Map(areas.map((a) => [a.id, a]))
   for (let i = 0; i < areas.length; i++) for (let j = i + 1; j < areas.length; j++) {
     const a = areas[i], b = areas[j]
@@ -49,6 +59,11 @@ export function buildSettlement(raw) {
   const zones = []
   const dec = (y) => (y === 1 ? -1 : y - 1) // the year before y; there is no year 0
   for (const a of areas) for (const ph of a.phases) {
+    if (ph.from === 1801) {
+      zones.push({ id: `regional:${a.id}:1801`, name: { en: `Regional population · ${a.name.en}`, cs: `Obyvatelstvo regionu · ${a.name.cs}` },
+        ...ph, certainty: 'uncertain', areaIds: [a.id], precedence: 0, refs: [], generic: true })
+      continue
+    }
     const eco = ECONOMY[ph.economy]
     const to = a.phases.some((o) => o !== ph && o.from === ph.to) ? dec(ph.to) : ph.to // phases written [a,b],[b,c] change at b
     zones.push({ id: `regional:${a.id}:${ph.from}`, name: { en: `Local people of ${a.name.en} (${eco.en})`, cs: `Místní obyvatelé oblasti ${a.name.cs} (${eco.cs})` }, from: ph.from, to, certainty: 'uncertain', areaIds: [a.id], economy: ph.economy, precedence: 0, refs: ['renfrew-bahn-2014', 'mcevedy-jones-1978'], generic: true,
@@ -56,20 +71,23 @@ export function buildSettlement(raw) {
   }
   for (const z of raw.zones) zones.push({ ...z, generic: false })
   const full = zones.map((z) => { const polys = polysOf(z); return { ...z, bbox: bboxOf(polys), size: sizeOf(polys) } })
-  return { range: MODEL_RANGE, areas: areas.map(({ phases, ...a }) => ({ ...a, phases })), zones: full, networks: raw.networks.map(normaliseNetwork), islands: (raw.islands ?? []).map((i) => ({ ...i, bbox: discBox(i) })), uninhabited: raw.uninhabited.map((u) => ({ ...u, bbox: bboxOf([u.polygon]) })) }
+  return { range: MODEL_RANGE, channels: raw.channels, epochs: raw.epochs, bibliography: raw.bibliography, areas: areas.map(({ phases, ...a }) => ({ ...a, phases })), zones: full, networks: raw.networks.map(normaliseNetwork), islands: (raw.islands ?? []).map((i) => ({ ...i, bbox: discBox(i) })), uninhabited: raw.uninhabited.map((u) => ({ ...u, bbox: bboxOf([u.polygon]) })) }
 }
 
 /** Area polygons clipped to land: map shapes with ids `area-<id>`. Island regions are drawn as their islands (land outline + island masks), never as the whole rectangle. */
 export function areaFeatures(settlement, landFeature) {
   const landCoords = landFeature?.geometry?.coordinates
+  const parts = landCoords?.map(poly => ({ poly, box: bboxOf([poly[0]]) }))
   const sz = (poly) => Math.abs(poly[0].reduce((t, c, i, r) => (i + 1 < r.length ? t + c[0] * r[i + 1][1] - r[i + 1][0] * c[1] : t), 0))
   return settlement.areas.map((a) => {
     const isles = (settlement.islands ?? []).filter((i) => i.areaId === a.id)
     let coords = []
-    try { coords = landCoords ? polygonClipping.intersection([a.polygon], landCoords) : a.island ? [] : [[a.polygon]] } catch { coords = a.island ? [] : [[a.polygon]] }
+    const [w,s,e,n] = a.bbox
+    const nearby = parts?.filter(({box:b}) => b[0]<=e && b[2]>=w && b[1]<=n && b[3]>=s).map(p=>p.poly)
+    if (nearby?.length) coords = polygonClipping.intersection([a.polygon], nearby)
     // Island regions are mostly sea: the shape is the islands (coarse land inside the region, plus the island masks the land outline lacks), never the whole rectangle.
     if (isles.length) { try { coords = polygonClipping.union(coords, ...isles.map((i) => [discRing(i)])) } catch { coords = [...coords, ...isles.map((i) => [discRing(i)])] } }
-    if (!coords.length) coords = a.island ? [] : [[a.polygon]]
+    if (!landCoords && !a.island) coords = [[a.polygon]]
     // the largest piece first: its centroid anchors the label
     const geometry = coords.length ? { type: 'MultiPolygon', coordinates: [...coords].sort((x, y) => sz(y) - sz(x)) } : null
     if (!geometry) throw new Error(`area "${a.id}" has no land shape: add its islands to data/settlement/islands.json`)

@@ -69,7 +69,7 @@ export default function MapView(p: Props) {
       const el = document.createElement('div'); el.className = 'figure-marker'; el.dataset.testid = 'figure-pawn'; el.setAttribute('role', 'img')
       el.innerHTML = '<svg viewBox="-12 -26 24 32" width="28" height="36" aria-hidden="true"><circle cx="0" cy="-17" r="5.5"/><path d="M0 -11 C-8 -11 -9 -2 -7 5 L7 5 C9 -2 8 -11 0 -11Z"/></svg>'
       const m = new maplibregl.Marker({ element: el, anchor: 'bottom', draggable: true }).setLngLat([p.figure.lon, p.figure.lat]).addTo(map)
-      m.on('dragend', () => { const ll = m.getLngLat(); live.current.onFigure?.({ lon: ll.lng, lat: Math.max(-85, Math.min(85, ll.lat)) }) })
+      m.on('dragend', () => { const ll = m.getLngLat(); live.current.onFigure?.({ lon: ll.wrap().lng, lat: Math.max(-85, Math.min(85, ll.lat)) }) })
       figureMarker.current = m
     } else figureMarker.current.setLngLat([p.figure.lon, p.figure.lat])
     figureMarker.current.getElement().setAttribute('aria-label', p.figureLabel ?? 'Figure')
@@ -151,7 +151,7 @@ export default function MapView(p: Props) {
     })
     map.on('click', (e) => {
       const L = live.current
-      if (L.placing && L.onFigure) { L.onFigure({ lon: Math.max(-180, Math.min(180, e.lngLat.lng)), lat: Math.max(-85, Math.min(85, e.lngLat.lat)) }); return }
+      if (L.placing && L.onFigure) { L.onFigure({ lon: e.lngLat.wrap().lng, lat: Math.max(-85, Math.min(85, e.lngLat.lat)) }); return }
       const tx = map.queryRenderedFeatures(e.point, { layers: ['tx-hit'] })
       if (tx.length) { L.onSelectTx(String(tx[0].properties!.id)); return }
       const jr = map.queryRenderedFeatures(e.point, { layers: ['jroute-hit'] })

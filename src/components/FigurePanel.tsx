@@ -5,16 +5,17 @@ import { formatPos } from '../lib/figure'
 import type { Key, T } from '../i18n'
 import { baseIdOf } from '../lib/coverage'
 import { areaOf, txt, type Settlement, type Pos } from '../lib/settlement'
-import { isLocalId, type Evidence } from '../lib/local'
+import { informationTier, isLocalId, type Evidence } from '../lib/local'
 import { REGION_FACTOR, roundReach } from '../lib/reach'
 
 /** "Who am I here and now": the local person the figure stands for, what that person probably knew, and how far that can be trusted.
  *  The facts come from three separate layers (who lived here, what is documented, what is estimated); this card keeps them apart. */
-export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role, evidence, result, lang, mode, manual, onAuto, onPick, onFollow, onEvidence, onNearest, onScenario, onRemove }: {
+export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role, evidence, result, lang, mode, manual, onAuto, onPick, onFollow, onEvidence, onAccess, onNearest, onScenario, onRemove }: {
   t: T; atlas: Atlas; settlement: Settlement; pos: FigurePos; yearLabel: string; role: RoleId; evidence: Evidence; result: FigureResult; lang: string; mode: string
   /** A hand-made choice: a local society (`local:<zone>`) or a documented perspective id; null = automatic. */
   manual: string | null
   onAuto: () => void; onPick: (zoneId: string) => void; onFollow: (id: string) => void; onEvidence: (e: Evidence) => void; onNearest: (p: Pos & { km: number }) => void
+  onAccess?: (access: import('../lib/local').AccessScenario) => void
   onScenario: (id: string) => void; onRemove: () => void
 }) {
   // coverage variants such as `italy~coastal` are drawn shapes, never names; map them to their feature and drop anything unnamed
@@ -29,10 +30,14 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
   const list = (ids: string[], max = 6) => ids.slice(0, max).map(aname).join(', ') + (ids.length > max ? ` +${ids.length - max}` : '')
   const reports = result.reports.slice(0, 5)
   const others = result.candidates.filter((z) => z.id !== result.zone?.id)
+  const sources = [...new Set([...(obs?.epoch?.refs ?? []), ...(obs?.channels.flatMap(c=>c.refs) ?? [])])]
   const trans = loc.status === 'ok' ? loc.transition : undefined
   return (
     <aside className={`figure-panel${open ? '' : ' collapsed'}`} role="region" aria-label={t('fgFigure')} data-testid="figure-panel">
-      <header><strong>{names.length ? t('fgAtPlace').replace('{name}', names[0]).replace('{year}', yearLabel) : t('fgAt').replace('{pos}', formatPos(pos)).replace('{year}', yearLabel)}</strong><span className="fig-actions"><button className="linkish fig-toggle" data-testid="figure-details-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? t('figCollapse') : t('figExpand')}</button><button className="linkish" onClick={onRemove} data-testid="figure-remove">{t('fgRemove')}</button></span></header>
+      <header>{loc.status !== 'ok' && !manualDoc ? <span className="fig-no-perspective" role="status" data-testid="no-perspective">
+        <strong title={txt(loc.reason,lang)}>{t(loc.status === 'ocean' ? 'fgOcean' : loc.status === 'uninhabited' ? 'fgUnsettled' : 'fgNoPerspTitle')}</strong>
+        {result.nearest && <button className="fig-move" data-testid="figure-nearest" title={t('fgGoNearest').replace('{km}', String(result.nearest.km))} onClick={() => onNearest(result.nearest!)}>{t('fgNearestShort')} {result.nearest.km} km</button>}
+      </span> : <strong>{names.length ? t('fgAtPlace').replace('{name}', names[0]).replace('{year}', yearLabel) : t('fgAt').replace('{pos}', formatPos(pos)).replace('{year}', yearLabel)}</strong>}<span className="fig-actions"><button className="linkish fig-toggle" data-testid="figure-details-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? t('figCollapse') : t('figExpand')}</button><button className="linkish" onClick={onRemove} data-testid="figure-remove">{t('fgRemove')}</button></span></header>
       <div className="fig-status" data-testid="figure-status" data-status={manualDoc ? 'manual-doc' : obs ? (manual ? 'manual' : 'local') : 'none'} data-view={observerView ? 'observer' : 'other'} role="status">
         {manualDoc ? <>
           <p><strong>{t('fgLockedAs').replace('{name}', pname(manualDoc))}</strong></p>
@@ -45,12 +50,11 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
           {manual && <p className="note"><button className="linkish" data-testid="figure-auto" onClick={onAuto}>{t('fgAuto')}</button></p>}
         </> : <>
           <p className="unavailable" data-testid="figure-none"><strong>{t('fgNoPerspTitle')}</strong> {loc.status !== 'ok' ? txt(loc.reason, lang) : ''}</p>
-          {result.nearest && <p className="note"><button className="fig-move" data-testid="figure-nearest-panel" onClick={() => onNearest(result.nearest!)}>{t('fgGoNearest').replace('{km}', String(result.nearest.km))}</button></p>}
         </>}
         {!observerView && <p className="note" data-testid="figure-mode-note">{t('fgNoteMode').replace('{name}', obs?.perspective.shortName ?? '')}</p>}
       </div>
       {obs && !manualDoc && <section className="fig-know" data-testid="figure-knowledge">
-        <h4>{t('fgKnowTitle')}</h4>
+        <h2>{t('fgKnowTitle')}</h2>
         <ul className="fig-counts">
           <li data-tier="documented"><b>{obs.counts.documented}</b> <span>{t('fgTierDocumented')}</span></li>
           {evidence === 'reconstruction' && <li data-tier="probable"><b>{obs.counts.probable}</b> <span>{t('fgTierProbable')}</span></li>}
@@ -61,6 +65,24 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
         {evidence === 'attested' && obs.counts.documented === 0 && <p className="note" data-testid="figure-attested-empty">{t('fgAttestedEmpty')}</p>}
         {obs.counts.individualOnly > 0 && <p className="note" data-testid="figure-individual-only">{t('fgIndividualNote').replace('{n}', String(obs.counts.individualOnly))}</p>}
         {obs.counts.withheld > 0 && <p className="note" data-testid="figure-withheld">{t('fgWithheld').replace('{n}', String(obs.counts.withheld))}</p>}
+        {evidence === 'reconstruction' && (obs.epoch || obs.channels.length > 0) && <div data-testid="information">
+          {obs.epoch && <p>{txt(obs.epoch.name,lang)}</p>}
+          <p className="note">{t('fgInfoLimit')}</p>
+          {obs.channels.length > 0 && <>
+            <label>{t('fgAccess')} <select data-testid="information-access" value={obs.access}
+              onChange={e=>onAccess?.(e.target.value as typeof obs.access)}>
+              <option value="baseline">{t('fgBaseline')}</option>
+              <option value="restricted">{t('fgRestricted')}</option>
+              <option value="connected">{t('fgConnected')}</option>
+            </select></label>
+            {obs.channels.map((c,i)=><p key={i}>{txt(c.name,lang)} → {list(c.targets)} · <b>{
+              !informationTier(c,role,obs.access) ? t('fgContextOnly')
+              : informationTier(c,role,obs.access) === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical')}</b></p>)}
+          </>}
+          <details><summary>{t('reconBackground')}</summary>
+            {sources.map(id=><p key={id}><a href={settlement.bibliography[id].url} target="_blank" rel="noreferrer">{settlement.bibliography[id].title}</a></p>)}
+          </details>
+        </div>}
         <details className="fig-details"><summary>{t('fgHowEstimated')}</summary>
           <p>{t('fgMethod')}</p>
           <p className="note" data-testid="figure-reach">{obs.positionBased ? t('fgPositionBased') : t('fgNoPosition')}{obs.positionBased && evidence === 'reconstruction' ? ' ' + t('fgReach').replace('{near}', String(roundReach(obs.reachKm))).replace('{region}', String(roundReach(obs.reachKm * REGION_FACTOR))) : ''}</p>
@@ -93,7 +115,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
             <button className="linkish" onClick={() => onFollow(m.perspectiveId)}>{t('fgFollow')}</button>
           </li>))}</ul></details>}
       {role !== 'commoner' && <>
-        <h4>{t('fgScenarioTitle')}</h4>
+        <h2>{t('fgScenarioTitle')}</h2>
         {result.scenarios.length === 0 ? <p className="note" data-testid="figure-no-scenario">{t('fgNoScenario')} {t('fgNoIndividual')}</p> : <ul>{result.scenarios.map((r) => <li key={r.id}><span>{r.title}</span><button className="linkish" onClick={() => onScenario(r.id)}>{t('fgOpenScenario')}</button></li>)}</ul>}
       </>}
     </aside>

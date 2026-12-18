@@ -22,12 +22,18 @@ In the atlas, open **Discover → Start here** for a ready-made Rome and Han Chi
 ## Explore
 
 - **Choose a perspective and year:** compare geographical knowledge across societies and centuries. Move the timeline or play it to see the documented record change.
-- **Place a figure on the map:** drop the figure anywhere, pick a year and a role (ordinary inhabitant, merchant or traveller, official, scholar or reader). The perspective is derived automatically: the atlas shows who lived there (a settlement and culture layer covering the inhabited world from 3000 BCE to 1800 CE), what surviving sources document that society knowing, and, in the default *probable reconstruction* mode, clearly marked **estimates** of what an ordinary local person probably knew. *Documented only* mode removes every estimate. Where nobody lived (open sea, ice, a place before its settlement) there is no perspective and the app offers the nearest inhabited place; it never keeps a previous perspective. Estimates are a model, not records: see [docs/LOCAL_PERSPECTIVE.md](docs/LOCAL_PERSPECTIVE.md) (English and Czech) for method, tiers, sources, coverage and known gaps. *(Česky: panáček se kamkoli na světě a v libovolném roce automaticky stane místním obyvatelem; odhady jsou vždy označené a režim „Pouze doložené“ je odstraní.)*
+- **Place a figure on the map:** drop the figure anywhere, pick a year and a role (ordinary inhabitant, merchant, traveller, official, scholar or reader). The perspective is derived automatically: the atlas shows who lived there (a settlement and culture layer covering the inhabited world from 3000 BCE to 2026 CE), what surviving sources document that society knowing, and, in the default *probable reconstruction* mode, clearly marked **estimates** of what an ordinary local person probably knew. *Documented only* mode removes every estimate. Where nobody lived (open sea, ice, a place before its settlement) there is no perspective and the app offers the nearest inhabited place; it never keeps a previous perspective. Estimates are a model, not records: see [docs/LOCAL_PERSPECTIVE.md](docs/LOCAL_PERSPECTIVE.md) (English and Czech) for method, tiers, sources, coverage and known gaps. *(Česky: panáček se kamkoli na světě a v libovolném roce automaticky stane místním obyvatelem; odhady jsou vždy označené a režim „Pouze doložené“ je odstraní.)*
 - **Inspect the evidence:** select a place for a short explanation, uncertainty, source references and the full research record. Copy a link or citation to revisit the evidence.
 - **Compare perspectives:** see two perspectives side by side or as an overlay, at the same or different dates.
 - **Follow journeys:** explore Marco Polo, Ibn Battuta, Faxian, Xuanzang and James Cook through documented stops and schematic connectors.
 - **Discover historical maps, stories and knowledge chains:** inspect annotated reproductions in their original image space and explore how information was recorded and transmitted.
 - **Choose a map view:** Equal Earth overview, detailed MapLibre map and globe; light and dark themes; shareable deep links; Czech and English interface and dataset translations.
+
+### What changes after 1800?
+
+Open the figure details to compare **access by role**, **no access** and **additional access** to selected reports. Try a scholar in Philadelphia in 1791, then the same place in 2026. The post-1800 layer models regional populations in five periods. Its travel scales and news channels are uncertain reconstructions. The separate historical claim corpus still ends in the early 19th century.
+
+V podrobnostech panáčka vyzkoušejte změnu přístupu ke zprávám. Po roce 1800 atlas pracuje s obecnými regionálními scénáři. Režim „Pouze doložené“ tak může zobrazit prázdnou mapu. [Výsledky, zdroje a omezení](docs/audits/FIGURE_2026.md).
 
 ## How to read the map
 
@@ -46,14 +52,15 @@ The figure combines three separate layers (settlement, documented knowledge, lab
 
 ## Dataset at a glance
 
-Snapshot: 14 December 2026.
+Snapshot from 17 December 2026.
 
 | Content | Count |
 |---|---:|
 | Perspectives (including the aggregate perspective) | 31 |
 | Historical claims | 570 |
 | Geographical features | 307 |
-| Sources | 111 |
+| Atlas sources | 154 |
+| Settlement areas / dated information channels | 95 / 38 |
 | Historical events | 33 |
 | Transmission records | 14 |
 | Historical map gallery entries / annotated viewer maps | 8 / 5 |
@@ -93,7 +100,7 @@ npm run research:report   # regenerate the verification report
 
 The PR #10 verification report recorded 257 passing unit tests and 123/123 browser checks. GitHub Actions runs data validation, tests, production build and accessibility checks; consult the current [CI runs](https://github.com/Polik9000/World-through-their-eyes/actions) for the latest commit.
 
-Generated reference geometry is committed. To rebuild it, use Python 3, Shapely and the Natural Earth files obtained by `scripts/fetch_reference.sh`, then run `scripts/build_geometry.py`. See [architecture](docs/ARCHITECTURE.md).
+Generated reference geometry is committed. To rebuild it, use Python 3, Shapely and the Natural Earth files obtained by `scripts/fetch_reference.sh`, then run `python3 scripts/build_geometry.py` followed by `python3 scripts/refine_islands.py` and `npm run data:build`. See [architecture](docs/ARCHITECTURE.md).
 
 ## Feedback and contributions
 

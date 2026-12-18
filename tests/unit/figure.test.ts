@@ -24,14 +24,20 @@ describe('figure on the map', () => {
     expect(merchant.scenarios.map((s) => s.id)).toContain('red-sea-merchant-mariner')
     expect(figureAtOld(index, geo, { lon: 34.9, lat: 23.9 }, 70, 'official').scenarios).toEqual([])
     expect(figureAtOld(index, geo, { lon: 34.9, lat: 23.9 }, 700, 'merchant').scenarios).toEqual([])
-      expect(ROLES.length).toBe(4)
+      expect(ROLES).toContain('traveller')
   })
   it('round-trips the figure and role in the URL and ignores malformed values', () => {
     const s = { ...DEFAULT_STATE, figure: { lon: 12.5, lat: 41.9 }, role: 'scholar' as const }
     expect(decodeState(encodeState(s))).toMatchObject({ figure: { lon: 12.5, lat: 41.9 }, role: 'scholar' })
     expect(encodeState(DEFAULT_STATE)).not.toMatch(/fg=|rl=/)
-    expect(parsePos('999,5')).toBeNull(); expect(parsePos('a,b')).toBeNull(); expect(parsePos(encodePos({ lon: 1.234, lat: 2.345 }))).toEqual({ lon: 1.23, lat: 2.35 })
+    expect(parsePos('999,5')).toBeNull(); expect(parsePos('a,b')).toBeNull(); expect(parsePos(encodePos({ lon: 1.234, lat: 2.345 }))).toEqual({ lon: 1.234, lat: 2.345 })
     expect(decodeState('#fg=1,2&rl=bogus').role).toBeUndefined()
+  })
+  it('keeps the Malagasy coast on land when reopening a link', () => {
+    const figure = { lon: 48.265, lat: -21.596 }
+    const restored = decodeState(encodeState({ ...DEFAULT_STATE, figure })).figure!
+    expect(figureAtOld(index, geo, restored, 1800, 'merchant').zone?.id).toBe('malagasy')
+    expect(figureAtOld(index, geo, {lon:48.27,lat:-21.6}, 1800, 'merchant').located.status).toBe('ocean')
   })
   it('has a Czech name for every perspective', () => {
     expect(atlas.perspectives.filter((p) => !CS_PERSPECTIVE_IDS.includes(p.id)).map((p) => p.id)).toEqual([])

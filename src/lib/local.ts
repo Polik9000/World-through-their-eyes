@@ -6,7 +6,7 @@
 import { resolveKnowledge, perspectiveExistsAt, changeYears, type Index, type ReconTier, type Resolution, type ResolvedFeature, type ClaimView } from './resolve'
 import type { Claim, Perspective, ReconRing } from './types'
 import { activeAt, areaOf, areaSettledAt, inAnyRing, memberActive, txt, zoneOf, type Contact, type Network, type Settlement, type Ring, type Zone, type Pos } from './settlement'
-import { REGION_FACTOR, VAST_FACTOR, bandOf, distanceToRingKm, extentKm, reachKm, type Band } from './reach'
+import { ROLE_REACH_FACTOR, REGION_FACTOR, VAST_FACTOR, bandOf, distanceToRingKm, extentKm, reachKm, type Band } from './reach'
 import type { RoleId } from './roles'
 import type { Lang } from '../i18n'
 
@@ -20,17 +20,24 @@ export const zoneIdOf = (id: string) => id.slice(LOCAL_PREFIX.length)
 export const areaFeatureId = (areaId: string) => `area-${areaId}`
 export const isAreaFeature = (id: string) => id.startsWith('area-')
 
-export interface LocalCtx { index: Index; S: Settlement; geometry: GeoJSON.FeatureCollection }
+export type AccessScenario = 'baseline' | 'restricted' | 'connected'
+export function informationTier(c: Settlement['channels'][number], role: RoleId, access: AccessScenario): ReconTier | null {
+  if (access === 'restricted') return null
+  return c.roles[role] ?? (access === 'connected' ? 'hypothetical' : null)
+}
+export interface LocalCtx { access?: AccessScenario; index: Index; S: Settlement; geometry: GeoJSON.FeatureCollection }
 
 /**
  * How far a role's knowledge reaches, as modelled. [home, adjacent areas, core of an exchange network, wider reach of a network].
- * The table is the whole reconstruction rule (docs/LOCAL_PERSPECTIVE.md): an ordinary inhabitant knows their own land well and the neighbours only by hearsay,
+ * Dated information channels supplement this table (docs/LOCAL_PERSPECTIVE.md): an ordinary inhabitant knows their own land well and the neighbours only by hearsay,
  * and never "the world along a trade route" just because a route existed. Only merchants are assumed to know the nearer links of a network they took part in.
  */
 type Tier = ReconTier | null
 export const ROLE_REACH: Record<RoleId, [Tier, Tier, Tier, Tier]> = {
   commoner: ['probable', 'hypothetical', null, null],
   merchant: ['probable', 'probable', 'probable', 'hypothetical'],
+  // Mobility alone implies neither membership nor a distant trading partner.
+  traveller: ['probable', 'probable', null, null],
   official: ['probable', 'probable', 'hypothetical', null],
   scholar: ['probable', 'hypothetical', 'hypothetical', null],
 }
@@ -69,7 +76,7 @@ export type Access = 'group' | 'individual' | 'none'
 export function claimAccess(c: Claim, role: RoleId, near: boolean): Access {
   switch (c.attribution) {
     case 'community_accessible': return 'group'
-    case 'profession_accessible': return role !== 'commoner' || near ? 'group' : 'none'
+    case 'profession_accessible': return (role !== 'commoner' && role !== 'traveller') || near ? 'group' : 'none'
     case 'collective_tradition': return role === 'official' || role === 'scholar' || near ? 'group' : 'none'
     case 'personally_experienced': case 'personally_documented': return 'individual'
     default: return 'none'
@@ -80,6 +87,9 @@ export const claimAccessible = (c: Claim, role: RoleId, near: boolean) => claimA
 
 // ---- the observer ----------------------------------------------------------------------------------------------------------------------------------
 export interface Observer {
+  epoch?: Settlement['epochs'][number]
+  channels: Settlement['channels']
+  access: AccessScenario
   id: string; zone: Zone; role: RoleId; evidence: Evidence; year: number
   perspective: Perspective
   resolution: Resolution
@@ -105,14 +115,14 @@ export interface Observer {
   networkContacts: { networkId: string; area: string; contact: Contact }[]
 }
 
-const BASIS: Record<ReconRing, string[]> = { home: ['settlement', 'archaeology'], adjacent: ['contact', 'migration'], network: ['trade', 'transport'], network_extended: ['trade', 'communication'], society: ['documented_society'], individual: ['documented_individual'] }
+const BASIS: Record<ReconRing, string[]> = { information: ['communication'], home: ['settlement', 'archaeology'], adjacent: ['contact', 'migration'], network: ['trade', 'transport'], network_extended: ['trade', 'communication'], society: ['documented_society'], individual: ['documented_individual'] }
 
 /** Modelled estimates carry no first-attestation date and no citation: nothing in a source says this person knew this place. The date field is a placeholder; see attestationDate(). */
 function synthClaim(zone: Zone, pid: string, featureId: string, tier: ReconTier, ring: ReconRing, role: RoleId, year: number, extra: { networkId?: string; distanceKm?: number; contact?: Contact } = {}): Claim {
   return {
     id: `recon:${zone.id}:${featureId}:${role}`, perspectiveId: pid, featureId, knowledgeType: tier === 'probable' ? 'indirect_report' : 'mentioned',
     earliestPossibleYear: null, latestPossibleYear: null, firstDocumentedYear: Math.max(zone.from, -3000), validUntilYear: null,
-    confidence: 'uncertain', evidenceType: 'reasoned_inference', evidenceBasis: 'plausible_estimate', coverage: 'full',
+    confidence: 'uncertain', evidenceType: 'reasoned_inference', evidenceBasis: 'plausible_estimate', coverage: ring === 'information' ? 'partial' : 'full',
     citations: [], sourceIds: [],
     historicalName: null, description: `Modelled estimate (${tier}), not a documented fact: ${ring.replace('_', ' ')} area of ${zone.name.en}, ${year}.`, howKnown: null,
     geometryId: null, isReconstruction: true, interpretationNotes: zone.note ?? null, supersedes: [], transmissionId: null, reviewStatus: 'draft',
@@ -139,7 +149,10 @@ const lowerTier = (t: ReconTier): ReconTier => (t === 'probable' ? 'hypothetical
 export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, evidence: Evidence, lang: Lang | string, pos?: Pos): Observer {
   const { index, S } = ctx
   const pid = localIdOf(zone.id), perspective = perspectiveFor(zone, S, lang)
-  const R = reachKm(zone.economy, role), positional = !!pos
+  const epoch = S.epochs.find(e => activeAt(e, year))
+  const access = ctx.access ?? 'baseline'
+  const R = epoch ? epoch.km * ROLE_REACH_FACTOR[role] : reachKm(zone.economy, role)
+  const positional = !!pos
   const [h, adj, nc, ne] = ROLE_REACH[role]
   // 1. Where the person can reach. With a position: each settled area by its distance from the figure (0 = the figure stands in it); without: the society's own regions and their neighbours.
   const dist = new Map<string, number>(), bands = { near: [] as string[], region: [] as string[] }
@@ -158,7 +171,16 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
   }
   // 2. Exchange networks: the person takes part only if a member area that is already settled and already linked lies within reach (or is the society's own region).
   const memberIn = (n: Network, a: string) => (positional ? dist.has(a) && bandOf(dist.get(a)!, R) === 'near' : homeAreas.includes(a))
-  const networks = S.networks.filter((n) => activeAt(n, year) && [...n.core, ...n.extended].some((m) => memberActive(S, n, m, year) && memberIn(n, m.area)))
+  // The two Plains links have an origin. An extended endpoint in Europe,
+  // or a neighbouring colonial society, cannot join by proximity alone.
+  const originates = (n: Network) => {
+    if (n.id === 'northern-plains-fur-trade') return homeAreas.includes('northern-plains')
+    if (n.id === 'southern-plains-spanish-trade') return homeAreas.includes('southern-plains')
+    return true
+  }
+  const channels = evidence === 'attested' ? [] : S.channels.filter(c =>
+    activeAt(c,year) && (c.international || c.zones?.includes(zone.id) || c.areas?.some(a => zone.areaIds.includes(a))))
+  const networks = S.networks.filter((n) => activeAt(n, year) && originates(n) && [...n.core, ...n.extended].some((m) => memberActive(S, n, m, year) && memberIn(n, m.area)))
   const nearAreas = [...new Set([...bands.near, ...bands.region, ...(role === 'merchant' ? networks.flatMap((n) => n.core.filter((m) => memberActive(S, n, m, year)).map((m) => m.area)) : [])])]
   const nearRings = nearAreas.map((a) => areaOf(S, a)!.polygon)
   const features = new Map<string, ResolvedFeature>()
@@ -173,7 +195,7 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
     if (!res.exists) continue
     documentedFrom.push(sid)
     for (const [fid, f] of res.features) {
-      if (features.has(fid) || f.status !== 'documented' && f.status !== 'inferred') continue
+      if (features.has(fid) || (f.status !== 'documented' && (evidence === 'attested' || f.status !== 'inferred'))) continue
       if (f.cls === 'documented_unknown') continue
       const acc = claimAccess(f.primary.claim, role, featureNear(ctx, fid, nearRings))
       if (acc === 'group') { features.set(fid, f); if (f.status === 'documented') documented++ }
@@ -189,13 +211,20 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
       const fid = areaFeatureId(areaId), cur = features.get(fid)
       let tier = o.tier
       if (o.contact === 'hypothetical') tier = 'hypothetical' // a merely possible contact never gives more than a hypothesis
-      if (cur && TIER_RANK[cur.tier ?? 'hypothetical'] <= TIER_RANK[tier]) return
+      if (cur && (cur.status !== 'reconstructed' || TIER_RANK[cur.tier ?? 'hypothetical'] <= TIER_RANK[tier])) return
       features.set(fid, synthFeature(synthClaim(zone, pid, fid, tier, o.ring, role, year, { networkId: o.networkId, distanceKm: o.d != null ? Math.round(o.d) : undefined, contact: o.contact }), tier, pid))
     }
     // Weakest first, so a stronger ring replaces a weaker one for the same area.
     for (const n of networks) {
       if (ne) for (const m of n.extended) if (memberActive(S, n, m, year)) { put(m.area, { tier: ne, ring: 'network_extended', networkId: n.id, contact: m.contact }); networkContacts.push({ networkId: n.id, area: m.area, contact: m.contact }) }
       if (nc) for (const m of n.core) if (memberActive(S, n, m, year)) { put(m.area, { tier: nc, ring: 'network', networkId: n.id, contact: m.contact }); networkContacts.push({ networkId: n.id, area: m.area, contact: m.contact }) }
+    }
+    // A communication link supports a hypothesis about a destination only.
+    // Access to media is never sufficient to promote this to a record.
+    for (const c of channels) {
+      const tier = informationTier(c, role, access)
+      if (tier) for (const a of c.targets) if (areaSettledAt(areaOf(S,a),year))
+        put(a, { tier, ring: 'information' })
     }
     // Areas around the person, graded by distance: close by = first-hand (a vast area counts one step lower: only part of it lies within reach), within three times that = hearsay, kinship, exchange.
     for (const a of adjacentAreas.slice().reverse()) {
@@ -213,7 +242,7 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
     for (const f of features.values()) if (f.status === 'reconstructed') (f.tier === 'probable' ? probable++ : hypothetical++)
   }
   const reliability: Observer['reliability'] = zone.generic || zone.certainty === 'uncertain' ? 'low' : zone.certainty === 'core' && documentedFrom.length ? 'higher' : 'medium'
-  return { id: pid, zone, role, evidence, year, perspective, resolution: { perspectiveId: pid, year, exists: true, features }, homeAreas, adjacentAreas, networks, documentedFrom,
+  return { epoch, channels, access, id: pid, zone, role, evidence, year, perspective, resolution: { perspectiveId: pid, year, exists: true, features }, homeAreas, adjacentAreas, networks, documentedFrom,
     counts: { documented, probable, hypothetical, withheld: withheldIds.length, individualOnly: individualIds.length }, withheldIds, individualIds, reliability,
     positionBased: positional, pos, reachKm: R, bands, backgroundRefs: [...new Set([...zone.refs, ...(evidence === 'reconstruction' ? networks.flatMap((n) => n.refs) : [])])], networkContacts }
 }
@@ -229,6 +258,10 @@ export function observerFromId(ctx: LocalCtx, id: string, year: number, role: Ro
 export function observerChangeYears(ctx: LocalCtx, zone: Zone): number[] {
   const next = (y: number) => (y === -1 ? 1 : y + 1)
   const ys = new Set<number>([zone.from, next(zone.to)])
+  for (const e of ctx.S.epochs) ys.add(e.from)
+  for (const c of ctx.S.channels) if (c.international || c.zones?.includes(zone.id) || c.areas?.some(a => zone.areaIds.includes(a))) {
+    ys.add(c.from); ys.add(next(c.to))
+  }
   for (const n of ctx.S.networks) {
     const mine = [...n.core, ...n.extended]
     if (!zone.areaIds.some((a) => mine.some((m) => m.area === a))) continue

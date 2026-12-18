@@ -33,10 +33,10 @@
 .figure-bar button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 .figure-hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:6;padding:6px 12px;border-radius:6px;background:var(--panel,#222);color:var(--text);border:1px solid var(--accent);font-size:13px}
 .figure-panel{position:static;width:auto;max-height:min(30%,192px);flex-shrink:0;overflow:auto;padding:8px 14px;border-radius:0;background:var(--panel,#1b1b1b);color:var(--text);border:solid var(--map-line);border-width:0 0 1px;font-size:13px}
-.figure-panel header{display:flex;justify-content:space-between;gap:8px}.figure-panel h4{margin:10px 0 4px}.figure-panel ul{list-style:none;padding:0;margin:0}.figure-panel li{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.figure-panel header{display:flex;justify-content:space-between;gap:8px}.figure-panel h2{font-size:1em;margin:10px 0 4px}.figure-panel ul{list-style:none;padding:0;margin:0}.figure-panel li{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
 .figure-marker svg{fill:var(--accent);stroke:#000;stroke-width:1.2;filter:drop-shadow(0 1px 2px #0008);cursor:grab}
 .world svg[data-placing]{cursor:crosshair}.figure-pawn{filter:drop-shadow(0 1px 2px #0008)}
-@media(max-width:600px){.figure-panel{font-size:12px;padding:4px 10px}.figure-panel h4{margin:6px 0 2px}.phase6 .chart-head .figure-bar{grid-column:1 / -1;order:3}.figure-bar select{max-width:100%}.figure-bar label{flex:1 1 140px}}
+@media(max-width:600px){.figure-panel{font-size:12px;padding:4px 10px}.figure-panel h2{font-size:1em;margin:6px 0 2px}.phase6 .chart-head .figure-bar{grid-column:1 / -1;order:3}.figure-bar select{max-width:100%}.figure-bar label{flex:1 1 140px}}
 .tool-btn{min-width:40px}.tool-btn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}.tool-label{display:none;margin-left:6px;font-size:13px}
 @media(min-width:1100px){.tool-btn:first-child .tool-label{display:inline}}
 
@@ -181,9 +181,47 @@
 .toast .linkish{color:inherit;text-decoration:underline;margin-left:.5rem;min-height:32px}
 
 /* No-perspective feedback is also in-flow: it must never cover the draggable pawn. */
-.fig-no-perspective{position:static;display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-shrink:0;max-height:min(22%,100px);overflow:auto;padding:5px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;line-height:1.35}
-.fig-no-perspective>div{flex:1;min-width:0;overflow-wrap:anywhere}.fig-no-perspective p{margin:2px 0}.fig-no-perspective button{flex-shrink:0;max-width:48%;color:var(--accent-ink);font-size:12px}
-.stage.placing .fig-no-perspective{display:none}
-@media(max-width:600px){.fig-no-perspective{padding:4px 10px;max-height:min(20%,100px)}.fig-no-perspective p.note{display:none}}
+
+.phase6 .figure-panel header{flex-wrap:nowrap;min-height:44px}
+.figure-panel header>strong,.fig-no-perspective strong,.stage:has(.figure-panel) .perspective-title button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}
+.stage:has(.figure-panel) .perspective-title{min-width:0;flex:1}
+.fig-no-perspective{display:flex;align-items:center;min-width:0;gap:6px;font-size:12px}
+.fig-no-perspective button{flex-shrink:0;color:var(--accent-ink);padding:0 6px}
+.phase6 .figure-panel:not(.collapsed){height:min(30%,192px)}
+@media(max-width:500px){
+ .phase6 .figure-panel header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ .fig-no-perspective{flex-direction:column;align-items:start;gap:0}
+ .fig-no-perspective button{min-height:26px}
+ .fig-actions{gap:6px}
+}
+
 .empty-state.soft{pointer-events:none}.empty-state.soft button,.empty-state.soft a{pointer-events:auto}
 @media(max-width:600px){.empty-state.soft{padding:8px 10px;gap:4px;max-height:40%}.empty-state.soft h2,.empty-state.soft p.note{display:none}.empty-state.soft p{margin:0;font-size:12px}.empty-state.soft button{font-size:13px;padding:6px 10px;min-height:40px}}
+/* A changing set of colours must not resize either renderer on drop. */
+.stage:has(.figure-panel) .keyline{height:1.45em;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap}
+.stage:has(.figure-panel) .keyline span{flex:none}
+.figure-panel [data-testid=information] select{max-width:100%}
+.figure-panel [data-testid=information] a{overflow-wrap:anywhere}
+.figure-marker{z-index:3;touch-action:none}
+/* On a narrow map even the projection controls can cover an island. Dock
+   them below the viewport, with the collapsed legend beside the index. */
+@media(max-width:899px){
+ .phase6:not(.quiet) .stage:has(.figure-panel) .map-tools{
+   position:static;max-width:100%;flex:none;flex-wrap:nowrap;justify-content:safe center;
+   overflow-x:auto;padding:3px 6px;background:var(--panel)
+ }
+ .stage:has(.figure-panel) .map-tools button{flex:none;white-space:nowrap}
+ .phase6 .figure-bar[data-has=true]{flex-wrap:nowrap;min-width:0;font-size:13px}
+ .figure-bar[data-has=true] label,.figure-bar[data-has=true] select{min-width:0;width:100%}
+ .figure-bar[data-has=true] button{flex-shrink:0}
+}
+@media(max-width:600px){
+ .phase6:not(.is-compare) .stage:has(.figure-panel) .legend{bottom:5px}
+ .phase6 .figure-panel.collapsed header{height:52px}
+ .phase6 .fig-actions{max-width:52vw;flex-wrap:wrap;justify-content:flex-end;gap:0 6px}
+ .phase6 .fig-actions button{min-height:25px;padding:0 3px}
+ .phase6 .fig-no-perspective button{white-space:nowrap}
+ .stage:has(.figure-panel) .world>svg{margin-top:42px;height:calc(100% - 42px)}
+ .phase6 .stage:has(.figure-panel) .world-nav{top:0;left:4px}
+ .phase6 .stage:has(.figure-panel) .world-nav button{min-height:38px}
+}

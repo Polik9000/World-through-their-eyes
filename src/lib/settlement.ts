@@ -20,36 +20,68 @@ export interface Network { id: string; name: Text; kind: string; from: number; t
 /** An island or atoll the coarse land outline omits (or a settlement date of its own): a disc around it. Sea elsewhere in an island region is never land. */
 export interface Island { id: string; areaId: string; name: Text; lon: number; lat: number; radiusKm: number; settledFrom?: number; note?: Text; bbox: number[] }
 export interface Uninhabited { id: string; name: Text; polygon: Ring; from: number; to: number; reason: Text; bbox: number[] }
-export interface Settlement { range: { from: number; to: number }; areas: Area[]; zones: Zone[]; networks: Network[]; islands: Island[]; uninhabited: Uninhabited[] }
+export interface InformationPeriod { from: number; to: number; name: Text; refs: string[] }
+export interface Channel extends InformationPeriod {
+  international?: boolean
+  zones?: string[]
+  areas?: string[]
+  targets: string[]
+  roles: Partial<Record<import('./roles').RoleId, 'probable' | 'hypothetical'>>
+}
+export interface Settlement {
+  epochs: (InformationPeriod & {km: number})[]
+  channels: Channel[]
+  bibliography: Record<string, {title:string; url:string}>
+  range: { from: number; to: number }; areas: Area[]; zones: Zone[]; networks: Network[]; islands: Island[]; uninhabited: Uninhabited[] }
 export interface Pos { lon: number; lat: number }
 
 export const txt = (t: Text, lang: Lang | string) => (lang === 'cs' ? t.cs : t.en)
 const dec = (y: number) => (y === 1 ? -1 : y - 1)
 export const activeAt = (x: { from: number; to: number }, year: number) => year >= x.from && year <= x.to
 
+// A ray can only hit edges that span its latitude. Only large coastlines need
+// this index. The final crossing test is identical for indexed and short rings.
+const edgeBands = new WeakMap<Ring, Map<number, number[]>>()
 const inRing = (x: number, y: number, r: Ring): boolean => {
-  let c = false
-  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
-    const [xi, yi] = r[i], [xj, yj] = r[j]
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c
+  const crosses = (i: number) => {
+    const [xi, yi] = r[i], [xj, yj] = r[i ? i - 1 : r.length - 1]
+    return (yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi
   }
-  return c
+  let inside = false
+  if (r.length < 200) {
+    for (let i = 0; i < r.length; i++) if (crosses(i)) inside = !inside
+    return inside
+  }
+  let bands = edgeBands.get(r)
+  if (!bands) {
+    bands = new Map()
+    for (let i = 0; i < r.length; i++) {
+      const a = Math.floor(r[i][1]), b = Math.floor(r[i ? i - 1 : r.length - 1][1])
+      for (let k = Math.min(a,b); k <= Math.max(a,b); k++) {
+        if (!bands.has(k)) bands.set(k, [])
+        bands.get(k)!.push(i)
+      }
+    }
+    edgeBands.set(r, bands)
+  }
+  for (const i of bands.get(Math.floor(y)) ?? []) if (crosses(i)) inside = !inside
+  return inside
 }
 const inBox = (b: number[], x: number, y: number) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]
 export const inAnyRing = (rings: Ring[], p: Pos) => rings.some((r) => inRing(p.lon, p.lat, r))
 
 /** A land mask is the land feature of the atlas (coarse Natural Earth land). */
 export type Land = GeoJSON.Feature
-const landCache = new WeakMap<object, { box: number[]; polys: number[][][][] }[]>()
+const landCache = new WeakMap<object, { box: number[]; polys: number[][][] }[]>()
 export function isLand(land: Land, p: Pos): boolean {
   let polys = landCache.get(land)
   if (!polys) {
     const g = land.geometry as GeoJSON.MultiPolygon | GeoJSON.Polygon
     const list = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates]
-    polys = list.map((rings) => { let w = 181, s = 91, e = -181, n = -91; for (const [x, y] of rings[0]) { if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y } return { box: [w, s, e, n], polys: rings as number[][][] } as never })
-    landCache.set(land, polys as never)
+    polys = list.map((rings) => { let w = 181, s = 91, e = -181, n = -91; for (const [x, y] of rings[0]) { if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y } return { box: [w, s, e, n], polys: rings } })
+    landCache.set(land, polys)
   }
-  for (const q of polys as unknown as { box: number[]; polys: number[][][] }[]) {
+  for (const q of polys) {
     if (!inBox(q.box, p.lon, p.lat)) continue
     if (inRing(p.lon, p.lat, q.polys[0]) && !q.polys.slice(1).some((h) => inRing(p.lon, p.lat, h))) return true
   }

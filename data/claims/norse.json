@@ -137,18 +137,44 @@
   "citations": [
    {
     "sourceId": "kuitems-2022",
-    "locator": "Tree-ring dating of wood cut with metal tools"
-   },
-   {
-    "sourceId": "ingstad-2001",
-    "locator": "Excavations of the site"
+    "locator": "Nature 601, pp. 388–390, fig. 2 and discussion of the three waney edges"
    }
   ],
-  "description": "Archaeological evidence for a Norse base in Newfoundland, dated to 1021 CE. Whether it is the 'Vinland' of the sagas is debated.",
-  "historicalName": "(Vinland?)",
+  "description": "Wood from three trees cut in 1021 provides evidence of Norse activity at L’Anse aux Meadows in Newfoundland.",
+  "historicalName": null,
   "howKnown": "Norse expeditions",
   "earliestPossibleYear": 1021,
-  "validUntilYear": 1347,
-  "transmissionId": "norse-westward"
+  "validUntilYear": null,
+  "transmissionId": "norse-westward",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-20",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8770119/pdf/",
+   "edition": "Kuitems et al., Nature 601 (2022), 388–391, doi:10.1038/s41586-021-03972-8, full text via PubMed Central.",
+   "passageNote": "Three worked wooden objects from distinct trees converge on the same cutting year. The discussion leaves open the relation to the broader sequence of western voyages.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "1021 anchors one episode of activity. It gives no date for the last visit or for loss of knowledge of the site.",
+   "corrections": [
+    "Removed the unsupported extension of this site to 1347 and the Vinland name. Later years can show an earlier attestation when explicitly requested."
+   ]
+  },
+  "interpretationNotes": "This date leaves the arrival, duration of use and relationship to the Vinland of the sagas open. The separate Markland voyage record concerns a wider region.",
+  "lastAttestedYear": 1021,
+  "persistence": "attested_period",
+  "coverage": "point",
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Norse expedition participants"
  }
 ]

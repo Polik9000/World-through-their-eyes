@@ -918,21 +918,48 @@
  {
   "id": "rome-ethiopia-visited-60",
   "perspectiveId": "rome",
-  "featureId": "ethiopia",
-  "knowledgeType": "visited",
+  "featureId": "adulis",
+  "knowledgeType": "reliable",
   "firstDocumentedYear": 60,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "periplus",
-    "locator": "4–5 (Adulis and the kingdom of Axum)"
+    "locator": "§4 (Adouli and the road inland), §§5–6 (regional exchange)"
    }
   ],
-  "description": "Greek-speaking merchants from Roman Egypt traded at Adulis and reported on Axum.",
-  "historicalName": "Aithiopia / Axum",
-  "earliestPossibleYear": 1,
-  "coverage": "coastal"
+  "description": "The Periplus describes the anchorage off Adulis, the settlement inland from the shore and its trading links with Aksum.",
+  "historicalName": "Adouli",
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-20",
+   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+   "edition": "Periplus of the Erythraean Sea, trans. J. W. McCrindle (1879), Gutenberg 55054. Paragraph numbers refer to the translation, excluding the editorial commentary.",
+   "passageNote": "Section 4 distinguishes the trading station from its offshore anchorage and describes the inland route via Koloe to the Aksumite centre.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date represents a debated mid-first-century text. No verifiable itinerary of the author is implied.",
+   "corrections": [
+    "Replaced a broad regional visit with a description at the known port."
+   ]
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "Greek-speaking traders in Roman Egypt",
+  "dimensions": [
+   "location",
+   "connectivity"
+  ],
+  "interpretationNotes": "The goods in §6 concern several places. The description shows practical knowledge of this trading port. It does not identify a particular visitor."
  },
  {
   "id": "rome-east-africa-coast-visited-60",
@@ -1212,7 +1239,7 @@
  {
   "id": "rome-golden-chersonese-mentioned-60",
   "perspectiveId": "rome",
-  "featureId": "golden-chersonese",
+  "featureId": "chryse-periplus",
   "knowledgeType": "mentioned",
   "firstDocumentedYear": 60,
   "confidence": "uncertain",
@@ -1220,12 +1247,40 @@
   "citations": [
    {
     "sourceId": "periplus",
-    "locator": "56 (Chryse)"
+    "locator": "§63, opening and final sentences on Khrusê"
    }
   ],
-  "description": "Named as an island or land to the east of the Ganges; no detailed information.",
+  "description": "Khrusê appears as the eastern end of the continent and as an island near the Ganges.",
   "historicalName": "Chryse",
-  "earliestPossibleYear": 1
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-20",
+   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+   "edition": "Periplus of the Erythraean Sea, trans. J. W. McCrindle (1879), Gutenberg 55054. Paragraph numbers refer to the translation, excluding the editorial commentary.",
+   "passageNote": "The opening names an eastern extremity. The end of the section gives the same name to an offshore island and associates it with tortoise shell.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The geographical identification remains open. The date represents the mid-first century.",
+   "corrections": [
+    "Corrected the locator from §56 to §63 and removed the modern peninsula marker."
+   ]
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "Greek-speaking traders in Roman Egypt",
+  "dimensions": [
+   "existence",
+   "direction"
+  ],
+  "coverage": "partial",
+  "interpretationNotes": "This double usage cannot locate the island on the modern Malay Peninsula."
  },
  {
   "id": "rome-china-misconception",
@@ -1270,7 +1325,7 @@
  {
   "id": "rome-china-indirect_report-60",
   "perspectiveId": "rome",
-  "featureId": "china",
+  "featureId": "thina",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 60,
   "confidence": "probable",
@@ -1278,30 +1333,40 @@
   "citations": [
    {
     "sourceId": "periplus",
-    "locator": "64 (Thina, source of silk, beyond Chryse)"
+    "locator": "§64, inland Thîna and the routes of silk"
    }
   ],
-  "description": "The Periplus names an inland city of Thina from which silk is brought overland via Bactria.",
+  "description": "The Periplus reports silk from an inland city called Thina reaching markets by way of Bactria or the Ganges.",
   "historicalName": "Thina",
-  "howKnown": "Overland trade through Bactria",
-  "earliestPossibleYear": 1,
+  "howKnown": "The account notes how few merchants came from there.",
+  "earliestPossibleYear": null,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-20",
    "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
-   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
-   "passageNote": "Section 64: beyond this region, under the north, lies a very great inland city called Thina, from which silk (raw, spun or woven) is brought overland through Bactria to Barygaza, or by the Ganges to Limyrike; entering Thina is not easy and few merchants come from it, rarely. The author reports it at second hand, which matches the 'indirect report' class.",
+   "edition": "Periplus of the Erythraean Sea, trans. J. W. McCrindle (1879), Gutenberg 55054. Paragraph numbers refer to the translation, excluding the editorial commentary.",
+   "passageNote": "The text names an inland city and two routes of transmission, then notes obstacles to entering and the rarity of travellers from there.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The text places Thina 'under the Lesser Bear' and links it to the Caspian; it does not identify it with a modern city. The atlas feature is a loose, unlocated one."
-  }
+   "uncertainty": "The date is a mid-first-century convention. The account does not identify a modern city.",
+   "corrections": [
+    "Attached the existing unlocated Thina record in place of the polygon for China."
+   ]
+  },
+  "attribution": "profession_accessible",
+  "subgroup": "Greek-speaking traders in Roman Egypt",
+  "dimensions": [
+   "existence",
+   "connectivity"
+  ],
+  "coverage": "partial"
  },
  {
   "id": "rome-oxus-region-indirect_report-77",

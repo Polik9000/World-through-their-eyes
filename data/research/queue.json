@@ -4,12 +4,12 @@
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
   "total": 570,
-  "queued": 201,
+  "queued": 194,
   "readableViaAutomatedRoute": 3
  },
  "sourcesByQueuedClaims": {
   "ptolemy-geo": 32,
-  "idrisi-nuzhat": 19,
+  "idrisi-nuzhat": 18,
   "columbus-writings": 18,
   "berggren-jones-2000": 14,
   "ibn-khurradadhbih": 13,
@@ -17,19 +17,19 @@
   "columbus-diario": 9,
   "xuanzang-xiyuji": 7,
   "diaz-da-gama": 6,
-  "periplus": 6,
-  "ahmad-1992": 5,
   "arrian": 5,
-  "hanshu": 5,
   "polo": 5,
   "isidore": 5,
   "morison-1942": 4,
   "masudi": 4,
+  "hanshu": 4,
   "rubruck": 4,
   "adam-bremen": 4,
   "strabo": 4,
+  "periplus": 4,
   "shiji": 3,
   "waldseemuller": 3,
+  "ahmad-1992": 3,
   "sulayman": 3,
   "adomnan": 3,
   "casson-1989": 3,
@@ -71,8 +71,6 @@
   "cadamosto": 1,
   "caminha": 1,
   "fra-mauro": 1,
-  "kuitems-2022": 1,
-  "ingstad-2001": 1,
   "hoc2-2": 1,
   "megasthenes": 1,
   "seneca-nq": 1
@@ -349,31 +347,6 @@
    ]
   },
   {
-   "claimId": "al-idrisi-indian-ocean-misconception-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "indian-ocean",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 49,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ahmad-1992",
-     "locator": "Description of the Tabula Rogeriana (south-up orientation)",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "columbus-atlantic-ocean-misconception-1480",
    "perspectiveId": "columbus",
    "featureId": "atlantic-ocean",
@@ -601,7 +574,7 @@
      "sourceId": "hanshu",
      "locator": "Ch. 96 (Xiyu zhuan, Western Regions)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "ctext",
      "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
@@ -1582,32 +1555,7 @@
      "sourceId": "ahmad-1992",
      "locator": "Biography and travels",
      "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-italy-visited-1138",
-   "perspectiveId": "al-idrisi",
-   "featureId": "italy",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 34,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ahmad-1992",
-     "locator": "Life at the court of Roger II",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
@@ -1632,7 +1580,7 @@
      "sourceId": "ahmad-1992",
      "locator": "Biography and travels",
      "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
@@ -1707,7 +1655,7 @@
      "sourceId": "ahmad-1992",
      "locator": "Biography and travels",
      "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
@@ -2123,30 +2071,6 @@
    ]
   },
   {
-   "claimId": "al-idrisi-nile-sources-mentioned-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "nile-sources",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climate 1 (Mountains of the Moon)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "al-idrisi-persia-reliable-1154",
    "perspectiveId": "al-idrisi",
    "featureId": "persia",
@@ -2245,7 +2169,7 @@
      "sourceId": "hanshu",
      "locator": "Ch. 28B",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "ctext",
      "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
@@ -4155,54 +4079,6 @@
    ]
   },
   {
-   "claimId": "rome-ethiopia-visited-60",
-   "perspectiveId": "rome",
-   "featureId": "ethiopia",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "periplus",
-     "locator": "4–5 (Adulis and the kingdom of Axum)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "locator_checked",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "rome-golden-chersonese-mentioned-60",
-   "perspectiveId": "rome",
-   "featureId": "golden-chersonese",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle"
-   ],
-   "citations": [
-    {
-     "sourceId": "periplus",
-     "locator": "56 (Chryse)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "locator_checked",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "greek-sri-lanka-indirect_report--325",
    "perspectiveId": "greek",
    "featureId": "sri-lanka",
@@ -4407,30 +4283,6 @@
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "han-china-india-indirect_report-1",
-   "perspectiveId": "han-china",
-   "featureId": "india",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked disputed: competing interpretations must be recorded"
-   ],
-   "citations": [
-    {
-     "sourceId": "hanshu",
-     "locator": "Ch. 28B (sea route to Huangzhi)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "ctext",
-     "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
      "automatable": false
     }
    ]
@@ -4741,38 +4593,6 @@
      "match": {},
      "route": "gutenberg_or_archive",
      "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "norse-lanse-aux-meadows-visited-1021",
-   "perspectiveId": "norse",
-   "featureId": "lanse-aux-meadows",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "kuitems-2022",
-     "locator": "Tree-ring dating of wood cut with metal tools",
-     "sourceKind": "archaeological_report",
-     "sourceVerification": "locator_checked",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    },
-    {
-     "sourceId": "ingstad-2001",
-     "locator": "Excavations of the site",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -5152,7 +4972,7 @@
      "sourceId": "hanshu",
      "locator": "Ch. 28 (geographical treatise, Dili zhi)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "ctext",
      "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
@@ -5183,7 +5003,7 @@
      "sourceId": "hanshu",
      "locator": "Ch. 28B (Wo, 'over a hundred states')",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "ctext",
      "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",

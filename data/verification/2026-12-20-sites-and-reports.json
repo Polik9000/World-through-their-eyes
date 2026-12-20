@@ -1,0 +1,344 @@
+{
+ "batch": "2026-12-20-sites-and-reports",
+ "checkedOn": "2026-12-20",
+ "checkedBy": "ai_assistant",
+ "method": "Read the source sections and adjacent context in the linked editions. Classify the claim at the scale of the named port, text or named community. Retain empirical archaeological dates separately from the end of a much broader regional attestation. IDs are stable and may contain older classifications. The set fields supersede earlier readings. No expert review.",
+ "sources": {
+  "ahmad-1992": {
+   "verification": "locator_checked",
+   "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf"
+  },
+  "hanshu": {
+   "verification": "locator_checked",
+   "url": "https://zh.wikisource.org/zh/%E6%BC%A2%E6%9B%B8/%E5%8D%B7028"
+  }
+ },
+ "claims": {
+  "al-idrisi-indian-ocean-misconception-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-20",
+    "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+    "edition": "S. Maqbul Ahmad, Cartography of al-Sharīf al-Idrīsī, The History of Cartography 2.1 (1992), ch. 7, University of Chicago Press.",
+    "passageNote": "Ahmad distinguishes the eastern outlet of the Indian Ocean in surviving circular copies from the surrounding southern land. Both the text and the map refer to an eastern junction, at different latitudes.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The small circular map is not mentioned in the text, and surviving manuscripts are later copies. No single original outline is asserted.",
+    "corrections": [
+     "Replaced the claim of complete Ptolemaic closure. Kept misconception only for the southern land and removed the unsupported early display from 1138."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ahmad-1992",
+      "locator": "pp. 160–162, fig. 7.1 (Paris, BnF arabe 2221), and p. 169 on the eastern junction"
+     }
+    ],
+    "description": "In the circular maps of al-Idrisi’s work, eastern Africa bends far to the east. Land bounds the Indian Ocean to the south, but a passage remains open on the eastern side.",
+    "interpretationNotes": "The error concerns the shape of the southern coast. The oldest surviving circular copy cited by Ahmad dates to 1300. The work itself was completed in 1154.",
+    "coverage": "partial",
+    "dimensions": [
+     "shape",
+     "connectivity"
+    ],
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-italy-visited-1138": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-20",
+    "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+    "edition": "S. Maqbul Ahmad, Cartography of al-Sharīf al-Idrīsī, The History of Cartography 2.1 (1992), ch. 7, University of Chicago Press.",
+    "passageNote": "The biography gives an approximate invitation date and January 1154 for completion. Note 3 distinguishes a customary arrival estimate from evidence for attendance at court.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Presence in Palermo cannot establish travel across mainland Italy.",
+    "corrections": [
+     "Moved 1138 to the optional possible layer. The main view now starts in 1154."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ahmad-1992",
+      "locator": "p. 156, opening biography and note 3, Palermo and date of arrival"
+     }
+    ],
+    "description": "Al-Idrisi was at the court of Roger II in Palermo by 1154, when he finished his geographical work.",
+    "interpretationNotes": "The often cited arrival in 1138 is a conjecture. The region on the map only locates Palermo in Sicily.",
+    "firstDocumentedYear": 1154,
+    "earliestPossibleYear": 1138,
+    "dimensions": [
+     "location"
+    ],
+    "coverage": "partial"
+   }
+  },
+  "al-idrisi-nile-sources-mentioned-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-20",
+    "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+    "edition": "S. Maqbul Ahmad, Cartography of al-Sharīf al-Idrīsī, The History of Cartography 2.1 (1992), ch. 7, University of Chicago Press.",
+    "passageNote": "Ahmad describes the southern placement in the circular tradition, then illustrates the source, course and delta in three sectional views in Ayasofya 3502.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Surviving images are copies. The marker is not a surveyed location.",
+    "corrections": [
+     "Removed an unexamined claim of direct inheritance from Ptolemy and cited the reproduced maps."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ahmad-1992",
+      "locator": "pp. 161–162, fig. 7.1 and adjoining text, p. 165, figs. 7.10–12"
+     }
+    ],
+    "description": "The circular maps place the sources of the Nile south of the equator in the Mountains of the Moon. The sectional maps trace the river across three climates.",
+    "evidenceType": "secondary_academic",
+    "earliestPossibleYear": null,
+    "coverage": "partial",
+    "dimensions": [
+     "cosmology",
+     "direction"
+    ],
+    "interpretationNotes": "The circle on the modern map is a schematic reference. No modern mountain range can be inferred from this symbol."
+   }
+  },
+  "norse-lanse-aux-meadows-visited-1021": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-20",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8770119/pdf/",
+    "edition": "Kuitems et al., Nature 601 (2022), 388–391, doi:10.1038/s41586-021-03972-8, full text via PubMed Central.",
+    "passageNote": "Three worked wooden objects from distinct trees converge on the same cutting year. The discussion leaves open the relation to the broader sequence of western voyages.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "1021 anchors one episode of activity. It gives no date for the last visit or for loss of knowledge of the site.",
+    "corrections": [
+     "Removed the unsupported extension of this site to 1347 and the Vinland name. Later years can show an earlier attestation when explicitly requested."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "kuitems-2022",
+      "locator": "Nature 601, pp. 388–390, fig. 2 and discussion of the three waney edges"
+     }
+    ],
+    "description": "Wood from three trees cut in 1021 provides evidence of Norse activity at L’Anse aux Meadows in Newfoundland.",
+    "interpretationNotes": "This date leaves the arrival, duration of use and relationship to the Vinland of the sagas open. The separate Markland voyage record concerns a wider region.",
+    "validUntilYear": null,
+    "lastAttestedYear": 1021,
+    "persistence": "attested_period",
+    "historicalName": null,
+    "coverage": "point",
+    "dimensions": [
+     "existence",
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Norse expedition participants"
+   }
+  },
+  "rome-ethiopia-visited-60": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-20",
+    "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+    "edition": "Periplus of the Erythraean Sea, trans. J. W. McCrindle (1879), Gutenberg 55054. Paragraph numbers refer to the translation, excluding the editorial commentary.",
+    "passageNote": "Section 4 distinguishes the trading station from its offshore anchorage and describes the inland route via Koloe to the Aksumite centre.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date represents a debated mid-first-century text. No verifiable itinerary of the author is implied.",
+    "corrections": [
+     "Replaced a broad regional visit with a description at the known port."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "periplus",
+      "locator": "§4 (Adouli and the road inland), §§5–6 (regional exchange)"
+     }
+    ],
+    "earliestPossibleYear": null,
+    "attribution": "profession_accessible",
+    "subgroup": "Greek-speaking traders in Roman Egypt",
+    "featureId": "adulis",
+    "historicalName": "Adouli",
+    "knowledgeType": "reliable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "coverage": "point",
+    "description": "The Periplus describes the anchorage off Adulis, the settlement inland from the shore and its trading links with Aksum.",
+    "interpretationNotes": "The goods in §6 concern several places. The description shows practical knowledge of this trading port. It does not identify a particular visitor."
+   }
+  },
+  "rome-golden-chersonese-mentioned-60": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-20",
+    "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+    "edition": "Periplus of the Erythraean Sea, trans. J. W. McCrindle (1879), Gutenberg 55054. Paragraph numbers refer to the translation, excluding the editorial commentary.",
+    "passageNote": "The opening names an eastern extremity. The end of the section gives the same name to an offshore island and associates it with tortoise shell.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The geographical identification remains open. The date represents the mid-first century.",
+    "corrections": [
+     "Corrected the locator from §56 to §63 and removed the modern peninsula marker."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "periplus",
+      "locator": "§63, opening and final sentences on Khrusê"
+     }
+    ],
+    "earliestPossibleYear": null,
+    "attribution": "profession_accessible",
+    "subgroup": "Greek-speaking traders in Roman Egypt",
+    "featureId": "chryse-periplus",
+    "dimensions": [
+     "existence",
+     "direction"
+    ],
+    "coverage": "partial",
+    "description": "Khrusê appears as the eastern end of the continent and as an island near the Ganges.",
+    "interpretationNotes": "This double usage cannot locate the island on the modern Malay Peninsula."
+   }
+  },
+  "rome-china-indirect_report-60": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-20",
+    "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
+    "edition": "Periplus of the Erythraean Sea, trans. J. W. McCrindle (1879), Gutenberg 55054. Paragraph numbers refer to the translation, excluding the editorial commentary.",
+    "passageNote": "The text names an inland city and two routes of transmission, then notes obstacles to entering and the rarity of travellers from there.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date is a mid-first-century convention. The account does not identify a modern city.",
+    "corrections": [
+     "Attached the existing unlocated Thina record in place of the polygon for China."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "periplus",
+      "locator": "§64, inland Thîna and the routes of silk"
+     }
+    ],
+    "earliestPossibleYear": null,
+    "attribution": "profession_accessible",
+    "subgroup": "Greek-speaking traders in Roman Egypt",
+    "featureId": "thina",
+    "dimensions": [
+     "existence",
+     "connectivity"
+    ],
+    "coverage": "partial",
+    "description": "The Periplus reports silk from an inland city called Thina reaching markets by way of Bactria or the Ganges.",
+    "howKnown": "The account notes how few merchants came from there."
+   }
+  },
+  "han-china-india-indirect_report-1": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-20",
+    "url": "https://zh.wikisource.org/zh/%E6%BC%A2%E6%9B%B8/%E5%8D%B7028",
+    "edition": "Ban Gu et al., 漢書, 地理志下, ch. 28B. Chinese text, Wikisource transcription.",
+    "passageNote": "An itinerary through several named places describes interpreters and successive carriers. The next passage places a request to the ruler of Huangzhi during the Yuanshi era of Emperor Ping.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Neither the exact year nor modern coordinates follow from this passage. The text is retrospective.",
+    "corrections": [
+     "Removed an early display from 100 BCE and the all-India polygon for this specific itinerary. Other claims about Shendu are independent."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "hanshu",
+      "locator": "地理志下, ch. 28B, paragraph beginning 自日南障塞, especially 平帝元始中"
+     }
+    ],
+    "featureId": "huangzhi",
+    "earliestPossibleYear": null,
+    "retrospective": true,
+    "evidenceYear": 111,
+    "coverage": "partial",
+    "dimensions": [
+     "existence",
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Han interpreters and court officials",
+    "description": "The Book of Han describes a route to Huangzhi by sea and over land, including transfers to other ships. It mentions a request for an embassy during the Yuanshi era.",
+    "interpretationNotes": "Year 1 marks the start of the era (1–5 CE). The later compilation is dated here by the end of its catalogue range. A proposed link with southern India remains uncertain."
+   }
+  }
+ }
+}

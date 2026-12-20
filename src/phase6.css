@@ -330,3 +330,10 @@
   .phase6 .world:has([data-geo*="area-horizon"])::after { display:none }
   .phase6 .figure-bar select, .phase6 .figure-bar button { font-size:12px }
 }
+.contact-reader select { width:100%; min-height:44px }
+.contact-directions { display:flex; flex-wrap:wrap; gap:10px; margin-block:18px }
+.contact-directions button { flex:1 1 11rem; padding:10px 12px; text-align:left }
+.contact-directions strong { font:18px/1.3 var(--serif) }
+.contact-directions span { display:block; font-size:14px; margin-top:4px; color:var(--accent) }
+.contact-reader summary { padding:8px 0; cursor:pointer }
+.contact-reader li { margin-bottom:.65em }

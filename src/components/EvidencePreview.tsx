@@ -38,7 +38,7 @@ function Estimate({ current, observer, settlement, lang, t, atlas, level }: Prop
     {channels.map((c,i) => <div key={c.id ?? i} className="contact-source" data-testid="evidence-channel">
       <strong>{txt(c.name,lang)}</strong>
       <p className="note">{t('traceWindow')} · {formatYear(c.from)}{c.to !== c.from && ' – ' + formatYear(c.to)}</p>
-      {c.context && <p>{txt(c.context,lang)}</p>}
+      {c.context && c.context.en!==broad?.reason.en && <p>{txt(c.context,lang)}</p>}
       {c.evidenceYear != null && <p className="note">{t('p6EvidenceDate')} · {formatYear(c.evidenceYear)} · {t('scopeApprox')}</p>}
     </div>)}
     <p className="note warn" data-testid="recon-warning">{t('fgReconWarn').replace('{tier}',current.tier === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical'))}</p>

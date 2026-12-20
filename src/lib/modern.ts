@@ -1,5 +1,4 @@
 import definitions from '../../data/settlement/modern-horizons.json'
-import sources from '../../data/settlement/modern-sources.json'
 import type { AccessScenario } from './local'
 import { haversineKm } from './reach'
 import type { ReconTier } from './resolve'
@@ -13,7 +12,6 @@ export interface ModernHorizon {
   refs: string[]
 }
 export const horizons = definitions.map(({id, name}) => ({id, name}))
-export const modernSources: Record<string, {title:string; url:string}> = sources
 export const isHorizon = (id: string) => id.startsWith('horizon-') || id.startsWith('area-horizon-')
 
 type Region = typeof definitions[number]
@@ -125,10 +123,13 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
     // Channels are already filtered by the caller for place, society and year.
     // A dated report can add its own target, never a further relay or a
     // stronger tier. A temporary report can disappear when its evidence ends.
+    const publication = channels.find(c=>c.targets.includes(target.id) && c.site && c.context &&
+      c.from<=year && year<=c.to && (access==='connected' || !!c.roles[role]))
     const channel = channels.find(c => c.from <= year && year <= c.to && (access === 'connected' || !!c.roles[role]) &&
       c.targets.some(id => regionByArea.get(id) === target))
-    if (year < possible && !channel) continue
-    const basis = explain(zone,target,year,local,channel)
+    if (year < possible && !channel && !publication) continue
+    const basis = publication?.context ? {reason:publication.context,refs:publication.refs}
+      : explain(zone,target,year,local,channel)
     areas.push({id:target.id, tier:year >= probable ? 'probable' : 'hypothetical', reason:basis.reason, refs:unique([...basis.refs, ...refs])})
   }
   return areas.length ? {areas, summary, refs:unique(areas.flatMap(a=>a.refs))} : null

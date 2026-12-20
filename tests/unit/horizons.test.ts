@@ -161,3 +161,26 @@ describe('Passages and historical maps',()=>{
     for(const pair of ['12,',',42','12,99','Infinity,0','181,45','13,4,0']) expect(parsePos(pair)).toBeNull()
   })
 })
+
+describe('Print access and the coastal fallback',()=>{
+  it('distinguishes publication sites from national audiences and never turns a plate into surveyed geography',()=>{
+    for (const [site,year,destination] of [[sites.lahaina,1840,'africa'],[sites.istanbul,1804,'south-america'],[sites.guangzhou,1844,'europe']] as const) {
+      const area = 'area-horizon-'+destination
+      const scholar = at(site,year,'scholar')!.resolution.features.get(area)
+      expect(knowledgeProfile(scholar)).toEqual({scope:'Awareness',support:'Possible'})
+      expect(at(site,year,'commoner')?.resolution.features.has(area)).toBe(false)
+      expect(at(site,year-1,'scholar')?.resolution.features.has(area)).toBe(false)
+      expect(at(site,year,'scholar','attested')?.resolution.features.has(area)).toBe(false)
+    }
+    expect(covered({lon:-157.85,lat:21.32},1840,'scholar')).toBe(0)
+  })
+  it.each([[28.98,41.01],[-74.01,40.71],[114.17,22.32],[-156.67,20.89]])('offers a local alternative for a coarse coastal miss at %d, %d',(lon,lat)=>{
+    const point = {lon,lat}
+    const result = figureAt(ctx,land,point,2000,'commoner','reconstruction','en')
+    if (!result.observer) {
+      expect(result.nearest!.km).toBeLessThanOrEqual(16)
+      expect(locate(S,land,result.nearest!,2000).status).toBe('ok')
+    }
+    expect(point).toEqual({lon,lat})
+  })
+})

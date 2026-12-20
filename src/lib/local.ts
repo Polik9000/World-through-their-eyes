@@ -9,7 +9,7 @@ import { activeAt, areaOf, areaSettledAt, inAnyRing, memberActive, txt, zoneOf, 
 import { ROLE_REACH_FACTOR, REGION_FACTOR, VAST_FACTOR, bandOf, distanceToRingKm, extentKm, reachKm, type Band } from './reach'
 import type { RoleId } from './roles'
 import { inContactRange, networkInRange } from './contacts'
-import { modernChangeYears, modernHorizon, type ModernHorizon } from './modern'
+import { isHorizon, modernChangeYears, modernHorizon, type ModernHorizon } from './modern'
 import type { Lang } from '../i18n'
 
 export type Evidence = 'reconstruction' | 'attested'
@@ -263,7 +263,7 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
     // Access to media is never sufficient to promote this to a record.
     for (const c of channels) {
       const tier = informationTier(c, role, access)
-      if (tier) for (const a of c.targets) if (areaSettledAt(areaOf(S,a),year))
+      if (tier) for (const a of c.targets) if (!isHorizon(a) && areaSettledAt(areaOf(S,a),year))
         put(a, { tier, ring: 'information' })
     }
     for (const a of horizon?.areas ?? []) put(a.id, { tier: a.tier, ring: 'information' })

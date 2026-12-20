@@ -6,7 +6,11 @@
       "radiusKm": 50,
       "areas": [
         "anatolia"
-      ]
+      ],
+      "name": {
+        "en": "Kaneš",
+        "cs": "Kaneš"
+      }
     },
     "ashur": {
       "lon": 43.26,
@@ -14,7 +18,11 @@
       "radiusKm": 45,
       "areas": [
         "mesopotamia"
-      ]
+      ],
+      "name": {
+        "en": "Aššur",
+        "cs": "Aššur"
+      }
     },
     "scioto": {
       "lon": -83,
@@ -22,7 +30,11 @@
       "radiusKm": 60,
       "zones": [
         "adena-hopewell"
-      ]
+      ],
+      "name": {
+        "en": "Scioto",
+        "cs": "Scioto"
+      }
     },
     "berenike": {
       "lon": 35.45,
@@ -30,7 +42,11 @@
       "radiusKm": 50,
       "zones": [
         "egypt-roman"
-      ]
+      ],
+      "name": {
+        "en": "Berenike",
+        "cs": "Bereniké"
+      }
     },
     "kerala": {
       "lon": 76.22,
@@ -38,7 +54,11 @@
       "radiusKm": 50,
       "zones": [
         "tamil-south"
-      ]
+      ],
+      "name": {
+        "en": "Kerala",
+        "cs": "Kérala"
+      }
     },
     "nalanda": {
       "lon": 85.45,
@@ -46,7 +66,11 @@
       "radiusKm": 45,
       "areas": [
         "ganges"
-      ]
+      ],
+      "name": {
+        "en": "Nālandā",
+        "cs": "Nálanda"
+      }
     },
     "changan": {
       "lon": 108.94,
@@ -54,7 +78,11 @@
       "radiusKm": 55,
       "zones": [
         "china-divided-tang"
-      ]
+      ],
+      "name": {
+        "en": "Chang’an",
+        "cs": "Čchang-an"
+      }
     },
     "cairo": {
       "lon": 31.24,
@@ -62,7 +90,11 @@
       "radiusKm": 55,
       "zones": [
         "egypt-islamic"
-      ]
+      ],
+      "name": {
+        "en": "Cairo",
+        "cs": "Káhira"
+      }
     },
     "gao": {
       "lon": -0.04,
@@ -70,7 +102,11 @@
       "radiusKm": 45,
       "zones": [
         "gao-port"
-      ]
+      ],
+      "name": {
+        "en": "Gao",
+        "cs": "Gao"
+      }
     },
     "nanjing": {
       "lon": 118.8,
@@ -78,7 +114,11 @@
       "radiusKm": 70,
       "zones": [
         "yuan-ming-qing-china"
-      ]
+      ],
+      "name": {
+        "en": "Nanjing",
+        "cs": "Nanking"
+      }
     },
     "malindi": {
       "lon": 40.1,
@@ -86,7 +126,11 @@
       "radiusKm": 45,
       "zones": [
         "swahili"
-      ]
+      ],
+      "name": {
+        "en": "Malindi",
+        "cs": "Malindi"
+      }
     },
     "calicut": {
       "lon": 75.78,
@@ -94,7 +138,11 @@
       "radiusKm": 40,
       "zones": [
         "calicut-port"
-      ]
+      ],
+      "name": {
+        "en": "Calicut",
+        "cs": "Kalikat"
+      }
     },
     "malacca": {
       "lon": 102.26,
@@ -102,7 +150,11 @@
       "radiusKm": 40,
       "zones": [
         "malay-world"
-      ]
+      ],
+      "name": {
+        "en": "Malacca",
+        "cs": "Malakka"
+      }
     },
     "barcelona": {
       "lon": 2.16,
@@ -110,7 +162,11 @@
       "radiusKm": 40,
       "zones": [
         "medieval-latin-europe"
-      ]
+      ],
+      "name": {
+        "en": "Barcelona",
+        "cs": "Barcelona"
+      }
     },
     "basel": {
       "lon": 7.59,
@@ -118,7 +174,11 @@
       "radiusKm": 30,
       "zones": [
         "medieval-latin-europe"
-      ]
+      ],
+      "name": {
+        "en": "Basel",
+        "cs": "Basilej"
+      }
     },
     "seville": {
       "lon": -5.99,
@@ -126,7 +186,11 @@
       "radiusKm": 40,
       "areas": [
         "iberia"
-      ]
+      ],
+      "name": {
+        "en": "Seville",
+        "cs": "Sevilla"
+      }
     },
     "hispaniola": {
       "lon": -72.2,
@@ -134,7 +198,11 @@
       "radiusKm": 60,
       "zones": [
         "taino"
-      ]
+      ],
+      "name": {
+        "en": "Northern Hispaniola",
+        "cs": "Sever Hispanioly"
+      }
     },
     "cusco": {
       "lon": -71.97,
@@ -142,7 +210,11 @@
       "radiusKm": 40,
       "zones": [
         "inca-cusco"
-      ]
+      ],
+      "name": {
+        "en": "Cusco",
+        "cs": "Cusco"
+      }
     },
     "quito": {
       "lon": -78.47,
@@ -150,7 +222,11 @@
       "radiusKm": 40,
       "zones": [
         "inca-empire"
-      ]
+      ],
+      "name": {
+        "en": "Quito",
+        "cs": "Quito"
+      }
     },
     "kongo": {
       "lon": 14.25,
@@ -158,7 +234,11 @@
       "radiusKm": 45,
       "zones": [
         "kongo"
-      ]
+      ],
+      "name": {
+        "en": "Mbanza Kongo",
+        "cs": "Mbanza Kongo"
+      }
     },
     "lisbon": {
       "lon": -9.16,
@@ -166,7 +246,11 @@
       "radiusKm": 35,
       "zones": [
         "medieval-latin-europe"
-      ]
+      ],
+      "name": {
+        "en": "Lisbon",
+        "cs": "Lisabon"
+      }
     },
     "tlaxcala": {
       "lon": -98.24,
@@ -174,7 +258,11 @@
       "radiusKm": 35,
       "zones": [
         "nahua-new-spain"
-      ]
+      ],
+      "name": {
+        "en": "Tlaxcala",
+        "cs": "Tlaxcala"
+      }
     },
     "acapulco": {
       "lon": -99.89,
@@ -182,7 +270,11 @@
       "radiusKm": 35,
       "zones": [
         "acapulco-port"
-      ]
+      ],
+      "name": {
+        "en": "Acapulco",
+        "cs": "Acapulco"
+      }
     },
     "manila": {
       "lon": 120.99,
@@ -190,7 +282,11 @@
       "radiusKm": 35,
       "zones": [
         "manila-bay"
-      ]
+      ],
+      "name": {
+        "en": "Manila",
+        "cs": "Manila"
+      }
     },
     "sendai": {
       "lon": 140.88,
@@ -198,7 +294,11 @@
       "radiusKm": 40,
       "zones": [
         "edo-japan"
-      ]
+      ],
+      "name": {
+        "en": "Sendai",
+        "cs": "Sendai"
+      }
     },
     "lima": {
       "lon": -77.04,
@@ -206,7 +306,11 @@
       "radiusKm": 40,
       "zones": [
         "andean-colonial"
-      ]
+      ],
+      "name": {
+        "en": "Lima",
+        "cs": "Lima"
+      }
     },
     "makassar": {
       "lon": 119.43,
@@ -214,7 +318,11 @@
       "radiusKm": 65,
       "zones": [
         "malay-world"
-      ]
+      ],
+      "name": {
+        "en": "Makassar",
+        "cs": "Makassar"
+      }
     },
     "arnhem": {
       "lon": 136.76,
@@ -222,7 +330,11 @@
       "radiusKm": 85,
       "zones": [
         "aboriginal-north"
-      ]
+      ],
+      "name": {
+        "en": "Arnhem Land",
+        "cs": "Arnhemská země"
+      }
     },
     "gisborne": {
       "lon": 178.02,
@@ -230,7 +342,11 @@
       "radiusKm": 40,
       "zones": [
         "maori"
-      ]
+      ],
+      "name": {
+        "en": "Tūranganui-a-Kiwa",
+        "cs": "Tūranganui-a-Kiwa"
+      }
     },
     "huahine": {
       "lon": -151.0,
@@ -238,7 +354,11 @@
       "radiusKm": 35,
       "zones": [
         "society-islanders"
-      ]
+      ],
+      "name": {
+        "en": "Huahine",
+        "cs": "Huahine"
+      }
     },
     "london": {
       "lon": -0.12,
@@ -246,7 +366,47 @@
       "radiusKm": 30,
       "areas": [
         "british-isles"
-      ]
+      ],
+      "name": {
+        "en": "London",
+        "cs": "Londýn"
+      }
+    },
+    "istanbul": {
+      "lon": 28.96,
+      "lat": 41.02,
+      "radiusKm": 25,
+      "areas": [
+        "anatolia"
+      ],
+      "name": {
+        "en": "Istanbul",
+        "cs": "Istanbul"
+      }
+    },
+    "lahaina": {
+      "lon": -156.66,
+      "lat": 20.89,
+      "radiusKm": 20,
+      "areas": [
+        "hawaii"
+      ],
+      "name": {
+        "en": "Lahainaluna",
+        "cs": "Lahainaluna"
+      }
+    },
+    "guangzhou": {
+      "lon": 113.25,
+      "lat": 23.12,
+      "radiusKm": 45,
+      "areas": [
+        "south-china"
+      ],
+      "name": {
+        "en": "Guangzhou",
+        "cs": "Kanton"
+      }
     }
   },
   "events": [
@@ -729,15 +889,16 @@
       "id": "tlaxcala-missions",
       "evidenceYear": 1535,
       "refs": [
-        "contact-tlaxcala"
+        "contact-tlaxcala",
+        "contact-tlaxcala-court"
       ],
       "name": {
         "en": "Tlaxcalan delegations to Spain",
         "cs": "Tlaxcalánská poselstva do Španělska"
       },
       "context": {
-        "en": "Delegates returned with royal decrees in 1535. Repeated missions support a local council’s awareness of Spain. These records do not extend to every Nahua community.",
-        "cs": "Vyslanci se v roce 1535 vrátili s královskými výnosy. Opakované cesty podporují předpoklad, že místní rada věděla o Španělsku. Doklady se nevztahují na všechny komunity Nahuů."
+        "en": "Envoys secured royal privileges for Tlaxcala in 1535. Repeated missions support a local council’s awareness of Spain. These records do not extend to every Nahua community.",
+        "cs": "Poselstvo získalo roku 1535 pro Tlaxcalu královská privilegia. Opakované cesty podporují předpoklad, že místní rada věděla o Španělsku. Doklady se nevztahují na všechny komunity Nahuů."
       },
       "directions": [
         {
@@ -1022,6 +1183,101 @@
             "official": "hypothetical",
             "traveller": "hypothetical",
             "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cedid-atlas",
+      "evidenceYear": 1804,
+      "refs": [
+        "contact-cedid",
+        "contact-cedid-map"
+      ],
+      "name": {
+        "en": "A world atlas for the Ottoman reform programme",
+        "cs": "Atlas světa pro osmanské reformy"
+      },
+      "context": {
+        "en": "The engineering school press in Istanbul printed just fifty copies of the Cedid atlas in 1803 or 1804. Only readers and officials near the press are modelled. The selected continents illustrate the reach of a printed world map.",
+        "cs": "Tiskárna technické školy v Istanbulu vydala roku 1803 nebo 1804 jen padesát výtisků atlasu Cedid. Model uvažuje o čtenářích a úřednících v okolí tiskárny. Výběr světadílů ukazuje, co mohla přiblížit tištěná mapa světa."
+      },
+      "directions": [
+        {
+          "origin": "istanbul",
+          "targets": [
+            "horizon-africa",
+            "horizon-north-america",
+            "horizon-south-america"
+          ],
+          "lag": 0,
+          "to": 1840,
+          "roles": {
+            "official": "hypothetical",
+            "scholar": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lahaina-school",
+      "evidenceYear": 1840,
+      "refs": [
+        "contact-lahaina",
+        "contact-lahaina-students",
+        "contact-lahaina-asia"
+      ],
+      "name": {
+        "en": "Hawaiian students engrave the world",
+        "cs": "Havajští studenti ryjí mapy světa"
+      },
+      "context": {
+        "en": "Students at Lahainaluna engraved maps. A schoolbook in Hawaiian from 1840 pairs regional maps with questions. The 1842 Asia plate identifies Kepohoni. The model suggests possible access near the school, without assuming that every reader saw these pages.",
+        "cs": "Studenti v Lahainaluně ryli mapy. Havajská učebnice z roku 1840 spojuje mapy světadílů s otázkami. Na rytině Asie z vydání roku 1842 je podepsán Kepohoni. Model odhaduje dostupnost v okolí školy. Kdo přesně tyto stránky viděl, nevíme."
+      },
+      "directions": [
+        {
+          "origin": "lahaina",
+          "targets": [
+            "horizon-north-america",
+            "horizon-south-america",
+            "horizon-asia",
+            "horizon-europe",
+            "horizon-africa"
+          ],
+          "lag": 0,
+          "to": 1880,
+          "roles": {
+            "scholar": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wei-maps",
+      "evidenceYear": 1844,
+      "refs": [
+        "contact-wei"
+      ],
+      "name": {
+        "en": "European affairs in Wei Yuan’s geography",
+        "cs": "Evropské záležitosti v zeměpisu Wej Jüana"
+      },
+      "context": {
+        "en": "The Haiguo tuzhi of 1844 combined maps with accounts drawing on earlier translations commissioned at Guangzhou. A local readership is a hypothesis based on that connection. The text does not count readers or prove where they lived.",
+        "cs": "Dílo Chaj-kuo tchu-č’ z roku 1844 spojilo mapy s texty čerpajícími ze starších překladů pořízených v Kantonu. Místní čtenářský okruh je odhadem na základě této souvislosti. Pramen neudává počty ani bydliště čtenářů."
+      },
+      "directions": [
+        {
+          "origin": "guangzhou",
+          "targets": [
+            "horizon-europe"
+          ],
+          "lag": 0,
+          "to": 1890,
+          "roles": {
+            "scholar": "hypothetical",
+            "official": "hypothetical"
           }
         }
       ]

@@ -24,7 +24,7 @@ export interface InformationPeriod { from: number; to: number; name: Text; refs:
 export interface Channel extends InformationPeriod {
   /** Optional, site-bound contact. The anchor can be approximate. Only from..to is the model interval. */
   id?: string
-  site?: Pos & { radiusKm: number }
+  site?: Pos & { radiusKm: number; name: Text }
   evidenceYear?: number
   relay?: string
   context?: Text
@@ -94,7 +94,7 @@ export function isLand(land: Land, p: Pos): boolean {
   return false
 }
 
-const kmBetween = (a: Pos, b: Pos) => { const r = Math.PI / 180, dl = (b.lon - a.lon) * r, f1 = a.lat * r, f2 = b.lat * r; return 6371 * Math.acos(Math.min(1, Math.sin(f1) * Math.sin(f2) + Math.cos(f1) * Math.cos(f2) * Math.cos(dl))) }
+const kmBetween = (a: Pos, b: Pos) => { const r = Math.PI / 180, dl = (b.lon - a.lon) * r, f1 = a.lat * r, f2 = b.lat * r; return 6371 * Math.acos(Math.max(-1, Math.min(1, Math.sin(f1) * Math.sin(f2) + Math.cos(f1) * Math.cos(f2) * Math.cos(dl)))) }
 /** The island mask a point falls in, if any (islands the coarse land outline lacks, or with a settlement date of their own). */
 export function isleAt(s: Settlement, p: Pos): Island | undefined {
   for (const i of s.islands ?? []) if (inBox(i.bbox, p.lon, p.lat) && kmBetween(p, i) <= i.radiusKm) return i
@@ -134,11 +134,11 @@ const order = (a: Zone, b: Zone) => b.precedence - a.precedence || CERT[a.certai
 const NEAR_TRANSITION = 30
 
 export function locate(s: Settlement, land: Land, p: Pos, year: number): Located {
-  if (year > s.range.to || year < s.range.from) {
+  if (!Number.isInteger(year) || year === 0 || year > s.range.to || year < s.range.from) {
     return { status: 'out_of_range', reason: { en: `The local-perspective model covers ${Math.abs(s.range.from)} BCE – ${s.range.to} CE; it does not extend to this year.`, cs: `Model místní perspektivy pokrývá období ${Math.abs(s.range.from)} př. n. l. – ${s.range.to} n. l.; na tento rok nesahá.` } }
   }
   const isle = isleAt(s, p)
-  if (!isLand(land, p) && !isle) return { status: 'ocean', reason: { en: 'Open sea: no permanent community lived here.', cs: 'Otevřené moře: nežila zde žádná stálá komunita.' } }
+  if (!isLand(land, p) && !isle) return { status: 'ocean', reason: { en: 'The land mask places this point in water. Its coarse coastline can miss a harbour or a small island.', cs: 'V mapových datech leží bod ve vodě. Hrubý obrys pobřeží může vynechat přístav nebo malý ostrov.' } }
   for (const u of s.uninhabited) if (activeAt(u, year) && inBox(u.bbox, p.lon, p.lat) && inRing(p.lon, p.lat, u.polygon)) return { status: 'uninhabited', reason: u.reason }
   if (isle?.settledFrom != null && year < isle.settledFrom) return { status: 'uninhabited', settledFrom: isle.settledFrom, reason: { en: `Not yet settled: people reached ${isle.name.en} around ${isle.settledFrom < 0 ? `${-isle.settledFrom} BCE` : `${isle.settledFrom} CE`}.`, cs: `Zatím neosídleno: lidé dorazili na ${isle.name.cs} kolem roku ${isle.settledFrom < 0 ? `${-isle.settledFrom} př. n. l.` : `${isle.settledFrom} n. l.`}` } }
   const cands = s.zones.filter((z) => activeAt(z, year) && zoneContains(s, z, p)).sort(order)
@@ -165,19 +165,35 @@ export function locate(s: Settlement, land: Land, p: Pos, year: number): Located
 export function candidatesAt(s: Settlement, p: Pos, year: number): Zone[] { return s.zones.filter((z) => activeAt(z, year) && zoneContains(s, z, p)).sort(order) }
 
 const km = kmBetween
-/** Nearest place on land where the model can give a local perspective in this year (searched on a 1° grid, up to ~2000 km). */
+const wrap = (lon: number) => lon < -180 ? lon + 360 : lon > 180 ? lon - 360 : lon
+/** A nearby modelled point to offer, never an automatic relocation. Coasts
+ * need finer sampling than the one-degree fallback for remote waters. */
 export function nearestHabitable(s: Settlement, land: Land, p: Pos, year: number): (Pos & { km: number }) | null {
   // islands the 1° grid could miss (atolls, small islands) are tried first by centre
   let isleBest: (Pos & { km: number }) | null = null
   for (const i of s.islands ?? []) { const d = km(p, i); if (d <= 2000 && (!isleBest || d < isleBest.km) && locate(s, land, i, year).status === 'ok') isleBest = { lon: i.lon, lat: i.lat, km: Math.round(d) } }
-  for (let r = 1; r <= 18; r++) {
+  // Geodesic rings about the actual click. Always re-check the settlement
+  // date on the far side, including when a ring crosses the antimeridian.
+  const rad = Math.PI / 180, lat = p.lat * rad
+  for (const distance of [1,2,4,8,16,32,64]) {
+    if (isleBest && isleBest.km <= distance) return isleBest
+    const arc = distance / 6371
+    for (let i = 0; i < 24; i++) {
+      const bearing = i * Math.PI / 12
+      const phi = Math.asin(Math.sin(lat)*Math.cos(arc) + Math.cos(lat)*Math.sin(arc)*Math.cos(bearing))
+      const delta = Math.atan2(Math.sin(bearing)*Math.sin(arc)*Math.cos(lat), Math.cos(arc)-Math.sin(lat)*Math.sin(phi))
+      const q = { lon:wrap(p.lon + delta/rad), lat:phi/rad }
+      if (Math.abs(q.lat) <= 85 && locate(s,land,q,year).status === 'ok') return { ...q, km:distance }
+    }
+  }
+  for (let r = 0; r <= 18; r++) {
     let best: (Pos & { km: number }) | null = null
     for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue
-      const q = { lon: Math.round(p.lon) + dx, lat: Math.round(p.lat) + dy }
+      const q = { lon: wrap(Math.round(p.lon) + dx), lat: Math.round(p.lat) + dy }
       if (q.lat > 83 || q.lat < -83 || q.lon > 180 || q.lon < -180) continue
       if (locate(s, land, q, year).status !== 'ok') continue
-      const d = km(p, q); if (!best || d < best.km) best = { ...q, km: Math.round(d) }
+      const d = km(p, q); if (d <= 2000 && (!best || d < best.km)) best = { ...q, km: Math.round(d) }
     }
     if (best) return isleBest && isleBest.km < best.km ? isleBest : best
   }

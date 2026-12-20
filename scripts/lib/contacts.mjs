@@ -14,6 +14,7 @@ const allowedRoles = ['merchant', 'official', 'scholar', 'commoner', 'traveller'
 export function compileContacts({ sites, events }, bibliography) {
   const channels = [], seen = new Set(), used = new Set(), sources = new Set()
   for (const [site, { lon, lat, radiusKm, zones, areas }] of Object.entries(sites)) {
+    if (!bilingual(sites[site].name)) throw Error(`contact site ${site}: missing name`)
     if (!Number.isFinite(lon) || Math.abs(lon) > 180 || !Number.isFinite(lat) || Math.abs(lat) > 90 ||
         !Number.isFinite(radiusKm) || radiusKm <= 0 || radiusKm > 300)
       throw Error(`contact site ${site}: invalid centre or radius`)
@@ -45,7 +46,7 @@ export function compileContacts({ sites, events }, bibliography) {
         throw Error(`contact ${key}: a relay needs an intermediate area, a lag, and hypothetical tiers`)
       channels.push({
         id: key, name, context, evidenceYear, from, to, refs, targets, roles,
-        site: { lon, lat, radiusKm }, ...(zones ? { zones } : { areas }), ...(relay ? { relay } : {}),
+        site: { lon, lat, radiusKm, name:sites[origin].name }, ...(zones ? { zones } : { areas }), ...(relay ? { relay } : {}),
       })
     }
   }
@@ -56,19 +57,5 @@ export function compileContacts({ sites, events }, bibliography) {
 
 export function loadContacts(dir) {
   const read = file => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'))
-  const result = compileContacts(read('contacts.json'), read('contact-sources.json'))
-  const areas = new Map(read('areas.json').map(a => [a.id, a]))
-  const zones = new Map(read('zones.json').map(z => [z.id, z]))
-  for (const c of result.channels) {
-    for (const id of c.zones ?? []) {
-      const z = zones.get(id)
-      if (!z || z.from > c.from || z.to < c.to) throw Error(`contact ${c.id}: inactive zone ${id}`)
-    }
-    for (const id of [...(c.areas ?? []), ...c.targets, ...(c.relay ? [c.relay] : [])]) {
-      const a = areas.get(id)
-      if (!a || !a.phases.some(p => p.from <= c.from && p.to >= c.from))
-        throw Error(`contact ${c.id}: unknown or unsettled area ${id}`)
-    }
-  }
-  return result
+  return compileContacts(read('contacts.json'), read('contact-sources.json'))
 }

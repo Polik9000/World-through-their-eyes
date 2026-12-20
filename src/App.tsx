@@ -1,3 +1,4 @@
+import ContactReader from './components/ContactReader'
 import Coordinates from './components/Coordinates'
 import World, { home, detailCamera, overviewCamera, type WorldCamera } from './components/World'
 import { Folio } from './components/Folio'
@@ -66,7 +67,7 @@ export default function App() {
   const data = useMemo<Loaded | null>(() => dataRaw && lang === 'cs' && csDict ? { ...dataRaw, atlas: translate(dataRaw.atlas, csDict) } : dataRaw, [dataRaw, lang, csDict])
   const [placing, setPlacing] = useState(false)
   const [sheet, setSheet] = useState<'none' | 'persp' | 'info'>(()=>decodeState(location.hash).featureId?'info':'none')
-  const [panel, setPanel] = useState<'persp' | 'discover' | 'layers' | 'settings' | 'time' | 'roles' | 'help' | null>(null)
+  const [panel, setPanel] = useState<'persp' | 'discover' | 'contacts' | 'layers' | 'settings' | 'time' | 'roles' | 'help' | null>(null)
   const [detailHidden, setDetailHidden] = useState(false)
   const [quiet, setQuiet] = useState(false)
   const [cam, setCam] = useState<WorldCamera>(home)
@@ -465,7 +466,7 @@ export default function App() {
   const current = record.res.features.get(s.featureId ?? ''), selected = featureMap.get(s.featureId ?? '')
   const primary = current?.primary.claim
   const showInfo = (s.mode === 'journey' && !detailHidden) || !!txSel || (!detailHidden && (!!selected || sheet === 'info'))
-  const panelTitle = {persp:t('perspectives'),discover:t('p6Discover'),layers:t('p6MapLayers'),settings:t('p6AtlasTools'),time:t('p6TimeEvidence'),roles:t('p6ThroughYourEyes'),help:t('p6ReadingTheAtlas')}
+  const panelTitle = {contacts:t('contactTitle'),persp:t('perspectives'),discover:t('p6Discover'),layers:t('p6MapLayers'),settings:t('p6AtlasTools'),time:t('p6TimeEvidence'),roles:t('p6ThroughYourEyes'),help:t('p6ReadingTheAtlas')}
   const startObserver = () => {
     dismissIntro(); setPanel(null); setSheet('none'); setQuiet(false); setDetailHidden(false)
     setCam(home); setPlaying(false); setProjection('world'); setGlobe(false)
@@ -654,13 +655,19 @@ export default function App() {
           <button onClick={()=>open('persp')}>{t('perspectives')} ↗</button>
           <button data-testid="open-stories" onClick={()=>{setPanel(null);setStoryMenu(true)}}>{t('stButton')} ↗</button>
           <button onClick={()=>goMode('journey')}>{t('modeJourney')} ↗</button>
-          <button data-testid="open-worldview" onClick={()=>goMode('worldview')}>{t('modeWorldview')} ↗</button>
+          <button data-testid="open-contacts" onClick={()=>open('contacts')}>{t('contactTitle')} ↗</button>
+          <button data-testid="open-worldview"  onClick={()=>goMode('worldview')}>{t('modeWorldview')} ↗</button>
           <button data-testid="open-gallery" onClick={()=>{setPanel(null);setGallery(true)}}>{t('gallery')} ↗</button>
           <button data-testid="open-wm" onClick={()=>{setPanel(null);patch({worldMapId:atlas.worldMapIndex?.[0]?.id??null,worldMapAnn:null})}}>{t('wmButton')} ↗</button>
           <button data-testid="open-scenarios" onClick={()=>open('roles')}>{panelTitle.roles} ↗</button>
           <button data-testid="open-chains" onClick={()=>{setPanel(null);patch({chain:atlas.chainIndex?.[0]?.id??'tupaia-to-endeavour',chainStage:0})}}>{t('kcButton')} ↗</button>
           <button onClick={()=>goMode('transmission')}>{t('modeTransmission')} ↗</button>
         </div></>}
+        {panel==='contacts'&&<ContactReader lang={lang} t={t} settlement={data.settlement} visit={(figure,year,role,target)=>{
+          goMode('known'); setProjection('world'); setGlobe(false); setCam(home); setModernScale(false)
+          patch({...DEFAULT_STATE,figure,role,year,yearB:year,featureId:areaFeatureId(target)})
+          setSheet('info'); setSnap('half')
+        }}/>}
         {panel==='roles'&&<><p>{t('p6ChooseARoleToExplore')}</p><div className="contents">{atlas.scenarioIndex?.map(r=><button key={r.id} data-testid={`role-${r.id}`} onClick={()=>{const years:Record<string,number>={'roman-reader-pliny':80,'red-sea-merchant-mariner':80,'florentine-factor-bardi':1340,'song-trade-inspector':1225,'mexica-pochteca':1500};setPanel(null);patch({scenario:'t~'+r.id+'~'+(years[r.id]??Math.round((r.validFrom+r.validTo)/2))+'~'+(r.id==='roman-reader-pliny'?'literate':'unspecified')+'~*~',scenarioB:null})}}>{r.title}<small>{displayYear(r.validFrom)} – {displayYear(r.validTo)}</small></button>)}
           <button data-testid="open-persona" onClick={()=>{setPanel(null);patch({persona:'medieval-peasants,1250,0,'})}}>{t('p6EarlierPersonalEvidenceIndex')}</button></div></>}
         {panel==='settings'&&<div className="contents">{!worldview && <SearchBox t={t} atlas={atlas} perspectiveId={s.perspectiveId} onPick={onSelect}/>}

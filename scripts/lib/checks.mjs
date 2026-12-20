@@ -6,6 +6,7 @@ import crypto from 'node:crypto'
 import Ajv from 'ajv'
 import { ROOT } from './data.mjs'
 
+const continents = new Set(JSON.parse(fs.readFileSync(path.join(ROOT,'data/settlement/modern-horizons.json'),'utf8')).map(h=>h.id))
 const schemaDir = path.join(ROOT, 'schema')
 const schemas = Object.fromEntries(
   fs.readdirSync(schemaDir).filter((f) => f.endsWith('.schema.json')).map((f) => [f.replace('.schema.json', ''), JSON.parse(fs.readFileSync(path.join(schemaDir, f), 'utf8'))]),
@@ -514,13 +515,27 @@ export function validateSettlement(S, data) {
     const origins = [c.zones?.length, c.areas?.length, c.international === true].filter(Boolean)
     if (!c.targets?.length || origins.length !== 1 || !c.roles || (!c.international && !Object.keys(c.roles).length))
       err('incomplete information channel')
+    if (c.site) {
+      // Validate against normalised phases, including post-1800 regional models.
+      for (const id of [...(c.areas??[]),...(c.targets??[]).filter(t=>!continents.has(t)),...(c.relay?[c.relay]:[])]) {
+        const a = S.areas.find(area=>area.id===id)
+        for(const y of [c.from,c.to]) if (!a?.phases.some(p=>p.from<=y && p.to>=y))
+          err('contact ' + c.id + ' has an inactive area ' + id + ' in ' + y)
+      }
+    }
     if (c.international && Object.values(c.roles ?? {}).some(t => t !== 'hypothetical'))
       err('international media can only support hypotheses')
     for (const id of c.zones ?? []) {
       const z = S.zones.find(q => q.id === id)
-      if (!z || z.from > c.to || z.to < c.from) err('inactive origin ' + id)
+      if (!z || z.from > c.to || z.to < c.from || (c.site && (z.from > c.from || z.to < c.to))) err('inactive origin ' + id)
     }
-    for (const id of [...(c.areas ?? []),...(c.targets ?? [])]) if (!A.has(id)) err('unknown information area ' + id)
+    for (const id of c.areas ?? []) if (!A.has(id)) err('unknown information area ' + id)
+    for (const id of c.targets ?? []) {
+      if (continents.has(id)) {
+        if (c.from <= 1800 || !c.site || c.relay || Object.values(c.roles ?? {}).some(t=>t!=='hypothetical'))
+          err('a continental print example needs a modern site and hypothetical roles')
+      } else if (!A.has(id)) err('unknown information area ' + id)
+    }
     for (const [role,tier] of Object.entries(c.roles ?? {}))
       if (!['commoner','merchant','traveller','official','scholar'].includes(role) || !['probable','hypothetical'].includes(tier)) err('invalid information role or tier')
   }

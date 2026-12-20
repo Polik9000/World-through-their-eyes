@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Atlas } from '../lib/types'
 import type { FigurePos, FigureResult, RoleId } from '../lib/figure'
+import { horizons } from '../lib/modern'
 import { formatPos } from '../lib/figure'
 import type { Key, T } from '../i18n'
 import { baseIdOf } from '../lib/coverage'
@@ -27,7 +28,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
   const observerView = mode === 'known' || mode === 'recon' || mode === 'transmission' || mode === 'compare'
   const manualDoc = manual && !isLocalId(manual) ? manual : null
   const pname = (id: string) => atlas.perspectives.find((p) => p.id === id)?.shortName ?? id
-  const aname = (id: string) => { const a = areaOf(settlement, id); return a ? txt(a.name, lang) : id }
+  const aname = (id: string) => { const a = areaOf(settlement, id) ?? horizons.find(h=>h.id===id); return a ? txt(a.name, lang) : id }
   const list = (ids: string[], max = 6) => ids.slice(0, max).map(aname).join(', ') + (ids.length > max ? ` +${ids.length - max}` : '')
   const reports = result.reports.slice(0, 5)
   const others = result.candidates.filter((z) => z.id !== result.zone?.id)

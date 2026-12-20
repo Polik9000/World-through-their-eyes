@@ -22,6 +22,8 @@ interface Props {
   selectedId: string | null; onSelect: (id: string | null) => void
   hist: EarthHistoricalGeometry[]; tx: TxView[]; onSelectTx: (id: string) => void
   view?: MapViewState; onView?: (v: MapViewState) => void
+  /** When comparing, one camera fits the union. The other pane follows through view. */
+  fitIds?: string[]
   fitToken: number; ariaLabel: string; testId?: string
   figure?: { lon: number; lat: number } | null; placing?: boolean; onFigure?: (p: { lon: number; lat: number }) => void; figureLabel?: string
   /** Reach circle around the figure (km): the immediate surroundings of a reconstructed person. A scale, not a border. */
@@ -99,7 +101,7 @@ export default function MapView(p: Props) {
     let map: maplibregl.Map
     try {
       map = new maplibregl.Map({
-        container: box.current!, center: p.view?.center ?? [25, 28], zoom: p.view?.zoom ?? 1.5, minZoom: 0.6, maxZoom: 8, renderWorldCopies: false,
+        container: box.current!, center: p.view?.center ?? [25, 28], zoom: p.view?.zoom ?? 1.5, minZoom: p.fitIds || p.testId === 'map-b' ? -1.6 : 0.6, maxZoom: 8, renderWorldCopies: false,
         attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
         style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': pal.ocean } }] },
       })
@@ -179,10 +181,21 @@ export default function MapView(p: Props) {
       const c = map.getCenter(); live.current.onView?.({ center: [c.lng, c.lat], zoom: map.getZoom() })
     })
     mapRef.current = map
-    ;(window as unknown as { __maps?: maplibregl.Map[] }).__maps = [...((window as unknown as { __maps?: maplibregl.Map[] }).__maps ?? []), map]
-    return () => { map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarker.current = null; applied.current.clear() }
+    // Keep only live renderers. Repeatedly switching layouts must not retain removed WebGL contexts.
+    const host = window as unknown as { __maps?: maplibregl.Map[] }
+    host.__maps = [...(host.__maps ?? []), map]
+    return () => {
+      host.__maps = host.__maps?.filter(active => active !== map)
+      map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarker.current = null; applied.current.clear() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // A mounted primary map can enter comparison without a remount.
+  const paired = !!p.fitIds || p.testId === 'map-b'
+  useEffect(() => {
+    const map = mapRef.current
+    if (map) map.setMinZoom(paired ? -1.6 : 0.6)
+  }, [paired])
 
   // ---- external camera sync ----
   useEffect(() => {
@@ -370,9 +383,10 @@ export default function MapView(p: Props) {
     if (!map || !ready || p.fitToken === 0 || live.current.journey || fitted.current === p.fitToken) return
     fitted.current = p.fitToken
     const bb: [number, number, number, number] = [180, 90, -180, -90]
-    for (const id of live.current.styles.keys()) { const m = meta.get(id); if (m) { bb[0] = Math.min(bb[0], m.bbox[0]); bb[1] = Math.min(bb[1], m.bbox[1]); bb[2] = Math.max(bb[2], m.bbox[2]); bb[3] = Math.max(bb[3], m.bbox[3]) } }
+    for (const id of live.current.fitIds ?? live.current.styles.keys()) { const m = meta.get(id); if (m) { bb[0] = Math.min(bb[0], m.bbox[0]); bb[1] = Math.min(bb[1], m.bbox[1]); bb[2] = Math.max(bb[2], m.bbox[2]); bb[3] = Math.max(bb[3], m.bbox[3]) } }
     if (bb[0] > bb[2]) return
-    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 48, maxZoom: 4.5, duration: reduced() ? 0 : 700 })
+    const padding = Math.min(48, Math.floor(Math.min(map.getContainer().clientHeight, map.getContainer().clientWidth) / 7))
+    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding, maxZoom: 4.5, duration: reduced() || live.current.fitIds ? 0 : 700 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.fitToken, ready])
 

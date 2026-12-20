@@ -2,6 +2,7 @@ import type { Resolution, CompareEntry, ResolvedFeature } from './resolve'
 import { compareResolutions } from './resolve'
 import { fillOpacity, PALETTE, type FeatureStyle, type Theme } from './palette'
 import { drawTarget, type GeoCatalog } from './coverage'
+import { isHorizon } from './modern'
 import type { Coverage, Feature } from './types'
 
 /** Partial coverage is drawn lighter AND with a dashed outline, so it never reads as a solid region of full knowledge. */
@@ -23,6 +24,12 @@ export function styleResolution(res: Resolution, theme: Theme, features: Map<str
     if (f.status === 'reconstructed') {
       // A modelled estimate, never a record: its own colour, dashed outline, lighter fill; the weaker the estimate, the lighter and the more patterned.
       const probable = f.tier === 'probable'
+      if (isHorizon(id)) {
+        // A quiet base wash, below any more specific local evidence.
+        out.set(t.id, { base: id, coverage: cov, color: pal.horizon, line: 'transparent',
+          opacity: probable ? 0.6 : 0.36, pattern: '', dashed: false })
+        continue
+      }
       out.set(t.id, { base: id, coverage: cov, unresolved: false, color: pal.recon, line: pal.recon, opacity: probable ? 0.34 : 0.2, pattern: probable ? '' : 'recon', dashed: true })
       continue
     }

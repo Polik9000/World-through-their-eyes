@@ -270,3 +270,29 @@
 .phase6 .folio .modes button:hover:not([aria-pressed=true]) { background:var(--panel2); }
 .phase6 .folio .modes button:focus-visible { outline-offset: -3px; }
 .phase6 .folio .modes button[aria-pressed=true]:focus-visible { outline-color: currentColor; }
+
+/* Keep the reading and the reference geography separate. */
+.worldview-stage, .worldview-body { display:flex; flex:1; min-width:0; min-height:0 }
+.worldview-stage { flex-direction:column; position:relative }
+.worldview-tools { display:flex; align-items:center; gap:8px; padding:6px clamp(10px,3vw,42px) }
+.worldview-tools button { border:none; font-size:14px; padding:5px 8px; min-height:36px }
+.worldview-tools button:last-child { margin-left:auto }
+.knowledge-profile { margin:1em 0; display:grid; gap:.7em; line-height:1.35 }
+.knowledge-profile div, .contact-source, .horizon-summary { padding-inline-start:12px; border-inline-start:2px solid var(--copper) }
+.knowledge-profile dt { color:var(--muted); font-size:.86em }
+.knowledge-profile dd { margin:0; font:normal 18px/1.3 var(--serif) }
+.contact-source, .horizon-summary { margin:1em 0; border-color:var(--ok) }
+.contact-source p { margin:.3em 0 }
+.coordinates, .time-range { border-top:1px solid var(--line); padding-block:12px }
+.coordinates summary { cursor:pointer; padding-block:6px }
+.coordinates form { display:flex; flex-wrap:wrap; gap:12px; align-items:end }
+.coordinates label { flex:1 1 9em }
+.coordinates input { display:block; min-height:42px; width:100%; margin-top:4px; font-size:16px }
+.coordinates [role=alert] { color:var(--warn) }
+.time-range { margin-top:15px }
+.time-range .dates { margin-top:10px }
+.phase6 .clock .tl-seg { min-width:0; min-height:0 }
+@media(max-width:600px){
+  .worldview-tools { padding:2px 6px; gap:2px }
+  .worldview-tools button { font-size:13px; padding:2px 5px; min-height:42px }
+}

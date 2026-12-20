@@ -1,0 +1,190 @@
+/* Each witness has its own bounds. The pin layer and the SVG share the same
+   aspect ratio, including when a short landscape viewport limits height. */
+.wv {
+  --wv-ink: #594228;
+  --wv-paper: #ecd8ab;
+  --wv-sea: #28616c;
+  --wv-pin: #972e19;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template: "tools tools" auto "plate notes" minmax(0, 1fr) / minmax(0, 1fr) clamp(315px, 30vw, 410px);
+  overflow: auto;
+  background: var(--bg);
+}
+.wv-header {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 10px clamp(12px, 3vw, 42px);
+  border-block: 1px solid var(--line);
+  background: var(--panel);
+}
+.wv-kicker, .wv-reading strong {
+  color: var(--copper);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font: 650 12px/1.4 var(--sans);
+}
+.wv-picker, .wv-layers, .wv-choices button, .wv-caption { display: flex; align-items: center; }
+.wv-picker, .wv-layers { min-width: 0; gap: 3px; }
+.wv-picker select { min-width: 0; background: var(--panel2); color: var(--text); font-weight: 600; }
+.wv-picker button { min-width: 42px; font: 24px/1 var(--serif); }
+.wv-picker button:disabled { opacity: .4; cursor: default; }
+.wv-header select, .wv-header button, .wv-choices button { min-height: 42px; }
+.wv-layers button { font-size: 14px; }
+.phase6 .wv-layers button[aria-pressed=true] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.wv-figure {
+  grid-area: plate;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.wv-frame {
+  position: relative;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  flex: 1;
+  margin: clamp(6px, 1.5vw, 22px);
+}
+.wv-sheet {
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--ratio)));
+  aspect-ratio: var(--ratio);
+}
+.wv-plate { display: block; width: 100%; height: 100%; overflow: visible; }
+.wv-plate text:not(.wv-reference-label) {
+  font: 24px var(--serif);
+  fill: #432d1b;
+  stroke: var(--wv-paper);
+  stroke-width: 5px;
+  paint-order: stroke;
+  text-anchor: middle;
+}
+.wv-plate .wv-reference-label {
+  font: 600 26px var(--serif);
+  fill: var(--text);
+  stroke: var(--bg);
+  stroke-width: 6px;
+  paint-order: stroke;
+}
+.wv-plate .wv-small:not(.wv-reference-label) { font-size: 19px; font-style: italic; }
+.wv-plate .wv-water-label:not(.wv-reference-label) { stroke: var(--wv-sea); fill: #fffae6; }
+.wv-sea { fill: var(--wv-sea); stroke: var(--wv-paper); stroke-width: 2; }
+.wv-land { fill: var(--wv-paper); stroke: var(--wv-ink); stroke-width: 2; stroke-linejoin: round; }
+.wv-river { fill: none; stroke: var(--wv-sea); stroke-width: 3; }
+.wv-river ellipse { fill: var(--wv-sea); }
+.wv-conjecture, .wv-ray { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 9 6; }
+.wv-ray { stroke: #ffedc5; }
+.wv-grid { fill: none; stroke: #452808; stroke-width: 1.35; opacity: .38; }
+.wv[data-witness=tupaia] .wv-grid { stroke: #fff2d6; opacity: .85; stroke-width: 2; }
+.phase6 .wv button.wv-pin {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #172e3b;
+  border-radius: 50%;
+}
+.wv-pin span, .wv-choices span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font: 650 15px var(--sans);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.wv-pin span {
+  background: #fff9eb;
+  border: 2px solid #172e3b;
+  box-shadow: 0 0 0 1px #fff9eb;
+}
+.wv-pin:hover span, .wv-pin[aria-pressed=true] span, .wv-choices [aria-pressed=true] span {
+  border-color: #fff9eb;
+  color: white;
+  background: var(--wv-pin);
+}
+.wv-pin[aria-pressed=true] span { box-shadow: 0 0 0 2px #772011; }
+.wv-pin:focus-visible { outline: 3px solid #132a33; box-shadow: 0 0 0 6px #fff9eb; }
+.wv-caption {
+  gap: 4px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  padding: 10px clamp(12px, 2vw, 28px);
+  color: var(--muted);
+}
+.wv-notes {
+  grid-area: notes;
+  border-left: 1px solid var(--line);
+  min-height: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  padding: clamp(15px, 2vw, 30px);
+}
+.wv .wv-notes p { margin: 7px 0 14px; }
+.wv-heading h2 { font: 400 clamp(24px, 2.3vw, 34px)/1.1 var(--serif); }
+.wv-heading p { color: var(--muted); font-size: 14px; }
+.wv-choices { display: grid; gap: 3px; margin-block: 16px; }
+.wv-choices button { text-align: left; gap: 10px; padding: 6px 9px; font-size: 14px; }
+.wv-choices button[aria-pressed=true] { background: var(--panel2); }
+.wv-reading { margin-top: 10px; }
+.wv-reading p { font: 18px/1.45 var(--serif); }
+.wv-reading sup { color: var(--muted); font: 12px var(--sans); }
+.wv-sources { border-block: 1px solid var(--line); font-size: 14px; }
+.wv-sources summary { cursor: pointer; color: var(--accent); padding-block: 12px; }
+.wv-sources ol { margin: 0; padding-left: 22px; }
+.wv-sources li { margin-bottom: 14px; }
+.wv-sources small { font-size: 13px; }
+.wv .wv-notes .wv-limit { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+@media (max-width: 1060px) {
+  .wv-kicker { display: none; }
+}
+@media (max-width: 820px), (max-height: 510px) {
+  .wv {
+    grid-template: "tools" auto "plate" auto "notes" auto / minmax(0, 1fr);
+    align-content: start;
+  }
+  .wv-header { justify-content: center; padding: 7px 10px; }
+  .wv-picker select { flex: 1; font-size: 14px; }
+  .wv-layers button { flex: 1; font-size: 13px; white-space: nowrap; padding-inline: 5px; }
+  .wv-figure { min-height: clamp(245px, 38dvh, 515px); }
+  .wv-frame { margin: 6px; }
+  .wv-caption { padding: 6px 12px; justify-content: center; font-size: 12px; }
+  .wv-notes { border: 0; overflow: visible; display: flex; flex-direction: column; padding: 12px 14px 24px; }
+  .wv-choices { order: -2; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; gap: 5px; }
+  .wv-choices button { font-size: 13px; gap: 4px; padding: 5px; line-height: 1.25; justify-content: center; }
+  .wv-choices span { width: 22px; height: 22px; font-size: 12px; }
+  .wv-reading { order: -1; }
+  .wv-heading h2 { font-size: 23px; }
+  .wv-reading p { font-size: 17px; }
+  .wv-pin span { width: 25px; height: 25px; font-size: 13px; }
+}
+@media (max-width: 695px) {
+  .wv-picker, .wv-layers { width: 100%; }
+}
+@media (max-width: 415px) {
+  .wv-choices button { flex-direction: column; text-align: center; }
+}

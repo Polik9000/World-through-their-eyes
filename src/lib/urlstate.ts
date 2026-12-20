@@ -3,12 +3,14 @@ import { encodePos, parsePos, type FigurePos } from './figure'
 import { DEFAULT_ROLE, isRole, type RoleId } from './roles'
 import { DEFAULT_EVIDENCE, isEvidence, type Evidence } from './local'
 
-export type Mode = 'known' | 'recon' | 'actual' | 'transmission' | 'compare' | 'journey'
+export type Mode = 'known' | 'recon' | 'actual' | 'transmission' | 'compare' | 'journey' | 'worldview'
 export type JourneyView = 'both' | 'location' | 'knowledge'
 export interface AppState {
   perspectiveId: string; year: number; mode: Mode; featureId: string | null; includeCommunity: boolean; includePossible: boolean
+  comparisonSide: 'A' | 'B'
   compareB: string; yearB: number; linkDates: boolean; layout: 'side' | 'overlay'
   journeyId: string | null; journeyT: number | null; journeyView: JourneyView; journeySeg: string | null
+  witness: string | null; modernView: boolean
   worldMapId: string | null; worldMapAnn: string | null
   persona: string | null; personaB: string | null
   scenario: string | null; scenarioB: string | null
@@ -22,9 +24,9 @@ export interface AppState {
   evidence: Evidence
   access: import('./local').AccessScenario
 }
-export const DEFAULT_STATE: AppState = { perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null, worldMapId: null, worldMapAnn: null, persona: null, personaB: null, scenario: null, scenarioB: null, chain: null, chainStage: 0, story: null, storyStep: 0, figure: null, figureLock: null, role: DEFAULT_ROLE, access: 'baseline', evidence: DEFAULT_EVIDENCE }
+export const DEFAULT_STATE: AppState = { perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, comparisonSide: 'A', compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null, witness: null, modernView: false, worldMapId: null, worldMapAnn: null, persona: null, personaB: null, scenario: null, scenarioB: null, chain: null, chainStage: 0, story: null, storyStep: 0, figure: null, figureLock: null, role: DEFAULT_ROLE, access: 'baseline', evidence: DEFAULT_EVIDENCE }
 
-const MODES: Mode[] = ['known', 'recon', 'actual', 'transmission', 'compare', 'journey']
+const MODES: Mode[] = ['known', 'recon', 'actual', 'transmission', 'compare', 'journey', 'worldview']
 const JVIEWS: JourneyView[] = ['both', 'location', 'knowledge']
 export function encodeState(s: AppState): string {
   const p = new URLSearchParams()
@@ -32,12 +34,17 @@ export function encodeState(s: AppState): string {
   if (s.featureId) p.set('f', s.featureId)
   if (s.includeCommunity) p.set('c', '1')
   if (s.includePossible) p.set('pos', '1')
+  if (s.mode === 'compare' && s.featureId && s.comparisonSide === 'B') p.set('bf', '1')
   if (s.mode === 'compare') { p.set('b', s.compareB); p.set('yb', String(s.yearB)); p.set('lk', s.linkDates ? '1' : '0'); p.set('lay', s.layout) }
   if (s.mode === 'journey' && s.journeyId) {
     p.set('j', s.journeyId)
     if (s.journeyT != null) p.set('jt', String(Math.round(s.journeyT * 100) / 100))
     if (s.journeyView !== 'both') p.set('jv', s.journeyView)
     if (s.journeySeg) p.set('js', s.journeySeg)
+  }
+  if (s.mode === 'worldview') {
+    if (s.witness) p.set('wv', s.witness)
+    if (s.modernView) p.set('wvm', '1')
   }
   if (s.worldMapId) { p.set('wm', s.worldMapId); if (s.worldMapAnn) p.set('wa', s.worldMapAnn) }
   if (s.persona) { p.set('pe', s.persona); if (s.personaB) p.set('peb', s.personaB) }
@@ -47,6 +54,7 @@ export function encodeState(s: AppState): string {
   if (s.access && s.access !== 'baseline') p.set('access',s.access)
   if (s.evidence !== DEFAULT_EVIDENCE) p.set('ev', s.evidence)
   if (s.figure) { p.set('fg', encodePos(s.figure)); if (s.role !== DEFAULT_ROLE) p.set('rl', s.role); if (s.figureLock) p.set('fgp', s.figureLock) }
+  else if (s.mode === 'compare' && s.compareB.startsWith('local:') && s.role !== DEFAULT_ROLE) p.set('rl', s.role)
   return p.toString()
 }
 export function decodeState(hash: string): Partial<AppState> {
@@ -60,6 +68,7 @@ export function decodeState(hash: string): Partial<AppState> {
   if (p.get('f')) out.featureId = p.get('f')
   if (p.get('c') === '1') out.includeCommunity = true
   if (p.get('pos') === '1') out.includePossible = true
+  if (out.mode === 'compare' && out.featureId && p.get('bf') === '1') out.comparisonSide = 'B'
   if (p.get('b')) out.compareB = p.get('b')!
   if (isValidYear(yb)) out.yearB = yb
   if (p.get('lk')) out.linkDates = p.get('lk') === '1'
@@ -68,12 +77,21 @@ export function decodeState(hash: string): Partial<AppState> {
   const jt = parseFloat(p.get('jt') ?? ''); if (Number.isFinite(jt) && jt >= MIN_YEAR && jt <= MAX_YEAR) out.journeyT = jt
   const jv = p.get('jv') as JourneyView; if (JVIEWS.includes(jv)) out.journeyView = jv
   if (p.get('js')) out.journeySeg = p.get('js')
+  if (out.mode === 'worldview') {
+    const witness = p.get('wv')
+    if (witness && /^[a-z0-9-]{1,60}$/.test(witness)) out.witness = witness
+    out.modernView = p.get('wvm') === '1'
+  }
   if (p.get('wm')) out.worldMapId = p.get('wm'); if (p.get('wa')) out.worldMapAnn = p.get('wa')
   if (p.get('pe')) out.persona = p.get('pe'); if (p.get('peb')) out.personaB = p.get('peb')
   if (p.get('ch') && /^[a-z0-9-]+$/.test(p.get('ch')!)) { out.chain = p.get('ch'); const n = parseInt(p.get('chs') ?? '0', 10); out.chainStage = Number.isInteger(n) && n >= 0 && n < 50 ? n : 0 }
   if (p.get('sc')) out.scenario = p.get('sc'); if (p.get('scb')) out.scenarioB = p.get('scb')
   if (p.get('st')) { out.story = p.get('st'); const n = parseInt(p.get('ss') ?? '0', 10); out.storyStep = Number.isInteger(n) && n >= 0 ? n : 0 }
   const fg = parsePos(p.get('fg')); if (fg) { out.figure = fg; const rl = p.get('rl'); if (isRole(rl)) out.role = rl; const lk = p.get('fgp'); if (lk && /^[a-z0-9:_-]{1,90}$/i.test(lk)) out.figureLock = lk }
+  else if (out.mode === 'compare' && out.compareB?.startsWith('local:')) {
+    const role = p.get('rl')
+    if (isRole(role)) out.role = role
+  }
   const access = p.get('access')
   if (access === 'connected' || access === 'restricted') out.access = access
   const ev = p.get('ev'); if (isEvidence(ev)) out.evidence = ev

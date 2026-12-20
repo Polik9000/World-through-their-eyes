@@ -36,7 +36,7 @@ function loadWorldMapsRaw(): Promise<WorldMap[]> {
 /** Journeys are loaded only when the Journey mode is first opened (they are not part of atlas.json). */
 let journeysPromise: Promise<Journey[]> | null = null
 export const loadJourneys = localized(loadJourneysRaw)
-function loadJourneysRaw(): Promise<Journey[]> {
+export function loadJourneysRaw(): Promise<Journey[]> {
   journeysPromise ??= fetch(dataUrl('journeys.json')).then((r) => { if (!r.ok) throw new Error(`journeys.json: ${r.status}`); return r.json() })
   return journeysPromise
 }

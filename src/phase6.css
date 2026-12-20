@@ -296,3 +296,37 @@
   .worldview-tools { padding:2px 6px; gap:2px }
   .worldview-tools button { font-size:13px; padding:2px 5px; min-height:42px }
 }
+
+.phase6 .fig-move, .phase6 .fig-evidence button[aria-pressed=true] {
+  background:var(--accent); color:var(--accent-ink);
+}
+.phase6 .clock .tl-ticks span { white-space:nowrap }
+@media(max-width:600px){
+  /* The same time dialog is available from the year. Keep transport and
+     direct date entry together and reserve one row for the full-width scale. */
+  .phase6:not(.is-compare) .clock-label, .phase6 .perspective-title small { display:none }
+  .phase6:not(.is-compare) .clock { padding:3px 6px }
+  .phase6:not(.is-compare) .clock .tl-row { margin:0; justify-content:center; gap:3px }
+  .phase6 .clock .year-input { width:4em; padding-inline:4px }
+  .phase6 .clock .era-btn { padding-inline:4px; font-size:12px }
+  .phase6 .clock .yearfield, .phase6 .clock .era-toggle { margin-left:0; gap:0 }
+  .phase6 .clock .tl-seg { font-size:0 }
+  .phase6 .chart-head { padding:4px 8px; gap:3px 6px }
+  .phase6 .figure-bar small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .phase6 .figure-bar select, .phase6 .figure-bar button { padding-inline:6px; font-size:13px }
+  .phase6 .perspective-title button { font-size:19px; min-height:36px }
+  .phase6 .chart-head .yearlink { min-height:36px }
+  .phase6 .banner { padding-block:0; font-size:11px }
+  .phase6 .figure-panel.collapsed { padding-block:0 }
+  .phase6 .figure-panel.collapsed header { height:auto; min-height:44px }
+  .phase6 .stage:has(.world) .world>small { bottom:4px }
+  .phase6 .clock .tl-track { margin-inline:6px }
+  .phase6 .world:has([data-geo*="area-horizon"])::after {
+    content:attr(data-awareness); position:absolute; top:7px; right:6px;
+    max-width:32%; text-align:right; font-size:11px; color:var(--ok); pointer-events:none;
+  }
+}
+@media(max-width:350px){
+  .phase6 .world:has([data-geo*="area-horizon"])::after { display:none }
+  .phase6 .figure-bar select, .phase6 .figure-bar button { font-size:12px }
+}

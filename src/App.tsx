@@ -51,6 +51,7 @@ const MODES: { id: Mode; key: 'modeKnown' | 'modeReconstruction' | 'modeActual' 
   { id: 'worldview', key: 'modeWorldview', hint: 'modeWorldviewHint' },
 ]
 const EMPTY = new Map<string, FeatureStyle>()
+const NO_LAYERS: never[] = []
 const fade = (m: Map<string, FeatureStyle>, k: number) => new Map([...m].map(([id, s]) => [id, { ...s, opacity: s.opacity * k }]))
 
 export default function App() {
@@ -436,7 +437,7 @@ export default function App() {
   const onJourneyStop = (id: string) => { const st = journey?.stops.find((x) => x.id === id); if (st) { setDetailHidden(false); setTxSel(null); patch({ featureId: st.featureId, journeySeg: null }); setSheet('info') } }
   const reach = figureDrives && sideA.obs?.positionBased && s.evidence === 'reconstruction' && s.figure && observerView ? { lon: s.figure.lon, lat: s.figure.lat, km: sideA.obs.reachKm } : null
   const onWebGLUnavailable = () => { setNoWebGL(true); setToast(t('webglFallback')) }
-  const mapProps = { onWebGLUnavailable, reach, figure: s.figure, placing, onFigure: placeFigure, figureLabel: t('fgFigure'), fog, globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.filter(isEarthReferenced), tx, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
+  const mapProps = { onWebGLUnavailable, reach, figure: s.figure, placing, onFigure: placeFigure, figureLabel: t('fgFigure'), fog, globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.length ? hist.filter(isEarthReferenced) : NO_LAYERS, tx: tx.length ? tx : NO_LAYERS, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
   const modeHint = t(MODES.find((m) => m.id === s.mode)!.hint)
   const jumpYear = (() => { const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return s.year < perspective.existsFrom ? cy[0] ?? perspective.existsFrom : cy[cy.length - 1] ?? perspective.existsTo })()
   const share = async () => { try { await navigator.clipboard.writeText(location.href); setToast(t('copied')) } catch { setToast(location.href) } }
@@ -524,7 +525,7 @@ export default function App() {
           : <div className="chart-head">
             <div className="figure-bar" data-has={!!s.figure} role="group" aria-label={t('fgFigure')}>
               <label><small>{t('fgRole')}</small><select data-testid="role-select" value={s.role} title={t('fgRoleHint')} onChange={(e) => patch({ role: e.target.value as RoleId })}>{ROLES.map((r) => <option key={r} value={r}>{t(`fgRole_${r}` as Key)}</option>)}</select></label>
-              <button data-testid="figure-place" aria-pressed={placing} onClick={() => { dismissIntro(); setPlaying(false); if (s.mode === 'actual' || s.mode === 'journey') changeMode('known'); setPlacing(!placing) }}>{placing ? '✕' : '☺'} {s.figure ? t('fgMove') : t('fgPlace')}</button>
+              <button data-testid="figure-place" aria-pressed={placing} onClick={() => { dismissIntro(); setPlaying(false); if (s.mode === 'actual' || s.mode === 'journey') changeMode('known'); setPlacing(!placing) }}>{placing ? '✕' : <svg width="16" height="19" viewBox="0 0 16 19" aria-hidden="true" style={{verticalAlign:'middle'}} fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8" cy="4.3" r="3.1"/><path d="M2 17v-2a6 6 0 0 1 12 0v2Z"/></svg>} {s.figure ? t('fgMove') : t('fgPlace')}</button>
             </div>
             <div className="perspective-title"><small>{t('p6HistoricalPerspective')}</small><button data-testid="choose-perspective" onClick={()=>open('persp')}>{perspective.shortName} <span>⌄</span></button></div>
             <button className="yearlink" data-testid="expand-time" onClick={()=>s.mode==='journey'?info():open('time')}>{displayYear(s.year)}</button>
@@ -563,7 +564,7 @@ export default function App() {
                 {world ? <World data={data} styles={stylesB} labels={labelsB} selected={s.featureId} onSelect={id => onSelect(id, 'B')}
                   cam={cam} onCam={setCam} lang={lang} title={perspB.name} frameKey="compare" />
                 : <MapView {...mapProps} reach={null} figure={null} placing={false} onFigure={undefined} fitToken={0}
-                  onSelect={id => onSelect(id, 'B')} actual={false} styles={stylesB} labels={labelsB} hist={[]} tx={[]}
+                  onSelect={id => onSelect(id, 'B')} actual={false} styles={stylesB} labels={labelsB} hist={NO_LAYERS} tx={NO_LAYERS}
                   ariaLabel={t('p6MapAria').replace('{name}', perspB.name).replace('{year}', formatYear(yearB))} testId="map-b" />}
                 <CompareGap t={t} side="B" res={resB} perspective={perspB} onYear={setBYear} />
               </div>

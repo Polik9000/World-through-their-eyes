@@ -2,7 +2,7 @@
 // Pure and deterministic. Who the person is comes from the settlement layer (src/lib/settlement.ts), never from who merely wrote about the place,
 // and what they probably knew from src/lib/local.ts. Where nobody lived (open sea, ice, not yet settled, beyond the model's range) the result says so:
 // no unrelated perspective is ever substituted.
-import { geoContains, geoDistance } from 'd3-geo'
+import { geoContains, geoDistance, geoBounds } from 'd3-geo'
 import { forProjection } from '../components/World'
 import { CLASS_ORDER, perspectiveExistsAt, resolveKnowledge, type Index } from './resolve'
 import type { KnowledgeClass, ScenarioIndexEntry } from './types'
@@ -37,7 +37,7 @@ export interface FigureResult {
   /** The nearest place with a local perspective, offered when this one has none. */
   nearest?: (Pos & { km: number }) | null
 }
-type Shape = { id: string; g: GeoJSON.Geometry; point: boolean }
+type Shape = { id: string; g: GeoJSON.Geometry; point: boolean; bounds: ReturnType<typeof geoBounds> | null }
 const shapeCache = new WeakMap<object, Shape[]>()
 function shapesOf(fc: GeoJSON.FeatureCollection): Shape[] {
   let s = shapeCache.get(fc)
@@ -45,7 +45,10 @@ function shapesOf(fc: GeoJSON.FeatureCollection): Shape[] {
     s = []
     for (const f of fc.features) {
       const id = String(f.id ?? f.properties?.id ?? ''); if (!id || !f.geometry || id.startsWith('area-')) continue
-      s.push({ id, g: f.geometry.type === 'Point' ? f.geometry : forProjection(f.geometry), point: f.geometry.type === 'Point' })
+      const point = f.geometry.type === 'Point'
+      const g = point ? f.geometry : forProjection(f.geometry)
+      // Spherical bounds include great-circle extrema and antimeridian crossings.
+      s.push({ id, g, point, bounds: point ? null : geoBounds(g as never) })
     }
     shapeCache.set(fc, s)
   }
@@ -56,7 +59,12 @@ export function featuresAt(fc: GeoJSON.FeatureCollection, pos: FigurePos): strin
   const out: string[] = []
   for (const s of shapesOf(fc)) {
     if (s.point) { const c = (s.g as GeoJSON.Point).coordinates; if (geoDistance([c[0], c[1]], [pos.lon, pos.lat]) * 6371 <= NEAR_KM) out.push(s.id) }
-    else if (geoContains(s.g as never, [pos.lon, pos.lat])) out.push(s.id)
+    else {
+      const [[west,south],[east,north]] = s.bounds!
+      if (pos.lat < south || pos.lat > north) continue
+      if (west <= east ? (pos.lon < west || pos.lon > east) : (pos.lon < west && pos.lon > east)) continue
+      if (geoContains(s.g as never, [pos.lon, pos.lat])) out.push(s.id)
+    }
   }
   return out
 }

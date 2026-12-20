@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { isHorizon } from '../lib/modern'
 import { circleRing } from '../lib/reach'
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -56,6 +57,7 @@ export default function MapView(p: Props) {
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
   const [ready, setReady] = useState(false)
+  const sourceKey = useRef('')
   const applied = useRef(new Set<string>())
   const markers = useRef(new Map<string, maplibregl.Marker>())
   const histMarkers = useRef<maplibregl.Marker[]>([])
@@ -121,7 +123,13 @@ export default function MapView(p: Props) {
       for (const k of ['hatch', 'dots', 'cross', 'recon'] as const) map.addImage(`pat-${k}`, pattern(k, k === 'recon' ? pl.recon : pl.pattern), { pixelRatio: 2 })
       map.addSource('land', { type: 'geojson', data: L.data.land })
       map.addSource('borders', { type: 'geojson', data: L.data.borders })
-      map.addSource(SRC, { type: 'geojson', data: L.data.geometry, promoteId: 'id' })
+      // The inactive gazetteer remains searchable without running every polygon
+      // through all pattern and line passes on each frame. Awareness of a
+      // continent should never create a hit on an otherwise empty map.
+      map.addSource('gazetteer', { type:'geojson', promoteId:'id', data:{
+        type:'FeatureCollection', features:L.data.geometry.features.filter(f=>!String(f.properties?.id).startsWith('area-'))
+      } })
+      map.addSource(SRC, { type: 'geojson', data: {type:'FeatureCollection',features:[]}, promoteId: 'id' })
       map.addSource('reach', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('hist', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('tx', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
@@ -131,10 +139,10 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': pl.land } })
       map.addLayer({ id: 'land-line', type: 'line', source: 'land', paint: { 'line-color': pl.landLine, 'line-width': 0.8 } })
       map.addLayer({ id: 'borders', type: 'line', source: 'borders', layout: { visibility: 'none' }, paint: { 'line-color': pl.border, 'line-width': 0.6 } })
-      map.addLayer({ id: 'geo-hit', type: 'fill', source: SRC, paint: { 'fill-color': pl.land, 'fill-opacity': 0.02 } })
+      map.addLayer({ id: 'geo-hit', type: 'fill', source: 'gazetteer', paint: { 'fill-color': pl.land, 'fill-opacity': 0 } })
       map.addLayer({ id: 'geo-fill', type: 'fill', source: SRC, paint: { 'fill-color': fs('color', 'rgba(0,0,0,0)'), 'fill-opacity': fs('opacity', 0) } })
       for (const k of ['hatch', 'dots', 'cross', 'recon'] as const)
-        map.addLayer({ id: `geo-pat-${k}`, type: 'fill', source: SRC, paint: { 'fill-pattern': `pat-${k}`, 'fill-opacity': ['case', ['==', ['feature-state', 'pattern'], k], 0.85, 0] } })
+        map.addLayer({ id: `geo-pat-${k}`, type: 'fill', source: SRC, filter:['==',['get','texture'],k], paint: { 'fill-pattern': `pat-${k}`, 'fill-opacity': ['case', ['==', ['feature-state', 'pattern'], k], 0.85, 0] } })
       map.addLayer({ id: 'geo-line', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': fs('line', 'rgba(0,0,0,0)'), 'line-width': 1.3, 'line-opacity': ['case', ['==', ['feature-state', 'dashed'], true], 0, 0.95] } })
       map.addLayer({ id: 'geo-line-dash', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': fs('line', 'rgba(0,0,0,0)'), 'line-width': 1.6, 'line-dasharray': [2, 2], 'line-opacity': ['case', ['==', ['feature-state', 'dashed'], true], 1, 0] } })
       map.addLayer({ id: 'geo-sel', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': pl.text, 'line-width': 3, 'line-opacity': ['case', ['==', ['feature-state', 'selected'], true], 1, 0] } })
@@ -167,14 +175,14 @@ export default function MapView(p: Props) {
       if (tx.length) { L.onSelectTx(String(tx[0].properties!.id)); return }
       const jr = map.queryRenderedFeatures(e.point, { layers: ['jroute-hit'] })
       if (jr.length && L.journey) { L.onJourneySeg?.(String(jr[0].properties!.id)); return }
-      const hits = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point'] })
+      const hits = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-fill', 'geo-point'] })
       const ids = [...new Set(hits.map((h) => String(h.id ?? h.properties?.id)))]
       const withState = ids.filter((i) => applied.current.has(i))
       const pool = withState.length ? withState : ids
-      pool.sort((a, b) => (meta.get(a)?.area ?? 0) - (meta.get(b)?.area ?? 0))
+      pool.sort((a, b) => Number(isHorizon(a))-Number(isHorizon(b)) || (meta.get(a)?.area ?? 0) - (meta.get(b)?.area ?? 0))
       L.onSelect(pool.length ? baseIdOf(pool[0]) : null)
     })
-    map.on('mousemove', (e) => { const f = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point', 'tx-hit', 'jroute-hit'] }); map.getCanvas().style.cursor = f.length ? 'pointer' : '' })
+    map.on('mousemove', (e) => { const f = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-fill', 'geo-point', 'tx-hit', 'jroute-hit'] }); map.getCanvas().style.cursor = f.length ? 'pointer' : '' })
     map.on('moveend', () => { declutter(); if (!syncing.current) { const c = map.getCenter(); live.current.onView?.({ center: [c.lng, c.lat], zoom: map.getZoom() }) } })
     map.on('move', (e) => {
       if (syncing.current || !(e as { originalEvent?: unknown }).originalEvent) return
@@ -186,7 +194,7 @@ export default function MapView(p: Props) {
     host.__maps = [...(host.__maps ?? []), map]
     return () => {
       host.__maps = host.__maps?.filter(active => active !== map)
-      map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarker.current = null; applied.current.clear() }
+      sourceKey.current = ''; map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarker.current = null; applied.current.clear() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -250,6 +258,17 @@ export default function MapView(p: Props) {
     }
     for (const id of applied.current) if (!seen.has(id)) map.removeFeatureState({ source: SRC, id })
     if (p.selectedId && ![...p.styles.values()].some((x) => x.base === p.selectedId) && !p.styles.has(p.selectedId)) { map.setFeatureState({ source: SRC, id: p.selectedId }, { selected: true }); seen.add(p.selectedId) }
+    // Retile only when membership or a texture changes, never on a camera
+    // update. Preserve the authored layer order (horizons under local shapes).
+    const key = Array.from(seen, id => id + ':' + (p.styles.get(id)?.pattern ?? '')).sort().join('|')
+    if (key !== sourceKey.current) {
+      const features = p.data.geometry.features.filter(f=>seen.has(String(f.properties?.id))).map(f=>({
+        ...f, properties:{...f.properties,texture:p.styles.get(String(f.properties?.id))?.pattern ?? ''}
+      }))
+      const src = map.getSource(SRC) as maplibregl.GeoJSONSource
+      src.setData({type:'FeatureCollection',features})
+      sourceKey.current = key
+    }
     applied.current = seen
   }, [p.styles, p.selectedId, ready])
 

@@ -254,3 +254,19 @@
  .phase6 .clock .yearfield,.phase6 .clock .era-toggle{margin-left:0;gap:0}
  .phase6 .figure-bar small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+
+/* Captions must use the ink paired with the selected background in both themes. */
+.phase6 .folio .modes button[aria-pressed=true],
+.phase6 .folio .modes button[aria-pressed=true] small,
+.phase6 .seg button[aria-pressed=true] small,
+.phase6 button.primary small {
+  color: var(--accent-ink);
+}
+.phase6 .folio .modes button[aria-pressed=true] {
+  background: var(--accent);
+  box-shadow: inset 4px 0 currentColor;
+}
+.phase6 .folio .modes small { margin-top: 3px; font-size: 13px; font-weight: 400; }
+.phase6 .folio .modes button:hover:not([aria-pressed=true]) { background:var(--panel2); }
+.phase6 .folio .modes button:focus-visible { outline-offset: -3px; }
+.phase6 .folio .modes button[aria-pressed=true]:focus-visible { outline-color: currentColor; }

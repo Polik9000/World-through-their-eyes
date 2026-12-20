@@ -2,6 +2,7 @@
 // This module turns the authored files into the runtime file public/data/settlement.json and into map shapes
 // (area polygons clipped to land) that join public/data/geometry.json. Shared by the build, validation and tests.
 import fs from 'node:fs'
+import { loadContacts } from './contacts.mjs'
 import path from 'node:path'
 import polygonClipping from 'polygon-clipping'
 import { ROOT, inlineProps } from './data.mjs'
@@ -20,10 +21,11 @@ export const ECONOMY = {
 const readIf = (p, d) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : d)
 export function loadSettlementRaw(dataDir = path.join(ROOT, 'data')) {
   const d = path.join(dataDir, 'settlement')
+  const contacts = loadContacts(d)
   return {
-    channels: readIf(path.join(d,'channels.json'), []),
+    channels: [...readIf(path.join(d,'channels.json'), []), ...contacts.channels],
     epochs: readIf(path.join(d,'epochs.json'), []),
-    bibliography: readIf(path.join(d,'information-sources.json'), {}),
+    bibliography: { ...readIf(path.join(d,'information-sources.json'), {}), ...contacts.bibliography },
     areas: readIf(path.join(d, 'areas.json'), []), zones: readIf(path.join(d, 'zones.json'), []), networks: readIf(path.join(d, 'networks.json'), []), uninhabited: readIf(path.join(d, 'uninhabited.json'), []), islands: readIf(path.join(d, 'islands.json'), []) }
 }
 const bboxOf = (rings) => { let w = 181, s = 91, e = -181, n = -91; for (const r of rings) for (const [x, y] of r) { if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y } return [w, s, e, n] }

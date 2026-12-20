@@ -8,6 +8,8 @@ import type { Claim, Perspective, ReconRing } from './types'
 import { activeAt, areaOf, areaSettledAt, inAnyRing, memberActive, txt, zoneOf, type Contact, type Network, type Settlement, type Ring, type Zone, type Pos } from './settlement'
 import { ROLE_REACH_FACTOR, REGION_FACTOR, VAST_FACTOR, bandOf, distanceToRingKm, extentKm, reachKm, type Band } from './reach'
 import type { RoleId } from './roles'
+import { inContactRange, networkInRange } from './contacts'
+import { modernChangeYears, modernHorizon, type ModernHorizon } from './modern'
 import type { Lang } from '../i18n'
 
 export type Evidence = 'reconstruction' | 'attested'
@@ -89,6 +91,7 @@ export const claimAccessible = (c: Claim, role: RoleId, near: boolean) => claimA
 export interface Observer {
   epoch?: Settlement['epochs'][number]
   channels: Settlement['channels']
+  horizon: ModernHorizon | null
   access: AccessScenario
   id: string; zone: Zone; role: RoleId; evidence: Evidence; year: number
   perspective: Perspective
@@ -98,7 +101,7 @@ export interface Observer {
   /** Perspectives whose documented claims were considered (role's own first, then the society's). */
   documentedFrom: string[]
   /** documented = attested for the society or group; probable / hypothetical = modelled; individualOnly = recorded for one named person only; withheld = a profession or tradition this person is not assumed to share. */
-  counts: { documented: number; probable: number; hypothetical: number; withheld: number; individualOnly: number }
+  counts: { documented: number; inferred: number; probable: number; hypothetical: number; withheld: number; individualOnly: number }
   withheldIds: string[]
   individualIds: string[]
   /** How much weight the whole reconstruction deserves (never "high"): low for generic regional models, higher for a core zone with documented records. */
@@ -120,20 +123,20 @@ const BASIS: Record<ReconRing, string[]> = { information: ['communication'], hom
 /** Modelled estimates carry no first-attestation date and no citation: nothing in a source says this person knew this place. The date field is a placeholder; see attestationDate(). */
 function synthClaim(zone: Zone, pid: string, featureId: string, tier: ReconTier, ring: ReconRing, role: RoleId, year: number, extra: { networkId?: string; distanceKm?: number; contact?: Contact } = {}): Claim {
   return {
-    id: `recon:${zone.id}:${featureId}:${role}`, perspectiveId: pid, featureId, knowledgeType: tier === 'probable' ? 'indirect_report' : 'mentioned',
+    id: `recon:${zone.id}:${featureId}:${role}`, perspectiveId: pid, featureId, knowledgeType: ring === 'home' || ring === 'adjacent' ? 'indirect_report' : 'mentioned',
     earliestPossibleYear: null, latestPossibleYear: null, firstDocumentedYear: Math.max(zone.from, -3000), validUntilYear: null,
-    confidence: 'uncertain', evidenceType: 'reasoned_inference', evidenceBasis: 'plausible_estimate', coverage: ring === 'information' ? 'partial' : 'full',
+    confidence: 'uncertain', evidenceType: 'reasoned_inference', evidenceBasis: 'plausible_estimate', coverage: 'partial',
     citations: [], sourceIds: [],
     historicalName: null, description: `Modelled estimate (${tier}), not a documented fact: ${ring.replace('_', ' ')} area of ${zone.name.en}, ${year}.`, howKnown: null,
     geometryId: null, isReconstruction: true, interpretationNotes: zone.note ?? null, supersedes: [], transmissionId: null, reviewStatus: 'draft',
     evidenceYear: year, retrospective: false, lastAttestedYear: null, persistence: 'assumed_continuous', endKind: null,
-    attribution: 'community_accessible', subgroup: null, dimensions: ['existence', 'location'], verification: { level: 'unreviewed' },
+    attribution: 'community_accessible', subgroup: null, dimensions: ring === 'home' || ring === 'adjacent' ? ['existence', 'location'] : ['existence'], verification: { level: 'unreviewed' },
     recon: { tier, ring, zoneId: zone.id, role, networkId: extra.networkId, basisKinds: BASIS[ring], distanceKm: extra.distanceKm, contact: extra.contact },
   }
 }
 function synthFeature(claim: Claim, tier: ReconTier, pid: string): ResolvedFeature {
   const view: ClaimView = { claim, state: 'reconstructed', via: 'own', viaPerspectiveId: pid, attribution: claim.attribution, continuityAssumedSince: null }
-  return { featureId: claim.featureId, cls: tier === 'probable' ? 'indirect' : 'mentioned', status: 'reconstructed', tier, via: 'own', primary: view, claims: [view], multiple: false, conflict: false, contributors: [pid], dimensions: claim.dimensions }
+  return { featureId: claim.featureId, cls: claim.knowledgeType === 'indirect_report' ? 'indirect' : 'mentioned', status: 'reconstructed', tier, via: 'own', primary: view, claims: [view], multiple: false, conflict: false, contributors: [pid], dimensions: claim.dimensions }
 }
 /** The date a claim was first attested; null for a modelled estimate, which has none (its date field is only a placeholder). */
 export const attestationDate = (c: Claim): number | null => (c.isReconstruction ? null : c.firstDocumentedYear)
@@ -179,29 +182,60 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
     return true
   }
   const channels = evidence === 'attested' ? [] : S.channels.filter(c =>
-    activeAt(c,year) && (c.international || c.zones?.includes(zone.id) || c.areas?.some(a => zone.areaIds.includes(a))))
-  const networks = S.networks.filter((n) => activeAt(n, year) && originates(n) && [...n.core, ...n.extended].some((m) => memberActive(S, n, m, year) && memberIn(n, m.area)))
+    inContactRange(c,pos) && activeAt(c,year) && (c.international || c.zones?.includes(zone.id) || c.areas?.some(a => zone.areaIds.includes(a))))
+  const networks = S.networks.filter(n => activeAt(n, year) && originates(n))
+    .map(n => networkInRange(n, m => memberActive(S, n, m, year) && memberIn(n, m.area)))
+    .filter(n => n.core.length > 0 && [...n.core, ...n.extended].some(m => memberActive(S, n, m, year) && memberIn(n, m.area)))
+  // Continental awareness is terminal. It never grants access to a network, a society or a record.
+  const horizon = evidence === 'reconstruction' ? modernHorizon(zone, year, role, access, channels) : null
   const nearAreas = [...new Set([...bands.near, ...bands.region, ...(role === 'merchant' ? networks.flatMap((n) => n.core.filter((m) => memberActive(S, n, m, year)).map((m) => m.area)) : [])])]
   const nearRings = nearAreas.map((a) => areaOf(S, a)!.polygon)
   const features = new Map<string, ResolvedFeature>()
   const withheldIds: string[] = [], individualIds: string[] = [], documentedFrom: string[] = []
-  let documented = 0
+  let documented = 0, inferred = 0
   // 3. Documented knowledge: the role's own perspective (e.g. medieval peasants, pochteca) first, then the society's. Kept only as far as it is attested for a group the person belongs to.
   const sources = [zone.roleDocumented?.[role], zone.documentedPerspectiveId].filter((x, i, a): x is string => !!x && a.indexOf(x) === i)
   for (const sid of sources) {
     const p = index.perspectives.get(sid)
     if (!p || p.type === 'individual' || !perspectiveExistsAt(p, year, index.atlas)) continue
-    const res = resolveKnowledge(index, sid, year)
+    const res = resolveKnowledge(index, sid, year, { filterViews: (views) => {
+      // Decide access before ranking claims for the same place. A traveller's
+      // account must neither suppress the group's record nor slip into it.
+      const eligible = views.filter(v => {
+        if (evidence === 'attested' && (v.state !== 'active' || v.claim.evidenceBasis !== 'direct_evidence')) return false
+        const c = v.claim, fid = c.featureId
+        if (c.knowledgeType === 'documented_unknown') return false
+        const acc = claimAccess(c, role, featureNear(ctx, fid, nearRings))
+        if (acc === 'group') return true
+        const list = acc === 'individual' ? individualIds : withheldIds
+        if (!features.has(fid) && !list.includes(fid)) list.push(fid)
+        return false
+      })
+      return eligible
+    } })
     if (!res.exists) continue
     documentedFrom.push(sid)
     for (const [fid, f] of res.features) {
       if (features.has(fid) || (f.status !== 'documented' && (evidence === 'attested' || f.status !== 'inferred'))) continue
-      if (f.cls === 'documented_unknown') continue
-      const acc = claimAccess(f.primary.claim, role, featureNear(ctx, fid, nearRings))
-      if (acc === 'group') { features.set(fid, f); if (f.status === 'documented') documented++ }
-      else if (acc === 'individual') { if (!individualIds.includes(fid)) individualIds.push(fid) }
-      else if (!withheldIds.includes(fid)) withheldIds.push(fid)
+      const basis = f.primary.claim.evidenceBasis
+      // A scholarly generalisation or an editorial estimate may be cited,
+      // but is not direct evidence that a local person possessed the knowledge.
+      if (basis === 'plausible_estimate' || basis === 'unknown') {
+        if (evidence === 'reconstruction') {
+          const c = synthClaim(zone, pid, fid, 'hypothetical', 'society', role, year)
+          c.recon!.contextClaim = f.primary.claim.id
+          features.set(fid, synthFeature(c, 'hypothetical', pid))
+        }
+      } else {
+        const indirect = f.status === 'inferred' || basis === 'scholarly_generalization'
+        features.set(fid, indirect ? { ...f, status: 'inferred' } : f)
+        if (indirect) inferred++
+        else documented++
+      }
     }
+  }
+  for (const list of [individualIds, withheldIds]) {
+    for (let i = list.length - 1; i >= 0; i--) if (features.has(list[i])) list.splice(i, 1)
   }
   const networkContacts: Observer['networkContacts'] = []
   let probable = 0, hypothetical = 0
@@ -211,7 +245,13 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
       const fid = areaFeatureId(areaId), cur = features.get(fid)
       let tier = o.tier
       if (o.contact === 'hypothetical') tier = 'hypothetical' // a merely possible contact never gives more than a hypothesis
-      if (cur && (cur.status !== 'reconstructed' || TIER_RANK[cur.tier ?? 'hypothetical'] <= TIER_RANK[tier])) return
+      if (cur) {
+        if (cur.status !== 'reconstructed') return
+        const diff = TIER_RANK[cur.tier ?? 'hypothetical'] - TIER_RANK[tier]
+        // A dated contact explains a tie better than a generic network.
+        // A local estimate takes priority for the observer's own area.
+        if (diff < 0 || (diff === 0 && o.ring !== 'information' && o.ring !== 'home')) return
+      }
       features.set(fid, synthFeature(synthClaim(zone, pid, fid, tier, o.ring, role, year, { networkId: o.networkId, distanceKm: o.d != null ? Math.round(o.d) : undefined, contact: o.contact }), tier, pid))
     }
     // Weakest first, so a stronger ring replaces a weaker one for the same area.
@@ -226,6 +266,7 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
       if (tier) for (const a of c.targets) if (areaSettledAt(areaOf(S,a),year))
         put(a, { tier, ring: 'information' })
     }
+    for (const a of horizon?.areas ?? []) put(a.id, { tier: a.tier, ring: 'information' })
     // Areas around the person, graded by distance: close by = first-hand (a vast area counts one step lower: only part of it lies within reach), within three times that = hearsay, kinship, exchange.
     for (const a of adjacentAreas.slice().reverse()) {
       const d = dist.get(a)
@@ -242,8 +283,8 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
     for (const f of features.values()) if (f.status === 'reconstructed') (f.tier === 'probable' ? probable++ : hypothetical++)
   }
   const reliability: Observer['reliability'] = zone.generic || zone.certainty === 'uncertain' ? 'low' : zone.certainty === 'core' && documentedFrom.length ? 'higher' : 'medium'
-  return { epoch, channels, access, id: pid, zone, role, evidence, year, perspective, resolution: { perspectiveId: pid, year, exists: true, features }, homeAreas, adjacentAreas, networks, documentedFrom,
-    counts: { documented, probable, hypothetical, withheld: withheldIds.length, individualOnly: individualIds.length }, withheldIds, individualIds, reliability,
+  return { epoch, channels, horizon, access, id: pid, zone, role, evidence, year, perspective, resolution: { perspectiveId: pid, year, exists: true, features }, homeAreas, adjacentAreas, networks, documentedFrom,
+    counts: { documented, inferred, probable, hypothetical, withheld: withheldIds.length, individualOnly: individualIds.length }, withheldIds, individualIds, reliability,
     positionBased: positional, pos, reachKm: R, bands, backgroundRefs: [...new Set([...zone.refs, ...(evidence === 'reconstruction' ? networks.flatMap((n) => n.refs) : [])])], networkContacts }
 }
 
@@ -255,11 +296,12 @@ export function observerFromId(ctx: LocalCtx, id: string, year: number, role: Ro
 }
 
 /** Years at which the picture for people of this zone changes (zone ends, network and member start and end, claim starts of the documented perspectives): timeline stepping. */
-export function observerChangeYears(ctx: LocalCtx, zone: Zone): number[] {
+export function observerChangeYears(ctx: LocalCtx, zone: Zone, pos?: Pos): number[] {
   const next = (y: number) => (y === -1 ? 1 : y + 1)
   const ys = new Set<number>([zone.from, next(zone.to)])
   for (const e of ctx.S.epochs) ys.add(e.from)
-  for (const c of ctx.S.channels) if (c.international || c.zones?.includes(zone.id) || c.areas?.some(a => zone.areaIds.includes(a))) {
+  if (ctx.access !== 'restricted') for (const y of modernChangeYears(zone)) ys.add(y)
+  for (const c of ctx.S.channels) if (inContactRange(c,pos) && (c.international || c.zones?.includes(zone.id) || c.areas?.some(a => zone.areaIds.includes(a)))) {
     ys.add(c.from); ys.add(next(c.to))
   }
   for (const n of ctx.S.networks) {

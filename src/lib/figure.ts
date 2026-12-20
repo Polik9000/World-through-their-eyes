@@ -60,9 +60,19 @@ export function featuresAt(fc: GeoJSON.FeatureCollection, pos: FigurePos): strin
   }
   return out
 }
+// A timeline drag reuses one coordinate for many years. Cache only the most
+// recent point for each immutable geometry, never a user's trail of locations.
+const lastPoint = new WeakMap<object, { lon: number; lat: number; ids: string[] }>()
+function localFeatures(fc: GeoJSON.FeatureCollection, pos: FigurePos): string[] {
+  const cached = lastPoint.get(fc)
+  if (cached && cached.lon === pos.lon && cached.lat === pos.lat) return cached.ids.slice()
+  const ids = featuresAt(fc, pos)
+  lastPoint.set(fc, { ...pos, ids })
+  return ids.slice()
+}
 export function figureAt(ctx: LocalCtx, land: Land, pos: FigurePos, year: number, role: RoleId, evidence: Evidence, lang: Lang | string, pick?: string | null, withReports = true): FigureResult {
   const { index, S, geometry } = ctx
-  const here = featuresAt(geometry, pos), set = new Set(here)
+  const here = localFeatures(geometry, pos), set = new Set(here)
   const located = locate(S, land, pos, year)
   const candidates = located.status === 'ok' ? candidatesAt(S, pos, year) : []
   // A manual choice among the candidates (zone id) is honoured while it is still a candidate; otherwise the model's best.
@@ -90,14 +100,16 @@ export function figureChangeYears(ctx: LocalCtx, land: Land, pos: FigurePos, _ro
   for (const seg of cultureStrip(ctx.S, land, pos)) {
     ys.add(seg.from)
     const z = seg.zoneId ? ctx.S.zones.find((q) => q.id === seg.zoneId) : undefined
-    if (z) for (const y of observerChangeYears(ctx, z)) if (y >= seg.from && y <= seg.to) ys.add(y)
+    if (z) for (const y of observerChangeYears(ctx, z, pos)) if (y >= seg.from && y <= seg.to) ys.add(y)
   }
   return [...ys].filter((y) => y !== 0 && y >= ctx.S.range.from && y <= ctx.S.range.to).sort((a, b) => a - b)
 }
 export const formatPos = (p: FigurePos) => `${Math.abs(p.lat).toFixed(1)}° ${p.lat >= 0 ? 'N' : 'S'}, ${Math.abs(p.lon).toFixed(1)}° ${p.lon >= 0 ? 'E' : 'W'}`
 export const parsePos = (v: string | null): FigurePos | null => {
   if (!v) return null
-  const [lon, lat] = v.split(',').map(Number)
+  const parts = v.split(',')
+  if (parts.length !== 2 || parts.some(p => !p.trim())) return null
+  const [lon, lat] = parts.map(Number)
   return Number.isFinite(lon) && Number.isFinite(lat) && Math.abs(lon) <= 180 && Math.abs(lat) <= 85 ? { lon, lat } : null
 }
 // A rounded URL can move a coastal observer across the land mask on reload.

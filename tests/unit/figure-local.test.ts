@@ -89,7 +89,7 @@ describe('evidence modes: reconstruction vs documented only', () => {
   it('an ordinary inhabitant is not handed the knowledge of the whole society: a merchant (with a documented trade perspective) knows more, and reaches further', () => {
     const c = at(TENOCH, 1500, 'commoner').observer!, m = at(TENOCH, 1500, 'merchant').observer!
     expect(m.documentedFrom).toContain('pochteca'); expect(c.documentedFrom).not.toContain('pochteca')
-    expect(m.counts.documented).toBeGreaterThan(c.counts.documented)
+    expect(m.counts.documented + m.counts.inferred).toBeGreaterThan(c.counts.documented + c.counts.inferred)
     expect(m.counts.probable + m.counts.hypothetical).toBeGreaterThan(c.counts.probable + c.counts.hypothetical)
   })
   it('late Plains merchants can have hypothetical overseas contacts, never before the modelled network or in attested-only mode', () => {

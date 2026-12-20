@@ -22,6 +22,12 @@ export interface Island { id: string; areaId: string; name: Text; lon: number; l
 export interface Uninhabited { id: string; name: Text; polygon: Ring; from: number; to: number; reason: Text; bbox: number[] }
 export interface InformationPeriod { from: number; to: number; name: Text; refs: string[] }
 export interface Channel extends InformationPeriod {
+  /** Optional, site-bound contact. The anchor can be approximate. Only from..to is the model interval. */
+  id?: string
+  site?: Pos & { radiusKm: number }
+  evidenceYear?: number
+  relay?: string
+  context?: Text
   international?: boolean
   zones?: string[]
   areas?: string[]
@@ -182,6 +188,8 @@ export function nearestHabitable(s: Settlement, land: Land, p: Pos, year: number
 export interface StripSegment { from: number; to: number; zoneId: string | null; certainty: Certainty | null; generic: boolean }
 export function cultureStrip(s: Settlement, land: Land, p: Pos): StripSegment[] {
   const cuts = new Set<number>([s.range.from])
+  const island = isleAt(s, p)
+  if (island?.settledFrom != null) cuts.add(island.settledFrom)
   const touch = (z: { from: number; to: number }) => { cuts.add(z.from); if (z.to < s.range.to) cuts.add(z.to === -1 ? 1 : z.to + 1) }
   for (const z of s.zones) if (zoneContains(s, z, p)) touch(z)
   for (const u of s.uninhabited) if (inBox(u.bbox, p.lon, p.lat) && inRing(p.lon, p.lat, u.polygon)) touch(u)

@@ -226,7 +226,7 @@
  {
   "id": "han-china-india-indirect_report-1",
   "perspectiveId": "han-china",
-  "featureId": "india",
+  "featureId": "huangzhi",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1,
   "confidence": "disputed",
@@ -234,13 +234,42 @@
   "citations": [
    {
     "sourceId": "hanshu",
-    "locator": "Ch. 28B (sea route to Huangzhi)"
+    "locator": "地理志下, ch. 28B, paragraph beginning 自日南障塞, especially 平帝元始中"
    }
   ],
-  "description": "A sea route from the south-east coast to a country called Huangzhi is described. Its identification with south India is uncertain.",
+  "description": "The Book of Han describes a route to Huangzhi by sea and over land, including transfers to other ships. It mentions a request for an embassy during the Yuanshi era.",
   "historicalName": "Huangzhi",
-  "earliestPossibleYear": -100,
-  "interpretationNotes": "Identification disputed among sinologists."
+  "earliestPossibleYear": null,
+  "interpretationNotes": "Year 1 marks the start of the era (1–5 CE). The later compilation is dated here by the end of its catalogue range. A proposed link with southern India remains uncertain.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-20",
+   "url": "https://zh.wikisource.org/zh/%E6%BC%A2%E6%9B%B8/%E5%8D%B7028",
+   "edition": "Ban Gu et al., 漢書, 地理志下, ch. 28B. Chinese text, Wikisource transcription.",
+   "passageNote": "An itinerary through several named places describes interpreters and successive carriers. The next passage places a request to the ruler of Huangzhi during the Yuanshi era of Emperor Ping.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Neither the exact year nor modern coordinates follow from this passage. The text is retrospective.",
+   "corrections": [
+    "Removed an early display from 100 BCE and the all-India polygon for this specific itinerary. Other claims about Shendu are independent."
+   ]
+  },
+  "retrospective": true,
+  "evidenceYear": 111,
+  "coverage": "partial",
+  "dimensions": [
+   "existence",
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Han interpreters and court officials"
  },
  {
   "id": "han-persia-indirect-zq",

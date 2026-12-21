@@ -17,7 +17,7 @@ research/*.mjs|py ──▶ data/research/*.json, docs/audits/VERIFICATION_REPOR
 - **State:** URL hash (`urlstate.ts`) holds perspective, year, mode, compare settings — links are shareable.
 - **UI:** `App.tsx` composes Timeline, PerspectivePanel, Legend, InfoPanel, SearchBox, Gallery, About. Below 900px the sidebar and info panel become bottom sheets.
 - **i18n:** `src/i18n/` dictionaries with English fallback.
-- **Performance:** ~1.3 MB JS (354 KB gzip), atlas JSON loaded once; no network after load except gallery images. MapLibre is split into its own chunk (~1.06 MB, app ~236 KB).
+- **Loading.** MapLibre has a separate bundle. The atlas loads its core JSON on startup. The Czech translation, journeys, stories, annotations, scenarios, knowledge chains and historical map diagrams can trigger further requests to the same host. Gallery reproductions use external URLs.
 - **Synthetic fixtures** live only in `tests/fixtures/` and are never imported by the app or the data build.
 - **Fog / globe:** `MapView` hides base land under fog and switches projection with `setProjection` (MapLibre 5).
 - **CI:** `.github/workflows/ci.yml` validates data, runs unit tests, builds, installs Chromium, runs Playwright e2e and checks that the committed research queue/report are reproducible.
@@ -25,3 +25,33 @@ research/*.mjs|py ──▶ data/research/*.json, docs/audits/VERIFICATION_REPOR
 ## Local perspective of the figure
 
 `src/lib/settlement.ts` (who lived here: `locate`, `candidatesAt`, `cultureStrip`, `nearestHabitable`), `src/lib/local.ts` (`buildObserver`: role-gated documented claims plus labelled estimates, a synthetic `Perspective` with id `local:<zone>`), `src/lib/figure.ts` (`figureAt`, `figureChangeYears`). `App.tsx` derives the perspective from place, year, role and evidence mode instead of storing it. Data: `data/settlement/*.json` → `scripts/lib/settlement.mjs` (adjacency, generic regional zones, knowledge-area geometry clipped to land) → `public/data/settlement.json` and area features in `geometry.json`. See `docs/LOCAL_PERSPECTIVE.md`.
+
+## Data versions and return visits
+
+The production Vite build emits each dataset as `assets/<content hash>/<name>.json`.
+The browser resolves these paths through `src/lib/dataUrl.ts`. Unversioned
+`data/` URLs remain available for research links and development. This prevents
+an older cached settlement file without epochs or information channels from
+reaching the observer calculation after an upgrade. Incompatible settlement
+data triggers the loading error and retry control before the map renders.
+
+A bare address or `#/` restores the primary perspective and year from
+`wtte-view-v1` in local storage. A placed figure also retains its map coordinates,
+role, manual choice, evidence and information access. These are atlas coordinates.
+No device location is requested. Links with a state use their own values.
+A subsequent bare visit resumes that view. Playback, panels, comparison and
+selected features do not reopen. Clearing site data resets the saved view.
+With storage disabled the atlas still works via URLs.
+
+When MapLibre cannot initialize WebGL, the atlas retains Known world or
+Compare in SVG. Modes that require WebGL return to Known world with an
+explanation. Historical Worldview uses its own SVG renderer. Reload to try
+WebGL again.
+
+## Observer and historical map data
+
+1. The build [validates local contacts](../scripts/lib/contacts.mjs) and compiles dated directions into the settlement channels. It then [partitions the land mask](../scripts/lib/modern.mjs) for coarse contemporary region locators. The runtime has no download or third-party API dependency for either calculation.
+2. The [observer](../src/lib/local.ts) resolves role and access before ranking claims. Bounded network segments, explicitly authored contact directions and continental awareness are independent inputs. Their read-only outputs never seed more contacts. See [contact rules](CONTACTS.md) and [time parameters](MODERN.md).
+3. [Knowledge profiles](../src/lib/knowledgeProfile.ts) classify the subject and support of the same selected statement. The reader retains the verification and citations of that statement. Reconstructed features have no first attestation. [The observer matrix](../scripts/research/observer-matrix.mjs) uses the application resolver against generated data.
+4. The overview keeps the global land mask, broad awareness and local detail in separate drawing passes. MapLibre tiles the active geometry and retains a separate geographic index for uncoloured places. Paired views share a camera. The hash key `bf=1` selects the record on side B.
+5. The [Historical Worldview catalogue](../data/worldviews.ts) and SVG plates are loaded on demand. A selected illustration never modifies claim or route geometry. See [the document and copy distinctions](WORLDVIEW.md).

@@ -333,8 +333,9 @@
   "kind": "primary_text",
   "dateFrom": 80,
   "dateTo": 111,
-  "verification": "unreviewed",
-  "suggestedEdition": "A. F. P. Hulsewé & M. A. N. Loewe, China in Central Asia (Brill 1979) for ch. 61 and 96"
+  "verification": "locator_checked",
+  "suggestedEdition": "A. F. P. Hulsewé & M. A. N. Loewe, China in Central Asia (Brill 1979) for ch. 61 and 96",
+  "url": "https://zh.wikisource.org/zh/%E6%BC%A2%E6%9B%B8/%E5%8D%B7028"
  },
  {
   "id": "hou-hanshu",
@@ -780,16 +781,6 @@
   "suggestedEdition": "Princeton University Press"
  },
  {
-  "id": "ingstad-2001",
-  "author": "A. S. Ingstad & H. Ingstad",
-  "title": "The Viking Discovery of America",
-  "kind": "secondary_academic",
-  "dateFrom": 2001,
-  "dateTo": 2001,
-  "verification": "unreviewed",
-  "suggestedEdition": "Checkmark Books / Breakwater"
- },
- {
   "id": "jones-1986",
   "author": "G. Jones",
   "title": "The Norse Atlantic Saga",
@@ -828,8 +819,9 @@
   "kind": "secondary_academic",
   "dateFrom": 1992,
   "dateTo": 1992,
-  "verification": "unreviewed",
-  "suggestedEdition": "In: The History of Cartography vol. 2 book 1 (see hoc2-1)"
+  "verification": "locator_checked",
+  "suggestedEdition": "In: The History of Cartography vol. 2 book 1 (see hoc2-1)",
+  "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf"
  },
  {
   "id": "berggren-jones-2000",
@@ -2221,7 +2213,15 @@
  },
  {
   "id": "strum-brazil",
-  "access": {"exists":"confirmed","accessible":"paywalled","checkedOn":"2026-12-16","license":"Oxford University Press","urls":["https://doi.org/10.1093/acrefore/9780199366439.013.645"]},
+  "access": {
+   "exists": "confirmed",
+   "accessible": "paywalled",
+   "checkedOn": "2026-12-16",
+   "license": "Oxford University Press",
+   "urls": [
+    "https://doi.org/10.1093/acrefore/9780199366439.013.645"
+   ]
+  },
   "author": "Daniel Strum",
   "title": "Atlantic Sugar Trade in 17th-century Brazil",
   "kind": "reference_work",
@@ -2231,5 +2231,5 @@
   "suggestedEdition": "Oxford Research Encyclopedia of Latin American History",
   "url": "https://doi.org/10.1093/acrefore/9780199366439.013.645",
   "note": "Abstract consulted. Context for Portuguese trade, not evidence of personal knowledge or exact port extents."
-}
+ }
 ]

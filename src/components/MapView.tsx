@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { isHorizon } from '../lib/modern'
 import { circleRing } from '../lib/reach'
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -16,11 +17,14 @@ export interface JourneyMapView {
   stopLabel: (presence: string, disputed: boolean) => string; travellerLabel: string
 }
 interface Props {
+  onWebGLUnavailable: () => void
   data: Loaded; theme: Theme; actual: boolean; fog?: boolean; globe?: boolean
   styles: Map<string, FeatureStyle>; labels: Map<string, string>
   selectedId: string | null; onSelect: (id: string | null) => void
   hist: EarthHistoricalGeometry[]; tx: TxView[]; onSelectTx: (id: string) => void
   view?: MapViewState; onView?: (v: MapViewState) => void
+  /** When comparing, one camera fits the union. The other pane follows through view. */
+  fitIds?: string[]
   fitToken: number; ariaLabel: string; testId?: string
   figure?: { lon: number; lat: number } | null; placing?: boolean; onFigure?: (p: { lon: number; lat: number }) => void; figureLabel?: string
   /** Reach circle around the figure (km): the immediate surroundings of a reconstructed person. A scale, not a border. */
@@ -53,6 +57,7 @@ export default function MapView(p: Props) {
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
   const [ready, setReady] = useState(false)
+  const sourceKey = useRef('')
   const applied = useRef(new Set<string>())
   const markers = useRef(new Map<string, maplibregl.Marker>())
   const histMarkers = useRef<maplibregl.Marker[]>([])
@@ -95,11 +100,19 @@ export default function MapView(p: Props) {
   // ---- init (once) ----
   useEffect(() => {
     const pal = PALETTE[p.theme]
-    const map = new maplibregl.Map({
-      container: box.current!, center: p.view?.center ?? [25, 28], zoom: p.view?.zoom ?? 1.5, minZoom: 0.6, maxZoom: 8, renderWorldCopies: false,
-      attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
-      style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': pal.ocean } }] },
-    })
+    let map: maplibregl.Map
+    try {
+      map = new maplibregl.Map({
+        container: box.current!, center: p.view?.center ?? [25, 28], zoom: p.view?.zoom ?? 1.5, minZoom: p.fitIds || p.testId === 'map-b' ? -1.6 : 0.6, maxZoom: 8, renderWorldCopies: false,
+        attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+        style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': pal.ocean } }] },
+      })
+    } catch (error) {
+      // Only recover from renderer startup failures, not invalid map options.
+      if (!(error instanceof Error) || !/webgl/i.test(error.message)) throw error
+      p.onWebGLUnavailable()
+      return
+    }
     map.touchZoomRotate.disableRotation()
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Reference geometry: Natural Earth (public domain) · Place coordinates: Pleiades (CC BY 3.0)' }), 'bottom-right')
@@ -110,7 +123,13 @@ export default function MapView(p: Props) {
       for (const k of ['hatch', 'dots', 'cross', 'recon'] as const) map.addImage(`pat-${k}`, pattern(k, k === 'recon' ? pl.recon : pl.pattern), { pixelRatio: 2 })
       map.addSource('land', { type: 'geojson', data: L.data.land })
       map.addSource('borders', { type: 'geojson', data: L.data.borders })
-      map.addSource(SRC, { type: 'geojson', data: L.data.geometry, promoteId: 'id' })
+      // The inactive gazetteer remains searchable without running every polygon
+      // through all pattern and line passes on each frame. Awareness of a
+      // continent should never create a hit on an otherwise empty map.
+      map.addSource('gazetteer', { type:'geojson', promoteId:'id', data:{
+        type:'FeatureCollection', features:L.data.geometry.features.filter(f=>!String(f.properties?.id).startsWith('area-'))
+      } })
+      map.addSource(SRC, { type: 'geojson', data: {type:'FeatureCollection',features:[]}, promoteId: 'id' })
       map.addSource('reach', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('hist', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
       map.addSource('tx', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
@@ -120,10 +139,10 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': pl.land } })
       map.addLayer({ id: 'land-line', type: 'line', source: 'land', paint: { 'line-color': pl.landLine, 'line-width': 0.8 } })
       map.addLayer({ id: 'borders', type: 'line', source: 'borders', layout: { visibility: 'none' }, paint: { 'line-color': pl.border, 'line-width': 0.6 } })
-      map.addLayer({ id: 'geo-hit', type: 'fill', source: SRC, paint: { 'fill-color': pl.land, 'fill-opacity': 0.02 } })
+      map.addLayer({ id: 'geo-hit', type: 'fill', source: 'gazetteer', paint: { 'fill-color': pl.land, 'fill-opacity': 0 } })
       map.addLayer({ id: 'geo-fill', type: 'fill', source: SRC, paint: { 'fill-color': fs('color', 'rgba(0,0,0,0)'), 'fill-opacity': fs('opacity', 0) } })
       for (const k of ['hatch', 'dots', 'cross', 'recon'] as const)
-        map.addLayer({ id: `geo-pat-${k}`, type: 'fill', source: SRC, paint: { 'fill-pattern': `pat-${k}`, 'fill-opacity': ['case', ['==', ['feature-state', 'pattern'], k], 0.85, 0] } })
+        map.addLayer({ id: `geo-pat-${k}`, type: 'fill', source: SRC, filter:['==',['get','texture'],k], paint: { 'fill-pattern': `pat-${k}`, 'fill-opacity': ['case', ['==', ['feature-state', 'pattern'], k], 0.85, 0] } })
       map.addLayer({ id: 'geo-line', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': fs('line', 'rgba(0,0,0,0)'), 'line-width': 1.3, 'line-opacity': ['case', ['==', ['feature-state', 'dashed'], true], 0, 0.95] } })
       map.addLayer({ id: 'geo-line-dash', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': fs('line', 'rgba(0,0,0,0)'), 'line-width': 1.6, 'line-dasharray': [2, 2], 'line-opacity': ['case', ['==', ['feature-state', 'dashed'], true], 1, 0] } })
       map.addLayer({ id: 'geo-sel', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': pl.text, 'line-width': 3, 'line-opacity': ['case', ['==', ['feature-state', 'selected'], true], 1, 0] } })
@@ -156,24 +175,35 @@ export default function MapView(p: Props) {
       if (tx.length) { L.onSelectTx(String(tx[0].properties!.id)); return }
       const jr = map.queryRenderedFeatures(e.point, { layers: ['jroute-hit'] })
       if (jr.length && L.journey) { L.onJourneySeg?.(String(jr[0].properties!.id)); return }
-      const hits = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point'] })
+      const hits = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-fill', 'geo-point'] })
       const ids = [...new Set(hits.map((h) => String(h.id ?? h.properties?.id)))]
       const withState = ids.filter((i) => applied.current.has(i))
       const pool = withState.length ? withState : ids
-      pool.sort((a, b) => (meta.get(a)?.area ?? 0) - (meta.get(b)?.area ?? 0))
+      pool.sort((a, b) => Number(isHorizon(a))-Number(isHorizon(b)) || (meta.get(a)?.area ?? 0) - (meta.get(b)?.area ?? 0))
       L.onSelect(pool.length ? baseIdOf(pool[0]) : null)
     })
-    map.on('mousemove', (e) => { const f = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-point', 'tx-hit', 'jroute-hit'] }); map.getCanvas().style.cursor = f.length ? 'pointer' : '' })
+    map.on('mousemove', (e) => { const f = map.queryRenderedFeatures(e.point, { layers: ['geo-hit', 'geo-fill', 'geo-point', 'tx-hit', 'jroute-hit'] }); map.getCanvas().style.cursor = f.length ? 'pointer' : '' })
     map.on('moveend', () => { declutter(); if (!syncing.current) { const c = map.getCenter(); live.current.onView?.({ center: [c.lng, c.lat], zoom: map.getZoom() }) } })
     map.on('move', (e) => {
       if (syncing.current || !(e as { originalEvent?: unknown }).originalEvent) return
       const c = map.getCenter(); live.current.onView?.({ center: [c.lng, c.lat], zoom: map.getZoom() })
     })
     mapRef.current = map
-    ;(window as unknown as { __maps?: maplibregl.Map[] }).__maps = [...((window as unknown as { __maps?: maplibregl.Map[] }).__maps ?? []), map]
-    return () => { map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarker.current = null; applied.current.clear() }
+    // Keep only live renderers. Repeatedly switching layouts must not retain removed WebGL contexts.
+    const host = window as unknown as { __maps?: maplibregl.Map[] }
+    host.__maps = [...(host.__maps ?? []), map]
+    return () => {
+      host.__maps = host.__maps?.filter(active => active !== map)
+      sourceKey.current = ''; map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarker.current = null; applied.current.clear() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // A mounted primary map can enter comparison without a remount.
+  const paired = !!p.fitIds || p.testId === 'map-b'
+  useEffect(() => {
+    const map = mapRef.current
+    if (map) map.setMinZoom(paired ? -1.6 : 0.6)
+  }, [paired])
 
   // ---- external camera sync ----
   useEffect(() => {
@@ -228,6 +258,17 @@ export default function MapView(p: Props) {
     }
     for (const id of applied.current) if (!seen.has(id)) map.removeFeatureState({ source: SRC, id })
     if (p.selectedId && ![...p.styles.values()].some((x) => x.base === p.selectedId) && !p.styles.has(p.selectedId)) { map.setFeatureState({ source: SRC, id: p.selectedId }, { selected: true }); seen.add(p.selectedId) }
+    // Retile only when membership or a texture changes, never on a camera
+    // update. Preserve the authored layer order (horizons under local shapes).
+    const key = Array.from(seen, id => id + ':' + (p.styles.get(id)?.pattern ?? '')).sort().join('|')
+    if (key !== sourceKey.current) {
+      const features = p.data.geometry.features.filter(f=>seen.has(String(f.properties?.id))).map(f=>({
+        ...f, properties:{...f.properties,texture:p.styles.get(String(f.properties?.id))?.pattern ?? ''}
+      }))
+      const src = map.getSource(SRC) as maplibregl.GeoJSONSource
+      src.setData({type:'FeatureCollection',features})
+      sourceKey.current = key
+    }
     applied.current = seen
   }, [p.styles, p.selectedId, ready])
 
@@ -244,22 +285,37 @@ export default function MapView(p: Props) {
         const el = document.createElement('div'); el.className = 'map-label'
         m = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(info.label).addTo(map); el.removeAttribute('role'); el.removeAttribute('aria-label'); el.setAttribute('aria-hidden', 'true'); markers.current.set(id, m)
       }
-      const el = m.getElement(); el.textContent = text; el.dataset.id = id; el.dataset.kind = info.kind
+      const el = m.getElement()
+      el.textContent = p.journey?.showRoute ? text.split(' — ')[0].split(' (')[0] : text
+      el.dataset.id = id; el.dataset.kind = info.kind
     }
     declutter()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.labels, ready, p.selectedId])
+  }, [p.labels, ready, p.selectedId, p.journey?.showRoute])
 
   function declutter() {
     const map = mapRef.current; if (!map) return
     const placed: [number, number, number, number][] = []
+    const route = live.current.journey
+    const width = map.getContainer().clientWidth
+    if (route?.showRoute) for (const stop of route.j.stops) {
+      const {x,y} = map.project(stop.coordinates)
+      placed.push([x-10,y-10,x+10,y+10])
+    }
     const order = [...markers.current.entries()].sort((a, b) => (b[0] === live.current.selectedId ? 1 : 0) - (a[0] === live.current.selectedId ? 1 : 0) || (meta.get(b[0])?.area ?? 0) - (meta.get(a[0])?.area ?? 0))
     for (const [id, m] of order) {
       const el = m.getElement(); const pt = map.project(m.getLngLat())
+      // A caption centred over its stop obscures both. Keep map coordinates
+      // intact and lift only the label, checking its new bounds for collisions.
+      const dy = route?.showRoute ? -21 : 0
+      el.style.translate = dy ? '0 -21px' : ''
+      pt.y += dy
       const w = (el.textContent?.length ?? 4) * 6.6 + 10, h = 16
       const r: [number, number, number, number] = [pt.x - w / 2, pt.y - h / 2, pt.x + w / 2, pt.y + h / 2]
       const clash = placed.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])
-      const keep = id === live.current.selectedId || !clash
+      const keep = route?.showRoute
+        ? r[0] >= 0 && r[2] <= width && !clash
+        : id === live.current.selectedId || !clash
       el.style.visibility = keep ? 'visible' : 'hidden'
       if (keep) placed.push(r)
     }
@@ -322,12 +378,18 @@ export default function MapView(p: Props) {
       let m = stopMarkers.current.get(st.id)
       if (!m) {
         const el = document.createElement('button'); el.type = 'button'
+        el.classList.add('jstop', st.presence)
         el.addEventListener('click', (ev) => { ev.stopPropagation(); live.current.onJourneyStop?.(st.id) })
         m = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(st.coordinates).addTo(map); stopMarkers.current.set(st.id, m)
       }
       const el = m.getElement()
       const state = st.onRoute ? (J.reached.has(st.id) ? 'reached' : 'future') : (J.known.has(st.id) ? 'reached' : 'future')
-      el.className = `jstop ${st.presence}${st.disputed ? ' disputed' : ''} ${state}${st.id === J.selectedStop ? ' sel' : ''}`
+      // MapLibre owns the marker and anchor classes. Replacing className
+      // puts buttons back in document flow and offsets each successive stop.
+      el.classList.toggle('disputed', !!st.disputed)
+      el.classList.toggle('future', state === 'future')
+      el.classList.toggle('reached', state === 'reached')
+      el.classList.toggle('sel', st.id === J.selectedStop)
       el.setAttribute('aria-label', `${st.name.split(' — ')[0]}: ${J.stopLabel(st.presence, !!st.disputed)}`)
       el.dataset.stop = st.id
       el.textContent = st.disputed ? '?' : ''
@@ -350,7 +412,8 @@ export default function MapView(p: Props) {
     if (!map || !ready || !J || p.fitToken === 0) return
     const bb: [number, number, number, number] = [180, 90, -180, -90]
     for (const st of J.j.stops) { bb[0] = Math.min(bb[0], st.coordinates[0]); bb[1] = Math.min(bb[1], st.coordinates[1]); bb[2] = Math.max(bb[2], st.coordinates[0]); bb[3] = Math.max(bb[3], st.coordinates[1]) }
-    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 56, maxZoom: 5, duration: reduced() ? 0 : 700 })
+    const padding = Math.min(56, Math.floor(Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight) / 6))
+    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding, maxZoom: 5, duration: reduced() ? 0 : 700 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.fitToken, ready])
 
@@ -361,9 +424,10 @@ export default function MapView(p: Props) {
     if (!map || !ready || p.fitToken === 0 || live.current.journey || fitted.current === p.fitToken) return
     fitted.current = p.fitToken
     const bb: [number, number, number, number] = [180, 90, -180, -90]
-    for (const id of live.current.styles.keys()) { const m = meta.get(id); if (m) { bb[0] = Math.min(bb[0], m.bbox[0]); bb[1] = Math.min(bb[1], m.bbox[1]); bb[2] = Math.max(bb[2], m.bbox[2]); bb[3] = Math.max(bb[3], m.bbox[3]) } }
+    for (const id of live.current.fitIds ?? live.current.styles.keys()) { const m = meta.get(id); if (m) { bb[0] = Math.min(bb[0], m.bbox[0]); bb[1] = Math.min(bb[1], m.bbox[1]); bb[2] = Math.max(bb[2], m.bbox[2]); bb[3] = Math.max(bb[3], m.bbox[3]) } }
     if (bb[0] > bb[2]) return
-    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 48, maxZoom: 4.5, duration: reduced() ? 0 : 700 })
+    const padding = Math.min(48, Math.floor(Math.min(map.getContainer().clientHeight, map.getContainer().clientWidth) / 7))
+    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding, maxZoom: 4.5, duration: reduced() || live.current.fitIds ? 0 : 700 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.fitToken, ready])
 

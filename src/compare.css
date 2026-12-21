@@ -1,0 +1,230 @@
+/* Pair the two selectors and keep the maps between two short control rows. */
+.is-compare .stage { container-type:inline-size }
+.is-compare .cmp-header {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto repeat(4,auto);
+  align-items:center;
+  gap:6px;
+  padding:6px clamp(8px,2vw,32px);
+  border-bottom:1px solid var(--line);
+  background:var(--bg);
+  flex:none;
+}
+.is-compare .cmp-header button,.is-compare .cmp-header select {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:38px;
+  min-width:38px;
+  padding:4px 8px;
+  white-space:nowrap;
+  font-size:18px;
+}
+.is-compare .cmp-exit { color:var(--accent);border-color:var(--accent) }
+.cmp-exit span,.cmp-place span { font-size:13px }
+.is-compare .cmp-place[aria-pressed=true] { color:var(--accent-ink);background:var(--accent) }
+.cmp-pick { display:flex;align-items:center;min-width:0;gap:6px }
+.cmp-pick b { color:var(--accent);font:600 14px var(--sans);min-width:1em;text-align:center }
+label.cmp-pick b { color:var(--ok) }
+.is-compare .cmp-pick select,.is-compare .cmp-pick button {
+  display:block;
+  min-width:0;
+  width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-align:left;
+  font:normal clamp(17px,1.6vw,23px)/1.2 var(--serif);
+  background:var(--panel);
+}
+.cmp-pick select option,.cmp-pick select optgroup {font:14px var(--sans)}
+.cmp-scope {
+  flex:none;
+  padding:0 6px;
+  font:13px/1.35 var(--sans);
+  text-align:center;
+  color:var(--text);
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+}
+.cmp-scope summary {cursor:pointer;color:var(--accent)}
+.cmp-scope span {display:inline-block;padding:4px 5px}
+.cmp-scope p {max-width:70ch;margin:0 auto 6px;text-wrap:pretty}
+.is-compare .stage>.toast:not(.toast-undo) {
+  width:max-content;
+  overflow-wrap:anywhere;
+  font-size:13px;
+  padding:6px 10px;
+  pointer-events:none;
+}
+.is-compare .cmp-header .yearlink {
+  padding-inline:7px;
+  font:normal 16px/1.2 var(--serif);
+  font-variant-numeric:tabular-nums;
+  border:1px solid transparent;
+}
+.is-compare .cmp-header .yearlink:hover { border-color:var(--accent) }
+.cmp-b-year span { font:18px var(--sans) }
+.cmp-dates input[type=range] { width:100%;margin:16px 0;accent-color:var(--accent) }
+.cmp-dates label,.cmp-options label {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cmp-dates input[type=checkbox],.cmp-options input[type=checkbox] {width:20px;height:20px;accent-color:var(--accent)}
+.is-compare .cmp-header .cmp-dates button { display:inline-flex;font-size:14px }
+.is-compare .maps { min-height:0 }
+.is-compare .maps.two { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) }
+.is-compare .maps .pane-title {
+  top:5px;
+  left:6px;
+  transform:none;
+  padding:3px 8px;
+  border-radius:2px;
+  border-color:transparent;
+  font:13px/1.4 var(--serif);
+  background:color-mix(in srgb,var(--panel) 90%,transparent);
+  max-width:calc(100% - 60px);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  pointer-events:none;
+}
+.is-compare .pane:has(.world) .pane-title { top:auto;bottom:20px }
+.is-compare .stage:has(.world) .world>svg {margin-top:0;height:100%}
+.is-compare .stage:has(.world) .world-nav { top:3px;left:auto;right:4px }
+.is-compare .stage:has(.world) .world-nav button { min-width:35px;min-height:35px;padding:2px }
+.is-compare .world-nav button:last-child { display:none }
+.cmp-gap {
+  position:absolute;
+  left:8px;
+  bottom:8px;
+  max-width:calc(100% - 56px);
+  padding:3px 7px;
+  border-inline-start:2px solid var(--accent);
+  font-size:13px;
+  background:var(--panel);
+  z-index:4;
+  pointer-events:none;
+}
+.cmp-gap button { pointer-events:auto }
+.cmp-gap+.cmp-gap { top:8px;bottom:auto }
+.pane:has(.cmp-gap) .pane-title { display:none }
+.stage.placing .cmp-gap { display:none }
+.is-compare .stage.placing .figure-hint {top:65px;pointer-events:none}
+.cmp-record {
+  display:flex;
+  align-items:stretch;
+  border-bottom:1px solid var(--line);
+  padding:8px;
+  gap:4px;
+  font-size:13px;
+}
+.cmp-record button {flex:1}
+.is-compare .cmp-record button[aria-pressed=true] {border-color:var(--accent);background:var(--panel2)}
+.is-compare .map-key {display:none}
+
+/* Summary and key use native dialogs. They never resize either map. */
+.cmp-dock {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:4px 8px;
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  flex:none;
+}
+.cmp-dock>.seg {gap:0}
+.is-compare .cmp-dock>button,.is-compare .cmp-dock>.seg button {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  min-width:38px;
+  min-height:36px;
+  padding:4px 12px;
+  font-size:13px;
+  white-space:nowrap;
+}
+.is-compare .cmp-dock>button:last-of-type {font-size:20px;padding:0 6px}
+.cmp-legend .cmp-key {max-height:none;overflow:visible;font-size:14px;padding:14px 20px}
+.cmp-legend .cmp-key ul {display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+.cmp-legend .cmp-key li {gap:9px}
+.cmp-legend .cmp-key .swatch {flex:none}
+.cmp-legend .cmp-key .note {opacity:1;font-size:14px;margin:9px 0}
+.cmp-relations section {border-top:1px solid var(--line);margin-top:16px}
+.cmp-relations section h3 {font-size:20px}
+.cmp-relations section button {min-height:36px;font-size:14px;margin:0 4px 4px 0}
+.is-compare.quiet .cmp-header,.is-compare.quiet .cmp-dock>:not([data-testid=focus-map]) {display:none}
+.is-compare.quiet .cmp-dock {position:absolute;bottom:2px;right:36px;z-index:5;background:transparent;border:0}
+.is-compare.quiet .cmp-dock>button {background:var(--panel)}
+.is-compare .clock-label,.is-compare .clock .tl-events,.is-compare .clock .tl-strip,
+.is-compare .clock .tl-readout,.is-compare .clock .tl-ticks {display:none}
+.is-compare .clock {padding:4px clamp(8px,2vw,32px)}
+.is-compare .clock .timeline {display:flex;align-items:center;gap:18px}
+.is-compare .clock .tl-row {margin:0;gap:5px}
+.is-compare .clock .tl-track {flex:1;min-width:0;height:32px}
+.is-compare .clock .tl-range {height:28px;top:2px}
+.is-compare .clock .tl-era {bottom:2px;top:3px}
+.is-compare .clock .tl-band {top:11px}
+.is-compare .clock .tl-era span {display:none}
+@media (pointer:coarse) {
+  .is-compare .cmp-header button,.is-compare .cmp-header select,.is-compare .cmp-dock>button,
+  .is-compare .cmp-dock>.seg button {min-height:44px;min-width:44px}
+  .is-compare .cmp-pick button,.is-compare .cmp-pick select {min-width:0}
+}
+@container (max-width: 1080px) {
+  .cmp-header .cmp-place span,.cmp-header .cmp-exit span {display:none}
+}
+@container (max-width: 775px) {
+  .is-compare .cmp-header {grid-template-columns:minmax(0,1fr) auto auto auto;gap:3px 5px;padding:3px 6px}
+  .cmp-header .cmp-place {grid-area:1/3}
+  .cmp-header .cmp-exit {grid-area:1/4}
+  .cmp-header .cmp-index {grid-area:2/3}
+  .cmp-header .cmp-layers {grid-area:2/4}
+  .is-compare .cmp-header .yearlink {font-size:14px;padding-inline:3px;justify-content:end}
+  .is-compare .cmp-pick select,.is-compare .cmp-pick button {font-size:16px;padding-inline:5px}
+  .is-compare .cmp-dock>button,.is-compare .cmp-dock>.seg button {padding:4px 8px}
+  .is-compare .cmp-dock>.seg button span,.is-compare .cmp-dock>.cmp-fit {display:none}
+  .is-compare .stage.placing .figure-hint {top:100px;width:max-content;max-width:95%}
+}
+@container (max-width: 460px) {
+  .cmp-dock {padding:3px;gap:3px}
+  .is-compare .cmp-dock>button,.is-compare .cmp-dock>.seg button {padding-inline:6px}
+  .is-compare .cmp-dock .cmp-open-summary span {display:none}
+  .is-compare .cmp-header .yearlink {font-size:13px}
+}
+@container (max-width: 355px) {
+  .cmp-scope {font-size:12px;padding-inline:2px}
+  .cmp-scope span {padding-inline:3px}
+  .is-compare .cmp-dock>button,.is-compare .cmp-dock>.seg button,
+  .is-compare .cmp-header button {min-width:38px;padding-inline:4px}
+  .is-compare .cmp-dock>button {font-size:12px}
+  .is-compare .cmp-header {gap:3px}
+}
+@media(max-width:899px) and (orientation:portrait) {
+  .is-compare .maps.two {grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px) {
+  .is-compare .clock .timeline {display:block}
+  .is-compare .clock .tl-row {justify-content:center;gap:3px}
+  .is-compare .clock .tl-track {margin:0 6px}
+  .is-compare .clock .year-input {width:4em;padding-inline:4px}
+  .is-compare .clock .era-btn {padding-inline:4px;font-size:12px}
+  .is-compare .clock .yearfield,.is-compare .clock .era-toggle {margin-left:0;gap:0}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .is-compare .cmp-header {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto repeat(4,auto)}
+  .is-compare .cmp-header>button {grid-area:auto;min-width:34px;min-height:36px;padding:4px}
+  .is-compare .cmp-header .yearlink {font-size:12px}
+  .is-compare .cmp-header .cmp-pick button,.is-compare .cmp-header .cmp-pick select {min-height:36px}
+  .is-compare .cmp-dock>button,.is-compare .cmp-dock>.seg button {min-height:36px}
+  .is-compare .clock .timeline {display:flex}
+  .is-compare .stage.placing .figure-hint {top:54px}
+}
+
+/* The paired header already exposes modes and an exit in short landscape.
+   Reserve the short axis for both maps and keep dates on a single row. */
+@media(max-height:500px) and (orientation:landscape) {
+  .phase6.is-compare>.mast,.phase6.is-compare>.banner {display:none}
+  .phase6.is-compare .cmp-dock {padding-block:3px}
+  .phase6.is-compare .clock {padding-block:2px}
+  .is-compare .maps.two {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+}

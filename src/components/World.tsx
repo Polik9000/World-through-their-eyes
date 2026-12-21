@@ -1,5 +1,6 @@
 import { useEffect,useId,useMemo,useRef,useState } from 'react'
 import { geoArea,geoCircle,geoEqualEarth,geoGraticule10,geoPath } from 'd3-geo'
+import { isHorizon } from '../lib/modern'
 import { makeT,type Lang } from '../i18n'
 import type { Loaded } from '../lib/data'
 import type { FeatureStyle } from '../lib/palette'
@@ -49,20 +50,30 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  const base=viewportScale(size),scale=base*cam.k
  const set=(x:number,y:number,k:number)=>onCam({x:clamp(x,0,1100),y:clamp(y,0,535),k:clamp(k,1,12)})
  const zoom=(factor:number)=>{const k=clamp(cam.k*factor,1,12);if(k===1)onCam(home);else set(cam.x,cam.y,k)}
- const rows=[...styles].filter(([id])=>shapes.has(id)).sort(([a],[b])=>Number(shapes.get(a)!.type==='Point')-Number(shapes.get(b)!.type==='Point'))
+ const drawOrder=(id:string)=>isHorizon(id)?0:shapes.get(id)!.type==='Point'?3:id.startsWith('area-')?1:2
+ const rows=[...styles].filter(([id])=>shapes.has(id)).sort(([a],[b])=>drawOrder(a)-drawOrder(b))
  const fitEvidence=()=>{const p=rows.map(([id])=>shapes.get(id)!.xy);if(!p.length)return;const xs=p.map(x=>x[0]),ys=p.map(x=>x[1]),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);set((a+b)/2,(c+d)/2,Math.min(8,(size.width-54)/base/Math.max(1,b-a),(size.height-100)/base/Math.max(1,d-c)))}
  useEffect(()=>{const el=ref.current!;const measure=()=>{const r=el.getBoundingClientRect();setSize({width:r.width,height:r.height})};measure();const ro=new ResizeObserver(measure);ro.observe(el);return()=>ro.disconnect()},[])
- useEffect(()=>{if(!size.width||!size.height||framed.current===frameKey)return;framed.current=frameKey;if(!figure&&size.width<600)fitEvidence()},[frameKey,size.width,size.height])
+ useEffect(()=>{if(!size.width||!size.height||framed.current===frameKey)return;framed.current=frameKey;if(frameKey!=='compare'&&!figure&&size.width<600)fitEvidence()},[frameKey,size.width,size.height])
  useEffect(()=>{const el=ref.current!;const wheel=(e:WheelEvent)=>{e.preventDefault();if(fig.current)return;zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-450,450)*.002))};el.addEventListener('wheel',wheel,{passive:false});return()=>el.removeEventListener('wheel',wheel)},[cam])
  const metrics=()=>{const p=[...points.current.values()];return {x:p.reduce((a,v)=>a+v[0],0)/p.length,y:p.reduce((a,v)=>a+v[1],0)/p.length,dist:p.length>1?Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]):0}}
+ const marker=figure?projection([figure.lon,figure.lat]):null
  const boxes:{x:number;y:number;w:number}[]=[],callouts:{id:string;text:string;x:number;y:number;ax:number;ay:number}[]=[]
  const rank=(id:string)=>{const s=styles.get(id)!;return (s.base===selected?1000:0)+(shapes.get(id)!.type==='Point'?30:0)+(s.unresolved?0:10)+s.opacity}
  for(const [id,s] of [...rows].sort(([a],[b])=>rank(b)-rank(a)||a.localeCompare(b))){
    const name=labels.get(id);if(!name)continue;const [ax,ay]=shapes.get(id)!.xy,x=(ax-cam.x)*scale+size.width/2,y=(ay-cam.y)*scale+size.height/2
    if(x<0||y<0||x>size.width||y>size.height)continue
    const text=name+(uncertain.has(s.base)?' ?':''),w=text.length*7.5+10
-   for(const [dx,dy] of [[10,-9],[10,21],[-w-10,-9],[-w-10,21]]){
-     const left=x+dx,top=y+dy;if(left<4||left+w>size.width-4||top<20||top>size.height-65||boxes.some(b=>left<b.x+b.w&&left+w>b.x&&Math.abs(top-b.y)<19))continue
+   const broad=isHorizon(id)
+   if(broad && size.width<510 && cam.k<1.6 && s.base!==selected)continue
+   const positions = broad ? [[-w/2,4],[-w/2,20],[-w/2,-13]] : [[10,-9],[10,21],[-w-10,-9],[-w-10,21]]
+   for(const [dx,dy] of positions){
+     const left=x+dx,top=y+dy
+     if(marker){
+       const fx=(marker[0]-cam.x)*scale+size.width/2, fy=(marker[1]-cam.y)*scale+size.height/2
+       if(left<fx+15 && left+w>fx-15 && top>fy-27 && top<fy+22)continue
+     }
+     if(left<4||left+w>size.width-4||top<20||top>size.height-(size.width<600?20:65)||boxes.some(b=>left<b.x+b.w&&left+w>b.x&&Math.abs(top-b.y)<19))continue
      boxes.push({x:left,y:top,w});callouts.push({id,text,x:cam.x+(left-size.width/2)/scale,y:cam.y+(top-size.height/2)/scale,ax,ay});break
    }
    if(callouts.length>=Math.min(32,Math.ceil(size.width/285)+Math.ceil(cam.k*1.6)))break
@@ -81,8 +92,8 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
    return projected&&Math.hypot(projected[0]-q.x,projected[1]-q.y)<.01?{lon:ll[0],lat:ll[1]}:null
  }
  const reachD=reach?path(geoCircle().center([reach.lon,reach.lat]).radius(reach.km/111.2)()):null
- const figXY=figure?projection([figure.lon,figure.lat]):null
- return <div className="world" data-testid="equal-earth" data-zoom={cam.k}><svg ref={ref} tabIndex={0} role="group" aria-label={title+' · Equal Earth'} viewBox={`${cam.x-550/cam.k} ${cam.y-267.5/cam.k} ${1100/cam.k} ${535/cam.k}`} onDoubleClick={()=>{if(!placing)zoom(1.7)}} onClick={e=>{if(placing&&onFigure&&!moved.current){const ll=toLonLat(e.clientX,e.clientY);if(ll)onFigure(ll)}}} data-placing={placing?'1':undefined}
+ const figXY=marker
+ return <div className="world" data-testid="equal-earth" data-awareness={t('horizonLabel')} data-zoom={cam.k}><svg ref={ref} tabIndex={0} role="group" aria-label={title+' · Equal Earth'} viewBox={`${cam.x-550/cam.k} ${cam.y-267.5/cam.k} ${1100/cam.k} ${535/cam.k}`} onDoubleClick={()=>{if(!placing)zoom(1.7)}} onClick={e=>{if(placing&&onFigure&&!moved.current){const ll=toLonLat(e.clientX,e.clientY);if(ll)onFigure(ll)}}} data-placing={placing?'1':undefined}
  onKeyDown={e=>{const d=50/cam.k;if(e.key==='+'||e.key==='=')zoom(1.5);else if(e.key==='-')zoom(1/1.5);else if(e.key==='Home')onCam(home);else if(e.key.startsWith('Arrow'))set(cam.x+(e.key==='ArrowRight'?d:e.key==='ArrowLeft'?-d:0),cam.y+(e.key==='ArrowDown'?d:e.key==='ArrowUp'?-d:0),cam.k);else return;e.preventDefault()}}
  onPointerDown={e=>{if(fig.current)return;points.current.set(e.pointerId,[e.clientX,e.clientY]);drag.current={...metrics(),c:cam};moved.current=false}}
  onPointerMove={e=>{if(!points.current.has(e.pointerId)||!drag.current)return;points.current.set(e.pointerId,[e.clientX,e.clientY]);const p=metrics(),d=drag.current,dx=p.x-d.x,dy=p.y-d.y;if(Math.abs(dx)+Math.abs(dy)>4||p.dist)moved.current=true;if(!moved.current)return;e.currentTarget.setPointerCapture(e.pointerId);const r=e.currentTarget.getBoundingClientRect(),s=viewportScale({width:r.width,height:r.height})*d.c.k;set(d.c.x-dx/s,d.c.y-dy/s,d.c.k*(p.dist&&d.dist?p.dist/d.dist:1))}}
@@ -91,7 +102,7 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  <path d={path({type:'Sphere'})??''} fill="var(--ocean)" stroke="var(--map-line)"/><path d={land??''} fill="var(--land)" stroke="var(--coast)" strokeWidth=".65" vectorEffect="non-scaling-stroke"/><path d={grid??''} fill="none" stroke="var(--map-line)" opacity=".55" strokeWidth=".7" vectorEffect="non-scaling-stroke"/>
  {rows.map(([id,s])=>{const g=shapes.get(id)!,point=g.type==='Point',hot=selected===s.base;return <g className="territory" key={id} data-geo={id} tabIndex={0} role="button" aria-label={labels.get(id)||s.base} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!placing)onSelect(s.base)}}} onClick={()=>{if(!moved.current&&!placing)onSelect(s.base)}}><title>{labels.get(id)||s.base}</title>{point?<><circle cx={g.xy[0]} cy={g.xy[1]} r={20/scale} fill="transparent"/><circle cx={g.xy[0]} cy={g.xy[1]} r={(hot?5:3.6)/scale} stroke="var(--text)" strokeWidth={1/scale} fill={s.color}/></>:<><path d={g.d} fill={g.type.includes('Line')?'none':s.color} fillOpacity={s.unresolved?0:s.opacity*.83} stroke={hot?'var(--text)':s.line} strokeWidth={hot?2:1.1} strokeDasharray={s.dashed?'3 2':undefined} vectorEffect="non-scaling-stroke"/>{s.pattern&&!s.unresolved&&!g.type.includes('Line')&&<path d={g.d} opacity=".7" fill={`url(#${uid+s.pattern})`}/>}</>}</g>})}
  {reachD&&<path data-testid="reach-circle" d={reachD} fill="var(--text)" fillOpacity=".05" stroke="var(--text)" strokeOpacity=".75" strokeDasharray="2 4" strokeWidth="1.6" vectorEffect="non-scaling-stroke" pointerEvents="none"/>}
- {callouts.map(l=><g key={l.id} className="map-callout" data-label={l.id} pointerEvents="none"><path d={`M${l.ax} ${l.ay}L${l.x} ${l.y}`} stroke="var(--muted)" strokeWidth={.65/scale}/><text x={l.x} y={l.y} fontSize={13/scale}>{l.text}</text></g>)}
+ {callouts.map(l=><g key={l.id} className="map-callout" data-label={l.id} pointerEvents="none">{!isHorizon(l.id)&&<path d={`M${l.ax} ${l.ay}L${l.x} ${l.y}`} stroke="var(--muted)" strokeWidth={.65/scale}/>}<text x={l.x} y={l.y} fontSize={13/scale}>{l.text}</text></g>)}
  {figXY&&figure&&<g className="figure-pawn" data-testid="figure-pawn" role="img" aria-label={figureLabel} transform={`translate(${figXY[0]} ${figXY[1]}) scale(${1/scale})`} style={{cursor:'grab'}}
    onPointerDown={e=>{
      e.stopPropagation()

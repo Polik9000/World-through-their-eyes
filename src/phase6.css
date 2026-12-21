@@ -203,25 +203,187 @@
 .figure-panel [data-testid=information] select{max-width:100%}
 .figure-panel [data-testid=information] a{overflow-wrap:anywhere}
 .figure-marker{z-index:3;touch-action:none}
-/* On a narrow map even the projection controls can cover an island. Dock
+/* On a narrow map the projection controls can obscure the entire equator. Dock
    them below the viewport, with the collapsed legend beside the index. */
 @media(max-width:899px){
- .phase6:not(.quiet) .stage:has(.figure-panel) .map-tools{
+ .phase6:not(.quiet) .stage:has(.figure-panel, .world) .map-tools{
    position:static;max-width:100%;flex:none;flex-wrap:nowrap;justify-content:safe center;
    overflow-x:auto;padding:3px 6px;background:var(--panel)
  }
- .stage:has(.figure-panel) .map-tools button{flex:none;white-space:nowrap}
+ .stage:has(.figure-panel, .world) .map-tools button{flex:none;white-space:nowrap}
  .phase6 .figure-bar[data-has=true]{flex-wrap:nowrap;min-width:0;font-size:13px}
  .figure-bar[data-has=true] label,.figure-bar[data-has=true] select{min-width:0;width:100%}
  .figure-bar[data-has=true] button{flex-shrink:0}
 }
 @media(max-width:600px){
- .phase6:not(.is-compare) .stage:has(.figure-panel) .legend{bottom:5px}
+ .phase6:not(.is-compare) .stage:has(.figure-panel, .world) .legend{bottom:5px}
  .phase6 .figure-panel.collapsed header{height:52px}
  .phase6 .fig-actions{max-width:52vw;flex-wrap:wrap;justify-content:flex-end;gap:0 6px}
  .phase6 .fig-actions button{min-height:25px;padding:0 3px}
  .phase6 .fig-no-perspective button{white-space:nowrap}
- .stage:has(.figure-panel) .world>svg{margin-top:42px;height:calc(100% - 42px)}
- .phase6 .stage:has(.figure-panel) .world-nav{top:0;left:4px}
- .phase6 .stage:has(.figure-panel) .world-nav button{min-height:38px}
+ .stage:has(.figure-panel, .world) .world>svg{margin-top:42px;height:calc(100% - 42px)}
+ .phase6 .stage:has(.figure-panel, .world) .world-nav{top:0;left:4px}
+ .phase6 .stage:has(.figure-panel, .world) .world-nav button{min-height:38px}
 }
+@media(max-width:600px){
+ /* Keep the legend in the index row. Preserve the live year for screen readers
+    without repeating the year field on a third row. */
+ .phase6 .stage:has(.world) .map-key{min-height:50px;padding-block:6px}
+ .phase6:not(.is-compare) .stage:has(.world) .legend{bottom:2px;max-height:100%;overflow:auto}
+ .phase6 .clock .tl-readout{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .phase6 .clock .tl-row{gap:4px}
+}
+@media(min-width:601px) and (max-width:899px){
+ .phase6:not(.quiet) .stage:has(.world) .map-key{padding-left:110px;min-height:54px}
+ .phase6:not(.quiet) .stage:has(.world) .legend{bottom:4px;max-height:100%;overflow:auto}
+}
+/* Coarse-pointer button sizes would turn tiny event diamonds into overlapping
+   44px squares. The existing pseudo-element still extends the touch target. */
+@media(pointer:coarse){
+ .phase6 .clock .tl-event{min-width:0;min-height:0}
+}
+@media(max-width:600px) and (max-height:740px){
+ .phase6 .chart-head{padding:4px 8px;gap:3px}
+ .phase6 .perspective-title small{display:none}
+ /* The header year opens the same timeline sheet. */
+ .phase6:has(.world):not(.quiet) .clock-label{display:none}
+ .phase6 .clock{padding-inline:6px}
+ .phase6 .clock .tl-row{justify-content:center;gap:3px}
+ .phase6 .clock .year-input{width:4em;padding-inline:4px}
+ .phase6 .clock .era-btn{padding-inline:5px}
+ .phase6 .clock .yearfield,.phase6 .clock .era-toggle{margin-left:0;gap:0}
+ .phase6 .figure-bar small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+/* Captions must use the ink paired with the selected background in both themes. */
+.phase6 .folio .modes button[aria-pressed=true],
+.phase6 .folio .modes button[aria-pressed=true] small,
+.phase6 .seg button[aria-pressed=true] small,
+.phase6 button.primary small {
+  color: var(--accent-ink);
+}
+.phase6 .folio .modes button[aria-pressed=true] {
+  background: var(--accent);
+  box-shadow: inset 4px 0 currentColor;
+}
+.phase6 .folio .modes small { margin-top: 3px; font-size: 13px; font-weight: 400; }
+.phase6 .folio .modes button:hover:not([aria-pressed=true]) { background:var(--panel2); }
+.phase6 .folio .modes button:focus-visible { outline-offset: -3px; }
+.phase6 .folio .modes button[aria-pressed=true]:focus-visible { outline-color: currentColor; }
+
+/* Keep the reading and the reference geography separate. */
+.worldview-stage, .worldview-body { display:flex; flex:1; min-width:0; min-height:0 }
+.worldview-stage { flex-direction:column; position:relative }
+.worldview-tools { display:flex; align-items:center; gap:8px; padding:6px clamp(10px,3vw,42px) }
+.worldview-tools button { border:none; font-size:14px; padding:5px 8px; min-height:36px }
+.worldview-tools button:last-child { margin-left:auto }
+.knowledge-profile { margin:1em 0; display:grid; gap:.7em; line-height:1.35 }
+.knowledge-profile div, .contact-source, .horizon-summary { padding-inline-start:12px; border-inline-start:2px solid var(--copper) }
+.knowledge-profile dt { color:var(--muted); font-size:.86em }
+.knowledge-profile dd { margin:0; font:normal 18px/1.3 var(--serif) }
+.contact-source, .horizon-summary { margin:1em 0; border-color:var(--ok) }
+.contact-source p { margin:.3em 0 }
+.coordinates, .time-range { border-top:1px solid var(--line); padding-block:12px }
+.coordinates summary { cursor:pointer; padding-block:6px }
+.coordinates form { display:flex; flex-wrap:wrap; gap:12px; align-items:end }
+.coordinates label { flex:1 1 9em }
+.coordinates input { display:block; min-height:42px; width:100%; margin-top:4px; font-size:16px }
+.coordinates [role=alert] { color:var(--warn) }
+.time-range { margin-top:15px }
+.time-range .dates { margin-top:10px }
+.phase6 .clock .tl-seg { min-width:0; min-height:0 }
+@media(max-width:600px){
+  .worldview-tools { padding:2px 6px; gap:2px }
+  .worldview-tools button { font-size:13px; padding:2px 5px; min-height:42px }
+}
+
+.phase6 .fig-move, .phase6 .fig-evidence button[aria-pressed=true] {
+  background:var(--accent); color:var(--accent-ink);
+}
+.phase6 .clock .tl-ticks span { white-space:nowrap }
+@media(max-width:600px){
+  /* The same time dialog is available from the year. Keep transport and
+     direct date entry together and reserve one row for the full-width scale. */
+  .phase6:not(.is-compare) .clock-label, .phase6 .perspective-title small { display:none }
+  .phase6:not(.is-compare) .clock { padding:3px 6px }
+  .phase6:not(.is-compare) .clock .tl-row { margin:0; justify-content:center; gap:3px }
+  .phase6 .clock .year-input { width:4em; padding-inline:4px }
+  .phase6 .clock .era-btn { padding-inline:4px; font-size:12px }
+  .phase6 .clock .yearfield, .phase6 .clock .era-toggle { margin-left:0; gap:0 }
+  .phase6 .clock .tl-seg { font-size:0 }
+  .phase6 .chart-head { padding:4px 8px; gap:3px 6px }
+  .phase6 .figure-bar small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .phase6 .figure-bar select, .phase6 .figure-bar button { padding-inline:6px; font-size:13px }
+  .phase6 .perspective-title button { font-size:19px; min-height:36px }
+  .phase6 .chart-head .yearlink { min-height:36px }
+  .phase6 .banner { padding-block:0; font-size:11px }
+  .phase6 .figure-panel.collapsed { padding-block:0 }
+  .phase6 .figure-panel.collapsed header { height:auto; min-height:44px }
+  .phase6 .stage:has(.world) .world>small { bottom:4px }
+  .phase6 .clock .tl-track { margin-inline:6px }
+  .phase6 .world:has([data-geo*="area-horizon"])::after {
+    content:attr(data-awareness); position:absolute; top:7px; right:6px;
+    max-width:32%; text-align:right; font-size:11px; color:var(--ok); pointer-events:none;
+  }
+}
+@media(max-width:350px){
+  .phase6 .world:has([data-geo*="area-horizon"])::after { display:none }
+  .phase6 .figure-bar select, .phase6 .figure-bar button { font-size:12px }
+}
+.contact-reader select { width:100%; min-height:44px }
+.contact-directions { display:flex; flex-wrap:wrap; gap:10px; margin-block:18px }
+.contact-directions button { flex:1 1 11rem; padding:10px 12px; text-align:left }
+.contact-directions strong { font:18px/1.3 var(--serif) }
+.contact-directions span { display:block; font-size:14px; margin-top:4px; color:var(--accent) }
+.contact-reader summary { padding:8px 0; cursor:pointer }
+.contact-reader li { margin-bottom:.65em }
+
+/* Stops must stay centred on the location MapLibre projects. A transparent
+   hit area extends beyond the glyph without masking neighbours. */
+.phase6 button.jstop {
+  min-width:0;min-height:0;border-radius:50%;padding:0;
+  display:grid;place-items:center;
+}
+.phase6 button.jstop:is(.reported,.rumour):not(.disputed) {border-radius:2px}
+.phase6 button.jstop::after {content:"";position:absolute;inset:-6px}
+.phase6 button.jstop:is(:focus-visible,.sel) {z-index:2}
+.is-journey .chart-head .figure-bar {display:none}
+.is-journey .journey-panel {min-width:0;grid-template-columns:minmax(0,1fr)}
+.is-journey .journey-panel>p {margin:0}
+.is-journey .jcontrols {justify-content:start;gap:6px}
+.is-journey .jcontrols .tl-readout {display:block;margin-left:auto}
+.is-journey .jrange {margin:0;min-width:0}
+.is-journey .jdetail {min-width:0;overflow-wrap:anywhere}
+.is-journey .itinerary .it-main {min-width:0;overflow-wrap:anywhere}
+.is-journey .head-tools .tool-btn svg {vertical-align:middle}
+@media(max-width:899px) {
+  .is-journey .map-key {display:none}
+  .phase6.is-journey .main {flex-direction:column}
+  .phase6.is-journey .dossier:has(.journey-panel) {
+    position:relative;transform:none;bottom:auto;
+    height:auto;max-height:none;min-height:0;overflow:auto;flex:0 0 min(44dvh,415px)
+  }
+  .phase6.is-journey .dossier.snap-peek:has(.journey-panel) {flex-basis:min(190px,33dvh)}
+  .phase6.is-journey .dossier.snap-full:has(.journey-panel) {flex-basis:72dvh}
+  .is-journey .journey-panel {padding:5px 10px 24px}
+  .phase6.is-journey .dossier .dossier-top {padding:0 10px;top:32px}
+  .phase6.is-journey .dossier .sheet-handle {min-height:32px;height:32px}
+  .phase6.is-journey .dossier .sheet-close {margin:0}
+  .phase6.is-journey .jcontrols .icon-btn {min-width:40px;padding-inline:5px}
+  .is-journey .jcontrols .speed select {padding-inline:3px;font-size:14px}
+  .is-journey .jcontrols .tl-readout {font-size:15px}
+  .phase6.is-journey .map-tools {bottom:4px;right:4px;flex-wrap:nowrap;justify-content:safe flex-end;overflow-x:auto;max-width:calc(100% - 100px)}
+  .is-journey .map-tools button {flex:none;white-space:nowrap;padding-inline:5px}
+  .is-journey .legend {bottom:4px}
+}
+@media(max-width:899px) and (orientation:landscape) and (max-height:520px) {
+  .phase6.is-journey .main {flex-direction:row}
+  .phase6.is-journey .dossier[class*="snap-"]:has(.journey-panel) {flex-basis:min(43%,350px)}
+  .phase6.is-journey .dossier .sheet-handle,.phase6.is-journey>.banner {display:none}
+  .phase6.is-journey .dossier .dossier-top {top:0}
+}
+
+/* With a local observer the small marks refer to the same dates as the
+   stepping buttons and the accessible, expanded list of years. */
+.phase6 .tl-local-years {pointer-events:none}
+.tl-local-years i {position:absolute;width:1px;height:7px;top:2px;background:var(--muted);opacity:.85}

@@ -4,17 +4,20 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { loadRaw, normalise, ROOT } from './lib/data.mjs'
 import { validateAtlas, validateSettlement } from './lib/checks.mjs'
+import { horizonFeatures } from './lib/modern.mjs'
 import { areaFeatures, buildSettlement, loadSettlementRaw } from './lib/settlement.mjs'
 
 const data = normalise(loadRaw())
 const settlement = buildSettlement(loadSettlementRaw())
+const land = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'land.json'), 'utf8'))
+const horizons = horizonFeatures(settlement, land)
 const setCheck = validateSettlement(settlement, data)
 const { errors, warnings } = validateAtlas(data)
 errors.push(...setCheck.errors); warnings.push(...setCheck.warnings)
 warnings.forEach((w) => console.warn('warning:', w))
 if (errors.length) { errors.forEach((e) => console.error('ERROR:  ', e)); console.error(`\nData build failed: ${errors.length} error(s).`); process.exit(1) }
 // Settlement layer: culture zones, areas and networks. Area shapes (clipped to land) are drawn first, beneath the documented features.
-data.modernGeometry = { ...data.modernGeometry, features: [...areaFeatures(settlement, JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'land.json'), 'utf8'))), ...data.modernGeometry.features] }
+data.modernGeometry = { ...data.modernGeometry, features: [...horizons, ...areaFeatures(settlement, land), ...data.modernGeometry.features] }
 fs.mkdirSync(path.join(ROOT, 'public', 'data'), { recursive: true })
 fs.writeFileSync(path.join(ROOT, 'public', 'data', 'settlement.json'), JSON.stringify(settlement))
 const { modernGeometry, settlementRefs, journeys, worldMaps, stories, scenarios, knowledgeChains, ...atlas } = data

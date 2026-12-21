@@ -1,0 +1,1286 @@
+{
+  "sites": {
+    "kanesh": {
+      "lon": 35.64,
+      "lat": 38.85,
+      "radiusKm": 50,
+      "areas": [
+        "anatolia"
+      ],
+      "name": {
+        "en": "Kaneš",
+        "cs": "Kaneš"
+      }
+    },
+    "ashur": {
+      "lon": 43.26,
+      "lat": 35.46,
+      "radiusKm": 45,
+      "areas": [
+        "mesopotamia"
+      ],
+      "name": {
+        "en": "Aššur",
+        "cs": "Aššur"
+      }
+    },
+    "scioto": {
+      "lon": -83,
+      "lat": 39.35,
+      "radiusKm": 60,
+      "zones": [
+        "adena-hopewell"
+      ],
+      "name": {
+        "en": "Scioto",
+        "cs": "Scioto"
+      }
+    },
+    "berenike": {
+      "lon": 35.45,
+      "lat": 23.93,
+      "radiusKm": 50,
+      "zones": [
+        "egypt-roman"
+      ],
+      "name": {
+        "en": "Berenike",
+        "cs": "Bereniké"
+      }
+    },
+    "kerala": {
+      "lon": 76.22,
+      "lat": 10.16,
+      "radiusKm": 50,
+      "zones": [
+        "tamil-south"
+      ],
+      "name": {
+        "en": "Kerala",
+        "cs": "Kérala"
+      }
+    },
+    "nalanda": {
+      "lon": 85.45,
+      "lat": 25.14,
+      "radiusKm": 45,
+      "areas": [
+        "ganges"
+      ],
+      "name": {
+        "en": "Nālandā",
+        "cs": "Nálanda"
+      }
+    },
+    "changan": {
+      "lon": 108.94,
+      "lat": 34.3,
+      "radiusKm": 55,
+      "zones": [
+        "china-divided-tang"
+      ],
+      "name": {
+        "en": "Chang’an",
+        "cs": "Čchang-an"
+      }
+    },
+    "cairo": {
+      "lon": 31.24,
+      "lat": 30.04,
+      "radiusKm": 55,
+      "zones": [
+        "egypt-islamic"
+      ],
+      "name": {
+        "en": "Cairo",
+        "cs": "Káhira"
+      }
+    },
+    "gao": {
+      "lon": -0.04,
+      "lat": 16.25,
+      "radiusKm": 45,
+      "zones": [
+        "gao-port"
+      ],
+      "name": {
+        "en": "Gao",
+        "cs": "Gao"
+      }
+    },
+    "nanjing": {
+      "lon": 118.8,
+      "lat": 32.06,
+      "radiusKm": 70,
+      "zones": [
+        "yuan-ming-qing-china"
+      ],
+      "name": {
+        "en": "Nanjing",
+        "cs": "Nanking"
+      }
+    },
+    "malindi": {
+      "lon": 40.1,
+      "lat": -3.22,
+      "radiusKm": 45,
+      "zones": [
+        "swahili"
+      ],
+      "name": {
+        "en": "Malindi",
+        "cs": "Malindi"
+      }
+    },
+    "calicut": {
+      "lon": 75.78,
+      "lat": 11.25,
+      "radiusKm": 40,
+      "zones": [
+        "calicut-port"
+      ],
+      "name": {
+        "en": "Calicut",
+        "cs": "Kalikat"
+      }
+    },
+    "malacca": {
+      "lon": 102.26,
+      "lat": 2.24,
+      "radiusKm": 40,
+      "zones": [
+        "malay-world"
+      ],
+      "name": {
+        "en": "Malacca",
+        "cs": "Malakka"
+      }
+    },
+    "barcelona": {
+      "lon": 2.16,
+      "lat": 41.39,
+      "radiusKm": 40,
+      "zones": [
+        "medieval-latin-europe"
+      ],
+      "name": {
+        "en": "Barcelona",
+        "cs": "Barcelona"
+      }
+    },
+    "basel": {
+      "lon": 7.59,
+      "lat": 47.55,
+      "radiusKm": 30,
+      "zones": [
+        "medieval-latin-europe"
+      ],
+      "name": {
+        "en": "Basel",
+        "cs": "Basilej"
+      }
+    },
+    "seville": {
+      "lon": -5.99,
+      "lat": 37.4,
+      "radiusKm": 40,
+      "areas": [
+        "iberia"
+      ],
+      "name": {
+        "en": "Seville",
+        "cs": "Sevilla"
+      }
+    },
+    "hispaniola": {
+      "lon": -72.2,
+      "lat": 19.65,
+      "radiusKm": 60,
+      "zones": [
+        "taino"
+      ],
+      "name": {
+        "en": "Northern Hispaniola",
+        "cs": "Sever Hispanioly"
+      }
+    },
+    "cusco": {
+      "lon": -71.97,
+      "lat": -13.52,
+      "radiusKm": 40,
+      "zones": [
+        "inca-cusco"
+      ],
+      "name": {
+        "en": "Cusco",
+        "cs": "Cusco"
+      }
+    },
+    "quito": {
+      "lon": -78.47,
+      "lat": -0.22,
+      "radiusKm": 40,
+      "zones": [
+        "inca-empire"
+      ],
+      "name": {
+        "en": "Quito",
+        "cs": "Quito"
+      }
+    },
+    "kongo": {
+      "lon": 14.25,
+      "lat": -6.27,
+      "radiusKm": 45,
+      "zones": [
+        "kongo"
+      ],
+      "name": {
+        "en": "Mbanza Kongo",
+        "cs": "Mbanza Kongo"
+      }
+    },
+    "lisbon": {
+      "lon": -9.16,
+      "lat": 38.74,
+      "radiusKm": 35,
+      "zones": [
+        "medieval-latin-europe"
+      ],
+      "name": {
+        "en": "Lisbon",
+        "cs": "Lisabon"
+      }
+    },
+    "tlaxcala": {
+      "lon": -98.24,
+      "lat": 19.31,
+      "radiusKm": 35,
+      "zones": [
+        "nahua-new-spain"
+      ],
+      "name": {
+        "en": "Tlaxcala",
+        "cs": "Tlaxcala"
+      }
+    },
+    "acapulco": {
+      "lon": -99.89,
+      "lat": 16.86,
+      "radiusKm": 35,
+      "zones": [
+        "acapulco-port"
+      ],
+      "name": {
+        "en": "Acapulco",
+        "cs": "Acapulco"
+      }
+    },
+    "manila": {
+      "lon": 120.99,
+      "lat": 14.61,
+      "radiusKm": 35,
+      "zones": [
+        "manila-bay"
+      ],
+      "name": {
+        "en": "Manila",
+        "cs": "Manila"
+      }
+    },
+    "sendai": {
+      "lon": 140.88,
+      "lat": 38.26,
+      "radiusKm": 40,
+      "zones": [
+        "edo-japan"
+      ],
+      "name": {
+        "en": "Sendai",
+        "cs": "Sendai"
+      }
+    },
+    "lima": {
+      "lon": -77.04,
+      "lat": -12.05,
+      "radiusKm": 40,
+      "zones": [
+        "andean-colonial"
+      ],
+      "name": {
+        "en": "Lima",
+        "cs": "Lima"
+      }
+    },
+    "makassar": {
+      "lon": 119.43,
+      "lat": -5.15,
+      "radiusKm": 65,
+      "zones": [
+        "malay-world"
+      ],
+      "name": {
+        "en": "Makassar",
+        "cs": "Makassar"
+      }
+    },
+    "arnhem": {
+      "lon": 136.76,
+      "lat": -12.28,
+      "radiusKm": 85,
+      "zones": [
+        "aboriginal-north"
+      ],
+      "name": {
+        "en": "Arnhem Land",
+        "cs": "Arnhemská země"
+      }
+    },
+    "gisborne": {
+      "lon": 178.02,
+      "lat": -38.65,
+      "radiusKm": 40,
+      "zones": [
+        "maori"
+      ],
+      "name": {
+        "en": "Tūranganui-a-Kiwa",
+        "cs": "Tūranganui-a-Kiwa"
+      }
+    },
+    "huahine": {
+      "lon": -151.0,
+      "lat": -16.73,
+      "radiusKm": 35,
+      "zones": [
+        "society-islanders"
+      ],
+      "name": {
+        "en": "Huahine",
+        "cs": "Huahine"
+      }
+    },
+    "london": {
+      "lon": -0.12,
+      "lat": 51.51,
+      "radiusKm": 30,
+      "areas": [
+        "british-isles"
+      ],
+      "name": {
+        "en": "London",
+        "cs": "Londýn"
+      }
+    },
+    "istanbul": {
+      "lon": 28.96,
+      "lat": 41.02,
+      "radiusKm": 25,
+      "areas": [
+        "anatolia"
+      ],
+      "name": {
+        "en": "Istanbul",
+        "cs": "Istanbul"
+      }
+    },
+    "lahaina": {
+      "lon": -156.66,
+      "lat": 20.89,
+      "radiusKm": 20,
+      "areas": [
+        "hawaii"
+      ],
+      "name": {
+        "en": "Lahainaluna",
+        "cs": "Lahainaluna"
+      }
+    },
+    "guangzhou": {
+      "lon": 113.25,
+      "lat": 23.12,
+      "radiusKm": 45,
+      "areas": [
+        "south-china"
+      ],
+      "name": {
+        "en": "Guangzhou",
+        "cs": "Kanton"
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "kanesh-letters",
+      "evidenceYear": -1900,
+      "refs": [
+        "contact-kanesh"
+      ],
+      "name": {
+        "en": "Letters between Kanesh and Ashur",
+        "cs": "Dopisy mezi Káneší a Aššurem"
+      },
+      "context": {
+        "en": "Merchants in Kanesh sent letters to households and business partners in Ashur. The dates bound a sample of this correspondence, not the whole trade.",
+        "cs": "Obchodníci v Káneši posílali dopisy rodinám a obchodním partnerům v Aššuru. Období vymezuje příklad této korespondence, nikoli celý obchod."
+      },
+      "directions": [
+        {
+          "origin": "kanesh",
+          "targets": [
+            "mesopotamia"
+          ],
+          "lag": 0,
+          "to": -1840,
+          "roles": {
+            "merchant": "probable",
+            "official": "hypothetical",
+            "scholar": "hypothetical"
+          }
+        },
+        {
+          "origin": "ashur",
+          "targets": [
+            "anatolia"
+          ],
+          "lag": 1,
+          "to": -1840,
+          "roles": {
+            "merchant": "probable",
+            "official": "hypothetical",
+            "scholar": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hopewell-materials",
+      "evidenceYear": 1,
+      "refs": [
+        "contact-hopewell"
+      ],
+      "name": {
+        "en": "Great Lakes copper in Hopewell deposits",
+        "cs": "Měď z oblasti Velkých jezer v nálezech kultury Hopewell"
+      },
+      "context": {
+        "en": "The copper travelled. Reports about its source may have travelled too, but the finds cannot establish direct visits or even recognition of the source. The interval samples the early centuries CE.",
+        "cs": "Měď putovala na velkou vzdálenost. Mohly ji doprovázet zprávy o jejím původu. Nálezy nedokládají osobní návštěvy ani to, že místní znali zdroj suroviny. Model zachycuje první staletí našeho letopočtu."
+      },
+      "directions": [
+        {
+          "origin": "scioto",
+          "targets": [
+            "great-lakes"
+          ],
+          "lag": 0,
+          "to": 300,
+          "roles": {
+            "merchant": "hypothetical",
+            "traveller": "hypothetical",
+            "official": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "muziris-cargo",
+      "evidenceYear": 150,
+      "refs": [
+        "contact-muziris",
+        "contact-berenike"
+      ],
+      "name": {
+        "en": "Muziris and the Egyptian Red Sea ports",
+        "cs": "Muziris a egyptské přístavy u Rudého moře"
+      },
+      "context": {
+        "en": "A second-century papyrus concerns a loan and the transport of cargo. Berenike and Myos Hormos are alternative reconstructions of the Red Sea port. The Kerala point is approximate. Neither endpoint fixes the exact location of Muziris.",
+        "cs": "Papyrus z 2. století zmiňuje půjčku a přepravu nákladu. Přístav u Rudého moře mohl ležet v Bereniké nebo v Myos Hormos. Bod v Kérale je orientační, přesná poloha přístavu Muziris je sporná."
+      },
+      "directions": [
+        {
+          "origin": "berenike",
+          "targets": [
+            "deccan-south-india"
+          ],
+          "lag": 0,
+          "to": 175,
+          "roles": {
+            "merchant": "probable",
+            "official": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        },
+        {
+          "origin": "kerala",
+          "targets": [
+            "nile-egypt"
+          ],
+          "lag": 0,
+          "to": 175,
+          "roles": {
+            "merchant": "hypothetical",
+            "official": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nalanda-texts",
+      "evidenceYear": 640,
+      "refs": [
+        "contact-xuanzang",
+        "contact-nalanda"
+      ],
+      "name": {
+        "en": "Xuanzang, Nālandā and the translation of Buddhist texts",
+        "cs": "Süan-cang, Nálanda a překlady buddhistických textů"
+      },
+      "context": {
+        "en": "Xuanzang studied at Nālandā and brought manuscripts back to Chang’an in 645. These windows concern the monastic and translation circles around him. Local awareness of his origin is inferred.",
+        "cs": "Süan-cang studoval v Nálandě a v roce 645 přivezl rukopisy do Čchang-anu. Časová okna se týkají jeho klášterního a překladatelského okruhu. Znalost jeho původu je odhad."
+      },
+      "directions": [
+        {
+          "origin": "nalanda",
+          "targets": [
+            "north-china"
+          ],
+          "lag": 0,
+          "to": 650,
+          "roles": {
+            "scholar": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        },
+        {
+          "origin": "changan",
+          "targets": [
+            "ganges"
+          ],
+          "lag": 5,
+          "to": 664,
+          "roles": {
+            "scholar": "probable",
+            "official": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "musa-pilgrimage",
+      "evidenceYear": 1324,
+      "refs": [
+        "contact-musa"
+      ],
+      "name": {
+        "en": "Mansa Musa’s pilgrimage through Cairo and Gao",
+        "cs": "Pouť Mansy Músy přes Káhiru a Gao"
+      },
+      "context": {
+        "en": "The Mali ruler stopped in Cairo and passed through Gao on the return journey in 1324–25. The report at Gao is a possibility, not testimony from listeners.",
+        "cs": "Vládce Mali se zastavil v Káhiře a při návratu z pouti v letech 1324–1325 prošel městem Gao. Přenos zprávy do Gao je možný, nemáme svědectví posluchačů."
+      },
+      "directions": [
+        {
+          "origin": "cairo",
+          "targets": [
+            "sahel-west"
+          ],
+          "lag": 0,
+          "to": 1334,
+          "roles": {
+            "official": "probable",
+            "merchant": "hypothetical",
+            "scholar": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        },
+        {
+          "origin": "gao",
+          "targets": [
+            "nile-egypt"
+          ],
+          "lag": 1,
+          "to": 1335,
+          "roles": {
+            "official": "hypothetical",
+            "merchant": "hypothetical",
+            "scholar": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "swahili-ming",
+      "evidenceYear": 1415,
+      "refs": [
+        "contact-ming",
+        "contact-malindi"
+      ],
+      "name": {
+        "en": "Malindi and the Ming court",
+        "cs": "Malindi a mingský dvůr"
+      },
+      "context": {
+        "en": "The Chinese record links a 1415 gift to Ma-lin, identified as Malindi. It is not the earlier gift from Bengal. What Swahili intermediaries heard about China is less certain.",
+        "cs": "Čínská zpráva připisuje dar z roku 1415 místu Ma-lin, ztotožňovanému s Malindi. Jde o jiný dar než předchozí z Bengálska. Co se svahilští prostředníci dozvěděli o Číně, je méně jisté."
+      },
+      "directions": [
+        {
+          "origin": "nanjing",
+          "targets": [
+            "swahili-coast"
+          ],
+          "lag": 0,
+          "to": 1433,
+          "roles": {
+            "official": "probable",
+            "scholar": "hypothetical"
+          }
+        },
+        {
+          "origin": "malindi",
+          "targets": [
+            "south-china"
+          ],
+          "lag": 4,
+          "to": 1433,
+          "roles": {
+            "merchant": "hypothetical",
+            "official": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "malacca-calicut",
+      "evidenceYear": 1416,
+      "refs": [
+        "contact-ming",
+        "contact-calicut"
+      ],
+      "name": {
+        "en": "Embassies from Malacca and Calicut",
+        "cs": "Poselstva z Malakky a Kalikatu"
+      },
+      "context": {
+        "en": "The Ming history records envoys in the winter of 1416–17 and an escort mission ending in 1419. The circles around ports are proxies for officials and commercial contacts, not political boundaries.",
+        "cs": "Mingské dějiny zmiňují vyslance v zimě 1416–1417 a doprovodnou výpravu ukončenou roku 1419. Okolí přístavů slouží jako přibližný okruh úředních a obchodních kontaktů."
+      },
+      "directions": [
+        {
+          "origin": "nanjing",
+          "targets": [
+            "maritime-southeast-asia",
+            "deccan-south-india"
+          ],
+          "lag": 1,
+          "to": 1433,
+          "roles": {
+            "official": "probable",
+            "merchant": "hypothetical",
+            "scholar": "hypothetical"
+          }
+        },
+        {
+          "origin": "calicut",
+          "targets": [
+            "south-china"
+          ],
+          "lag": 3,
+          "to": 1433,
+          "roles": {
+            "official": "probable",
+            "merchant": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        },
+        {
+          "origin": "malacca",
+          "targets": [
+            "south-china"
+          ],
+          "lag": 3,
+          "to": 1433,
+          "roles": {
+            "official": "probable",
+            "merchant": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "printed-letter",
+      "evidenceYear": 1493,
+      "refs": [
+        "contact-columbus-print"
+      ],
+      "name": {
+        "en": "Hispaniola in early printed editions of Columbus’s letter",
+        "cs": "Hispaniola v prvních tištěných vydáních Kolumbova dopisu"
+      },
+      "context": {
+        "en": "Barcelona printed a Spanish edition in 1493. A Basel edition of 1494 names Hispaniola. A book in circulation does not identify its readers or guarantee an accurate picture.",
+        "cs": "V Barceloně vyšlo španělské vydání v roce 1493. Basilejské vydání z roku 1494 jmenuje Hispaniolu. Samotné vydání neprozrazuje, kdo knihu četl ani jak přesnou představu si vytvořil."
+      },
+      "directions": [
+        {
+          "origin": "barcelona",
+          "targets": [
+            "greater-antilles"
+          ],
+          "lag": 0,
+          "to": 1497,
+          "roles": {
+            "scholar": "probable",
+            "merchant": "hypothetical",
+            "official": "hypothetical"
+          }
+        },
+        {
+          "origin": "basel",
+          "targets": [
+            "greater-antilles"
+          ],
+          "lag": 1,
+          "to": 1497,
+          "roles": {
+            "scholar": "hypothetical",
+            "merchant": "hypothetical"
+          },
+          "relay": "iberia"
+        }
+      ]
+    },
+    {
+      "id": "taino-return",
+      "evidenceYear": 1493,
+      "refs": [
+        "contact-taino-voyage"
+      ],
+      "name": {
+        "en": "Taíno captives and return voyages",
+        "cs": "Zajatí Taínové a zpáteční plavby"
+      },
+      "context": {
+        "en": "European accounts describe the forced crossing to Spain and two Taíno returning in late 1493. Their own reports are missing. Sharing news in northern Hispaniola the following year is a local hypothesis.",
+        "cs": "Evropské zprávy popisují nucenou cestu do Španělska a návrat dvou Taínů koncem roku 1493. Jejich vlastní výpovědi chybějí. Předání zpráv na severu Hispanioly v dalším roce je místní hypotéza."
+      },
+      "directions": [
+        {
+          "origin": "seville",
+          "targets": [
+            "greater-antilles"
+          ],
+          "lag": 0,
+          "to": 1494,
+          "roles": {
+            "official": "probable",
+            "merchant": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        },
+        {
+          "origin": "hispaniola",
+          "targets": [
+            "iberia"
+          ],
+          "lag": 1,
+          "to": 1500,
+          "roles": {
+            "merchant": "hypothetical",
+            "official": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inka-couriers",
+      "evidenceYear": 1500,
+      "refs": [
+        "contact-chaski"
+      ],
+      "name": {
+        "en": "Chaski messengers between Cusco and Quito",
+        "cs": "Poslové časki mezi Cuscem a Quitem"
+      },
+      "context": {
+        "en": "Runners relayed spoken messages, khipu and goods through the Inka road system. This sample models administrative communication within a year, without assuming that each runner knew the full route.",
+        "cs": "Běžci si v incké silniční síti předávali ústní zprávy, kipu a zboží. Model počítá s přenosem správních zpráv během roku. Každý běžec mohl znát jen část cesty."
+      },
+      "directions": [
+        {
+          "origin": "cusco",
+          "targets": [
+            "northern-andes"
+          ],
+          "lag": 0,
+          "to": 1525,
+          "roles": {
+            "official": "probable",
+            "traveller": "hypothetical"
+          }
+        },
+        {
+          "origin": "quito",
+          "targets": [
+            "central-andes"
+          ],
+          "lag": 0,
+          "to": 1525,
+          "roles": {
+            "official": "probable",
+            "traveller": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kongo-letters",
+      "evidenceYear": 1514,
+      "refs": [
+        "contact-afonso",
+        "contact-kongo"
+      ],
+      "name": {
+        "en": "Afonso I’s letters to the Portuguese king",
+        "cs": "Dopisy Afonsa I. portugalskému králi"
+      },
+      "context": {
+        "en": "Letters of 1514 and 1517 document royal and religious contacts from Kongo. Reports reaching circles in Lisbon after a sailing season are inferred. The letters alone cannot date their reception.",
+        "cs": "Dopisy z let 1514 a 1517 dokládají dvorské a náboženské kontakty z království Kongo. Přenos zpráv do lisabonských kruhů po jedné plavební sezoně je odhad. Dopisy samy dobu přijetí neurčují."
+      },
+      "directions": [
+        {
+          "origin": "kongo",
+          "targets": [
+            "iberia"
+          ],
+          "lag": 0,
+          "to": 1520,
+          "roles": {
+            "official": "probable",
+            "scholar": "hypothetical"
+          }
+        },
+        {
+          "origin": "lisbon",
+          "targets": [
+            "angola-congo-south"
+          ],
+          "lag": 1,
+          "to": 1520,
+          "roles": {
+            "official": "hypothetical",
+            "scholar": "hypothetical",
+            "merchant": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tlaxcala-missions",
+      "evidenceYear": 1535,
+      "refs": [
+        "contact-tlaxcala",
+        "contact-tlaxcala-court"
+      ],
+      "name": {
+        "en": "Tlaxcalan delegations to Spain",
+        "cs": "Tlaxcalánská poselstva do Španělska"
+      },
+      "context": {
+        "en": "Envoys secured royal privileges for Tlaxcala in 1535. Repeated missions support a local council’s awareness of Spain. These records do not extend to every Nahua community.",
+        "cs": "Poselstvo získalo roku 1535 pro Tlaxcalu královská privilegia. Opakované cesty podporují předpoklad, že místní rada věděla o Španělsku. Doklady se nevztahují na všechny komunity Nahuů."
+      },
+      "directions": [
+        {
+          "origin": "tlaxcala",
+          "targets": [
+            "iberia"
+          ],
+          "lag": 0,
+          "to": 1577,
+          "roles": {
+            "official": "probable",
+            "scholar": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pacific-galleons",
+      "evidenceYear": 1571,
+      "refs": [
+        "contact-galleons",
+        "contact-cavite",
+        "contact-acapulco"
+      ],
+      "name": {
+        "en": "Cavite, Manila Bay and Acapulco",
+        "cs": "Cavite, Manilský záliv a Acapulco"
+      },
+      "context": {
+        "en": "The galleon route carried goods, travellers and enslaved people. The model allows one or two seasons from the 1571 port milestone for reports to circulate locally. The timings are estimates.",
+        "cs": "Galeony převážely zboží, cestující i zotročené lidi. Model ponechává od přístavního milníku roku 1571 jednu či dvě plavební sezony na místní šíření zpráv. Doby šíření jsou odhady."
+      },
+      "directions": [
+        {
+          "origin": "manila",
+          "targets": [
+            "central-mexico"
+          ],
+          "lag": 1,
+          "to": 1800,
+          "roles": {
+            "merchant": "probable",
+            "official": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        },
+        {
+          "origin": "acapulco",
+          "targets": [
+            "philippines"
+          ],
+          "lag": 2,
+          "to": 1800,
+          "roles": {
+            "merchant": "probable",
+            "official": "hypothetical",
+            "commoner": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "porcelain-relay",
+      "evidenceYear": 1571,
+      "refs": [
+        "contact-galleons",
+        "contact-cavite"
+      ],
+      "name": {
+        "en": "Reports about Chinese goods via Manila",
+        "cs": "Zprávy o čínském zboží přes Manilu"
+      },
+      "context": {
+        "en": "Porcelain passed through Manila. After several voyages, port traders in Acapulco might have heard where it came from. Five years is an illustrative delay. No further contacts follow from this report.",
+        "cs": "Porcelán putoval přes Manilu. Po několika plavbách se obchodníci v Acapulcu mohli dozvědět, odkud pochází. Pět let je ilustrativní odstup. Z této zprávy se další kontakty neodvozují."
+      },
+      "directions": [
+        {
+          "origin": "acapulco",
+          "targets": [
+            "south-china"
+          ],
+          "lag": 5,
+          "to": 1800,
+          "roles": {
+            "merchant": "hypothetical",
+            "official": "hypothetical"
+          },
+          "relay": "philippines"
+        }
+      ]
+    },
+    {
+      "id": "keicho-embassy",
+      "evidenceYear": 1613,
+      "refs": [
+        "contact-keicho-jp",
+        "contact-keicho-es"
+      ],
+      "name": {
+        "en": "The Keichō embassy from Sendai",
+        "cs": "Poselstvo Keičó ze Sendai"
+      },
+      "context": {
+        "en": "Date Masamune’s letter was presented in Seville in 1614. Hasekura returned in 1620 after visiting Mexico, Spain and Rome. The model dates a possible report of the journey, not the first knowledge of those places.",
+        "cs": "Dopis knížete Date Masamuneho byl předán v Seville roku 1614. Hasekura se po cestě přes Mexiko, Španělsko a Řím vrátil roku 1620. Model datuje možnou zprávu o cestě. Tato místa mohla být známa už dříve."
+      },
+      "directions": [
+        {
+          "origin": "seville",
+          "targets": [
+            "japan"
+          ],
+          "lag": 1,
+          "to": 1620,
+          "roles": {
+            "official": "probable",
+            "merchant": "hypothetical",
+            "scholar": "hypothetical"
+          }
+        },
+        {
+          "origin": "sendai",
+          "targets": [
+            "central-mexico",
+            "italy",
+            "iberia"
+          ],
+          "lag": 7,
+          "to": 1622,
+          "roles": {
+            "official": "probable",
+            "scholar": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poma-manuscript",
+      "evidenceYear": 1615,
+      "refs": [
+        "contact-poma"
+      ],
+      "name": {
+        "en": "Guaman Poma and the Spanish king",
+        "cs": "Guaman Poma a španělský král"
+      },
+      "context": {
+        "en": "The Andean author addressed his chronicle to the Spanish king. A short window in Lima reflects possible conversations there. Neither delivery to the king nor wide readership is assumed.",
+        "cs": "Andský autor adresoval kroniku španělskému králi. Krátké období v Limě zachycuje možnost místních rozhovorů. Model nepředpokládá doručení králi ani široký okruh čtenářů."
+      },
+      "directions": [
+        {
+          "origin": "lima",
+          "targets": [
+            "iberia"
+          ],
+          "lag": 0,
+          "to": 1616,
+          "roles": {
+            "scholar": "hypothetical",
+            "official": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trepang-season",
+      "evidenceYear": 1700,
+      "refs": [
+        "contact-makasar"
+      ],
+      "name": {
+        "en": "Makasar voyages to Arnhem Land",
+        "cs": "Plavby z Makassaru do Arnhemské země"
+      },
+      "context": {
+        "en": "Seasonal trepang fishing brought visitors from Sulawesi into contact with Aboriginal communities. The start is approximate. Five seasons for news of visitors’ origins to circulate on shore is a hypothesis.",
+        "cs": "Sezonní lov sumýšů přivedl námořníky ze Sulawesi do styku s původními obyvateli Austrálie. Počátek je přibližný. Pět sezon pro šíření zpráv o původu návštěvníků na pobřeží je hypotéza."
+      },
+      "directions": [
+        {
+          "origin": "makassar",
+          "targets": [
+            "northern-australia"
+          ],
+          "lag": 0,
+          "to": 1800,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        },
+        {
+          "origin": "arnhem",
+          "targets": [
+            "wallacea"
+          ],
+          "lag": 5,
+          "to": 1800,
+          "roles": {
+            "merchant": "hypothetical",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tupaia-translation",
+      "evidenceYear": 1769,
+      "refs": [
+        "contact-tupaia-nz",
+        "contact-tupaia"
+      ],
+      "name": {
+        "en": "Tupaia at Tūranganui-a-Kiwa",
+        "cs": "Tupaia v zátoce Tūranganui-a-Kiwa"
+      },
+      "context": {
+        "en": "Tupaia interpreted during violent encounters with Māori in October 1769. The possibility of learning about his Polynesian origins does not imply local knowledge of Britain.",
+        "cs": "Tupaia tlumočil během násilných střetů s Māori v říjnu 1769. Možnost dozvědět se o jeho polynéském původu sama o sobě nedokládá místní znalost Británie."
+      },
+      "directions": [
+        {
+          "origin": "gisborne",
+          "targets": [
+            "eastern-polynesia"
+          ],
+          "lag": 0,
+          "to": 1770,
+          "roles": {
+            "merchant": "hypothetical",
+            "traveller": "hypothetical",
+            "official": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mai-return",
+      "evidenceYear": 1774,
+      "refs": [
+        "contact-mai",
+        "contact-mai-return"
+      ],
+      "name": {
+        "en": "Mai in London and Huahine",
+        "cs": "Mai v Londýně a na ostrově Huahine"
+      },
+      "context": {
+        "en": "Mai stayed in Britain from 1774 to 1776 and arrived back in the Society Islands in 1777. His journey provides a route for oral reports on Huahine. Their content and audience remain uncertain.",
+        "cs": "Mai pobýval v Británii v letech 1774 až 1776 a roku 1777 se vrátil na Společenské ostrovy. Jeho cesta mohla být zdrojem ústních zpráv na ostrově Huahine. Jejich obsah a okruh posluchačů jsou nejisté."
+      },
+      "directions": [
+        {
+          "origin": "london",
+          "targets": [
+            "eastern-polynesia"
+          ],
+          "lag": 0,
+          "to": 1777,
+          "roles": {
+            "scholar": "probable",
+            "official": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        },
+        {
+          "origin": "huahine",
+          "targets": [
+            "british-isles"
+          ],
+          "lag": 3,
+          "to": 1779,
+          "roles": {
+            "merchant": "hypothetical",
+            "official": "hypothetical",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cedid-atlas",
+      "evidenceYear": 1804,
+      "refs": [
+        "contact-cedid",
+        "contact-cedid-map"
+      ],
+      "name": {
+        "en": "A world atlas for the Ottoman reform programme",
+        "cs": "Atlas světa pro osmanské reformy"
+      },
+      "context": {
+        "en": "The engineering school press in Istanbul printed just fifty copies of the Cedid atlas in 1803 or 1804. Only readers and officials near the press are modelled. The selected continents illustrate the reach of a printed world map.",
+        "cs": "Tiskárna technické školy v Istanbulu vydala roku 1803 nebo 1804 jen padesát výtisků atlasu Cedid. Model uvažuje o čtenářích a úřednících v okolí tiskárny. Výběr světadílů ukazuje, co mohla přiblížit tištěná mapa světa."
+      },
+      "directions": [
+        {
+          "origin": "istanbul",
+          "targets": [
+            "horizon-africa",
+            "horizon-north-america",
+            "horizon-south-america"
+          ],
+          "lag": 0,
+          "to": 1840,
+          "roles": {
+            "official": "hypothetical",
+            "scholar": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lahaina-school",
+      "evidenceYear": 1840,
+      "refs": [
+        "contact-lahaina",
+        "contact-lahaina-students",
+        "contact-lahaina-asia"
+      ],
+      "name": {
+        "en": "Hawaiian students engrave the world",
+        "cs": "Havajští studenti ryjí mapy světa"
+      },
+      "context": {
+        "en": "Students at Lahainaluna engraved maps. A schoolbook in Hawaiian from 1840 pairs regional maps with questions. The 1842 Asia plate identifies Kepohoni. The model suggests possible access near the school, without assuming that every reader saw these pages.",
+        "cs": "Studenti v Lahainaluně ryli mapy. Havajská učebnice z roku 1840 spojuje mapy světadílů s otázkami. Na rytině Asie z vydání roku 1842 je podepsán Kepohoni. Model odhaduje dostupnost v okolí školy. Kdo přesně tyto stránky viděl, nevíme."
+      },
+      "directions": [
+        {
+          "origin": "lahaina",
+          "targets": [
+            "horizon-north-america",
+            "horizon-south-america",
+            "horizon-asia",
+            "horizon-europe",
+            "horizon-africa"
+          ],
+          "lag": 0,
+          "to": 1880,
+          "roles": {
+            "scholar": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wei-maps",
+      "evidenceYear": 1844,
+      "refs": [
+        "contact-wei"
+      ],
+      "name": {
+        "en": "European affairs in Wei Yuan’s geography",
+        "cs": "Evropské záležitosti v zeměpisu Wej Jüana"
+      },
+      "context": {
+        "en": "The Haiguo tuzhi of 1844 combined maps with accounts drawing on earlier translations commissioned at Guangzhou. A local readership is a hypothesis based on that connection. The text does not count readers or prove where they lived.",
+        "cs": "Dílo Chaj-kuo tchu-č’ z roku 1844 spojilo mapy s texty čerpajícími ze starších překladů pořízených v Kantonu. Místní čtenářský okruh je odhadem na základě této souvislosti. Pramen neudává počty ani bydliště čtenářů."
+      },
+      "directions": [
+        {
+          "origin": "guangzhou",
+          "targets": [
+            "horizon-europe"
+          ],
+          "lag": 0,
+          "to": 1890,
+          "roles": {
+            "scholar": "hypothetical",
+            "official": "hypothetical"
+          }
+        }
+      ]
+    }
+  ]
+}

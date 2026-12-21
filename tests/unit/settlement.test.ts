@@ -57,7 +57,9 @@ describe('settlement: examples from the brief', () => {
 describe('knowledge-area geometry', () => {
   it('every map feature (including the area features) has a finite label anchor, area and kind: the detail map places label markers from them', () => {
     const geo = JSON.parse(fs.readFileSync('public/data/geometry.json', 'utf8')) as GeoJSON.FeatureCollection
-    const areas = geo.features.filter((f) => String(f.id).startsWith('area-'))
+    const allAreas = geo.features.filter((f) => String(f.id).startsWith('area-'))
+    const areas = allAreas.filter((f) => !String(f.id).startsWith('area-horizon-'))
+    expect(allAreas.length - areas.length).toBe(7)
     expect(areas.length).toBe(S.areas.length)
     for (const f of geo.features) {
       const pr = f.properties as { label?: number[]; area?: number; kind?: string }

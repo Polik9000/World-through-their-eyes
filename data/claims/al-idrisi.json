@@ -43,19 +43,43 @@
   "perspectiveId": "al-idrisi",
   "featureId": "italy",
   "knowledgeType": "visited",
-  "firstDocumentedYear": 1138,
+  "firstDocumentedYear": 1154,
   "confidence": "probable",
   "evidenceType": "secondary_academic",
   "citations": [
    {
     "sourceId": "ahmad-1992",
-    "locator": "Life at the court of Roger II"
+    "locator": "p. 156, opening biography and note 3, Palermo and date of arrival"
    }
   ],
-  "description": "Worked in Palermo for Roger II from about 1138.",
+  "description": "Al-Idrisi was at the court of Roger II in Palermo by 1154, when he finished his geographical work.",
   "historicalName": "Siqilliya",
   "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-20",
+   "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+   "edition": "S. Maqbul Ahmad, Cartography of al-Sharīf al-Idrīsī, The History of Cartography 2.1 (1992), ch. 7, University of Chicago Press.",
+   "passageNote": "The biography gives an approximate invitation date and January 1154 for completion. Note 3 distinguishes a customary arrival estimate from evidence for attendance at court.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Presence in Palermo cannot establish travel across mainland Italy.",
+   "corrections": [
+    "Moved 1138 to the optional possible layer. The main view now starts in 1154."
+   ]
+  },
+  "interpretationNotes": "The often cited arrival in 1138 is a conjecture. The region on the map only locates Palermo in Sicily.",
+  "dimensions": [
+   "location"
+  ]
  },
  {
   "id": "al-idrisi-anatolia-visited-1115",
@@ -414,16 +438,42 @@
   "knowledgeType": "mentioned",
   "firstDocumentedYear": 1154,
   "confidence": "probable",
-  "evidenceType": "primary_source",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
-    "sourceId": "idrisi-nuzhat",
-    "locator": "Climate 1 (Mountains of the Moon)"
+    "sourceId": "ahmad-1992",
+    "locator": "pp. 161–162, fig. 7.1 and adjoining text, p. 165, figs. 7.10–12"
    }
   ],
-  "description": "The sources of the Nile in the Mountains of the Moon, inherited from Ptolemy.",
+  "description": "The circular maps place the sources of the Nile south of the equator in the Mountains of the Moon. The sectional maps trace the river across three climates.",
   "historicalName": "Jabal al-Qamar",
-  "earliestPossibleYear": 1138
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-20",
+   "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+   "edition": "S. Maqbul Ahmad, Cartography of al-Sharīf al-Idrīsī, The History of Cartography 2.1 (1992), ch. 7, University of Chicago Press.",
+   "passageNote": "Ahmad describes the southern placement in the circular tradition, then illustrates the source, course and delta in three sectional views in Ayasofya 3502.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Surviving images are copies. The marker is not a surveyed location.",
+   "corrections": [
+    "Removed an unexamined claim of direct inheritance from Ptolemy and cited the reproduced maps."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "cosmology",
+   "direction"
+  ],
+  "interpretationNotes": "The circle on the modern map is a schematic reference. No modern mountain range can be inferred from this symbol."
  },
  {
   "id": "al-idrisi-atlantic-ocean-legendary-1154",
@@ -454,12 +504,37 @@
   "citations": [
    {
     "sourceId": "ahmad-1992",
-    "locator": "Description of the Tabula Rogeriana (south-up orientation)"
+    "locator": "pp. 160–162, fig. 7.1 (Paris, BnF arabe 2221), and p. 169 on the eastern junction"
    }
   ],
-  "description": "The Tabula Rogeriana shows southern land linking Africa with the east, closing the Indian Ocean as Ptolemy had.",
+  "description": "In the circular maps of al-Idrisi’s work, eastern Africa bends far to the east. Land bounds the Indian Ocean to the south, but a passage remains open on the eastern side.",
   "historicalName": "Bahr al-Hind",
-  "earliestPossibleYear": 1138,
-  "interpretationNotes": "Needs checking against high-resolution images of the map."
+  "earliestPossibleYear": null,
+  "interpretationNotes": "The error concerns the shape of the southern coast. The oldest surviving circular copy cited by Ahmad dates to 1300. The work itself was completed in 1154.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedBy": "ai_assistant",
+   "checkedOn": "2026-12-20",
+   "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+   "edition": "S. Maqbul Ahmad, Cartography of al-Sharīf al-Idrīsī, The History of Cartography 2.1 (1992), ch. 7, University of Chicago Press.",
+   "passageNote": "Ahmad distinguishes the eastern outlet of the Indian Ocean in surviving circular copies from the surrounding southern land. Both the text and the map refer to an eastern junction, at different latitudes.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The small circular map is not mentioned in the text, and surviving manuscripts are later copies. No single original outline is asserted.",
+   "corrections": [
+    "Replaced the claim of complete Ptolemaic closure. Kept misconception only for the southern land and removed the unsupported early display from 1138."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "shape",
+   "connectivity"
+  ]
  }
 ]

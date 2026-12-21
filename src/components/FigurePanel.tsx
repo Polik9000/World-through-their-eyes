@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import type { Atlas } from '../lib/types'
 import type { FigurePos, FigureResult, RoleId } from '../lib/figure'
+import { horizons } from '../lib/modern'
 import { formatPos } from '../lib/figure'
 import type { Key, T } from '../i18n'
 import { baseIdOf } from '../lib/coverage'
 import { areaOf, txt, type Settlement, type Pos } from '../lib/settlement'
 import { informationTier, isLocalId, type Evidence } from '../lib/local'
+import { formatYear } from '../lib/years'
 import { REGION_FACTOR, roundReach } from '../lib/reach'
 
 /** "Who am I here and now": the local person the figure stands for, what that person probably knew, and how far that can be trusted.
@@ -26,11 +28,11 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
   const observerView = mode === 'known' || mode === 'recon' || mode === 'transmission' || mode === 'compare'
   const manualDoc = manual && !isLocalId(manual) ? manual : null
   const pname = (id: string) => atlas.perspectives.find((p) => p.id === id)?.shortName ?? id
-  const aname = (id: string) => { const a = areaOf(settlement, id); return a ? txt(a.name, lang) : id }
+  const aname = (id: string) => { const a = areaOf(settlement, id) ?? horizons.find(h=>h.id===id); return a ? txt(a.name, lang) : id }
   const list = (ids: string[], max = 6) => ids.slice(0, max).map(aname).join(', ') + (ids.length > max ? ` +${ids.length - max}` : '')
   const reports = result.reports.slice(0, 5)
   const others = result.candidates.filter((z) => z.id !== result.zone?.id)
-  const sources = [...new Set([...(obs?.epoch?.refs ?? []), ...(obs?.channels.flatMap(c=>c.refs) ?? [])])]
+  const sources = [...new Set([...(obs?.epoch?.refs ?? []), ...(obs?.horizon?.refs ?? []), ...(obs?.channels.flatMap(c=>c.refs) ?? [])])]
   const trans = loc.status === 'ok' ? loc.transition : undefined
   return (
     <aside className={`figure-panel${open ? '' : ' collapsed'}`} role="region" aria-label={t('fgFigure')} data-testid="figure-panel">
@@ -57,6 +59,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
         <h2>{t('fgKnowTitle')}</h2>
         <ul className="fig-counts">
           <li data-tier="documented"><b>{obs.counts.documented}</b> <span>{t('fgTierDocumented')}</span></li>
+          {obs.counts.inferred > 0 && <li data-tier="inferred"><b>{obs.counts.inferred}</b> <span>{t('supportIndirect')}</span></li>}
           {evidence === 'reconstruction' && <li data-tier="probable"><b>{obs.counts.probable}</b> <span>{t('fgTierProbable')}</span></li>}
           {evidence === 'reconstruction' && <li data-tier="hypothetical"><b>{obs.counts.hypothetical}</b> <span>{t('fgTierHypothetical')}</span></li>}
         </ul>
@@ -68,16 +71,24 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
         {evidence === 'reconstruction' && (obs.epoch || obs.channels.length > 0) && <div data-testid="information">
           {obs.epoch && <p>{txt(obs.epoch.name,lang)}</p>}
           <p className="note">{t('fgInfoLimit')}</p>
-          {obs.channels.length > 0 && <>
+          {obs.horizon && <p className="horizon-summary" data-testid="horizon-summary">{txt(obs.horizon.summary,lang)}</p>}
+          {(obs.epoch || obs.channels.length > 0) && <>
             <label>{t('fgAccess')} <select data-testid="information-access" value={obs.access}
               onChange={e=>onAccess?.(e.target.value as typeof obs.access)}>
               <option value="baseline">{t('fgBaseline')}</option>
               <option value="restricted">{t('fgRestricted')}</option>
               <option value="connected">{t('fgConnected')}</option>
             </select></label>
-            {obs.channels.map((c,i)=><p key={i}>{txt(c.name,lang)} → {list(c.targets)} · <b>{
+            {obs.channels.map((c,i)=><div key={c.id ?? i}><p>{txt(c.name,lang)} → {list(c.targets)} · <b>{
               !informationTier(c,role,obs.access) ? t('fgContextOnly')
-              : informationTier(c,role,obs.access) === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical')}</b></p>)}
+              : informationTier(c,role,obs.access) === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical')}</b></p>
+              {c.context && <details><summary>{t('traceWindow')} · {formatYear(c.from)} – {formatYear(c.to)}</summary>
+                <p>{txt(c.context,lang)}</p>
+                <p className="note">{t('traceEnd')}</p>
+                {c.site && <p className="note">{formatPos(c.site)} · {c.site.radiusKm} km · {t('scopeApprox')}</p>}
+                {c.evidenceYear != null && <p>{t('p6EvidenceDate')} · {formatYear(c.evidenceYear)}</p>}
+                {c.refs.map(id => <p key={id}><a target="_blank" rel="noreferrer" href={settlement.bibliography[id].url}>{settlement.bibliography[id].title}</a></p>)}
+              </details>}</div>)}
           </>}
           <details><summary>{t('reconBackground')}</summary>
             {sources.map(id=><p key={id}><a href={settlement.bibliography[id].url} target="_blank" rel="noreferrer">{settlement.bibliography[id].title}</a></p>)}

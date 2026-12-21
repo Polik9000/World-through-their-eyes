@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import readme from '../../README.md?raw'
+import { counts } from '../../data/research/queue.json'
 // @ts-expect-error plain ESM script modules
 import { loadRaw, normalise } from '../../scripts/lib/data.mjs'
 // @ts-expect-error plain ESM script modules
@@ -11,6 +13,11 @@ const errs = (d: unknown) => (validateAtlas(d) as { errors: string[] }).errors
 const withClaim = (mut: (c: any) => void) => { const d = clone(prod()); mut(d.claims[0]); return errs(d).join('\n') }
 
 describe('claim-level verification rules', () => {
+  it('keeps the public count of outstanding passage checks in sync with the research queue', () => {
+    const pending = prod().claims.filter((c: any) => !['passage_supports', 'expert_reviewed'].includes(c.verification.level))
+    expect(counts.queued).toBe(pending.length)
+    expect(readme).toContain(`${counts.queued} claims still await passage-level verification`)
+  })
   it('defaults a claim without a verification record to unreviewed', () => {
     const raw = loadRaw(); const { verification: _v, ...bare } = raw.claims.find((c: any) => !c.verification) ?? raw.claims[0]
     expect(normalise({ ...raw, claims: [bare] }).claims[0].verification.level).toBe('unreviewed')

@@ -4833,5 +4833,25 @@
   },
   "geometryNotes": "Deliberately not placed. The Periplus (section 64) says only that the great inland city of Thina lies \"under the Lesser Bear\", that silk comes from it by land through Bactria to Barygaza and by the Ganges, and that few merchants come from it. McCrindle (1879) suggested Singan-fu; later scholars debate it. The atlas gives no coordinate.",
   "disputed": true
+ },
+ {
+  "id": "huangzhi",
+  "modernName": "Huangzhi (Book of Han)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The itinerary mentions several sea legs and a land crossing. No secure correspondence with a modern country is assumed.",
+  "disputed": true
+ },
+ {
+  "id": "chryse-periplus",
+  "modernName": "Chryse (Periplus)",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Section 63 uses the name for both a continental extremity and an island near the Ganges. A single modern outline would conceal that ambiguity.",
+  "disputed": true
  }
 ]

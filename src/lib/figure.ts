@@ -2,7 +2,7 @@
 // Pure and deterministic. Who the person is comes from the settlement layer (src/lib/settlement.ts), never from who merely wrote about the place,
 // and what they probably knew from src/lib/local.ts. Where nobody lived (open sea, ice, not yet settled, beyond the model's range) the result says so:
 // no unrelated perspective is ever substituted.
-import { geoContains, geoDistance } from 'd3-geo'
+import { geoContains, geoDistance, geoBounds } from 'd3-geo'
 import { forProjection } from '../components/World'
 import { CLASS_ORDER, perspectiveExistsAt, resolveKnowledge, type Index } from './resolve'
 import type { KnowledgeClass, ScenarioIndexEntry } from './types'
@@ -37,7 +37,7 @@ export interface FigureResult {
   /** The nearest place with a local perspective, offered when this one has none. */
   nearest?: (Pos & { km: number }) | null
 }
-type Shape = { id: string; g: GeoJSON.Geometry; point: boolean }
+type Shape = { id: string; g: GeoJSON.Geometry; point: boolean; bounds: ReturnType<typeof geoBounds> | null }
 const shapeCache = new WeakMap<object, Shape[]>()
 function shapesOf(fc: GeoJSON.FeatureCollection): Shape[] {
   let s = shapeCache.get(fc)
@@ -45,7 +45,10 @@ function shapesOf(fc: GeoJSON.FeatureCollection): Shape[] {
     s = []
     for (const f of fc.features) {
       const id = String(f.id ?? f.properties?.id ?? ''); if (!id || !f.geometry || id.startsWith('area-')) continue
-      s.push({ id, g: f.geometry.type === 'Point' ? f.geometry : forProjection(f.geometry), point: f.geometry.type === 'Point' })
+      const point = f.geometry.type === 'Point'
+      const g = point ? f.geometry : forProjection(f.geometry)
+      // Spherical bounds include great-circle extrema and antimeridian crossings.
+      s.push({ id, g, point, bounds: point ? null : geoBounds(g as never) })
     }
     shapeCache.set(fc, s)
   }
@@ -56,13 +59,28 @@ export function featuresAt(fc: GeoJSON.FeatureCollection, pos: FigurePos): strin
   const out: string[] = []
   for (const s of shapesOf(fc)) {
     if (s.point) { const c = (s.g as GeoJSON.Point).coordinates; if (geoDistance([c[0], c[1]], [pos.lon, pos.lat]) * 6371 <= NEAR_KM) out.push(s.id) }
-    else if (geoContains(s.g as never, [pos.lon, pos.lat])) out.push(s.id)
+    else {
+      const [[west,south],[east,north]] = s.bounds!
+      if (pos.lat < south || pos.lat > north) continue
+      if (west <= east ? (pos.lon < west || pos.lon > east) : (pos.lon < west && pos.lon > east)) continue
+      if (geoContains(s.g as never, [pos.lon, pos.lat])) out.push(s.id)
+    }
   }
   return out
 }
+// A timeline drag reuses one coordinate for many years. Cache only the most
+// recent point for each immutable geometry, never a user's trail of locations.
+const lastPoint = new WeakMap<object, { lon: number; lat: number; ids: string[] }>()
+function localFeatures(fc: GeoJSON.FeatureCollection, pos: FigurePos): string[] {
+  const cached = lastPoint.get(fc)
+  if (cached && cached.lon === pos.lon && cached.lat === pos.lat) return cached.ids.slice()
+  const ids = featuresAt(fc, pos)
+  lastPoint.set(fc, { ...pos, ids })
+  return ids.slice()
+}
 export function figureAt(ctx: LocalCtx, land: Land, pos: FigurePos, year: number, role: RoleId, evidence: Evidence, lang: Lang | string, pick?: string | null, withReports = true): FigureResult {
   const { index, S, geometry } = ctx
-  const here = featuresAt(geometry, pos), set = new Set(here)
+  const here = localFeatures(geometry, pos), set = new Set(here)
   const located = locate(S, land, pos, year)
   const candidates = located.status === 'ok' ? candidatesAt(S, pos, year) : []
   // A manual choice among the candidates (zone id) is honoured while it is still a candidate; otherwise the model's best.
@@ -85,19 +103,21 @@ export function figureAt(ctx: LocalCtx, land: Land, pos: FigurePos, year: number
   return { here, located, zone, candidates, ambiguous, observer, scenarios, reports, nearest }
 }
 /** Years at which the picture at a fixed place changes: a society begins or ends there, or its exchange networks and records do. Sorted, no year 0. */
-export function figureChangeYears(ctx: LocalCtx, land: Land, pos: FigurePos, _role?: RoleId): number[] {
+export function figureChangeYears(ctx: LocalCtx, land: Land, pos: FigurePos, role?: RoleId, evidence?: Evidence): number[] {
   const ys = new Set<number>()
   for (const seg of cultureStrip(ctx.S, land, pos)) {
     ys.add(seg.from)
     const z = seg.zoneId ? ctx.S.zones.find((q) => q.id === seg.zoneId) : undefined
-    if (z) for (const y of observerChangeYears(ctx, z)) if (y >= seg.from && y <= seg.to) ys.add(y)
+    if (z) for (const y of observerChangeYears(ctx, z, pos, role, evidence)) if (y >= seg.from && y <= seg.to) ys.add(y)
   }
   return [...ys].filter((y) => y !== 0 && y >= ctx.S.range.from && y <= ctx.S.range.to).sort((a, b) => a - b)
 }
 export const formatPos = (p: FigurePos) => `${Math.abs(p.lat).toFixed(1)}° ${p.lat >= 0 ? 'N' : 'S'}, ${Math.abs(p.lon).toFixed(1)}° ${p.lon >= 0 ? 'E' : 'W'}`
 export const parsePos = (v: string | null): FigurePos | null => {
   if (!v) return null
-  const [lon, lat] = v.split(',').map(Number)
+  const parts = v.split(',')
+  if (parts.length !== 2 || parts.some(p => !p.trim())) return null
+  const [lon, lat] = parts.map(Number)
   return Number.isFinite(lon) && Number.isFinite(lat) && Math.abs(lon) <= 180 && Math.abs(lat) <= 85 ? { lon, lat } : null
 }
 // A rounded URL can move a coastal observer across the land mask on reload.

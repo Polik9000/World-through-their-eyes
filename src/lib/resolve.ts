@@ -18,7 +18,10 @@ import { formatYear } from './years'
  *  - Different beliefs coexist: a misconception does not delete a positive claim; both stay listed and `conflict` is set.
  *  - Individuals do not inherit community knowledge unless includeCommunity is on; such views are tagged community_accessible.
  */
-export interface ResolveOptions { includeCommunity?: boolean; includePossible?: boolean }
+export interface ResolveOptions { includeCommunity?: boolean; includePossible?: boolean
+  /** Optional attribution filter applied to live, non-superseded evidence before ranking. */
+  filterViews?: (views: ClaimView[]) => ClaimView[]
+}
 export type ClaimTemporalState = 'active' | 'inferred' | 'possible' | 'lapsed' | 'ended' | 'future'
 /** `reconstructed`: a modelled estimate of what a local inhabitant probably (or hypothetically) knew. It is never a documented fact and is kept out of coverage statistics. */
 export type FeatureStatus = 'documented' | 'inferred' | 'possible' | 'lapsed' | 'reconstructed'
@@ -138,7 +141,8 @@ export function resolveKnowledge(index: Index, perspectiveId: string, year: numb
       }
     }
   }
-  for (const [fid, views] of perFeature) {
+  for (const [fid, pool] of perFeature) {
+    const views = opts.filterViews ? opts.filterViews(pool) : pool
     if (!views.length) continue
     // Community claims never override the individual's own active claims; they can only fill gaps.
     const ownActive = views.filter((v) => v.via === 'own' && v.state === 'active')

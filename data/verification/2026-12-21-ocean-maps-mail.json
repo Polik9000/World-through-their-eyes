@@ -605,7 +605,7 @@
    "url": "https://natlib.govt.nz/records/22780802",
    "access": {
     "exists": "confirmed",
-    "accessible": "open_full_text",
+    "accessible": "open_catalogue_only",
     "checkedOn": "2026-12-21",
     "urls": [
      "https://natlib.govt.nz/records/22780802",

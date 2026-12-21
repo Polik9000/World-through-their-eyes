@@ -4,7 +4,7 @@
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
   "total": 655,
-  "queued": 51,
+  "queued": 44,
   "readableViaAutomatedRoute": 0
  },
  "sourcesByQueuedClaims": {
@@ -12,15 +12,12 @@
   "berggren-jones-2000": 6,
   "idrisi-nuzhat": 6,
   "masudi": 4,
-  "hanshu": 4,
-  "shiji": 3,
   "sulayman": 3,
   "catalan-atlas": 3,
   "carpine": 2,
   "rubruck": 2,
   "ibn-hawqal": 2,
   "gurevich-1985": 2,
-  "hulsewe-loewe": 1,
   "hereford": 1,
   "hoc1": 1,
   "jacopo-angeli": 1,
@@ -28,7 +25,6 @@
   "otto-freising": 1,
   "morison-1942": 1,
   "flint-1992": 1,
-  "hou-hanshu": 1,
   "landnamabok": 1,
   "ibn-fadlan": 1,
   "alvares": 1,
@@ -39,8 +35,7 @@
   "dicuil": 1,
   "cadamosto": 1,
   "caminha": 1,
-  "fra-mauro": 1,
-  "hoc2-2": 1
+  "fra-mauro": 1
  },
  "items": [
   {
@@ -86,66 +81,6 @@
      "sourceId": "masudi",
      "locator": "Muruj al-dhahab (voyage of Khashkhash into the Ocean)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "han-china-penglai-legendary--110",
-   "perspectiveId": "han-china",
-   "featureId": "penglai",
-   "knowledgeType": "legendary",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (legendary) needs a close reading",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "shiji",
-     "locator": "Ch. 28 (Fengshan shu: expeditions to find the isles of the immortals)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "match": {},
-     "route": "ctext",
-     "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "han-china-tarim-basin-visited--60",
-   "perspectiveId": "han-china",
-   "featureId": "tarim-basin",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "hanshu",
-     "locator": "Ch. 96 (Xiyu zhuan, Western Regions)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "locator_checked",
-     "match": {},
-     "route": "ctext",
-     "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
-     "automatable": false
-    },
-    {
-     "sourceId": "hulsewe-loewe",
-     "locator": "Translation of Hanshu 96",
-     "sourceKind": "secondary_academic",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
@@ -463,31 +398,6 @@
    ]
   },
   {
-   "claimId": "han-china-japan-reliable-57",
-   "perspectiveId": "han-china",
-   "featureId": "japan",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 35,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "hou-hanshu",
-     "locator": "Ch. 85 (Wo; embassy of 57 CE and the gold seal)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "match": {},
-     "route": "ctext",
-     "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "norse-iceland-visited-874",
    "perspectiveId": "norse",
    "featureId": "iceland",
@@ -652,66 +562,6 @@
      "sourceVerification": "locator_checked",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "han-china-korea-visited--108",
-   "perspectiveId": "han-china",
-   "featureId": "korea",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "shiji",
-     "locator": "Ch. 115 (Chaoxian liezhuan)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "match": {},
-     "route": "ctext",
-     "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
-     "automatable": false
-    },
-    {
-     "sourceId": "hanshu",
-     "locator": "Ch. 28B",
-     "sourceKind": "primary_text",
-     "sourceVerification": "locator_checked",
-     "match": {},
-     "route": "ctext",
-     "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "han-china-mongolia-reliable--100",
-   "perspectiveId": "han-china",
-   "featureId": "mongolia",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "shiji",
-     "locator": "Ch. 110 (Xiongnu liezhuan)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "match": {},
-     "route": "ctext",
-     "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
      "automatable": false
     }
    ]
@@ -1289,59 +1139,6 @@
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "han-china-china-visited-80",
-   "perspectiveId": "han-china",
-   "featureId": "han-core",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "hanshu",
-     "locator": "Ch. 28 (geographical treatise, Dili zhi)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "locator_checked",
-     "match": {},
-     "route": "ctext",
-     "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
-     "automatable": false
-    },
-    {
-     "sourceId": "hoc2-2",
-     "locator": "Chapter on Han-era maps (e.g. the Mawangdui finds)",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "han-japan-indirect-hanshu",
-   "perspectiveId": "han-china",
-   "featureId": "japan",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "hanshu",
-     "locator": "Ch. 28B (Wo, 'over a hundred states')",
-     "sourceKind": "primary_text",
-     "sourceVerification": "locator_checked",
-     "match": {},
-     "route": "ctext",
-     "note": "Chinese Text Project (ctext.org) has the Chinese text; locate the chapter by title. API is rate-limited.",
      "automatable": false
     }
    ]

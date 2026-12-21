@@ -4,37 +4,23 @@
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
   "total": 655,
-  "queued": 44,
+  "queued": 27,
   "readableViaAutomatedRoute": 0
  },
  "sourcesByQueuedClaims": {
   "ptolemy-geo": 7,
   "berggren-jones-2000": 6,
   "idrisi-nuzhat": 6,
-  "masudi": 4,
   "sulayman": 3,
-  "catalan-atlas": 3,
-  "carpine": 2,
-  "rubruck": 2,
   "ibn-hawqal": 2,
   "gurevich-1985": 2,
-  "hereford": 1,
-  "hoc1": 1,
   "jacopo-angeli": 1,
   "hoc3": 1,
-  "otto-freising": 1,
-  "morison-1942": 1,
-  "flint-1992": 1,
-  "landnamabok": 1,
   "ibn-fadlan": 1,
   "alvares": 1,
-  "zurara": 1,
   "dyer-2002": 1,
   "almagest": 1,
   "khwarizmi": 1,
-  "dicuil": 1,
-  "cadamosto": 1,
-  "caminha": 1,
   "fra-mauro": 1
  },
  "items": [
@@ -60,63 +46,6 @@
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-atlantic-ocean-legendary-947",
-   "perspectiveId": "abbasid",
-   "featureId": "atlantic-ocean",
-   "knowledgeType": "legendary",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (legendary) needs a close reading",
-    "marked disputed: competing interpretations must be recorded"
-   ],
-   "citations": [
-    {
-     "sourceId": "masudi",
-     "locator": "Muruj al-dhahab (voyage of Khashkhash into the Ocean)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-earthly-paradise-legendary-1300",
-   "perspectiveId": "latin-europe",
-   "featureId": "earthly-paradise",
-   "knowledgeType": "legendary",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (legendary) needs a close reading",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "hereford",
-     "locator": "The eastern edge of the map",
-     "sourceKind": "contemporary_map",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    },
-    {
-     "sourceId": "hoc1",
-     "locator": "Chapters on medieval mappaemundi",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -155,65 +84,6 @@
     {
      "sourceId": "hoc3",
      "locator": "Chapters on Ptolemy's Geography in Renaissance Europe",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-prester-john",
-   "perspectiveId": "latin-europe",
-   "featureId": "prester-john-kingdom",
-   "knowledgeType": "legendary",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (legendary) needs a close reading",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "otto-freising",
-     "locator": "Book 7 (account of a priest-king in the east)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-iceland-visited-1477",
-   "perspectiveId": "columbus",
-   "featureId": "iceland",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 42,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked disputed: competing interpretations must be recorded",
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "morison-1942",
-     "locator": "Discussion of the 1477 voyage to 'Tile'",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    },
-    {
-     "sourceId": "flint-1992",
-     "locator": "Discussion",
      "sourceKind": "secondary_academic",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
@@ -398,31 +268,6 @@
    ]
   },
   {
-   "claimId": "norse-iceland-visited-874",
-   "perspectiveId": "norse",
-   "featureId": "iceland",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 35,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "landnamabok",
-     "locator": "Settlement narrative",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "abbasid-china-visited-851",
    "perspectiveId": "abbasid",
    "featureId": "china",
@@ -567,41 +412,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-black-sea-steppe-visited-1246",
-   "perspectiveId": "latin-europe",
-   "featureId": "black-sea-steppe",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "carpine",
-     "locator": "Historia Mongalorum (journey to Karakorum, 1245–47)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    },
-    {
-     "sourceId": "rubruck",
-     "locator": "Itinerarium (1253–55)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "locator_checked",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-ethiopia-visited-1520",
    "perspectiveId": "latin-europe",
    "featureId": "ethiopia",
@@ -617,65 +427,6 @@
     {
      "sourceId": "alvares",
      "locator": "Embassy of Rodrigo de Lima, 1520–26",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-mongolia-visited-1246",
-   "perspectiveId": "latin-europe",
-   "featureId": "mongolia",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "carpine",
-     "locator": "Historia Mongalorum (journey to Karakorum, 1245–47)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    },
-    {
-     "sourceId": "rubruck",
-     "locator": "Itinerarium (1253–55)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "locator_checked",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-west-africa-sudan-visited-1444",
-   "perspectiveId": "latin-europe",
-   "featureId": "west-africa-sudan",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "zurara",
-     "locator": "Chronicle chapters on the Senegal and Cape Verde coast",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
@@ -850,52 +601,6 @@
    ]
   },
   {
-   "claimId": "latin-iceland-dicuil",
-   "perspectiveId": "latin-europe",
-   "featureId": "iceland",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "dicuil",
-     "locator": "Book 7 (Irish clerics on 'Thule', 795)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-westafrica-catalan",
-   "perspectiveId": "latin-europe",
-   "featureId": "west-africa-sudan",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle"
-   ],
-   "citations": [
-    {
-     "sourceId": "catalan-atlas",
-     "locator": "The depiction of 'Musse Melly'",
-     "sourceKind": "contemporary_map",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "al-idrisi-east-africa-coast-indirect_report-1154",
    "perspectiveId": "al-idrisi",
    "featureId": "east-africa-coast",
@@ -965,53 +670,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-azores-madeira-visited-1455",
-   "perspectiveId": "latin-europe",
-   "featureId": "azores-madeira",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "cadamosto",
-     "locator": "Account of Madeira",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-brazil-visited-1500",
-   "perspectiveId": "latin-europe",
-   "featureId": "cabral-landfall",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "caminha",
-     "locator": "Letter to King Manuel",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-indian-ocean-indirect_report-1459",
    "perspectiveId": "latin-europe",
    "featureId": "indian-ocean",
@@ -1073,111 +731,6 @@
      "sourceId": "gurevich-1985",
      "locator": "Chapters on medieval conceptions of space",
      "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-east-africa-coast-visited-947",
-   "perspectiveId": "abbasid",
-   "featureId": "east-africa-coast",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "masudi",
-     "locator": "Muruj al-dhahab (the Zanj coast)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-gaul-indirect_report-947",
-   "perspectiveId": "abbasid",
-   "featureId": "gaul",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "masudi",
-     "locator": "Muruj al-dhahab (Franks, Rum, Rome)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-italy-indirect_report-947",
-   "perspectiveId": "abbasid",
-   "featureId": "italy",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "masudi",
-     "locator": "Muruj al-dhahab (Franks, Rum, Rome)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-atlantic-islands-catalan",
-   "perspectiveId": "latin-europe",
-   "featureId": "azores-madeira",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "catalan-atlas",
-     "locator": "Atlantic islands",
-     "sourceKind": "contemporary_map",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-atlantic-islands-catalan-2",
-   "perspectiveId": "latin-europe",
-   "featureId": "canary-islands",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "catalan-atlas",
-     "locator": "Atlantic islands",
-     "sourceKind": "contemporary_map",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",

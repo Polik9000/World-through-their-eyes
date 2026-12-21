@@ -148,14 +148,40 @@
   "citations": [
    {
     "sourceId": "landnamabok",
-    "locator": "Settlement narrative"
+    "locator": "Chapter 8, Ingólfur takes up residence at Reykjarvík"
    }
   ],
-  "description": "Settled from about 870.",
+  "description": "Settlement tradition places Ingólfur’s home at Reykjavík and describes land he claimed around the southwest of Iceland.",
   "historicalName": "Ísland",
-  "earliestPossibleYear": 870,
+  "earliestPossibleYear": null,
   "retrospective": true,
-  "evidenceYear": 1100
+  "evidenceYear": 1100,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://is.wikisource.org/wiki/Landn%C3%A1mab%C3%B3k/8._kafli",
+   "edition": "Icelandic text on Wikiheimild. Conventional dating checked against Íslensk málsaga §1.1 at the Árni Magnússon Institute.",
+   "passageNote": "Settlement tradition places Ingólfur’s home at Reykjavík and describes land he claimed around the southwest of Iceland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "874 is conventional. The year 1100 represents early compilation, not a date for the surviving recension or an eyewitness. Do not infer settlement of the whole island.",
+   "corrections": [
+    "874 is conventional. The year 1100 represents early compilation, not a date for the surviving recension or an eyewitness. Do not infer settlement of the whole island."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Settlement tradition recorded by Icelanders"
  },
  {
   "id": "norse-greenland-visited-985",

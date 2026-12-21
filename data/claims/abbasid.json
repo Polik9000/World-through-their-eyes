@@ -560,7 +560,7 @@
  {
   "id": "abbasid-east-africa-coast-visited-947",
   "perspectiveId": "abbasid",
-  "featureId": "east-africa-coast",
+  "featureId": "qanbalu",
   "knowledgeType": "visited",
   "firstDocumentedYear": 947,
   "confidence": "probable",
@@ -568,14 +568,39 @@
   "citations": [
    {
     "sourceId": "masudi",
-    "locator": "Muruj al-dhahab (the Zanj coast)"
+    "locator": "X, after the sailors’ song, Kanbalou and the last crossing in AH 304"
    }
   ],
-  "description": "Al-Mas'udi says he sailed from Oman to the island of Qanbalu on the east African coast (c. 916).",
-  "historicalName": "Bilad al-Zanj",
-  "howKnown": "Personal voyage by al-Mas'udi",
-  "earliestPossibleYear": 916,
-  "coverage": "coastal"
+  "description": "Al-Masʿudi describes sailing with pilots from Siraf. He dates his last passage from Kanbalou back to Oman to AH 304, about 916–917 CE.",
+  "historicalName": "Kanbalou",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+   "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, transcription by Marc Szwajcer. Distinguish parenthetical modern identifications.",
+   "passageNote": "Al-Masʿudi describes sailing with pilots from Siraf. He dates his last passage from Kanbalou back to Oman to AH 304, about 916–917 CE.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The dated crossing runs towards Oman. The translator’s tentative island identification cannot support a visit to the entire East African coast.",
+   "corrections": [
+    "The dated crossing runs towards Oman. The translator’s tentative island identification cannot support a visit to the entire East African coast."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_experienced",
+  "subgroup": "Voyage reported by al-Masʿudi"
  },
  {
   "id": "abbasid-volga-bulgaria-visited-922",
@@ -713,35 +738,87 @@
   "citations": [
    {
     "sourceId": "masudi",
-    "locator": "Muruj al-dhahab (voyage of Khashkhash into the Ocean)"
+    "locator": "XII, Sea of Darkness, Khachkhach of Cordoba"
    }
   ],
-  "description": "A tale of a Cordoban youth who sailed west and returned with treasure. The Ocean is otherwise regarded as impassable.",
+  "description": "The account describes an ocean of unknown extent yet also tells of Khachkhach of Córdoba and his companions returning with booty from a voyage into it.",
   "historicalName": "Bahr al-Muhit / Sea of Darkness",
-  "interpretationNotes": "The story's historicity is uncertain."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+   "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, transcription by Marc Szwajcer. Distinguish parenthetical modern identifications.",
+   "passageNote": "The account describes an ocean of unknown extent yet also tells of Khachkhach of Córdoba and his companions returning with booty from a voyage into it.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "No endpoint, bearing or proof of a landfall. The surrounding discussion mentions both successful and fatal attempts.",
+   "corrections": [
+    "No endpoint, bearing or proof of a landfall. The surrounding discussion mentions both successful and fatal attempts."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Readers of al-Masʿudi’s anecdote"
  },
  {
   "id": "abbasid-italy-indirect_report-947",
   "perspectiveId": "abbasid",
-  "featureId": "italy",
+  "featureId": "rome",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 947,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "masudi",
-    "locator": "Muruj al-dhahab (Franks, Rum, Rome)"
+    "locator": "XII, channel called Adras following the account of the Ocean"
    }
   ],
-  "description": "Western Europe is described at second hand: its peoples, kings and capitals.",
+  "description": "The geography describes a sea passage running to Rome. Its identification and distance are problematic.",
   "historicalName": "Rumiya",
-  "earliestPossibleYear": 800
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+   "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, transcription by Marc Szwajcer. Distinguish parenthetical modern identifications.",
+   "passageNote": "The geography describes a sea passage running to Rome. Its identification and distance are problematic.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The equation with the Adriatic appears in parentheses in this edition. The report gives no evidence about the rulers and capitals of Italy in general.",
+   "corrections": [
+    "The equation with the Adriatic appears in parentheses in this edition. The report gives no evidence about the rulers and capitals of Italy in general."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Readers of al-Masʿudi’s sea geography"
  },
  {
   "id": "abbasid-gaul-indirect_report-947",
   "perspectiveId": "abbasid",
-  "featureId": "gaul",
+  "featureId": "narbonne",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 947,
   "confidence": "probable",
@@ -749,12 +826,38 @@
   "citations": [
    {
     "sourceId": "masudi",
-    "locator": "Muruj al-dhahab (Franks, Rum, Rome)"
+    "locator": "XVI, Spanish frontier, Arbouna, after the account of Zamora"
    }
   ],
-  "description": "Western Europe is described at second hand: its peoples, kings and capitals.",
-  "historicalName": "Ifranja",
-  "earliestPossibleYear": 800
+  "description": "The account names Arbouna among frontier towns towards the Franks. The French edition identifies it with Narbonne.",
+  "historicalName": "Arbouna",
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies4.htm",
+   "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, transcription by Marc Szwajcer. Distinguish parenthetical modern identifications.",
+   "passageNote": "The account names Arbouna among frontier towns towards the Franks. The French edition identifies it with Narbonne.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The geography of the frontier report is separable from the problematic conquest chronology. No comprehensive description of Gaul follows.",
+   "corrections": [
+    "The geography of the frontier report is separable from the problematic conquest chronology. No comprehensive description of Gaul follows."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "direction"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Readers of al-Masʿudi on the Iberian frontier"
  },
  {
   "id": "abbasid-iberia-reliable-885",

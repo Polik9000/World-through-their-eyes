@@ -458,23 +458,48 @@
  {
   "id": "latin-iceland-dicuil",
   "perspectiveId": "latin-europe",
-  "featureId": "iceland",
-  "knowledgeType": "visited",
+  "featureId": "thile-dicuil",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 825,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "dicuil",
-    "locator": "Book 7 (Irish clerics on 'Thule', 795)"
+    "locator": "VII, pp. 28–30, Trigesimus nunc annus, after Isidore, Priscian and Solinus"
    }
   ],
-  "description": "Dicuil reports that Irish monks had spent a summer on an island six days north of Britain. The identification with Iceland is likely but not certain.",
-  "historicalName": "Thule",
-  "howKnown": "Irish monks' voyage (c. 795)",
-  "earliestPossibleYear": 795,
-  "coverage": "partial",
-  "interpretationNotes": "Dicuil's 'Thule' is generally taken to be Iceland."
+  "description": "Dicuil recalls clerics who told him thirty years earlier about a February to August stay on Thile. Near the solstice the sun briefly disappeared but there was still light to work by.",
+  "historicalName": "Thile",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/thayer/l/roman/texts/Dicuil/De_mensura_orbis_terrae/Liber_de_mensura_orbis_terrae.pdf",
+   "edition": "Latin text of De mensura orbis terrae, digitised copy at LacusCurtius. Printed pagination.",
+   "passageNote": "Dicuil recalls clerics who told him thirty years earlier about a February to August stay on Thile. Near the solstice the sun briefly disappeared but there was still light to work by.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Do not attach an ancient sailing time to these informants. A stay on Thile does not prove a landing at any one modern candidate.",
+   "corrections": [
+    "Do not attach an ancient sailing time to these informants. A stay on Thile does not prove a landing at any one modern candidate."
+   ]
+  },
+  "dimensions": [
+   "environment"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Clerics reporting to Dicuil"
  },
  {
   "id": "latin-europe-iceland-reliable-1075",
@@ -659,17 +684,45 @@
   "featureId": "prester-john-kingdom",
   "knowledgeType": "legendary",
   "firstDocumentedYear": 1145,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "otto-freising",
-    "locator": "Book 7 (account of a priest-king in the east)"
+    "locator": "Chronicon VII.33, Bishop of Jabala, Dec. 1145, including the failed Tigris crossing"
    }
   ],
-  "description": "A Christian priest-king beyond Persia and Armenia is reported. The documented belief is real; it has no geographical referent.",
+  "description": "Otto reports hearing the bishop of Jabala describe a Christian priest and ruler east of Persia and Armenia whose army supposedly failed to cross the Tigris.",
   "historicalName": "Presbyter Johannes",
-  "interpretationNotes": "Not placed on the map."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sourcebooks.web.fordham.edu/source/otto-prester.asp",
+   "edition": "J. Brundage (1962), translation from Pertz, pp. 334–335, excerpt at Fordham.",
+   "passageNote": "Otto reports hearing the bishop of Jabala describe a Christian priest and ruler east of Persia and Armenia whose army supposedly failed to cross the Tigris.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Date the hearing separately from the chronicle. The reported king and campaign have no secure identification here.",
+   "corrections": [
+    "Date the hearing separately from the chronicle. The reported king and campaign have no secure identification here."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "direction"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Otto and the bishop’s audience",
+  "retrospective": true,
+  "evidenceYear": 1146
  },
  {
   "id": "latin-europe-earthly-paradise-legendary-1300",
@@ -677,21 +730,44 @@
   "featureId": "earthly-paradise",
   "knowledgeType": "legendary",
   "firstDocumentedYear": 1300,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "contemporary_map",
   "citations": [
    {
     "sourceId": "hereford",
-    "locator": "The eastern edge of the map"
-   },
-   {
-    "sourceId": "hoc1",
-    "locator": "Chapters on medieval mappaemundi"
+    "locator": "Mappa Mundi Exploration, Eden, circular enclosure at top"
    }
   ],
-  "description": "On the Hereford Mappa Mundi the Earthly Paradise lies at the eastern edge of the world. This records a geographical belief, not a place that could be visited.",
+  "description": "The map places Eden on an island at its eastern extreme. Fire, water, walls and closed gates mark it as inaccessible.",
   "historicalName": "Paradisus",
-  "interpretationNotes": "Not placed on the map."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://themappamundi.co.uk/mappa-mundi/",
+   "edition": "Hereford Mappa Mundi exhibition, curatorial description of Eden. No reading of the whole Latin inscription.",
+   "passageNote": "The map places Eden on an island at its eastern extreme. Fire, water, walls and closed gates mark it as inaccessible.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates.",
+   "corrections": [
+    "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "cosmology",
+   "accessibility"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Hereford mapmakers and viewers"
  },
  {
   "id": "latin-europe-mongolia-visited-1246",
@@ -699,23 +775,46 @@
   "featureId": "mongolia",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1246,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "carpine",
-    "locator": "Historia Mongalorum (journey to Karakorum, 1245–47)"
-   },
-   {
-    "sourceId": "rubruck",
-    "locator": "Itinerarium (1253–55)"
+    "locator": "XVIII–XIX, pp. 17–18, after the Naiman country, 22 July"
    }
   ],
-  "description": "Franciscan missions reached the Mongol court at Karakorum, crossing the Pontic and Kazakh steppe.",
+  "description": "Carpine describes three weeks of riding in Mongol country before reaching Güyük’s court during preparations for the election.",
   "historicalName": "Mongolia / Tartaria",
-  "howKnown": "Diplomatic and missionary journeys",
-  "earliestPossibleYear": 1245,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://depts.washington.edu/silkroad/texts/carpini.html",
+   "edition": "W. W. Rockhill (1900), translated itinerary in the University of Washington Silk Road excerpt.",
+   "passageNote": "Carpine describes three weeks of riding in Mongol country before reaching Güyük’s court during preparations for the election.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Arrival at the court is distinct from a visit to the city of Karakorum. Restrict to this mission.",
+   "corrections": [
+    "Arrival at the court is distinct from a visit to the city of Karakorum. Restrict to this mission."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Franciscan envoys on the 1246 journey",
+  "retrospective": true,
+  "evidenceYear": 1247
  },
  {
   "id": "latin-europe-black-sea-steppe-visited-1246",
@@ -723,23 +822,46 @@
   "featureId": "black-sea-steppe",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1246,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "carpine",
-    "locator": "Historia Mongalorum (journey to Karakorum, 1245–47)"
-   },
-   {
-    "sourceId": "rubruck",
-    "locator": "Itinerarium (1253–55)"
+    "locator": "IX, pp. 8–9, late February to early April, and XIV, Comania"
    }
   ],
-  "description": "Franciscan missions reached the Mongol court at Karakorum, crossing the Pontic and Kazakh steppe.",
+  "description": "Carpine recalls riding across the plains of the Cumans and spending days on the frozen Dnieper. He also names the Don and the Volga.",
   "historicalName": "Cumania",
-  "howKnown": "Diplomatic and missionary journeys",
-  "earliestPossibleYear": 1245,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://depts.washington.edu/silkroad/texts/carpini.html",
+   "edition": "W. W. Rockhill (1900), translated itinerary in the University of Washington Silk Road excerpt.",
+   "passageNote": "Carpine recalls riding across the plains of the Cumans and spending days on the frozen Dnieper. He also names the Don and the Volga.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The account conflates drainage into different seas. Do not use it as a hydrographic survey. Restrict to this mission.",
+   "corrections": [
+    "The account conflates drainage into different seas. Do not use it as a hydrographic survey. Restrict to this mission."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Franciscan envoys on the 1246 journey",
+  "retrospective": true,
+  "evidenceYear": 1247
  },
  {
   "id": "latin-europe-volga-bulgaria-visited-1253",
@@ -1107,54 +1229,135 @@
   "citations": [
    {
     "sourceId": "catalan-atlas",
-    "locator": "The depiction of 'Musse Melly'"
+    "locator": "Panel III.10, Musse Melly"
    }
   ],
-  "description": "The Catalan Atlas shows a crowned king of Mali with a gold nugget, based on information from Saharan trade.",
-  "historicalName": "Rex Melly",
-  "howKnown": "Mediterranean trade with the Maghreb",
-  "earliestPossibleYear": 1324
+  "description": "The map legend attributes the wealth of the ruler Musse Melly to the gold extracted in his lands.",
+  "historicalName": "Musse Melly",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+   "edition": "The Cresques Project, Catalan Atlas, translated legends on panel III, BnF Esp. 30.",
+   "passageNote": "The map legend attributes the wealth of the ruler Musse Melly to the gold extracted in his lands.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The legend alone does not identify a chain of Saharan informants, the location of mines or an exact political boundary.",
+   "corrections": [
+    "The legend alone does not identify a chain of Saharan informants, the location of mines or an exact political boundary."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "politics"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Atlas workshop and readers"
  },
  {
   "id": "latin-europe-west-africa-sudan-visited-1444",
   "perspectiveId": "latin-europe",
-  "featureId": "west-africa-sudan",
+  "featureId": "senegal-river-mouth",
   "knowledgeType": "visited",
-  "firstDocumentedYear": 1444,
-  "confidence": "secure",
+  "firstDocumentedYear": 1455,
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "zurara",
-    "locator": "Chronicle chapters on the Senegal and Cape Verde coast"
+    "sourceId": "cadamosto",
+    "locator": "IV.II, sailing from Arguin, and IV.VII, return to the Senegal before rounding Cape Verd"
    }
   ],
-  "description": "Portuguese ships reached the Senegal river and Cape Verde in the 1440s.",
-  "historicalName": "Terra dos Negros",
-  "howKnown": "Portuguese voyages",
-  "earliestPossibleYear": 1444,
-  "coverage": "coastal",
-  "supersedes": [
-   "latin-westafrica-catalan"
-  ]
+  "description": "Cadamosto describes sailing from Arguin to the Senegal River and boarding a caravel there before continuing towards Cape Verde on the mainland.",
+  "historicalName": "Senegal",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "supersedes": [],
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, Original Journals of the Voyages of Cada Mosto, chapter IV. The edition warns of conflicting months and years.",
+   "passageNote": "Cadamosto describes sailing from Arguin to the Senegal River and boarding a caravel there before continuing towards Cape Verde on the mainland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Replaced an unchecked 1444 priority claim with the first voyage narrated here, conventionally 1455. This leaves earlier Portuguese voyages open. The coastal visit does not supersede the map report about inland Mali. The day and year are those of the itinerary. See the chronological caution at IV.VIII n. 1.",
+   "corrections": [
+    "Replaced an unchecked 1444 priority claim with the first voyage narrated here, conventionally 1455. This leaves earlier Portuguese voyages open. The coastal visit does not supersede the map report about inland Mali."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Cadamosto and the crew on the first voyage"
  },
  {
   "id": "latin-atlantic-islands-catalan",
   "perspectiveId": "latin-europe",
-  "featureId": "azores-madeira",
+  "featureId": "madeira-island",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1375,
   "confidence": "probable",
-  "evidenceType": "contemporary_map",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
+    "sourceId": "verissimo-madeira",
+    "locator": "Madeira, paragraph on the identification in the Medici, Pizzigani and Catalan maps"
+   },
+   {
     "sourceId": "catalan-atlas",
-    "locator": "Atlantic islands"
+    "locator": "BnF Esp. 30, western sheet as identified in the Madeira entry, paragraph listing the Medici, Pizzigani and Catalan maps"
    }
   ],
-  "description": "The Catalan Atlas shows the Canaries and Madeira, with notes on earlier voyages.",
-  "historicalName": "Insulae Fortunatae",
-  "earliestPossibleYear": 1341
+  "description": "A modern study identifies Madeira among the islands on the 1375 atlas. Its identification gives no date for a voyage.",
+  "historicalName": null,
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://eve.fcsh.unl.pt/en/node/5187",
+   "edition": "Nelson Veríssimo (2009), Madeira, Encyclopaedia of Portuguese Expansion. Identification based on his discussion of the western sheet.",
+   "passageNote": "A modern study identifies Madeira among the islands on the 1375 atlas. Its identification gives no date for a voyage.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identification rests on scholarship. Remove the Azores, the Fortunate Islands label and the suggested early arrival from this record.",
+   "corrections": [
+    "The identification rests on scholarship. Remove the Azores, the Fortunate Islands label and the suggested early arrival from this record."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Atlas workshop as interpreted in later scholarship",
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "latin-atlantic-islands-catalan-2",
@@ -1167,34 +1370,85 @@
   "citations": [
    {
     "sourceId": "catalan-atlas",
-    "locator": "Atlantic islands"
+    "locator": "Panel III.4, Fortunate Islands and Canaria, contrasted with III.5"
    }
   ],
-  "description": "The Catalan Atlas shows the Canaries and Madeira, with notes on earlier voyages.",
+  "description": "The island legend names Canaria and invokes earlier authorities on abundance and the supposed paradise. A separate note records Ferrer’s departure for the River of Gold.",
   "historicalName": "Insulae Fortunatae",
-  "earliestPossibleYear": 1341
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+   "edition": "The Cresques Project, Catalan Atlas, translated legends on panel III, BnF Esp. 30.",
+   "passageNote": "The island legend names Canaria and invokes earlier authorities on abundance and the supposed paradise. A separate note records Ferrer’s departure for the River of Gold.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The adjacent departure notice is no proof of a landing in the Canaries. The identification in brackets is editorial.",
+   "corrections": [
+    "The adjacent departure notice is no proof of a landing in the Canaries. The identification in brackets is editorial."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Atlas workshop and readers"
  },
  {
   "id": "latin-europe-azores-madeira-visited-1455",
   "perspectiveId": "latin-europe",
-  "featureId": "azores-madeira",
+  "featureId": "madeira-island",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1455,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "cadamosto",
-    "locator": "Account of Madeira"
+    "locator": "IV.I, 25 and 28 March, Puerto Santo and Monchrico"
    }
   ],
-  "description": "Madeira was settled from 1420 and the Azores reached by 1427; Cadamosto describes them first-hand.",
-  "historicalName": "Madeira / Azores",
-  "howKnown": "Portuguese settlement",
-  "earliestPossibleYear": 1419,
-  "supersedes": [
-   "latin-atlantic-islands-catalan"
-  ]
+  "description": "Cadamosto dates his arrival at Machico on Madeira to 28 March, after leaving Porto Santo. He distinguishes Machico from Funchal.",
+  "historicalName": "Madeira",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "supersedes": [],
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, Original Journals of the Voyages of Cada Mosto, chapter IV. The edition warns of conflicting months and years.",
+   "passageNote": "Cadamosto dates his arrival at Machico on Madeira to 28 March, after leaving Porto Santo. He distinguishes Machico from Funchal.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Removed the claim to the Azores, the precise settlement dates and the supersession of a map. An island marker does not fix the exact anchorage. The day and year are those of the itinerary. See the chronological caution at IV.VIII n. 1.",
+   "corrections": [
+    "Removed the claim to the Azores, the precise settlement dates and the supersession of a map. An island marker does not fix the exact anchorage."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "connectivity",
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Cadamosto and the crew on the first voyage"
  },
  {
   "id": "latin-indian-closed",
@@ -2055,18 +2309,43 @@
   "featureId": "cabral-landfall",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1500,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "caminha",
-    "locator": "Letter to King Manuel"
+    "locator": "Letter, account of 21–23 April, Monte Pascoal and Coelho’s boat, followed by the landing near the river mouth"
    }
   ],
-  "description": "Cabral's fleet landed on the Brazilian coast in 1500.",
+  "description": "Caminha describes a high rounded mountain named Monte Pascoal, the approach by boat and people gathering on the beach near the river mouth.",
   "historicalName": "Terra de Vera Cruz",
-  "earliestPossibleYear": 1500,
-  "coverage": "point"
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://portal.iterpa.pa.gov.br/wp-content/uploads/2021/02/CARTA-DO-ESCRIVAO-PERO-VAZ-DE-CAMINHA-1o-MAIO-1500.pdf",
+   "edition": "Letter to Manuel, 1 May 1500, Portuguese transcription hosted by ITERPA, Pará.",
+   "passageNote": "Caminha describes a high rounded mountain named Monte Pascoal, the approach by boat and people gathering on the beach near the river mouth.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Use an approximate coastal locality. The text does not fix a modern landing coordinate or represent the experience of people on shore.",
+   "corrections": [
+    "Use an approximate coastal locality. The text does not fix a modern landing coordinate or represent the experience of people on shore."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the Portuguese fleet"
  },
  {
   "id": "latin-europe-tenochtitlan-visited-1519",

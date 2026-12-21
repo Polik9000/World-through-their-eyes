@@ -193,11 +193,15 @@ describe('comparison', () => {
     expect(differentExtent('full', 'partial')).toBe(true); expect(differentExtent(undefined, 'partial')).toBe(true)
     expect(differentExtent('full', 'coastal')).toBe(true); expect(differentExtent('full', undefined)).toBe(false); expect(differentExtent('partial', 'partial')).toBe(false)
   })
-  it('draws entries of different extent faint and dashed, never as plainly shared (Latin Europe 1400 vs Abbasid 1000)', () => {
-    const a = resolveKnowledge(index, 'latin-europe', 1400), b = resolveKnowledge(index, 'abbasid', 1000)
+  // Some formerly shared regions now resolve to specific ports or unlocated accounts.
+  it.each([
+    ['abbasid', 1000, 2],
+    ['rome', 150, 5],
+  ] as const)('draws differences in extent faint and dashed, never as plainly shared (Latin Europe 1400 vs %s %i)', (id, year, min) => {
+    const a = resolveKnowledge(index, 'latin-europe', 1400), b = resolveKnowledge(index, id, year)
     const state = compareResolutions(a, b), { styles } = styleCompare(a, b, 'dark', cat)
     const ext = [...state].filter(([, e]) => e.relation === 'same_feature_different_extent')
-    expect(ext.length).toBeGreaterThanOrEqual(5)
+    expect(ext.length).toBeGreaterThanOrEqual(min)
     for (const [id] of ext) {
       const sts = [...styles.values()].filter((x) => x.base === id); expect(sts.length, id).toBeGreaterThanOrEqual(1)
       if (sts.length === 1) { expect(sts[0].dashed, id).toBe(true); expect(sts[0].opacity, id).toBeLessThan(0.5) } // one shared drawn shape: faint and dashed

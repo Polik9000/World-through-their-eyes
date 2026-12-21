@@ -59,8 +59,8 @@ Development branch snapshot, 21 December 2026. The public link follows the last 
 |---|---:|
 | Perspectives (including the aggregate perspective) | 50 |
 | Historical claims | 655 |
-| Geographical features | 375 |
-| Atlas sources | 167 |
+| Geographical features | 381 |
+| Atlas sources | 166 |
 | Settlement areas / dated information channels | 95 / 111 |
 | Local contact events / directions within those channels | 43 / 73 |
 | Contact / modern reference entries (separate bibliographies) | 54 / 16 |
@@ -77,12 +77,12 @@ The current claim chronology extends approximately from 2480 BCE to 1803 CE. Cov
 
 | Claim verification level | Claims |
 |---|---:|
-| Passage checked with AI assistance | 611 |
+| Passage checked with AI assistance | 628 |
 | Locator confirmed only | 0 |
-| Unreviewed | 44 |
+| Unreviewed | 27 |
 | Expert reviewed | 0 |
 
-An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **44 claims still await passage-level verification** (44 unreviewed and 0 with only the locator confirmed). See the [research queue](data/research/queue.json).
+An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **27 claims still await passage-level verification** (27 unreviewed and 0 with only the locator confirmed). See the [research queue](data/research/queue.json).
 
 The dataset is Eurasia-centred, with more limited evidence for Africa, the Americas and the Pacific. Some geographical shapes are approximate modern outlines or schematic circles. Historical reproductions are currently loaded from external Wikimedia Commons URLs and may fail to load. The Czech dataset text is a translation overlay; consult the cited original editions for research.
 

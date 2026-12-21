@@ -466,8 +466,19 @@
   "kind": "primary_text",
   "dateFrom": 943,
   "dateTo": 947,
-  "verification": "unreviewed",
-  "suggestedEdition": "C. Pellat (ed.), Beirut 1966–79"
+  "verification": "locator_checked",
+  "suggestedEdition": "C. Pellat (ed.), Beirut 1966–79",
+  "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+    "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+    "https://remacle.org/bloodwolf/arabe/massoudi/prairies4.htm"
+   ]
+  }
  },
  {
   "id": "ibn-hawqal",
@@ -556,8 +567,17 @@
   "kind": "primary_text",
   "dateFrom": 825,
   "dateTo": 825,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. J. Tierney (ed.), Dublin 1967"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. J. Tierney (ed.), Dublin 1967",
+  "url": "https://penelope.uchicago.edu/thayer/l/roman/texts/Dicuil/De_mensura_orbis_terrae/Liber_de_mensura_orbis_terrae.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://penelope.uchicago.edu/thayer/l/roman/texts/Dicuil/De_mensura_orbis_terrae/Liber_de_mensura_orbis_terrae.pdf"
+   ]
+  }
  },
  {
   "id": "adam-bremen",
@@ -585,8 +605,17 @@
   "kind": "primary_text",
   "dateFrom": 1247,
   "dateTo": 1247,
-  "verification": "unreviewed",
-  "suggestedEdition": "C. Dawson (ed.), The Mongol Mission (1955)"
+  "verification": "locator_checked",
+  "suggestedEdition": "C. Dawson (ed.), The Mongol Mission (1955)",
+  "url": "https://depts.washington.edu/silkroad/texts/carpini.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://depts.washington.edu/silkroad/texts/carpini.html"
+   ]
+  }
  },
  {
   "id": "rubruck",
@@ -640,9 +669,18 @@
   "kind": "primary_text",
   "dateFrom": 1146,
   "dateTo": 1146,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "A. P. Evans & C. Knapp (tr.), Columbia UP 1928",
-  "note": "Earliest western mention of 'Prester John' (account of 1145)."
+  "note": "Earliest western mention of 'Prester John' (account of 1145).",
+  "url": "https://sourcebooks.web.fordham.edu/source/otto-prester.asp",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://sourcebooks.web.fordham.edu/source/otto-prester.asp"
+   ]
+  }
  },
  {
   "id": "sagas-vinland",
@@ -671,8 +709,18 @@
   "kind": "primary_text",
   "dateFrom": 1100,
   "dateTo": 1200,
-  "verification": "unreviewed",
-  "suggestedEdition": "H. Pálsson & P. Edwards (tr.), Book of Settlements (Manitoba 1972)"
+  "verification": "locator_checked",
+  "suggestedEdition": "H. Pálsson & P. Edwards (tr.), Book of Settlements (Manitoba 1972)",
+  "url": "https://is.wikisource.org/wiki/Landn%C3%A1mab%C3%B3k/8._kafli",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://is.wikisource.org/wiki/Landn%C3%A1mab%C3%B3k/8._kafli",
+    "https://ait.arnastofnun.is/grein.php?id=703"
+   ]
+  }
  },
  {
   "id": "kuitems-2022",
@@ -693,9 +741,19 @@
   "kind": "contemporary_map",
   "dateFrom": 1375,
   "dateTo": 1375,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Bibliothèque nationale de France, Esp. 30",
-  "note": "Contemporary map; shows Mansa Musa of Mali."
+  "note": "Contemporary map; shows Mansa Musa of Mali.",
+  "url": "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+    "https://eve.fcsh.unl.pt/en/node/5187"
+   ]
+  }
  },
  {
   "id": "fra-mauro",
@@ -829,32 +887,12 @@
   }
  },
  {
-  "id": "hoc1",
-  "author": "J. B. Harley & D. Woodward (eds.)",
-  "title": "The History of Cartography, vol. 1: Cartography in Prehistoric, Ancient, and Medieval Europe and the Mediterranean",
-  "kind": "secondary_academic",
-  "dateFrom": 1987,
-  "dateTo": 1987,
-  "verification": "unreviewed",
-  "suggestedEdition": "University of Chicago Press (freely available online from the publisher)"
- },
- {
   "id": "hoc2-1",
   "author": "J. B. Harley & D. Woodward (eds.)",
   "title": "The History of Cartography, vol. 2, book 1: Cartography in the Traditional Islamic and South Asian Societies",
   "kind": "secondary_academic",
   "dateFrom": 1992,
   "dateTo": 1992,
-  "verification": "unreviewed",
-  "suggestedEdition": "University of Chicago Press (freely available online)"
- },
- {
-  "id": "hoc2-2",
-  "author": "J. B. Harley & D. Woodward (eds.)",
-  "title": "The History of Cartography, vol. 2, book 2: Cartography in the Traditional East and Southeast Asian Societies",
-  "kind": "secondary_academic",
-  "dateFrom": 1994,
-  "dateTo": 1994,
   "verification": "unreviewed",
   "suggestedEdition": "University of Chicago Press (freely available online)"
  },
@@ -1101,24 +1139,23 @@
   "note": "Embassy to Ethiopia 1520–1526; printed 1540."
  },
  {
-  "id": "zurara",
-  "author": "Gomes Eanes de Zurara",
-  "title": "Crónica dos feitos notáveis que se passaram na conquista da Guiné",
-  "kind": "primary_text",
-  "dateFrom": 1453,
-  "dateTo": 1453,
-  "verification": "unreviewed",
-  "suggestedEdition": "C. R. Beazley & E. Prestage (tr.), Hakluyt Society 1896–99"
- },
- {
   "id": "cadamosto",
   "author": "Alvise Cadamosto",
   "title": "Navigazione (voyages of 1455–56)",
   "kind": "primary_text",
   "dateFrom": 1455,
   "dateTo": 1507,
-  "verification": "unreviewed",
-  "suggestedEdition": "G. R. Crone (tr.), The Voyages of Cadamosto (Hakluyt 1937)"
+  "verification": "locator_checked",
+  "suggestedEdition": "G. R. Crone (tr.), The Voyages of Cadamosto (Hakluyt 1937)",
+  "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/10803/pg10803.txt"
+   ]
+  }
  },
  {
   "id": "caminha",
@@ -1127,9 +1164,18 @@
   "kind": "primary_text",
   "dateFrom": 1500,
   "dateTo": 1500,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Multiple modern editions",
-  "note": "Cabral's landfall in Brazil."
+  "note": "Cabral's landfall in Brazil.",
+  "url": "https://portal.iterpa.pa.gov.br/wp-content/uploads/2021/02/CARTA-DO-ESCRIVAO-PERO-VAZ-DE-CAMINHA-1o-MAIO-1500.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://portal.iterpa.pa.gov.br/wp-content/uploads/2021/02/CARTA-DO-ESCRIVAO-PERO-VAZ-DE-CAMINHA-1o-MAIO-1500.pdf"
+   ]
+  }
  },
  {
   "id": "cortes",
@@ -1161,9 +1207,18 @@
   "kind": "contemporary_map",
   "dateFrom": 1285,
   "dateTo": 1300,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Hereford Cathedral",
-  "note": "Contemporary map; east at the top, Earthly Paradise at the eastern edge."
+  "note": "Contemporary map; east at the top, Earthly Paradise at the eastern edge.",
+  "url": "https://themappamundi.co.uk/mappa-mundi/",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_catalogue_only",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://themappamundi.co.uk/mappa-mundi/"
+   ]
+  }
  },
  {
   "id": "wood-1995",
@@ -2715,6 +2770,42 @@
    "checkedOn": "2026-12-21",
    "urls": [
     "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea"
+   ]
+  }
+ },
+ {
+  "id": "casas-tile",
+  "author": "Bartolomé de las Casas, quoting Columbus",
+  "title": "Historia de las Indias, notes on the five zones",
+  "kind": "primary_text",
+  "dateFrom": 1527,
+  "dateTo": 1561,
+  "verification": "locator_checked",
+  "url": "https://cervantesvirtual.com/portales/bartolome_de_las_casas/obra-visor-din/historia-de-las-indias--0/html/d31cc52d-acd9-4776-a069-ee37b963f399_12.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://cervantesvirtual.com/portales/bartolome_de_las_casas/obra-visor-din/historia-de-las-indias--0/html/d31cc52d-acd9-4776-a069-ee37b963f399_12.html"
+   ]
+  }
+ },
+ {
+  "id": "verissimo-madeira",
+  "author": "Nelson Veríssimo",
+  "title": "Madeira, Encyclopaedia of Portuguese Expansion",
+  "kind": "secondary_academic",
+  "dateFrom": 2009,
+  "dateTo": 2009,
+  "verification": "locator_checked",
+  "url": "https://eve.fcsh.unl.pt/en/node/5187",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://eve.fcsh.unl.pt/en/node/5187"
    ]
   }
  }

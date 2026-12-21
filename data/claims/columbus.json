@@ -47,26 +47,49 @@
  {
   "id": "columbus-iceland-visited-1477",
   "perspectiveId": "columbus",
-  "featureId": "iceland",
-  "knowledgeType": "visited",
+  "featureId": "tile-columbus",
+  "knowledgeType": "mentioned",
   "firstDocumentedYear": 1477,
   "confidence": "disputed",
-  "evidenceType": "secondary_academic",
+  "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "morison-1942",
-    "locator": "Discussion of the 1477 voyage to 'Tile'"
-   },
-   {
-    "sourceId": "flint-1992",
-    "locator": "Discussion"
+    "sourceId": "casas-tile",
+    "locator": "I.3, notes on the habitability of the five zones, February 1477, and next sentence"
    }
   ],
-  "description": "Columbus later claimed to have sailed 100 leagues beyond Thule in February 1477. Whether he reached Iceland is disputed.",
+  "description": "In a quotation preserved by Las Casas, Columbus claims to have sailed a hundred leagues beyond Tile. The latitude and identification of the island are problematic.",
   "historicalName": "Tile",
-  "earliestPossibleYear": 1477,
-  "coverage": "coastal",
-  "interpretationNotes": "Treated as an unverified claim by Columbus himself."
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://cervantesvirtual.com/portales/bartolome_de_las_casas/obra-visor-din/historia-de-las-indias--0/html/d31cc52d-acd9-4776-a069-ee37b963f399_12.html",
+   "edition": "B. de las Casas, Historia de las Indias, book I, Biblioteca Virtual Miguel de Cervantes, Spanish text. Quoted notes and commentary distinguished.",
+   "passageNote": "In a quotation preserved by Las Casas, Columbus claims to have sailed a hundred leagues beyond Tile. The latitude and identification of the island are problematic.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The surviving quotation concerns an alleged voyage. No secure Icelandic landfall follows. The evidence year is a bound for the later compilation.",
+   "corrections": [
+    "The surviving quotation concerns an alleged voyage. No secure Icelandic landfall follows. The evidence year is a bound for the later compilation."
+   ]
+  },
+  "dimensions": [
+   "distance"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Columbus as quoted by Las Casas",
+  "retrospective": true,
+  "evidenceYear": 1561
  },
  {
   "id": "columbus-azores-madeira-visited-1478",

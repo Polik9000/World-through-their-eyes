@@ -1,0 +1,768 @@
+{
+ "batch": "2026-12-21-islands-and-seas",
+ "checkedOn": "2026-12-21",
+ "checkedBy": "ai_assistant",
+ "method": "Read the source passages under the cited headings. Separate editorial identifications from words of travellers, regnal chronologies from conventional dates and accounts of maps from journeys. For the maps use the translated legends, curatorial description or published identification specified in each edition field. Record unlocated traditions separately. A direct crossing in one direction does not date a return voyage.",
+ "claims": {
+  "columbus-iceland-visited-1477": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://cervantesvirtual.com/portales/bartolome_de_las_casas/obra-visor-din/historia-de-las-indias--0/html/d31cc52d-acd9-4776-a069-ee37b963f399_12.html",
+    "edition": "B. de las Casas, Historia de las Indias, book I, Biblioteca Virtual Miguel de Cervantes, Spanish text. Quoted notes and commentary distinguished.",
+    "passageNote": "In a quotation preserved by Las Casas, Columbus claims to have sailed a hundred leagues beyond Tile. The latitude and identification of the island are problematic.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The surviving quotation concerns an alleged voyage. No secure Icelandic landfall follows. The evidence year is a bound for the later compilation.",
+    "corrections": [
+     "The surviving quotation concerns an alleged voyage. No secure Icelandic landfall follows. The evidence year is a bound for the later compilation."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "casas-tile",
+      "locator": "I.3, notes on the habitability of the five zones, February 1477, and next sentence"
+     }
+    ],
+    "description": "In a quotation preserved by Las Casas, Columbus claims to have sailed a hundred leagues beyond Tile. The latitude and identification of the island are problematic.",
+    "coverage": "point",
+    "confidence": "disputed",
+    "dimensions": [
+     "distance"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Columbus as quoted by Las Casas",
+    "knowledgeType": "mentioned",
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "featureId": "tile-columbus",
+    "evidenceType": "primary_source",
+    "retrospective": true,
+    "evidenceYear": 1561
+   }
+  },
+  "latin-iceland-dicuil": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://penelope.uchicago.edu/thayer/l/roman/texts/Dicuil/De_mensura_orbis_terrae/Liber_de_mensura_orbis_terrae.pdf",
+    "edition": "Latin text of De mensura orbis terrae, digitised copy at LacusCurtius. Printed pagination.",
+    "passageNote": "Dicuil recalls clerics who told him thirty years earlier about a February to August stay on Thile. Near the solstice the sun briefly disappeared but there was still light to work by.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Do not attach an ancient sailing time to these informants. A stay on Thile does not prove a landing at any one modern candidate.",
+    "corrections": [
+     "Do not attach an ancient sailing time to these informants. A stay on Thile does not prove a landing at any one modern candidate."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "dicuil",
+      "locator": "VII, pp. 28–30, Trigesimus nunc annus, after Isidore, Priscian and Solinus"
+     }
+    ],
+    "description": "Dicuil recalls clerics who told him thirty years earlier about a February to August stay on Thile. Near the solstice the sun briefly disappeared but there was still light to work by.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "environment"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Clerics reporting to Dicuil",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "featureId": "thile-dicuil",
+    "historicalName": "Thile"
+   }
+  },
+  "norse-iceland-visited-874": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://is.wikisource.org/wiki/Landn%C3%A1mab%C3%B3k/8._kafli",
+    "edition": "Icelandic text on Wikiheimild. Conventional dating checked against Íslensk málsaga §1.1 at the Árni Magnússon Institute.",
+    "passageNote": "Settlement tradition places Ingólfur’s home at Reykjavík and describes land he claimed around the southwest of Iceland.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "874 is conventional. The year 1100 represents early compilation, not a date for the surviving recension or an eyewitness. Do not infer settlement of the whole island.",
+    "corrections": [
+     "874 is conventional. The year 1100 represents early compilation, not a date for the surviving recension or an eyewitness. Do not infer settlement of the whole island."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "landnamabok",
+      "locator": "Chapter 8, Ingólfur takes up residence at Reykjarvík"
+     }
+    ],
+    "description": "Settlement tradition places Ingólfur’s home at Reykjavík and describes land he claimed around the southwest of Iceland.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Settlement tradition recorded by Icelanders",
+    "knowledgeType": "visited",
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-prester-john": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://sourcebooks.web.fordham.edu/source/otto-prester.asp",
+    "edition": "J. Brundage (1962), translation from Pertz, pp. 334–335, excerpt at Fordham.",
+    "passageNote": "Otto reports hearing the bishop of Jabala describe a Christian priest and ruler east of Persia and Armenia whose army supposedly failed to cross the Tigris.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Date the hearing separately from the chronicle. The reported king and campaign have no secure identification here.",
+    "corrections": [
+     "Date the hearing separately from the chronicle. The reported king and campaign have no secure identification here."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "otto-freising",
+      "locator": "Chronicon VII.33, Bishop of Jabala, Dec. 1145, including the failed Tigris crossing"
+     }
+    ],
+    "description": "Otto reports hearing the bishop of Jabala describe a Christian priest and ruler east of Persia and Armenia whose army supposedly failed to cross the Tigris.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "direction"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Otto and the bishop’s audience",
+    "knowledgeType": "legendary",
+    "interpretationNotes": null,
+    "retrospective": true,
+    "evidenceYear": 1146
+   }
+  },
+  "latin-europe-earthly-paradise-legendary-1300": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://themappamundi.co.uk/mappa-mundi/",
+    "edition": "Hereford Mappa Mundi exhibition, curatorial description of Eden. No reading of the whole Latin inscription.",
+    "passageNote": "The map places Eden on an island at its eastern extreme. Fire, water, walls and closed gates mark it as inaccessible.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates.",
+    "corrections": [
+     "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "hereford",
+      "locator": "Mappa Mundi Exploration, Eden, circular enclosure at top"
+     }
+    ],
+    "description": "The map places Eden on an island at its eastern extreme. Fire, water, walls and closed gates mark it as inaccessible.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "cosmology",
+     "accessibility"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Hereford mapmakers and viewers",
+    "knowledgeType": "legendary",
+    "interpretationNotes": null
+   }
+  },
+  "latin-europe-mongolia-visited-1246": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://depts.washington.edu/silkroad/texts/carpini.html",
+    "edition": "W. W. Rockhill (1900), translated itinerary in the University of Washington Silk Road excerpt.",
+    "passageNote": "Carpine describes three weeks of riding in Mongol country before reaching Güyük’s court during preparations for the election.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Arrival at the court is distinct from a visit to the city of Karakorum. Restrict to this mission.",
+    "corrections": [
+     "Arrival at the court is distinct from a visit to the city of Karakorum. Restrict to this mission."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "carpine",
+      "locator": "XVIII–XIX, pp. 17–18, after the Naiman country, 22 July"
+     }
+    ],
+    "description": "Carpine describes three weeks of riding in Mongol country before reaching Güyük’s court during preparations for the election.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Franciscan envoys on the 1246 journey",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "retrospective": true,
+    "evidenceYear": 1247
+   }
+  },
+  "latin-europe-black-sea-steppe-visited-1246": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://depts.washington.edu/silkroad/texts/carpini.html",
+    "edition": "W. W. Rockhill (1900), translated itinerary in the University of Washington Silk Road excerpt.",
+    "passageNote": "Carpine recalls riding across the plains of the Cumans and spending days on the frozen Dnieper. He also names the Don and the Volga.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The account conflates drainage into different seas. Do not use it as a hydrographic survey. Restrict to this mission.",
+    "corrections": [
+     "The account conflates drainage into different seas. Do not use it as a hydrographic survey. Restrict to this mission."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "carpine",
+      "locator": "IX, pp. 8–9, late February to early April, and XIV, Comania"
+     }
+    ],
+    "description": "Carpine recalls riding across the plains of the Cumans and spending days on the frozen Dnieper. He also names the Don and the Volga.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Franciscan envoys on the 1246 journey",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "retrospective": true,
+    "evidenceYear": 1247
+   }
+  },
+  "latin-westafrica-catalan": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+    "edition": "The Cresques Project, Catalan Atlas, translated legends on panel III, BnF Esp. 30.",
+    "passageNote": "The map legend attributes the wealth of the ruler Musse Melly to the gold extracted in his lands.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The legend alone does not identify a chain of Saharan informants, the location of mines or an exact political boundary.",
+    "corrections": [
+     "The legend alone does not identify a chain of Saharan informants, the location of mines or an exact political boundary."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "catalan-atlas",
+      "locator": "Panel III.10, Musse Melly"
+     }
+    ],
+    "description": "The map legend attributes the wealth of the ruler Musse Melly to the gold extracted in his lands.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "politics"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Atlas workshop and readers",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "historicalName": "Musse Melly"
+   }
+  },
+  "latin-atlantic-islands-catalan-2": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+    "edition": "The Cresques Project, Catalan Atlas, translated legends on panel III, BnF Esp. 30.",
+    "passageNote": "The island legend names Canaria and invokes earlier authorities on abundance and the supposed paradise. A separate note records Ferrer’s departure for the River of Gold.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The adjacent departure notice is no proof of a landing in the Canaries. The identification in brackets is editorial.",
+    "corrections": [
+     "The adjacent departure notice is no proof of a landing in the Canaries. The identification in brackets is editorial."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "catalan-atlas",
+      "locator": "Panel III.4, Fortunate Islands and Canaria, contrasted with III.5"
+     }
+    ],
+    "description": "The island legend names Canaria and invokes earlier authorities on abundance and the supposed paradise. A separate note records Ferrer’s departure for the River of Gold.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Atlas workshop and readers",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-atlantic-islands-catalan": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://eve.fcsh.unl.pt/en/node/5187",
+    "edition": "Nelson Veríssimo (2009), Madeira, Encyclopaedia of Portuguese Expansion. Identification based on his discussion of the western sheet.",
+    "passageNote": "A modern study identifies Madeira among the islands on the 1375 atlas. Its identification gives no date for a voyage.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The identification rests on scholarship. Remove the Azores, the Fortunate Islands label and the suggested early arrival from this record.",
+    "corrections": [
+     "The identification rests on scholarship. Remove the Azores, the Fortunate Islands label and the suggested early arrival from this record."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "verissimo-madeira",
+      "locator": "Madeira, paragraph on the identification in the Medici, Pizzigani and Catalan maps"
+     },
+     {
+      "sourceId": "catalan-atlas",
+      "locator": "BnF Esp. 30, western sheet as identified in the Madeira entry, paragraph listing the Medici, Pizzigani and Catalan maps"
+     }
+    ],
+    "description": "A modern study identifies Madeira among the islands on the 1375 atlas. Its identification gives no date for a voyage.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Atlas workshop as interpreted in later scholarship",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null,
+    "featureId": "madeira-island",
+    "historicalName": null,
+    "evidenceType": "secondary_academic",
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "latin-europe-brazil-visited-1500": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://portal.iterpa.pa.gov.br/wp-content/uploads/2021/02/CARTA-DO-ESCRIVAO-PERO-VAZ-DE-CAMINHA-1o-MAIO-1500.pdf",
+    "edition": "Letter to Manuel, 1 May 1500, Portuguese transcription hosted by ITERPA, Pará.",
+    "passageNote": "Caminha describes a high rounded mountain named Monte Pascoal, the approach by boat and people gathering on the beach near the river mouth.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Use an approximate coastal locality. The text does not fix a modern landing coordinate or represent the experience of people on shore.",
+    "corrections": [
+     "Use an approximate coastal locality. The text does not fix a modern landing coordinate or represent the experience of people on shore."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "caminha",
+      "locator": "Letter, account of 21–23 April, Monte Pascoal and Coelho’s boat, followed by the landing near the river mouth"
+     }
+    ],
+    "description": "Caminha describes a high rounded mountain named Monte Pascoal, the approach by boat and people gathering on the beach near the river mouth.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Members of the Portuguese fleet",
+    "knowledgeType": "visited",
+    "earliestPossibleYear": null
+   }
+  },
+  "abbasid-east-africa-coast-visited-947": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+    "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, transcription by Marc Szwajcer. Distinguish parenthetical modern identifications.",
+    "passageNote": "Al-Masʿudi describes sailing with pilots from Siraf. He dates his last passage from Kanbalou back to Oman to AH 304, about 916–917 CE.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The dated crossing runs towards Oman. The translator’s tentative island identification cannot support a visit to the entire East African coast.",
+    "corrections": [
+     "The dated crossing runs towards Oman. The translator’s tentative island identification cannot support a visit to the entire East African coast."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "masudi",
+      "locator": "X, after the sailors’ song, Kanbalou and the last crossing in AH 304"
+     }
+    ],
+    "description": "Al-Masʿudi describes sailing with pilots from Siraf. He dates his last passage from Kanbalou back to Oman to AH 304, about 916–917 CE.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Voyage reported by al-Masʿudi",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "featureId": "qanbalu",
+    "historicalName": "Kanbalou"
+   }
+  },
+  "abbasid-atlantic-ocean-legendary-947": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+    "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, transcription by Marc Szwajcer. Distinguish parenthetical modern identifications.",
+    "passageNote": "The account describes an ocean of unknown extent yet also tells of Khachkhach of Córdoba and his companions returning with booty from a voyage into it.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "No endpoint, bearing or proof of a landfall. The surrounding discussion mentions both successful and fatal attempts.",
+    "corrections": [
+     "No endpoint, bearing or proof of a landfall. The surrounding discussion mentions both successful and fatal attempts."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "masudi",
+      "locator": "XII, Sea of Darkness, Khachkhach of Cordoba"
+     }
+    ],
+    "description": "The account describes an ocean of unknown extent yet also tells of Khachkhach of Córdoba and his companions returning with booty from a voyage into it.",
+    "coverage": "partial",
+    "confidence": "disputed",
+    "dimensions": [
+     "extent"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Readers of al-Masʿudi’s anecdote",
+    "knowledgeType": "legendary",
+    "interpretationNotes": null
+   }
+  },
+  "abbasid-italy-indirect_report-947": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+    "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, transcription by Marc Szwajcer. Distinguish parenthetical modern identifications.",
+    "passageNote": "The geography describes a sea passage running to Rome. Its identification and distance are problematic.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The equation with the Adriatic appears in parentheses in this edition. The report gives no evidence about the rulers and capitals of Italy in general.",
+    "corrections": [
+     "The equation with the Adriatic appears in parentheses in this edition. The report gives no evidence about the rulers and capitals of Italy in general."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "masudi",
+      "locator": "XII, channel called Adras following the account of the Ocean"
+     }
+    ],
+    "description": "The geography describes a sea passage running to Rome. Its identification and distance are problematic.",
+    "coverage": "point",
+    "confidence": "uncertain",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Readers of al-Masʿudi’s sea geography",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null,
+    "featureId": "rome"
+   }
+  },
+  "abbasid-gaul-indirect_report-947": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies4.htm",
+    "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, transcription by Marc Szwajcer. Distinguish parenthetical modern identifications.",
+    "passageNote": "The account names Arbouna among frontier towns towards the Franks. The French edition identifies it with Narbonne.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The geography of the frontier report is separable from the problematic conquest chronology. No comprehensive description of Gaul follows.",
+    "corrections": [
+     "The geography of the frontier report is separable from the problematic conquest chronology. No comprehensive description of Gaul follows."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "masudi",
+      "locator": "XVI, Spanish frontier, Arbouna, after the account of Zamora"
+     }
+    ],
+    "description": "The account names Arbouna among frontier towns towards the Franks. The French edition identifies it with Narbonne.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "direction"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Readers of al-Masʿudi on the Iberian frontier",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null,
+    "featureId": "narbonne",
+    "historicalName": "Arbouna"
+   }
+  }
+ },
+ "sources": {
+  "carpine": {
+   "verification": "locator_checked",
+   "url": "https://depts.washington.edu/silkroad/texts/carpini.html",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://depts.washington.edu/silkroad/texts/carpini.html"
+    ]
+   }
+  },
+  "caminha": {
+   "verification": "locator_checked",
+   "url": "https://portal.iterpa.pa.gov.br/wp-content/uploads/2021/02/CARTA-DO-ESCRIVAO-PERO-VAZ-DE-CAMINHA-1o-MAIO-1500.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://portal.iterpa.pa.gov.br/wp-content/uploads/2021/02/CARTA-DO-ESCRIVAO-PERO-VAZ-DE-CAMINHA-1o-MAIO-1500.pdf"
+    ]
+   }
+  },
+  "landnamabok": {
+   "verification": "locator_checked",
+   "url": "https://is.wikisource.org/wiki/Landn%C3%A1mab%C3%B3k/8._kafli",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://is.wikisource.org/wiki/Landn%C3%A1mab%C3%B3k/8._kafli",
+     "https://ait.arnastofnun.is/grein.php?id=703"
+    ]
+   }
+  },
+  "dicuil": {
+   "verification": "locator_checked",
+   "url": "https://penelope.uchicago.edu/thayer/l/roman/texts/Dicuil/De_mensura_orbis_terrae/Liber_de_mensura_orbis_terrae.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://penelope.uchicago.edu/thayer/l/roman/texts/Dicuil/De_mensura_orbis_terrae/Liber_de_mensura_orbis_terrae.pdf"
+    ]
+   }
+  },
+  "otto-freising": {
+   "verification": "locator_checked",
+   "url": "https://sourcebooks.web.fordham.edu/source/otto-prester.asp",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://sourcebooks.web.fordham.edu/source/otto-prester.asp"
+    ]
+   }
+  },
+  "hereford": {
+   "verification": "locator_checked",
+   "url": "https://themappamundi.co.uk/mappa-mundi/",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_catalogue_only",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://themappamundi.co.uk/mappa-mundi/"
+    ]
+   }
+  },
+  "catalan-atlas": {
+   "verification": "locator_checked",
+   "url": "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+     "https://eve.fcsh.unl.pt/en/node/5187"
+    ]
+   }
+  },
+  "masudi": {
+   "verification": "locator_checked",
+   "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+     "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+     "https://remacle.org/bloodwolf/arabe/massoudi/prairies4.htm"
+    ]
+   }
+  },
+  "casas-tile": {
+   "verification": "locator_checked",
+   "url": "https://cervantesvirtual.com/portales/bartolome_de_las_casas/obra-visor-din/historia-de-las-indias--0/html/d31cc52d-acd9-4776-a069-ee37b963f399_12.html",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://cervantesvirtual.com/portales/bartolome_de_las_casas/obra-visor-din/historia-de-las-indias--0/html/d31cc52d-acd9-4776-a069-ee37b963f399_12.html"
+    ]
+   }
+  },
+  "verissimo-madeira": {
+   "url": "https://eve.fcsh.unl.pt/en/node/5187",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://eve.fcsh.unl.pt/en/node/5187"
+    ]
+   },
+   "verification": "locator_checked"
+  }
+ }
+}

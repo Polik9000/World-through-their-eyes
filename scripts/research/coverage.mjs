@@ -2,9 +2,12 @@
 // Run after data:build. Count records and exercise the real observer, including
 // the effect of removing exactly one local direction while keeping networks.
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { createServer } from 'vite'
 
-const read = name => JSON.parse(readFileSync(name + '.json', 'utf8'))
+// An optional directory supplies the built data for a second revision.
+const root = process.argv[2] ?? '.'
+const read = name => JSON.parse(readFileSync(resolve(root, name + '.json'), 'utf8'))
 const atlas = read('public/data/atlas'), S = read('public/data/settlement')
 const land = read('public/data/land'), geometry = read('public/data/geometry')
 const contacts = read('data/settlement/contacts')
@@ -33,7 +36,7 @@ try {
         const key = 'area-' + id
         const old = before.resolution.features.get(key), next = after.resolution.features.get(key)
         if (!next) throw Error(c.id + ' missing ' + id)
-        return !old ? 'added' : old.tier !== next.tier ? 'tier changed' : 'additional evidence'
+        return !old ? 'added' : old.tier !== next.tier ? 'tier changed' : 'unchanged tier'
       })
     }
     return {id:c.id, from:c.from, to:c.to, zone:loc.primary.id, targets:c.targets, effects}
@@ -46,12 +49,16 @@ try {
       perspectives:new Set(cs.map(c=>c.perspectiveId)).size, directions:local.length, ...roleCounts(local)}
   })
   const social = new Set(atlas.perspectives.filter(p=>p.type === 'social_group').map(p=>p.id))
+  const effects = directions.map(d=>Object.values(d.effects).flat())
   const summary = {claims:atlas.claims.length, checked:atlas.claims.filter(checked).length,
     socialClaims:atlas.claims.filter(c=>social.has(c.perspectiveId)).length,
     namedZonesWithSources:S.zones.filter(z=>!z.generic && (z.documentedPerspectiveId || z.roleDocumented)).length,
     sites:Object.keys(contacts.sites).length, events:contacts.events.length, directions:dirs.length,
     originZones:new Set(directions.map(d=>d.zone)).size, targets:new Set(dirs.flatMap(c=>c.targets)).size,
-    roles:roleCounts(dirs), directionsAddingTarget:directions.filter(d=>Object.values(d.effects).flat().includes('added')).length}
+    roles:roleCounts(dirs),
+    directionsAddingTarget:effects.filter(e=>e.includes('added')).length,
+    directionsOnlyChangingTier:effects.filter(e=>!e.includes('added') && e.includes('tier changed')).length,
+    directionsUnchanged:effects.filter(e=>e.every(x=>x === 'unchanged tier')).length}
   console.log(JSON.stringify({summary,periods:periodsSummary,directions},null,2))
 } finally {
   await server.close()

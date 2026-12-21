@@ -2453,5 +2453,23 @@
     "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp"
    ]
   }
+ },
+ {
+  "id": "barbosa-stanley",
+  "author": "Attributed to Duarte Barbosa",
+  "title": "A Description of the Coasts of East Africa and Malabar in the Beginning of the Sixteenth Century",
+  "kind": "primary_text",
+  "dateFrom": 1514,
+  "dateTo": 1516,
+  "verification": "locator_checked",
+  "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/38253/pg38253.txt"
+   ]
+  }
  }
 ]

@@ -40,6 +40,12 @@ const CS: Record<string, [string, string]> = {
   'xingu-road-users': ['Uživatelé cest na horním Xingu', 'Uživatelé cest na horním Xingu'],
   'prague-market': ['Obchodníci na pražském trhu', 'Obchodníci na pražském trhu'],
   'sahara-couriers': ['Saharští obchodníci, poslové a průvodci', 'Saharští obchodníci, poslové a průvodci'],
+  'diu-seafarers': ['Mořeplavci z gudžarátského Díú', 'Mořeplavci z gudžarátského Díú'],
+  'swahili-shipping': ['Posádky a ostrovní obchodníci svahilského pobřeží', 'Posádky a ostrovní obchodníci svahilského pobřeží'],
+  'aden-quays': ['Obchodníci v přístavu Aden', 'Obchodníci v přístavu Aden'],
+  'pegu-shippers': ['Zásobovací lodě z Pegu', 'Zásobovací lodě z Pegu'],
+  'melaka-sailors': ['Námořní komunity v Malacce', 'Námořní komunity v Malacce'],
+  'port-interpreters': ['Posádky člunů a tlumočníci roku 1498', 'Posádky člunů a tlumočníci roku 1498'],
 }
 export function perspectiveName(p: Pick<Perspective, 'id' | 'name' | 'shortName'>, lang: Lang): { shortName: string; name: string } {
   const c = lang === 'cs' ? CS[p.id] : undefined

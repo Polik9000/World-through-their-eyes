@@ -1,0 +1,202 @@
+[
+ {
+  "id": "melaka-sailors-java-island-1516",
+  "perspectiveId": "melaka-sailors",
+  "featureId": "java-island",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Kingdom and City of Malacca, four-masted ships [308]"
+   }
+  ],
+  "description": "Ships from Java brought rice, preserved meat and weapons. The writer describes families living aboard some vessels.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Ship crews and trading partners",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Ships from Java brought rice, preserved meat and weapons. The writer describes families living aboard some vessels.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. An island locator represents a trade association. Origin does not imply a return voyage by each person."
+  }
+ },
+ {
+  "id": "melaka-sailors-moluccas-1516",
+  "perspectiveId": "melaka-sailors",
+  "featureId": "moluccas",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Kingdom and City of Malacca, Molucca Islands"
+   }
+  ],
+  "description": "The text describes departures from Melaka to load cloves in the Moluccas. No single landing can be selected.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Ship crews and trading partners",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The text describes departures from Melaka to load cloves in the Moluccas. No single landing can be selected.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. An island locator represents a trade association. Origin does not imply a return voyage by each person."
+  }
+ },
+ {
+  "id": "melaka-sailors-timor-island-1516",
+  "perspectiveId": "melaka-sailors",
+  "featureId": "timor-island",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Kingdom and City of Malacca, Timor"
+   }
+  ],
+  "description": "The account links Timor with sandalwood voyages and records enslaved people among the return cargoes.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Ship crews and trading partners",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The account links Timor with sandalwood voyages and records enslaved people among the return cargoes.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. An island locator represents a trade association. Origin does not imply a return voyage by each person."
+  }
+ },
+ {
+  "id": "melaka-sailors-banda-islands-1516",
+  "perspectiveId": "melaka-sailors",
+  "featureId": "banda-islands",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Kingdom and City of Malacca, Bandam"
+   }
+  ],
+  "description": "The writer associates the Banda Islands with loading nutmeg and mace.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Ship crews and trading partners",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The writer associates the Banda Islands with loading nutmeg and mace.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. An island locator represents a trade association. Origin does not imply a return voyage by each person."
+  }
+ },
+ {
+  "id": "melaka-sailors-sumatra-island-1516",
+  "perspectiveId": "melaka-sailors",
+  "featureId": "sumatra-island",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Kingdom and City of Malacca, Samatra"
+   }
+  ],
+  "description": "The chapter lists pepper and gold among the goods fetched from Sumatra by these ships.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Ship crews and trading partners",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The chapter lists pepper and gold among the goods fetched from Sumatra by these ships.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. An island locator represents a trade association. Origin does not imply a return voyage by each person."
+  }
+ }
+]

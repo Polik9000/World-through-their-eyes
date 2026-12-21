@@ -3,7 +3,7 @@
  "schema": "research-queue/1",
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
-  "total": 594,
+  "total": 626,
   "queued": 99,
   "readableViaAutomatedRoute": 3
  },

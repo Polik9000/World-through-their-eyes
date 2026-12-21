@@ -415,5 +415,65 @@
   "existsTo": 1353,
   "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
   "description": "The account distinguishes the people carrying letters, the merchants arranging accommodation, the guide and the party bringing water. Roles need not share every stop."
+ },
+ {
+  "id": "diu-seafarers",
+  "name": "Seafarers from Diu in Gujarat",
+  "shortName": "Seafarers from Diu in Gujarat",
+  "type": "social_group",
+  "existsFrom": 1514,
+  "existsTo": 1516,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "The coastal account lists outward sailings separately from traffic arriving at Diu. Individual crews could specialise in just one route."
+ },
+ {
+  "id": "swahili-shipping",
+  "name": "Swahili coast crews and island traders",
+  "shortName": "Swahili coast crews and island traders",
+  "type": "social_group",
+  "existsFrom": 1514,
+  "existsTo": 1516,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Sailings from Mombasa, smaller vessels to Sofala and purchases by islanders. The source combines accounts from different years around Portuguese attacks."
+ },
+ {
+  "id": "aden-quays",
+  "name": "Traders on the quays of Aden",
+  "shortName": "Traders on the quays of Aden",
+  "type": "social_group",
+  "existsFrom": 1514,
+  "existsTo": 1516,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Trading partners at the meeting of Red Sea, Horn of Africa and Indian Ocean shipping. Names refer to the reported origins of ships."
+ },
+ {
+  "id": "pegu-shippers",
+  "name": "Provisioning ships of Pegu",
+  "shortName": "Provisioning ships of Pegu",
+  "type": "social_group",
+  "existsFrom": 1514,
+  "existsTo": 1516,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Shipping from several ports of the kingdom. Bago itself lay upriver."
+ },
+ {
+  "id": "melaka-sailors",
+  "name": "Sailing communities of Melaka",
+  "shortName": "Sailing communities of Melaka",
+  "type": "social_group",
+  "existsFrom": 1514,
+  "existsTo": 1516,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Foreign traders, shipboard families and outward voyages appear in different parts of the account. The text may describe traffic before the 1511 conquest."
+ },
+ {
+  "id": "port-interpreters",
+  "name": "Boat crews and interpreters in 1498",
+  "shortName": "Boat crews and interpreters in 1498",
+  "type": "social_group",
+  "existsFrom": 1498,
+  "existsTo": 1499,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Portuguese accounts of information obtained from prisoners, small boats and multilingual visitors. Each encounter has distinct speakers."
  }
 ]

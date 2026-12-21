@@ -1,0 +1,202 @@
+[
+ {
+  "id": "aden-quays-jeddah-1516",
+  "perspectiveId": "aden-quays",
+  "featureId": "jeddah",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Adem, maritime traffic, Jiddah"
+   }
+  ],
+  "description": "Ships from Jeddah brought copper and coral to Aden and took spices and textiles back.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Aden trading partners",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Ships from Jeddah brought copper and coral to Aden and took spices and textiles back.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. Reported ship origins need not be the home ports of individual sailors."
+  }
+ },
+ {
+  "id": "aden-quays-zaila-1516",
+  "perspectiveId": "aden-quays",
+  "featureId": "zaila",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Adem, maritime traffic, Zeyla"
+   }
+  ],
+  "description": "The text places provisions arriving from Zeila and textiles and beads leaving with those ships.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Aden trading partners",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The text places provisions arriving from Zeila and textiles and beads leaving with those ships.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. Reported ship origins need not be the home ports of individual sailors."
+  }
+ },
+ {
+  "id": "aden-quays-berbera-1516",
+  "perspectiveId": "aden-quays",
+  "featureId": "berbera",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Adem, maritime traffic, Berbera"
+   }
+  ],
+  "description": "Ships bringing provisions from Berbera also carried away goods acquired at Aden.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Aden trading partners",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Ships bringing provisions from Berbera also carried away goods acquired at Aden.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. Reported ship origins need not be the home ports of individual sailors."
+  }
+ },
+ {
+  "id": "aden-quays-hormuz-1516",
+  "perspectiveId": "aden-quays",
+  "featureId": "hormuz",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Adem, maritime traffic, Ormuz"
+   }
+  ],
+  "description": "The Aden entry distinguishes ships calling from Hormuz from those of Cambay.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Aden trading partners",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The Aden entry distinguishes ships calling from Hormuz from those of Cambay.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. Reported ship origins need not be the home ports of individual sailors."
+  }
+ },
+ {
+  "id": "aden-quays-khambhat-1516",
+  "perspectiveId": "aden-quays",
+  "featureId": "khambhat",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Adem, maritime traffic, Cambay"
+   }
+  ],
+  "description": "Cotton and pearls arrived on vessels from Cambay. The text also lists goods taken back. The marker represents the wider region.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Aden trading partners",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Cotton and pearls arrived on vessels from Cambay. The text also lists goods taken back. The marker represents the wider region.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. Reported ship origins need not be the home ports of individual sailors."
+  }
+ }
+]

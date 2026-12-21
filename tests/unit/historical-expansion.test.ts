@@ -25,6 +25,7 @@ describe('Local historical evidence', () => {
     ['prague-market-place',14.42,50.08,965,'merchant','krakow'],
     ['walata-caravan',-7.03,17.3,1352,'merchant','sigilmasa'],
     ['upper-xingu',-53.1,-12.5,1400,'commoner','ipatse'],
+    ['gambia-boats',-16.54,13.26,1455,'traveller','senegal-river-mouth'],
     ['diu-port',71,20.78,1516,'merchant','aden'],
     ['mombasa-port',39.65,-4.05,1516,'merchant','zanzibar'],
     ['aden-quay',45,12.85,1516,'merchant','jeddah'],

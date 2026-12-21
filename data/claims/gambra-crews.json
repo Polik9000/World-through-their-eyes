@@ -1,0 +1,204 @@
+[
+ {
+  "id": "gambra-crews-senegal-river-mouth-1455",
+  "perspectiveId": "gambra-crews",
+  "featureId": "senegal-river-mouth",
+  "firstDocumentedYear": 1455,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cadamosto",
+    "locator": "IV.VII, reply from the canoe after the exchange of fire"
+   }
+  ],
+  "description": "The canoe crew reportedly already had news of the visitors’ dealings with people of Senegal. The river marker gives only regional context.",
+  "coverage": "point",
+  "confidence": "uncertain",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "community_accessible",
+  "subgroup": "Canoe interlocutors",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+   "passageNote": "The canoe crew reportedly already had news of the visitors’ dealings with people of Senegal. The river marker gives only regional context.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The foreign narrator selects and translates the speech. The dates follow the voyage headings and may be off by a year. No independent transcript or representative survey survives here."
+  }
+ },
+ {
+  "id": "gambra-crews-gambra-upriver-1455",
+  "perspectiveId": "gambra-crews",
+  "featureId": "gambra-upriver",
+  "firstDocumentedYear": 1455,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cadamosto",
+    "locator": "IV.VII, same reply, the destination of seized goods"
+   }
+  ],
+  "description": "The speakers reportedly placed their lord three days upriver. The text gives no speed, season of travel or fixed distance.",
+  "coverage": "point",
+  "confidence": "uncertain",
+  "dimensions": [
+   "distance",
+   "direction"
+  ],
+  "attribution": "community_accessible",
+  "subgroup": "Canoe interlocutors",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+   "passageNote": "The speakers reportedly placed their lord three days upriver. The text gives no speed, season of travel or fixed distance.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The foreign narrator selects and translates the speech. The dates follow the voyage headings and may be off by a year. No independent transcript or representative survey survives here."
+  }
+ },
+ {
+  "id": "gambra-crews-lower-gambia-1456",
+  "perspectiveId": "gambra-crews",
+  "featureId": "lower-gambia",
+  "firstDocumentedYear": 1456,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cadamosto",
+    "locator": "IV.VIII, visitor aboard the caravel"
+   }
+  ],
+  "description": "A man who understood an interpreter identified the country as Gambia. His role in the exchange is more specific than the shipboard account’s general statements about river communities.",
+  "coverage": "point",
+  "confidence": "uncertain",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "community_accessible",
+  "subgroup": "Guide speaking through an interpreter",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+   "passageNote": "A man who understood an interpreter identified the country as Gambia. His role in the exchange is more specific than the shipboard account’s general statements about river communities.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The foreign narrator selects and translates the speech. The dates follow the voyage headings and may be off by a year. No independent transcript or representative survey survives here."
+  }
+ },
+ {
+  "id": "gambra-crews-forosangoli-1456",
+  "perspectiveId": "gambra-crews",
+  "featureId": "forosangoli",
+  "firstDocumentedYear": 1456,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cadamosto",
+    "locator": "IV.VIII, estimate given through the interpreter"
+   }
+  ],
+  "description": "The guide placed the chief’s residence nine or ten days away, between south and southwest. The travel time cannot be converted into a surveyed distance.",
+  "coverage": "point",
+  "confidence": "uncertain",
+  "dimensions": [
+   "distance",
+   "direction"
+  ],
+  "attribution": "community_accessible",
+  "subgroup": "Guide speaking through an interpreter",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+   "passageNote": "The guide placed the chief’s residence nine or ten days away, between south and southwest. The travel time cannot be converted into a surveyed distance.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The foreign narrator selects and translates the speech. The dates follow the voyage headings and may be off by a year. No independent transcript or representative survey survives here."
+  }
+ },
+ {
+  "id": "gambra-crews-battimansa-1456",
+  "perspectiveId": "gambra-crews",
+  "featureId": "battimansa",
+  "firstDocumentedYear": 1456,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cadamosto",
+    "locator": "IV.VIII, offer and journey to Battimansa"
+   }
+  ],
+  "description": "The guide offered to introduce the visitors to Battimansa and went upriver with them. Cadamosto’s estimate of the mileage is separate.",
+  "coverage": "point",
+  "confidence": "uncertain",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "community_accessible",
+  "subgroup": "Guide speaking through an interpreter",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+   "passageNote": "The guide offered to introduce the visitors to Battimansa and went upriver with them. Cadamosto’s estimate of the mileage is separate.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The foreign narrator selects and translates the speech. The dates follow the voyage headings and may be off by a year. No independent transcript or representative survey survives here."
+  }
+ }
+]

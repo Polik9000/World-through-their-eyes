@@ -57,9 +57,9 @@ Development branch snapshot, 21 December 2026. The public link follows the last 
 
 | Content | Count |
 |---|---:|
-| Perspectives (including the aggregate perspective) | 50 |
-| Historical claims | 655 |
-| Geographical features | 381 |
+| Perspectives (including the aggregate perspective) | 53 |
+| Historical claims | 668 |
+| Geographical features | 390 |
 | Atlas sources | 166 |
 | Settlement areas / dated information channels | 95 / 111 |
 | Local contact events / directions within those channels | 43 / 73 |
@@ -77,7 +77,7 @@ The current claim chronology extends approximately from 2480 BCE to 1803 CE. Cov
 
 | Claim verification level | Claims |
 |---|---:|
-| Passage checked with AI assistance | 628 |
+| Passage checked with AI assistance | 641 |
 | Locator confirmed only | 0 |
 | Unreviewed | 27 |
 | Expert reviewed | 0 |

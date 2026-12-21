@@ -6052,5 +6052,127 @@
   "geometryQuality": "point",
   "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
   "geometryMethod": "Approximate lower river vicinity. The mouth has moved. The point does not locate a historical anchorage."
+ },
+ {
+  "id": "lower-gambia",
+  "modernName": "Lower Gambia River",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -16.5,
+     13.43
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Near the lower river. The author says he forgot the river name in the first exchange. The actual meeting place is unknown."
+ },
+ {
+  "id": "gambra-upriver",
+  "modernName": "Residence three days upriver",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A relative description with no reliable point. The different speakers need not mean the same place."
+ },
+ {
+  "id": "battimansa",
+  "modernName": "Residence of Battimansa",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A relative description with no reliable point. The different speakers need not mean the same place."
+ },
+ {
+  "id": "forosangoli",
+  "modernName": "Seat of Forosangoli",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A relative description with no reliable point. The different speakers need not mean the same place."
+ },
+ {
+  "id": "arguin",
+  "modernName": "Arguin Island",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -16.46,
+     20.6
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "oran",
+  "modernName": "Oran",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -0.64,
+     35.7
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "siraf-port",
+  "modernName": "Siraf",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     52.34,
+     27.67
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "killah",
+  "modernName": "Killah in al-Masʿudi",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "An intermediate meeting point. Identifying a specific port would require additional evidence."
+ },
+ {
+  "id": "berberi-sea",
+  "modernName": "Sea of Berbera",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A stretch of sea described by pilots. Its historical limits remain unclear."
  }
 ]

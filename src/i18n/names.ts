@@ -53,6 +53,9 @@ const CS: Record<string, [string, string]> = {
   'bering-letters': ['Píšící si lidé z obou stran Beringova průlivu', 'Píšící si lidé z obou stran Beringova průlivu'],
   'amazon-mail': ['Poštovní trasy brazilské Amazonie', 'Poštovní trasy brazilské Amazonie'],
   'gulf-pilots': ['Rybáři vedoucí lodě do Barygazy', 'Rybáři vedoucí lodě do Barygazy'],
+  'gambra-crews': ['Posádky člunů a průvodci na Gambii', 'Posádky člunů a průvodci na Gambii'],
+  'salt-caravans': ['Kupci na trasách přes Timbuktu', 'Kupci na trasách přes Timbuktu'],
+  'siraf-crews': ['Lodivodi a posádky ze Síráfu a Ománu', 'Lodivodi a posádky ze Síráfu a Ománu'],
 }
 export function perspectiveName(p: Pick<Perspective, 'id' | 'name' | 'shortName'>, lang: Lang): { shortName: string; name: string } {
   const c = lang === 'cs' ? CS[p.id] : undefined

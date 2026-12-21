@@ -545,5 +545,35 @@
   "existsTo": 70,
   "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
   "description": "The Periplus attributes skilled pilotage to local fishermen in royal service. The account is external and the ancient shoreline uncertain."
+ },
+ {
+  "id": "gambra-crews",
+  "name": "Canoe crews and guides on the Gambia",
+  "shortName": "Canoe crews and guides on the Gambia",
+  "type": "social_group",
+  "existsFrom": 1455,
+  "existsTo": 1456,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Cadamosto represents several different speakers through interpreters, some enslaved. The first meeting followed armed conflict. A later guide offered to accompany the visitors."
+ },
+ {
+  "id": "salt-caravans",
+  "name": "Traders on the Timbuktu routes",
+  "shortName": "Traders on the Timbuktu routes",
+  "type": "social_group",
+  "existsFrom": 1455,
+  "existsTo": 1456,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "In Cadamosto’s account traders explain the uses of salt. He adds a description of routes for gold. Who knew a whole chain of markets remains uncertain."
+ },
+ {
+  "id": "siraf-crews",
+  "name": "Pilots and crews from Siraf and Oman",
+  "shortName": "Pilots and crews from Siraf and Oman",
+  "type": "social_group",
+  "existsFrom": 943,
+  "existsTo": 947,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Al-Masʿudi alternates between what pilots told him, his own crossings and accounts of changing cargo routes. His compilation date is used for this sample."
  }
 ]

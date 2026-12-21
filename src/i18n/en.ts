@@ -165,6 +165,8 @@ export const en = {
   jPlay: 'Play journey',
   jPause: 'Pause journey',
   jTime: 'Journey time',
+  fitRoute: 'Fit route', routeFog: 'Fog',
+  leg_documented: 'documented', leg_inferred: 'inferred', leg_illustrative: 'illustrative',
   rc_documented: 'Movement stated in the source',
   rc_inferred: 'Movement inferred from the account',
   rc_illustrative: 'Illustrative connector (no evidence of this leg)',

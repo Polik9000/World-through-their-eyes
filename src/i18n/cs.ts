@@ -164,6 +164,8 @@ export const cs: Partial<Record<Key, string>> = {
   jPlay: 'Přehrát cestu',
   jPause: 'Pozastavit cestu',
   jTime: 'Čas cesty',
+  fitRoute: 'Trasa', routeFog: 'Mlha',
+  leg_documented: 'doloženo', leg_inferred: 'odvozeno', leg_illustrative: 'ilustrační',
   rc_documented: 'Přesun uvádí pramen',
   rc_inferred: 'Přesun odvozen z vyprávění',
   rc_illustrative: 'Ilustrativní spojnice (o tomto úseku nejsou doklady)',

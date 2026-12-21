@@ -198,3 +198,12 @@ label.cmp-pick b { color:var(--ok) }
   .is-compare .clock .timeline {display:flex}
   .is-compare .stage.placing .figure-hint {top:54px}
 }
+
+/* The paired header already exposes modes and an exit in short landscape.
+   Reserve the short axis for both maps and keep dates on a single row. */
+@media(max-height:500px) and (orientation:landscape) {
+  .phase6.is-compare>.mast,.phase6.is-compare>.banner {display:none}
+  .phase6.is-compare .cmp-dock {padding-block:3px}
+  .phase6.is-compare .clock {padding-block:2px}
+  .is-compare .maps.two {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+}

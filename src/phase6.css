@@ -337,3 +337,48 @@
 .contact-directions span { display:block; font-size:14px; margin-top:4px; color:var(--accent) }
 .contact-reader summary { padding:8px 0; cursor:pointer }
 .contact-reader li { margin-bottom:.65em }
+
+/* Stops must stay centred on the location MapLibre projects. A transparent
+   hit area extends beyond the glyph without masking neighbours. */
+.phase6 button.jstop {
+  min-width:0;min-height:0;border-radius:50%;padding:0;
+  display:grid;place-items:center;
+}
+.phase6 button.jstop:is(.reported,.rumour):not(.disputed) {border-radius:2px}
+.phase6 button.jstop::after {content:"";position:absolute;inset:-6px}
+.phase6 button.jstop:is(:focus-visible,.sel) {z-index:2}
+.is-journey .chart-head .figure-bar {display:none}
+.is-journey .journey-panel {min-width:0;grid-template-columns:minmax(0,1fr)}
+.is-journey .journey-panel>p {margin:0}
+.is-journey .jcontrols {justify-content:start;gap:6px}
+.is-journey .jcontrols .tl-readout {display:block;margin-left:auto}
+.is-journey .jrange {margin:0;min-width:0}
+.is-journey .jdetail {min-width:0;overflow-wrap:anywhere}
+.is-journey .itinerary .it-main {min-width:0;overflow-wrap:anywhere}
+.is-journey .head-tools .tool-btn svg {vertical-align:middle}
+@media(max-width:899px) {
+  .is-journey .map-key {display:none}
+  .phase6.is-journey .main {flex-direction:column}
+  .phase6.is-journey .dossier:has(.journey-panel) {
+    position:relative;transform:none;bottom:auto;
+    height:auto;max-height:none;min-height:0;overflow:auto;flex:0 0 min(44dvh,415px)
+  }
+  .phase6.is-journey .dossier.snap-peek:has(.journey-panel) {flex-basis:min(190px,33dvh)}
+  .phase6.is-journey .dossier.snap-full:has(.journey-panel) {flex-basis:72dvh}
+  .is-journey .journey-panel {padding:5px 10px 24px}
+  .phase6.is-journey .dossier .dossier-top {padding:0 10px;top:32px}
+  .phase6.is-journey .dossier .sheet-handle {min-height:32px;height:32px}
+  .phase6.is-journey .dossier .sheet-close {margin:0}
+  .phase6.is-journey .jcontrols .icon-btn {min-width:40px;padding-inline:5px}
+  .is-journey .jcontrols .speed select {padding-inline:3px;font-size:14px}
+  .is-journey .jcontrols .tl-readout {font-size:15px}
+  .phase6.is-journey .map-tools {bottom:4px;right:4px;flex-wrap:nowrap;justify-content:safe flex-end;overflow-x:auto;max-width:calc(100% - 100px)}
+  .is-journey .map-tools button {flex:none;white-space:nowrap;padding-inline:5px}
+  .is-journey .legend {bottom:4px}
+}
+@media(max-width:899px) and (orientation:landscape) and (max-height:520px) {
+  .phase6.is-journey .main {flex-direction:row}
+  .phase6.is-journey .dossier[class*="snap-"]:has(.journey-panel) {flex-basis:min(43%,350px)}
+  .phase6.is-journey .dossier .sheet-handle,.phase6.is-journey>.banner {display:none}
+  .phase6.is-journey .dossier .dossier-top {top:0}
+}

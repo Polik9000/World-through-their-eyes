@@ -285,22 +285,37 @@ export default function MapView(p: Props) {
         const el = document.createElement('div'); el.className = 'map-label'
         m = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(info.label).addTo(map); el.removeAttribute('role'); el.removeAttribute('aria-label'); el.setAttribute('aria-hidden', 'true'); markers.current.set(id, m)
       }
-      const el = m.getElement(); el.textContent = text; el.dataset.id = id; el.dataset.kind = info.kind
+      const el = m.getElement()
+      el.textContent = p.journey?.showRoute ? text.split(' — ')[0].split(' (')[0] : text
+      el.dataset.id = id; el.dataset.kind = info.kind
     }
     declutter()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.labels, ready, p.selectedId])
+  }, [p.labels, ready, p.selectedId, p.journey?.showRoute])
 
   function declutter() {
     const map = mapRef.current; if (!map) return
     const placed: [number, number, number, number][] = []
+    const route = live.current.journey
+    const width = map.getContainer().clientWidth
+    if (route?.showRoute) for (const stop of route.j.stops) {
+      const {x,y} = map.project(stop.coordinates)
+      placed.push([x-10,y-10,x+10,y+10])
+    }
     const order = [...markers.current.entries()].sort((a, b) => (b[0] === live.current.selectedId ? 1 : 0) - (a[0] === live.current.selectedId ? 1 : 0) || (meta.get(b[0])?.area ?? 0) - (meta.get(a[0])?.area ?? 0))
     for (const [id, m] of order) {
       const el = m.getElement(); const pt = map.project(m.getLngLat())
+      // A caption centred over its stop obscures both. Keep map coordinates
+      // intact and lift only the label, checking its new bounds for collisions.
+      const dy = route?.showRoute ? -21 : 0
+      el.style.translate = dy ? '0 -21px' : ''
+      pt.y += dy
       const w = (el.textContent?.length ?? 4) * 6.6 + 10, h = 16
       const r: [number, number, number, number] = [pt.x - w / 2, pt.y - h / 2, pt.x + w / 2, pt.y + h / 2]
       const clash = placed.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])
-      const keep = id === live.current.selectedId || !clash
+      const keep = route?.showRoute
+        ? r[0] >= 0 && r[2] <= width && !clash
+        : id === live.current.selectedId || !clash
       el.style.visibility = keep ? 'visible' : 'hidden'
       if (keep) placed.push(r)
     }
@@ -363,12 +378,18 @@ export default function MapView(p: Props) {
       let m = stopMarkers.current.get(st.id)
       if (!m) {
         const el = document.createElement('button'); el.type = 'button'
+        el.classList.add('jstop', st.presence)
         el.addEventListener('click', (ev) => { ev.stopPropagation(); live.current.onJourneyStop?.(st.id) })
         m = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(st.coordinates).addTo(map); stopMarkers.current.set(st.id, m)
       }
       const el = m.getElement()
       const state = st.onRoute ? (J.reached.has(st.id) ? 'reached' : 'future') : (J.known.has(st.id) ? 'reached' : 'future')
-      el.className = `jstop ${st.presence}${st.disputed ? ' disputed' : ''} ${state}${st.id === J.selectedStop ? ' sel' : ''}`
+      // MapLibre owns the marker and anchor classes. Replacing className
+      // puts buttons back in document flow and offsets each successive stop.
+      el.classList.toggle('disputed', !!st.disputed)
+      el.classList.toggle('future', state === 'future')
+      el.classList.toggle('reached', state === 'reached')
+      el.classList.toggle('sel', st.id === J.selectedStop)
       el.setAttribute('aria-label', `${st.name.split(' — ')[0]}: ${J.stopLabel(st.presence, !!st.disputed)}`)
       el.dataset.stop = st.id
       el.textContent = st.disputed ? '?' : ''
@@ -391,7 +412,8 @@ export default function MapView(p: Props) {
     if (!map || !ready || !J || p.fitToken === 0) return
     const bb: [number, number, number, number] = [180, 90, -180, -90]
     for (const st of J.j.stops) { bb[0] = Math.min(bb[0], st.coordinates[0]); bb[1] = Math.min(bb[1], st.coordinates[1]); bb[2] = Math.max(bb[2], st.coordinates[0]); bb[3] = Math.max(bb[3], st.coordinates[1]) }
-    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 56, maxZoom: 5, duration: reduced() ? 0 : 700 })
+    const padding = Math.min(56, Math.floor(Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight) / 6))
+    map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding, maxZoom: 5, duration: reduced() ? 0 : 700 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.fitToken, ready])
 

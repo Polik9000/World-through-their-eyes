@@ -37,8 +37,6 @@ export default function JourneyPanel(p: Props) {
   const persp = p.atlas.perspectives.find((x) => x.id === j.perspectiveId)
   return (
     <div className="journey-panel" data-testid="journey-panel">
-      <h2>{j.title}</h2>
-      <p>{j.summary}</p>
       <div className="jcontrols" role="group" aria-label={t('journey')}>
         <button className="icon-btn" onClick={p.onPrev} aria-label={t('stepPrevStop')} title={t('stepPrevStop')} data-testid="j-prev">‹</button>
         <button className="icon-btn play" onClick={() => p.onPlay(!p.playing)} aria-pressed={p.playing} aria-label={p.playing ? t('jPause') : t('jPlay')} data-testid="j-play">{p.playing ? 'Ⅱ' : '▷'}</button>
@@ -52,36 +50,10 @@ export default function JourneyPanel(p: Props) {
         aria-label={t('jTime')} aria-valuetext={`${formatJourneyTime(p.time)} — ${where}`} onChange={(e) => p.onTime(Number(e.target.value))} data-testid="j-range" />
       <p className="jwhere" role="status" aria-live="polite" data-testid="j-where"><strong>{t('whereNow')}</strong> {where}{pos.approximate && <><br /><span className="note warn">{t('jApprox')}</span></>}</p>
 
-      <fieldset className="jview"><legend>{t('jvLabel')}</legend>
-        {(['both', 'location', 'knowledge'] as JourneyView[]).map((v) => (
-          <label key={v}><input type="radio" name="jview" checked={p.view === v} onChange={() => p.onView(v)} data-testid={`jv-${v}`} /> {t(`jv${v[0].toUpperCase()}${v.slice(1)}` as Key)}</label>
-        ))}
-        <p className="note">{t('jvHint')}</p>
-      </fieldset>
-
-      <details className="caveats"><summary>{t('jCaveats')} ({j.caveats.length})</summary><ul>{j.caveats.map((c, i) => <li key={i}>{c}</li>)}</ul></details>
-      <p className="note">{persp?.description}</p>
-
-      <h3>{t('itinerary')}</h3>
-      <ol className="itinerary" data-testid="itinerary">
-        {j.segments.map((s, i) => {
-          const st = segmentState(s, p.time), to = stops.get(s.to)!, from = stops.get(s.from)!
-          return (
-            <li key={s.id} className={`${st}${i === idx ? ' now' : ''}${p.selectedSeg === s.id ? ' sel' : ''}`}>
-              <button onClick={() => { p.onSeg(s.id); p.onStop(null); p.onTime(s.departYear) }} aria-current={i === idx ? 'step' : undefined} data-seg={s.id}>
-                <span className="it-time">{formatJourneyTime(s.departYear, s.timingUncertaintyYears)}</span>
-                <span className="it-main">{from.name.split(' — ')[0].split(' (')[0]} → {to.name.split(' — ')[0].split(' (')[0]}</span>
-                <span className={`badge rc ${s.routeCertainty}`}>{s.routeCertainty}</span>
-              </button>
-            </li>
-          )
-        })}
-      </ol>
-
       {seg && (
         <section className="jdetail" aria-label={t('segmentDetails')} data-testid="seg-detail">
           <h3>{t('segmentDetails')}: {stops.get(seg.from)!.name.split(' — ')[0]} → {stops.get(seg.to)!.name.split(' — ')[0]}</h3>
-          <p><span className={`badge rc ${seg.routeCertainty}`}>{seg.routeCertainty}</span> {t(`rc_${seg.routeCertainty}` as Key)}</p>
+          <p><span className={`badge rc ${seg.routeCertainty}`}>{t(('leg_'+seg.routeCertainty) as Key)}</span> {t(`rc_${seg.routeCertainty}` as Key)}</p>
           <dl>
             <dt>{t('year')}</dt><dd>{formatJourneyTime(seg.departYear, seg.timingUncertaintyYears)} – {formatJourneyTime(seg.arriveYear)} · {t(`tk_${seg.timingKind}` as Key)}</dd>
             <dt>{t('jTimingUnc')}</dt><dd>±{seg.timingUncertaintyYears}</dd>
@@ -120,6 +92,33 @@ export default function JourneyPanel(p: Props) {
           )}
         </section>
       )}
+      <h2>{j.title}</h2>
+      <p>{j.summary}</p>
+      <fieldset className="jview"><legend>{t('jvLabel')}</legend>
+        {(['both', 'location', 'knowledge'] as JourneyView[]).map((v) => (
+          <label key={v}><input type="radio" name="jview" checked={p.view === v} onChange={() => p.onView(v)} data-testid={`jv-${v}`} /> {t(`jv${v[0].toUpperCase()}${v.slice(1)}` as Key)}</label>
+        ))}
+        <p className="note">{t('jvHint')}</p>
+      </fieldset>
+
+      <details className="caveats"><summary>{t('jCaveats')} ({j.caveats.length})</summary><ul>{j.caveats.map((c, i) => <li key={i}>{c}</li>)}</ul></details>
+      <p className="note">{persp?.description}</p>
+
+      <h3>{t('itinerary')}</h3>
+      <ol className="itinerary" data-testid="itinerary">
+        {j.segments.map((s, i) => {
+          const st = segmentState(s, p.time), to = stops.get(s.to)!, from = stops.get(s.from)!
+          return (
+            <li key={s.id} className={`${st}${i === idx ? ' now' : ''}${p.selectedSeg === s.id ? ' sel' : ''}`}>
+              <button onClick={() => { p.onSeg(s.id); p.onStop(null); p.onTime(s.departYear) }} aria-current={i === idx ? 'step' : undefined} data-seg={s.id}>
+                <span className="it-time">{formatJourneyTime(s.departYear, s.timingUncertaintyYears)}</span>
+                <span className="it-main">{from.name.split(' — ')[0].split(' (')[0]} → {to.name.split(' — ')[0].split(' (')[0]}</span>
+                <span className={`badge rc ${s.routeCertainty}`}>{t(('leg_'+s.routeCertainty) as Key)}</span>
+              </button>
+            </li>
+          )
+        })}
+      </ol>
 
       <h3>{t('legend')}</h3>
       <ul className="jlegend">

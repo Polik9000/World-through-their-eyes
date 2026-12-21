@@ -1,0 +1,242 @@
+[
+ {
+  "id": "radhanite-routes-farama-885",
+  "perspectiveId": "radhanite-routes",
+  "featureId": "farama",
+  "firstDocumentedYear": 885,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itinéraire des marchands juifs, dits Radanites [291], first sea route"
+   }
+  ],
+  "description": "At Farama the account shifts from Mediterranean ships to pack animals for the crossing to the Red Sea.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Merchants described by an outside administrator",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+   "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+   "passageNote": "At Farama the account shifts from Mediterranean ships to pack animals for the crossing to the Red Sea.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+  }
+ },
+ {
+  "id": "radhanite-routes-qulzum-885",
+  "perspectiveId": "radhanite-routes",
+  "featureId": "qulzum",
+  "firstDocumentedYear": 885,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itinéraire des marchands juifs, dits Radanites [291–292], Kolzoum"
+   }
+  ],
+  "description": "The text gives five days overland to Qulzum, then a change of ship. It also brings returning aromatic cargoes through here.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Merchants described by an outside administrator",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+   "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+   "passageNote": "The text gives five days overland to Qulzum, then a change of ship. It also brings returning aromatic cargoes through here.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+  }
+ },
+ {
+  "id": "radhanite-routes-jeddah-885",
+  "perspectiveId": "radhanite-routes",
+  "featureId": "jeddah",
+  "firstDocumentedYear": 885,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itinéraire des marchands juifs, dits Radanites [292], Djeddah"
+   }
+  ],
+  "description": "Jeddah appears as a Red Sea stop before the longer passage towards Sind.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Merchants described by an outside administrator",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+   "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+   "passageNote": "Jeddah appears as a Red Sea stop before the longer passage towards Sind.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+  }
+ },
+ {
+  "id": "radhanite-routes-constantinople-885",
+  "perspectiveId": "radhanite-routes",
+  "featureId": "constantinople",
+  "firstDocumentedYear": 885,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itinéraire des marchands juifs, dits Radanites [292], optional return markets"
+   }
+  ],
+  "description": "The author sends some returning merchants to sell goods at Constantinople. Others sail to Frankish lands.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Merchants described by an outside administrator",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+   "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+   "passageNote": "The author sends some returning merchants to sell goods at Constantinople. Others sail to Frankish lands.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+  }
+ },
+ {
+  "id": "radhanite-routes-antioch-orontes-885",
+  "perspectiveId": "radhanite-routes",
+  "featureId": "antioch-orontes",
+  "firstDocumentedYear": 885,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itinéraire des marchands juifs, dits Radanites [292], alternate route via Antioche"
+   }
+  ],
+  "description": "A second itinerary starts its overland leg near Antioch and reaches the Euphrates.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Merchants described by an outside administrator",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+   "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+   "passageNote": "A second itinerary starts its overland leg near Antioch and reaches the Euphrates.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+  }
+ },
+ {
+  "id": "radhanite-routes-baghdad-885",
+  "perspectiveId": "radhanite-routes",
+  "featureId": "baghdad",
+  "firstDocumentedYear": 885,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-khurradadhbih",
+    "locator": "Itinéraire des marchands juifs, dits Radanites [292], alternate route via Bagdad"
+   }
+  ],
+  "description": "At Baghdad merchants are said to embark on the Tigris to reach Ubulla on the Gulf route.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Merchants described by an outside administrator",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+   "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+   "passageNote": "At Baghdad merchants are said to embark on the Tigris to reach Ubulla on the Gulf route.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+  }
+ }
+]

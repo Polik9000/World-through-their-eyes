@@ -3,8 +3,8 @@
  "schema": "research-queue/1",
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
-  "total": 570,
-  "queued": 194,
+  "total": 576,
+  "queued": 181,
   "readableViaAutomatedRoute": 3
  },
  "sourcesByQueuedClaims": {
@@ -12,7 +12,6 @@
   "idrisi-nuzhat": 18,
   "columbus-writings": 18,
   "berggren-jones-2000": 14,
-  "ibn-khurradadhbih": 13,
   "flint-1992": 9,
   "columbus-diario": 9,
   "xuanzang-xiyuji": 7,
@@ -396,30 +395,6 @@
     {
      "sourceId": "masudi",
      "locator": "Muruj al-dhahab (voyage of Khashkhash into the Ocean)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-waqwaq-legendary-885",
-   "perspectiveId": "abbasid",
-   "featureId": "waqwaq",
-   "knowledgeType": "legendary",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (legendary) needs a close reading",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Account of Waqwaq",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
@@ -1663,30 +1638,6 @@
    ]
   },
   {
-   "claimId": "abbasid-arabia-visited-885",
-   "perspectiveId": "abbasid",
-   "featureId": "arabia",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Itineraries and provincial lists (passim)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "abbasid-china-visited-851",
    "perspectiveId": "abbasid",
    "featureId": "china",
@@ -1711,30 +1662,6 @@
    ]
   },
   {
-   "claimId": "abbasid-egypt-reliable-885",
-   "perspectiveId": "abbasid",
-   "featureId": "egypt",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Itineraries (Khurasan, Transoxiana, Egypt, Ifriqiya)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "abbasid-india-visited-851",
    "perspectiveId": "abbasid",
    "featureId": "india",
@@ -1750,150 +1677,6 @@
     {
      "sourceId": "sulayman",
      "locator": "Accounts of India (merchants' voyages)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-levant-visited-885",
-   "perspectiveId": "abbasid",
-   "featureId": "levant",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Itineraries and provincial lists (passim)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-maghreb-reliable-885",
-   "perspectiveId": "abbasid",
-   "featureId": "maghreb",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Itineraries (Khurasan, Transoxiana, Egypt, Ifriqiya)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-mesopotamia-visited-885",
-   "perspectiveId": "abbasid",
-   "featureId": "mesopotamia",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Itineraries and provincial lists (passim)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-oxus-region-reliable-885",
-   "perspectiveId": "abbasid",
-   "featureId": "oxus-region",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Itineraries (Khurasan, Transoxiana, Egypt, Ifriqiya)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-persia-visited-885",
-   "perspectiveId": "abbasid",
-   "featureId": "persia",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Itineraries and provincial lists (passim)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-sri-lanka-reliable-885",
-   "perspectiveId": "abbasid",
-   "featureId": "sri-lanka",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Description of Sarandib and its pearls",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
@@ -3798,29 +3581,6 @@
    ]
   },
   {
-   "claimId": "abbasid-iberia-reliable-885",
-   "perspectiveId": "abbasid",
-   "featureId": "iberia",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Description of al-Andalus",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "abbasid-nile-sources-mentioned-833",
    "perspectiveId": "abbasid",
    "featureId": "nile-sources",
@@ -4833,27 +4593,6 @@
    ]
   },
   {
-   "claimId": "abbasid-anatolia-reliable-885",
-   "perspectiveId": "abbasid",
-   "featureId": "anatolia",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Chapters on the Byzantine frontier and 'Rum'",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "abbasid-east-africa-coast-visited-947",
    "perspectiveId": "abbasid",
    "featureId": "east-africa-coast",
@@ -4908,48 +4647,6 @@
     {
      "sourceId": "masudi",
      "locator": "Muruj al-dhahab (Franks, Rum, Rome)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-korea-indirect_report-885",
-   "perspectiveId": "abbasid",
-   "featureId": "korea",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Description of al-Sila (Silla)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "abbasid-nubia-sudan-indirect_report-885",
-   "perspectiveId": "abbasid",
-   "featureId": "nubia-sudan",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "ibn-khurradadhbih",
-     "locator": "Nubia and the Habasha",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",

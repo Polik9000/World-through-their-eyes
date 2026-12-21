@@ -4853,5 +4853,87 @@
   },
   "geometryNotes": "Section 63 uses the name for both a continental extremity and an island near the Ganges. A single modern outline would conceal that ambiguity.",
   "disputed": true
+ },
+ {
+  "id": "sila-report",
+  "modernName": "Sila in the Book of Roads",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The text does not resolve competing modern identifications."
+ },
+ {
+  "id": "farama",
+  "modernName": "Al-Farama (Pelusium vicinity)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     32.55,
+     31.04
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "qulzum",
+  "modernName": "Al-Qulzum (Suez vicinity)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     32.55,
+     29.98
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "jeddah",
+  "modernName": "Jeddah",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.18,
+     21.49
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "antioch-orontes",
+  "modernName": "Antioch on the Orontes",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     36.16,
+     36.2
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
  }
 ]

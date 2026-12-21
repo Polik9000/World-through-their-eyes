@@ -34,6 +34,7 @@ const CS: Record<string, [string, string]> = {
   humboldt: ['Alexander von Humboldt', 'Alexander von Humboldt'],
   faxian: ['Fa-sien', 'Fa-sien'],
   xuanzang: ['Süan-cang', 'Süan-cang'],
+  'radhanite-routes': ['Židovští kupci v Knize cest', 'Židovští kupci v Knize cest'],
 }
 export function perspectiveName(p: Pick<Perspective, 'id' | 'name' | 'shortName'>, lang: Lang): { shortName: string; name: string } {
   const c = lang === 'cs' ? CS[p.id] : undefined

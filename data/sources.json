@@ -367,9 +367,18 @@
   "kind": "primary_text",
   "dateFrom": 846,
   "dateTo": 885,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "M. J. de Goeje (ed.), BGA vol. 6 (Leiden 1889)",
-  "note": "Two recensions (c. 846–847 and c. 885)."
+  "note": "Two recensions (c. 846–847 and c. 885).",
+  "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm"
+   ]
+  }
  },
  {
   "id": "sulayman",

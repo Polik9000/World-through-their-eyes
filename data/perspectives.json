@@ -355,5 +355,15 @@
   "existenceNote": "Modelled from his departure from Chang'an (A.D. 629 in Beal's Introduction) to the presentation of the Si-yu-ki (A.D. 646, Beal's note). Beal's introduction gives his birth as 603 in one place; his death date and the year of his return are not used here. Only the Si-yu-ki as translated by Beal (1884) is read.",
   "description": "A Chinese Buddhist monk and translator whose Si-yu-ki describes the countries of Central and South Asia. The text mixes places he passed through with countries described from report; Beal's notes mark some of the latter (for example Persia and Sri Lanka). Presence in this atlas rests on Beal's Introduction and notes, not on first-person statements in the text.",
   "communityIds": []
+ },
+ {
+  "id": "radhanite-routes",
+  "name": "Jewish merchants in the Book of Roads",
+  "shortName": "Jewish merchants in the Book of Roads",
+  "type": "social_group",
+  "existsFrom": 850,
+  "existsTo": 885,
+  "existenceNote": "A single late ninth-century textual snapshot. The date is a convention for the work.",
+  "description": "Ibn Khurradadhbih describes several routes of the merchants he calls Radhanites. No merchant is shown travelling the whole network. The trade included enslaved people."
  }
 ]

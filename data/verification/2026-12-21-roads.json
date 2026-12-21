@@ -1,0 +1,771 @@
+{
+ "batch": "2026-12-21-roads",
+ "checkedOn": "2026-12-21",
+ "checkedBy": "ai_assistant",
+ "method": "Read the translated itineraries with their section headings, the editor on chronology and the context of the marvels. Numbers in brackets point to nearby notes, not to words supplied by the editor. No attribution of a personal visit. Stable IDs preserve old classes.",
+ "claims": {
+  "abbasid-mesopotamia-visited-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The Baghdad–Basra itinerary passes Wasit, crosses marshes and ends by water along the Maʿqal canal.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. The listed stages do not establish the entire region or its political control.",
+    "corrections": [
+     "Replaced visited at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Bagdad à Basrah [114] and relais [115]"
+     }
+    ],
+    "description": "The Baghdad–Basra itinerary passes Wasit, crosses marshes and ends by water along the Maʿqal canal.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "reliable",
+    "earliestPossibleYear": null
+   }
+  },
+  "abbasid-persia-visited-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "On the road from Ahvaz into Fars the book singles out the bridge at Arrajan and a steep ascent beyond it.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. The listed stages do not establish the entire region or its political control.",
+    "corrections": [
+     "Replaced visited at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Souk-el-Ahvaz et le Fars [99]"
+     }
+    ],
+    "description": "On the road from Ahvaz into Fars the book singles out the bridge at Arrajan and a steep ascent beyond it.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "reliable",
+    "earliestPossibleYear": null
+   }
+  },
+  "abbasid-arabia-visited-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The pilgrimage itinerary from Medina towards Mecca gives wells and distances between stages.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. The listed stages do not establish the entire region or its political control.",
+    "corrections": [
+     "Replaced visited at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Pèlerins de Médine à la Mecque [269–270]"
+     }
+    ],
+    "description": "The pilgrimage itinerary from Medina towards Mecca gives wells and distances between stages.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "reliable",
+    "earliestPossibleYear": null
+   }
+  },
+  "abbasid-levant-visited-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "A staged road from Damascus leads via Fiq to Tiberias, identified as a district centre.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. The listed stages do not establish the entire region or its political control.",
+    "corrections": [
+     "Replaced visited at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Route partant de Damas [168]"
+     }
+    ],
+    "description": "A staged road from Damascus leads via Fiq to Tiberias, identified as a district centre.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "reliable",
+    "earliestPossibleYear": null
+   }
+  },
+  "abbasid-oxus-region-reliable-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The road from Merv to Bukhara includes a crossing of the river of Balkh and stops beyond it.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. The listed stages do not establish the entire region or its political control.",
+    "corrections": [
+     "Replaced reliable at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Merv à Chach, crossing before Boukhara [79]"
+     }
+    ],
+    "description": "The road from Merv to Bukhara includes a crossing of the river of Balkh and stops beyond it.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "reliable",
+    "earliestPossibleYear": null
+   }
+  },
+  "abbasid-egypt-reliable-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The account brings the road to Fustat and names Alexandria, the Fayyum and Aswan among Egyptian districts.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. The listed stages do not establish the entire region or its political control.",
+    "corrections": [
+     "Replaced reliable at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Ramlah [170], districts de l’Égypte [171–172]"
+     }
+    ],
+    "description": "The account brings the road to Fustat and names Alexandria, the Fayyum and Aswan among Egyptian districts.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "reliable",
+    "earliestPossibleYear": null
+   }
+  },
+  "abbasid-maghreb-reliable-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The westward itinerary names Tripoli and presents Kairouan as a centre of the Maghreb.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. The listed stages do not establish the entire region or its political control.",
+    "corrections": [
+     "Replaced reliable at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Barkah à l’occident [178–180]"
+     }
+    ],
+    "description": "The westward itinerary names Tripoli and presents Kairouan as a centre of the Maghreb.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "reliable",
+    "earliestPossibleYear": null
+   }
+  },
+  "abbasid-anatolia-reliable-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The route from Tarsus towards Constantinople lists stages and a choice of passage through the mountains.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. No conclusion about diplomatic or prisoner exchanges follows from these stages.",
+    "corrections": [
+     "Replaced reliable at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Tarsous au canal de Constantinople, opening stages"
+     }
+    ],
+    "description": "The route from Tarsus towards Constantinople lists stages and a choice of passage through the mountains.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "reliable",
+    "earliestPossibleYear": null
+   }
+  },
+  "abbasid-sri-lanka-reliable-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The book associates Sarandib with pearl fisheries and a mountain said to bear Adam’s footprint.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. The sacred footprint is reported tradition. Ceylon is an editorial identification.",
+    "corrections": [
+     "Replaced reliable at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Route du Fars vers l’Orient, Serendîb [128]"
+     }
+    ],
+    "description": "The book associates Sarandib with pearl fisheries and a mountain said to bear Adam’s footprint.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "culture",
+     "environment"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null
+   }
+  },
+  "abbasid-korea-indirect_report-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The text reports gold and Muslim settlers in Sila and says what lies beyond is unknown. Its modern identification is uncertain.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Silla is a possible reading. The translator tentatively suggested Japan. No polygon is warranted.",
+    "corrections": [
+     "Replaced indirect_report at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Itinéraire de la Chine, Sila after [151]"
+     }
+    ],
+    "description": "The text reports gold and Muslim settlers in Sila and says what lies beyond is unknown. Its modern identification is uncertain.",
+    "coverage": "partial",
+    "confidence": "disputed",
+    "dimensions": [
+     "existence",
+     "culture"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null,
+    "featureId": "sila-report"
+   }
+  },
+  "abbasid-waqwaq-legendary-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The Wakwak story gives even the dogs golden chains. A separate list associates gold and ebony with this land.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. The tale does not identify a real island or secure its direction.",
+    "corrections": [
+     "Replaced legendary at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Itinéraire de la Chine, before [150] and after [151]"
+     }
+    ],
+    "description": "The Wakwak story gives even the dogs golden chains. A separate list associates gold and ebony with this land.",
+    "coverage": "partial",
+    "confidence": "secure",
+    "dimensions": [
+     "culture"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "legendary",
+    "interpretationNotes": null
+   }
+  },
+  "abbasid-nubia-sudan-indirect_report-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The book places Nubia upstream from Egypt and reports an annual levy of enslaved people. This is an external account.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. The author does not speak for Nubians. Omit the unsubstantiated description of multiple Christian kingdoms.",
+    "corrections": [
+     "Replaced indirect_report at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "États d’Ibn-el-Aghleb [181] and fleuves, Nile"
+     }
+    ],
+    "description": "The book places Nubia upstream from Egypt and reports an annual levy of enslaved people. This is an external account.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "politics"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null
+   }
+  },
+  "abbasid-iberia-reliable-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The description of al-Andalus places Córdoba inland and links its seaboard to the frontier at Narbonne.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Do not adopt the stated royal residence or distances as reliable modern geography.",
+    "corrections": [
+     "Replaced reliable at regional scale with the evidence of the named itinerary or report. No earlier start inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "États de l’Omeyade [190–191]"
+     }
+    ],
+    "description": "The description of al-Andalus places Córdoba inland and links its seaboard to the frontier at Narbonne.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "direction"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null
+   }
+  },
+  "radhanite-routes-farama-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "At Farama the account shifts from Mediterranean ships to pack animals for the crossing to the Red Sea.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Itinéraire des marchands juifs, dits Radanites [291], first sea route"
+     }
+    ],
+    "description": "At Farama the account shifts from Mediterranean ships to pack animals for the crossing to the Red Sea.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Merchants described by an outside administrator",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "radhanite-routes-qulzum-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The text gives five days overland to Qulzum, then a change of ship. It also brings returning aromatic cargoes through here.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Itinéraire des marchands juifs, dits Radanites [291–292], Kolzoum"
+     }
+    ],
+    "description": "The text gives five days overland to Qulzum, then a change of ship. It also brings returning aromatic cargoes through here.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Merchants described by an outside administrator",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "radhanite-routes-jeddah-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "Jeddah appears as a Red Sea stop before the longer passage towards Sind.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Itinéraire des marchands juifs, dits Radanites [292], Djeddah"
+     }
+    ],
+    "description": "Jeddah appears as a Red Sea stop before the longer passage towards Sind.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Merchants described by an outside administrator",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "radhanite-routes-constantinople-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "The author sends some returning merchants to sell goods at Constantinople. Others sail to Frankish lands.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Itinéraire des marchands juifs, dits Radanites [292], optional return markets"
+     }
+    ],
+    "description": "The author sends some returning merchants to sell goods at Constantinople. Others sail to Frankish lands.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Merchants described by an outside administrator",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "radhanite-routes-antioch-orontes-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "A second itinerary starts its overland leg near Antioch and reaches the Euphrates.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Itinéraire des marchands juifs, dits Radanites [292], alternate route via Antioche"
+     }
+    ],
+    "description": "A second itinerary starts its overland leg near Antioch and reaches the Euphrates.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Merchants described by an outside administrator",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "radhanite-routes-baghdad-885": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+    "edition": "C. Barbier de Meynard, Journal asiatique (1865), French translation, Remacle transcription by Marc Szwajcer. Brackets identify adjacent annotation numbers.",
+    "passageNote": "At Baghdad merchants are said to embark on the Tigris to reach Ubulla on the Gulf route.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "885 is the catalogue’s late ninth-century bound, not a dated visit or an assertion that both recensions agreed. The 1865 introduction proposes an earlier composition. Reported alternatives, not an itinerary attested in a merchant’s own voice. Each dot is an approximate locator."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-khurradadhbih",
+      "locator": "Itinéraire des marchands juifs, dits Radanites [292], alternate route via Bagdad"
+     }
+    ],
+    "description": "At Baghdad merchants are said to embark on the Tigris to reach Ubulla on the Gulf route.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Merchants described by an outside administrator",
+    "knowledgeType": "indirect_report"
+   }
+  }
+ },
+ "sources": {
+  "ibn-khurradadhbih": {
+   "verification": "locator_checked",
+   "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm"
+    ]
+   }
+  }
+ }
+}

@@ -488,7 +488,7 @@
   "id": "cuba-oath",
   "year": 1494,
   "title": "Columbus's Cuba oath",
-  "description": "Crews sworn to the claim that Cuba is mainland Asia.",
+  "description": "Columbus orders an inquiry about Cuba. The record threatens penalties for later contradiction.",
   "perspectiveIds": [
    "columbus"
   ],
@@ -498,7 +498,7 @@
   "citations": [
    {
     "sourceId": "columbus-cuba-oath",
-    "locator": "12 June 1494"
+    "locator": "Navarrete II, pp. 162–164, inquiry and penalties, June 1494"
    }
   ]
  },
@@ -525,7 +525,7 @@
   "id": "paria",
   "year": 1498,
   "title": "Columbus on the coast of Paria",
-  "description": "Believes he has seen the Earthly Paradise.",
+  "description": "Columbus speculates that the fresh water comes from the Earthly Paradise.",
   "perspectiveIds": [
    "columbus"
   ],
@@ -535,7 +535,7 @@
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Third voyage letter"
+    "locator": "Third voyage letter, comparison with the Dead Sea and concluding alternatives"
    }
   ]
  },

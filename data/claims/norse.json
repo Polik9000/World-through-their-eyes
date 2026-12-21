@@ -5,18 +5,44 @@
   "featureId": "britain",
   "knowledgeType": "visited",
   "firstDocumentedYear": 793,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "asc",
-    "locator": "Annal for 793 (Lindisfarne)"
+    "locator": "Annal 793, attack on Holy Island"
    }
   ],
-  "description": "Norse raiding and later settlement.",
-  "historicalName": "Bretland",
-  "earliestPossibleYear": 793,
-  "coverage": "coastal"
+  "description": "The annal describes a raid on the church at Holy Island. The text calls the attackers heathens. The Viking attribution comes from historical interpretation.",
+  "historicalName": null,
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/657/pg657.txt",
+   "edition": "Ingram and Giles, Anglo-Saxon Chronicle, Gutenberg 657.",
+   "passageNote": "The annal describes a raid on the church at Holy Island. The text calls the attackers heathens. The Viking attribution comes from historical interpretation.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Only the coastal raid is supported. The annal does not identify a homeland or attest settlement. Compare English Heritage, The Viking Raid on Lindisfarne, opening: https://www.english-heritage.org.uk/visit/places/lindisfarne-priory/history/viking-raid/",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Only the coastal raid is supported. The annal does not identify a homeland or attest settlement."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Raiders reported by a Northumbrian tradition",
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "norse-ireland-visited-795",
@@ -24,36 +50,92 @@
   "featureId": "ireland",
   "knowledgeType": "visited",
   "firstDocumentedYear": 795,
-  "confidence": "secure",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "annals-ulster",
-    "locator": "Entry for 795"
+    "locator": "U795.3, Rechru and Scí"
+   },
+   {
+    "sourceId": "purcell-2014",
+    "locator": "Discussion following p. 89, Rechru, nn. 35–39"
    }
   ],
-  "description": "Norse raids begin in 795.",
-  "historicalName": "Írland",
-  "earliestPossibleYear": 795,
-  "coverage": "coastal"
+  "description": "The annals report burning at Rechru. Rathlin and Lambay are competing identifications. The entry does not establish a first raid on mainland Ireland.",
+  "historicalName": null,
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://celt.ucc.ie/published/T100001A/text365.html",
+   "edition": "CELT, University College Cork, translated annals, T100001A, part 365.",
+   "passageNote": "The annals report burning at Rechru. Rathlin and Lambay are competing identifications. The entry does not establish a first raid on mainland Ireland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The assignment to a Norse group is interpretive. The annal year and the actual calendar date may differ.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The assignment to a Norse group is interpretive. The annal year and the actual calendar date may differ."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Raiders in Irish annalistic tradition",
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "norse-scandinavia-visited-890",
   "perspectiveId": "norse",
   "featureId": "scandinavia",
-  "knowledgeType": "visited",
+  "knowledgeType": "reliable",
   "firstDocumentedYear": 890,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ohthere",
-    "locator": "Account of Ohthere"
+    "locator": "Lesson 4, lines 63–97, opening description of Norðmanna land"
    }
   ],
-  "description": "Ohthere describes a voyage along the Norwegian coast to the White Sea.",
+  "description": "Ohthere describes the long narrow inhabited strip along the Norwegian shore and contrasts its farmland with moorland inland.",
   "historicalName": "Norðvegr",
-  "earliestPossibleYear": 793
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://lrc.la.utexas.edu/eieol/engol/40",
+   "edition": "University of Texas, Old English Online, lesson 4, lines 63–97 of the Onions selection and parallel English translation.",
+   "passageNote": "Ohthere describes the long narrow inhabited strip along the Norwegian shore and contrasts its farmland with moorland inland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The excerpt supports familiarity with the coast. It cannot establish the White Sea as the terminus.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The excerpt supports familiarity with the coast. It cannot establish the White Sea as the terminus."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ohthere in the Old English account"
  },
  {
   "id": "norse-iceland-visited-874",

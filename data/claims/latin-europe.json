@@ -320,19 +320,46 @@
   "featureId": "levant",
   "knowledgeType": "visited",
   "firstDocumentedYear": 680,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adomnan",
-    "locator": "De locis sanctis (pilgrim Arculf's journey)"
+    "locator": "II.29, end, Mount Thabor to Damascus"
    }
   ],
-  "description": "The pilgrim Arculf's account of Jerusalem and the Holy Land. Pilgrimage made the Holy Land the best-known region beyond Europe.",
+  "description": "Adomnán reports seven days from Mount Tabor to Damascus and compares the traveller’s account with Jerome.",
   "historicalName": "Terra Sancta",
-  "howKnown": "Pilgrimage",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+   "edition": "Denis Meehan, ed. and tr., Dublin (1958), introduction on chronology and translated text.",
+   "passageNote": "Adomnán reports seven days from Mount Tabor to Damascus and compares the traveller’s account with Jerome.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_experienced",
+  "subgroup": "Arculf as reported by Adomnán",
+  "retrospective": true,
+  "evidenceYear": 688
  },
  {
   "id": "latin-europe-jerusalem-visited-680",
@@ -340,19 +367,46 @@
   "featureId": "jerusalem",
   "knowledgeType": "visited",
   "firstDocumentedYear": 680,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adomnan",
-    "locator": "De locis sanctis (pilgrim Arculf's journey)"
+    "locator": "Prologue before I.1, nine-month stay"
    }
   ],
-  "description": "The pilgrim Arculf's account of Jerusalem and the Holy Land. Pilgrimage made the Holy Land the best-known region beyond Europe.",
+  "description": "Adomnán describes Arculf visiting sites in Jerusalem for nine months and answering questions that the author first recorded on tablets.",
   "historicalName": "Hierosolyma",
-  "howKnown": "Pilgrimage",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+   "edition": "Denis Meehan, ed. and tr., Dublin (1958), introduction on chronology and translated text.",
+   "passageNote": "Adomnán describes Arculf visiting sites in Jerusalem for nine months and answering questions that the author first recorded on tablets.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_experienced",
+  "subgroup": "Arculf as reported by Adomnán",
+  "retrospective": true,
+  "evidenceYear": 688
  },
  {
   "id": "latin-europe-egypt-visited-680",
@@ -365,14 +419,41 @@
   "citations": [
    {
     "sourceId": "adomnan",
-    "locator": "De locis sanctis (Alexandria and the Nile)"
+    "locator": "II.30, pp. 99–101, journey from Joppe"
    }
   ],
-  "description": "Arculf's journey included Egypt.",
+  "description": "The text places Arculf at Alexandria after a forty-day journey from Joppa. The author also used written descriptions of Egypt.",
   "historicalName": "Aegyptus",
-  "howKnown": "Pilgrimage",
-  "earliestPossibleYear": 680,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+   "edition": "Denis Meehan, ed. and tr., Dublin (1958), introduction on chronology and translated text.",
+   "passageNote": "The text places Arculf at Alexandria after a forty-day journey from Joppa. The author also used written descriptions of Egypt.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_experienced",
+  "subgroup": "Arculf as reported by Adomnán",
+  "retrospective": true,
+  "evidenceYear": 688
  },
  {
   "id": "latin-iceland-dicuil",
@@ -399,38 +480,89 @@
   "id": "latin-europe-iceland-reliable-1075",
   "perspectiveId": "latin-europe",
   "featureId": "iceland",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1075,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adam-bremen",
-    "locator": "Book 4 (4.35–36, Island)"
+    "locator": "Book IV, Thyle nunc Island and Isleph"
    }
   ],
-  "description": "Adam of Bremen describes Iceland, its bishops and customs from reports from the northern missions.",
+  "description": "Adam calls Iceland Thule and describes the consecration of Isleph. His account idealises the Christian community.",
   "historicalName": "Islandia",
-  "earliestPossibleYear": 1072
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+   "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+   "passageNote": "Adam calls Iceland Thule and describes the consecration of Isleph. His account idealises the Christian community.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "culture"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Adam and Hamburg-Bremen clerics"
  },
  {
   "id": "latin-europe-scandinavia-reliable-1075",
   "perspectiveId": "latin-europe",
   "featureId": "scandinavia",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1075,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adam-bremen",
-    "locator": "Book 4 (Denmark, Sweden, Norway)"
+    "locator": "Book IV, Alterum fecit episcopatum in Ripa, Arhusam"
    }
   ],
-  "description": "The northern kingdoms, as seen from the archbishopric of Hamburg-Bremen.",
+  "description": "Adam describes sea routes from Aarhus towards Funen, Zealand, Scania and Norway.",
   "historicalName": "Dania, Suedia, Nortmannia",
-  "earliestPossibleYear": 1072,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+   "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+   "passageNote": "Adam describes sea routes from Aarhus towards Funen, Zealand, Scania and Norway.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Adam and Hamburg-Bremen clerics"
  },
  {
   "id": "latin-europe-greenland-indirect_report-1075",
@@ -438,17 +570,43 @@
   "featureId": "greenland",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1075,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adam-bremen",
-    "locator": "4.36 (Gruonland)"
+    "locator": "Book IV, Sunt autem plures aliae, Gronland"
    }
   ],
-  "description": "Named as an island in the ocean beyond Iceland.",
+  "description": "Adam reports five or seven days sailing from the Norwegian coast to Greenland. He presents the duration as hearsay.",
   "historicalName": "Gruonland",
-  "earliestPossibleYear": 1072
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+   "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+   "passageNote": "Adam reports five or seven days sailing from the Norwegian coast to Greenland. He presents the duration as hearsay.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Adam and Hamburg-Bremen clerics"
  },
  {
   "id": "latin-neamerica-mentioned-adam",
@@ -456,18 +614,44 @@
   "featureId": "northeast-north-america",
   "knowledgeType": "mentioned",
   "firstDocumentedYear": 1075,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adam-bremen",
-    "locator": "4.38 (Vinland, reported by King Sven)"
+    "locator": "Book IV, Praeterea unam adhuc insulam, Winland"
    }
   ],
-  "description": "Adam reports from the Danish king an island 'Wineland' where wild vines grow, but says nothing more. This is the earliest surviving continental European mention.",
+  "description": "Adam attributes reports of vines and unsown crops on an island called Winland to Danish informants. The passage gives no usable landing coordinates.",
   "historicalName": "Vinland",
-  "howKnown": "Report from King Sven Estridsen of Denmark",
-  "earliestPossibleYear": 1072
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+   "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+   "passageNote": "Adam attributes reports of vines and unsown crops on an island called Winland to Danish informants. The passage gives no usable landing coordinates.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Adam and Hamburg-Bremen clerics"
  },
  {
   "id": "latin-prester-john",
@@ -1067,24 +1251,52 @@
   "featureId": "indian-ocean",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1488,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
-    "sourceId": "diaz-da-gama",
-    "locator": "Dias's voyage past the Cape (1487–88), reported by João de Barros"
+    "sourceId": "saho-dias",
+    "locator": "Opening chronology, rounding and eastern landfalls"
    }
   ],
-  "description": "Dias rounded the southern tip of Africa and entered the Indian Ocean, showing that it was open.",
+  "description": "The account takes Dias around southern Africa to Mossel Bay and Kwaaihoek. The passage into the Indian Ocean follows from the sequence of places.",
   "historicalName": "Mare Indicum",
-  "howKnown": "Voyage of Bartolomeu Dias",
-  "earliestPossibleYear": 1488,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "point",
   "supersedes": [
    "latin-indian-closed"
   ],
   "transmissionId": "portuguese-india-route",
-  "interpretationNotes": " The claim is about the ocean's openness, not any shape: it is drawn as an outline with no fill. The rounding of the Cape itself is the separate cape-of-good-hope claim."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+   "edition": "South African History Online, update of 30 September 2019. Secondary educational chronology.",
+   "passageNote": "The account takes Dias around southern Africa to Mossel Bay and Kwaaihoek. The passage into the Indian Ocean follows from the sequence of places.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_experienced",
+  "subgroup": "Dias expedition in a secondary chronology",
+  "retrospective": true,
+  "evidenceYear": 2019,
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "latin-europe-southern-africa-visited-1488",
@@ -1092,39 +1304,96 @@
   "featureId": "southern-africa",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1488,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
-    "sourceId": "diaz-da-gama",
-    "locator": "Dias's voyage past the Cape (1487–88), reported by João de Barros"
+    "sourceId": "saho-dias",
+    "locator": "Opening chronology, Mossel Bay and Kwaaihoek"
    }
   ],
-  "description": "Dias rounded the southern tip of Africa and entered the Indian Ocean, showing that it was open.",
+  "description": "South African History Online places a landing at Mossel Bay in February and a stone cross at Kwaaihoek in March 1488.",
   "historicalName": "Cabo da Boa Esperança",
-  "howKnown": "Voyage of Bartolomeu Dias",
-  "earliestPossibleYear": 1488,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
-  "transmissionId": "portuguese-india-route"
+  "transmissionId": "portuguese-india-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+   "edition": "South African History Online, update of 30 September 2019. Secondary educational chronology.",
+   "passageNote": "South African History Online places a landing at Mossel Bay in February and a stone cross at Kwaaihoek in March 1488.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_experienced",
+  "subgroup": "Dias expedition in a secondary chronology",
+  "retrospective": true,
+  "evidenceYear": 2019,
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "latin-europe-cape-of-good-hope-visited-1488",
   "perspectiveId": "latin-europe",
   "featureId": "cape-of-good-hope",
-  "knowledgeType": "visited",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1488,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
-    "sourceId": "diaz-da-gama",
-    "locator": "Dias's voyage"
+    "sourceId": "saho-dias",
+    "locator": "Opening chronology, Cape names and rounding"
    }
   ],
-  "description": "Named the Cape of Storms by Dias, later renamed.",
+  "description": "The secondary account connects Dias with rounding the Cape and retells the change from Cape of Storms to Cape of Good Hope. It does not document a landing at this point.",
   "historicalName": "Cabo das Tormentas",
-  "earliestPossibleYear": 1488,
-  "transmissionId": "portuguese-india-route"
+  "earliestPossibleYear": null,
+  "transmissionId": "portuguese-india-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+   "edition": "South African History Online, update of 30 September 2019. Secondary educational chronology.",
+   "passageNote": "The secondary account connects Dias with rounding the Cape and retells the change from Cape of Storms to Cape of Good Hope. It does not document a landing at this point.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Dias expedition in a secondary chronology",
+  "retrospective": true,
+  "evidenceYear": 2019,
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "latin-india-gama",

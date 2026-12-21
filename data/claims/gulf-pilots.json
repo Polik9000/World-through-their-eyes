@@ -1,0 +1,82 @@
+[
+ {
+  "id": "gulf-pilots-barygaza-60",
+  "perspectiveId": "gulf-pilots",
+  "featureId": "barygaza",
+  "firstDocumentedYear": 60,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "Periplus §§44–46, tow and tide"
+   }
+  ],
+  "description": "Local fishing crews reportedly towed vessels toward Barygaza with the flood and waited out the ebb at deeper moorings.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "accessibility"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Local fishermen in royal service",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+   "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+   "passageNote": "Local fishing crews reportedly towed vessels toward Barygaza with the flood and waited out the ebb at deeper moorings.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "External trading guide. The local audience is an estimate based on occupation. No access to knowledge of the crews’ overseas origins is inferred."
+  }
+ },
+ {
+  "id": "gulf-pilots-khambhat-60",
+  "perspectiveId": "gulf-pilots",
+  "featureId": "khambhat",
+  "firstDocumentedYear": 60,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "periplus",
+    "locator": "Periplus §§41–44, gulf and river approach"
+   }
+  ],
+  "description": "The guide credits local pilots with steering ships between the shoals at the entrance. The dot only identifies the wider Gulf of Khambhat.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "accessibility"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Local fishermen in royal service",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+   "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+   "passageNote": "The guide credits local pilots with steering ships between the shoals at the entrance. The dot only identifies the wider Gulf of Khambhat.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "External trading guide. The local audience is an estimate based on occupation. No access to knowledge of the crews’ overseas origins is inferred."
+  }
+ }
+]

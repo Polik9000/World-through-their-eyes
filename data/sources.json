@@ -6,16 +6,17 @@
   "kind": "primary_text",
   "dateFrom": -440,
   "dateTo": -420,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library (A. D. Godley tr.)",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "CC BY-SA (Perseus Digital Library TEI)",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
     "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126",
-    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml",
+    "https://www.gutenberg.org/cache/epub/2707/pg2707.txt"
    ],
    "identifiers": {
     "perseus": "Perseus:text:1999.01.0126",
@@ -31,15 +32,16 @@
   "kind": "primary_text",
   "dateFrom": -431,
   "dateTo": -400,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "CC BY-SA (Perseus Digital Library TEI)",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml",
+    "https://www.gutenberg.org/cache/epub/7142/pg7142.txt"
    ],
    "identifiers": {
     "cts": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng4"
@@ -74,16 +76,19 @@
   "kind": "primary_text",
   "dateFrom": -10,
   "dateTo": 23,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library (H. L. Jones tr.)",
   "note": "Quotes and criticises lost authors (Pytheas, Eratosthenes, Megasthenes, Onesicritus). Fragments reach us only through him.",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "CC BY-SA (Perseus Digital Library TEI)",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A2%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A1%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/2D%2A.html"
    ],
    "identifiers": {
     "cts": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4"
@@ -109,15 +114,16 @@
   "kind": "primary_text",
   "dateFrom": -52,
   "dateTo": -50,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "CC BY-SA (Perseus Digital Library TEI)",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml",
+    "https://www.gutenberg.org/cache/epub/10657/pg10657.txt"
    ],
    "identifiers": {
     "cts": "urn:cts:latinLit:phi0448.phi001.perseus-eng2"
@@ -132,15 +138,16 @@
   "kind": "primary_text",
   "dateFrom": 14,
   "dateTo": 14,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "P. A. Brunt & J. M. Moore (1967), Oxford",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public-domain Loeb text (Shipley 1924) transcribed on LacusCurtius",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html"
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html",
+    "https://lexundria.com/aug_anc/26/ship"
    ]
   },
   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html"
@@ -152,15 +159,17 @@
   "kind": "primary_text",
   "dateFrom": 77,
   "dateTo": 79,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library (H. Rackham tr.)",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public-domain translation (Bostock & Riley 1855) as digitised by Perseus",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137"
+    "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137",
+    "https://www.attalus.org/translate/pliny_hn6b.html",
+    "https://www.attalus.org/translate/pliny_hn6c.html"
    ],
    "identifiers": {
     "perseus": "Perseus:text:1999.02.0137",
@@ -273,14 +282,16 @@
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public domain (McCrindle 1879 translation, Project Gutenberg #55054)",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://www.gutenberg.org/ebooks/55054"
+    "https://www.gutenberg.org/ebooks/55054",
+    "https://depts.washington.edu/silkroad/texts/periplus/periplus.html"
    ],
    "identifiers": {
     "gutenberg": "55054"
    }
-  }
+  },
+  "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html"
  },
  {
   "id": "cass-dio",
@@ -511,8 +522,17 @@
   "kind": "primary_text",
   "dateFrom": 680,
   "dateTo": 688,
-  "verification": "unreviewed",
-  "suggestedEdition": "D. Meehan (ed.), Dublin 1958"
+  "verification": "locator_checked",
+  "suggestedEdition": "D. Meehan (ed.), Dublin 1958",
+  "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf"
+   ]
+  }
  },
  {
   "id": "dicuil",
@@ -531,8 +551,17 @@
   "kind": "primary_text",
   "dateFrom": 1072,
   "dateTo": 1076,
-  "verification": "unreviewed",
-  "suggestedEdition": "F. J. Tschan (tr.), Columbia UP 1959"
+  "verification": "locator_checked",
+  "suggestedEdition": "F. J. Tschan (tr.), Columbia UP 1959",
+  "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/"
+   ]
+  }
  },
  {
   "id": "carpine",
@@ -876,16 +905,6 @@
   "suggestedEdition": "Brill"
  },
  {
-  "id": "casson-1989",
-  "author": "L. Casson",
-  "title": "The Periplus Maris Erythraei",
-  "kind": "secondary_academic",
-  "dateFrom": 1989,
-  "dateTo": 1989,
-  "verification": "unreviewed",
-  "suggestedEdition": "Princeton University Press"
- },
- {
   "id": "morison-1942",
   "author": "S. E. Morison",
   "title": "Admiral of the Ocean Sea: A Life of Christopher Columbus",
@@ -1004,8 +1023,17 @@
   "kind": "primary_text",
   "dateFrom": 890,
   "dateTo": 1154,
-  "verification": "unreviewed",
-  "suggestedEdition": "M. Swanton (tr.), The Anglo-Saxon Chronicle (Routledge 1996)"
+  "verification": "locator_checked",
+  "suggestedEdition": "M. Swanton (tr.), The Anglo-Saxon Chronicle (Routledge 1996)",
+  "url": "https://www.gutenberg.org/cache/epub/657/pg657.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/657/pg657.txt"
+   ]
+  }
  },
  {
   "id": "annals-ulster",
@@ -1014,9 +1042,18 @@
   "kind": "primary_text",
   "dateFrom": 800,
   "dateTo": 1500,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "S. Mac Airt & G. Mac Niocaill (eds.), Dublin 1983",
-  "note": "Compiled from earlier monastic chronicles; the 795 entry is a near-contemporary record."
+  "note": "Compiled from earlier monastic chronicles; the 795 entry is a near-contemporary record.",
+  "url": "https://celt.ucc.ie/published/T100001A/text365.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://celt.ucc.ie/published/T100001A/text365.html"
+   ]
+  }
  },
  {
   "id": "ohthere",
@@ -1025,8 +1062,17 @@
   "kind": "primary_text",
   "dateFrom": 880,
   "dateTo": 900,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. Bately & A. Englert (eds.), Ohthere's Voyages (Roskilde 2007)"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. Bately & A. Englert (eds.), Ohthere's Voyages (Roskilde 2007)",
+  "url": "https://lrc.la.utexas.edu/eieol/engol/40",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://lrc.la.utexas.edu/eieol/engol/40"
+   ]
+  }
  },
  {
   "id": "alvares",
@@ -2618,6 +2664,42 @@
    "checkedOn": "2026-12-21",
    "urls": [
     "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html"
+   ]
+  }
+ },
+ {
+  "id": "purcell-2014",
+  "author": "Emer Purcell",
+  "title": "The Vikings in ninth-century Ireland: Sources and settlements",
+  "kind": "secondary_academic",
+  "dateFrom": 2014,
+  "dateTo": 2014,
+  "verification": "locator_checked",
+  "url": "https://cora.ucc.ie/server/api/core/bitstreams/ff97e46a-c10c-49fc-b12d-208cd39df62f/content#page=99",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://cora.ucc.ie/server/api/core/bitstreams/ff97e46a-c10c-49fc-b12d-208cd39df62f/content#page=99"
+   ]
+  }
+ },
+ {
+  "id": "saho-dias",
+  "author": "South African History Online",
+  "title": "Bartholomew Dias, Portuguese discoverer of the Cape of Good Hope, drowns at sea",
+  "kind": "secondary_academic",
+  "dateFrom": 2019,
+  "dateTo": 2019,
+  "verification": "locator_checked",
+  "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea"
    ]
   }
  }

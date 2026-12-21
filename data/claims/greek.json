@@ -41,36 +41,45 @@
   "featureId": "egypt",
   "knowledgeType": "visited",
   "firstDocumentedYear": -440,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "hdt",
-    "locator": "Book 2 (esp. 2.178–179, the trading post at Naucratis)"
+    "locator": "II.178–179, Amasis and the Hellenion"
    }
   ],
-  "description": "Greek merchants and mercenaries lived in Egypt (Naucratis from the 7th century BCE). Herodotus describes the Delta, Memphis and Thebes and reports travelling up the Nile as far as Elephantine.",
+  "description": "Herodotus distinguishes Greeks granted residence at Naucratis from visiting traders. He lists cities sharing the Hellenion.",
   "historicalName": "Aigyptos",
-  "howKnown": "Merchants, mercenaries, the trading post of Naucratis, and personal travel",
-  "earliestPossibleYear": -650,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=2:chapter=178",
-   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
-   "passageNote": "2.178–179: Pharaoh Amasis gave Greeks Naucratis to live in and land for altars; the Hellenion was founded jointly by Ionian, Dorian and Aeolian cities. This supports a Greek settlement in Egypt. The claim's '7th century BCE' date and the 'mercenaries' are NOT in the passages read (mercenaries appear elsewhere in Book 2, not read).",
+   "url": "https://www.gutenberg.org/cache/epub/2707/pg2707.txt",
+   "edition": "G. C. Macaulay, The History of Herodotus I, Gutenberg 2707.",
+   "passageNote": "Herodotus distinguishes Greeks granted residence at Naucratis from visiting traders. He lists cities sharing the Hellenion.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Earlier Greek presence at Naucratis rests on archaeology, not on Herodotus; this check did not consult it."
+   "uncertainty": "The year samples the account. Neither a seventh-century foundation nor mercenary residence follows from these chapters.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The year samples the account. Neither a seventh-century foundation nor mercenary residence follows from these chapters."
+   ]
   },
-  "interpretationNotes": "Herodotus (2.178–179) attests the Greek settlement at Naucratis under Amasis (6th century BCE). The 7th-century foundation date and the presence of Greek mercenaries are not established by the cited passage."
+  "interpretationNotes": null,
+  "coverage": "partial",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Greek settlers and visiting traders"
  },
  {
   "id": "greek-anatolia-visited--440",
@@ -114,36 +123,46 @@
   "featureId": "italy",
   "knowledgeType": "visited",
   "firstDocumentedYear": -420,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "thuc",
-    "locator": "1.12 (Greek colonies in Italy and Sicily); 6.2-5 (Sicily; Italus, Rhegium)"
+    "locator": "VI.3, Naxos and Syracuse"
    }
   ],
-  "description": "Greek colonies along the coasts of southern Italy and Sicily from the 8th century BCE.",
-  "historicalName": "Sikelia, Italia (Megale Hellas)",
-  "earliestPossibleYear": -750,
+  "description": "Thucydides attributes the foundation of Naxos to Chalcidians and that of Syracuse to a Corinthian who displaced local Sicels.",
+  "historicalName": "Sikelia",
+  "earliestPossibleYear": null,
   "coverage": "coastal",
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml",
-   "edition": "Thucydides, History of the Grecian War, tr. Thomas Hobbes (1843 ed.), Perseus TEI tlg0003.tlg001.perseus-eng4 (CC BY-SA). Hobbes's 1629 English, not a modern critical translation.",
-   "passageNote": "Thucydides 6.2-5: a history of the settlement of Sicily (Sicans, Elymi, Phoenicians, Siculi from Italy; Greek colonies: Naxos, Syracuse, Leontini, Catana, Megara, Gela, Acragas, Zancle, Himera), with only passing reference to Italy: the Siculi came from Italy and Italy was named for the king Italus (6.2); Rhegium's tyrant refounds Zancle (6.4). 1.12 adds that the Peloponnesians colonised most of Italy and Sicily. The cited chapters are therefore about Sicily; support for southern Italy is indirect.",
+   "url": "https://www.gutenberg.org/cache/epub/7142/pg7142.txt",
+   "edition": "R. Crawley, The History of the Peloponnesian War, Gutenberg 7142.",
+   "passageNote": "Thucydides attributes the foundation of Naxos to Chalcidians and that of Syracuse to a Corinthian who displaced local Sicels.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Thucydides's 'Italy' in 6.2 is the south-west tip. The claim's 8th-century dating of the colonies is not in the text (it gives only years after Syracuse's foundation). The feature 'italy' is the peninsula; Sicily is not part of it."
+   "uncertainty": "Sicily only. This is a retrospective foundation tradition. The display date samples the classical period.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Sicily only. This is a retrospective foundation tradition. The display date samples the classical period."
+   ]
   },
-  "interpretationNotes": "Thucydides 6.2-5 is about Sicily; Italy appears only for the Siculi's origin, Italus and Rhegium (6.2, 6.4), and in 1.12 (colonies in most of Italy and Sicily). The claim is supported for Greek colonial coasts but the cited chapters mostly concern Sicily, which the feature 'italy' does not cover."
+  "interpretationNotes": null,
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Greek settlers of eastern Sicily",
+  "retrospective": true,
+  "evidenceYear": -400
  },
  {
   "id": "greek-gaul-visited--420",
@@ -725,41 +744,47 @@
   "featureId": "india",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": -300,
-  "confidence": "uncertain",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "megasthenes",
-    "locator": "Fragments as preserved in Strabo 15.1.35-36 (Ganges, Palibothra, Sandrocottus); 15.1.39ff. (society) not read"
-   },
-   {
     "sourceId": "strabo",
-    "locator": "15.1.11, 15.1.35-36 [Hamilton-Falconer numbering]"
+    "locator": "XV.1.35–36, competing widths and Palibothra"
    }
   ],
-  "description": "Megasthenes, envoy to the ruler Sandrocottus at Palibothra, is cited by Strabo for the Ganges' breadth (100 stadia), the location and layout of Palibothra, and Indian customs and animals. The work is lost and survives only in later authors; Strabo himself calls Megasthenes unreliable on India (2.1.9) while accepting some of his statements (15.1.57).",
+  "description": "Strabo links Megasthenes to an embassy to Sandrocottus. He quotes an estimate of the Ganges’ width alongside conflicting figures.",
   "historicalName": "India (Gangetic plain)",
-  "howKnown": "Embassy of Megasthenes",
-  "earliestPossibleYear": -303,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
-   "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
-   "passageNote": "Strabo 15.1.35-36: Megasthenes says the Ganges' usual breadth is 100 stadia and its least depth twenty fathoms (Strabo thinks this exaggerated); at the meeting of the Ganges and another river is Palibothra, 80 stadia long and 15 wide, with a wooden wall, in the country of the Prasii; the king to whom Megasthenes was sent as envoy was called Sandrocottus. 15.1.11 gives Palibothra as the reference point for the measured royal road. Supports the Ganges and Palibothra parts of the claim; the 'Indian society' part (15.1.39 onward) was not read.",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A2%2A.html",
+   "edition": "H. L. Jones, Geography of Strabo, Loeb, LacusCurtius. Distinguish the cited authority from the later writer.",
+   "passageNote": "Strabo links Megasthenes to an embassy to Sandrocottus. He quotes an estimate of the Ganges’ width alongside conflicting figures.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Megasthenes's own work is lost; Strabo is critical of him and quotes him at second hand. 'Mauryan' and 'Chandragupta' are modern identifications of Prasii and Sandrocottus. Arrian's Indica was not read."
+   "uncertainty": "The testimony survives in a later compilation. The year of the embassy is approximate. No measurement is adopted.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The testimony survives in a later compilation. The year of the embassy is approximate. No measurement is adopted."
+   ]
   },
-  "interpretationNotes": "Flagged 2026-12-09: Strabo 2.1.9 rates Megasthenes among the unreliable writers on India, so 'reliable' is a weak label for this claim; Megasthenes's own presence at Sandrocottus's court is stated in 15.1.53 and 2.1.9, so 'visited' would fit better (not changed here because the id encodes the knowledge type). Identification of Sandrocottus with Chandragupta Maurya is modern, not in Strabo. Reclassified 2026-12-10 from 'reliable': Strabo (2.1.9) calls Megasthenes one of those who lie about India, and the account reaches us only through Strabo, centuries later. Id suffix kept for stability."
+  "interpretationNotes": null,
+  "dimensions": [
+   "extent"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Greek reports attributed to Megasthenes",
+  "retrospective": true,
+  "evidenceYear": -10
  },
  {
   "id": "greek-palibothra-reliable--300",
@@ -811,33 +836,42 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "15.1.14-15 (Hamilton-Falconer numbering)"
+    "locator": "XV.1.14–15, Taprobanê"
    }
   ],
-  "description": "Alexander's helmsman Onesicritus reported a large island, Taprobane, far south of India, of 5,000 stadia and twenty days' sail from the mainland; Eratosthenes later gave about 8,000 stadia in length and seven days' sail (Strabo 15.1.14-15). The reports disagree about its size and distance.",
+  "description": "Strabo gives one sailing time of seven days to Taprobane and attributes another of twenty to Onesicritus. He questions which dimension the latter measured.",
   "historicalName": "Taprobane",
-  "howKnown": "Reports from Alexander's naval officers",
-  "earliestPossibleYear": -325,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "retrospective": true,
   "evidenceYear": -10,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
-   "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
-   "passageNote": "Strabo 15.1.14: Eratosthenes says Taprobane lies seven days' sail south of India, about 8,000 stadia long (Groskurd reads 5,000), and produces elephants. 15.1.15: Onesicritus says it is 5,000 stadia without distinction of length or breadth, twenty days' sail from the mainland, reached with difficulty, with sea animals like oxen and horses. Supports a large island south of India reported by Alexander's companion Onesicritus and, in 15.1.14, by Eratosthenes. The claim's 'very large figure' for Onesicritus is not right: his figure is smaller than Eratosthenes's.",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A1%2A.html",
+   "edition": "H. L. Jones, Geography of Strabo, Loeb, LacusCurtius. Distinguish the cited authority from the later writer.",
+   "passageNote": "Strabo gives one sailing time of seven days to Taprobane and attributes another of twenty to Onesicritus. He questions which dimension the latter measured.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Eratosthenes is third century BCE, not a companion of Alexander. The mismatch of figures (5,000 versus 8,000 stadia) is real. Onesicritus's own text is lost; Strabo is retrospective (about 10 BCE-20 CE)."
+   "uncertainty": "Taprobane is linked provisionally to Sri Lanka. The source preserves incompatible estimates.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Taprobane is linked provisionally to Sri Lanka. The source preserves incompatible estimates."
+   ]
   },
-  "interpretationNotes": "Correction: the earlier description called Onesicritus's size 'very large'; in Strabo 15.1.15 he gives 5,000 stadia, less than Eratosthenes's 8,000 (15.1.14; Groskurd emends to 5,000). Eratosthenes was not one of Alexander's companions."
+  "interpretationNotes": null,
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Greek geographical writers"
  },
  {
   "id": "greek-nubia-sudan-indirect_report--440",
@@ -1147,41 +1181,46 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "2.4.1-2 (Polybius on Pytheas); 1.4.3 (Britain, Kent) [Hamilton-Falconer]"
-   },
-   {
-    "sourceId": "cunliffe-2001",
-    "locator": "Chapters on Pytheas's Britain"
+    "locator": "II.4.1, Polybius on Pytheas, opening paragraph"
    }
   ],
-  "description": "The Massaliote navigator Pytheas reported that he had travelled all over Britain on foot and gave its circumference as over 40,000 stadia (Strabo 2.4.1, quoting Polybius), and its length as over 20,000 stadia (1.4.3). Later critics (Polybius, Strabo) doubted him; the original account is lost.",
+  "description": "Strabo transmits Polybius’s criticism of Pytheas. The claim concerns accessible parts of Britain and an estimate of the coastline.",
   "historicalName": "Pretannike / Albion",
-  "howKnown": "Pytheas of Massalia (voyage c. 325 BCE)",
-  "earliestPossibleYear": -330,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "supersedes": [
    "greek-britain-mentioned-tin"
   ],
   "transmissionId": "pytheas-voyage",
   "retrospective": true,
   "evidenceYear": -10,
-  "interpretationNotes": " The voyage is dated only to c. 330-320 BCE; -325 is a conventional midpoint, not a measured date. All surviving evidence is retrospective (Polybius, Strabo, Pliny); Pytheas's own text is lost. Correction: Strabo 2.4.1 says Pytheas went over Britain 'on foot' with a circumference above 40,000 stadia; it does not say he circumnavigated it. Cunliffe was not read.",
+  "interpretationNotes": null,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
-   "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
-   "passageNote": "Strabo 2.4.1-2 (Polybius quoted): Pytheas states he travelled all over Britain on foot and that its circumference is above 40,000 stadia; Polybius asks how a private man could have made such expeditions and Strabo sides with the doubters. Strabo 1.4.3: Pytheas gives Britain's length as over 20,000 stadia and Kent as some days' sail from France; Strabo says this is false and 'no reliance can be placed' on him. The cited Strabo text does not say that Pytheas circumnavigated Britain. Cunliffe (2001) was not read.",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/2D%2A.html",
+   "edition": "H. L. Jones, Geography of Strabo, Loeb, LacusCurtius. Distinguish the cited authority from the later writer.",
+   "passageNote": "Strabo transmits Polybius’s criticism of Pytheas. The claim concerns accessible parts of Britain and an estimate of the coastline.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Circumnavigation appears in other ancient reports not read here. Hamilton-Falconer's bracketed glosses and notes are the translators' words. Dating of the voyage (c. 330-320) is not in the passage."
-  }
+   "uncertainty": "A report nested within a hostile discussion. A complete walk around the island cannot be established.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. A report nested within a hostile discussion. A complete walk around the island cannot be established."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "extent"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Readers of reports attributed to Pytheas"
  },
  {
   "id": "greek-thule-mentioned--325",

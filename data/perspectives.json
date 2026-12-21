@@ -535,5 +535,15 @@
   "existsTo": 1896,
   "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
   "description": "In 1895 Brazil authorised a contract for eight routes. The terms required carriage of mailbags and officials, with receipts at postal agencies. This is the geography of the contract."
+ },
+ {
+  "id": "gulf-pilots",
+  "name": "Fishing crews guiding ships to Barygaza",
+  "shortName": "Fishing crews guiding ships to Barygaza",
+  "type": "social_group",
+  "existsFrom": 50,
+  "existsTo": 70,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "The Periplus attributes skilled pilotage to local fishermen in royal service. The account is external and the ancient shoreline uncertain."
  }
 ]

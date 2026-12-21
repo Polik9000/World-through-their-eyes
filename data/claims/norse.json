@@ -86,16 +86,42 @@
   "citations": [
    {
     "sourceId": "sagas-vinland",
-    "locator": "Eiríks saga rauða (Erik the Red)"
+    "locator": "§2, Eiriksfjordr and return to Breidafjordr"
    }
   ],
-  "description": "Erik the Red explored and settled the south-west of Greenland.",
+  "description": "The saga takes Eirik back to Iceland after wintering near Eiriksfjordr. He returns to settle the land he calls Greenland.",
   "historicalName": "Grœnland",
-  "earliestPossibleYear": 985,
-  "coverage": "partial",
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
   "transmissionId": "norse-westward",
   "retrospective": true,
-  "evidenceYear": 1200
+  "evidenceYear": 1200,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/17946/pg17946.txt",
+   "edition": "Eiríks saga rauða, tr. J. Sephton (1880), Project Gutenberg 17946.",
+   "passageNote": "The saga takes Eirik back to Iceland after wintering near Eiriksfjordr. He returns to settle the land he calls Greenland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The dates c. 985 and c. 1200 are conventional, not stated in this passage.",
+   "corrections": [
+    "Restricted a regional visit to a coastal episode in one saga."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Eirik’s party in later Icelandic tradition"
  },
  {
   "id": "norse-northeast-north-america-visited-1000",
@@ -103,28 +129,51 @@
   "featureId": "northeast-north-america",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1000,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "sagas-vinland",
-    "locator": "Grænlendinga saga and Eiríks saga rauða"
-   },
-   {
-    "sourceId": "jones-1986",
-    "locator": "Chapters on the Vinland voyages"
+    "locator": "§7, Bjarneyjar to Helluland and Markland"
    }
   ],
-  "description": "The sagas report landings on three coasts west of Greenland, probably in Baffin Island, Labrador and Newfoundland. Their names cannot be securely tied to modern places.",
-  "historicalName": "Helluland, Markland, Vinland",
-  "howKnown": "Voyages from Greenland",
-  "earliestPossibleYear": 986,
+  "description": "The saga describes a boat survey of stony Helluland and a forested shore called Markland. The coast locations are uncertain.",
+  "historicalName": "Helluland and Markland",
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "validUntilYear": 1347,
   "coverage": "partial",
-  "interpretationNotes": "Valid until the last record of a Markland voyage (1347). After that, no surviving evidence.",
+  "interpretationNotes": "The end of the display window is an editorial limit.",
   "transmissionId": "norse-westward",
   "retrospective": true,
-  "evidenceYear": 1200
+  "evidenceYear": 1200,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/17946/pg17946.txt",
+   "edition": "Eiríks saga rauða, tr. J. Sephton (1880), Project Gutenberg 17946.",
+   "passageNote": "The saga describes a boat survey of stony Helluland and a forested shore called Markland. The coast locations are uncertain.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The record is retrospective. The years are approximate. The 1347 display cutoff is inherited, not dated by this passage. The circle does not resolve any landfall.",
+   "corrections": [
+    "Removed three specific modern matches and the assertion that a particular voyage in 1347 is the last surviving evidence."
+   ]
+  },
+  "dimensions": [
+   "environment",
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Karlsefni’s party in later Icelandic tradition",
+  "endKind": "attestation_ends"
  },
  {
   "id": "norse-lanse-aux-meadows-visited-1021",

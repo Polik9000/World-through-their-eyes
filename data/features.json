@@ -4935,5 +4935,23 @@
   "geometryQuality": "point",
   "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
   "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "taxila-arrian",
+  "modernName": "Taxila (archaeological area, Pakistan)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     72.83,
+     33.75
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
  }
 ]

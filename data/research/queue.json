@@ -4,7 +4,7 @@
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
   "total": 576,
-  "queued": 181,
+  "queued": 162,
   "readableViaAutomatedRoute": 3
  },
  "sourcesByQueuedClaims": {
@@ -15,14 +15,10 @@
   "flint-1992": 9,
   "columbus-diario": 9,
   "xuanzang-xiyuji": 7,
-  "diaz-da-gama": 6,
-  "arrian": 5,
-  "polo": 5,
   "isidore": 5,
   "morison-1942": 4,
   "masudi": 4,
   "hanshu": 4,
-  "rubruck": 4,
   "adam-bremen": 4,
   "strabo": 4,
   "periplus": 4,
@@ -31,12 +27,12 @@
   "ahmad-1992": 3,
   "sulayman": 3,
   "adomnan": 3,
+  "diaz-da-gama": 3,
   "casson-1989": 3,
   "catalan-atlas": 3,
   "almagest": 2,
-  "sagas-vinland": 2,
   "carpine": 2,
-  "bede": 2,
+  "rubruck": 2,
   "ibn-hawqal": 2,
   "gurevich-1985": 2,
   "pliny-nh": 2,
@@ -49,10 +45,7 @@
   "otto-freising": 1,
   "hou-hanshu": 1,
   "landnamabok": 1,
-  "jones-1986": 1,
   "ibn-fadlan": 1,
-  "wood-1995": 1,
-  "haw-2006": 1,
   "alvares": 1,
   "zurara": 1,
   "asc": 1,
@@ -424,84 +417,6 @@
      "match": {},
      "route": "gutenberg_or_archive",
      "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "greek-india-visited-arrian",
-   "perspectiveId": "greek",
-   "featureId": "india",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "arrian",
-     "locator": "Book 5 (Hydaspes, Taxila)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "greek-mesopotamia-visited--331",
-   "perspectiveId": "greek",
-   "featureId": "mesopotamia",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "arrian",
-     "locator": "Book 3 (3.16, the entry into Babylon)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "greek-oxus-region-visited--329",
-   "perspectiveId": "greek",
-   "featureId": "oxus-region",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "arrian",
-     "locator": "Books 3–4 (Bactria and Sogdiana campaigns)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
      "automatable": false
     }
    ]
@@ -1429,31 +1344,6 @@
    ]
   },
   {
-   "claimId": "norse-greenland-visited-985",
-   "perspectiveId": "norse",
-   "featureId": "greenland",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 35,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "sagas-vinland",
-     "locator": "Eiríks saga rauða (Erik the Red)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "norse-iceland-visited-874",
    "perspectiveId": "norse",
    "featureId": "iceland",
@@ -1474,40 +1364,6 @@
      "match": {},
      "route": "gutenberg_or_archive",
      "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "norse-northeast-north-america-visited-1000",
-   "perspectiveId": "norse",
-   "featureId": "northeast-north-america",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 35,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "drawn as a schematic circle"
-   ],
-   "citations": [
-    {
-     "sourceId": "sagas-vinland",
-     "locator": "Grænlendinga saga and Eiríks saga rauða",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    },
-    {
-     "sourceId": "jones-1986",
-     "locator": "Chapters on the Vinland voyages",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -1558,56 +1414,6 @@
      "sourceVerification": "locator_checked",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "greek-babylon-visited--331",
-   "perspectiveId": "greek",
-   "featureId": "babylon",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 33,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "arrian",
-     "locator": "Book 3 (3.16, the entry into Babylon)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "greek-bactra-visited--329",
-   "perspectiveId": "greek",
-   "featureId": "bactra",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 33,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "arrian",
-     "locator": "Books 3–4 (Bactria and Sogdiana campaigns)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
      "automatable": false
     }
    ]
@@ -2047,78 +1853,10 @@
      "sourceId": "rubruck",
      "locator": "Itinerarium (1253–55)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "gutenberg_or_archive",
      "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-britain-visited-731",
-   "perspectiveId": "latin-europe",
-   "featureId": "britain",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "bede",
-     "locator": "Book 1, ch. 1 (geography of Britain and Ireland)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-china-reliable-1298",
-   "perspectiveId": "latin-europe",
-   "featureId": "china",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked disputed: competing interpretations must be recorded"
-   ],
-   "citations": [
-    {
-     "sourceId": "polo",
-     "locator": "Books 2–3 (Cathay and Manzi)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    },
-    {
-     "sourceId": "wood-1995",
-     "locator": "Argument against Polo's presence",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    },
-    {
-     "sourceId": "haw-2006",
-     "locator": "Argument for Polo's presence",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -2343,31 +2081,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-ireland-visited-731",
-   "perspectiveId": "latin-europe",
-   "featureId": "ireland",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "bede",
-     "locator": "Book 1, ch. 1 (geography of Britain and Ireland)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-italy-reliable-625",
    "perspectiveId": "latin-europe",
    "featureId": "italy",
@@ -2444,7 +2157,7 @@
      "sourceId": "rubruck",
      "locator": "Itinerarium (1253–55)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "gutenberg_or_archive",
      "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
@@ -2494,7 +2207,7 @@
      "sourceId": "diaz-da-gama",
      "locator": "Dias's voyage past the Cape (1487–88), reported by João de Barros",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "gutenberg_or_archive",
      "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
@@ -2522,31 +2235,6 @@
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-india-gama",
-   "perspectiveId": "latin-europe",
-   "featureId": "india",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "diaz-da-gama",
-     "locator": "Roteiro of da Gama's first voyage",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
      "automatable": false
     }
    ]
@@ -3697,30 +3385,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-volga-bulgaria-visited-1253",
-   "perspectiveId": "latin-europe",
-   "featureId": "volga-bulgaria",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle"
-   ],
-   "citations": [
-    {
-     "sourceId": "rubruck",
-     "locator": "Itinerarium (crossing of the Volga)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-iceland-dicuil",
    "perspectiveId": "latin-europe",
    "featureId": "iceland",
@@ -3739,54 +3403,6 @@
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-india-polo",
-   "perspectiveId": "latin-europe",
-   "featureId": "india",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "polo",
-     "locator": "Book 3 (India, Seilan)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-india-polo-2",
-   "perspectiveId": "latin-europe",
-   "featureId": "sri-lanka",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline"
-   ],
-   "citations": [
-    {
-     "sourceId": "polo",
-     "locator": "Book 3 (India, Seilan)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
      "automatable": false
     }
    ]
@@ -4048,30 +3664,6 @@
    ]
   },
   {
-   "claimId": "latin-china-rubruck",
-   "perspectiveId": "latin-europe",
-   "featureId": "china",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "rubruck",
-     "locator": "Itinerarium (Cathay is the land of the Seres)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-azores-madeira-visited-1455",
    "perspectiveId": "latin-europe",
    "featureId": "azores-madeira",
@@ -4134,7 +3726,7 @@
      "sourceId": "diaz-da-gama",
      "locator": "Dias's voyage",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "gutenberg_or_archive",
      "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
@@ -4157,30 +3749,6 @@
     {
      "sourceId": "columbus-writings",
      "locator": "Lettera rarissima (1503)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-east-africa-coast-visited-1498",
-   "perspectiveId": "latin-europe",
-   "featureId": "swahili-coast-portuguese-1498",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "diaz-da-gama",
-     "locator": "Roteiro (Mozambique, Mombasa, Malindi)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -4253,7 +3821,7 @@
      "sourceId": "diaz-da-gama",
      "locator": "Dias's voyage past the Cape (1487–88), reported by João de Barros",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "gutenberg_or_archive",
      "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
@@ -4324,30 +3892,6 @@
     {
      "sourceId": "columbus-writings",
      "locator": "Third voyage letter (1498)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-india-gama-2",
-   "perspectiveId": "latin-europe",
-   "featureId": "calicut",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "diaz-da-gama",
-     "locator": "Roteiro of da Gama's first voyage",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -4746,50 +4290,6 @@
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-ethiopia-polo",
-   "perspectiveId": "latin-europe",
-   "featureId": "ethiopia",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "polo",
-     "locator": "Book 3 ('Abash')",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-japan-mentioned-1298",
-   "perspectiveId": "latin-europe",
-   "featureId": "japan",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "polo",
-     "locator": "Book 3 (Cipangu)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
      "automatable": false
     }
    ]

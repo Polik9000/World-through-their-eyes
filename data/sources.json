@@ -54,9 +54,18 @@
   "kind": "primary_text",
   "dateFrom": 130,
   "dateTo": 160,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library (P. A. Brunt tr.)",
-  "note": "Written c. 500 years after Alexander; draws on contemporaries (Ptolemy son of Lagus, Aristobulus, Nearchus)."
+  "note": "Written c. 500 years after Alexander; draws on contemporaries (Ptolemy son of Lagus, Aristobulus, Nearchus).",
+  "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/46976/pg46976.txt"
+   ]
+  }
  },
  {
   "id": "strabo",
@@ -449,8 +458,17 @@
   "kind": "primary_text",
   "dateFrom": 731,
   "dateTo": 731,
-  "verification": "unreviewed",
-  "suggestedEdition": "B. Colgrave & R. A. B. Mynors, Oxford Medieval Texts"
+  "verification": "locator_checked",
+  "suggestedEdition": "B. Colgrave & R. A. B. Mynors, Oxford Medieval Texts",
+  "url": "https://www.gutenberg.org/cache/epub/38326/pg38326.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/38326/pg38326.txt"
+   ]
+  }
  },
  {
   "id": "adomnan",
@@ -499,8 +517,17 @@
   "kind": "primary_text",
   "dateFrom": 1255,
   "dateTo": 1255,
-  "verification": "unreviewed",
-  "suggestedEdition": "P. Jackson & D. Morgan (tr.), The Mission of Friar William of Rubruck (Hakluyt 1990)"
+  "verification": "locator_checked",
+  "suggestedEdition": "P. Jackson & D. Morgan (tr.), The Mission of Friar William of Rubruck (Hakluyt 1990)",
+  "url": "https://depts.washington.edu/silkroad/texts/rubruck.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://depts.washington.edu/silkroad/texts/rubruck.html"
+   ]
+  }
  },
  {
   "id": "polo",
@@ -509,14 +536,14 @@
   "kind": "primary_text",
   "dateFrom": 1298,
   "dateTo": 1300,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903); R. Latham (Penguin 1958)",
   "note": "Transmitted in many divergent manuscripts; route and eyewitness status debated. Book/chapter locators follow Yule's numbering; the Prologue chapters are cited as 'Prologue ch. n'.",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public domain (Yule/Cordier 1903); Project Gutenberg",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
     "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
     "https://www.gutenberg.org/cache/epub/12410/pg12410.txt"
@@ -525,7 +552,8 @@
     "gutenberg_vol1": "10636",
     "gutenberg_vol2": "12410"
    }
-  }
+  },
+  "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt"
  },
  {
   "id": "otto-freising",
@@ -545,9 +573,18 @@
   "kind": "primary_text",
   "dateFrom": 1200,
   "dateTo": 1300,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "G. Jones, The Norse Atlantic Saga (Oxford 1986) incl. translations",
-  "note": "Written 200+ years after the events; oral tradition. Treat details with caution."
+  "note": "Written 200+ years after the events; oral tradition. Treat details with caution.",
+  "url": "https://www.gutenberg.org/cache/epub/17946/pg17946.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/17946/pg17946.txt"
+   ]
+  }
  },
  {
   "id": "landnamabok",
@@ -610,9 +647,18 @@
   "kind": "primary_text",
   "dateFrom": 1498,
   "dateTo": 1552,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "A. Fonseca / Hakluyt Society eds.",
-  "note": "Dias 1488 is known mainly through later chroniclers (Barros, Pina)."
+  "note": "Dias 1488 is known mainly through later chroniclers (Barros, Pina).",
+  "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/46440/pg46440.txt"
+   ]
+  }
  },
  {
   "id": "columbus-diario",
@@ -788,16 +834,6 @@
   "dateTo": 1992,
   "verification": "unreviewed",
   "suggestedEdition": "Princeton University Press"
- },
- {
-  "id": "jones-1986",
-  "author": "G. Jones",
-  "title": "The Norse Atlantic Saga",
-  "kind": "secondary_academic",
-  "dateFrom": 1986,
-  "dateTo": 1986,
-  "verification": "unreviewed",
-  "suggestedEdition": "Oxford University Press"
  },
  {
   "id": "dyer-2002",

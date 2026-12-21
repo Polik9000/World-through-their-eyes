@@ -446,21 +446,47 @@
   "featureId": "mesopotamia",
   "knowledgeType": "visited",
   "firstDocumentedYear": -331,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "arrian",
-    "locator": "Book 3 (3.16, the entry into Babylon)"
+    "locator": "III.16, approach from Arbela"
    }
   ],
-  "description": "Alexander's army marched through the heart of Mesopotamia after Gaugamela and occupied Babylon.",
+  "description": "Arrian takes the army from Arbela towards Babylon. This attests a corridor across Mesopotamia.",
   "historicalName": "Assyria / Babylonia",
-  "howKnown": "Alexander's campaign",
-  "earliestPossibleYear": -331,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "transmissionId": "alexander-campaign",
   "retrospective": true,
-  "evidenceYear": 130
+  "evidenceYear": 130,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+   "edition": "Arrian, Anabasis, tr. E. J. Chinnock, Project Gutenberg 46976.",
+   "passageNote": "Arrian takes the army from Arbela towards Babylon. This attests a corridor across Mesopotamia.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The campaign chronology and the compilation date c. 130 CE are conventional. The evidence is a much later narrative.",
+   "corrections": [
+    "Limited the report to participants and the specific stage. No general survey or regional familiarity follows."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Macedonian army and Greek contingents in Arrian"
  },
  {
   "id": "greek-babylon-visited--331",
@@ -468,21 +494,48 @@
   "featureId": "babylon",
   "knowledgeType": "visited",
   "firstDocumentedYear": -331,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "arrian",
-    "locator": "Book 3 (3.16, the entry into Babylon)"
+    "locator": "III.16, surrender and entry [429–431]"
    }
   ],
-  "description": "Alexander's army marched through the heart of Mesopotamia after Gaugamela and occupied Babylon.",
+  "description": "In Arrian, Babylonian leaders meet Alexander outside Babylon. He enters and leaves troops there.",
   "historicalName": "Babylon",
-  "howKnown": "Alexander's campaign",
-  "earliestPossibleYear": -331,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "transmissionId": "alexander-campaign",
   "retrospective": true,
-  "evidenceYear": 130
+  "evidenceYear": 130,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+   "edition": "Arrian, Anabasis, tr. E. J. Chinnock, Project Gutenberg 46976.",
+   "passageNote": "In Arrian, Babylonian leaders meet Alexander outside Babylon. He enters and leaves troops there.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The campaign chronology and the compilation date c. 130 CE are conventional. The evidence is a much later narrative.",
+   "corrections": [
+    "Limited the report to participants and the specific stage. No general survey or regional familiarity follows."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "location",
+   "politics"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Macedonian army and Greek contingents in Arrian"
  },
  {
   "id": "greek-oxus-region-visited--329",
@@ -490,22 +543,47 @@
   "featureId": "oxus-region",
   "knowledgeType": "visited",
   "firstDocumentedYear": -329,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "arrian",
-    "locator": "Books 3–4 (Bactria and Sogdiana campaigns)"
+    "locator": "III.29, Oxus [501]"
    }
   ],
-  "description": "Alexander campaigned in Bactria and Sogdiana (329–327 BCE) and founded cities there.",
+  "description": "Arrian describes the difficulty of bridging the Oxus and the use of stuffed skins to ferry the army across.",
   "historicalName": "Baktria / Sogdiane",
-  "howKnown": "Alexander's campaign",
-  "earliestPossibleYear": -329,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
   "transmissionId": "alexander-campaign",
   "retrospective": true,
-  "evidenceYear": 130
+  "evidenceYear": 130,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+   "edition": "Arrian, Anabasis, tr. E. J. Chinnock, Project Gutenberg 46976.",
+   "passageNote": "Arrian describes the difficulty of bridging the Oxus and the use of stuffed skins to ferry the army across.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The campaign chronology and the compilation date c. 130 CE are conventional. The evidence is a much later narrative.",
+   "corrections": [
+    "Limited the report to participants and the specific stage. No general survey or regional familiarity follows."
+   ]
+  },
+  "dimensions": [
+   "accessibility"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Macedonian army and Greek contingents in Arrian"
  },
  {
   "id": "greek-bactra-visited--329",
@@ -513,22 +591,48 @@
   "featureId": "bactra",
   "knowledgeType": "visited",
   "firstDocumentedYear": -329,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "arrian",
-    "locator": "Books 3–4 (Bactria and Sogdiana campaigns)"
+    "locator": "III.29, opening"
    }
   ],
-  "description": "Alexander campaigned in Bactria and Sogdiana (329–327 BCE) and founded cities there.",
+  "description": "Arrian distinguishes the capture of Bactra from the garrison he specifically places at Aornus.",
   "historicalName": "Baktra",
-  "howKnown": "Alexander's campaign",
-  "earliestPossibleYear": -329,
-  "coverage": "partial",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
   "transmissionId": "alexander-campaign",
   "retrospective": true,
-  "evidenceYear": 130
+  "evidenceYear": 130,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+   "edition": "Arrian, Anabasis, tr. E. J. Chinnock, Project Gutenberg 46976.",
+   "passageNote": "Arrian distinguishes the capture of Bactra from the garrison he specifically places at Aornus.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The campaign chronology and the compilation date c. 130 CE are conventional. The evidence is a much later narrative.",
+   "corrections": [
+    "Limited the report to participants and the specific stage. No general survey or regional familiarity follows."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "politics"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Macedonian army and Greek contingents in Arrian"
  },
  {
   "id": "greek-india-mentioned-hdt",
@@ -568,28 +672,52 @@
  {
   "id": "greek-india-visited-arrian",
   "perspectiveId": "greek",
-  "featureId": "india",
+  "featureId": "taxila-arrian",
   "knowledgeType": "visited",
   "firstDocumentedYear": -326,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "arrian",
-    "locator": "Book 5 (Hydaspes, Taxila)"
+    "locator": "V.8, after [669]"
    }
   ],
-  "description": "Alexander reached the Indus and the Punjab rivers. The Greeks now knew the north-west of the subcontinent first-hand.",
-  "historicalName": "India",
-  "howKnown": "Alexander's campaign",
-  "earliestPossibleYear": -326,
-  "coverage": "partial",
-  "supersedes": [
-   "greek-india-mentioned-hdt"
-  ],
+  "description": "After crossing the Indus, the expedition reaches Taxila between the Indus and Hydaspes. Arrian expressly doubts the details of the bridge.",
+  "historicalName": "Taxila",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "supersedes": [],
   "transmissionId": "alexander-campaign",
   "retrospective": true,
-  "evidenceYear": 130
+  "evidenceYear": 130,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+   "edition": "Arrian, Anabasis, tr. E. J. Chinnock, Project Gutenberg 46976.",
+   "passageNote": "After crossing the Indus, the expedition reaches Taxila between the Indus and Hydaspes. Arrian expressly doubts the details of the bridge.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The campaign chronology and the compilation date c. 130 CE are conventional. The evidence is a much later narrative.",
+   "corrections": [
+    "Limited the report to participants and the specific stage. Removed the India outline and the claim of superseding a report on a different place."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Macedonian army and Greek contingents in Arrian"
  },
  {
   "id": "greek-india-reliable--300",

@@ -12,7 +12,7 @@
     "data:validate": "node scripts/validate.mjs",
     "data:build": "node scripts/build-data.mjs",
     "test": "npm run data:build && vitest run",
-    "e2e": "node tests/e2e/run.mjs && node tests/e2e/figure.mjs && node tests/e2e/return-view.mjs && node tests/e2e/compare.mjs && node tests/e2e/horizons.mjs && node tests/e2e/journey-layout.mjs",
+    "e2e": "node tests/e2e/run.mjs && node tests/e2e/figure.mjs && node tests/e2e/return-view.mjs && node tests/e2e/compare.mjs && node tests/e2e/horizons.mjs && node tests/e2e/journey-layout.mjs && node tests/e2e/contacts.mjs",
     "research:queue": "node scripts/research/queue.mjs",
     "research:report": "node scripts/research/report.mjs",
     "research:observers": "node scripts/research/observer-matrix.mjs",

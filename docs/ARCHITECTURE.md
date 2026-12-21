@@ -43,5 +43,15 @@ A subsequent bare visit resumes that view. Playback, panels, comparison and
 selected features do not reopen. Clearing site data resets the saved view.
 With storage disabled the atlas still works via URLs.
 
-When MapLibre cannot initialize WebGL, the atlas switches to the SVG Known
-world overview and explains the change. Reload to try WebGL again.
+When MapLibre cannot initialize WebGL, the atlas retains Known world or
+Compare in SVG. Modes that require WebGL return to Known world with an
+explanation. Historical Worldview uses its own SVG renderer. Reload to try
+WebGL again.
+
+## Observer and historical map data
+
+1. The build [validates local contacts](../scripts/lib/contacts.mjs) and compiles dated directions into the settlement channels. It then [partitions the land mask](../scripts/lib/modern.mjs) for coarse contemporary region locators. The runtime has no download or third-party API dependency for either calculation.
+2. The [observer](../src/lib/local.ts) resolves role and access before ranking claims. Bounded network segments, explicitly authored contact directions and continental awareness are independent inputs. Their read-only outputs never seed more contacts. See [contact rules](CONTACTS.md) and [time parameters](MODERN.md).
+3. [Knowledge profiles](../src/lib/knowledgeProfile.ts) classify the subject and support of the same selected statement. The reader retains the verification and citations of that statement. Reconstructed features have no first attestation. [The observer matrix](../scripts/research/observer-matrix.mjs) uses the application resolver against generated data.
+4. The overview keeps the global land mask, broad awareness and local detail in separate drawing passes. MapLibre tiles the active geometry and retains a separate geographic index for uncoloured places. Paired views share a camera. The hash key `bf=1` selects the record on side B.
+5. The [Historical Worldview catalogue](../data/worldviews.ts) and SVG plates are loaded on demand. A selected illustration never modifies claim or route geometry. See [the document and copy distinctions](WORLDVIEW.md).

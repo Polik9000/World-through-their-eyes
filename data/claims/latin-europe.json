@@ -815,7 +815,7 @@
   "historicalName": "Seilan",
   "howKnown": null,
   "earliestPossibleYear": null,
-  "coverage": "partial",
+  "coverage": "coastal",
   "transmissionId": "marco-polo-journey",
   "verification": {
    "level": "passage_supports",
@@ -1272,23 +1272,45 @@
   "featureId": "bahamas",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 on the first voyage"
-   },
-   {
-    "sourceId": "columbus-diario",
-    "locator": "12 Oct – Dec 1492"
+    "locator": "Santángel, p. 263, first four names"
    }
   ],
-  "description": "The islands were visited by Columbus's fleet in 1492, and the news spread across Europe in 1493.",
+  "description": "The 1493 letter lists Guanaham and the following islands under the names assigned by the expedition.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's first voyage",
-  "earliestPossibleYear": 1492,
-  "transmissionId": "columbus-first-voyage"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "transmissionId": "columbus-first-voyage",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The 1493 letter lists Guanaham and the following islands under the names assigned by the expedition.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-cuba-visited-1493",
@@ -1296,23 +1318,45 @@
   "featureId": "cuba",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 on the first voyage"
-   },
-   {
-    "sourceId": "columbus-diario",
-    "locator": "12 Oct – Dec 1492"
+    "locator": "Santángel, p. 263, Juana"
    }
   ],
-  "description": "The islands were visited by Columbus's fleet in 1492, and the news spread across Europe in 1493.",
+  "description": "The 1493 letter describes following the coast of Juana westward and seeing small settlements.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's first voyage",
-  "earliestPossibleYear": 1492,
-  "transmissionId": "columbus-first-voyage"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "transmissionId": "columbus-first-voyage",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The 1493 letter describes following the coast of Juana westward and seeing small settlements.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-hispaniola-visited-1493",
@@ -1320,23 +1364,45 @@
   "featureId": "hispaniola",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 on the first voyage"
-   },
-   {
-    "sourceId": "columbus-diario",
-    "locator": "12 Oct – Dec 1492"
+    "locator": "Santángel, p. 264, La Spañola"
    }
   ],
-  "description": "The islands were visited by Columbus's fleet in 1492, and the news spread across Europe in 1493.",
+  "description": "The letter describes crossing east to Española and following its northern shore.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's first voyage",
-  "earliestPossibleYear": 1492,
-  "transmissionId": "columbus-first-voyage"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "transmissionId": "columbus-first-voyage",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The letter describes crossing east to Española and following its northern shore.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-bahamas-misconception-1493",
@@ -1344,28 +1410,47 @@
   "featureId": "bahamas",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 (the islands are of 'the Indies')"
-   },
-   {
-    "sourceId": "flint-1992",
-    "locator": "Interpretation"
-   },
-   {
-    "sourceId": "waldseemuller",
-    "locator": "1507 map showing a separate New World"
+    "locator": "Santángel, p. 263, Indies and Guanaham"
    }
   ],
-  "description": "The islands were called the Indies and thought to lie off Asia. After 1507 cartographers began to depict a separate New World.",
+  "description": "The writer includes the first islands in his claim to have crossed to the Indies. The identification belongs to the letter.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's report",
-  "earliestPossibleYear": 1493,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "validUntilYear": 1507,
-  "interpretationNotes": "Not unanimous: informed scholars debated this from the start."
+  "interpretationNotes": "1507 limits this display of a competing reading. It does not date a general change of belief.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The writer includes the first islands in his claim to have crossed to the Indies. The identification belongs to the letter.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "The 1493 letter tradition in Europe",
+  "endKind": "attestation_ends"
  },
  {
   "id": "latin-europe-cuba-misconception-1493",
@@ -1373,28 +1458,47 @@
   "featureId": "cuba",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 (the islands are of 'the Indies')"
-   },
-   {
-    "sourceId": "flint-1992",
-    "locator": "Interpretation"
-   },
-   {
-    "sourceId": "waldseemuller",
-    "locator": "1507 map showing a separate New World"
+    "locator": "Santángel, p. 263, Juana as possible Cathay"
    }
   ],
-  "description": "The islands were called the Indies and thought to lie off Asia. After 1507 cartographers began to depict a separate New World.",
+  "description": "The letter entertains the possibility that Juana was part of the mainland of Cathay.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's report",
-  "earliestPossibleYear": 1493,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "validUntilYear": 1507,
-  "interpretationNotes": "Not unanimous: informed scholars debated this from the start."
+  "interpretationNotes": "1507 limits this display of a competing reading. It does not date a general change of belief.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The letter entertains the possibility that Juana was part of the mainland of Cathay.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "The 1493 letter tradition in Europe",
+  "endKind": "attestation_ends"
  },
  {
   "id": "latin-europe-hispaniola-misconception-1493",
@@ -1402,28 +1506,47 @@
   "featureId": "hispaniola",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 (the islands are of 'the Indies')"
-   },
-   {
-    "sourceId": "flint-1992",
-    "locator": "Interpretation"
-   },
-   {
-    "sourceId": "waldseemuller",
-    "locator": "1507 map showing a separate New World"
+    "locator": "Santángel, pp. 263–264, Indies and La Spañola"
    }
   ],
-  "description": "The islands were called the Indies and thought to lie off Asia. After 1507 cartographers began to depict a separate New World.",
+  "description": "The letter includes Española among the islands reached on what it calls a voyage to the Indies.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's report",
-  "earliestPossibleYear": 1493,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "validUntilYear": 1507,
-  "interpretationNotes": "Not unanimous: informed scholars debated this from the start."
+  "interpretationNotes": "1507 limits this display of a competing reading. It does not date a general change of belief.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The letter includes Española among the islands reached on what it calls a voyage to the Indies.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "The 1493 letter tradition in Europe",
+  "endKind": "attestation_ends"
  },
  {
   "id": "latin-europe-lesser-antilles-visited-1493",
@@ -1431,17 +1554,46 @@
   "featureId": "lesser-antilles",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "columbus-writings",
-    "locator": "Second voyage (1493–96)"
+    "sourceId": "chanca-1494",
+    "locator": "3 November 1493, p. 285, first two islands and harbour search"
    }
   ],
-  "description": "Visited on Columbus's second voyage.",
-  "historicalName": "Caribes",
-  "earliestPossibleYear": 1493
+  "description": "Chanca describes six islands in view and a search for a harbour along the first mountainous shore. The editor identifies Dominica.",
+  "historicalName": null,
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+   "passageNote": "Chanca describes six islands in view and a search for a harbour along the first mountainous shore. The editor identifies Dominica.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Used the shipboard physician’s account and the observed year, separating the editorial identification."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "accessibility",
+   "environment"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account",
+  "retrospective": true,
+  "evidenceYear": 1494
  },
  {
   "id": "latin-europe-greater-antilles-other-visited-1494",
@@ -1449,17 +1601,44 @@
   "featureId": "greater-antilles-other",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1494,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "columbus-writings",
-    "locator": "Second voyage (1493–96)"
+    "sourceId": "columbus-cuba-oath",
+    "locator": "pp. 162–163, Jamayca before the return to Juana"
    }
   ],
-  "description": "Visited on Columbus's second voyage.",
-  "historicalName": "Jamaica / San Juan",
-  "earliestPossibleYear": 1493
+  "description": "The notary records the passage along Jamaica from east to west before the return to Cuba.",
+  "historicalName": "Jamayca",
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.mercaba.es/america/asentamientos_de_colon_de_fernandez_de_navarrete.pdf",
+   "edition": "Fernández de Navarrete, Colección de los viajes, t. II, pp. 162–164, PDF pp. 166–168.",
+   "passageNote": "The notary records the passage along Jamaica from east to west before the return to Cuba.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Separated Jamaica from Puerto Rico. Their voyages have different dates and evidence."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "direction",
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-venezuela-paria-visited-1498",
@@ -1467,18 +1646,44 @@
   "featureId": "venezuela-paria",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1498,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Third voyage letter (1498)"
+    "locator": "Third voyage, passage north from Punta del Arenal to the channel between Trinidad and Gracia"
    }
   ],
-  "description": "The coast of Paria was visited on the third voyage.",
+  "description": "Columbus reports a narrow channel between Trinidad and the land he calls Gracia, with strong currents and fresh water.",
   "historicalName": "Tierra de Gracia",
-  "earliestPossibleYear": 1498,
-  "coverage": "coastal"
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/selectlettersch00colugoog/selectlettersch00colugoog_djvu.txt",
+   "edition": "R. H. Major, Select Letters of Christopher Columbus, Hakluyt Society, third voyage letter, English with Spanish text. Internet Archive scan.",
+   "passageNote": "Columbus reports a narrow channel between Trinidad and the land he calls Gracia, with strong currents and fresh water.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to a maritime observation rather than an inland landing."
+   ]
+  },
+  "dimensions": [
+   "accessibility",
+   "environment"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-central-america-coast-visited-1502",
@@ -1486,18 +1691,46 @@
   "featureId": "central-america-coast",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1502,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Lettera rarissima (1503)"
+    "locator": "Fourth voyage, Cariay and the guides to Carambaru, pp. 393–394"
    }
   ],
-  "description": "The coast from Honduras to Panama was explored on the fourth voyage.",
-  "historicalName": "Veragua",
-  "earliestPossibleYear": 1502,
-  "coverage": "coastal"
+  "description": "Columbus reports stopping for repairs at Cariay and two local guides taking him to Carambaru. He hears the name Veragua on this leg.",
+  "historicalName": "Cariay and Carambaru",
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "Columbus reports stopping for repairs at Cariay and two local guides taking him to Carambaru. He hears the name Veragua on this leg.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Distinguished the 1502 coastal leg from the entry into a harbour at Veragua on Epiphany 1503 (p. 400)."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account",
+  "retrospective": true,
+  "evidenceYear": 1503
  },
  {
   "id": "latin-europe-northeast-north-america-visited-1497",
@@ -1510,18 +1743,42 @@
   "citations": [
    {
     "sourceId": "cabot-records",
-    "locator": "Letters on Cabot's voyage (1497)"
+    "locator": "Pasqualigo to his brothers, p. 423"
    }
   ],
-  "description": "John Cabot's ship, sailing from Bristol, reached a coast in the north-west Atlantic. The exact landfall is debated.",
-  "historicalName": "Terra Nova",
-  "howKnown": "Voyage of John Cabot",
-  "earliestPossibleYear": 1497,
+  "description": "Pasqualigo reports a Bristol ship’s return, a landing and signs of inhabitants. He relays a claim about the Great Khan’s territory. The place is uncertain.",
+  "historicalName": null,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
-  "supersedes": [
-   "latin-neamerica-mentioned-adam"
+  "supersedes": [],
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Pasqualigo to his brothers.",
+   "passageNote": "Pasqualigo reports a Bristol ship’s return, a landing and signs of inhabitants. He relays a claim about the Great Khan’s territory. The place is uncertain.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "A reported landfall cannot supersede the different account of Vinland. Removed the implied correction."
+   ]
+  },
+  "dimensions": [
+   "existence",
+   "accessibility"
   ],
-  "interpretationNotes": "Landfall (Newfoundland, Cape Breton, Labrador) debated."
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-brazil-visited-1500",
@@ -1579,5 +1836,47 @@
    "uncertainty": "Cortes' spelling in MacNutt's translation is 'Temixtitan'; the exact entry date (8 Nov) is stated in the same letter. 'Entered' is Cortes' own claim."
   },
   "interpretationNotes": "Cortes' second letter is the Spanish conqueror's report, not Mexica knowledge. Verified in MacNutt 1908; the exact entry date of 8 November 1519 appears in the same letter."
+ },
+ {
+  "id": "latin-europe-borinquen-1493",
+  "perspectiveId": "latin-europe",
+  "featureId": "borinquen",
+  "firstDocumentedYear": 1493,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "chanca-1494",
+    "locator": "Chanca pp. 294–295 and editorial n. 294-2"
+   }
+  ],
+  "description": "Chanca records sailing along Burenquen for a day and staying for two. He distinguishes those who went ashore from the expedition as a whole.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "The second voyage as reported by Chanca",
+  "knowledgeType": "visited",
+  "evidenceYear": 1494,
+  "retrospective": true,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+   "passageNote": "Chanca records sailing along Burenquen for a day and staying for two. He distinguishes those who went ashore from the expedition as a whole.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Puerto Rico is an editorial identification. The dot locates the island, not a particular landing. No claim that Columbus personally went ashore."
+  }
  }
 ]

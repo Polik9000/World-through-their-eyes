@@ -690,9 +690,18 @@
   "kind": "primary_text",
   "dateFrom": 1492,
   "dateTo": 1493,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "O. Dunn & J. E. Kelley (eds.), The Diario of Christopher Columbus's First Voyage (Oklahoma 1989)",
-  "note": "Original lost; survives as Las Casas's abstract."
+  "note": "Original lost; survives as Las Casas's abstract.",
+  "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+   ]
+  }
  },
  {
   "id": "columbus-writings",
@@ -701,19 +710,38 @@
   "kind": "primary_text",
   "dateFrom": 1493,
   "dateTo": 1503,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. Cummins (ed.), The Voyage of Christopher Columbus; C. Jane (ed.), Select Documents Illustrating the Four Voyages"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. Cummins (ed.), The Voyage of Christopher Columbus; C. Jane (ed.), Select Documents Illustrating the Four Voyages",
+  "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "https://archive.org/download/selectlettersch00colugoog/selectlettersch00colugoog_djvu.txt"
+   ]
+  }
  },
  {
   "id": "columbus-cuba-oath",
-  "author": "Notarial record of the Cuba oath, 12 June 1494",
-  "title": "Proceedings in Fernández de Oviedo / Las Casas transcriptions",
+  "author": "Fernand Pérez de Luna, notary",
+  "title": "Información on Cuba as tierra firme, June 1494",
   "kind": "primary_text",
   "dateFrom": 1494,
   "dateTo": 1494,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Reproduced in Jane (ed.), Select Documents; see also Flint (1992)",
-  "note": "Crew sworn to the belief that Cuba was mainland Asia."
+  "note": "Statements solicited aboard the ships. Sanctions for subsequent contradiction limit their evidentiary value.",
+  "url": "https://www.mercaba.es/america/asentamientos_de_colon_de_fernandez_de_navarrete.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.mercaba.es/america/asentamientos_de_colon_de_fernandez_de_navarrete.pdf"
+   ]
+  }
  },
  {
   "id": "waldseemuller",
@@ -733,8 +761,17 @@
   "kind": "primary_text",
   "dateFrom": 1497,
   "dateTo": 1498,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. A. Williamson, The Cabot Voyages and Bristol Discovery under Henry VII (Hakluyt 1962)"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. A. Williamson, The Cabot Voyages and Bristol Discovery under Henry VII (Hakluyt 1962)",
+  "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+   ]
+  }
  },
  {
   "id": "hoc1",
@@ -2308,5 +2345,41 @@
   "suggestedEdition": "Oxford Research Encyclopedia of Latin American History",
   "url": "https://doi.org/10.1093/acrefore/9780199366439.013.645",
   "note": "Abstract consulted. Context for Portuguese trade, not evidence of personal knowledge or exact port extents."
+ },
+ {
+  "id": "chanca-1494",
+  "author": "Diego Álvarez Chanca",
+  "title": "Letter on the second voyage to the council of Seville",
+  "kind": "primary_text",
+  "dateFrom": 1493,
+  "dateTo": 1494,
+  "verification": "locator_checked",
+  "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+   ]
+  }
+ },
+ {
+  "id": "las-casas-third",
+  "author": "Bartolomé de las Casas, drawing on the journal",
+  "title": "Historia de las Indias, narrative of the third voyage",
+  "kind": "primary_text",
+  "dateFrom": 1527,
+  "dateTo": 1561,
+  "verification": "locator_checked",
+  "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+   ]
+  }
  }
 ]

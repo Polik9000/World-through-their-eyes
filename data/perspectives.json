@@ -365,5 +365,15 @@
   "existsTo": 885,
   "existenceNote": "A single late ninth-century textual snapshot. The date is a convention for the work.",
   "description": "Ibn Khurradadhbih describes several routes of the merchants he calls Radhanites. No merchant is shown travelling the whole network. The trade included enslaved people."
+ },
+ {
+  "id": "island-informants",
+  "name": "Caribbean guides and canoe travellers",
+  "shortName": "Caribbean guides and canoe travellers",
+  "type": "social_group",
+  "existsFrom": 1492,
+  "existsTo": 1493,
+  "existenceNote": "Two voyages and several different speakers, including people taken aboard against their will.",
+  "description": "European narrators describe routes and acts of recognition. They could misunderstand words and gestures. These reports cannot stand for every islander."
  }
 ]

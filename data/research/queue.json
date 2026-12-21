@@ -3,26 +3,21 @@
  "schema": "research-queue/1",
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
-  "total": 575,
-  "queued": 131,
+  "total": 580,
+  "queued": 99,
   "readableViaAutomatedRoute": 3
  },
  "sourcesByQueuedClaims": {
   "idrisi-nuzhat": 18,
-  "columbus-writings": 18,
-  "flint-1992": 9,
-  "columbus-diario": 9,
   "ptolemy-geo": 7,
   "xuanzang-xiyuji": 7,
   "berggren-jones-2000": 6,
-  "morison-1942": 4,
   "masudi": 4,
   "hanshu": 4,
   "adam-bremen": 4,
   "strabo": 4,
   "periplus": 4,
   "shiji": 3,
-  "waldseemuller": 3,
   "ahmad-1992": 3,
   "sulayman": 3,
   "adomnan": 3,
@@ -34,13 +29,14 @@
   "ibn-hawqal": 2,
   "gurevich-1985": 2,
   "pliny-nh": 2,
-  "columbus-cuba-oath": 1,
   "hulsewe-loewe": 1,
   "hereford": 1,
   "hoc1": 1,
   "jacopo-angeli": 1,
   "hoc3": 1,
   "otto-freising": 1,
+  "morison-1942": 1,
+  "flint-1992": 1,
   "hou-hanshu": 1,
   "landnamabok": 1,
   "ibn-fadlan": 1,
@@ -57,7 +53,6 @@
   "caesar-bg": 1,
   "res-gestae": 1,
   "khwarizmi": 1,
-  "cabot-records": 1,
   "dicuil": 1,
   "cadamosto": 1,
   "caminha": 1,
@@ -93,119 +88,6 @@
    ]
   },
   {
-   "claimId": "columbus-central-america-coast-misconception-1503",
-   "perspectiveId": "columbus",
-   "featureId": "central-america-coast",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 51,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Lettera rarissima: Veragua near the Ganges",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-cuba-misconception-1494",
-   "perspectiveId": "columbus",
-   "featureId": "cuba",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 51,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-cuba-oath",
-     "locator": "Oath of 12 June 1494 that Cuba was mainland Asia",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    },
-    {
-     "sourceId": "flint-1992",
-     "locator": "Interpretation",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-earthly-paradise-legendary-1498",
-   "perspectiveId": "columbus",
-   "featureId": "earthly-paradise",
-   "knowledgeType": "legendary",
-   "currentLevel": "unreviewed",
-   "priority": 51,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (legendary) needs a close reading",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Third-voyage letter",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-venezuela-paria-misconception-1498",
-   "perspectiveId": "columbus",
-   "featureId": "venezuela-paria",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 51,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Third-voyage letter: a great river from the Earthly Paradise",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "ptolemy-britain-misconception-150",
    "perspectiveId": "ptolemy",
    "featureId": "britain",
@@ -232,40 +114,6 @@
    ]
   },
   {
-   "claimId": "columbus-atlantic-ocean-misconception-1480",
-   "perspectiveId": "columbus",
-   "featureId": "atlantic-ocean",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 49,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "morison-1942",
-     "locator": "Columbus's estimate of the distance from the Canaries to Cipangu (about 2,400 nautical miles)",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    },
-    {
-     "sourceId": "flint-1992",
-     "locator": "Ch. on d'Ailly and Marco Polo",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "abbasid-atlantic-ocean-legendary-947",
    "perspectiveId": "abbasid",
    "featureId": "atlantic-ocean",
@@ -285,31 +133,6 @@
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-hispaniola-misconception-1492",
-   "perspectiveId": "columbus",
-   "featureId": "hispaniola",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-diario",
-     "locator": "Entries on Cibao, December 1492",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
      "automatable": false
     }
    ]
@@ -375,92 +198,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-bahamas-misconception-1493",
-   "perspectiveId": "latin-europe",
-   "featureId": "bahamas",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Letter of 1493 (the islands are of 'the Indies')",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    },
-    {
-     "sourceId": "flint-1992",
-     "locator": "Interpretation",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    },
-    {
-     "sourceId": "waldseemuller",
-     "locator": "1507 map showing a separate New World",
-     "sourceKind": "contemporary_map",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-cuba-misconception-1493",
-   "perspectiveId": "latin-europe",
-   "featureId": "cuba",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Letter of 1493 (the islands are of 'the Indies')",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    },
-    {
-     "sourceId": "flint-1992",
-     "locator": "Interpretation",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    },
-    {
-     "sourceId": "waldseemuller",
-     "locator": "1507 map showing a separate New World",
-     "sourceKind": "contemporary_map",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-earthly-paradise-legendary-1300",
    "perspectiveId": "latin-europe",
    "featureId": "earthly-paradise",
@@ -486,49 +223,6 @@
      "sourceId": "hoc1",
      "locator": "Chapters on medieval mappaemundi",
      "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-hispaniola-misconception-1493",
-   "perspectiveId": "latin-europe",
-   "featureId": "hispaniola",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Letter of 1493 (the islands are of 'the Indies')",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    },
-    {
-     "sourceId": "flint-1992",
-     "locator": "Interpretation",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    },
-    {
-     "sourceId": "waldseemuller",
-     "locator": "1507 map showing a separate New World",
-     "sourceKind": "contemporary_map",
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
@@ -633,110 +327,6 @@
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-bahamas-visited-1492",
-   "perspectiveId": "columbus",
-   "featureId": "bahamas",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-diario",
-     "locator": "12 October 1492 (Guanahani)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-cuba-visited",
-   "perspectiveId": "columbus",
-   "featureId": "cuba",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-diario",
-     "locator": "28 October 1492 (Colba)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-greater-antilles-other-visited-1494",
-   "perspectiveId": "columbus",
-   "featureId": "greater-antilles-other",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Second voyage",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-hispaniola-visited",
-   "perspectiveId": "columbus",
-   "featureId": "hispaniola",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-diario",
-     "locator": "5 December 1492 onwards",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
      "automatable": false
     }
    ]
@@ -1390,41 +980,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-bahamas-visited-1493",
-   "perspectiveId": "latin-europe",
-   "featureId": "bahamas",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Letter of 1493 on the first voyage",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    },
-    {
-     "sourceId": "columbus-diario",
-     "locator": "12 Oct – Dec 1492",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-black-sea-steppe-visited-1246",
    "perspectiveId": "latin-europe",
    "featureId": "black-sea-steppe",
@@ -1460,41 +1015,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-cuba-visited-1493",
-   "perspectiveId": "latin-europe",
-   "featureId": "cuba",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Letter of 1493 on the first voyage",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    },
-    {
-     "sourceId": "columbus-diario",
-     "locator": "12 Oct – Dec 1492",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-ethiopia-visited-1520",
    "perspectiveId": "latin-europe",
    "featureId": "ethiopia",
@@ -1514,66 +1034,6 @@
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-greater-antilles-other-visited-1494",
-   "perspectiveId": "latin-europe",
-   "featureId": "greater-antilles-other",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Second voyage (1493–96)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-hispaniola-visited-1493",
-   "perspectiveId": "latin-europe",
-   "featureId": "hispaniola",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Letter of 1493 on the first voyage",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    },
-    {
-     "sourceId": "columbus-diario",
-     "locator": "12 Oct – Dec 1492",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
      "automatable": false
     }
    ]
@@ -2020,156 +1480,6 @@
    ]
   },
   {
-   "claimId": "columbus-azores-1493",
-   "perspectiveId": "columbus",
-   "featureId": "azores-madeira",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 26,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Return voyage in 1493 (Azores)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-canary-islands-visited-1492",
-   "perspectiveId": "columbus",
-   "featureId": "canary-islands",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 26,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-diario",
-     "locator": "August–September 1492 (La Gomera)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-guanahani-visited-1492",
-   "perspectiveId": "columbus",
-   "featureId": "guanahani",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 26,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-diario",
-     "locator": "12 October 1492 (Guanahani)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-lesser-antilles-visited-1494",
-   "perspectiveId": "columbus",
-   "featureId": "lesser-antilles",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 26,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Second voyage",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-paria-visited",
-   "perspectiveId": "columbus",
-   "featureId": "venezuela-paria",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 26,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Letter on the third voyage (1498)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-veragua-visited",
-   "perspectiveId": "columbus",
-   "featureId": "central-america-coast",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 26,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Lettera rarissima (1503)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "medieval-peasants-britain-visited-1250",
    "perspectiveId": "medieval-peasants",
    "featureId": "britain",
@@ -2238,126 +1548,6 @@
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-azores-madeira-visited-1478",
-   "perspectiveId": "columbus",
-   "featureId": "azores-madeira",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 24,
-   "readable_now": false,
-   "reasons": [
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "morison-1942",
-     "locator": "Madeira and Porto Santo",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-china-mentioned-1480",
-   "perspectiveId": "columbus",
-   "featureId": "china",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 24,
-   "readable_now": false,
-   "reasons": [
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "flint-1992",
-     "locator": "Columbus's reading of Marco Polo",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-india-mentioned-1480",
-   "perspectiveId": "columbus",
-   "featureId": "india",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 24,
-   "readable_now": false,
-   "reasons": [
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "flint-1992",
-     "locator": "Columbus's reading of Marco Polo",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-japan-mentioned-1480",
-   "perspectiveId": "columbus",
-   "featureId": "japan",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 24,
-   "readable_now": false,
-   "reasons": [
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "flint-1992",
-     "locator": "Columbus's reading of Marco Polo and Pierre d'Ailly",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "columbus-lisbon-visited-1477",
-   "perspectiveId": "columbus",
-   "featureId": "lisbon",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 24,
-   "readable_now": false,
-   "reasons": [
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "morison-1942",
-     "locator": "Chapters on his arrival in Lisbon",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -2621,29 +1811,6 @@
      "match": {},
      "route": "gutenberg_or_archive",
      "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-northeast-north-america-visited-1497",
-   "perspectiveId": "latin-europe",
-   "featureId": "northeast-north-america",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 20,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle"
-   ],
-   "citations": [
-    {
-     "sourceId": "cabot-records",
-     "locator": "Letters on Cabot's voyage (1497)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
     }
    ]
@@ -2999,30 +2166,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-central-america-coast-visited-1502",
-   "perspectiveId": "latin-europe",
-   "featureId": "central-america-coast",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Lettera rarissima (1503)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-greenland-indirect_report-1075",
    "perspectiveId": "latin-europe",
    "featureId": "greenland",
@@ -3108,54 +2251,6 @@
     {
      "sourceId": "adomnan",
      "locator": "De locis sanctis (pilgrim Arculf's journey)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-lesser-antilles-visited-1493",
-   "perspectiveId": "latin-europe",
-   "featureId": "lesser-antilles",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Second voyage (1493–96)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-venezuela-paria-visited-1498",
-   "perspectiveId": "latin-europe",
-   "featureId": "venezuela-paria",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "columbus-writings",
-     "locator": "Third voyage letter (1498)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},

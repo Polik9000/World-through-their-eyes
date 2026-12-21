@@ -589,17 +589,21 @@
  },
  {
   "id": "greater-antilles-other",
-  "modernName": "Jamaica and Puerto Rico",
-  "kind": "region",
+  "modernName": "Jamaica (island locator)",
+  "kind": "island",
   "geometry": {
-   "type": "countries",
-   "iso": [
-    "JAM",
-    "PRI"
-   ],
-   "allowDisjoint": true
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -77.3,
+     18.1
+    ]
+   }
   },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+  "geometryQuality": "point",
+  "geometrySource": "Editorial centre of Jamaica from the existing second voyage waypoint.",
+  "geometryMethod": "Locates the island only. Puerto Rico is a separate record."
  },
  {
   "id": "venezuela-paria",
@@ -4968,5 +4972,61 @@
    "type": "unlocated"
   },
   "geometryNotes": "The ancient text supplies no secure modern match in the Sahara or Sahel."
+ },
+ {
+  "id": "santa-maria-azores",
+  "modernName": "Santa Maria, Azores",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -25.1,
+     36.98
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "borinquen",
+  "modernName": "Borikén / Puerto Rico",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -66.5,
+     18.22
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "indies-project",
+  "modernName": "Indies of the 1492 project",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "An intended destination encompassing several lands. No modern border follows."
+ },
+ {
+  "id": "ciguare-report",
+  "modernName": "Ciguare in the 1503 letter",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Neither the name nor the reported travel time establishes a modern site."
  }
 ]

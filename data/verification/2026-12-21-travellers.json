@@ -538,7 +538,7 @@
      }
     ],
     "description": "Polo locates Seilan by a sailing direction from Angamanain and attributes a larger former circuit to mariners’ charts.",
-    "coverage": "partial",
+    "coverage": "coastal",
     "confidence": "probable",
     "dimensions": [
      "direction",

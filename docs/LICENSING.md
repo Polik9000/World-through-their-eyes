@@ -6,7 +6,7 @@ Decision recorded 2026-12-10: the repository owner approved CC BY 4.0 for the pr
 |---|---|---|
 | Software: `src/`, `scripts/`, `tests/`, `.github/`, build configuration | MIT | `LICENSE` |
 | Original historical dataset: the project's own structure, paraphrases, classifications, notes, scenario and chain texts, verification records (`data/**` apart from the exclusions below, and the `public/data/**` files built from it) | **CC BY 4.0** | `LICENSE-CC-BY-4.0.txt` |
-| Original documentation: `README.md`, `CONTRIBUTING.md`, `ROADMAP.md`, `docs/**` (including audits), the screenshots in `docs/screenshots/` as captures of the project's own interface | **CC BY 4.0** | `LICENSE-CC-BY-4.0.txt` |
+| Original documentation: `README.md`, `CONTRIBUTING.md`, `ROADMAP.md`, `docs/**` (including audits), the screenshots in `docs/screenshots/` and `docs/audits/atlas-review/` as captures of the project's own interface | **CC BY 4.0** | `LICENSE-CC-BY-4.0.txt` |
 | Third-party material | its own licence, see below | n/a |
 
 CC BY 4.0 is the licence of the project's own contribution only. It does not relicense, and must not be read as relicensing, any third-party material. Where a third party's licence, attribution rule or redistribution restriction applies, it still applies, including to a file that mixes project and third-party content.
@@ -27,6 +27,12 @@ For the original dataset or documentation, credit "World Through Their Eyes cont
 | Wikimedia Commons images (gallery and map viewer) | Hot-linked, not redistributed. Each file keeps its own licence and author, recorded in `data/maps.json`; check the file page before reuse. |
 | MapLibre GL (BSD-3-Clause), React (MIT) and other npm dependencies | Their own licences, see `package-lock.json`. |
 | Basemap tiles | None; the atlas draws from bundled geometry. |
+
+## Historical Worldview and observer estimates
+
+The schematic plates are original SVG drawing code in `src/components/WorldviewPlates.tsx`. Their catalogue in `data/worldviews.ts` contains original descriptions, locators and external links. The beta does not bundle third-party scans. Modern comparison uses the existing Natural Earth mask and, where specified, Pleiades points with the attribution above.
+
+The contact and modern bibliographies link the cited editions. The summaries and proposed timing windows are editorial work. The build reproduces the coarse land masks from the existing geometry and computes its own access scenarios. It ships no OECD tables, schoolbook plates or museum reproductions.
 
 ## Contributions
 

@@ -2,7 +2,7 @@
 
 **What did people in the past know about the world — and what did they only imagine?**
 
-World Through Their Eyes is an interactive historical atlas of documented geographical knowledge, beliefs and misconceptions. Explore the world through the perspectives of civilizations, communities, travellers and historical individuals, from ancient Egypt to the early nineteenth century.
+World Through Their Eyes is an interactive historical atlas of documented geographical knowledge, beliefs and misconceptions. Place a figure anywhere on the map and move through time from 3000 BCE to 2026 CE. The local view combines evidence for a community with labelled estimates. The separate historical records of communities, travellers and authors extend into the early nineteenth century.
 
 **[Explore the atlas →](https://polik9000.github.io/World-through-their-eyes/)** · English / Čeština · Desktop and mobile · Free to explore
 
@@ -13,54 +13,58 @@ World Through Their Eyes is an interactive historical atlas of documented geogra
 Rome and Han China compared in the same year (100 CE). Coloured areas show kinds of documented evidence; grey means the dataset holds no relevant evidence, not that people did not know the place. A second preview shows Marco Polo's documented journey on a phone.
 
 <p>
-  <img src="docs/readme/compare-rome-han-100ce.jpg" alt="Atlas comparing Han China and Rome in 100 CE side by side on two maps, with the timeline at the bottom" width="640">
-  <img src="docs/readme/journey-marco-polo-mobile.jpg" alt="Marco Polo's journey across Eurasia on a phone-sized atlas screen" width="190">
+  <img src="docs/audits/atlas-review/compare-1366-after.jpg" alt="Atlas comparing Han China and Rome in 100 CE side by side on two maps, with the timeline at the bottom" width="640">
+  <img src="docs/audits/atlas-review/journey-390-after.jpg" alt="Marco Polo's journey across Eurasia on a phone-sized atlas screen" width="190">
 </p>
 
 In the atlas, open **Discover → Start here** for a ready-made Rome and Han China comparison or the Marco Polo journey. The screenshots are real captures of the atlas in its working-version state.
 
 ## Explore
 
-- **Choose a perspective and year:** compare geographical knowledge across societies and centuries. Move the timeline or play it to see the documented record change.
-- **Place a figure on the map:** drop the figure anywhere, pick a year and a role (ordinary inhabitant, merchant, traveller, official, scholar or reader). The perspective is derived automatically: the atlas shows who lived there (a settlement and culture layer covering the inhabited world from 3000 BCE to 2026 CE), what surviving sources document that society knowing, and, in the default *probable reconstruction* mode, clearly marked **estimates** of what an ordinary local person probably knew. *Documented only* mode removes every estimate. Where nobody lived (open sea, ice, a place before its settlement) there is no perspective and the app offers the nearest inhabited place; it never keeps a previous perspective. Estimates are a model, not records: see [docs/LOCAL_PERSPECTIVE.md](docs/LOCAL_PERSPECTIVE.md) (English and Czech) for method, tiers, sources, coverage and known gaps. *(Česky: panáček se kamkoli na světě a v libovolném roce automaticky stane místním obyvatelem; odhady jsou vždy označené a režim „Pouze doložené“ je odstraní.)*
-- **Inspect the evidence:** select a place for a short explanation, uncertainty, source references and the full research record. Copy a link or citation to revisit the evidence.
-- **Compare perspectives:** see two perspectives side by side or as an overlay, at the same or different dates.
-- **Follow journeys:** explore Marco Polo, Ibn Battuta, Faxian, Xuanzang and James Cook through documented stops and schematic connectors.
-- **Discover historical maps, stories and knowledge chains:** inspect annotated reproductions in their original image space and explore how information was recorded and transmitted.
-- **Choose a map view:** Equal Earth overview, detailed MapLibre map and globe; light and dark themes; shareable deep links; Czech and English interface and dataset translations.
+- **Place or drag the figure.** Choose a role and year. Coordinates can also be entered from settings. On water, before settlement or where the model is missing, the pin stays in place. If there is a nearby modelled point you can move there and undo the move.
+- **Read the evidence.** Select a feature or use the index. The extent of knowledge, its evidential basis and the verification of the passage are separate. *Documented only* removes inferences and estimates from the local map.
+- **Trace a report.** Open *Discover → How news travelled*. Compare Seville in 1493 with northern Hispaniola in 1494. Try changing the role, year or access to news. [How directions are bounded](docs/CONTACTS.md).
+- **Compare two perspectives.** Put them side by side or overlay them, link or separate the years and inspect evidence from either side. Use the date buttons for finer control.
+- **Follow a journey.** Play Marco Polo, Ibn Battuta, Faxian, Xuanzang or James Cook. Compare movement with the claims attributed to that traveller. The itinerary gives another way to reach crowded stops.
+- **Read a historical map.** Choose [Historical Worldview (Beta)](docs/WORLDVIEW.md), select a work and switch between an original schematic drawing and the modern reference. The separate gallery links reproductions, annotated maps, stories and knowledge chains.
+- **Choose a map view.** The Equal Earth overview, detailed MapLibre map and globe have different strengths. The overview and the five illustrated works run without WebGL.
 
 ### What changes after 1800?
 
-Open the figure details to compare **access by role**, **no access** and **additional access** to selected reports. Try a scholar in Philadelphia in 1791, then the same place in 2026. The post-1800 layer models regional populations in five periods. Its travel scales and news channels are uncertain reconstructions. The separate historical claim corpus still ends in the early 19th century.
+Place the figure in Rome at 12.5° E, 41.9° N. Try 1900, 1950 and 2000. Cyan means that a source of general information could introduce the existence of a continent. Knowledge of specific places requires a separate explanation. Open the figure details and change access to news to test that assumption. Read about the [regional information model](docs/MODERN.md) and [local perspective](docs/LOCAL_PERSPECTIVE.md).
 
-V podrobnostech panáčka vyzkoušejte změnu přístupu ke zprávám. Po roce 1800 atlas pracuje s obecnými regionálními scénáři. Režim „Pouze doložené“ tak může zobrazit prázdnou mapu. [Výsledky, zdroje a omezení](docs/audits/FIGURE_2026.md).
+Česky začněte posunutím panáčka nebo zadáním souřadnic v nastavení. Rok měňte na časové ose. V nabídce **Objevovat → Kudy putovaly zprávy** si můžete vybrat konkrétní historický kontakt. V režimu **Pouze doložené** může být místní mapa i prázdná. [Revize, snímky před a po a limity modelu](docs/audits/ATLAS_REVIEW.md).
 
 ## How to read the map
 
 | Mode | What it shows |
 |---|---|
-| Known world | Documented categories of knowledge: visited, reliable, indirect, mentioned, legendary, misconception and documented-unknown. |
+| Known world | Geographical reports and beliefs. The figure adds a local estimate unless the document filter is on. |
 | Reconstruction | Labelled modern reconstructions or independent cosmological diagrams, not authentic maps. |
 | Actual world | Modern reference geography, not historical political borders. |
 | Transmission | Evidence and uncertainty about how information moved. |
 | Compare | Two perspectives or periods, side by side or overlaid. |
-| Journey | Documented stops and schematic connectors, not reconstructed exact routes. |
+| Journey | Attested, inferred or reported places and schematic connectors. |
+| Historical Worldview (Beta) | Five works, fifteen details, original schematics and an independent modern comparison. |
 
 **Grey does not mean ignorance.** It means the selected dataset has no relevant evidence for that place and perspective at that time. The coloured areas show different kinds of evidence, not territory controlled by a civilization or a precise boundary of what everyone knew. Approximate, coastal and local geometries are distinguished where the evidence allows.
 
-The figure combines three separate layers (settlement, documented knowledge, labelled estimates); estimates are never presented as records, and they are not a reconstruction of a real person's mind. Five researched role templates keep documented facts, conditional access, hypotheses and missing evidence separate. Where the required evidence is absent, the atlas explains the limitation instead of generating an answer. Estimates depend on where exactly the figure stands (reach scaled by way of life and role), never include places before they were settled or linked, never treat open sea as land, and never present one named person's record as what a typical person knew. Details: `docs/LOCAL_PERSPECTIVE.md`. / Odhady závisí na přesné poloze panáčka, nezahrnují místa před jejich osídlením, otevřené moře není pevnina a záznam o jednom člověku se nevydává za znalost typického člověka.
+A text may document a vague rumour very well. The detail panel therefore separates *what is described* from *why we think the knowledge was available*. The [local model](docs/LOCAL_PERSPECTIVE.md) also distinguishes individual testimony from evidence about a group.
 
 ## Dataset at a glance
 
-Snapshot from 17 December 2026.
+Development branch snapshot, 21 December 2026. The public link follows the last deployment of the main branch.
 
 | Content | Count |
 |---|---:|
 | Perspectives (including the aggregate perspective) | 31 |
 | Historical claims | 570 |
-| Geographical features | 307 |
-| Atlas sources | 154 |
-| Settlement areas / dated information channels | 95 / 38 |
+| Geographical features | 309 |
+| Atlas sources | 153 |
+| Settlement areas / dated information channels | 95 / 75 |
+| Local contact events / directions within those channels | 22 / 37 |
+| Contact / modern reference entries (separate bibliographies) | 34 / 16 |
+| Historical Worldview schematics / annotated details | 5 / 15 |
 | Historical events | 33 |
 | Transmission records | 14 |
 | Historical map gallery entries / annotated viewer maps | 8 / 5 |
@@ -73,9 +77,9 @@ The current claim chronology extends approximately from 2480 BCE to 1803 CE. Cov
 
 | Claim verification level | Claims |
 |---|---:|
-| Passage checked with AI assistance | 369 |
+| Passage checked with AI assistance | 376 |
 | Locator confirmed only | 20 |
-| Unreviewed | 181 |
+| Unreviewed | 174 |
 | Expert reviewed | 0 |
 
 An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **201 claims still await passage-level verification** (including the 20 locator-confirmed claims).
@@ -96,9 +100,11 @@ npm run e2e:install       # install Chromium once
 npm run e2e               # browser checks against the production build
 npm run research:queue    # regenerate the passage-verification queue
 npm run research:report   # regenerate the verification report
+npm run research:observers # audit the regional estimates after a data build
+node tests/e2e/review-shots.mjs # capture the UI after a production build
 ```
 
-The PR #10 verification report recorded 257 passing unit tests and 123/123 browser checks. GitHub Actions runs data validation, tests, production build and accessibility checks; consult the current [CI runs](https://github.com/Polik9000/World-through-their-eyes/actions) for the latest commit.
+The [review](docs/audits/ATLAS_REVIEW.md) records the local test results. For automation on GitHub see [CI runs](https://github.com/Polik9000/World-through-their-eyes/actions) for the latest commit.
 
 Generated reference geometry is committed. To rebuild it, use Python 3, Shapely and the Natural Earth files obtained by `scripts/fetch_reference.sh`, then run `python3 scripts/build_geometry.py` followed by `python3 scripts/refine_islands.py` and `npm run data:build`. See [architecture](docs/ARCHITECTURE.md).
 
@@ -110,7 +116,7 @@ Historical corrections and contributions are especially welcome. Edit JSON under
 
 ## Project status and documentation
 
-The main atlas, redesigned interface and initial beta usability fixes are in production. Public feedback, real-device and screen-reader testing, and scholarly review remain ongoing work.
+The public atlas is a research beta. The development version shown here still requires real-device testing, screen-reader testing and scholarly review.
 
 - [Roadmap](ROADMAP.md)
 - [Phase 6 integration and review](docs/audits/PHASE_6_REPORT.md)

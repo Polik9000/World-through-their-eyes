@@ -1,3 +1,4 @@
+import windows from '../../data/settlement/modern-windows.json'
 import definitions from '../../data/settlement/modern-horizons.json'
 import type { AccessScenario } from './local'
 import { haversineKm } from './reach'
@@ -17,7 +18,10 @@ export const isHorizon = (id: string) => id.startsWith('horizon-') || id.startsW
 type Region = typeof definitions[number]
 const regionByArea = new Map(definitions.flatMap(r => r.areas.map(id => [id, r] as const)))
 const intersects = (zone: Zone, ids: string[]) => zone.areaIds.some(id => ids.includes(id))
-const earlySchool = ['british-isles','gaul-france','central-europe','scandinavia','mid-atlantic','northeast-woodlands','great-lakes']
+// These are transparent scenario choices. Attainment in a large region
+// cannot establish the date of first awareness in a community or household.
+const schedule = new Map(windows.flatMap(row => row.areas.map(id => [id, row] as const)))
+const fallback = { possible: 1945, probable: 1970 }
 const roles: RoleId[] = ['commoner','traveller','merchant','official','scholar']
 const roleLead: Record<RoleId,number> = { commoner:0, traveller:10, merchant:20, official:25, scholar:35 }
 const text = (en: string, cs: string) => ({en, cs})
@@ -32,14 +36,13 @@ function windowFor(zone: Zone, target: Region, role: RoleId, connected: boolean)
   const distance = haversineKm({lon:(west+east)/2,lat:(south+north)/2}, {lon:target.label[0],lat:target.label[1]})
   const lag = local ? 0 : 5 * Math.ceil(distance / 2500)
   const japan = zone.areaIds.includes('japan')
-  const school = intersects(zone, earlySchool)
-  const base = school ? 1870 : japan ? 1880 : 1945
+  const period = schedule.get(zone.areaIds[0]) ?? fallback
   const lead = roleLead[role] + (connected ? 25 : 0)
   const polar = target.id === 'horizon-antarctica'
-  let possible = Math.max(1825, base - lead + lag)
+  let possible = Math.max(1825, period.possible - lead + lag)
   // Contact-specific paths can predate the general schooling scenario.
   // Never extrapolate a route to other destinations or to its reverse.
-  if (school && target.id === 'horizon-north-america' && zone.areaIds.includes('british-isles'))
+  if (target.id === 'horizon-north-america' && zone.areaIds.includes('british-isles'))
     possible = Math.min(possible, 1875)
   if (japan && target.id === 'horizon-africa')
     possible = Math.min(possible, role === 'scholar' || connected ? 1869 : 1885)
@@ -48,7 +51,7 @@ function windowFor(zone: Zone, target: Region, role: RoleId, connected: boolean)
   if (polar) possible = Math.max(connected || role === 'scholar' ? 1850 : 1915, possible + 10)
   // More than one potential avenue of access is required for a stronger
   // estimate. Late 20th-century schooling and broadcasting reduce the lag.
-  const probable = Math.max(possible + 20, (school || japan ? 1945 : 1970) + lag - Math.round(lead/2))
+  const probable = Math.max(possible + 20, period.probable + lag - Math.round(lead/2))
   return {possible, probable, local}
 }
 
@@ -116,7 +119,8 @@ function explain(zone:Zone, target:Region, year:number, local:boolean, channel?:
 
 export function modernHorizon(zone:Zone, year:number, role:RoleId, access:AccessScenario, channels: Channel[] = []): ModernHorizon | null {
   if (year < 1801 || year > MAX_YEAR || year < zone.from || year > zone.to || access === 'restricted') return null
-  const { summary, refs } = context(year)
+  const { summary, refs: contextRefs } = context(year)
+  const refs = [...contextRefs, 'mh-attainment']
   const areas: ModernHorizon['areas'] = []
   for (const target of definitions) {
     const {possible,probable,local} = windowFor(zone,target,role,access === 'connected')

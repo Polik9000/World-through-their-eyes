@@ -15,6 +15,7 @@
     "e2e": "node tests/e2e/run.mjs && node tests/e2e/figure.mjs && node tests/e2e/return-view.mjs && node tests/e2e/compare.mjs && node tests/e2e/horizons.mjs && node tests/e2e/journey-layout.mjs",
     "research:queue": "node scripts/research/queue.mjs",
     "research:report": "node scripts/research/report.mjs",
+    "research:observers": "node scripts/research/observer-matrix.mjs",
     "research:probe": "node scripts/research/probe-sources.mjs",
     "research:pleiades": "node scripts/research/verify-pleiades.mjs",
     "research:apply": "node scripts/research/apply-verification.mjs",

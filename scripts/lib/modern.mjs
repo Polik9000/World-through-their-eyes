@@ -5,6 +5,7 @@ import { inlineProps } from './data.mjs'
 const read = name => JSON.parse(fs.readFileSync(new URL('../../data/settlement/modern-' + name + '.json', import.meta.url), 'utf8'))
 const horizons = read('horizons')
 const sources = read('sources')
+const windows = read('windows')
 
 /**
  * Allocate the land once, cutting the two joined continental masses at three
@@ -17,6 +18,16 @@ export function horizonFeatures(settlement, land) {
   if (new Set(ids).size !== ids.length || regions.size !== horizons.length ||
       ids.length !== settlement.areas.length || !settlement.areas.every(a => ids.includes(a.id))) {
     throw Error('Each settlement area must belong to exactly one broad region')
+  }
+  const assigned = new Set()
+  for (const row of windows) {
+    if (!Number.isInteger(row.possible) || !Number.isInteger(row.probable) ||
+        row.possible < 1801 || row.probable > 2026 || row.possible >= row.probable || !row.areas.length)
+      throw Error('Invalid regional information window')
+    for (const id of row.areas) {
+      if (!ids.includes(id) || assigned.has(id)) throw Error('Unknown or repeated information area ' + id)
+      assigned.add(id)
+    }
   }
   for (const [id, source] of Object.entries(sources)) {
     if (settlement.bibliography[id] || !source.title || !source.url?.startsWith('https://')) {

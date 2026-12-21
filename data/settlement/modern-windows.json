@@ -1,0 +1,26 @@
+[
+  {
+    "possible": 1870, "probable": 1945,
+    "areas": ["british-isles", "gaul-france", "central-europe", "scandinavia", "mid-atlantic", "northeast-woodlands", "great-lakes"]
+  },
+  {
+    "possible": 1880, "probable": 1945,
+    "areas": ["japan"]
+  },
+  {
+    "possible": 1890, "probable": 1950,
+    "areas": ["italy", "iberia", "iceland-faroe", "southeast-australia", "southwest-australia", "new-zealand", "mississippi-valley", "southeast-woodlands", "pacific-northwest", "california-great-basin"]
+  },
+  {
+    "possible": 1905, "probable": 1955,
+    "areas": ["east-european-forest", "balkans-greece", "pontic-steppe", "northern-russia", "chaco-pampas", "chile-south-andes", "greater-antilles", "lesser-antilles", "hawaii"]
+  },
+  {
+    "possible": 1920, "probable": 1960,
+    "areas": ["north-china", "south-china", "korea", "manchuria-amur", "central-mexico", "northwest-mexico", "oaxaca-veracruz", "maya-yucatan", "central-america", "caribbean-south-coast", "northern-andes", "central-andes", "atlantic-brazil", "patagonia"]
+  },
+  {
+    "possible": 1935, "probable": 1965,
+    "areas": ["nile-egypt", "maghreb-libya", "levant", "anatolia", "mesopotamia", "iran-plateau", "indus-punjab", "ganges", "deccan-south-india", "sri-lanka", "mainland-southeast-asia", "maritime-southeast-asia", "philippines"]
+  }
+]

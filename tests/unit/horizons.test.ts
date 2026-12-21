@@ -95,13 +95,25 @@ describe('Modern mass information is separate from settlement and certified know
     expect(covered({lon:2.35,lat:48.86},1250)).toBe(0)
     expect(covered(sites.sendai,1800,'scholar')).toBe(0)
     expect(covered(sites.sendai,1869,'scholar')).toBeGreaterThan(covered(sites.sendai,1869))
-    expect(covered(rome,1950)).toBeGreaterThan(0)
-    expect(covered(rome,1950)).toBeLessThan(covered(rome,2000))
+    expect(covered(rome,1900)).toBeGreaterThan(0)
+    expect(covered(rome,1900)).toBeLessThan(covered(rome,1950))
+    const stronger = (year:number) => at(rome,year)!.horizon!.areas.filter(a=>a.tier==='probable').length
+    expect(stronger(1950)).toBeLessThan(stronger(2000))
     expect(covered(rome,2000)).toBe(7)
     expect(covered(rome,2026)).toBe(7)
     expect(at(rome,2000,'commoner','attested')?.horizon).toBeNull()
     expect(at(rome,2026,'commoner','reconstruction','restricted')?.horizon).toBeNull()
     expect(at({lon:0,lat:0},2026)).toBeNull()
+  })
+  it('keeps staggered regional access distinct from actual attendance or individual knowledge',()=>{
+    const zones = S.zones.filter(z=>z.from===1801)
+    expect(zones.every(z=>z.areaIds.length===1)).toBe(true)
+    const n = (year:number)=>zones.filter(z=>modernHorizon(z,year,'commoner','baseline')).length
+    expect(n(1900)).toBeLessThan(n(1920))
+    expect(n(1920)).toBeLessThan(n(1940))
+    expect(n(1940)).toBeLessThan(n(1950))
+    expect(covered({lon:31.24,lat:30.04},1950)).toBeGreaterThan(0)
+    expect(at(rome,1900)?.horizon?.refs).toContain('mh-attainment')
   })
   it('covers all contemporary areas at coarse resolution by 2000, with no synthetic attestation',()=>{
     const active = S.zones.filter(z=>z.from<=2000 && z.to>=2000)

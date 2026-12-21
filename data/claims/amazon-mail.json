@@ -1,0 +1,464 @@
+[
+ {
+  "id": "amazon-mail-belem-1895",
+  "perspectiveId": "amazon-mail",
+  "featureId": "belem",
+  "firstDocumentedYear": 1895,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "brazil-2054",
+    "locator": "Clause I, line(s) 1, 3–6, 8, frequency in I(a–c), mail and officials in IX(1–2,10)"
+   }
+  ],
+  "description": "Belém was the starting point specified for several services. One of the two monthly trips on each of lines 5 and 6 was to begin here.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Drafters and authorities responsible for the published route specification",
+  "knowledgeType": "mentioned",
+  "persistence": "attested_period",
+  "lastAttestedYear": 1895,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+   "edition": "Câmara dos Deputados, Legislação Informatizada, Publicação Original, clauses I (including a–c) and IX.",
+   "passageNote": "Belém was the starting point specified for several services. One of the two monthly trips on each of lines 5 and 6 was to begin here.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Locations are present-day municipal reference points. The terms allowed changes to calls. No delivery, sailing or population reach is asserted."
+  }
+ },
+ {
+  "id": "amazon-mail-santarem-para-1895",
+  "perspectiveId": "amazon-mail",
+  "featureId": "santarem-para",
+  "firstDocumentedYear": 1895,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "brazil-2054",
+    "locator": "Clause I, line(s) 1, frequency in I(a–c), mail and officials in IX(1–2,10)"
+   }
+  ],
+  "description": "Santarém was listed between Monte Alegre and Óbidos on the Belém to Manaus line, scheduled twice monthly.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Drafters and authorities responsible for the published route specification",
+  "knowledgeType": "mentioned",
+  "persistence": "attested_period",
+  "lastAttestedYear": 1895,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+   "edition": "Câmara dos Deputados, Legislação Informatizada, Publicação Original, clauses I (including a–c) and IX.",
+   "passageNote": "Santarém was listed between Monte Alegre and Óbidos on the Belém to Manaus line, scheduled twice monthly.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Locations are present-day municipal reference points. The terms allowed changes to calls. No delivery, sailing or population reach is asserted."
+  }
+ },
+ {
+  "id": "amazon-mail-manaus-1895",
+  "perspectiveId": "amazon-mail",
+  "featureId": "manaus",
+  "firstDocumentedYear": 1895,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "brazil-2054",
+    "locator": "Clause I, line(s) 1–2, 5–7, frequency in I(a–c), mail and officials in IX(1–2,10)"
+   }
+  ],
+  "description": "Manaus was the endpoint of line 1 and the starting point of line 2. Inspectors stationed here were entitled to travel on official business.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Drafters and authorities responsible for the published route specification",
+  "knowledgeType": "mentioned",
+  "persistence": "attested_period",
+  "lastAttestedYear": 1895,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+   "edition": "Câmara dos Deputados, Legislação Informatizada, Publicação Original, clauses I (including a–c) and IX.",
+   "passageNote": "Manaus was the endpoint of line 1 and the starting point of line 2. Inspectors stationed here were entitled to travel on official business.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Locations are present-day municipal reference points. The terms allowed changes to calls. No delivery, sailing or population reach is asserted."
+  }
+ },
+ {
+  "id": "amazon-mail-tabatinga-1895",
+  "perspectiveId": "amazon-mail",
+  "featureId": "tabatinga",
+  "firstDocumentedYear": 1895,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "brazil-2054",
+    "locator": "Clause I, line(s) 2, frequency in I(a–c), mail and officials in IX(1–2,10)"
+   }
+  ],
+  "description": "The international line from Manaus listed Tabatinga between São Paulo de Olivença and Loreto.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Drafters and authorities responsible for the published route specification",
+  "knowledgeType": "mentioned",
+  "persistence": "attested_period",
+  "lastAttestedYear": 1895,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+   "edition": "Câmara dos Deputados, Legislação Informatizada, Publicação Original, clauses I (including a–c) and IX.",
+   "passageNote": "The international line from Manaus listed Tabatinga between São Paulo de Olivença and Loreto.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Locations are present-day municipal reference points. The terms allowed changes to calls. No delivery, sailing or population reach is asserted."
+  }
+ },
+ {
+  "id": "amazon-mail-iquitos-1895",
+  "perspectiveId": "amazon-mail",
+  "featureId": "iquitos",
+  "firstDocumentedYear": 1895,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "brazil-2054",
+    "locator": "Clause I, line(s) 2, frequency in I(a–c), mail and officials in IX(1–2,10)"
+   }
+  ],
+  "description": "Iquitos in Peru was the destination of a monthly round trip from Manaus. No passenger list is attached.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Drafters and authorities responsible for the published route specification",
+  "knowledgeType": "mentioned",
+  "persistence": "attested_period",
+  "lastAttestedYear": 1895,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+   "edition": "Câmara dos Deputados, Legislação Informatizada, Publicação Original, clauses I (including a–c) and IX.",
+   "passageNote": "Iquitos in Peru was the destination of a monthly round trip from Manaus. No passenger list is attached.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Locations are present-day municipal reference points. The terms allowed changes to calls. No delivery, sailing or population reach is asserted."
+  }
+ },
+ {
+  "id": "amazon-mail-baiao-1895",
+  "perspectiveId": "amazon-mail",
+  "featureId": "baiao",
+  "firstDocumentedYear": 1895,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "brazil-2054",
+    "locator": "Clause I, line(s) 3, frequency in I(a–c), mail and officials in IX(1–2,10)"
+   }
+  ],
+  "description": "The Tocantins service linked Belém to Baião via ports including Cametá and Mocajuba.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Drafters and authorities responsible for the published route specification",
+  "knowledgeType": "mentioned",
+  "persistence": "attested_period",
+  "lastAttestedYear": 1895,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+   "edition": "Câmara dos Deputados, Legislação Informatizada, Publicação Original, clauses I (including a–c) and IX.",
+   "passageNote": "The Tocantins service linked Belém to Baião via ports including Cametá and Mocajuba.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Locations are present-day municipal reference points. The terms allowed changes to calls. No delivery, sailing or population reach is asserted."
+  }
+ },
+ {
+  "id": "amazon-mail-macapa-1895",
+  "perspectiveId": "amazon-mail",
+  "featureId": "macapa",
+  "firstDocumentedYear": 1895,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "brazil-2054",
+    "locator": "Clause I, line(s) 4, 8, frequency in I(a–c), mail and officials in IX(1–2,10)"
+   }
+  ],
+  "description": "Macapá was both the terminus of line 4 and a stop on the Araguari service.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Drafters and authorities responsible for the published route specification",
+  "knowledgeType": "mentioned",
+  "persistence": "attested_period",
+  "lastAttestedYear": 1895,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+   "edition": "Câmara dos Deputados, Legislação Informatizada, Publicação Original, clauses I (including a–c) and IX.",
+   "passageNote": "Macapá was both the terminus of line 4 and a stop on the Araguari service.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Locations are present-day municipal reference points. The terms allowed changes to calls. No delivery, sailing or population reach is asserted."
+  }
+ },
+ {
+  "id": "amazon-mail-labrea-1895",
+  "perspectiveId": "amazon-mail",
+  "featureId": "labrea",
+  "firstDocumentedYear": 1895,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "brazil-2054",
+    "locator": "Clause I, line(s) 5, frequency in I(a–c), mail and officials in IX(1–2,10)"
+   }
+  ],
+  "description": "Lábrea was an intermediate stop on the Purus. The line continued towards a terminus written Hyntanhã, left unlocated here.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Drafters and authorities responsible for the published route specification",
+  "knowledgeType": "mentioned",
+  "persistence": "attested_period",
+  "lastAttestedYear": 1895,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+   "edition": "Câmara dos Deputados, Legislação Informatizada, Publicação Original, clauses I (including a–c) and IX.",
+   "passageNote": "Lábrea was an intermediate stop on the Purus. The line continued towards a terminus written Hyntanhã, left unlocated here.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Locations are present-day municipal reference points. The terms allowed changes to calls. No delivery, sailing or population reach is asserted."
+  }
+ },
+ {
+  "id": "amazon-mail-humaita-1895",
+  "perspectiveId": "amazon-mail",
+  "featureId": "humaita",
+  "firstDocumentedYear": 1895,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "brazil-2054",
+    "locator": "Clause I, line(s) 6, frequency in I(a–c), mail and officials in IX(1–2,10)"
+   }
+  ],
+  "description": "The line to Santo Antonio on the Madeira listed Humaitá among its calls. The terms required vessels to return to their port of departure.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Drafters and authorities responsible for the published route specification",
+  "knowledgeType": "mentioned",
+  "persistence": "attested_period",
+  "lastAttestedYear": 1895,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+   "edition": "Câmara dos Deputados, Legislação Informatizada, Publicação Original, clauses I (including a–c) and IX.",
+   "passageNote": "The line to Santo Antonio on the Madeira listed Humaitá among its calls. The terms required vessels to return to their port of departure.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Locations are present-day municipal reference points. The terms allowed changes to calls. No delivery, sailing or population reach is asserted."
+  }
+ },
+ {
+  "id": "amazon-mail-santa-isabel-negro-1895",
+  "perspectiveId": "amazon-mail",
+  "featureId": "santa-isabel-negro",
+  "firstDocumentedYear": 1895,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "brazil-2054",
+    "locator": "Clause I, line(s) 7, frequency in I(a–c), mail and officials in IX(1–2,10)"
+   }
+  ],
+  "description": "The Rio Negro schedule ran from Manaus to Santa Isabel, with a call at Barcelos.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Drafters and authorities responsible for the published route specification",
+  "knowledgeType": "mentioned",
+  "persistence": "attested_period",
+  "lastAttestedYear": 1895,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+   "edition": "Câmara dos Deputados, Legislação Informatizada, Publicação Original, clauses I (including a–c) and IX.",
+   "passageNote": "The Rio Negro schedule ran from Manaus to Santa Isabel, with a call at Barcelos.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Locations are present-day municipal reference points. The terms allowed changes to calls. No delivery, sailing or population reach is asserted."
+  }
+ },
+ {
+  "id": "amazon-mail-ferreira-gomes-1895",
+  "perspectiveId": "amazon-mail",
+  "featureId": "ferreira-gomes",
+  "firstDocumentedYear": 1895,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "brazil-2054",
+    "locator": "Clause I, line(s) 8, frequency in I(a–c), mail and officials in IX(1–2,10)"
+   }
+  ],
+  "description": "The route from Belém via Chaves, Macapá and Bailique was to serve the colony of Ferreira Gomes on the Araguari.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Drafters and authorities responsible for the published route specification",
+  "knowledgeType": "mentioned",
+  "persistence": "attested_period",
+  "lastAttestedYear": 1895,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+   "edition": "Câmara dos Deputados, Legislação Informatizada, Publicação Original, clauses I (including a–c) and IX.",
+   "passageNote": "The route from Belém via Chaves, Macapá and Bailique was to serve the colony of Ferreira Gomes on the Araguari.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Locations are present-day municipal reference points. The terms allowed changes to calls. No delivery, sailing or population reach is asserted."
+  }
+ }
+]

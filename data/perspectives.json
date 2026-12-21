@@ -525,5 +525,15 @@
   "existsTo": 1988,
   "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
   "description": "A letter about family links, a school initiative and a travel programme preserve different kinds of evidence. A proposed meeting does not demonstrate arrival."
+ },
+ {
+  "id": "amazon-mail",
+  "name": "Brazilian Amazon mail routes",
+  "shortName": "Brazilian Amazon mail routes",
+  "type": "community",
+  "existsFrom": 1895,
+  "existsTo": 1896,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "In 1895 Brazil authorised a contract for eight routes. The terms required carriage of mailbags and officials, with receipts at postal agencies. This is the geography of the contract."
  }
 ]

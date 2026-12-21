@@ -51,6 +51,7 @@ const CS: Record<string, [string, string]> = {
   'yolngu-testimony': ['Vzpomínky Yolŋu na Makasary', 'Vzpomínky Yolŋu na Makasary'],
   'sakha-carriers': ['Sachští přepravci a dodavatelé koní', 'Sachští přepravci a dodavatelé koní'],
   'bering-letters': ['Píšící si lidé z obou stran Beringova průlivu', 'Píšící si lidé z obou stran Beringova průlivu'],
+  'amazon-mail': ['Poštovní trasy brazilské Amazonie', 'Poštovní trasy brazilské Amazonie'],
 }
 export function perspectiveName(p: Pick<Perspective, 'id' | 'name' | 'shortName'>, lang: Lang): { shortName: string; name: string } {
   const c = lang === 'cs' ? CS[p.id] : undefined

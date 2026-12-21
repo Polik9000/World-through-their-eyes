@@ -2602,5 +2602,23 @@
     "https://library.alaska.gov/hist/hist_docs/docs/asl_F904_F88_1988.pdf"
    ]
   }
+ },
+ {
+  "id": "brazil-2054",
+  "author": "Federal government of Brazil",
+  "title": "Decreto nº 2.054, de 25 de julho de 1895, Amazon Steam Navigation Company",
+  "kind": "primary_text",
+  "dateFrom": 1895,
+  "dateTo": 1895,
+  "verification": "locator_checked",
+  "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html"
+   ]
+  }
  }
 ]

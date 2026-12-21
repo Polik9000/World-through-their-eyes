@@ -475,5 +475,55 @@
   "existsTo": 1499,
   "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
   "description": "Portuguese accounts of information obtained from prisoners, small boats and multilingual visitors. Each encounter has distinct speakers."
+ },
+ {
+  "id": "tuki-chart",
+  "name": "Tuki’s chart on Norfolk Island",
+  "shortName": "Tuki’s chart on Norfolk Island",
+  "type": "individual",
+  "existsFrom": 1793,
+  "existsTo": 1794,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "After being taken to Norfolk Island, Tuki recorded a geography shaped by his home in the far north of Aotearoa. The catalogue distinguishes hearsay from familiarity."
+ },
+ {
+  "id": "wangal-voyage",
+  "name": "Yemmerrawanne and Bennelong",
+  "shortName": "Yemmerrawanne and Bennelong",
+  "type": "community",
+  "existsFrom": 1792,
+  "existsTo": 1795,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Two Aboriginal travellers from the Sydney area sailed with Arthur Phillip. Their stories diverge in England. Only Bennelong returned."
+ },
+ {
+  "id": "yolngu-testimony",
+  "name": "Yolŋu memory of the Makasar",
+  "shortName": "Yolŋu memory of the Makasar",
+  "type": "community",
+  "existsFrom": 2008,
+  "existsTo": 2009,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "A named elder’s account recorded in 2008 recalls earlier exchanges. The testimony is dated to its recording."
+ },
+ {
+  "id": "sakha-carriers",
+  "name": "Sakha freight carriers and outfitters",
+  "shortName": "Sakha freight carriers and outfitters",
+  "type": "social_group",
+  "existsFrom": 1763,
+  "existsTo": 1800,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Transport duties, contracts and complaints reveal unequal participation in an imperial supply route. Providing a horse need not mean making the whole trip."
+ },
+ {
+  "id": "bering-letters",
+  "name": "Bering Strait correspondents",
+  "shortName": "Bering Strait correspondents",
+  "type": "community",
+  "existsFrom": 1987,
+  "existsTo": 1988,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "A letter about family links, a school initiative and a travel programme preserve different kinds of evidence. A proposed meeting does not demonstrate arrival."
  }
 ]

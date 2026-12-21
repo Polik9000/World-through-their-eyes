@@ -2471,5 +2471,115 @@
     "https://www.gutenberg.org/cache/epub/38253/pg38253.txt"
    ]
   }
+ },
+ {
+  "id": "tuki-1793",
+  "author": "Tuki Te Terenui Whare Pirau",
+  "title": "Chart of New Zealand, Norfolk Island (catalogued copy)",
+  "kind": "contemporary_map",
+  "dateFrom": 1793,
+  "dateTo": 1793,
+  "verification": "locator_checked",
+  "url": "https://natlib.govt.nz/records/22780802",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://natlib.govt.nz/records/22780802",
+    "https://teara.govt.nz/en/zoomify/26785/tukis-1793-map-of-new-zealand"
+   ]
+  }
+ },
+ {
+  "id": "bennelong-smith",
+  "author": "Keith Vincent Smith",
+  "title": "Woollarawarre Bennelong",
+  "kind": "secondary_academic",
+  "dateFrom": 2013,
+  "dateTo": 2013,
+  "verification": "locator_checked",
+  "url": "https://dictionaryofsydney.org/entry/woollarawarre_bennelong",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://dictionaryofsydney.org/entry/woollarawarre_bennelong"
+   ]
+  }
+ },
+ {
+  "id": "yemmerrawanne-smith",
+  "author": "Keith Vincent Smith",
+  "title": "Yemmerrawanne",
+  "kind": "secondary_academic",
+  "dateFrom": 2015,
+  "dateTo": 2015,
+  "verification": "locator_checked",
+  "url": "https://dictionaryofsydney.org/index.php/entry/yemmerrawanne",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://dictionaryofsydney.org/index.php/entry/yemmerrawanne"
+   ]
+  }
+ },
+ {
+  "id": "burarrwanga-2008",
+  "author": "Laklak Burarrwanga",
+  "title": "Makassar bound, oral testimony reproduced by the National Museum of Australia",
+  "kind": "primary_text",
+  "dateFrom": 2008,
+  "dateTo": 2008,
+  "verification": "locator_checked",
+  "url": "https://www.nma.gov.au/exhibitions/encounters/places/north-east-arnhem-land",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.nma.gov.au/exhibitions/encounters/places/north-east-arnhem-land"
+   ]
+  }
+ },
+ {
+  "id": "gibson-1969",
+  "author": "James R. Gibson",
+  "title": "Feeding the Russian Fur Trade: Provisionment of the Okhotsk Seaboard and the Kamchatka Peninsula, 1639–1856",
+  "kind": "secondary_academic",
+  "dateFrom": 1969,
+  "dateTo": 1969,
+  "verification": "locator_checked",
+  "url": "https://ndl.ethernet.edu.et/bitstream/123456789/52054/1/18.pdf#page=118",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://ndl.ethernet.edu.et/bitstream/123456789/52054/1/18.pdf#page=118",
+    "https://www.jstor.org/stable/jj.36075963"
+   ]
+  }
+ },
+ {
+  "id": "bering-packet",
+  "author": "State of Alaska, with correspondence from Chukotka",
+  "title": "Friendship Flight #1, Nome–Provideniya",
+  "kind": "primary_text",
+  "dateFrom": 1987,
+  "dateTo": 1988,
+  "verification": "locator_checked",
+  "url": "https://library.alaska.gov/hist/hist_docs/docs/asl_F904_F88_1988.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://library.alaska.gov/hist/hist_docs/docs/asl_F904_F88_1988.pdf"
+   ]
+  }
  }
 ]

@@ -46,6 +46,11 @@ const CS: Record<string, [string, string]> = {
   'pegu-shippers': ['Zásobovací lodě z Pegu', 'Zásobovací lodě z Pegu'],
   'melaka-sailors': ['Námořní komunity v Malacce', 'Námořní komunity v Malacce'],
   'port-interpreters': ['Posádky člunů a tlumočníci roku 1498', 'Posádky člunů a tlumočníci roku 1498'],
+  'tuki-chart': ['Tukiho mapa na ostrově Norfolk', 'Tukiho mapa na ostrově Norfolk'],
+  'wangal-voyage': ['Yemmerrawanne a Bennelong', 'Yemmerrawanne a Bennelong'],
+  'yolngu-testimony': ['Vzpomínky Yolŋu na Makasary', 'Vzpomínky Yolŋu na Makasary'],
+  'sakha-carriers': ['Sachští přepravci a dodavatelé koní', 'Sachští přepravci a dodavatelé koní'],
+  'bering-letters': ['Píšící si lidé z obou stran Beringova průlivu', 'Píšící si lidé z obou stran Beringova průlivu'],
 }
 export function perspectiveName(p: Pick<Perspective, 'id' | 'name' | 'shortName'>, lang: Lang): { shortName: string; name: string } {
   const c = lang === 'cs' ? CS[p.id] : undefined

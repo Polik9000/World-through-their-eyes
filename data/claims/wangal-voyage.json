@@ -1,0 +1,170 @@
+[
+ {
+  "id": "wangal-voyage-falmouth-1793",
+  "perspectiveId": "wangal-voyage",
+  "featureId": "falmouth",
+  "firstDocumentedYear": 1793,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "yemmerrawanne-smith",
+    "locator": "opening, landfall on 19 May"
+   }
+  ],
+  "description": "Yemmerrawanne and Bennelong reached Falmouth in Cornwall in May after leaving their homeland in December 1792.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Both travellers",
+  "knowledgeType": "visited",
+  "retrospective": true,
+  "evidenceYear": 2015,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://dictionaryofsydney.org/index.php/entry/yemmerrawanne",
+   "edition": "Dictionary of Sydney, biography, opening chronology.",
+   "passageNote": "Yemmerrawanne and Bennelong reached Falmouth in Cornwall in May after leaving their homeland in December 1792.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A secondary reconstruction of presence for the named participant(s) only. No automatic transfer to Sydney residents."
+  }
+ },
+ {
+  "id": "wangal-voyage-london-1793",
+  "perspectiveId": "wangal-voyage",
+  "featureId": "london",
+  "firstDocumentedYear": 1793,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "bennelong-smith",
+    "locator": "London, Mount Street and October museum visit"
+   }
+  ],
+  "description": "The biography records lodgings in Mayfair and both men at a London museum. The reported court presentation is disputed.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Both travellers",
+  "knowledgeType": "visited",
+  "retrospective": true,
+  "evidenceYear": 2013,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://dictionaryofsydney.org/entry/woollarawarre_bennelong",
+   "edition": "Dictionary of Sydney, biography and references to contemporary reports.",
+   "passageNote": "The biography records lodgings in Mayfair and both men at a London museum. The reported court presentation is disputed.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A secondary reconstruction of presence for the named participant(s) only. No automatic transfer to Sydney residents."
+  }
+ },
+ {
+  "id": "wangal-voyage-eltham-1794",
+  "perspectiveId": "wangal-voyage",
+  "featureId": "eltham",
+  "firstDocumentedYear": 1794,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "yemmerrawanne-smith",
+    "locator": "opening, death in Kent, 18 May"
+   }
+  ],
+  "description": "Yemmerrawanne died at Eltham in Kent in May 1794. He did not make the return voyage.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Yemmerrawanne",
+  "knowledgeType": "visited",
+  "retrospective": true,
+  "evidenceYear": 2015,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://dictionaryofsydney.org/index.php/entry/yemmerrawanne",
+   "edition": "Dictionary of Sydney, biography, opening chronology.",
+   "passageNote": "Yemmerrawanne died at Eltham in Kent in May 1794. He did not make the return voyage.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A secondary reconstruction of presence for the named participant(s) only. No automatic transfer to Sydney residents."
+  }
+ },
+ {
+  "id": "wangal-voyage-sydney-cove-1795",
+  "perspectiveId": "wangal-voyage",
+  "featureId": "sydney-cove",
+  "firstDocumentedYear": 1795,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "bennelong-smith",
+    "locator": "voyage of Reliance, 7 September"
+   }
+  ],
+  "description": "Bennelong returned to Sydney Cove aboard Reliance. His presence made an account of Britain possible, though the biography does not identify a particular audience for it.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Bennelong",
+  "knowledgeType": "visited",
+  "retrospective": true,
+  "evidenceYear": 2013,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://dictionaryofsydney.org/entry/woollarawarre_bennelong",
+   "edition": "Dictionary of Sydney, biography and references to contemporary reports.",
+   "passageNote": "Bennelong returned to Sydney Cove aboard Reliance. His presence made an account of Britain possible, though the biography does not identify a particular audience for it.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A secondary reconstruction of presence for the named participant(s) only. No automatic transfer to Sydney residents."
+  }
+ }
+]

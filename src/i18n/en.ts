@@ -5,6 +5,7 @@ export const en = {
   modeWorldviewHint: "Read a particular map on its own terms. Compare the reconstruction with modern geography.",
   horizonLabel: "Broad awareness",
   horizonLegend: "Broad awareness of a continent. The outline only locates it.",
+  prevModelYear: 'Previous local model change', nextModelYear: 'Next local model change',
   modelYears: "When the local model changes",
   modelYearsHint: "These dates include changes in settlement, travel and information access. Some apply only to particular roles.",
   txSolid: "Route with documented waypoints",

@@ -382,3 +382,8 @@
   .phase6.is-journey .dossier .sheet-handle,.phase6.is-journey>.banner {display:none}
   .phase6.is-journey .dossier .dossier-top {top:0}
 }
+
+/* With a local observer the small marks refer to the same dates as the
+   stepping buttons and the accessible, expanded list of years. */
+.phase6 .tl-local-years {pointer-events:none}
+.tl-local-years i {position:absolute;width:1px;height:7px;top:2px;background:var(--muted);opacity:.85}

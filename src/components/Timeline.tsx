@@ -10,6 +10,7 @@ interface Props {
   label?: string; compact?: boolean; hideSpeed?: boolean; onTyped?: (y: number) => void
   /** Who lived at the figure's place over time (one colour per society). Empty when there is no figure. */
   strip?: StripBar[]
+  localYears?: number[]
   modern?: boolean
 }
 export interface StripBar { from: number; to: number; name: string; certainty: 'core' | 'probable' | 'uncertain' | null; generic: boolean; current: boolean; id: string | null }
@@ -58,13 +59,15 @@ export default function Timeline(p: Props) {
   const band = per && per.existsTo >= start ? { left: at(per.existsFrom) * 100, width: Math.max(0.3, (at(per.existsTo) - at(per.existsFrom)) * 100) } : null
   const ticks = p.modern ? [1800, 1850, 1900, 1950, 2000] : [-3000, -2000, -1000, 1, 1000, 2000]
   const rangeRef = useRef<HTMLInputElement>(null)
+  const previous = t(p.localYears ? 'prevModelYear' : 'prevEvent')
+  const next = t(p.localYears ? 'nextModelYear' : 'nextEvent')
   const eraAt = (at(-1) + at(1)) / 2
   return (
     <section className={`timeline${p.compact ? ' compact' : ''}`} aria-label={p.label ?? t('timeline')}>
       <div className="tl-row">
-        <button className="icon-btn" onClick={p.onPrev} aria-label={t('prevEvent')} title={`${t('prevEvent')} (,)`}>‹</button>
+        <button className="icon-btn" onClick={p.onPrev} aria-label={previous} title={`${previous} (,)`}>‹</button>
         <button className="icon-btn play" onClick={() => p.onPlay(!p.playing)} aria-label={p.playing ? t('pause') : t('play')} aria-pressed={p.playing} title={`${p.playing ? t('pause') : t('play')} (P)`}>{p.playing ? 'Ⅱ' : '▷'}</button>
-        <button className="icon-btn" onClick={p.onNext} aria-label={t('nextEvent')} title={`${t('nextEvent')} (.)`}>›</button>
+        <button className="icon-btn" onClick={p.onNext} aria-label={next} title={`${next} (.)`}>›</button>
         <YearField t={t} year={p.year} onYear={p.onYear} onTyped={p.onTyped} id={`year-${p.label ?? 'a'}`} />
         {!p.hideSpeed && <label className="speed">
           <span className="sr">{t('speed')}</span>
@@ -81,12 +84,14 @@ export default function Timeline(p: Props) {
           onChange={(e) => p.onYear(fromAstronomical(Number(e.target.value)))} />
         {/* Point zero: there is no year 0, 1 BCE is followed by 1 CE. The divider sits exactly between them. */}
         {!p.modern && <div className="tl-era" style={{ left: `${eraAt * 100}%` }} aria-hidden data-testid="era-divider"><i /><span className="bce">{t('p6EraBce')} ◂</span><span className="ce">▸ {t('p6EraCe')}</span></div>}
-        <div className="tl-events">
+        {p.localYears ? <div className="tl-events tl-local-years" data-testid="local-years" aria-hidden="true">
+          {p.localYears.filter(y=>y>=start).map(y=><i key={y} style={{left:`${at(y)*100}%`}} />)}
+        </div> : <div className="tl-events">
           {p.events.filter(ev=>ev.year>=start).map((ev) => (
             <button key={ev.id} className={`tl-event${p.relevant.has(ev.id) ? ' rel' : ''}`} style={{ left: `${at(ev.year) * 100}%` }}
               title={`${formatYear(ev.year)}${ev.approximate ? ' (approx.)' : ''} — ${ev.title}`} aria-label={`${ev.title}, ${formatYear(ev.year)}`} onClick={() => p.onYear(ev.year)} />
           ))}
-        </div>
+        </div>}
       </div>
       {p.strip && p.strip.length > 0 && (
         <div className="tl-strip" role="group" aria-label={t('tlStripLabel')} data-testid="culture-strip">

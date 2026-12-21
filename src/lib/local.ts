@@ -296,21 +296,38 @@ export function observerFromId(ctx: LocalCtx, id: string, year: number, role: Ro
 }
 
 /** Years at which the picture for people of this zone changes (zone ends, network and member start and end, claim starts of the documented perspectives): timeline stepping. */
-export function observerChangeYears(ctx: LocalCtx, zone: Zone, pos?: Pos): number[] {
+export function observerChangeYears(ctx: LocalCtx, zone: Zone, pos?: Pos, role?: RoleId, evidence: Evidence = 'reconstruction'): number[] {
   const next = (y: number) => (y === -1 ? 1 : y + 1)
   const ys = new Set<number>([zone.from, next(zone.to)])
-  for (const e of ctx.S.epochs) ys.add(e.from)
-  if (ctx.access !== 'restricted') for (const y of modernChangeYears(zone)) ys.add(y)
-  for (const c of ctx.S.channels) if (inContactRange(c,pos) && (c.international || c.zones?.includes(zone.id) || c.areas?.some(a => zone.areaIds.includes(a)))) {
-    ys.add(c.from); ys.add(next(c.to))
+  const access = ctx.access ?? 'baseline'
+  const personal = role ? [zone.roleDocumented?.[role]] : Object.values(zone.roleDocumented ?? {})
+  for (const pid of [zone.documentedPerspectiveId, ...personal]) if (pid) {
+    for (const y of changeYears(ctx.index, pid)) ys.add(y)
   }
-  for (const n of ctx.S.networks) {
-    const mine = [...n.core, ...n.extended]
-    if (!zone.areaIds.some((a) => mine.some((m) => m.area === a))) continue
-    ys.add(n.from); ys.add(next(n.to))
-    for (const m of mine) { if (m.from != null) ys.add(m.from); if (m.to != null) ys.add(next(m.to)) }
+  if (evidence === 'reconstruction') {
+    for (const e of ctx.S.epochs) ys.add(e.from)
+    for (const y of modernChangeYears(zone, role, access)) ys.add(y)
+    for (const c of ctx.S.channels) {
+      if (!inContactRange(c,pos) || access === 'restricted' || (role && !informationTier(c,role,access))) continue
+      if (c.international || c.zones?.includes(zone.id) || c.areas?.some(a => zone.areaIds.includes(a))) {
+        ys.add(c.from); ys.add(next(c.to))
+      }
+    }
+    for (const n of ctx.S.networks) {
+      const mine = [...n.core, ...n.extended]
+      if (!zone.areaIds.some((a) => mine.some((m) => m.area === a))) continue
+      ys.add(n.from); ys.add(next(n.to))
+      const segment = networkInRange(n, m => zone.areaIds.includes(m.area))
+      for (const m of [...segment.core, ...segment.extended]) {
+        if (m.from != null) ys.add(m.from)
+        if (m.to != null) ys.add(next(m.to))
+      }
+    }
+    for (const a of ctx.S.areas) {
+      if (zone.areaIds.some(z => areaOf(ctx.S, z)?.adjacent.includes(a.id))) {
+        for (const ph of a.phases) ys.add(ph.from)
+      }
+    }
   }
-  for (const a of ctx.S.areas) for (const ph of a.phases) { if (zone.areaIds.some((z) => areaOf(ctx.S, z)?.adjacent.includes(a.id))) { ys.add(ph.from) } }
-  for (const pid of [zone.documentedPerspectiveId, ...Object.values(zone.roleDocumented ?? {})]) if (pid) for (const y of changeYears(ctx.index, pid)) ys.add(y)
   return [...ys].filter((y) => y >= zone.from && y <= zone.to && y !== 0).sort((a, b) => a - b)
 }

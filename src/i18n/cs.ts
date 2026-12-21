@@ -6,6 +6,7 @@ export const cs: Partial<Record<Key, string>> = {
   modeWorldviewHint: "Prozkoumejte dobovou mapu a porovnejte její rekonstrukci s dnešní geografií.",
   horizonLabel: "Obecné povědomí",
   horizonLegend: "Obecné povědomí o světadílu. Obrys slouží jen k orientaci.",
+  prevModelYear: 'Předchozí změna místního modelu', nextModelYear: 'Další změna místního modelu',
   modelYears: "Kdy se mění místní model",
   modelYearsHint: "Zahrnuje změny osídlení, cestování a přístupu ke zprávám. Některé platí jen pro určité role.",
   txSolid: "Trasa s doloženými zastávkami",

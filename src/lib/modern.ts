@@ -139,12 +139,16 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
   return areas.length ? {areas, summary, refs:unique(areas.flatMap(a=>a.refs))} : null
 }
 
-// Union of possible breaks for all access states and roles. Existing channels
-// contribute their own opening and closing years in observerChangeYears.
-export function modernChangeYears(zone:Zone): number[] {
-  if (zone.to < 1801) return []
-  const years = new Set([1821,1866,1869,1872,1947,1950,1956,1964,1972,1998,2000,2026])
-  for (const target of definitions) for (const role of roles) for (const connected of [false,true]) {
+// Only include the selected audience's thresholds. A caller without a role
+// can inspect the union. Channel opening and closing dates are added separately.
+export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessScenario): number[] {
+  if (zone.to < 1801 || access === 'restricted') return []
+  const years = new Set([1947,1950,1956,1964,1972,1998,2000,2026])
+  if (zone.areaIds.includes('british-isles')) years.add(1866)
+  if (zone.areaIds.includes('japan')) years.add(1869)
+  if (intersects(zone,['southeast-australia','northern-australia'])) years.add(1872)
+  const scenarios = access ? [access === 'connected'] : [false,true]
+  for (const target of definitions) for (const role of selected ? [selected] : roles) for (const connected of scenarios) {
     const {possible, probable} = windowFor(zone,target,role,connected)
     years.add(possible); years.add(probable)
   }

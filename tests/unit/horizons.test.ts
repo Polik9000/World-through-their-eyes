@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { geoContains } from 'd3-geo'
+import { forProjection } from '../../src/components/World'
 // @ts-expect-error node types are not required by the app
 import { readFileSync } from 'node:fs'
 // @ts-expect-error data build module
@@ -12,7 +14,7 @@ import { type Settlement, type Land, type Pos, locate } from '../../src/lib/sett
 import { buildObserver, attestationDate, informationTier, type Evidence, type AccessScenario } from '../../src/lib/local'
 import { modernHorizon, modernChangeYears, isHorizon } from '../../src/lib/modern'
 import { knowledgeProfile } from '../../src/lib/knowledgeProfile'
-import { figureAt, parsePos, type RoleId } from '../../src/lib/figure'
+import { figureAt, figureChangeYears, parsePos, type RoleId } from '../../src/lib/figure'
 import { DEFAULT_STATE, decodeState, encodeState } from '../../src/lib/urlstate'
 import { addYears } from '../../src/lib/years'
 import { inContactRange } from '../../src/lib/contacts'
@@ -90,6 +92,26 @@ describe('Directional contacts, without automatic reciprocity or chaining', () =
 })
 
 describe('Modern mass information is separate from settlement and certified knowledge',()=>{
+  it('projects continental masks once at inland points and leaves open water clear',()=>{
+    const shapes = geometry.features.filter(f=>isHorizon(String(f.id)))
+      .map(f=>({id:String(f.id).slice('area-horizon-'.length),shape:forProjection(f.geometry)}))
+    const hits = (p:[number,number]) => shapes.filter(f=>geoContains(f.shape,p)).map(f=>f.id)
+    for (const [region,lon,lat] of [
+      ['europe',12.5,41.9], ['africa',30,30], ['africa',46,-19], ['asia',102,34], ['asia',115,-2],
+      ['north-america',-99,19], ['south-america',-62,-15], ['oceania',132,-23], ['antarctica',40,-80],
+    ] as const) expect(hits([lon,lat])).toEqual([region])
+    expect(hits([0,0])).toEqual([])
+    expect(hits([150,-40])).toEqual([])
+  })
+  it('steps through the selected role and suppresses transmission dates in strict mode',()=>{
+    const z=at(rome,1900)!.zone
+    expect(modernChangeYears(z,'scholar','baseline')).toContain(1855)
+    expect(modernChangeYears(z,'commoner','baseline')).not.toContain(1855)
+    expect(modernChangeYears(z,'scholar','restricted')).toEqual([])
+    expect(figureChangeYears(ctx,land,sites.lahaina,'scholar')).toContain(1840)
+    expect(figureChangeYears(ctx,land,sites.lahaina,'commoner')).not.toContain(1840)
+    expect(figureChangeYears(ctx,land,sites.lahaina,'scholar','attested')).not.toContain(1840)
+  })
   it('changes by place, period, role and opportunities for access',()=>{
     expect(covered(rome,100)).toBe(0)
     expect(covered({lon:2.35,lat:48.86},1250)).toBe(0)

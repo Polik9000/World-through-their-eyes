@@ -103,12 +103,12 @@ export function figureAt(ctx: LocalCtx, land: Land, pos: FigurePos, year: number
   return { here, located, zone, candidates, ambiguous, observer, scenarios, reports, nearest }
 }
 /** Years at which the picture at a fixed place changes: a society begins or ends there, or its exchange networks and records do. Sorted, no year 0. */
-export function figureChangeYears(ctx: LocalCtx, land: Land, pos: FigurePos, _role?: RoleId): number[] {
+export function figureChangeYears(ctx: LocalCtx, land: Land, pos: FigurePos, role?: RoleId, evidence?: Evidence): number[] {
   const ys = new Set<number>()
   for (const seg of cultureStrip(ctx.S, land, pos)) {
     ys.add(seg.from)
     const z = seg.zoneId ? ctx.S.zones.find((q) => q.id === seg.zoneId) : undefined
-    if (z) for (const y of observerChangeYears(ctx, z, pos)) if (y >= seg.from && y <= seg.to) ys.add(y)
+    if (z) for (const y of observerChangeYears(ctx, z, pos, role, evidence)) if (y >= seg.from && y <= seg.to) ys.add(y)
   }
   return [...ys].filter((y) => y !== 0 && y >= ctx.S.range.from && y <= ctx.S.range.to).sort((a, b) => a - b)
 }

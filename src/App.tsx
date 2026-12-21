@@ -257,12 +257,15 @@ export default function App() {
   }, [resA, resB, data, s.mode, s.layout, s.journeyView, theme, featureMap, names, cat])
   const perspective = sideA.persp
   // Years at which the picture changes for this perspective (documented claims, or for a figure: the societies, exchange networks and records at that place).
+  const localYears = useMemo(() => figureDrives && localCtx && data && s.figure
+    ? figureChangeYears(localCtx, data.land, s.figure, s.role, s.evidence) : undefined,
+    [figureDrives, localCtx, data, s.figure, s.role, s.evidence])
   const yearsOf = useCallback((id: string): number[] => {
     if (!index || !localCtx || !data) return []
-    if (figureDrives && s.figure) return figureChangeYears(localCtx, data.land, s.figure, s.role)
-    if (isLocalId(id)) { const z = id === NONE_ID ? undefined : zoneOf(data.settlement, zoneIdOf(id)); return z ? observerChangeYears(localCtx, z) : [] }
+    if (localYears) return localYears
+    if (isLocalId(id)) { const z = id === NONE_ID ? undefined : zoneOf(data.settlement, zoneIdOf(id)); return z ? observerChangeYears(localCtx, z, undefined, s.role, s.evidence) : [] }
     return changeYears(index, id)
-  }, [index, localCtx, data, figureDrives, s.figure, s.role])
+  }, [index, localCtx, data, localYears, s.role, s.evidence])
   // First year with documented claims inside the modelled period: before it the map is empty because nothing is recorded, not because nothing was known.
   const firstEvidence = useMemo(() => { if (!index || !perspective || figureDrives) return null; const cy = yearsOf(perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return cy[0] ?? null }, [index, perspective, yearsOf, figureDrives])
   // A figure stays where it is while time runs over the whole range of the model: the society changes, not the place.
@@ -336,8 +339,8 @@ export default function App() {
   const stepEvent = useCallback((dir: 1 | -1) => {
     if (s.mode === 'journey' && journey) { setJT(stepFrom(journey, s.journeyT ?? journey.startYear, dir)); return }
     // With a figure, "next" is the next change at that place: a society begins or ends, an exchange network or a record appears.
-    if (figureDrives && localCtx && data && s.figure) {
-      const ys = figureChangeYears(localCtx, data.land, s.figure, s.role), toA = toAstronomical
+    if (localYears) {
+      const ys = localYears, toA = toAstronomical
       const nx = dir === 1 ? ys.find((y) => toA(y) > toA(s.year)) : [...ys].reverse().find((y) => toA(y) < toA(s.year))
       if (nx != null) setYear(nx)
       return
@@ -345,7 +348,7 @@ export default function App() {
     const pool = relevantEvents.list.filter((e) => relevantEvents.rel.has(e.id))
     const cand = dir === 1 ? pool.filter((e) => e.year > s.year) : pool.filter((e) => e.year < s.year).reverse()
     if (cand[0]) setYear(cand[0].year)
-  }, [relevantEvents, s.year, setYear, s.mode, journey, s.journeyT, setJT, figureDrives, localCtx, data, s.figure, s.role])
+  }, [relevantEvents, s.year, setYear, s.mode, journey, s.journeyT, setJT, localYears])
 
   // ---- playback ----
   const yearRef = useRef(s.year); yearRef.current = s.year
@@ -632,7 +635,7 @@ export default function App() {
 
       {!worldview&&s.mode!=='journey'&&<footer className="tl-wrap clock" ref={tlRef}>
         <button className="clock-label" onClick={()=>open('time')}>{t('p6Timeline')} ⌃</button>
-        <Timeline t={t} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed} onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} hideSpeed onTyped={typedYear} modern={modernScale && figureDrives && s.year>=1800} strip={strip} />
+        <Timeline t={t} localYears={localYears} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed} onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} hideSpeed onTyped={typedYear} modern={modernScale && figureDrives && s.year>=1800} strip={strip} />
       </footer>}
       {intro && !panel && !s.story && !s.persona && !s.scenario && !s.chain && !s.worldMapId && !storyMenu && (
 <>

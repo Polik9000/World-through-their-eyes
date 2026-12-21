@@ -148,13 +148,13 @@
       "lon": 102.26,
       "lat": 2.24,
       "radiusKm": 40,
-      "zones": [
-        "malay-world"
-      ],
       "name": {
         "en": "Malacca",
         "cs": "Malakka"
-      }
+      },
+      "areas": [
+        "maritime-southeast-asia"
+      ]
     },
     "barcelona": {
       "lon": 2.16,
@@ -406,6 +406,354 @@
       "name": {
         "en": "Guangzhou",
         "cs": "Kanton"
+      }
+    },
+    "copan": {
+      "lon": -89.14,
+      "lat": 14.84,
+      "radiusKm": 12,
+      "areas": [
+        "central-america"
+      ],
+      "name": {
+        "en": "Copán",
+        "cs": "Copán"
+      }
+    },
+    "farama": {
+      "lon": 32.53,
+      "lat": 31.02,
+      "radiusKm": 25,
+      "areas": [
+        "nile-egypt"
+      ],
+      "name": {
+        "en": "Farama",
+        "cs": "Farama"
+      }
+    },
+    "qulzum": {
+      "lon": 32.5,
+      "lat": 30.05,
+      "radiusKm": 25,
+      "areas": [
+        "nile-egypt"
+      ],
+      "name": {
+        "en": "Al-Qulzum",
+        "cs": "Al-Kulzum"
+      }
+    },
+    "antioch": {
+      "lon": 36.16,
+      "lat": 36.2,
+      "radiusKm": 25,
+      "areas": [
+        "levant"
+      ],
+      "name": {
+        "en": "Antioch",
+        "cs": "Antiochie"
+      }
+    },
+    "baghdad": {
+      "lon": 44.39,
+      "lat": 33.32,
+      "radiusKm": 25,
+      "areas": [
+        "mesopotamia"
+      ],
+      "name": {
+        "en": "Baghdad",
+        "cs": "Bagdád"
+      }
+    },
+    "constantinople": {
+      "lon": 28.95,
+      "lat": 41.05,
+      "radiusKm": 25,
+      "areas": [
+        "balkans-greece"
+      ],
+      "name": {
+        "en": "Constantinople",
+        "cs": "Konstantinopol"
+      }
+    },
+    "almeria": {
+      "lon": -2.46,
+      "lat": 36.86,
+      "radiusKm": 25,
+      "areas": [
+        "iberia"
+      ],
+      "name": {
+        "en": "Almería",
+        "cs": "Almería"
+      }
+    },
+    "sijilmasa": {
+      "lon": -4.28,
+      "lat": 31.28,
+      "radiusKm": 25,
+      "areas": [
+        "maghreb-libya"
+      ],
+      "name": {
+        "en": "Sijilmasa",
+        "cs": "Sidžilmása"
+      }
+    },
+    "walata": {
+      "lon": -7.03,
+      "lat": 17.3,
+      "radiusKm": 20,
+      "areas": [
+        "sahel-west"
+      ],
+      "name": {
+        "en": "Walata",
+        "cs": "Waláta"
+      }
+    },
+    "diu": {
+      "lon": 71,
+      "lat": 20.78,
+      "radiusKm": 25,
+      "areas": [
+        "indus-punjab"
+      ],
+      "name": {
+        "en": "Diu, Gujarat",
+        "cs": "Díú v Gudžarátu"
+      }
+    },
+    "mombasa": {
+      "lon": 39.65,
+      "lat": -4.05,
+      "radiusKm": 25,
+      "areas": [
+        "swahili-coast"
+      ],
+      "name": {
+        "en": "Mombasa",
+        "cs": "Mombasa"
+      }
+    },
+    "sofala": {
+      "lon": 34.68,
+      "lat": -20.18,
+      "radiusKm": 25,
+      "areas": [
+        "zambezi-southeast-africa"
+      ],
+      "name": {
+        "en": "Sofala",
+        "cs": "Sofala"
+      }
+    },
+    "aden": {
+      "lon": 45,
+      "lat": 12.85,
+      "radiusKm": 25,
+      "areas": [
+        "arabia"
+      ],
+      "name": {
+        "en": "Aden",
+        "cs": "Aden"
+      }
+    },
+    "berbera": {
+      "lon": 44.99,
+      "lat": 10.43,
+      "radiusKm": 25,
+      "areas": [
+        "ethiopia-horn"
+      ],
+      "name": {
+        "en": "Berbera",
+        "cs": "Berbera"
+      }
+    },
+    "zeila": {
+      "lon": 43.44,
+      "lat": 11.31,
+      "radiusKm": 25,
+      "areas": [
+        "ethiopia-horn"
+      ],
+      "name": {
+        "en": "Zeila",
+        "cs": "Zejla"
+      }
+    },
+    "pegu": {
+      "lon": 96.48,
+      "lat": 17.33,
+      "radiusKm": 25,
+      "areas": [
+        "mainland-southeast-asia"
+      ],
+      "name": {
+        "en": "Pegu",
+        "cs": "Pegu"
+      }
+    },
+    "sydney": {
+      "lon": 151.2,
+      "lat": -33.87,
+      "radiusKm": 18,
+      "areas": [
+        "southeast-australia"
+      ],
+      "name": {
+        "en": "Sydney Cove",
+        "cs": "Zátoka Sydney Cove"
+      }
+    },
+    "yolngu": {
+      "lon": 136.76,
+      "lat": -12.28,
+      "radiusKm": 50,
+      "areas": [
+        "northern-australia"
+      ],
+      "name": {
+        "en": "North-east Arnhem Land",
+        "cs": "Severovýchodní Arnhemská země"
+      }
+    },
+    "sulawesi": {
+      "lon": 119.46,
+      "lat": -5.15,
+      "radiusKm": 25,
+      "areas": [
+        "wallacea"
+      ],
+      "name": {
+        "en": "Makassar",
+        "cs": "Makassar"
+      }
+    },
+    "olomouc": {
+      "lon": 17.25,
+      "lat": 49.6,
+      "radiusKm": 18,
+      "areas": [
+        "central-europe"
+      ],
+      "name": {
+        "en": "Olomouc",
+        "cs": "Olomouc"
+      }
+    },
+    "tokyo": {
+      "lon": 139.75,
+      "lat": 35.67,
+      "radiusKm": 18,
+      "areas": [
+        "japan"
+      ],
+      "name": {
+        "en": "Tokyo",
+        "cs": "Tokio"
+      }
+    },
+    "valentia": {
+      "lon": -10.22,
+      "lat": 51.94,
+      "radiusKm": 20,
+      "areas": [
+        "british-isles"
+      ],
+      "name": {
+        "en": "Valentia Island",
+        "cs": "Ostrov Valentia"
+      }
+    },
+    "hearts-content": {
+      "lon": -53.36,
+      "lat": 47.87,
+      "radiusKm": 20,
+      "areas": [
+        "northeast-woodlands"
+      ],
+      "name": {
+        "en": "Heart’s Content",
+        "cs": "Heart’s Content"
+      }
+    },
+    "adelaide": {
+      "lon": 138.6,
+      "lat": -34.9,
+      "radiusKm": 25,
+      "areas": [
+        "southeast-australia"
+      ],
+      "name": {
+        "en": "Adelaide",
+        "cs": "Adelaide"
+      }
+    },
+    "darwin": {
+      "lon": 130.91,
+      "lat": -12.39,
+      "radiusKm": 25,
+      "areas": [
+        "northern-australia"
+      ],
+      "name": {
+        "en": "Darwin",
+        "cs": "Darwin"
+      }
+    },
+    "macapa": {
+      "lon": -51.07,
+      "lat": 0.04,
+      "radiusKm": 22,
+      "areas": [
+        "guianas-orinoco"
+      ],
+      "name": {
+        "en": "Macapá",
+        "cs": "Macapá"
+      }
+    },
+    "lavrentiya": {
+      "lon": -171.14,
+      "lat": 65.53,
+      "radiusKm": 22,
+      "areas": [
+        "chukotka"
+      ],
+      "name": {
+        "en": "Lavrentiya vicinity",
+        "cs": "Okolí Lavrentije"
+      }
+    },
+    "nome": {
+      "lon": -165.4,
+      "lat": 64.51,
+      "radiusKm": 20,
+      "areas": [
+        "arctic-na"
+      ],
+      "name": {
+        "en": "Nome",
+        "cs": "Nome"
+      }
+    },
+    "provideniya": {
+      "lon": -173.24,
+      "lat": 64.42,
+      "radiusKm": 20,
+      "areas": [
+        "chukotka"
+      ],
+      "name": {
+        "en": "Provideniya",
+        "cs": "Providěnija"
       }
     }
   },
@@ -1278,6 +1626,835 @@
           "roles": {
             "scholar": "hypothetical",
             "official": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "copan-lords",
+      "evidenceYear": 731,
+      "refs": [
+        "contact-stela-a"
+      ],
+      "name": {
+        "en": "Other courts named at Copán",
+        "cs": "Jiné dvory na copánské stéle"
+      },
+      "context": {
+        "en": "The monument names lordships read as Tikal, Calakmul and Palenque. A ceremonial reading could carry their names beyond the court. No journey or personal attendance follows.",
+        "cs": "Na stéle se čtou tituly spojované s Tikalem, Calakmulem a Palenque. Při obřadu mohla jména zaslechnout i veřejnost. Neznáme trasu ani osobní účast."
+      },
+      "directions": [
+        {
+          "origin": "copan",
+          "targets": [
+            "maya-yucatan"
+          ],
+          "lag": 0,
+          "to": 731,
+          "roles": {
+            "official": "probable",
+            "scholar": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "red-sea-transfer",
+      "evidenceYear": 885,
+      "refs": [
+        "contact-routes"
+      ],
+      "name": {
+        "en": "Changing ships across Egypt",
+        "cs": "Překládka přes Egypt"
+      },
+      "context": {
+        "en": "An Abbasid writer describes Jewish merchants changing transport across Egypt. Some returned via Farama to sell in Constantinople. Port workers could hear of the next or previous leg. The date samples a written account.",
+        "cs": "Abbásovský autor popisuje židovské kupce měnící v Egyptě dopravní prostředek. Někteří se přes Faramu vraceli na trh v Konstantinopoli. Lidé v přístavu mohli slyšet o sousedním úseku. Rok je přibližný."
+      },
+      "directions": [
+        {
+          "origin": "farama",
+          "targets": [
+            "balkans-greece"
+          ],
+          "lag": 0,
+          "to": 885,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        },
+        {
+          "origin": "qulzum",
+          "targets": [
+            "arabia"
+          ],
+          "lag": 0,
+          "to": 885,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        },
+        {
+          "origin": "constantinople",
+          "targets": [
+            "nile-egypt"
+          ],
+          "lag": 0,
+          "to": 885,
+          "roles": {
+            "merchant": "hypothetical",
+            "official": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orontes-tigris",
+      "evidenceYear": 885,
+      "refs": [
+        "contact-routes"
+      ],
+      "name": {
+        "en": "An alternative via the Euphrates",
+        "cs": "Jiná trasa přes Eufrat"
+      },
+      "context": {
+        "en": "A second route connects the Orontes with Baghdad and continues down the Tigris towards Oman. It is an alternative itinerary in the same account.",
+        "cs": "Druhá trasa spojuje oblast Orontu s Bagdádem a pokračuje po Tigridu k Ománu. Jde o alternativu v téže zprávě."
+      },
+      "directions": [
+        {
+          "origin": "antioch",
+          "targets": [
+            "mesopotamia"
+          ],
+          "lag": 0,
+          "to": 885,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical"
+          }
+        },
+        {
+          "origin": "baghdad",
+          "targets": [
+            "levant",
+            "arabia"
+          ],
+          "lag": 0,
+          "to": 885,
+          "roles": {
+            "merchant": "hypothetical",
+            "traveller": "hypothetical",
+            "official": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "almeria-harbour",
+      "evidenceYear": 1154,
+      "refs": [
+        "contact-almeria"
+      ],
+      "name": {
+        "en": "Shipping remembered at Almería",
+        "cs": "Vzpomínka na lodě v Almeríi"
+      },
+      "context": {
+        "en": "Al-Idrisi recalls ships arriving from Alexandria and Syria. The book dates the report. Earlier traffic may have left memories, even if a service no longer ran.",
+        "cs": "Al-Idrísí připomíná lodě přijíždějící z Alexandrie a ze Sýrie. Rok patří knize. Dřívější provoz mohl zůstat v paměti i po přerušení plaveb."
+      },
+      "directions": [
+        {
+          "origin": "almeria",
+          "targets": [
+            "nile-egypt",
+            "levant"
+          ],
+          "lag": 0,
+          "to": 1154,
+          "roles": {
+            "merchant": "hypothetical",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "walata-letters",
+      "evidenceYear": 1352,
+      "refs": [
+        "contact-takshif"
+      ],
+      "name": {
+        "en": "A letter brings water into the desert",
+        "cs": "Dopis přivolává vodu do pouště"
+      },
+      "context": {
+        "en": "Merchants left Sijilmasa with the caravan. A Massufa courier went ahead with letters. Hosts from Walata brought water. Hearing where a caravan came from requires less knowledge than crossing the desert.",
+        "cs": "Kupci vyšli ze Sidžilmásy s karavanou. Posel z kmene Massúfa nesl dopisy napřed. Hostitelé z Waláty přinesli vodu. Znalost původu karavany ještě neznamená znalost cesty pouští."
+      },
+      "directions": [
+        {
+          "origin": "sijilmasa",
+          "targets": [
+            "sahara",
+            "sahel-west"
+          ],
+          "lag": 0,
+          "to": 1352,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical"
+          }
+        },
+        {
+          "origin": "walata",
+          "targets": [
+            "sahara"
+          ],
+          "lag": 0,
+          "to": 1352,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "probable",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "walata-arrivals",
+      "evidenceYear": 1352,
+      "refs": [
+        "contact-takshif"
+      ],
+      "name": {
+        "en": "Caravan origins at Walata",
+        "cs": "Odkud přijela karavana do Waláty"
+      },
+      "context": {
+        "en": "The travellers give Sijilmasa as their point of departure. Merchants and the deputy receiving them at Walata might learn that origin. The letter contents do not prove this.",
+        "cs": "Cestující udávají jako výchozí bod Sidžilmásu. Kupci a zástupce panovníka ve Walátě mohli tento původ zjistit. Samotné dopisy to nepotvrzují."
+      },
+      "directions": [
+        {
+          "origin": "walata",
+          "targets": [
+            "maghreb-libya"
+          ],
+          "lag": 0,
+          "to": 1352,
+          "roles": {
+            "merchant": "hypothetical",
+            "official": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "port-guides",
+      "evidenceYear": 1498,
+      "refs": [
+        "contact-pilots"
+      ],
+      "name": {
+        "en": "Captives, pilots and local boats",
+        "cs": "Zajatci, lodivodi a místní čluny"
+      },
+      "context": {
+        "en": "Captives reported Indian shipping at Malindi and a pilot left for Calicut. There local boat crews asked the expedition about its origin and corrected its position. The journal leaves the exact answer unstated.",
+        "cs": "Zajatci mluvili o indických lodích v Malindi a lodivod odtud odplul ke Kalikatu. Tam se místní posádky ptaly výpravy na původ a opravily její polohu. Deník neuvádí přesné znění odpovědi."
+      },
+      "directions": [
+        {
+          "origin": "malindi",
+          "targets": [
+            "deccan-south-india"
+          ],
+          "lag": 0,
+          "to": 1498,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical",
+            "official": "hypothetical"
+          }
+        },
+        {
+          "origin": "calicut",
+          "targets": [
+            "iberia"
+          ],
+          "lag": 0,
+          "to": 1498,
+          "roles": {
+            "traveller": "hypothetical",
+            "commoner": "hypothetical",
+            "merchant": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tunis-conversation",
+      "evidenceYear": 1498,
+      "refs": [
+        "contact-pilots"
+      ],
+      "name": {
+        "en": "A conversation about Venice in Calicut",
+        "cs": "Rozmluva o Benátkách v Kalikatu"
+      },
+      "context": {
+        "en": "The diarist credits two multilingual men from Tunis with a question about Venice. Their interlocutor and nearby interpreters could have heard the names. The audience is unknown.",
+        "cs": "Podle deníku se dva vícejazyční muži z Tunisu ptali na Benátky. Přítomní tlumočníci i návštěvník mohli jména slyšet. Okruh posluchačů neznáme."
+      },
+      "directions": [
+        {
+          "origin": "calicut",
+          "targets": [
+            "maghreb-libya",
+            "italy"
+          ],
+          "lag": 0,
+          "to": 1498,
+          "roles": {
+            "merchant": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diu-destinations",
+      "evidenceYear": 1516,
+      "refs": [
+        "contact-duy"
+      ],
+      "name": {
+        "en": "Routes named by the port of Diu",
+        "cs": "Cíle plaveb z Díú"
+      },
+      "context": {
+        "en": "The account lists Aden, Zeila, Berbera, Mogadishu, Malindi and Mombasa among the destinations of Diu sailors. These may represent different crews. The date refers to the compilation.",
+        "cs": "Zpráva jmenuje mezi cíli plaveb z Díú Aden, Zejlu, Berberu, Mogadišo, Malindi a Mombasu. Mohlo jít o různé posádky. Rok patří sestavení textu."
+      },
+      "directions": [
+        {
+          "origin": "diu",
+          "targets": [
+            "arabia",
+            "ethiopia-horn",
+            "swahili-coast"
+          ],
+          "lag": 0,
+          "to": 1516,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloth-at-sofala",
+      "evidenceYear": 1516,
+      "refs": [
+        "contact-swahili"
+      ],
+      "name": {
+        "en": "Coastal shipping and the Sofala trade",
+        "cs": "Pobřežní doprava a obchod v Sofale"
+      },
+      "context": {
+        "en": "Small craft brought cloth and beads south from Swahili ports. Local gold sellers could meet coastal carriers at Sofala. Goods changed hands, so this gives no automatic link to India.",
+        "cs": "Malé lodě přivážely látky a korálky ze svahilských přístavů. Prodejci zlata v Sofale mohli potkat pobřežní přepravce. Zboží měnilo majitele, spojení s Indií nelze odvodit automaticky."
+      },
+      "directions": [
+        {
+          "origin": "mombasa",
+          "targets": [
+            "zambezi-southeast-africa"
+          ],
+          "lag": 0,
+          "to": 1516,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        },
+        {
+          "origin": "malindi",
+          "targets": [
+            "zambezi-southeast-africa"
+          ],
+          "lag": 0,
+          "to": 1516,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical"
+          }
+        },
+        {
+          "origin": "sofala",
+          "targets": [
+            "swahili-coast"
+          ],
+          "lag": 0,
+          "to": 1516,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aden-food",
+      "evidenceYear": 1516,
+      "refs": [
+        "contact-adem"
+      ],
+      "name": {
+        "en": "Supplies for Aden",
+        "cs": "Zásobování Adenu"
+      },
+      "context": {
+        "en": "The Aden passage describes ships arriving from Zeila and Berbera with provisions and leaving with cloth and beads. These are reported transactions. How far the news spread on shore is uncertain.",
+        "cs": "Pasáž o Adenu popisuje příjezd lodí s potravinami ze Zejly a Berbery a odjezd s látkami a korálky. Zpráva popisuje směnu. Dosah zpráv na pobřeží neznáme."
+      },
+      "directions": [
+        {
+          "origin": "aden",
+          "targets": [
+            "ethiopia-horn"
+          ],
+          "lag": 0,
+          "to": 1516,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        },
+        {
+          "origin": "zeila",
+          "targets": [
+            "arabia"
+          ],
+          "lag": 0,
+          "to": 1516,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        },
+        {
+          "origin": "berbera",
+          "targets": [
+            "arabia"
+          ],
+          "lag": 0,
+          "to": 1516,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pegu-provisions",
+      "evidenceYear": 1516,
+      "refs": [
+        "contact-peygu"
+      ],
+      "name": {
+        "en": "Rice, sugar and shipboard families",
+        "cs": "Rýže, cukr a rodiny na lodích"
+      },
+      "context": {
+        "en": "The compilation links Pegu shipping with Sumatra and Melaka. Separately it describes families aboard Javanese vessels and voyages from Melaka to the spice islands. These passages may refer to different years.",
+        "cs": "Text spojuje lodní dopravu z Pegu se Sumatrou a Malakkou. Zvlášť zmiňuje rodiny na jávských lodích a plavby z Malakky na ostrovy koření. Pasáže mohou pocházet z různých let."
+      },
+      "directions": [
+        {
+          "origin": "pegu",
+          "targets": [
+            "maritime-southeast-asia"
+          ],
+          "lag": 0,
+          "to": 1516,
+          "roles": {
+            "merchant": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        },
+        {
+          "origin": "malacca",
+          "targets": [
+            "mainland-southeast-asia",
+            "wallacea"
+          ],
+          "lag": 0,
+          "to": 1516,
+          "roles": {
+            "merchant": "hypothetical",
+            "traveller": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wangal-return",
+      "evidenceYear": 1793,
+      "refs": [
+        "contact-wangal",
+        "contact-yemmerrawanne"
+      ],
+      "name": {
+        "en": "Two travellers in London, one return",
+        "cs": "Dva cestovatelé v Londýně, jeden návrat"
+      },
+      "context": {
+        "en": "Bennelong and Yemmerrawanne stayed in London. Only Bennelong returned to Sydney in 1795. Hosts and local acquaintances could hear about the other end of the voyage. No specific conversation is presumed.",
+        "cs": "Bennelong a Yemmerrawanne pobývali v Londýně. Do Sydney se v roce 1795 vrátil jen Bennelong. Hostitelé i místní známí mohli slyšet o druhém konci cesty. Konkrétní rozhovor nepředpokládáme."
+      },
+      "directions": [
+        {
+          "origin": "london",
+          "targets": [
+            "southeast-australia"
+          ],
+          "lag": 0,
+          "to": 1794,
+          "roles": {
+            "official": "hypothetical",
+            "commoner": "hypothetical",
+            "scholar": "hypothetical"
+          }
+        },
+        {
+          "origin": "sydney",
+          "targets": [
+            "british-isles"
+          ],
+          "lag": 2,
+          "to": 1795,
+          "roles": {
+            "commoner": "hypothetical",
+            "traveller": "hypothetical",
+            "official": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "praus-return",
+      "evidenceYear": 1801,
+      "refs": [
+        "contact-praus"
+      ],
+      "name": {
+        "en": "Seasonal returns from Marege",
+        "cs": "Sezonní návraty z Marege"
+      },
+      "context": {
+        "en": "The museum describes repeated fishing journeys and trade until 1907. The window continues the earlier contact across the atlas boundary in 1801. It cannot date an individual’s first encounter.",
+        "cs": "Muzeum popisuje opakované rybářské výpravy a směnu do roku 1907. Od roku 1801 zde pokračuje starší kontakt přes časový předěl atlasu. První osobní setkání z něj nedatujeme."
+      },
+      "directions": [
+        {
+          "origin": "yolngu",
+          "targets": [
+            "wallacea"
+          ],
+          "lag": 0,
+          "to": 1907,
+          "roles": {
+            "commoner": "hypothetical",
+            "traveller": "hypothetical",
+            "merchant": "hypothetical"
+          }
+        },
+        {
+          "origin": "sulawesi",
+          "targets": [
+            "northern-australia"
+          ],
+          "lag": 0,
+          "to": 1907,
+          "roles": {
+            "merchant": "probable",
+            "traveller": "probable",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kozenn-school",
+      "evidenceYear": 1861,
+      "refs": [
+        "contact-kozenn"
+      ],
+      "name": {
+        "en": "A school atlas from Olomouc and Vienna",
+        "cs": "Školní atlas z Olomouce a Vídně"
+      },
+      "context": {
+        "en": "Kozenn’s school atlas included the continents and two hemispheres. Only the title and introductory pages were initially translated for the Czech edition. Access near the school and publisher is a possibility.",
+        "cs": "Kozennův školní atlas obsahoval světadíly i obě polokoule. V prvním českém vydání byl přeložen jen titul a úvod. Předpokládáme možnost přístupu v okolí školy a nakladatelství."
+      },
+      "directions": [
+        {
+          "origin": "olomouc",
+          "targets": [
+            "horizon-africa",
+            "horizon-asia",
+            "horizon-europe",
+            "horizon-north-america",
+            "horizon-south-america"
+          ],
+          "lag": 0,
+          "to": 1871,
+          "roles": {
+            "scholar": "hypothetical",
+            "official": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tokyo-geography",
+      "evidenceYear": 1869,
+      "refs": [
+        "contact-fukuzawa",
+        "contact-keio"
+      ],
+      "name": {
+        "en": "An African map in a Japanese geography",
+        "cs": "Mapa Afriky v japonském zeměpisu"
+      },
+      "context": {
+        "en": "Fukuzawa’s geography in verse reached readers of different ages. Its Africa volume shows some coastal names better than the interior. Possible exposure around the Tokyo publisher cannot be applied to every school.",
+        "cs": "Fukuzawův veršovaný zeměpis měl čtenáře různého věku. Svazek o Africe zachycuje některé pobřežní názvy lépe než vnitrozemí. Možnost přístupu u tokijského vydavatele nelze přenést na každou školu."
+      },
+      "directions": [
+        {
+          "origin": "tokyo",
+          "targets": [
+            "horizon-africa"
+          ],
+          "lag": 0,
+          "to": 1872,
+          "roles": {
+            "commoner": "hypothetical",
+            "scholar": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atlantic-cable",
+      "evidenceYear": 1866,
+      "refs": [
+        "contact-heart",
+        "contact-atlantic-delay"
+      ],
+      "name": {
+        "en": "Cable stations across the Atlantic",
+        "cs": "Kabelové stanice přes Atlantik"
+      },
+      "context": {
+        "en": "The 1858 cable soon failed. A lasting link between Ireland and Newfoundland followed in 1866. Staff and nearby residents might know the other station. The target covers a wider area than the station itself.",
+        "cs": "Kabel z roku 1858 brzy selhal. Trvalejší spojení Irska s Newfoundlandem následovalo roku 1866. Pracovníci a sousedé mohli znát druhou stanici. Cílová oblast ji na mapě přesahuje."
+      },
+      "directions": [
+        {
+          "origin": "valentia",
+          "targets": [
+            "northeast-woodlands"
+          ],
+          "lag": 0,
+          "to": 1867,
+          "roles": {
+            "official": "hypothetical",
+            "merchant": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        },
+        {
+          "origin": "hearts-content",
+          "targets": [
+            "british-isles"
+          ],
+          "lag": 0,
+          "to": 1867,
+          "roles": {
+            "official": "hypothetical",
+            "merchant": "hypothetical",
+            "commoner": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "overland-line",
+      "evidenceYear": 1872,
+      "refs": [
+        "contact-overland"
+      ],
+      "name": {
+        "en": "An expensive link via Java",
+        "cs": "Drahé spojení přes Jávu"
+      },
+      "context": {
+        "en": "Adelaide and Darwin were linked in 1872. With the Java cable, news could reach England in hours. The museum estimates a labourer’s daily wage for one word. Businesses and government dominated early traffic.",
+        "cs": "Adelaide a Darwin se propojily roku 1872. Přes Jávu mohly zprávy do Anglie dorazit za několik hodin. Muzeum odhaduje cenu slova na denní mzdu dělníka. Zpočátku převažovaly firmy a státní správa."
+      },
+      "directions": [
+        {
+          "origin": "adelaide",
+          "targets": [
+            "northern-australia",
+            "british-isles"
+          ],
+          "lag": 1,
+          "to": 1873,
+          "roles": {
+            "merchant": "hypothetical",
+            "official": "hypothetical"
+          }
+        },
+        {
+          "origin": "darwin",
+          "targets": [
+            "maritime-southeast-asia",
+            "southeast-australia"
+          ],
+          "lag": 1,
+          "to": 1873,
+          "roles": {
+            "merchant": "hypothetical",
+            "official": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "amazon-mails",
+      "evidenceYear": 1895,
+      "refs": [
+        "contact-post-amazon"
+      ],
+      "name": {
+        "en": "Mailboats in the Amazon basin",
+        "cs": "Poštovní parníky v Amazonii"
+      },
+      "context": {
+        "en": "Belém was the other end of the proposed Macapá service. Postal employees might know the route from the mail schedule. A completed trip is unproven.",
+        "cs": "Navržená linka do Macapá vycházela z Belému. Poštovní zaměstnanci mohli znát trasu z jízdního řádu. Uskutečnění plavby není prokázáno."
+      },
+      "directions": [
+        {
+          "origin": "macapa",
+          "targets": [
+            "amazon"
+          ],
+          "lag": 0,
+          "to": 1895,
+          "roles": {
+            "official": "hypothetical",
+            "merchant": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bering-photos",
+      "evidenceYear": 1987,
+      "refs": [
+        "contact-strait"
+      ],
+      "name": {
+        "en": "Photographs and kin across the strait",
+        "cs": "Fotografie a příbuzní přes průliv"
+      },
+      "context": {
+        "en": "A correspondent in Lavrentiya acknowledges photographs of life in Alaska and sends images of her ensemble. The exchange could reach family and friends even where personal travel was restricted.",
+        "cs": "Pisatelka z Lavrentije potvrzuje přijetí fotografií života na Aljašce a posílá snímky svého souboru. Zprávy se mohly dostat k příbuzným a přátelům i při omezení osobních cest."
+      },
+      "directions": [
+        {
+          "origin": "lavrentiya",
+          "targets": [
+            "arctic-na"
+          ],
+          "lag": 0,
+          "to": 1988,
+          "roles": {
+            "commoner": "hypothetical",
+            "scholar": "hypothetical"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bering-flight",
+      "evidenceYear": 1988,
+      "refs": [
+        "contact-strait"
+      ],
+      "name": {
+        "en": "Letters and a planned meeting",
+        "cs": "Dopisy a plánované setkání"
+      },
+      "context": {
+        "en": "The flight booklet pairs Nome and Provideniya and describes school letters sent by balloon. Local interest is documented on both shores. Neither delivery of the balloons nor the flight itself is inferred from this programme.",
+        "cs": "Brožura spojuje Nome a Providěniju a zmiňuje školní dopisy vyslané balónem. Zájem je doložen na obou březích. Z programu neodvozujeme doručení dopisů ani samotné uskutečnění letu."
+      },
+      "directions": [
+        {
+          "origin": "nome",
+          "targets": [
+            "chukotka"
+          ],
+          "lag": 0,
+          "to": 1988,
+          "roles": {
+            "official": "probable",
+            "commoner": "hypothetical",
+            "traveller": "hypothetical"
+          }
+        },
+        {
+          "origin": "provideniya",
+          "targets": [
+            "arctic-na"
+          ],
+          "lag": 0,
+          "to": 1988,
+          "roles": {
+            "official": "probable",
+            "commoner": "hypothetical",
+            "traveller": "hypothetical"
           }
         }
       ]

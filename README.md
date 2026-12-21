@@ -61,9 +61,9 @@ Development branch snapshot, 21 December 2026. The public link follows the last 
 | Historical claims | 653 |
 | Geographical features | 375 |
 | Atlas sources | 166 |
-| Settlement areas / dated information channels | 95 / 75 |
-| Local contact events / directions within those channels | 22 / 37 |
-| Contact / modern reference entries (separate bibliographies) | 34 / 16 |
+| Settlement areas / dated information channels | 95 / 111 |
+| Local contact events / directions within those channels | 43 / 73 |
+| Contact / modern reference entries (separate bibliographies) | 54 / 16 |
 | Historical Worldview schematics / annotated details | 5 / 15 |
 | Historical events | 33 |
 | Transmission records | 14 |

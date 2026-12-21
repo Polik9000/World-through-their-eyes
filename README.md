@@ -58,8 +58,8 @@ Development branch snapshot, 21 December 2026. The public link follows the last 
 | Content | Count |
 |---|---:|
 | Perspectives (including the aggregate perspective) | 32 |
-| Historical claims | 576 |
-| Geographical features | 315 |
+| Historical claims | 575 |
+| Geographical features | 317 |
 | Atlas sources | 152 |
 | Settlement areas / dated information channels | 95 / 75 |
 | Local contact events / directions within those channels | 22 / 37 |
@@ -77,12 +77,12 @@ The current claim chronology extends approximately from 2480 BCE to 1803 CE. Cov
 
 | Claim verification level | Claims |
 |---|---:|
-| Passage checked with AI assistance | 414 |
+| Passage checked with AI assistance | 444 |
 | Locator confirmed only | 20 |
-| Unreviewed | 142 |
+| Unreviewed | 111 |
 | Expert reviewed | 0 |
 
-An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **162 claims still await passage-level verification** (142 unreviewed and 20 with only the locator confirmed). See the [research queue](data/research/queue.json).
+An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **131 claims still await passage-level verification** (111 unreviewed and 20 with only the locator confirmed). See the [research queue](data/research/queue.json).
 
 The dataset is Eurasia-centred, with more limited evidence for Africa, the Americas and the Pacific. Some geographical shapes are approximate modern outlines or schematic circles. Historical reproductions are currently loaded from external Wikimedia Commons URLs and may fail to load. The Czech dataset text is a translation overlay; consult the cited original editions for research.
 

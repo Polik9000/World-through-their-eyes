@@ -3,19 +3,18 @@
  "schema": "research-queue/1",
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
-  "total": 576,
-  "queued": 162,
+  "total": 575,
+  "queued": 131,
   "readableViaAutomatedRoute": 3
  },
  "sourcesByQueuedClaims": {
-  "ptolemy-geo": 32,
   "idrisi-nuzhat": 18,
   "columbus-writings": 18,
-  "berggren-jones-2000": 14,
   "flint-1992": 9,
   "columbus-diario": 9,
+  "ptolemy-geo": 7,
   "xuanzang-xiyuji": 7,
-  "isidore": 5,
+  "berggren-jones-2000": 6,
   "morison-1942": 4,
   "masudi": 4,
   "hanshu": 4,
@@ -30,7 +29,6 @@
   "diaz-da-gama": 3,
   "casson-1989": 3,
   "catalan-atlas": 3,
-  "almagest": 2,
   "carpine": 2,
   "rubruck": 2,
   "ibn-hawqal": 2,
@@ -53,6 +51,7 @@
   "ohthere": 1,
   "cunliffe-2001": 1,
   "dyer-2002": 1,
+  "almagest": 1,
   "hdt": 1,
   "thuc": 1,
   "caesar-bg": 1,
@@ -68,60 +67,6 @@
   "seneca-nq": 1
  },
  "items": [
-  {
-   "claimId": "ptolemy-central-africa-interior-documented_unknown-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "central-africa-interior",
-   "knowledgeType": "documented_unknown",
-   "currentLevel": "unreviewed",
-   "priority": 61,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (documented_unknown) needs a close reading",
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "7.5; 4.9 (unknown land)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-southern-africa-documented_unknown-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "southern-africa",
-   "knowledgeType": "documented_unknown",
-   "currentLevel": "unreviewed",
-   "priority": 61,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (documented_unknown) needs a close reading",
-    "drawn as a schematic circle",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "7.5; 4.9 (unknown land)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
   {
    "claimId": "al-idrisi-atlantic-ocean-legendary-1154",
    "perspectiveId": "al-idrisi",
@@ -278,59 +223,7 @@
      "sourceId": "ptolemy-geo",
      "locator": "2.2–3 (Albion and Ierne)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-indian-ocean-misconception-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "indian-ocean",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 51,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "7.5; 1.17 (the Indian Ocean enclosed by land)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-sri-lanka-misconception-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "sri-lanka",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 51,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "7.4 (Taprobane)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
@@ -710,31 +603,6 @@
    ]
   },
   {
-   "claimId": "ptolemy-scandinavia-misconception-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "scandinavia",
-   "knowledgeType": "misconception",
-   "currentLevel": "unreviewed",
-   "priority": 43,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (misconception) needs a close reading",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "2.11 (Scandia and the Cimbrian peninsula)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "columbus-iceland-visited-1477",
    "perspectiveId": "columbus",
    "featureId": "iceland",
@@ -891,137 +759,7 @@
      "sourceId": "ptolemy-geo",
      "locator": "Books 2–7 (regional coordinate tables)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "berggren-jones-2000",
-     "locator": "Chapters on Ptolemy's sources",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-black-sea-steppe-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "black-sea-steppe",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "Books 2–7 (regional coordinate tables)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "berggren-jones-2000",
-     "locator": "Chapters on Ptolemy's sources",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-egypt-visited-127",
-   "perspectiveId": "ptolemy",
-   "featureId": "egypt",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "almagest",
-     "locator": "Observations dated 127–141 CE",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-gaul-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "gaul",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "Books 2–7 (regional coordinate tables)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "berggren-jones-2000",
-     "locator": "Chapters on Ptolemy's sources",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-germania-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "germania",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "Books 2–7 (regional coordinate tables)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
@@ -1056,77 +794,7 @@
      "sourceId": "ptolemy-geo",
      "locator": "Books 2–7 (regional coordinate tables)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "berggren-jones-2000",
-     "locator": "Chapters on Ptolemy's sources",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-iberia-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "iberia",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "Books 2–7 (regional coordinate tables)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "berggren-jones-2000",
-     "locator": "Chapters on Ptolemy's sources",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-italy-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "italy",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "Books 2–7 (regional coordinate tables)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
@@ -1161,77 +829,7 @@
      "sourceId": "ptolemy-geo",
      "locator": "Books 2–7 (regional coordinate tables)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "berggren-jones-2000",
-     "locator": "Chapters on Ptolemy's sources",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-libya-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "libya",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "Books 2–7 (regional coordinate tables)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "berggren-jones-2000",
-     "locator": "Chapters on Ptolemy's sources",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-maghreb-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "maghreb",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 36,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "Books 2–7 (regional coordinate tables)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
@@ -1266,7 +864,7 @@
      "sourceId": "ptolemy-geo",
      "locator": "Books 2–7 (regional coordinate tables)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
@@ -1301,7 +899,7 @@
      "sourceId": "ptolemy-geo",
      "locator": "Books 2–7 (regional coordinate tables)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
@@ -1921,56 +1519,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-gaul-reliable-625",
-   "perspectiveId": "latin-europe",
-   "featureId": "gaul",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "isidore",
-     "locator": "Etymologiae 14.4 (Europe)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-germania-reliable-625",
-   "perspectiveId": "latin-europe",
-   "featureId": "germania",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "isidore",
-     "locator": "Etymologiae 14.4 (Europe)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-greater-antilles-other-visited-1494",
    "perspectiveId": "latin-europe",
    "featureId": "greater-antilles-other",
@@ -2031,31 +1579,6 @@
    ]
   },
   {
-   "claimId": "latin-europe-iberia-reliable-625",
-   "perspectiveId": "latin-europe",
-   "featureId": "iberia",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "isidore",
-     "locator": "Etymologiae 14.4 (Europe)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "latin-europe-iceland-reliable-1075",
    "perspectiveId": "latin-europe",
    "featureId": "iceland",
@@ -2071,31 +1594,6 @@
     {
      "sourceId": "adam-bremen",
      "locator": "Book 4 (4.35–36, Island)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-europe-italy-reliable-625",
-   "perspectiveId": "latin-europe",
-   "featureId": "italy",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "marked secure, so an error would be consequential"
-   ],
-   "citations": [
-    {
-     "sourceId": "isidore",
-     "locator": "Etymologiae 14.4 (Europe)",
      "sourceKind": "primary_text",
      "sourceVerification": "unreviewed",
      "match": {},
@@ -2307,181 +1805,6 @@
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-golden-chersonese-indirect_report-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "golden-chersonese",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "7.2 (Aurea Chersonesus)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-india-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "india",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "7.1–7.2 (India within and beyond the Ganges)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-ireland-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "ireland",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "2.2 (Iouernia)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-nile-sources-mentioned-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "nile-sources",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "4.8 (the Mountains of the Moon and the lakes of the Nile)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-oxus-region-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "oxus-region",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "6.11–12 (Bactria, Sogdiana)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-sahara-interior-indirect_report-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "sahara-interior",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "1.8 (Julius Maternus and Agisymba)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-tarim-basin-indirect_report-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "tarim-basin",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn as a schematic circle",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "1.11–12 (Marinus's report of Maës Titianus's traders and the Stone Tower); 6.16 (Serica); 7.3 (Sinae)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
      "automatable": false
     }
    ]
@@ -2895,40 +2218,6 @@
    ]
   },
   {
-   "claimId": "ptolemy-anatolia-reliable-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "anatolia",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 26,
-   "readable_now": false,
-   "reasons": [
-    "marked secure, so an error would be consequential",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "Books 2–7 (regional coordinate tables)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    },
-    {
-     "sourceId": "berggren-jones-2000",
-     "locator": "Chapters on Ptolemy's sources",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "ptolemy-canary-islands-reliable-150",
    "perspectiveId": "ptolemy",
    "featureId": "canary-islands",
@@ -2945,32 +2234,7 @@
      "sourceId": "ptolemy-geo",
      "locator": "1.12; 4.6 (the Fortunate Islands and the prime meridian)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-cattigara-mentioned-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "cattigara",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 26,
-   "readable_now": false,
-   "reasons": [
-    "marked disputed: competing interpretations must be recorded",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "7.3 (Kattigara)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "match": {},
      "route": "internet_archive_or_loeb",
      "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
@@ -3902,102 +3166,6 @@
    ]
   },
   {
-   "claimId": "ptolemy-china-indirect_report-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "china",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "1.11–12 (Marinus's report of Maës Titianus's traders and the Stone Tower); 6.16 (Serica); 7.3 (Sinae)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-east-africa-coast-indirect_report-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "east-africa-coast",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "1.9; 4.8 (Rhapta and Azania)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-rhapta-indirect_report-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "rhapta",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "1.9; 4.8 (Rhapta and Azania)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "ptolemy-thule-mentioned-150",
-   "perspectiveId": "ptolemy",
-   "featureId": "thule",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ptolemy-geo",
-     "locator": "1.7 (the parallel of Thule)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "internet_archive_or_loeb",
-     "note": "Search archive.org for a public-domain translation (e.g. Hamilton–Falconer Strabo, Schoff Periplus); Loeb texts are in copyright.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "medieval-peasants-jerusalem-mentioned-1100",
    "perspectiveId": "medieval-peasants",
    "featureId": "jerusalem",
@@ -4290,28 +3458,6 @@
      "sourceVerification": "unreviewed",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "latin-india-mentioned-isidore",
-   "perspectiveId": "latin-europe",
-   "featureId": "india",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 10,
-   "readable_now": false,
-   "reasons": [],
-   "citations": [
-    {
-     "sourceId": "isidore",
-     "locator": "Etymologiae 14.3 (Asia)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "match": {},
-     "route": "gutenberg_or_archive",
-     "note": "Search Project Gutenberg / archive.org for a public-domain edition.",
      "automatable": false
     }
    ]

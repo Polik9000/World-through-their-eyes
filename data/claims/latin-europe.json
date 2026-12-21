@@ -95,18 +95,44 @@
   "featureId": "italy",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 625,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "isidore",
-    "locator": "Etymologiae 14.4 (Europe)"
+    "locator": "XIV.iv.18"
    }
   ],
-  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
+  "description": "Isidore describes Italy as longer than it is broad and relates it to the Alps and the Tyrrhenian and Adriatic seas.",
   "historicalName": "Italia",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+   "edition": "W. M. Lindsay, Isidori Hispalensis Episcopi Etymologiarum sive Originum libri XX, II, Latin text, scan at Koebler.",
+   "passageNote": "Isidore describes Italy as longer than it is broad and relates it to the Alps and the Tyrrhenian and Adriatic seas.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "625 is a conventional date within the compilation period. The text does not show general knowledge in Europe.",
+   "corrections": [
+    "Removed the projection to 500 and restricted the claim to the description in the named section."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Isidore’s Latin encyclopaedia"
  },
  {
   "id": "latin-europe-gaul-reliable-625",
@@ -114,18 +140,44 @@
   "featureId": "gaul",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 625,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "isidore",
-    "locator": "Etymologiae 14.4 (Europe)"
+    "locator": "XIV.iv.25"
    }
   ],
-  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
+  "description": "The entry on Gaul uses the Alps, Ocean, Pyrenees and Rhine as geographical limits.",
   "historicalName": "Gallia",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+   "edition": "W. M. Lindsay, Isidori Hispalensis Episcopi Etymologiarum sive Originum libri XX, II, Latin text, scan at Koebler.",
+   "passageNote": "The entry on Gaul uses the Alps, Ocean, Pyrenees and Rhine as geographical limits.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "625 is a conventional date within the compilation period. The text does not show general knowledge in Europe.",
+   "corrections": [
+    "Removed the projection to 500 and restricted the claim to the description in the named section."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Isidore’s Latin encyclopaedia"
  },
  {
   "id": "latin-europe-iberia-reliable-625",
@@ -133,55 +185,134 @@
   "featureId": "iberia",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 625,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "isidore",
-    "locator": "Etymologiae 14.4 (Europe)"
+    "locator": "XIV.iv.28–29"
    }
   ],
-  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
+  "description": "Isidore locates Hispania between Gaul and Africa and includes Tingitania across the strait in its provincial list.",
   "historicalName": "Hispania",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+   "edition": "W. M. Lindsay, Isidori Hispalensis Episcopi Etymologiarum sive Originum libri XX, II, Latin text, scan at Koebler.",
+   "passageNote": "Isidore locates Hispania between Gaul and Africa and includes Tingitania across the strait in its provincial list.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "625 is a conventional date within the compilation period. The text does not show general knowledge in Europe.",
+   "corrections": [
+    "Removed the projection to 500 and restricted the claim to the description in the named section."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Isidore’s Latin encyclopaedia"
  },
  {
   "id": "latin-europe-germania-reliable-625",
   "perspectiveId": "latin-europe",
   "featureId": "germania",
-  "knowledgeType": "reliable",
-  "firstDocumentedYear": 625,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
-  "citations": [
-   {
-    "sourceId": "isidore",
-    "locator": "Etymologiae 14.4 (Europe)"
-   }
-  ],
-  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
-  "historicalName": "Germania",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
- },
- {
-  "id": "latin-india-mentioned-isidore",
-  "perspectiveId": "latin-europe",
-  "featureId": "india",
-  "knowledgeType": "mentioned",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 625,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "isidore",
-    "locator": "Etymologiae 14.3 (Asia)"
+    "locator": "XIV.iv.4–5"
    }
   ],
-  "description": "Known from the Latin encyclopaedic tradition (Pliny, Solinus), with little first-hand information after antiquity.",
+  "description": "Isidore frames Germania by the Danube, the Rhine and the ocean. These are literary boundaries.",
+  "historicalName": "Germania",
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+   "edition": "W. M. Lindsay, Isidori Hispalensis Episcopi Etymologiarum sive Originum libri XX, II, Latin text, scan at Koebler.",
+   "passageNote": "Isidore frames Germania by the Danube, the Rhine and the ocean. These are literary boundaries.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "625 is a conventional date within the compilation period. The text does not show general knowledge in Europe.",
+   "corrections": [
+    "Removed the projection to 500 and restricted the claim to the description in the named section."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Isidore’s Latin encyclopaedia"
+ },
+ {
+  "id": "latin-india-mentioned-isidore",
+  "perspectiveId": "latin-europe",
+  "featureId": "india",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 625,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "isidore",
+    "locator": "XIV.iii.5–6"
+   }
+  ],
+  "description": "Isidore explains the name India by the Indus and places that river along its western side.",
   "historicalName": "India",
-  "earliestPossibleYear": 500
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+   "edition": "W. M. Lindsay, Isidori Hispalensis Episcopi Etymologiarum sive Originum libri XX, II, Latin text, scan at Koebler.",
+   "passageNote": "Isidore explains the name India by the Indus and places that river along its western side.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "625 is a conventional date within the compilation period. The text does not show general knowledge in Europe.",
+   "corrections": [
+    "Removed the projection to 500 and restricted the claim to the description in the named section."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "location",
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Isidore’s Latin encyclopaedia"
  },
  {
   "id": "latin-europe-levant-visited-680",

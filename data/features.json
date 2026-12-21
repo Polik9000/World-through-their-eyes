@@ -765,21 +765,6 @@
   "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
  },
  {
-  "id": "central-africa-interior",
-  "modernName": "Interior of Central Africa",
-  "kind": "region",
-  "geometry": {
-   "type": "circle",
-   "center": [
-    22,
-    0
-   ],
-   "radiusKm": 1300,
-   "clipToLand": true
-  },
-  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
- },
- {
   "id": "southern-africa",
   "modernName": "Southern Africa",
   "kind": "region",
@@ -4953,5 +4938,35 @@
   "geometryQuality": "point",
   "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
   "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "sera-metropolis",
+  "modernName": "Sera of the Seres",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The trade account does not identify a modern Chinese city or border."
+ },
+ {
+  "id": "stone-tower",
+  "modernName": "Stone Tower in Marinus’s itinerary",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The turning point of the route is disputed."
+ },
+ {
+  "id": "agisymba",
+  "modernName": "Agisymba",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The ancient text supplies no secure modern match in the Sahara or Sahel."
  }
 ]

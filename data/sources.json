@@ -309,8 +309,31 @@
   "kind": "primary_text",
   "dateFrom": 140,
   "dateTo": 170,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. L. Berggren & A. Jones, Ptolemy's Geography: An Annotated Translation of the Theoretical Chapters (Princeton 2000); coordinate tables: A. Stückelberger & G. Graßhoff (2006)"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. L. Berggren & A. Jones, Ptolemy's Geography: An Annotated Translation of the Theoretical Chapters (Princeton 2000); coordinate tables: A. Stückelberger & G. Graßhoff (2006)",
+  "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/home.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/home.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/5%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/3/1%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/5/1%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/3%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/7%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/gazetteer/Periods/Roman/_Texts/Ptolemy/2/10/limited.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/3/5%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/1%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/4%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/1%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/2%2A.html",
+    "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/8%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/7%2A.html"
+   ]
+  }
  },
  {
   "id": "shiji",
@@ -896,8 +919,17 @@
   "kind": "primary_text",
   "dateFrom": 615,
   "dateTo": 636,
-  "verification": "unreviewed",
-  "suggestedEdition": "W. M. Lindsay (ed.), Oxford 1911"
+  "verification": "locator_checked",
+  "suggestedEdition": "W. M. Lindsay (ed.), Oxford 1911",
+  "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf"
+   ]
+  }
  },
  {
   "id": "almagest",

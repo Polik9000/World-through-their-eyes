@@ -1,0 +1,128 @@
+[
+ {
+  "id": "xingu-road-users-ipatse-1400",
+  "perspectiveId": "xingu-road-users",
+  "featureId": "ipatse",
+  "firstDocumentedYear": 1400,
+  "evidenceBasis": "plausible_estimate",
+  "evidenceType": "archaeological_evidence",
+  "citations": [
+   {
+    "sourceId": "heckenberger-2003",
+    "locator": "Settlement chronology before table 1 and fig. 3 caption, Ipatse"
+   }
+  ],
+  "description": "A mapped north–south road linked plazas X6 and X13. Local users could have known how to get between them. The dot only indicates the wider region.",
+  "coverage": "point",
+  "confidence": "uncertain",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Possible local road users",
+  "knowledgeType": "indirect_report",
+  "retrospective": true,
+  "evidenceYear": 2003,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf",
+   "edition": "Science 301 (2003), 1710–1714, doi:10.1126/science.1086112, author text, table and mapped links.",
+   "passageNote": "A mapped north–south road linked plazas X6 and X13. Local users could have known how to get between them. The dot only indicates the wider region.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Settlement integration dated approximately 1250–1400. The later bound is a sample, not the dating of each path. The structures alone cannot identify any traveller."
+  }
+ },
+ {
+  "id": "xingu-road-users-xingu-high-ground-1400",
+  "perspectiveId": "xingu-road-users",
+  "featureId": "xingu-high-ground",
+  "firstDocumentedYear": 1400,
+  "evidenceBasis": "plausible_estimate",
+  "evidenceType": "archaeological_evidence",
+  "citations": [
+   {
+    "sourceId": "heckenberger-2003",
+    "locator": "Settlement chronology before table 1 and fig. 3 caption, Upper Xingu upland links"
+   }
+  ],
+  "description": "Roads across higher ground led to X17 and X22. Their users may have known those approaches.",
+  "coverage": "partial",
+  "confidence": "uncertain",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Possible local road users",
+  "knowledgeType": "indirect_report",
+  "retrospective": true,
+  "evidenceYear": 2003,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf",
+   "edition": "Science 301 (2003), 1710–1714, doi:10.1126/science.1086112, author text, table and mapped links.",
+   "passageNote": "Roads across higher ground led to X17 and X22. Their users may have known those approaches.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Settlement integration dated approximately 1250–1400. The later bound is a sample, not the dating of each path. The structures alone cannot identify any traveller."
+  }
+ },
+ {
+  "id": "xingu-road-users-xingu-x11-1400",
+  "perspectiveId": "xingu-road-users",
+  "featureId": "xingu-x11",
+  "firstDocumentedYear": 1400,
+  "evidenceBasis": "plausible_estimate",
+  "evidenceType": "archaeological_evidence",
+  "citations": [
+   {
+    "sourceId": "heckenberger-2003",
+    "locator": "Settlement chronology before table 1 and fig. 3 caption, X11 and neighbouring sites"
+   }
+  ],
+  "description": "Four smaller sites were linked to X11 by roads. Knowledge of these nearby settlements is an inference from the connections.",
+  "coverage": "partial",
+  "confidence": "uncertain",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Possible local road users",
+  "knowledgeType": "indirect_report",
+  "retrospective": true,
+  "evidenceYear": 2003,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf",
+   "edition": "Science 301 (2003), 1710–1714, doi:10.1126/science.1086112, author text, table and mapped links.",
+   "passageNote": "Four smaller sites were linked to X11 by roads. Knowledge of these nearby settlements is an inference from the connections.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Settlement integration dated approximately 1250–1400. The later bound is a sample, not the dating of each path. The structures alone cannot identify any traveller."
+  }
+ }
+]

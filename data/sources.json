@@ -2381,5 +2381,77 @@
     "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
    ]
   }
+ },
+ {
+  "id": "copan-stela-a",
+  "author": "Copán court, in the reign of Waxaklaju’n U B’aah K’awiil",
+  "title": "Stela A, Copán (period ending 9.15.0.0.0)",
+  "kind": "primary_text",
+  "dateFrom": 731,
+  "dateTo": 731,
+  "verification": "locator_checked",
+  "url": "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf"
+   ]
+  }
+ },
+ {
+  "id": "heckenberger-2003",
+  "author": "M. J. Heckenberger, A. Kuikuro, U. Tabata Kuikuro and others",
+  "title": "Amazonia 1492: Pristine Forest or Cultural Parkland?",
+  "kind": "archaeological_report",
+  "dateFrom": 2003,
+  "dateTo": 2003,
+  "verification": "locator_checked",
+  "url": "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf"
+   ]
+  }
+ },
+ {
+  "id": "ibrahim-prague-quote",
+  "author": "Ibrāhīm ibn Yaʿqūb, attributed account",
+  "title": "Merchants at the market of Prague (translated excerpt)",
+  "kind": "primary_text",
+  "dateFrom": 950,
+  "dateTo": 999,
+  "verification": "locator_checked",
+  "url": "https://muzeumkrakowa.pl/plik-do-pobrania/86",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://muzeumkrakowa.pl/plik-do-pobrania/86"
+   ]
+  }
+ },
+ {
+  "id": "ibn-battuta-gibb",
+  "author": "Ibn Baṭṭūṭa, redacted by Ibn Juzayy",
+  "title": "Riḥla, trans-Saharan itinerary and letters to Iwalatan",
+  "kind": "primary_text",
+  "dateFrom": 1354,
+  "dateTo": 1355,
+  "verification": "locator_checked",
+  "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp"
+   ]
+  }
  }
 ]

@@ -5028,5 +5028,179 @@
    "type": "unlocated"
   },
   "geometryNotes": "Neither the name nor the reported travel time establishes a modern site."
+ },
+ {
+  "id": "copan",
+  "modernName": "Copán",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -89.14,
+     14.84
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "tikal",
+  "modernName": "Tikal",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -89.62,
+     17.22
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "calakmul",
+  "modernName": "Calakmul",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -89.81,
+     18.11
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "palenque",
+  "modernName": "Palenque",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -92.05,
+     17.48
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "ipatse",
+  "modernName": "Ipatse cluster, Upper Xingu",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -53.1,
+     -12.5
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Broad Upper Xingu locator. Deliberately coarse, not the coordinates of a particular settlement."
+ },
+ {
+  "id": "xingu-high-ground",
+  "modernName": "Upper Xingu upland links",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Local links recorded without assigning a separate settlement point."
+ },
+ {
+  "id": "xingu-x11",
+  "modernName": "X11 and neighbouring sites",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Local links recorded without assigning a separate settlement point."
+ },
+ {
+  "id": "prague",
+  "modernName": "Prague",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     14.42,
+     50.08
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "krakow",
+  "modernName": "Kraków",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     19.94,
+     50.06
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "walata",
+  "modernName": "Walata (Iwalatan)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -7.03,
+     17.3
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "tisarahla",
+  "modernName": "Tisarahla halt",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A staging place in the narrative, without a secure point here."
  }
 ]

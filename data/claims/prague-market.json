@@ -1,0 +1,82 @@
+[
+ {
+  "id": "prague-market-prague-965",
+  "perspectiveId": "prague-market",
+  "featureId": "prague",
+  "firstDocumentedYear": 965,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibrahim-prague-quote",
+    "locator": "Market scene caption and quoted account, PDF p. 4, Prague"
+   }
+  ],
+  "description": "The report places trade in furs, tin and enslaved people at Prague and mentions traders bringing weights.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Traders described in a tenth-century account",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://muzeumkrakowa.pl/plik-do-pobrania/86",
+   "edition": "Quotation in the POLIN market installation, photo reproduced in Krzysztofory 35, PDF p. 4. A museum translation of a transmitted account.",
+   "passageNote": "The report places trade in furs, tin and enslaved people at Prague and mentions traders bringing weights.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Approximate mid-to-late tenth-century sample. The translated quotation is mediated, and does not demonstrate a visit by the narrator to Kraków."
+  }
+ },
+ {
+  "id": "prague-market-krakow-965",
+  "perspectiveId": "prague-market",
+  "featureId": "krakow",
+  "firstDocumentedYear": 965,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibrahim-prague-quote",
+    "locator": "Market scene caption and quoted account, PDF p. 4, Kraków"
+   }
+  ],
+  "description": "The account associates arrivals at Prague with Karako, read as Kraków by the exhibit. This gives a direction of travel without identifying intermediate stops.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Traders described in a tenth-century account",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://muzeumkrakowa.pl/plik-do-pobrania/86",
+   "edition": "Quotation in the POLIN market installation, photo reproduced in Krzysztofory 35, PDF p. 4. A museum translation of a transmitted account.",
+   "passageNote": "The account associates arrivals at Prague with Karako, read as Kraków by the exhibit. This gives a direction of travel without identifying intermediate stops.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Approximate mid-to-late tenth-century sample. The translated quotation is mediated, and does not demonstrate a visit by the narrator to Kraków."
+  }
+ }
+]

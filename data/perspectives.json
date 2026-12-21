@@ -375,5 +375,45 @@
   "existsTo": 1493,
   "existenceNote": "Two voyages and several different speakers, including people taken aboard against their will.",
   "description": "European narrators describe routes and acts of recognition. They could misunderstand words and gestures. These reports cannot stand for every islander."
+ },
+ {
+  "id": "copan-court",
+  "name": "Copán court on Stela A",
+  "shortName": "Copán court on Stela A",
+  "type": "community",
+  "existsFrom": 730,
+  "existsTo": 731,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "The monument names four lordships. Witness formulas may be ceremonial. They cannot establish a route or physical attendance."
+ },
+ {
+  "id": "xingu-road-users",
+  "name": "Road users of the Upper Xingu",
+  "shortName": "Road users of the Upper Xingu",
+  "type": "social_group",
+  "existsFrom": 1400,
+  "existsTo": 1450,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Archaeological reconstruction of local movement. Roads survive, individual itineraries do not. Site codes are those of the research team."
+ },
+ {
+  "id": "prague-market",
+  "name": "Traders at the Prague market",
+  "shortName": "Traders at the Prague market",
+  "type": "social_group",
+  "existsFrom": 965,
+  "existsTo": 970,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "An external account connects the market with Kraków. The sample around 965 is approximate. No complete personal itinerary survives here."
+ },
+ {
+  "id": "sahara-couriers",
+  "name": "Saharan merchants, couriers and guides",
+  "shortName": "Saharan merchants, couriers and guides",
+  "type": "social_group",
+  "existsFrom": 1352,
+  "existsTo": 1353,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "The account distinguishes the people carrying letters, the merchants arranging accommodation, the guide and the party bringing water. Roles need not share every stop."
  }
 ]

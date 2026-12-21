@@ -112,8 +112,8 @@ function Sheet({ data, lang, modern, work }: Pick<Props, 'data' | 'lang' | 'mode
         </ol>
       </details>
       <p className="wv-limit">{cs
-        ? 'Schéma zachycuje vybrané rysy jednoho díla. Z vynechaných míst nelze usuzovat na znalosti celé společnosti.'
-        : 'This diagram selects features of one work. Omissions cannot tell us what an entire society knew.'}</p>
+        ? 'Každé datum vybírá konkrétní mapu. Schéma zachycuje vybrané rysy tohoto díla. Nelze z něj vyčíst, jak se měnily představy celé společnosti.'
+        : 'Each date selects a specific map. The diagram highlights features of that work. It cannot show how an entire society’s worldview changed over time.'}</p>
     </aside>
   </>
 }
@@ -126,7 +126,7 @@ export default function Worldview({ data, lang, witness, modern, onChange }: Pro
   return <section className="wv" aria-label={cs ? 'Historické představy o světě' : 'Historical Worldview'}
     data-testid="worldview" data-witness={work.id} data-layer={modern ? 'modern' : 'historical'}>
     <div className="wv-header">
-      <span className="wv-kicker">{cs ? 'Podoby světa' : 'Historical Worldview'} · Beta</span>
+      <span className="wv-kicker" data-testid="wv-scope">{cs ? 'Rekonstrukce vybrané mapy' : 'Selected map reconstruction'} · Beta</span>
       <div className="wv-picker">
         <button type="button" disabled={!n} aria-label={cs ? 'Starší mapa' : 'Earlier map'}
           onClick={() => onChange(witnesses[n - 1].id, modern)}>‹</button>

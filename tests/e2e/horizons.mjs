@@ -111,6 +111,10 @@ try {
     await page.locator('[data-mode=worldview]').click()
     const work = get('worldview')
     await work.waitFor()
+    const workLabel = get('wv-scope')
+    await workLabel.waitFor()
+    assert.match(await workLabel.innerText(),phone ? /rekonstrukce vybrané mapy.*beta/i : /map reconstruction.*beta/i)
+    assert.match(await work.locator('.wv-limit').textContent(),phone ? /celé společnosti/ : /entire society/)
     for (const id of ['babylon','idrisi','kangnido','ptolemy','tupaia']) {
       await get('wv-select').selectOption(id)
       assert.equal(await work.getAttribute('data-witness'),id)
@@ -137,6 +141,7 @@ try {
     await work.waitFor()
     assert.equal(await work.getAttribute('data-witness'),'tupaia')
     assert.equal(await work.getAttribute('data-layer'),'modern')
+    assert.ok(await workLabel.isVisible())
     await get('wv-return').click()
     await get('figure-pawn').waitFor()
     assert.equal(await page.locator('#year-a').inputValue(),'1492')
@@ -148,6 +153,20 @@ try {
     await get('evidence-channel').first().waitFor()
     await page.waitForURL(/y=1494/)
     assert.equal(await get('knowledge-profile').getAttribute('data-support'),'Possible')
+    const limit = phone ? /zapomněli/ : /forgot the place/
+    assert.match(await get('channel-limit').textContent(),limit)
+    // The local contact is inclusive through 1500. Its disappearance does not
+    // count as a documented change in knowledge. Scrubbing back restores it.
+    const year = page.locator('#year-a')
+    for (const y of [1500,1501,1500]) {
+      await year.fill(String(y))
+      await year.press('Enter')
+      await page.waitForURL(u=>new URLSearchParams(u.hash.slice(1)).get('y')===String(y))
+      const active = y === 1500
+      await get(active ? 'channel-limit' : 'estimate-gap').waitFor({state:'attached'})
+      assert.match(await get(active ? 'channel-limit' : 'estimate-gap').textContent(),limit)
+      assert.equal(await get('evidence-channel').count(),active ? 1 : 0)
+    }
     await get('open-discover').click()
     await get('open-contacts').click()
     await get('contact-reader').locator('select').selectOption('lahaina-school')
@@ -155,6 +174,25 @@ try {
     await page.waitForURL(/y=1840/)
     assert.equal(await get('knowledge-profile').getAttribute('data-scope'),'Awareness')
     assert.equal(await continents.count(),5)
+    // The same Taíno zone and year on both sides. B lacks the site radius.
+    const pair = server.resolvedUrls.local[0]+'#m=compare&p=rome&y=1494&b=local:taino&lay=side&fg=-72.2,19.65'
+    await page.goto(pair)
+    await get('equal-earth').nth(1).waitFor()
+    const iberia = '[data-geo=area-iberia]'
+    assert.equal(await get('equal-earth').first().locator(iberia).count(),1)
+    assert.equal(await get('equal-earth').nth(1).locator(iberia).count(),0)
+    for (const [options, expected] of [
+      ['&bf=1',phone ? /B vychází/ : /B uses/],
+      ['&ev=attested',phone ? /Pouze doložené/ : /Documented only/],
+      ['&access=restricted',phone ? /omezeném přístupu/ : /Restricted access/],
+    ]) {
+      await page.goto(pair+'&f=area-iberia'+options)
+      await page.waitForFunction(pattern=>new RegExp(pattern).test(document.querySelector('[data-testid=estimate-gap]')?.textContent),expected.source)
+      assert.doesNotMatch(await get('estimate-gap').textContent(),limit)
+    }
+    await page.goto(pair+'&fgp=rome')
+    await get('compare-scope').getByText(phone ? /A · prameny/ : /A · source records/).waitFor()
+    assert.equal(await get('equal-earth').first().locator(iberia).count(),0)
     await page.close()
   }
   assert.deepEqual(errors,[])

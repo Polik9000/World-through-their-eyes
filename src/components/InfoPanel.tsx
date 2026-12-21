@@ -1,5 +1,6 @@
 import type { Atlas, Citation, Claim, Feature, Perspective } from '../lib/types'
 import { isApproximate } from '../lib/styles'
+import { isAreaFeature } from '../lib/local'
 import { CLASS_ORDER, claimState, claimStart, coverageStats, type Index, type Resolution } from '../lib/resolve'
 import { PALETTE, type Theme } from '../lib/palette'
 import { formatYear } from '../lib/years'
@@ -68,6 +69,7 @@ function SourceRef({ atlas, c, t }: { atlas: Atlas; c: Citation; t: T }) {
 interface Props {
   /** General survey works named for the figure's society (background reading for modelled estimates; never evidence for one). */
   background?: string[]
+  modelGapHint?: Key
   t: T; theme: Theme; atlas: Atlas; index: Index; res: Resolution; year: number; perspectiveId: string
   featureId: string | null; txId: string | null
   /** A synthetic (local) perspective is not in the atlas: the app passes it, the documented perspectives it draws on, and the features incl. knowledge areas. */
@@ -151,6 +153,11 @@ export default function InfoPanel(p: Props) {
             <Verification c={f.primary.claim} t={t} />
             {f.conflict && <p className="note warn" data-testid="conflict-note">{t('conflictNote')}</p>}
             {f.multiple && !f.conflict && <p className="note warn">{t('multipleClaims')}</p>}
+          </section>
+        ) : p.modelGapHint && isAreaFeature(feature.id) ? (
+          <section className="noev" data-testid="estimate-gap">
+            <h3>{t('estimateGap')}</h3>
+            <p>{t(p.modelGapHint)}</p>
           </section>
         ) : (
           <section className="noev">

@@ -23,10 +23,10 @@ In the atlas, open **Discover → Start here** for a ready-made Rome and Han Chi
 
 - **Place or drag the figure.** Choose a role and year. Coordinates can also be entered from settings. On water, before settlement or where the model is missing, the pin stays in place. If there is a nearby modelled point you can move there and undo the move.
 - **Read the evidence.** Select a feature or use the index. The extent of knowledge, its evidential basis and the verification of the passage are separate. *Documented only* removes inferences and estimates from the local map.
-- **Trace a report.** Open *Discover → How news travelled*. Compare Seville in 1493 with northern Hispaniola in 1494. Try changing the role, year or access to news. [How directions are bounded](docs/CONTACTS.md).
-- **Compare two perspectives.** Put them side by side or overlay them, link or separate the years and inspect evidence from either side. Use the date buttons for finer control.
+- **Trace a report.** Open *Discover → How news travelled*. Compare Seville in 1493 with northern Hispaniola in 1494. An estimate can disappear when its [model interval](docs/CONTACTS.md) ends. This tells us nothing about whether people forgot the place.
+- **Compare two perspectives.** Put them side by side or overlay them, link or separate the years and inspect evidence from either side. Only A can use the figure’s coordinates. A regional selection on B omits contacts that require proximity to a particular site.
 - **Follow a journey.** Play Marco Polo, Ibn Battuta, Faxian, Xuanzang or James Cook. Compare movement with the claims attributed to that traveller. The itinerary gives another way to reach crowded stops.
-- **Read a historical map.** Choose [Historical Worldview (Beta)](docs/WORLDVIEW.md), select a work and switch between an original schematic drawing and the modern reference. The separate gallery links reproductions, annotated maps, stories and knowledge chains.
+- **Read a historical map.** Choose [Historical Worldview (Beta)](docs/WORLDVIEW.md) and compare our schematic reconstruction of a specific work with modern geography. The dates select individual maps. They cannot tell us how an entire society imagined the world over time.
 - **Choose a map view.** The Equal Earth overview, detailed MapLibre map and globe have different strengths. The overview and the five illustrated works run without WebGL.
 
 ### What changes after 1800?
@@ -82,7 +82,7 @@ The current claim chronology extends approximately from 2480 BCE to 1803 CE. Cov
 | Unreviewed | 174 |
 | Expert reviewed | 0 |
 
-An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **201 claims still await passage-level verification** (including the 20 locator-confirmed claims).
+An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **194 claims still await passage-level verification** (174 unreviewed and 20 with only the locator confirmed). See the [research queue](data/research/queue.json).
 
 The dataset is Eurasia-centred, with more limited evidence for Africa, the Americas and the Pacific. Some geographical shapes are approximate modern outlines or schematic circles. Historical reproductions are currently loaded from external Wikimedia Commons URLs and may fail to load. The Czech dataset text is a translation overlay; consult the cited original editions for research.
 

@@ -160,7 +160,7 @@
 .wv-sources small { font-size: 13px; }
 .wv .wv-notes .wv-limit { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
 @media (max-width: 1060px) {
-  .wv-kicker { display: none; }
+  .wv-kicker { flex-basis: 100%; text-align: center; }
 }
 @media (max-width: 820px), (max-height: 510px) {
   .wv {

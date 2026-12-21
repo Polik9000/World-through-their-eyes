@@ -120,6 +120,15 @@ node tests/e2e/review-shots.mjs
 git diff --exit-code -- public/data data/research/queue.json docs/audits/VERIFICATION_REPORT.md
 ```
 
+### Předprodukční kontrola PR #20
+
+Snímky výše i původních 387 testů zachycují stav před závěrečnou kontrolou (`fbf579c`). Po doplnění kontroly počtu v README prochází 388 jednotkových testů. Generovaná fronta obsahuje 194 tvrzení. Výchozí počty v historických zprávách o starších fázích zůstávají zachované.
+
+- **Porovnání.** Při volbě Taínů na obou stranách roku 1494 a umístění panáčka na 19,65° s. š., 72,2° z. d. se hypotéza o Pyrenejském poloostrově ukáže jen na A. Popisek rozlišuje pohled podle polohy, region bez souřadnic a samostatné prameny. Po rozbalení vysvětluje, proč B vynechává místní vazby.
+- **Konec odhadu.** Na stejném místě ve výchozí roli je vazba aktivní ještě roku 1500. V roce 1501 zmizí a při návratu se obnoví. Záznam vysvětluje meze odhadu. Omezení přístupu ke zprávám, filtr Pouze doložené i regionální výběr na B mají vlastní vysvětlení.
+- **Historická představa světa.** I na telefonu je u výběru předlohy vidět označení rekonstrukce a stav beta. Datum vybírá jednotlivé dílo.
+- **GitHub Pages.** Zkouška z PR #19 nově běží pod cestou `/World-through-their-eyes/`. Ověřuje adresy šesti datových souborů včetně českých překladů a porovnává verzované soubory s výstupem sestavení. Nadále testuje stará data, nekompatibilní odpověď, návrat k panáčkovi a provoz bez WebGL. Kontrola PR sama nasazení na Pages nespouští.
+
 ### Co zůstává otevřené
 
 - U Levanty a Británie chybí podložený bod pro některá místní tvrzení. Validátor dále eviduje 31 míst s dnešním státním obrysem a 10 schematických kruhů. Vymyšlené souřadnice by zhoršily historickou interpretaci. Kontrola nezměnila kreslené prvky původní referenční geometrie.

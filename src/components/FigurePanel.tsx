@@ -82,8 +82,9 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
             {obs.channels.map((c,i)=><div key={c.id ?? i}><p>{txt(c.name,lang)} → {list(c.targets)} · <b>{
               !informationTier(c,role,obs.access) ? t('fgContextOnly')
               : informationTier(c,role,obs.access) === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical')}</b></p>
-              {c.context && <details><summary>{t('originSource')} · {formatYear(c.from)} – {formatYear(c.to)}</summary>
+              {c.context && <details><summary>{t('traceWindow')} · {formatYear(c.from)} – {formatYear(c.to)}</summary>
                 <p>{txt(c.context,lang)}</p>
+                <p className="note">{t('traceEnd')}</p>
                 {c.site && <p className="note">{formatPos(c.site)} · {c.site.radiusKm} km · {t('scopeApprox')}</p>}
                 {c.evidenceYear != null && <p>{t('p6EvidenceDate')} · {formatYear(c.evidenceYear)}</p>}
                 {c.refs.map(id => <p key={id}><a target="_blank" rel="noreferrer" href={settlement.bibliography[id].url}>{settlement.bibliography[id].title}</a></p>)}

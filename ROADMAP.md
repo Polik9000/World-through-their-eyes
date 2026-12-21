@@ -1,6 +1,6 @@
 # Roadmap
 
-Status snapshot: **14 December 2026 — public beta**.
+Development branch snapshot, **21 December 2026**. The public beta follows the last deployment of the main branch.
 
 The atlas is deployed and suitable for exploratory use. Software readiness and historical verification are separate: no claim has received qualified human expert review. The beta is a starting point for feedback, not a declaration that all historical data are correct or complete.
 
@@ -26,9 +26,9 @@ The atlas is deployed and suitable for exploratory use. Software readiness and h
 
 ## Historical research and trust — ongoing highest content priority
 
-- Verify the 201 claims still awaiting passage-level checks (181 unreviewed and 20 locator-confirmed), using the risk-ranked [research queue](data/research/queue.json). Start with interpretive claims and claims labelled secure.
-- Seek qualified human expert review of the 369 AI-assisted passage checks and other claims; no expert-reviewed claims currently exist. Follow [the expert-review workflow](docs/EXPERT_REVIEW.md).
-- Locate the 61 sources marked unreviewed in the generated report. Improve precise locators, chronology, identification and the treatment of conflicting interpretations. See [verification report](docs/audits/VERIFICATION_REPORT.md).
+- Verify the claims awaiting passage-level checks in the risk-ranked [research queue](data/research/queue.json). The [current counts](README.md#evidence-and-verification) include claims with only a locator confirmed. Start with interpretive claims and claims labelled secure.
+- Seek qualified human expert review of AI-assisted passage checks and other claims. Follow [the expert-review workflow](docs/EXPERT_REVIEW.md).
+- Locate the sources marked unreviewed in the [generated verification report](docs/audits/VERIFICATION_REPORT.md). Improve precise locators, chronology, identification and the treatment of conflicting interpretations.
 - Retain the distinction between absent evidence, documented ignorance, uncertainty, legends and misconceptions.
 - Check approximate place coordinates (including Phase 5 ports and Silk Road towns) against appropriate gazetteers.
 - Expand researched role templates only when sources support them: Moravia/Bohemia, Venetian merchants, Islamic scholars, Indian Ocean sailors, Han officials, Mexica commoners, clergy, women and farmers.

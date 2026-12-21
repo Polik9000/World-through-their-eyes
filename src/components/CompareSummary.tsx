@@ -10,8 +10,9 @@ const order: CompareRelation[] = [
 ]
 
 /** Open the full list only on demand. A name leads to the evidence on the corresponding side. */
-export default function CompareSummary({ t, entries, names, onSelect, single, pause }: {
+export default function CompareSummary({ t, entries, names, onSelect, single, regionalB, pause }: {
   t: T; entries: Map<string, CompareEntry>; names: Map<string, string>; single: boolean
+  regionalB: boolean
   onSelect: (id: string, side: 'A' | 'B') => void; pause: () => void
 }) {
   const [open, setOpen] = useState(false)
@@ -26,6 +27,7 @@ export default function CompareSummary({ t, entries, names, onSelect, single, pa
     {open && <Folio title={t('cmpHeading')} closeLabel={t('close')} onClose={() => setOpen(false)}>
       <section data-testid="compare-summary" className="cmp-relations">
         {single && <p className="warn">{t('cmpSingle')}</p>}
+        {regionalB && <p className="note">{t('cmpRegionHint')}</p>}
         <p className="note">{t('cmpNote')}</p>
         {order.filter(r => by.has(r)).map(r => <section key={r} data-rel={r}>
           <h3>{t(`rel_${r}` as Key)} ({by.get(r)!.length})</h3>

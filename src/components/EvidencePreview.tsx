@@ -41,6 +41,7 @@ function Estimate({ current, observer, settlement, lang, t, atlas, level }: Prop
       {c.context && c.context.en!==broad?.reason.en && <p>{txt(c.context,lang)}</p>}
       {c.evidenceYear != null && <p className="note">{t('p6EvidenceDate')} · {formatYear(c.evidenceYear)} · {t('scopeApprox')}</p>}
     </div>)}
+    {channels.length > 0 && <p className="note" data-testid="channel-limit">{t('traceEnd')}</p>}
     <p className="note warn" data-testid="recon-warning">{t('fgReconWarn').replace('{tier}',current.tier === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical'))}</p>
     {!!refs.size && <details open={level >= 1} data-testid="evidence-links"><summary>{t('originSource')}</summary>
       <p className="note">{t('cModelLimit')}</p>

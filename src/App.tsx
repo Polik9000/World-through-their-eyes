@@ -29,7 +29,7 @@ import { buildObserver, isLocalId, localIdOf, areaFeatureId, observerChangeYears
 import { activeAt, areaOf, cultureStrip, locate, nearestHabitable, txt, zoneOf } from './lib/settlement'
 import type { Feature, Perspective } from './lib/types'
 import CoveragePanel from './components/CoveragePanel'
-import { CompareDock, CompareGap, CompareHeader, comparisonView } from './components/CompareControls'
+import { CompareDock, CompareGap, CompareHeader, CompareScope, comparisonView } from './components/CompareControls'
 import CompareKey from './components/CompareKey'
 import { loadAll, loadJourneysRaw, type Loaded } from './lib/data'
 import { knownStopIds, reachedStopIds, stepFrom } from './lib/journey'
@@ -465,6 +465,11 @@ export default function App() {
   const readB = compare && s.comparisonSide === 'B' && !!sideB?.persp
   const record = readB ? sideB : sideA
   const recordPerspective = readB ? perspB : perspective
+  // Explain explicit exclusions before the more general caveat about time windows.
+  const modelGapHint = !record.obs ? undefined
+    : record.obs.evidence === 'attested' ? 'estimateFiltered'
+    : record.obs.access === 'restricted' ? 'reportsFiltered'
+    : readB ? 'cmpRegionHint' : 'traceEnd'
   const setBYear = (yearB: number) => patch({ linkDates: false, yearB })
   const current = record.res.features.get(s.featureId ?? ''), selected = featureMap.get(s.featureId ?? '')
   const primary = current?.primary.claim
@@ -537,6 +542,7 @@ export default function App() {
             <button className="icon-btn tool-btn" aria-pressed={compare} onClick={()=>goMode(compare?'known':'compare')} aria-label={compare?t('p6EndComparison'):t('compare')} title={compare?t('p6EndComparison'):t('compare')}>⇄<span className="tool-label">{compare?t('p6EndComparison'):t('compare')}</span></button>
             <button className="icon-btn tool-btn" data-testid="open-index" onClick={info} aria-label={s.featureId?t('p6Record'):t('overview')} title={s.featureId?t('p6Record'):t('overview')}>≣<span className="tool-label">{s.featureId?t('p6Record'):t('overview')}</span></button></div>
           </div>}
+          {compare && <CompareScope t={t} pointA={!!sideA.obs?.positionBased} regionalB={isLocalId(s.compareB)} noPerspective={noPerspective} />}
           {figNotice && <div className="fig-notice" role="status" data-testid="figure-notice" data-kind={!observerView ? 'mode' : 'locked'}>{figNotice}</div>}
           {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
             onFollow={(id) => goTo(id)} onPick={(zoneId) => patch({ figureLock: localIdOf(zoneId) })} onAuto={() => patch({ figureLock: null })} onEvidence={(e) => patch({ evidence: e })} onRemove={() => patch({ figure: null, figureLock: null })}
@@ -627,7 +633,7 @@ export default function App() {
               playing={playing} onPlay={setPlaying} speed={jspeed} onSpeed={setJspeed} onTime={setJT} onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)}
               selectedSeg={s.journeySeg} onSeg={(id) => patch({ journeySeg: id })} selectedStop={jStopOf?.id ?? null} onStop={(id) => patch({ featureId: id ? journey.stops.find((x) => x.id === id)?.featureId ?? null : null })} />
           )}
-          {(s.mode !== 'journey' || (s.featureId && !jStopOf)) && (s.mode!=='known'||!selected||!primary||evidenceLevel===2) && <InfoPanel background={record.obs?.backgroundRefs} t={t} theme={theme} atlas={atlas} index={index} res={record.res} year={record.res.year} perspectiveId={record.res.perspectiveId} persp={recordPerspective} members={record.obs?.documentedFrom} features={featureMap} featureId={s.featureId} txId={txSel}
+          {(s.mode !== 'journey' || (s.featureId && !jStopOf)) && (s.mode!=='known'||!selected||!primary||evidenceLevel===2) && <InfoPanel modelGapHint={modelGapHint} background={record.obs?.backgroundRefs} t={t} theme={theme} atlas={atlas} index={index} res={record.res} year={record.res.year} perspectiveId={record.res.perspectiveId} persp={recordPerspective} members={record.obs?.documentedFrom} features={featureMap} featureId={s.featureId} txId={txSel}
             onFeature={(id) => { setTxSel(null); patch({ featureId: id }) }} onTx={setTxSel} onYear={readB ? setBYear : setYear} onPerspective={(id, y) => readB ? patch({ compareB: id, yearB: y, linkDates: false }) : goTo(id, y)} onGallery={() => setGallery(true)} />}
         </aside>}
         </>}
@@ -690,7 +696,9 @@ export default function App() {
               {[100,1000,1492,1800,1850,1900,1950,2000,MAX_YEAR].map(y=><button key={y} data-testid={'quick-year-'+y} aria-pressed={s.year===y} onClick={()=>{setYear(y);setPanel(null)}}>{y}</button>)}
             </div>
           </section>}
-          <p>{t('p6ModelledPeriod')}: {displayYear(perspective.existsFrom)} – {displayYear(perspective.existsTo)}</p><h3>{t(figureDrives?'modelYears':'p6AttestationYearsInTheDataset')}</h3><p className="note">{t(figureDrives?'modelYearsHint':'p6TheDateOfASource')}</p><div className="dates">{yearsOf(perspective.id).map(y=><button key={y} aria-pressed={s.year===y} onClick={()=>setYear(y)}>{displayYear(y)}</button>)}</div><h3>{t('p6HistoricalEvents')}</h3><div className="contents">{relevantEvents.list.filter(x=>relevantEvents.rel.has(x.id)).map(e=><button key={e.id} onClick={()=>setYear(e.year)}>{e.title}<small>{displayYear(e.year)}</small></button>)}</div><label>{t('speed')} <select value={speed} onChange={e=>setSpeed(+e.target.value)}>{[10,25,50,100,250].map(v=><option key={v} value={v}>{v} {t('yearsPerSecond')}</option>)}</select></label></>}
+          <p>{t('p6ModelledPeriod')}: {displayYear(perspective.existsFrom)} – {displayYear(perspective.existsTo)}</p><h3>{t(figureDrives?'modelYears':'p6AttestationYearsInTheDataset')}</h3><p className="note">{t(figureDrives?'modelYearsHint':'p6TheDateOfASource')}
+            {figureDrives && s.evidence === 'reconstruction' && ' ' + t('traceEnd')}</p>
+          <div className="dates">{yearsOf(perspective.id).map(y=><button key={y} aria-pressed={s.year===y} onClick={()=>setYear(y)}>{displayYear(y)}</button>)}</div><h3>{t('p6HistoricalEvents')}</h3><div className="contents">{relevantEvents.list.filter(x=>relevantEvents.rel.has(x.id)).map(e=><button key={e.id} onClick={()=>setYear(e.year)}>{e.title}<small>{displayYear(e.year)}</small></button>)}</div><label>{t('speed')} <select value={speed} onChange={e=>setSpeed(+e.target.value)}>{[10,25,50,100,250].map(v=><option key={v} value={v}>{v} {t('yearsPerSecond')}</option>)}</select></label></>}
       </Folio>}
       {(storyMenu || s.story) && <Suspense fallback={null}><StoryPanel t={t} atlas={atlas} storyId={storyMenu ? null : s.story} step={s.storyStep}
         onOpen={(id) => { setStoryMenu(false); patch({ story: id, storyStep: 0 }) }}

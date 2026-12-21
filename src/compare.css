@@ -38,6 +38,25 @@ label.cmp-pick b { color:var(--ok) }
   background:var(--panel);
 }
 .cmp-pick select option,.cmp-pick select optgroup {font:14px var(--sans)}
+.cmp-scope {
+  flex:none;
+  padding:0 6px;
+  font:13px/1.35 var(--sans);
+  text-align:center;
+  color:var(--text);
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+}
+.cmp-scope summary {cursor:pointer;color:var(--accent)}
+.cmp-scope span {display:inline-block;padding:4px 5px}
+.cmp-scope p {max-width:70ch;margin:0 auto 6px;text-wrap:pretty}
+.is-compare .stage>.toast:not(.toast-undo) {
+  width:max-content;
+  overflow-wrap:anywhere;
+  font-size:13px;
+  padding:6px 10px;
+  pointer-events:none;
+}
 .is-compare .cmp-header .yearlink {
   padding-inline:7px;
   font:normal 16px/1.2 var(--serif);
@@ -173,6 +192,8 @@ label.cmp-pick b { color:var(--ok) }
   .is-compare .cmp-header .yearlink {font-size:13px}
 }
 @container (max-width: 355px) {
+  .cmp-scope {font-size:12px;padding-inline:2px}
+  .cmp-scope span {padding-inline:3px}
   .is-compare .cmp-dock>button,.is-compare .cmp-dock>.seg button,
   .is-compare .cmp-header button {min-width:38px;padding-inline:4px}
   .is-compare .cmp-dock>button {font-size:12px}

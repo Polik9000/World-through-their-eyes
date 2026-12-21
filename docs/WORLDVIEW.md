@@ -1,5 +1,7 @@
 # Historical Worldview (Beta)
 
+Each view reconstructs features of a particular cartographic work. Changing the date selects another work. The atlas cannot reconstruct a whole society’s changing worldview from these examples.
+
 Choose **Historical Worldview** from the mode menu. Select a work with the arrows or list, then try the numbered points or their matching text buttons. Switch to today's map and back. The two sides share a question about a feature. Each side has its own geometry. The arrow back to the atlas restores the observer and year.
 
 The five dates refer to works, with copies and later additions explicitly identified. The atlas has no evidence for interpolating a person's imagined coastline between them. The original, unscaled SVG drawings isolate particular relationships. They omit much of the source, including text and ornament. A missing continent here cannot establish what a population knew. Open **Sources and reading** to examine an object or edition.

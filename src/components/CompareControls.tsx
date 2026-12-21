@@ -60,6 +60,7 @@ export function ComparePartner({ t, s, data, lang, b, patch, pause }: Pair & {
     <label className="cmp-pick">
       <b aria-hidden>B</b>
       <select value={s.compareB} aria-label={t('perspectiveB')} title={b.name} data-testid="compare-b"
+        aria-describedby={isLocalId(s.compareB) ? 'cmp-region' : undefined}
         onChange={e => { pause(); patch({ compareB: e.target.value }) }}>
         <optgroup label={t('cmpDocumented')}>{groups.docs.filter(p => dated(p, year)).map(option)}</optgroup>
         <optgroup label={t('cmpLocal')}>{active.filter(p => !p.generic).map(option)}</optgroup>
@@ -92,6 +93,22 @@ export function ComparePartner({ t, s, data, lang, b, patch, pause }: Pair & {
       </div>
     </Folio>}
   </>
+}
+
+/** Use the resolved observer, not the mere presence of a figure. A manual
+ * documentary choice can leave the figure on the map without using it. */
+export function CompareScope({ t, pointA, regionalB, noPerspective }: {
+  t: T; pointA: boolean; regionalB: boolean; noPerspective: boolean
+}) {
+  if (!pointA && !regionalB) return null
+  const labels = <>
+    <span>A · {t(pointA ? 'cmpPoint' : noPerspective ? 'fgNoPerspShort' : 'cmpRecord')}</span>
+    <span>B · {t(regionalB ? 'cmpRegion' : 'cmpRecord')}</span>
+  </>
+  return regionalB ? <details className="cmp-scope" data-testid="compare-scope">
+    <summary>{labels}</summary>
+    <p id="cmp-region">{t('cmpRegionHint')}</p>
+  </details> : <div className="cmp-scope" data-testid="compare-scope">{labels}</div>
 }
 
 /** Missing evidence is described in the frame, never over the other side's
@@ -138,7 +155,7 @@ export function CompareDock({ t, s, patch, children, entries, names, onSelect, s
       <header><h2>{t('cmpKeyTitle')}</h2><button aria-label={t('close')} onClick={() => legend.current?.close()}>×</button></header>
       {children}
     </dialog>
-    <CompareSummary t={t} entries={entries} names={names} single={single} onSelect={onSelect} pause={pause} />
+    <CompareSummary t={t} entries={entries} names={names} single={single} regionalB={isLocalId(s.compareB)} onSelect={onSelect} pause={pause} />
     <button className="cmp-fit" data-testid="compare-fit" onClick={fit}>{fitLabel}</button>
     <button data-testid="compare-tools" aria-haspopup="dialog" aria-label={t('cmpTools')} title={t('cmpTools')} onClick={() => { pause(); showTools(true) }}>•••</button>
     <button data-testid="focus-map" aria-pressed={quiet} aria-label={t('p6FocusMap')} title={t('p6FocusMap')} onClick={onQuiet}>{quiet ? '↙' : '⛶'}</button>
@@ -155,6 +172,7 @@ export function CompareDock({ t, s, patch, children, entries, names, onSelect, s
           </select></label>
           <label><input type="checkbox" checked={s.evidence === 'attested'} onChange={e => patch({ evidence: e.target.checked ? 'attested' : 'reconstruction' })}/> {t('fgEvAttested')}</label>
           <p className="note">{t('cmpLocalHint')}</p>
+          {isLocalId(s.compareB) && <p className="note">{t('cmpRegionHint')}</p>}
         </>}
         <button onClick={action(fit)}>{fitLabel}</button>
         {!svg && <>

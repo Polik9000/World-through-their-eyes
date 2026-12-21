@@ -29,7 +29,7 @@ export default function ContactReader({lang,t,settlement,visit}:Props) {
     </select>
     <h3>{txt(event.name,lang)}</h3>
     {event.context && <p>{txt(event.context,lang)}</p>}
-    <p className="note">{t('contactHint')}</p>
+    <p className="note">{t('contactHint')} {t('traceEnd')}</p>
     <div className="contact-directions">{rows.map(c=>{
       const role = ROLES.find(r=>c.roles[r]==='probable') ?? ROLES.find(r=>c.roles[r])!
       const {lon,lat,name} = c.site!

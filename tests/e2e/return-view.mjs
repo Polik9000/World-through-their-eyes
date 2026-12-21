@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { preview } from 'vite'
 import { chromium } from 'playwright'
 
-const server = await preview({ preview: { host: '127.0.0.1', port: 4192 } })
+// Mount the production build at the Pages project path, including on reload.
+const base = '/World-through-their-eyes/'
+const server = await preview({ base, preview: { host: '127.0.0.1', port: 4192 } })
 const url = server.resolvedUrls.local[0]
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--disable-webgl'] })
 try {
@@ -10,13 +14,24 @@ try {
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   // Simulate a browser that still has the old schema at the public URL.
-  const urls = []
-  page.on('request', request => { if (request.url().endsWith('/settlement.json')) urls.push(request.url()) })
+  const paths = new Set()
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname
+    if (path.endsWith('.json')) paths.add(path)
+  })
   await page.route('**/data/settlement.json', route => route.fulfill({ json: { zones: [] } }))
   const world = page.getByTestId('equal-earth')
   await page.goto(url + '#p=rome&y=100&m=known')
   await world.waitFor()
-  assert.match(urls[0], /assets\/[a-f0-9]{16}\/settlement\.json$/)
+  assert.equal(new URL(page.url()).pathname, base)
+  for (const name of ['atlas', 'geometry', 'land', 'borders', 'settlement', 'cs']) {
+    const bytes = readFileSync('dist/data/' + name + '.json')
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16)
+    const asset = 'assets/' + hash + '/' + name + '.json'
+    assert.ok(paths.has(base + asset), 'Missing versioned Pages request for ' + name)
+    assert.deepEqual(readFileSync('dist/' + asset), bytes)
+  }
+  assert.ok([...paths].every(path => path.startsWith(base + 'assets/')))
   await page.locator('.year-input').fill('117')
   await page.locator('.year-input').press('Enter')
   await page.waitForURL(/p=rome&y=117/)

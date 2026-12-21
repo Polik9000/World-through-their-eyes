@@ -17,7 +17,7 @@ research/*.mjs|py ──▶ data/research/*.json, docs/audits/VERIFICATION_REPOR
 - **State:** URL hash (`urlstate.ts`) holds perspective, year, mode, compare settings — links are shareable.
 - **UI:** `App.tsx` composes Timeline, PerspectivePanel, Legend, InfoPanel, SearchBox, Gallery, About. Below 900px the sidebar and info panel become bottom sheets.
 - **i18n:** `src/i18n/` dictionaries with English fallback.
-- **Performance:** ~1.3 MB JS (354 KB gzip), atlas JSON loaded once; no network after load except gallery images. MapLibre is split into its own chunk (~1.06 MB, app ~236 KB).
+- **Loading.** MapLibre has a separate bundle. The atlas loads its core JSON on startup. The Czech translation, journeys, stories, annotations, scenarios, knowledge chains and historical map diagrams can trigger further requests to the same host. Gallery reproductions use external URLs.
 - **Synthetic fixtures** live only in `tests/fixtures/` and are never imported by the app or the data build.
 - **Fog / globe:** `MapView` hides base land under fog and switches projection with `setProjection` (MapLibre 5).
 - **CI:** `.github/workflows/ci.yml` validates data, runs unit tests, builds, installs Chromium, runs Playwright e2e and checks that the committed research queue/report are reproducible.

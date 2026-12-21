@@ -471,8 +471,19 @@
   "kind": "primary_text",
   "dateFrom": 1154,
   "dateTo": 1154,
-  "verification": "unreviewed",
-  "suggestedEdition": "Opus Geographicum, ed. A. Bombaci et al. (Naples/Rome 1970–84)"
+  "verification": "locator_checked",
+  "suggestedEdition": "Opus Geographicum, ed. A. Bombaci et al. (Naples/Rome 1970–84)",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "https://fr.wikisource.org/wiki/G%C3%A9ographie_%28%C3%89drisi%29/tome_2/climat_4/section_1",
+    "https://fr.wikisource.org/wiki/G%C3%A9ographie_%28%C3%89drisi%29/tome_2/climat_4/section_1"
+   ]
+  }
  },
  {
   "id": "bede",
@@ -926,7 +937,15 @@
   "dateTo": 1992,
   "verification": "locator_checked",
   "suggestedEdition": "In: The History of Cartography vol. 2 book 1 (see hoc2-1)",
-  "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf"
+  "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf"
+   ]
+  }
  },
  {
   "id": "berggren-jones-2000",
@@ -1750,22 +1769,24 @@
   "kind": "primary_text",
   "dateFrom": 646,
   "dateTo": 646,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
   "note": "Twelve-book geographical record presented in 646 (date from Beal's note). It is written in the third person and describes many countries, some by report; it rarely states in so many words that the pilgrim visited a place. Beal's translation carries editorial notes (some citing Hwui-li's Life of Hiuen Tsiang) that say which places the pilgrim visited and which he describes from report. This package uses Beal's Introduction and notes for presence, the main text for descriptions.",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public domain",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
     "https://archive.org/details/siyukibuddhistre01hsuoft",
-    "https://archive.org/details/siyukibuddhistre02hsuoft"
+    "https://archive.org/details/siyukibuddhistre02hsuoft",
+    "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt"
    ],
    "identifiers": {
     "internet_archive": "siyukibuddhistre01hsuoft; siyukibuddhistre02hsuoft"
    }
-  }
+  },
+  "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt"
  },
  {
   "id": "pegolotti-pratica",

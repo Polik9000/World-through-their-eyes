@@ -4,21 +4,19 @@
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
   "total": 642,
-  "queued": 99,
+  "queued": 77,
   "readableViaAutomatedRoute": 3
  },
  "sourcesByQueuedClaims": {
-  "idrisi-nuzhat": 18,
   "ptolemy-geo": 7,
-  "xuanzang-xiyuji": 7,
   "berggren-jones-2000": 6,
+  "idrisi-nuzhat": 6,
   "masudi": 4,
   "hanshu": 4,
   "adam-bremen": 4,
   "strabo": 4,
   "periplus": 4,
   "shiji": 3,
-  "ahmad-1992": 3,
   "sulayman": 3,
   "adomnan": 3,
   "diaz-da-gama": 3,
@@ -62,31 +60,6 @@
   "seneca-nq": 1
  },
  "items": [
-  {
-   "claimId": "al-idrisi-atlantic-ocean-legendary-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "atlantic-ocean",
-   "knowledgeType": "legendary",
-   "currentLevel": "unreviewed",
-   "priority": 51,
-   "readable_now": false,
-   "reasons": [
-    "interpretive classification (legendary) needs a close reading",
-    "marked disputed: competing interpretations must be recorded",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climate 1 (the voyage of the 'Wanderers' (Mughararin) from Lisbon)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
   {
    "claimId": "ptolemy-britain-misconception-150",
    "perspectiveId": "ptolemy",
@@ -557,81 +530,6 @@
    ]
   },
   {
-   "claimId": "al-idrisi-iberia-visited-1120",
-   "perspectiveId": "al-idrisi",
-   "featureId": "iberia",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 34,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ahmad-1992",
-     "locator": "Biography and travels",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "locator_checked",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-maghreb-visited-1120",
-   "perspectiveId": "al-idrisi",
-   "featureId": "maghreb",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 34,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ahmad-1992",
-     "locator": "Biography and travels",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "locator_checked",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-anatolia-visited-1115",
-   "perspectiveId": "al-idrisi",
-   "featureId": "anatolia",
-   "knowledgeType": "visited",
-   "currentLevel": "unreviewed",
-   "priority": 32,
-   "readable_now": false,
-   "reasons": [
-    "marked disputed: competing interpretations must be recorded",
-    "cites only secondary scholarship",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "ahmad-1992",
-     "locator": "Biography and travels",
-     "sourceKind": "secondary_academic",
-     "sourceVerification": "locator_checked",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "abbasid-china-visited-851",
    "perspectiveId": "abbasid",
    "featureId": "china",
@@ -720,151 +618,7 @@
      "sourceId": "idrisi-nuzhat",
      "locator": "Climates 2–4 (central Islamic lands)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-egypt-reliable-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "egypt",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climates 2–4 (central Islamic lands)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-gaul-reliable-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "gaul",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climates 4–6 (Europe)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-germania-reliable-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "germania",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climates 4–6 (Europe)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-levant-reliable-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "levant",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climates 2–4 (central Islamic lands)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-mesopotamia-reliable-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "mesopotamia",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climates 2–4 (central Islamic lands)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-persia-reliable-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "persia",
-   "knowledgeType": "reliable",
-   "currentLevel": "unreviewed",
-   "priority": 28,
-   "readable_now": false,
-   "reasons": [
-    "drawn with a modern country outline",
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climates 2–4 (central Islamic lands)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
@@ -888,7 +642,7 @@
      "sourceId": "idrisi-nuzhat",
      "locator": "Climate 1",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
@@ -912,7 +666,7 @@
      "sourceId": "idrisi-nuzhat",
      "locator": "Climate 1 (Ghana, Wangara)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
@@ -1298,181 +1052,6 @@
      "locator": "Chapters on Pytheas's Britain",
      "sourceKind": "secondary_academic",
      "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "xuanzang-agni-karashahr-visited-629",
-   "perspectiveId": "xuanzang",
-   "featureId": "agni-karashahr",
-   "knowledgeType": "visited",
-   "currentLevel": "locator_confirmed",
-   "priority": 27,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "individual perspective: personal knowledge claims need explicit support",
-    "locator already confirmed"
-   ],
-   "citations": [
-    {
-     "sourceId": "xuanzang-xiyuji",
-     "locator": "Book I, 'O-ki-ni (Agni), Beal vol. 1 pp. 17-18; Introduction p. xix",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "xuanzang-bactra-visited-630",
-   "perspectiveId": "xuanzang",
-   "featureId": "bactra",
-   "knowledgeType": "visited",
-   "currentLevel": "locator_confirmed",
-   "priority": 27,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "individual perspective: personal knowledge claims need explicit support",
-    "locator already confirmed"
-   ],
-   "citations": [
-    {
-     "sourceId": "xuanzang-xiyuji",
-     "locator": "Book I, Po-ho (Balkh), Beal vol. 1 pp. 43-44; note 126 (p. 39)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "xuanzang-bamiyan-visited-630",
-   "perspectiveId": "xuanzang",
-   "featureId": "bamiyan",
-   "knowledgeType": "visited",
-   "currentLevel": "locator_confirmed",
-   "priority": 27,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "individual perspective: personal knowledge claims need explicit support",
-    "locator already confirmed"
-   ],
-   "citations": [
-    {
-     "sourceId": "xuanzang-xiyuji",
-     "locator": "Book I, Fan-yen-na (Bamiyan), Beal vol. 1 pp. 49-53; note 126",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "xuanzang-gaochang-visited-629",
-   "perspectiveId": "xuanzang",
-   "featureId": "gaochang",
-   "knowledgeType": "visited",
-   "currentLevel": "locator_confirmed",
-   "priority": 27,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "individual perspective: personal knowledge claims need explicit support",
-    "locator already confirmed"
-   ],
-   "citations": [
-    {
-     "sourceId": "xuanzang-xiyuji",
-     "locator": "Beal vol. 1, Introduction p. xix; Book I p. 17 (note 48 and transition passage)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "xuanzang-hwo-kunduz-visited-630",
-   "perspectiveId": "xuanzang",
-   "featureId": "hwo-kunduz",
-   "knowledgeType": "visited",
-   "currentLevel": "locator_confirmed",
-   "priority": 27,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "individual perspective: personal knowledge claims need explicit support",
-    "locator already confirmed"
-   ],
-   "citations": [
-    {
-     "sourceId": "xuanzang-xiyuji",
-     "locator": "Beal vol. 1, Book I, note 126 (pp. 38-39)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "xuanzang-kucha-visited-630",
-   "perspectiveId": "xuanzang",
-   "featureId": "kucha",
-   "knowledgeType": "visited",
-   "currentLevel": "locator_confirmed",
-   "priority": 27,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "individual perspective: personal knowledge claims need explicit support",
-    "locator already confirmed"
-   ],
-   "citations": [
-    {
-     "sourceId": "xuanzang-xiyuji",
-     "locator": "Book I, K'iu-chi (Kucha), Beal vol. 1 pp. 19-23; Introduction p. xix",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "xuanzang-xian-visited-629",
-   "perspectiveId": "xuanzang",
-   "featureId": "xian",
-   "knowledgeType": "visited",
-   "currentLevel": "locator_confirmed",
-   "priority": 27,
-   "readable_now": false,
-   "reasons": [
-    "retrospective testimony: date and holder need checking",
-    "individual perspective: personal knowledge claims need explicit support",
-    "locator already confirmed"
-   ],
-   "citations": [
-    {
-     "sourceId": "xuanzang-xiyuji",
-     "locator": "Beal vol. 1, Introduction, 'Hiuen Tsiang', pp. xviii-xix",
-     "sourceKind": "primary_text",
-     "sourceVerification": "source_located",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
@@ -1911,52 +1490,6 @@
    ]
   },
   {
-   "claimId": "al-idrisi-britain-indirect_report-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "britain",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climate 7 (British Isles)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-china-indirect_report-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "china",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climates 1–3 (India, China, Sarandib)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
    "claimId": "al-idrisi-east-africa-coast-indirect_report-1154",
    "perspectiveId": "al-idrisi",
    "featureId": "east-africa-coast",
@@ -1972,53 +1505,7 @@
      "sourceId": "idrisi-nuzhat",
      "locator": "Climate 1 (Zanj)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-india-indirect_report-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "india",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climates 1–3 (India, China, Sarandib)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-ireland-indirect_report-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "ireland",
-   "knowledgeType": "indirect_report",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climate 7 (British Isles)",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
@@ -2041,30 +1528,7 @@
      "sourceId": "idrisi-nuzhat",
      "locator": "Climate 1 (the Sila islands)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
-     "route": "library_or_publisher",
-     "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
-     "automatable": false
-    }
-   ]
-  },
-  {
-   "claimId": "al-idrisi-scandinavia-mentioned-1154",
-   "perspectiveId": "al-idrisi",
-   "featureId": "scandinavia",
-   "knowledgeType": "mentioned",
-   "currentLevel": "unreviewed",
-   "priority": 18,
-   "readable_now": false,
-   "reasons": [
-    "individual perspective: personal knowledge claims need explicit support"
-   ],
-   "citations": [
-    {
-     "sourceId": "idrisi-nuzhat",
-     "locator": "Climate 7",
-     "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false
@@ -2087,7 +1551,7 @@
      "sourceId": "idrisi-nuzhat",
      "locator": "Climates 1–3 (India, China, Sarandib)",
      "sourceKind": "primary_text",
-     "sourceVerification": "unreviewed",
+     "sourceVerification": "locator_checked",
      "route": "library_or_publisher",
      "note": "Modern scholarship or a Loeb/Penguin translation: consult a library; may not be openly accessible.",
      "automatable": false

@@ -1,0 +1,957 @@
+{
+ "batch": "2026-12-21-pilgrim-and-geographer",
+ "checkedOn": "2026-12-21",
+ "checkedBy": "ai_assistant",
+ "method": "For Xuanzang separate the translated geographical text from Beal’s summary of the Life and note 126. For al-Idrisi separate Ahmad’s biographical synthesis from passages in Jaubert. A list of names cannot identify the original informant. Existing IDs are preserved even where their mnemonic disagrees with a correction.",
+ "claims": {
+  "xuanzang-xian-visited-629": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+    "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+    "passageNote": "Beal locates the decision to go west at Chang’an. The pilgrim set out with a priest from Tsing-chau.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
+    "corrections": [
+     "Narrowed the scope and made the separate basis for a visit explicit."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Beal vol. 1, Introduction, 'Hiuen Tsiang', pp. xviii-xix"
+     }
+    ],
+    "description": "Beal locates the decision to go west at Chang’an. The pilgrim set out with a priest from Tsing-chau.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Xuanzang in the translated account and editorial itinerary",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null
+   }
+  },
+  "xuanzang-gaochang-visited-629": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+    "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+    "passageNote": "In Beal’s summary the ruler of Gaochang summoned the pilgrim, tried to keep him there, then sent him on towards Karashahr.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
+    "corrections": [
+     "Narrowed the scope and made the separate basis for a visit explicit."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Beal vol. 1, Introduction p. xix; Book I p. 17 (note 48 and transition passage)"
+     }
+    ],
+    "description": "In Beal’s summary the ruler of Gaochang summoned the pilgrim, tried to keep him there, then sent him on towards Karashahr.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "politics"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Xuanzang in the translated account and editorial itinerary",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null
+   }
+  },
+  "xuanzang-agni-karashahr-visited-629": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+    "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+    "passageNote": "The summary places Agni between Gaochang and Kucha. Book I describes irrigation channels and steep approaches to the main town.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
+    "corrections": [
+     "Narrowed the scope and made the separate basis for a visit explicit."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book I, 'O-ki-ni (Agni), Beal vol. 1 pp. 17-18; Introduction p. xix and Introduction p. xix"
+     }
+    ],
+    "description": "The summary places Agni between Gaochang and Kucha. Book I describes irrigation channels and steep approaches to the main town.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "accessibility"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Xuanzang in the translated account and editorial itinerary",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "xuanzang-kucha-visited-630": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+    "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+    "passageNote": "Beal places the pilgrim at Kucha. The kingdom entry estimates a circuit of 17 to 18 li for the capital and comments on its writing.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
+    "corrections": [
+     "Narrowed the scope and made the separate basis for a visit explicit."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book I, K'iu-chi (Kucha), Beal vol. 1 pp. 19-23; Introduction p. xix"
+     }
+    ],
+    "description": "Beal places the pilgrim at Kucha. The kingdom entry estimates a circuit of 17 to 18 li for the capital and comments on its writing.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "extent",
+     "culture"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Xuanzang in the translated account and editorial itinerary",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "xuanzang-hwo-kunduz-visited-630": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+    "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+    "passageNote": "Beal reconstructs a crossing of the Oxus to Hwo and identifies it tentatively with Kunduz. He places a meeting with the khan’s son there.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
+    "corrections": [
+     "Narrowed the scope and made the separate basis for a visit explicit."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Beal vol. 1, Book I, note 126 (pp. 38-39)"
+     }
+    ],
+    "description": "Beal reconstructs a crossing of the Oxus to Hwo and identifies it tentatively with Kunduz. He places a meeting with the khan’s son there.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "politics"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Xuanzang in the translated account and editorial itinerary",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null
+   }
+  },
+  "xuanzang-bactra-visited-630": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+    "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+    "passageNote": "Beal’s note describes a stay examining relics at Balkh. The kingdom entry separately places the Oxus on its northern side.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
+    "corrections": [
+     "Narrowed the scope and made the separate basis for a visit explicit."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book I, Po-ho (Balkh), Beal vol. 1 pp. 43-44; note 126 (p. 39)"
+     }
+    ],
+    "description": "Beal’s note describes a stay examining relics at Balkh. The kingdom entry separately places the Oxus on its northern side.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "culture"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Xuanzang in the translated account and editorial itinerary",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "xuanzang-bamiyan-visited-630": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+    "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+    "passageNote": "Beal reconstructs a southward journey to Bamiyan. The entry sets the capital beside a valley backed by cliffs in the Snowy Mountains.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
+    "corrections": [
+     "Narrowed the scope and made the separate basis for a visit explicit."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "xuanzang-xiyuji",
+      "locator": "Book I, Fan-yen-na (Bamiyan), Beal vol. 1 pp. 49-53; note 126"
+     }
+    ],
+    "description": "Beal reconstructs a southward journey to Bamiyan. The entry sets the capital beside a valley backed by cliffs in the Snowy Mountains.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Xuanzang in the translated account and editorial itinerary",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-maghreb-visited-1120": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+    "edition": "S. Maqbul Ahmad, History of Cartography 2.1, chapter 7, opening biography and notes 1–3.",
+    "passageNote": "Ahmad places al-Idrisi’s birth in Ceuta around 1100 and reports travel within Morocco. The date shown is a sample from his youth.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "A modern biographical synthesis. The date is approximate and no individual stop in Asia Minor is specified.",
+    "corrections": [
+     "Retained as retrospective biography with a partial date. Age sixteen from c. 1100 suggests c. 1116 for Asia Minor."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ahmad-1992",
+      "locator": "Ch. 7, opening paragraph, Ceuta, Córdoba and the age at first travel"
+     }
+    ],
+    "description": "Ahmad places al-Idrisi’s birth in Ceuta around 1100 and reports travel within Morocco. The date shown is a sample from his youth.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Biographical attribution to al-Idrisi",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "retrospective": true,
+    "evidenceYear": 1992
+   }
+  },
+  "al-idrisi-iberia-visited-1120": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+    "edition": "S. Maqbul Ahmad, History of Cartography 2.1, chapter 7, opening biography and notes 1–3.",
+    "passageNote": "Ahmad reports an education at Córdoba. His account supplies no exact year of study.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "A modern biographical synthesis. The date is approximate and no individual stop in Asia Minor is specified.",
+    "corrections": [
+     "Retained as retrospective biography with a partial date. Age sixteen from c. 1100 suggests c. 1116 for Asia Minor."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ahmad-1992",
+      "locator": "Ch. 7, opening paragraph, Ceuta, Córdoba and the age at first travel"
+     }
+    ],
+    "description": "Ahmad reports an education at Córdoba. His account supplies no exact year of study.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Biographical attribution to al-Idrisi",
+    "earliestPossibleYear": null,
+    "retrospective": true,
+    "evidenceYear": 1992
+   }
+  },
+  "al-idrisi-anatolia-visited-1115": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+    "edition": "S. Maqbul Ahmad, History of Cartography 2.1, chapter 7, opening biography and notes 1–3.",
+    "passageNote": "Ahmad reports a visit to Asia Minor at about sixteen. The year follows from an approximate birth date. No itinerary is given.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "A modern biographical synthesis. The date is approximate and no individual stop in Asia Minor is specified.",
+    "corrections": [
+     "Retained as retrospective biography with a partial date. Age sixteen from c. 1100 suggests c. 1116 for Asia Minor."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ahmad-1992",
+      "locator": "Ch. 7, opening paragraph, Ceuta, Córdoba and the age at first travel"
+     }
+    ],
+    "description": "Ahmad reports a visit to Asia Minor at about sixteen. The year follows from an approximate birth date. No itinerary is given.",
+    "coverage": "partial",
+    "confidence": "disputed",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Biographical attribution to al-Idrisi",
+    "earliestPossibleYear": null,
+    "retrospective": true,
+    "evidenceYear": 1992,
+    "firstDocumentedYear": 1116
+   }
+  },
+  "al-idrisi-egypt-reliable-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "In describing Almería the compilation reports ships arriving from Alexandria. This passage supports awareness of an Egyptian port.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "IV.1, Alméria, valley of Bedjana and harbour"
+     }
+    ],
+    "description": "In describing Almería the compilation reports ships arriving from Alexandria. This passage supports awareness of an Egyptian port.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-levant-reliable-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "The account lists Latakia on the Syrian shore and compares the surroundings of Antioch with Damascus.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "IV.5, Syrian sea, opening coastal list and Antakié"
+     }
+    ],
+    "description": "The account lists Latakia on the Syrian shore and compares the surroundings of Antioch with Damascus.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-mesopotamia-reliable-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "The author places Tikrit west of the Tigris and describes a watercourse irrigating land towards Baghdad.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "IV.6, Tekrit and Dodjail"
+     }
+    ],
+    "description": "The author places Tikrit west of the Tigris and describes a watercourse irrigating land towards Baghdad.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-persia-reliable-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "The itinerary distinguishes the road towards Khorasan from a route towards Nahavand and Isfahan.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "IV.6, road from Carmachîn toward Nehawend and Ispahan, pp. 164–165"
+     }
+    ],
+    "description": "The itinerary distinguishes the road towards Khorasan from a route towards Nahavand and Isfahan.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-gaul-reliable-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "The account locates Normandy by the sea north of the land it calls France and lists Bayeux and Rouen among its towns.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "VI.2, Normandie, list beginning Bayeux"
+     }
+    ],
+    "description": "The account locates Normandy by the sea north of the land it calls France and lists Bayeux and Rouen among its towns.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-germania-reliable-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "The city list includes names rendered as Worms, Mainz, Frankfurt and Cologne. Their grouping cannot establish a modern national territory.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "VI.2, p. 367, Saxony and Frisia, list including Cormiza and Cologne"
+     }
+    ],
+    "description": "The city list includes names rendered as Worms, Mainz, Frankfurt and Cologne. Their grouping cannot establish a modern national territory.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "mentioned",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-britain-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "London is described as inland on a river. The account gives separate distances from Dover to the town and to the river mouth.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "VII.2, Douvres to Londres, pp. 424–425"
+     }
+    ],
+    "description": "London is described as inland on a river. The account gives separate distances from Dover to the town and to the river mouth.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-ireland-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "The translation identifies Berlanda with Ireland and reports sailing times relative to Britain and Scotland. The identifications are interpretive.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "VII.1, Berlanda, p. 422"
+     }
+    ],
+    "description": "The translation identifies Berlanda with Ireland and reports sailing times relative to Britain and Scotland. The identifications are interpretive.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-scandinavia-mentioned-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "The text lists Sweden and Finnmark and treats Norway as an island. The names convey limited awareness of the north.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "VII.3, opening, pp. 427 ff."
+     }
+    ],
+    "description": "The text lists Sweden and Finnmark and treats Norway as an island. The names convey limited awareness of the north.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "mentioned",
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-india-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "The passage on the Euphrates also names the Ganges among major rivers. This is a limited reference to South Asia.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "IV.5, Euphrates, comparison of great rivers, Ganges"
+     }
+    ],
+    "description": "The passage on the Euphrates also names the Ganges among major rivers. This is a limited reference to South Asia.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "mentioned",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-china-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "The author calls one river the Baghanoun of China. Its modern identity is left open.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "IV.5, Euphrates, comparison of great rivers, Baghanoun"
+     }
+    ],
+    "description": "The author calls one river the Baghanoun of China. Its modern identity is left open.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "mentioned",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "al-idrisi-atlantic-ocean-legendary-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://fr.wikisource.org/wiki/G%C3%A9ographie_%28%C3%89drisi%29/tome_2/climat_4/section_1",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+    "passageNote": "A story sends eight relatives from Lisbon to investigate the ocean. It recounts their captivity and a blindfolded departure. It supplies no securely identifiable western landfall.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+    "corrections": [
+     "Replaced the generic climate citation and unsupported channel attribution with the specific passage. The Lisbon narrative belongs in IV.1."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "IV.1, Lichbona, Maghrourin narrative after the street by the baths"
+     }
+    ],
+    "description": "A story sends eight relatives from Lisbon to investigate the ocean. It recounts their captivity and a blindfolded departure. It supplies no securely identifiable western landfall.",
+    "coverage": "partial",
+    "confidence": "disputed",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Idrisi’s compilation at Roger’s court",
+    "knowledgeType": "legendary",
+    "interpretationNotes": null
+   }
+  }
+ },
+ "sources": {
+  "xuanzang-xiyuji": {
+   "verification": "locator_checked",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public domain",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://archive.org/details/siyukibuddhistre01hsuoft",
+     "https://archive.org/details/siyukibuddhistre02hsuoft",
+     "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt"
+    ],
+    "identifiers": {
+     "internet_archive": "siyukibuddhistre01hsuoft; siyukibuddhistre02hsuoft"
+    }
+   },
+   "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt"
+  },
+  "ahmad-1992": {
+   "verification": "locator_checked",
+   "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf"
+    ]
+   }
+  },
+  "idrisi-nuzhat": {
+   "verification": "locator_checked",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+     "https://fr.wikisource.org/wiki/G%C3%A9ographie_%28%C3%89drisi%29/tome_2/climat_4/section_1",
+     "https://fr.wikisource.org/wiki/G%C3%A9ographie_%28%C3%89drisi%29/tome_2/climat_4/section_1"
+    ]
+   }
+  }
+ }
+}

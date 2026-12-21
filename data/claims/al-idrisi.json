@@ -10,14 +10,41 @@
   "citations": [
    {
     "sourceId": "ahmad-1992",
-    "locator": "Biography and travels"
+    "locator": "Ch. 7, opening paragraph, Ceuta, Córdoba and the age at first travel"
    }
   ],
-  "description": "Born at Ceuta; studied in Córdoba. Evidence for his personal travels comes from his own text and later biographers.",
+  "description": "Ahmad places al-Idrisi’s birth in Ceuta around 1100 and reports travel within Morocco. The date shown is a sample from his youth.",
   "historicalName": "al-Maghrib",
-  "howKnown": "Birth and education",
-  "earliestPossibleYear": 1100,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+   "edition": "S. Maqbul Ahmad, History of Cartography 2.1, chapter 7, opening biography and notes 1–3.",
+   "passageNote": "Ahmad places al-Idrisi’s birth in Ceuta around 1100 and reports travel within Morocco. The date shown is a sample from his youth.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A modern biographical synthesis. The date is approximate and no individual stop in Asia Minor is specified.",
+   "corrections": [
+    "Retained as retrospective biography with a partial date. Age sixteen from c. 1100 suggests c. 1116 for Asia Minor."
+   ]
+  },
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Biographical attribution to al-Idrisi",
+  "retrospective": true,
+  "evidenceYear": 1992
  },
  {
   "id": "al-idrisi-iberia-visited-1120",
@@ -30,13 +57,40 @@
   "citations": [
    {
     "sourceId": "ahmad-1992",
-    "locator": "Biography and travels"
+    "locator": "Ch. 7, opening paragraph, Ceuta, Córdoba and the age at first travel"
    }
   ],
-  "description": "Studied in Córdoba.",
+  "description": "Ahmad reports an education at Córdoba. His account supplies no exact year of study.",
   "historicalName": "al-Andalus",
-  "earliestPossibleYear": 1110,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+   "edition": "S. Maqbul Ahmad, History of Cartography 2.1, chapter 7, opening biography and notes 1–3.",
+   "passageNote": "Ahmad reports an education at Córdoba. His account supplies no exact year of study.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A modern biographical synthesis. The date is approximate and no individual stop in Asia Minor is specified.",
+   "corrections": [
+    "Retained as retrospective biography with a partial date. Age sixteen from c. 1100 suggests c. 1116 for Asia Minor."
+   ]
+  },
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Biographical attribution to al-Idrisi",
+  "retrospective": true,
+  "evidenceYear": 1992
  },
  {
   "id": "al-idrisi-italy-visited-1138",
@@ -86,99 +140,226 @@
   "perspectiveId": "al-idrisi",
   "featureId": "anatolia",
   "knowledgeType": "visited",
-  "firstDocumentedYear": 1115,
+  "firstDocumentedYear": 1116,
   "confidence": "disputed",
   "evidenceType": "secondary_academic",
   "citations": [
    {
     "sourceId": "ahmad-1992",
-    "locator": "Biography and travels"
+    "locator": "Ch. 7, opening paragraph, Ceuta, Córdoba and the age at first travel"
    }
   ],
-  "description": "Some scholars accept travels in Asia Minor; the evidence is weak.",
+  "description": "Ahmad reports a visit to Asia Minor at about sixteen. The year follows from an approximate birth date. No itinerary is given.",
   "historicalName": "Bilad al-Rum",
-  "earliestPossibleYear": 1110,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+   "edition": "S. Maqbul Ahmad, History of Cartography 2.1, chapter 7, opening biography and notes 1–3.",
+   "passageNote": "Ahmad reports a visit to Asia Minor at about sixteen. The year follows from an approximate birth date. No itinerary is given.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A modern biographical synthesis. The date is approximate and no individual stop in Asia Minor is specified.",
+   "corrections": [
+    "Retained as retrospective biography with a partial date. Age sixteen from c. 1100 suggests c. 1116 for Asia Minor."
+   ]
+  },
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Biographical attribution to al-Idrisi",
+  "retrospective": true,
+  "evidenceYear": 1992
  },
  {
   "id": "al-idrisi-egypt-reliable-1154",
   "perspectiveId": "al-idrisi",
   "featureId": "egypt",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1154,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climates 2–4 (central Islamic lands)"
+    "locator": "IV.1, Alméria, valley of Bedjana and harbour"
    }
   ],
-  "description": "Information compiled from earlier geographers (Ibn Hawqal, al-Masudi) and informants at the Sicilian court.",
+  "description": "In describing Almería the compilation reports ships arriving from Alexandria. This passage supports awareness of an Egyptian port.",
   "historicalName": "Misr",
-  "howKnown": "Written sources and informants",
-  "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "In describing Almería the compilation reports ships arriving from Alexandria. This passage supports awareness of an Egyptian port.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-levant-reliable-1154",
   "perspectiveId": "al-idrisi",
   "featureId": "levant",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1154,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climates 2–4 (central Islamic lands)"
+    "locator": "IV.5, Syrian sea, opening coastal list and Antakié"
    }
   ],
-  "description": "Information compiled from earlier geographers (Ibn Hawqal, al-Masudi) and informants at the Sicilian court.",
+  "description": "The account lists Latakia on the Syrian shore and compares the surroundings of Antioch with Damascus.",
   "historicalName": "ash-Sham",
-  "howKnown": "Written sources and informants",
-  "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "The account lists Latakia on the Syrian shore and compares the surroundings of Antioch with Damascus.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-mesopotamia-reliable-1154",
   "perspectiveId": "al-idrisi",
   "featureId": "mesopotamia",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1154,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climates 2–4 (central Islamic lands)"
+    "locator": "IV.6, Tekrit and Dodjail"
    }
   ],
-  "description": "Information compiled from earlier geographers (Ibn Hawqal, al-Masudi) and informants at the Sicilian court.",
+  "description": "The author places Tikrit west of the Tigris and describes a watercourse irrigating land towards Baghdad.",
   "historicalName": "al-Iraq",
-  "howKnown": "Written sources and informants",
-  "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "The author places Tikrit west of the Tigris and describes a watercourse irrigating land towards Baghdad.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-persia-reliable-1154",
   "perspectiveId": "al-idrisi",
   "featureId": "persia",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1154,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climates 2–4 (central Islamic lands)"
+    "locator": "IV.6, road from Carmachîn toward Nehawend and Ispahan, pp. 164–165"
    }
   ],
-  "description": "Information compiled from earlier geographers (Ibn Hawqal, al-Masudi) and informants at the Sicilian court.",
+  "description": "The itinerary distinguishes the road towards Khorasan from a route towards Nahavand and Isfahan.",
   "historicalName": "Fars",
-  "howKnown": "Written sources and informants",
-  "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "The itinerary distinguishes the road towards Khorasan from a route towards Nahavand and Isfahan.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-arabia-reliable-1154",
@@ -204,41 +385,91 @@
   "id": "al-idrisi-gaul-reliable-1154",
   "perspectiveId": "al-idrisi",
   "featureId": "gaul",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1154,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climates 4–6 (Europe)"
+    "locator": "VI.2, Normandie, list beginning Bayeux"
    }
   ],
-  "description": "Information from Norman and Italian informants at the court.",
+  "description": "The account locates Normandy by the sea north of the land it calls France and lists Bayeux and Rouen among its towns.",
   "historicalName": "Ifranja",
-  "howKnown": "Informants at Roger II's court",
-  "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "The account locates Normandy by the sea north of the land it calls France and lists Bayeux and Rouen among its towns.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-germania-reliable-1154",
   "perspectiveId": "al-idrisi",
   "featureId": "germania",
-  "knowledgeType": "reliable",
+  "knowledgeType": "mentioned",
   "firstDocumentedYear": 1154,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climates 4–6 (Europe)"
+    "locator": "VI.2, p. 367, Saxony and Frisia, list including Cormiza and Cologne"
    }
   ],
-  "description": "Information from Norman and Italian informants at the court.",
+  "description": "The city list includes names rendered as Worms, Mainz, Frankfurt and Cologne. Their grouping cannot establish a modern national territory.",
   "historicalName": "Jarmaniya",
-  "howKnown": "Informants at Roger II's court",
-  "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "The city list includes names rendered as Worms, Mainz, Frankfurt and Cologne. Their grouping cannot establish a modern national territory.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+   ]
+  },
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-britain-indirect_report-1154",
@@ -246,17 +477,43 @@
   "featureId": "britain",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1154,
-  "confidence": "uncertain",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climate 7 (British Isles)"
+    "locator": "VII.2, Douvres to Londres, pp. 424–425"
    }
   ],
-  "description": "Described from second-hand information.",
-  "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "description": "London is described as inland on a river. The account gives separate distances from Dover to the town and to the river mouth.",
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "London is described as inland on a river. The account gives separate distances from Dover to the town and to the river mouth.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "connectivity"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-ireland-indirect_report-1154",
@@ -264,17 +521,42 @@
   "featureId": "ireland",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1154,
-  "confidence": "uncertain",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climate 7 (British Isles)"
+    "locator": "VII.1, Berlanda, p. 422"
    }
   ],
-  "description": "Described from second-hand information.",
-  "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "description": "The translation identifies Berlanda with Ireland and reports sailing times relative to Britain and Scotland. The identifications are interpretive.",
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "The translation identifies Berlanda with Ireland and reports sailing times relative to Britain and Scotland. The identifications are interpretive.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-scandinavia-mentioned-1154",
@@ -282,57 +564,132 @@
   "featureId": "scandinavia",
   "knowledgeType": "mentioned",
   "firstDocumentedYear": 1154,
-  "confidence": "uncertain",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climate 7"
+    "locator": "VII.3, opening, pp. 427 ff."
    }
   ],
-  "description": "Northern lands are named but their layout is unclear.",
-  "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "description": "The text lists Sweden and Finnmark and treats Norway as an island. The names convey limited awareness of the north.",
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "The text lists Sweden and Finnmark and treats Norway as an island. The names convey limited awareness of the north.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+   ]
+  },
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-india-indirect_report-1154",
   "perspectiveId": "al-idrisi",
   "featureId": "india",
-  "knowledgeType": "indirect_report",
+  "knowledgeType": "mentioned",
   "firstDocumentedYear": 1154,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climates 1–3 (India, China, Sarandib)"
+    "locator": "IV.5, Euphrates, comparison of great rivers, Ganges"
    }
   ],
-  "description": "From earlier Arabic geographers and merchants.",
+  "description": "The passage on the Euphrates also names the Ganges among major rivers. This is a limited reference to South Asia.",
   "historicalName": "Hind",
-  "howKnown": "Earlier Arabic geography",
-  "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "The passage on the Euphrates also names the Ganges among major rivers. This is a limited reference to South Asia.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+   ]
+  },
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-china-indirect_report-1154",
   "perspectiveId": "al-idrisi",
   "featureId": "china",
-  "knowledgeType": "indirect_report",
+  "knowledgeType": "mentioned",
   "firstDocumentedYear": 1154,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climates 1–3 (India, China, Sarandib)"
+    "locator": "IV.5, Euphrates, comparison of great rivers, Baghanoun"
    }
   ],
-  "description": "From earlier Arabic geographers and merchants.",
+  "description": "The author calls one river the Baghanoun of China. Its modern identity is left open.",
   "historicalName": "Sin",
-  "howKnown": "Earlier Arabic geography",
-  "earliestPossibleYear": 1138,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "The author calls one river the Baghanoun of China. Its modern identity is left open.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Used only the geographic content of this passage. No blanket reliability or specific informant is inferred."
+   ]
+  },
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-sri-lanka-indirect_report-1154",
@@ -486,12 +843,38 @@
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climate 1 (the voyage of the 'Wanderers' (Mughararin) from Lisbon)"
+    "locator": "IV.1, Lichbona, Maghrourin narrative after the street by the baths"
    }
   ],
-  "description": "Reports that adventurers from Lisbon sailed into the Sea of Darkness and returned.",
+  "description": "A story sends eight relatives from Lisbon to investigate the ocean. It recounts their captivity and a blindfolded departure. It supplies no securely identifiable western landfall.",
   "historicalName": "Bahr al-Zulumat",
-  "interpretationNotes": "Historicity uncertain."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://fr.wikisource.org/wiki/G%C3%A9ographie_%28%C3%89drisi%29/tome_2/climat_4/section_1",
+   "edition": "P. A. Jaubert (tr.), Géographie d’Edrisi, tome II (1840). French translation including editorial identifications. Locators use section, local wording and printed pages where available.",
+   "passageNote": "A story sends eight relatives from Lisbon to investigate the ocean. It recounts their captivity and a blindfolded departure. It supplies no securely identifiable western landfall.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The date refers to the work. Jaubert supplies modern glosses. Neither the immediate informant nor the dimensions of the modern region can be established here.",
+   "corrections": [
+    "Replaced the generic climate citation and unsupported channel attribution with the specific passage. The Lisbon narrative belongs in IV.1."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Idrisi’s compilation at Roger’s court"
  },
  {
   "id": "al-idrisi-indian-ocean-misconception-1154",

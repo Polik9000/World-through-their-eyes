@@ -100,7 +100,7 @@ export const en = {
   cver_unreviewed: 'Unreviewed', cver_source_located: 'Source located', cver_locator_confirmed: 'Locator confirmed', cver_passage_supports: 'Passage read (AI check, not expert)', cver_expert_reviewed: 'Expert reviewed',
   cverHint: 'Verification of this claim. “Passage read” means an AI assistant read the cited passage; it is not expert review.',
   ver_source_located: 'Source located',
-  verDetails: 'Verification details', verBy: 'Checked by', verOn: 'Checked on', verEdition: 'Edition consulted', verPassage: 'What the passage says', verCorrections: 'Corrections made', verCompeting: 'Competing interpretations', verUncertainty: 'Uncertainty',
+  verDetails: 'Verification details', verBy: 'Checked by', verChecks: 'Checks', by_ai_assistant: 'AI assistant', by_human_researcher: 'human researcher', by_qualified_expert: 'qualified expert', verOn: 'Checked on', verEdition: 'Edition consulted', verPassage: 'What the passage says', verCorrections: 'Corrections made', verCompeting: 'Competing interpretations', verUncertainty: 'Uncertainty',
   chk_locator: 'Locator', chk_passageSupportsClaim: 'Passage supports claim', chk_perspective: 'Perspective', chk_date: 'Date', chk_place: 'Place', chk_classification: 'Classification',
   chk_confirmed: 'confirmed', chk_partial: 'partial', chk_not_supported: 'not supported', chk_unchecked: 'not checked',
   gq_point: 'Single point', gq_route: 'Route (approximate vertices)', gq_coastline: 'Coastline segment (approximate)', gq_approximate_region: 'Approximate region', gq_schematic_circle: 'Schematic circle (illustrative)', gq_modern_reference: 'Modern country outline (reference only)',

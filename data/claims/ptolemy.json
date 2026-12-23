@@ -9,35 +9,88 @@
   "evidenceType": "primary_source",
   "citations": [
    {
+    "sourceId": "toomer-dsb-ptolemy",
+    "locator": "Opening paragraphs, dates and place of the observations"
+   },
+   {
     "sourceId": "almagest",
-    "locator": "Observations dated 127–141 CE"
+    "locator": "IV.6, eclipses of Hadrian’s years 17, 19 and 20"
    }
   ],
-  "description": "Ptolemy made his astronomical observations at Alexandria; there is no evidence that he travelled widely.",
+  "description": "Ptolemy’s dated observations run from 26 March 127 to 2 February 141. Alexandria is the only place he names for them, and he says he observed three eclipses there himself.",
   "historicalName": "Alexandreia",
-  "howKnown": "Residence in Alexandria",
-  "earliestPossibleYear": 127,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://mathshistory.st-andrews.ac.uk/DSB/Ptolemy.pdf",
+   "edition": "G. J. Toomer, Ptolemy, Dictionary of Scientific Biography; eclipses checked in K. Manitius’s German Almagest, vol. 1, Internet Archive OCR.",
+   "passageNote": "Ptolemy’s dated observations run from 26 March 127 to 2 February 141. Alexandria is the only place he names for them, and he says he observed three eclipses there himself.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The dates come from Toomer. Where Ptolemy was born and whether he travelled are unknown.",
+   "corrections": [
+    "Added the two limiting dates and the eclipse passage."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_experienced"
  },
  {
   "id": "ptolemy-egypt-visited-127",
   "perspectiveId": "ptolemy",
   "featureId": "egypt",
-  "knowledgeType": "visited",
-  "firstDocumentedYear": 127,
-  "confidence": "secure",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 150,
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "almagest",
-    "locator": "Observations dated 127–141 CE"
+    "sourceId": "ptolemy-geo",
+    "locator": "4.5, Delta waterways and nomes of Alexandria and Andropolis"
    }
   ],
-  "description": "Ptolemy made his astronomical observations at Alexandria; there is no evidence that he travelled widely.",
+  "description": "The Delta catalogue groups settlements under districts including Alexandria and Andropolis.",
   "historicalName": "Aigyptos",
-  "howKnown": "Residence in Alexandria",
-  "earliestPossibleYear": 127,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/5%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "The Delta catalogue groups settlements under districts including Alexandria and Andropolis.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Replaced an Egypt-wide visit inferred from observations in one city with a geographical entry dated to the work."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-italy-reliable-150",
@@ -45,24 +98,46 @@
   "featureId": "italy",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "3.1, p. 71, western and northern limits"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy uses the Alps, the mouth of the Varus and the Adriatic shore to describe the limits of Italy.",
   "historicalName": "Italia",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/3/1%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "Ptolemy uses the Alps, the mouth of the Varus and the Adriatic shore to describe the limits of Italy.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "extent",
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-greece-reliable-150",
@@ -70,24 +145,45 @@
   "featureId": "greece",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "3.14, Achaia and the Peloponnese"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy gives coordinates for Athens, Corinth, Argos and many other towns, capes and islands of Achaia and the Peloponnese.",
   "historicalName": "Hellas",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy gives coordinates for Athens, Corinth, Argos and many other towns, capes and islands of Achaia and the Peloponnese.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+   "corrections": [
+    "Replaced a shared description of all regions with the section that lists this one."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "existence"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-anatolia-reliable-150",
@@ -95,24 +191,45 @@
   "featureId": "anatolia",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "5.1, western boundary and coastal catalogue"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "The entry for Pontus and Bithynia begins its coastal list at the Bosporus and includes Chalcedon.",
   "historicalName": "Asia (Mikra)",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
-  "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/5/1%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "The entry for Pontus and Bithynia begins its coastal list at the Bosporus and includes Chalcedon.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-levant-reliable-150",
@@ -120,24 +237,45 @@
   "featureId": "levant",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "5.15–5.17, Syria, Palestine and Arabia Petraea"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy lists the cities of Syria district by district, among them Antioch, Apamea and Emesa, and continues with Palestine and Arabia Petraea.",
   "historicalName": "Syria / Phoinike",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy lists the cities of Syria district by district, among them Antioch, Apamea and Emesa, and continues with Palestine and Arabia Petraea.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+   "corrections": [
+    "Replaced a shared description of all regions with the section that lists this one."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "existence"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-iberia-reliable-150",
@@ -145,24 +283,46 @@
   "featureId": "iberia",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "2.3, opening division of Hispania and the Ana"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "The catalogue divides Hispania into three provinces and follows the Ana to the border of Lusitania.",
   "historicalName": "Hispania",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/3%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "The catalogue divides Hispania into three provinces and follows the Ana to the border of Lusitania.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "politics"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-gaul-reliable-150",
@@ -170,24 +330,45 @@
   "featureId": "gaul",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "2.7, p. 59, ocean shore after the Liger"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "The coast of Lugdunensis is ordered from the mouth of the Liger past harbours to the Gabaeum headland.",
   "historicalName": "Gallia",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
-  "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/7%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "The coast of Lugdunensis is ordered from the mouth of the Liger past harbours to the Gabaeum headland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-germania-reliable-150",
@@ -195,24 +376,46 @@
   "featureId": "germania",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "2.10, interior peoples, Suevi and Burguntae"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "The text arranges peoples of the interior relative to the Elbe and the Vistula, including the Semnones east of the Elbe.",
   "historicalName": "Germania Magna",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/gazetteer/Periods/Roman/_Texts/Ptolemy/2/10/limited.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "The text arranges peoples of the interior relative to the Elbe and the Vistula, including the Semnones east of the Elbe.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "direction",
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-black-sea-steppe-reliable-150",
@@ -220,24 +423,45 @@
   "featureId": "black-sea-steppe",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "3.5, southern limit and Pontic shore"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "On the southern edge of European Sarmatia the catalogue distinguishes the mouths of the Borysthenes and Hypanis.",
   "historicalName": "Skythia / Sarmatia",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/3/5%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "On the southern edge of European Sarmatia the catalogue distinguishes the mouths of the Borysthenes and Hypanis.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-persia-reliable-150",
@@ -245,24 +469,45 @@
   "featureId": "persia",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "6.4, Persis"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy sets the borders of Persis and gives coordinates for its coast and inland towns, among them Persepolis and Pasargadae.",
   "historicalName": "Persis",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy sets the borders of Persis and gives coordinates for its coast and inland towns, among them Persepolis and Pasargadae.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+   "corrections": [
+    "Replaced a shared description of all regions with the section that lists this one."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "existence"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-mesopotamia-reliable-150",
@@ -270,24 +515,45 @@
   "featureId": "mesopotamia",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "5.18, Mesopotamia"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy bounds Mesopotamia by the Euphrates and Tigris and lists places along both rivers and inland, among them Edessa, Nisibis and Seleucia.",
   "historicalName": "Mesopotamia",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy bounds Mesopotamia by the Euphrates and Tigris and lists places along both rivers and inland, among them Edessa, Nisibis and Seleucia.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+   "corrections": [
+    "Replaced a shared description of all regions with the section that lists this one."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "existence"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-arabia-reliable-150",
@@ -295,24 +561,45 @@
   "featureId": "arabia",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "6.7, Arabia Felix"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy follows the coast of Arabia Felix from the Gulf of Aqaba round to the Persian Gulf and lists inland places, among them Makoraba.",
   "historicalName": "Arabia",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy follows the coast of Arabia Felix from the Gulf of Aqaba round to the Persian Gulf and lists inland places, among them Makoraba.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+   "corrections": [
+    "Replaced a shared description of all regions with the section that lists this one."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "existence"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-maghreb-reliable-150",
@@ -320,24 +607,45 @@
   "featureId": "maghreb",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "4.1, inland towns of Tingitana"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "The inland list for Mauretania Tingitana gives separate positions for Lix, Banasa and Volubilis.",
   "historicalName": "Mauretania",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/1%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "The inland list for Mauretania Tingitana gives separate positions for Lix, Banasa and Volubilis.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-libya-reliable-150",
@@ -345,24 +653,46 @@
   "featureId": "libya",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "4.4, western limit and coast towards Darnis"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy places the Greater Syrtis at the western margin of Cyrenaica and lists coastal landmarks towards Darnis.",
   "historicalName": "Libye / Kyrene",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
-  "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/4%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "Ptolemy places the Greater Syrtis at the western margin of Cyrenaica and lists coastal landmarks towards Darnis.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "extent",
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-britain-misconception-150",
@@ -375,13 +705,39 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "2.2–3 (Albion and Ierne)"
+    "locator": "2.3.1 and 2.3.4, the coasts of Albion"
    }
   ],
-  "description": "Ptolemy's Britain is a recognisable island, but Scotland is rotated to point east, a well-known distortion.",
+  "description": "Ptolemy’s northern coast of Albion runs east from the Novantae at 21° to Cape Tarvedum at 31° 20′, while the latitude hardly changes. Scotland therefore lies on its side.",
   "historicalName": "Albion",
-  "earliestPossibleYear": 127,
-  "coverage": "full"
+  "earliestPossibleYear": null,
+  "coverage": "full",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy’s northern coast of Albion runs east from the Novantae at 21° to Cape Tarvedum at 31° 20′, while the latitude hardly changes. Scotland therefore lies on its side.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions. The turn is read off the coordinates; Ptolemy does not comment on it.",
+   "corrections": [
+    "Tied the distortion to two sets of coordinates."
+   ]
+  },
+  "howKnown": null,
+  "dimensions": [
+   "shape",
+   "direction"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-ireland-reliable-150",
@@ -394,12 +750,38 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "2.2 (Iouernia)"
+    "locator": "2.1, east coast from Sacrum to Robogdium"
    }
   ],
-  "description": "Coordinates for the coast and peoples of Ireland.",
+  "description": "The eastern coast of Hibernia is described by a sequence of river mouths, towns including Eblana, and headlands.",
   "historicalName": "Iouernia",
-  "earliestPossibleYear": 127
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/1%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "The eastern coast of Hibernia is described by a sequence of river mouths, towns including Eblana, and headlands.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-thule-mentioned-150",
@@ -412,13 +794,40 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "1.7 (the parallel of Thule)"
+    "locator": "2.2, islands above the Orcades"
    }
   ],
-  "description": "Thule's parallel (63°N) defines the northern limit of the habitable world in Ptolemy.",
+  "description": "Thule is placed beyond the Orkneys with its centre at 63 degrees north in the table. Its identification remains open.",
   "historicalName": "Thule",
-  "earliestPossibleYear": 127,
-  "interpretationNotes": "Ptolemy's 63°N is a theoretical limit, not a measured place."
+  "earliestPossibleYear": null,
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/2%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "Thule is placed beyond the Orkneys with its centre at 63 degrees north in the table. Its identification remains open.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "direction",
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-scandinavia-misconception-150",
@@ -426,17 +835,44 @@
   "featureId": "scandinavia",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 150,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "2.11 (Scandia and the Cimbrian peninsula)"
+    "locator": "2.10, Scandiae, final island list"
    }
   ],
-  "description": "Scandinavia appears as islands off the north coast of Germany.",
+  "description": "The catalogue represents Scandia as the largest of four islands east of the Cimbrian peninsula. Its equation with part of mainland Scandinavia is interpretive.",
   "historicalName": "Skandia",
-  "earliestPossibleYear": 127
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/gazetteer/Periods/Roman/_Texts/Ptolemy/2/10/limited.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "The catalogue represents Scandia as the largest of four islands east of the Cimbrian peninsula. Its equation with part of mainland Scandinavia is interpretive.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "shape",
+   "direction"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-india-reliable-150",
@@ -449,13 +885,38 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "7.1–7.2 (India within and beyond the Ganges)"
+    "locator": "VII.1 §§1–2, India within the Ganges"
    }
   ],
-  "description": "Detailed catalogue, but with a distorted shape.",
-  "historicalName": "India intra et extra Gangem",
-  "earliestPossibleYear": 127,
-  "coverage": "partial"
+  "description": "The description distinguishes the Ganges as an eastern limit and enumerates several mouths of the Indus.",
+  "historicalName": "India intra Gangem",
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+   "edition": "J. W. McCrindle, Ancient India as Described by Ptolemy (1885), ed. S. Majumdar Sastri, 1927 reprint.",
+   "passageNote": "The description distinguishes the Ganges as an eastern limit and enumerates several mouths of the Indus.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. McCrindle’s transliterations and identifications are editorial. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-sri-lanka-misconception-150",
@@ -463,18 +924,44 @@
   "featureId": "sri-lanka",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "7.4 (Taprobane)"
+    "locator": "VII.4 §§1–5, North Cape to Ketaion. Compare introduction p. xxi."
    }
   ],
-  "description": "The island is drawn many times larger than it is, extending south of the equator.",
+  "description": "The table stretches Taprobane from well north of the equator to capes south of it. This exaggerates Sri Lanka’s north–south extent.",
   "historicalName": "Taprobane",
-  "earliestPossibleYear": 127,
-  "interpretationNotes": "Overstated size is documented; the exact dimensions in the table require review."
+  "earliestPossibleYear": null,
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+   "edition": "J. W. McCrindle, Ancient India as Described by Ptolemy (1885), ed. S. Majumdar Sastri, 1927 reprint.",
+   "passageNote": "The table stretches Taprobane from well north of the equator to capes south of it. This exaggerates Sri Lanka’s north–south extent.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. McCrindle’s transliterations and identifications are editorial. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "extent"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-golden-chersonese-indirect_report-150",
@@ -482,23 +969,49 @@
   "featureId": "golden-chersonese",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 150,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "7.2 (Aurea Chersonesus)"
+    "locator": "I.14 §§1–2, voyage via Zaba"
    }
   ],
-  "description": "The Golden Peninsula east of India.",
+  "description": "In a sailing report passed on by Marinus, the Golden Peninsula precedes Zaba on the way to Kattigara. Its precise limits are unresolved.",
   "historicalName": "Aurea Chersonesus",
-  "earliestPossibleYear": 127,
-  "interpretationNotes": "Identification with the Malay peninsula is conventional but debated."
+  "earliestPossibleYear": null,
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+   "edition": "J. W. McCrindle, Ancient India as Described by Ptolemy (1885), ed. S. Majumdar Sastri, 1927 reprint.",
+   "passageNote": "In a sailing report passed on by Marinus, the Golden Peninsula precedes Zaba on the way to Kattigara. Its precise limits are unresolved.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. McCrindle’s transliterations and identifications are editorial. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-china-indirect_report-150",
   "perspectiveId": "ptolemy",
-  "featureId": "china",
+  "featureId": "sera-metropolis",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 150,
   "confidence": "probable",
@@ -506,19 +1019,44 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "1.11–12 (Marinus's report of Maës Titianus's traders and the Stone Tower); 6.16 (Serica); 7.3 (Sinae)"
+    "locator": "I.11 §§4–7, text on Sera and Maes, excluding nn. 9–12"
    }
   ],
-  "description": "The route to Sera, the capital of Serica, is based on agents of a Macedonian trader (Maës Titianus) known only through Marinus.",
-  "historicalName": "Sinai / Serike",
-  "howKnown": "Merchants' reports via Marinus of Tyre",
-  "earliestPossibleYear": 100,
-  "coverage": "partial"
+  "description": "Marinus attributes information on the journey to Sera to agents sent by Maes. The merchant did not make the journey himself in this account.",
+  "historicalName": "Sera",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+   "edition": "J. W. McCrindle, Ancient India as Described by Ptolemy (1885), ed. S. Majumdar Sastri, 1927 reprint.",
+   "passageNote": "Marinus attributes information on the journey to Sera to agents sent by Maes. The merchant did not make the journey himself in this account.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. McCrindle’s transliterations and identifications are editorial. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Removed the equation of the Seres and Sinai with the whole of China."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-tarim-basin-indirect_report-150",
   "perspectiveId": "ptolemy",
-  "featureId": "tarim-basin",
+  "featureId": "stone-tower",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 150,
   "confidence": "probable",
@@ -526,14 +1064,40 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "1.11–12 (Marinus's report of Maës Titianus's traders and the Stone Tower); 6.16 (Serica); 7.3 (Sinae)"
+    "locator": "I.12 §§1, 8–9, turns before the Stone Tower"
    }
   ],
-  "description": "The route to Sera, the capital of Serica, is based on agents of a Macedonian trader (Maës Titianus) known only through Marinus.",
-  "historicalName": "Serike",
-  "howKnown": "Merchants' reports via Marinus of Tyre",
-  "earliestPossibleYear": 100,
-  "coverage": "partial"
+  "description": "The itinerary bends through the mountains before reaching the Stone Tower. Ptolemy challenges the conversion of travel time into longitude.",
+  "historicalName": "Stone Tower",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+   "edition": "J. W. McCrindle, Ancient India as Described by Ptolemy (1885), ed. S. Majumdar Sastri, 1927 reprint.",
+   "passageNote": "The itinerary bends through the mountains before reaching the Stone Tower. Ptolemy challenges the conversion of travel time into longitude.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. McCrindle’s transliterations and identifications are editorial. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "No identification with the Tarim Basin is secure. Replaced its circle by the unlocated waypoint."
+   ]
+  },
+  "dimensions": [
+   "direction",
+   "distance"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-cattigara-mentioned-150",
@@ -546,13 +1110,39 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "7.3 (Kattigara)"
+    "locator": "VII.3 §3, end of gulf list"
    }
   ],
-  "description": "A port on the coast of the Sinae. It is not securely identified.",
+  "description": "Kattigara is listed as a port of the Sinai. The table cannot settle its identification with Óc Eo.",
   "historicalName": "Kattigara",
-  "earliestPossibleYear": 127,
-  "interpretationNotes": "Pleiades lists it as 'unlocated'."
+  "earliestPossibleYear": null,
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+   "edition": "J. W. McCrindle, Ancient India as Described by Ptolemy (1885), ed. S. Majumdar Sastri, 1927 reprint.",
+   "passageNote": "Kattigara is listed as a port of the Sinai. The table cannot settle its identification with Óc Eo.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. McCrindle’s transliterations and identifications are editorial. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-oxus-region-reliable-150",
@@ -565,13 +1155,39 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "6.11–12 (Bactria, Sogdiana)"
+    "locator": "VI.11 §§1–2, Baktriane"
    }
   ],
-  "description": "Catalogue of cities and peoples.",
+  "description": "The boundaries of Bactria are related to Sogdiana and the course of the Oxus, followed by its tributaries.",
   "historicalName": "Baktriane / Sogdiane",
-  "earliestPossibleYear": 127,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+   "edition": "J. W. McCrindle, Ancient India as Described by Ptolemy (1885), ed. S. Majumdar Sastri, 1927 reprint.",
+   "passageNote": "The boundaries of Bactria are related to Sogdiana and the course of the Oxus, followed by its tributaries.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. McCrindle’s transliterations and identifications are editorial. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "extent"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-indian-ocean-misconception-150",
@@ -579,18 +1195,45 @@
   "featureId": "indian-ocean",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "7.5; 1.17 (the Indian Ocean enclosed by land)"
+    "locator": "VII.3 §6, pp. 245–246, land west of Kattigara"
    }
   ],
-  "description": "Ptolemy closes the Indian Ocean with a southern land linking Africa and south-east Asia.",
+  "description": "An unknown tract of land runs around the sea towards Cape Prason and the coast of Azania. This would close the Indian Ocean to the south.",
   "historicalName": "Indikon pelagos",
-  "earliestPossibleYear": 127,
-  "interpretationNotes": "This belief shaped European cartography until the 1480s."
+  "earliestPossibleYear": null,
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+   "edition": "J. W. McCrindle, Ancient India as Described by Ptolemy (1885), ed. S. Majumdar Sastri, 1927 reprint.",
+   "passageNote": "An unknown tract of land runs around the sea towards Cape Prason and the coast of Azania. This would close the Indian Ocean to the south.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. McCrindle’s transliterations and identifications are editorial. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Located the connecting land in the regional text. Removed a claim about European reception."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "shape",
+   "connectivity"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-southern-africa-documented_unknown-150",
@@ -598,54 +1241,87 @@
   "featureId": "southern-africa",
   "knowledgeType": "documented_unknown",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "7.5; 4.9 (unknown land)"
+    "locator": "4.8, opening boundaries and final sentence with Thayer note a"
    }
   ],
-  "description": "Ptolemy marks the land beyond his southern limit (roughly 16°S) as unknown. This is explicit, not an absence of evidence.",
+  "description": "Ptolemy explicitly puts unknown land to the south. The circle illustrates a direction and cannot delimit where knowledge ended.",
   "historicalName": "Agnostos ge (terra incognita)",
-  "earliestPossibleYear": 127
- },
- {
-  "id": "ptolemy-central-africa-interior-documented_unknown-150",
-  "perspectiveId": "ptolemy",
-  "featureId": "central-africa-interior",
-  "knowledgeType": "documented_unknown",
-  "firstDocumentedYear": 150,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
-  "citations": [
-   {
-    "sourceId": "ptolemy-geo",
-    "locator": "7.5; 4.9 (unknown land)"
-   }
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/8%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "Ptolemy explicitly puts unknown land to the south. The circle illustrates a direction and cannot delimit where knowledge ended.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Removed a precise modern latitude and an unsupported extension to equatorial Africa."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "extent"
   ],
-  "description": "Ptolemy marks the land beyond his southern limit (roughly 16°S) as unknown. This is explicit, not an absence of evidence.",
-  "historicalName": "Agnostos ge (terra incognita)",
-  "earliestPossibleYear": 127
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-sahara-interior-indirect_report-150",
   "perspectiveId": "ptolemy",
-  "featureId": "sahara-interior",
-  "knowledgeType": "indirect_report",
+  "featureId": "agisymba",
+  "knowledgeType": "mentioned",
   "firstDocumentedYear": 150,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "1.8 (Julius Maternus and Agisymba)"
+    "locator": "4.8, Agisymba immediately before the unnamed mountains"
    }
   ],
-  "description": "Roman travellers (Septimius Flaccus and Julius Maternus) reached a rhinoceros country called Agisymba, far south of the Garamantes.",
+  "description": "Ptolemy names a large region called Agisymba next to unknown land. Its modern position remains uncertain.",
   "historicalName": "Agisymba",
-  "earliestPossibleYear": 100,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/8%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "Ptolemy names a large region called Agisymba next to unknown land. Its modern position remains uncertain.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Removed the Sahara circle and a conflation of two expedition reports."
+   ]
+  },
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-nile-sources-mentioned-150",
@@ -658,13 +1334,40 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "4.8 (the Mountains of the Moon and the lakes of the Nile)"
+    "locator": "4.8, Mountains of the Moon, before the Rhapsi"
    }
   ],
-  "description": "The Nile arises from two lakes fed by snow from the Mountains of the Moon.",
+  "description": "The catalogue has snow water from the Mountains of the Moon feeding lakes of the Nile. A modern mountain range cannot be identified securely.",
   "historicalName": "Selenes oros",
-  "earliestPossibleYear": 127,
-  "interpretationNotes": "Identification (Ruwenzori) debated; may rest on real reports."
+  "earliestPossibleYear": null,
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/8%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "The catalogue has snow water from the Mountains of the Moon feeding lakes of the Nile. A modern mountain range cannot be identified securely.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "environment",
+   "connectivity"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-east-africa-coast-indirect_report-150",
@@ -677,13 +1380,39 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "1.9; 4.8 (Rhapta and Azania)"
+    "locator": "I.14 §§4–5, Theophilos and Dioskoros"
    }
   ],
-  "description": "Based on traders' itineraries.",
+  "description": "Ptolemy compares reports of sailing times from Aromata to Rhapta and from Rhapta onwards to Prasum.",
   "historicalName": "Azania",
-  "earliestPossibleYear": 100,
-  "coverage": "coastal"
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+   "edition": "J. W. McCrindle, Ancient India as Described by Ptolemy (1885), ed. S. Majumdar Sastri, 1927 reprint.",
+   "passageNote": "Ptolemy compares reports of sailing times from Aromata to Rhapta and from Rhapta onwards to Prasum.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. McCrindle’s transliterations and identifications are editorial. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "distance",
+   "connectivity"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-rhapta-indirect_report-150",
@@ -696,13 +1425,38 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "1.9; 4.8 (Rhapta and Azania)"
+    "locator": "4.7, Barbarian Bay, Rhaptus to Rhaptum"
    }
   ],
-  "description": "Based on traders' itineraries.",
+  "description": "The catalogue places Rhapta a short way inland and distinguishes it from the river mouth and the headland. The dot is provisional.",
   "historicalName": "Rhapta",
-  "earliestPossibleYear": 100,
-  "coverage": "coastal"
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/7%2A.html",
+   "edition": "E. L. Stevenson (1932), LacusCurtius transcription with corrections and warnings by B. Thayer. Chapter numbering of this edition.",
+   "passageNote": "The catalogue places Rhapta a short way inland and distinguishes it from the river mouth and the headland. The dot is provisional.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Mid-second-century text. Thayer warns against reliance on Stevenson for precise readings. The modern marker is for orientation only. No positional accuracy or personal reconnaissance is implied.",
+   "corrections": [
+    "Restricted to the specific entry, with no projected start before the Geography or unsupported account of its sources."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ptolemy’s geographical compilation"
  },
  {
   "id": "ptolemy-canary-islands-reliable-150",
@@ -710,16 +1464,42 @@
   "featureId": "canary-islands",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "1.12; 4.6 (the Fortunate Islands and the prime meridian)"
+    "locator": "1.11.1 and 4.6.34, the Fortunate Islands"
    }
   ],
-  "description": "Ptolemy's prime meridian runs through the westernmost of the Fortunate Islands.",
+  "description": "Ptolemy lists six Fortunate Islands, all at longitude 1°, and takes the Islands of the Blest as the western limit of the inhabited world.",
   "historicalName": "Makaron nesoi",
-  "earliestPossibleYear": 127
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy lists six Fortunate Islands, all at longitude 1°, and takes the Islands of the Blest as the western limit of the inhabited world.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions. Their latitudes, 10° 30′ to 16°, are far too southerly for the Canaries.",
+   "corrections": [
+    "Removed the statement about the westernmost island, which this list does not support."
+   ]
+  },
+  "howKnown": null,
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "attribution": "personally_documented"
  }
 ]

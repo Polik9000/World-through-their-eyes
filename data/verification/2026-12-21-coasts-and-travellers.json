@@ -1,0 +1,1377 @@
+{
+ "batch": "2026-12-21-coasts-and-travellers",
+ "checkedOn": "2026-12-21",
+ "checkedBy": "ai_assistant",
+ "method": "Read complete local passages including translation notes. Limit access to the named participants and authors. Treat contradictory ancient estimates, medieval island identifications and exact years as open issues. Replace uninspected editions where an accessible passage supports a narrower statement.",
+ "claims": {
+  "greek-egypt-visited--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/2707/pg2707.txt",
+    "edition": "G. C. Macaulay, The History of Herodotus I, Gutenberg 2707.",
+    "passageNote": "Herodotus distinguishes Greeks granted residence at Naucratis from visiting traders. He lists cities sharing the Hellenion.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year samples the account. Neither a seventh-century foundation nor mercenary residence follows from these chapters.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. The year samples the account. Neither a seventh-century foundation nor mercenary residence follows from these chapters."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "hdt",
+      "locator": "II.178–179, Amasis and the Hellenion"
+     }
+    ],
+    "description": "Herodotus distinguishes Greeks granted residence at Naucratis from visiting traders. He lists cities sharing the Hellenion.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Greek settlers and visiting traders",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null
+   }
+  },
+  "greek-italy-visited--420": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/7142/pg7142.txt",
+    "edition": "R. Crawley, The History of the Peloponnesian War, Gutenberg 7142.",
+    "passageNote": "Thucydides attributes the foundation of Naxos to Chalcidians and that of Syracuse to a Corinthian who displaced local Sicels.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Sicily only. This is a retrospective foundation tradition. The display date samples the classical period.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. Sicily only. This is a retrospective foundation tradition. The display date samples the classical period."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "thuc",
+      "locator": "VI.3, Naxos and Syracuse"
+     }
+    ],
+    "description": "Thucydides attributes the foundation of Naxos to Chalcidians and that of Syracuse to a Corinthian who displaced local Sicels.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Greek settlers of eastern Sicily",
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "historicalName": "Sikelia",
+    "retrospective": true,
+    "evidenceYear": -400
+   }
+  },
+  "greek-india-reliable--300": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A2%2A.html",
+    "edition": "H. L. Jones, Geography of Strabo, Loeb, LacusCurtius. Distinguish the cited authority from the later writer.",
+    "passageNote": "Strabo links Megasthenes to an embassy to Sandrocottus. He quotes an estimate of the Ganges’ width alongside conflicting figures.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The testimony survives in a later compilation. The year of the embassy is approximate. No measurement is adopted.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. The testimony survives in a later compilation. The year of the embassy is approximate. No measurement is adopted."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "strabo",
+      "locator": "XV.1.35–36, competing widths and Palibothra"
+     }
+    ],
+    "description": "Strabo links Megasthenes to an embassy to Sandrocottus. He quotes an estimate of the Ganges’ width alongside conflicting figures.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "extent"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Greek reports attributed to Megasthenes",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "retrospective": true,
+    "evidenceYear": -10
+   }
+  },
+  "greek-sri-lanka-indirect_report--325": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A1%2A.html",
+    "edition": "H. L. Jones, Geography of Strabo, Loeb, LacusCurtius. Distinguish the cited authority from the later writer.",
+    "passageNote": "Strabo gives one sailing time of seven days to Taprobane and attributes another of twenty to Onesicritus. He questions which dimension the latter measured.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Taprobane is linked provisionally to Sri Lanka. The source preserves incompatible estimates.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. Taprobane is linked provisionally to Sri Lanka. The source preserves incompatible estimates."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "strabo",
+      "locator": "XV.1.14–15, Taprobanê"
+     }
+    ],
+    "description": "Strabo gives one sailing time of seven days to Taprobane and attributes another of twenty to Onesicritus. He questions which dimension the latter measured.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Greek geographical writers",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null
+   }
+  },
+  "greek-britain-indirect_report--325": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/2D%2A.html",
+    "edition": "H. L. Jones, Geography of Strabo, Loeb, LacusCurtius. Distinguish the cited authority from the later writer.",
+    "passageNote": "Strabo transmits Polybius’s criticism of Pytheas. The claim concerns accessible parts of Britain and an estimate of the coastline.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "A report nested within a hostile discussion. A complete walk around the island cannot be established.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. A report nested within a hostile discussion. A complete walk around the island cannot be established."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "strabo",
+      "locator": "II.4.1, Polybius on Pytheas, opening paragraph"
+     }
+    ],
+    "description": "Strabo transmits Polybius’s criticism of Pytheas. The claim concerns accessible parts of Britain and an estimate of the coastline.",
+    "coverage": "partial",
+    "confidence": "disputed",
+    "dimensions": [
+     "extent"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Readers of reports attributed to Pytheas",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null
+   }
+  },
+  "latin-europe-levant-visited-680": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+    "edition": "Denis Meehan, ed. and tr., Dublin (1958), introduction on chronology and translated text.",
+    "passageNote": "Adomnán reports seven days from Mount Tabor to Damascus and compares the traveller’s account with Jerome.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "adomnan",
+      "locator": "II.29, end, Mount Thabor to Damascus"
+     }
+    ],
+    "description": "Adomnán reports seven days from Mount Tabor to Damascus and compares the traveller’s account with Jerome.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Arculf as reported by Adomnán",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "retrospective": true,
+    "evidenceYear": 688
+   }
+  },
+  "latin-europe-jerusalem-visited-680": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+    "edition": "Denis Meehan, ed. and tr., Dublin (1958), introduction on chronology and translated text.",
+    "passageNote": "Adomnán describes Arculf visiting sites in Jerusalem for nine months and answering questions that the author first recorded on tablets.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "adomnan",
+      "locator": "Prologue before I.1, nine-month stay"
+     }
+    ],
+    "description": "Adomnán describes Arculf visiting sites in Jerusalem for nine months and answering questions that the author first recorded on tablets.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Arculf as reported by Adomnán",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "retrospective": true,
+    "evidenceYear": 688
+   }
+  },
+  "latin-europe-egypt-visited-680": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+    "edition": "Denis Meehan, ed. and tr., Dublin (1958), introduction on chronology and translated text.",
+    "passageNote": "The text places Arculf at Alexandria after a forty-day journey from Joppa. The author also used written descriptions of Egypt.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "adomnan",
+      "locator": "II.30, pp. 99–101, journey from Joppe"
+     }
+    ],
+    "description": "The text places Arculf at Alexandria after a forty-day journey from Joppa. The author also used written descriptions of Egypt.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Arculf as reported by Adomnán",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "retrospective": true,
+    "evidenceYear": 688
+   }
+  },
+  "latin-europe-iceland-reliable-1075": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+    "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+    "passageNote": "Adam calls Iceland Thule and describes the consecration of Isleph. His account idealises the Christian community.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "adam-bremen",
+      "locator": "Book IV, Thyle nunc Island and Isleph"
+     }
+    ],
+    "description": "Adam calls Iceland Thule and describes the consecration of Isleph. His account idealises the Christian community.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "culture"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Adam and Hamburg-Bremen clerics",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-europe-scandinavia-reliable-1075": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+    "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+    "passageNote": "Adam describes sea routes from Aarhus towards Funen, Zealand, Scania and Norway.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "adam-bremen",
+      "locator": "Book IV, Alterum fecit episcopatum in Ripa, Arhusam"
+     }
+    ],
+    "description": "Adam describes sea routes from Aarhus towards Funen, Zealand, Scania and Norway.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Adam and Hamburg-Bremen clerics",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-europe-greenland-indirect_report-1075": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+    "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+    "passageNote": "Adam reports five or seven days sailing from the Norwegian coast to Greenland. He presents the duration as hearsay.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "adam-bremen",
+      "locator": "Book IV, Sunt autem plures aliae, Gronland"
+     }
+    ],
+    "description": "Adam reports five or seven days sailing from the Norwegian coast to Greenland. He presents the duration as hearsay.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Adam and Hamburg-Bremen clerics",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-neamerica-mentioned-adam": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+    "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+    "passageNote": "Adam attributes reports of vines and unsown crops on an island called Winland to Danish informants. The passage gives no usable landing coordinates.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "adam-bremen",
+      "locator": "Book IV, Praeterea unam adhuc insulam, Winland"
+     }
+    ],
+    "description": "Adam attributes reports of vines and unsown crops on an island called Winland to Danish informants. The passage gives no usable landing coordinates.",
+    "coverage": "partial",
+    "confidence": "uncertain",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Adam and Hamburg-Bremen clerics",
+    "knowledgeType": "mentioned",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-europe-indian-ocean-visited-1488": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+    "edition": "South African History Online, update of 30 September 2019. Secondary educational chronology.",
+    "passageNote": "The account takes Dias around southern Africa to Mossel Bay and Kwaaihoek. The passage into the Indian Ocean follows from the sequence of places.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "saho-dias",
+      "locator": "Opening chronology, rounding and eastern landfalls"
+     }
+    ],
+    "description": "The account takes Dias around southern Africa to Mossel Bay and Kwaaihoek. The passage into the Indian Ocean follows from the sequence of places.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Dias expedition in a secondary chronology",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "evidenceType": "secondary_academic",
+    "retrospective": true,
+    "evidenceYear": 2019,
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "latin-europe-southern-africa-visited-1488": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+    "edition": "South African History Online, update of 30 September 2019. Secondary educational chronology.",
+    "passageNote": "South African History Online places a landing at Mossel Bay in February and a stone cross at Kwaaihoek in March 1488.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "saho-dias",
+      "locator": "Opening chronology, Mossel Bay and Kwaaihoek"
+     }
+    ],
+    "description": "South African History Online places a landing at Mossel Bay in February and a stone cross at Kwaaihoek in March 1488.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Dias expedition in a secondary chronology",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "evidenceType": "secondary_academic",
+    "retrospective": true,
+    "evidenceYear": 2019,
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "latin-europe-cape-of-good-hope-visited-1488": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+    "edition": "South African History Online, update of 30 September 2019. Secondary educational chronology.",
+    "passageNote": "The secondary account connects Dias with rounding the Cape and retells the change from Cape of Storms to Cape of Good Hope. It does not document a landing at this point.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "saho-dias",
+      "locator": "Opening chronology, Cape names and rounding"
+     }
+    ],
+    "description": "The secondary account connects Dias with rounding the Cape and retells the change from Cape of Storms to Cape of Good Hope. It does not document a landing at this point.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Dias expedition in a secondary chronology",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null,
+    "evidenceType": "secondary_academic",
+    "retrospective": true,
+    "evidenceYear": 2019,
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "norse-britain-visited-793": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/657/pg657.txt",
+    "edition": "Ingram and Giles, Anglo-Saxon Chronicle, Gutenberg 657.",
+    "passageNote": "The annal describes a raid on the church at Holy Island. The text calls the attackers heathens. The Viking attribution comes from historical interpretation.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Only the coastal raid is supported. The annal does not identify a homeland or attest settlement. Compare English Heritage, The Viking Raid on Lindisfarne, opening: https://www.english-heritage.org.uk/visit/places/lindisfarne-priory/history/viking-raid/",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. Only the coastal raid is supported. The annal does not identify a homeland or attest settlement."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "asc",
+      "locator": "Annal 793, attack on Holy Island"
+     }
+    ],
+    "description": "The annal describes a raid on the church at Holy Island. The text calls the attackers heathens. The Viking attribution comes from historical interpretation.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Raiders reported by a Northumbrian tradition",
+    "earliestPossibleYear": null,
+    "evidenceBasis": "scholarly_generalization",
+    "historicalName": null
+   }
+  },
+  "norse-ireland-visited-795": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://celt.ucc.ie/published/T100001A/text365.html",
+    "edition": "CELT, University College Cork, translated annals, T100001A, part 365.",
+    "passageNote": "The annals report burning at Rechru. Rathlin and Lambay are competing identifications. The entry does not establish a first raid on mainland Ireland.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The assignment to a Norse group is interpretive. The annal year and the actual calendar date may differ.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. The assignment to a Norse group is interpretive. The annal year and the actual calendar date may differ."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "annals-ulster",
+      "locator": "U795.3, Rechru and Scí"
+     },
+     {
+      "sourceId": "purcell-2014",
+      "locator": "Discussion following p. 89, Rechru, nn. 35–39"
+     }
+    ],
+    "description": "The annals report burning at Rechru. Rathlin and Lambay are competing identifications. The entry does not establish a first raid on mainland Ireland.",
+    "coverage": "coastal",
+    "confidence": "uncertain",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Raiders in Irish annalistic tradition",
+    "earliestPossibleYear": null,
+    "evidenceBasis": "scholarly_generalization",
+    "historicalName": null
+   }
+  },
+  "norse-scandinavia-visited-890": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://lrc.la.utexas.edu/eieol/engol/40",
+    "edition": "University of Texas, Old English Online, lesson 4, lines 63–97 of the Onions selection and parallel English translation.",
+    "passageNote": "Ohthere describes the long narrow inhabited strip along the Norwegian shore and contrasts its farmland with moorland inland.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The excerpt supports familiarity with the coast. It cannot establish the White Sea as the terminus.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. The excerpt supports familiarity with the coast. It cannot establish the White Sea as the terminus."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ohthere",
+      "locator": "Lesson 4, lines 63–97, opening description of Norðmanna land"
+     }
+    ],
+    "description": "Ohthere describes the long narrow inhabited strip along the Norwegian shore and contrasts its farmland with moorland inland.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Ohthere in the Old English account",
+    "knowledgeType": "reliable",
+    "earliestPossibleYear": null
+   }
+  },
+  "rome-gaul-visited--52": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10657/pg10657.txt",
+    "edition": "W. A. McDevitte, De Bello Gallico, Gutenberg 10657.",
+    "passageNote": "Caesar describes camping at Alesia and surveying the hill, rivers and plain before the siege.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The campaign supports local terrain knowledge. The passage cannot establish knowledge of all Gaul.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. The campaign supports local terrain knowledge. The passage cannot establish knowledge of all Gaul."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "caesar-bg",
+      "locator": "VII.68–69, camp and reconnaissance at Alesia"
+     }
+    ],
+    "description": "Caesar describes camping at Alesia and surveying the hill, rivers and plain before the siege.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Caesar’s field army",
+    "earliestPossibleYear": null,
+    "interpretationNotes": null
+   }
+  },
+  "rome-germania-visited-14": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://lexundria.com/aug_anc/26/ship",
+    "edition": "F. W. Shipley, Deeds of the Divine Augustus, chapter 26 at Lexundria.",
+    "passageNote": "Augustus names the mouth of the Elbe and says his fleet sailed from the Rhine towards the lands of the Cimbri.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Imperial self-presentation. The date belongs to the inscription. Military control of the interior cannot be assumed.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. Imperial self-presentation. The date belongs to the inscription. Military control of the interior cannot be assumed."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "res-gestae",
+      "locator": "26, Elbe and expedition from the Rhine"
+     }
+    ],
+    "description": "Augustus names the mouth of the Elbe and says his fleet sailed from the Rhine towards the lands of the Cimbri.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Augustan naval command",
+    "earliestPossibleYear": null,
+    "interpretationNotes": null
+   }
+  },
+  "rome-persia-indirect_report-77": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.attalus.org/translate/pliny_hn6b.html",
+    "edition": "H. Rackham, Natural History VI, Attalus text with adapted spellings. Numbering by section.",
+    "passageNote": "Pliny divides the Parthian empire into eighteen kingdoms and discusses the Caspian side. His geography does not coincide with modern Iran.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The number is Pliny’s classification. The territorial extent is uncertain.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. The number is Pliny’s classification. The territorial extent is uncertain."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "pliny-nh",
+      "locator": "VI.29 §112, Parthian kingdoms"
+     }
+    ],
+    "description": "Pliny divides the Parthian empire into eighteen kingdoms and discusses the Caspian side. His geography does not coincide with modern Iran.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "politics"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Roman readers of Pliny",
+    "earliestPossibleYear": null,
+    "historicalName": "Parthian realms"
+   }
+  },
+  "rome-meroe-visited-62": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.attalus.org/translate/pliny_hn6c.html",
+    "edition": "H. Rackham, Natural History VI, Attalus text with adapted spellings. Numbering by section.",
+    "passageNote": "Pliny transmits a route from Syene and distinguishes the island of Meroë from the town and its harbour.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year of exploration is approximate. The edition differs from the earlier mileage. Seneca does not supply the place name. No distance is adopted.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. The year of exploration is approximate. The edition differs from the earlier mileage. Seneca does not supply the place name. No distance is adopted."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "pliny-nh",
+      "locator": "VI.35 §§184–185, Neronian report on Meroë"
+     }
+    ],
+    "description": "Pliny transmits a route from Syene and distinguishes the island of Meroë from the town and its harbour.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Scouts commissioned by Nero as reported by Pliny",
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "retrospective": true,
+    "evidenceYear": 77
+   }
+  },
+  "rome-india-visited-60": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+    "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+    "passageNote": "The guide describes departures from Egypt around July and offshore sailing towards western Indian markets.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "periplus",
+      "locator": "Periplus §§49, 56–57"
+     }
+    ],
+    "description": "The guide describes departures from Egypt around July and offshore sailing towards western Indian markets.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Merchant shipping from Roman Egypt",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "rome-muziris-visited-60": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+    "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+    "passageNote": "Muziris is a river port receiving ships from Arabia and Greek shippers. The guide places it upstream of the shore.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "periplus",
+      "locator": "Periplus §§53–54, 56"
+     }
+    ],
+    "description": "Muziris is a river port receiving ships from Arabia and Greek shippers. The guide places it upstream of the shore.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Merchant shipping from Roman Egypt",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "rome-barygaza-visited-60": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+    "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+    "passageNote": "Sailors approaching Barygaza had to negotiate shoals and strong tides. Local pilots helped incoming vessels. The guide describes departures from Egypt.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "periplus",
+      "locator": "Periplus §§43–46, 49"
+     }
+    ],
+    "description": "Sailors approaching Barygaza had to negotiate shoals and strong tides. Local pilots helped incoming vessels. The guide describes departures from Egypt.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Merchant shipping from Roman Egypt",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "rome-berenike-visited-60": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+    "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+    "passageNote": "The guide locates Berenike along the coast from Myos Hormos and describes both as harbours at the edge of Egypt.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown.",
+    "corrections": [
+     "Replaced broad or unsupported detail with a narrower reading at the cited locator. Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "periplus",
+      "locator": "Periplus §§1, sequence from Myos Hormos"
+     }
+    ],
+    "description": "The guide locates Berenike along the coast from Myos Hormos and describes both as harbours at the edge of Egypt.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Merchant shipping from Roman Egypt",
+    "knowledgeType": "reliable",
+    "earliestPossibleYear": null,
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "gulf-pilots-barygaza-60": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+    "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+    "passageNote": "Local fishing crews reportedly towed vessels toward Barygaza with the flood and waited out the ebb at deeper moorings.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "External trading guide. The local audience is an estimate based on occupation. No access to knowledge of the crews’ overseas origins is inferred."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "periplus",
+      "locator": "Periplus §§44–46, tow and tide"
+     }
+    ],
+    "description": "Local fishing crews reportedly towed vessels toward Barygaza with the flood and waited out the ebb at deeper moorings.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "accessibility"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Local fishermen in royal service",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "gulf-pilots-khambhat-60": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+    "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+    "passageNote": "The guide credits local pilots with steering ships between the shoals at the entrance. The dot only identifies the wider Gulf of Khambhat.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "External trading guide. The local audience is an estimate based on occupation. No access to knowledge of the crews’ overseas origins is inferred."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "periplus",
+      "locator": "Periplus §§41–44, gulf and river approach"
+     }
+    ],
+    "description": "The guide credits local pilots with steering ships between the shoals at the entrance. The dot only identifies the wider Gulf of Khambhat.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "accessibility"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Local fishermen in royal service",
+    "knowledgeType": "indirect_report"
+   }
+  }
+ },
+ "sources": {
+  "hdt": {
+   "verification": "locator_checked",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126",
+     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml",
+     "https://www.gutenberg.org/cache/epub/2707/pg2707.txt"
+    ],
+    "identifiers": {
+     "perseus": "Perseus:text:1999.01.0126",
+     "cts": "urn:cts:greekLit:tlg0016.tlg001.perseus-eng2"
+    }
+   },
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126"
+  },
+  "thuc": {
+   "verification": "locator_checked",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml",
+     "https://www.gutenberg.org/cache/epub/7142/pg7142.txt"
+    ],
+    "identifiers": {
+     "cts": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng4"
+    }
+   },
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml"
+  },
+  "strabo": {
+   "verification": "locator_checked",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A2%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A1%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/2D%2A.html"
+    ],
+    "identifiers": {
+     "cts": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4"
+    }
+   },
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml"
+  },
+  "caesar-bg": {
+   "verification": "locator_checked",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml",
+     "https://www.gutenberg.org/cache/epub/10657/pg10657.txt"
+    ],
+    "identifiers": {
+     "cts": "urn:cts:latinLit:phi0448.phi001.perseus-eng2"
+    }
+   },
+   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml"
+  },
+  "res-gestae": {
+   "verification": "locator_checked",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public-domain Loeb text (Shipley 1924) transcribed on LacusCurtius",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html",
+     "https://lexundria.com/aug_anc/26/ship"
+    ]
+   },
+   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html"
+  },
+  "pliny-nh": {
+   "verification": "locator_checked",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public-domain translation (Bostock & Riley 1855) as digitised by Perseus",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137",
+     "https://www.attalus.org/translate/pliny_hn6b.html",
+     "https://www.attalus.org/translate/pliny_hn6c.html"
+    ],
+    "identifiers": {
+     "perseus": "Perseus:text:1999.02.0137",
+     "cts": "urn:cts:latinLit:phi0978.phi001.perseus-eng1"
+    }
+   },
+   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137"
+  },
+  "periplus": {
+   "verification": "locator_checked",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public domain (McCrindle 1879 translation, Project Gutenberg #55054)",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/ebooks/55054",
+     "https://depts.washington.edu/silkroad/texts/periplus/periplus.html"
+    ],
+    "identifiers": {
+     "gutenberg": "55054"
+    }
+   },
+   "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html"
+  },
+  "adomnan": {
+   "verification": "locator_checked",
+   "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf"
+    ]
+   }
+  },
+  "adam-bremen": {
+   "verification": "locator_checked",
+   "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/"
+    ]
+   }
+  },
+  "asc": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/657/pg657.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/657/pg657.txt"
+    ]
+   }
+  },
+  "annals-ulster": {
+   "verification": "locator_checked",
+   "url": "https://celt.ucc.ie/published/T100001A/text365.html",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://celt.ucc.ie/published/T100001A/text365.html"
+    ]
+   }
+  },
+  "ohthere": {
+   "verification": "locator_checked",
+   "url": "https://lrc.la.utexas.edu/eieol/engol/40",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://lrc.la.utexas.edu/eieol/engol/40"
+    ]
+   }
+  },
+  "purcell-2014": {
+   "verification": "locator_checked",
+   "url": "https://cora.ucc.ie/server/api/core/bitstreams/ff97e46a-c10c-49fc-b12d-208cd39df62f/content#page=99",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://cora.ucc.ie/server/api/core/bitstreams/ff97e46a-c10c-49fc-b12d-208cd39df62f/content#page=99"
+    ]
+   }
+  },
+  "saho-dias": {
+   "verification": "locator_checked",
+   "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea"
+    ]
+   }
+  }
+ }
+}

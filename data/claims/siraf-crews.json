@@ -1,0 +1,163 @@
+[
+ {
+  "id": "siraf-crews-berberi-sea-947",
+  "perspectiveId": "siraf-crews",
+  "featureId": "berberi-sea",
+  "firstDocumentedYear": 947,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "masudi",
+    "locator": "X, pilots and verses about the waves"
+   }
+  ],
+  "description": "Pilots from Oman gave an estimate of the scale of the crossing larger than the writer’s. He records a sailors’ refrain about the waves.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "environment",
+   "extent"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Mariners in the accounts of al-Masʿudi",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+   "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, chapters X and XV, Marc Szwajcer transcription.",
+   "passageNote": "Pilots from Oman gave an estimate of the scale of the crossing larger than the writer’s. He records a sailors’ refrain about the waves.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The author reports a selection of routes. The headings and spellings follow the French edition. No transport frequency or knowledge of the entire itinerary is implied."
+  }
+ },
+ {
+  "id": "siraf-crews-qanbalu-947",
+  "perspectiveId": "siraf-crews",
+  "featureId": "qanbalu",
+  "firstDocumentedYear": 947,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "masudi",
+    "locator": "X, destination and crossing in AH 304"
+   }
+  ],
+  "description": "The author describes Kanbalou as a destination of pilots from Oman and recalls sailing with men from Siraf. The island is left unlocated.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Mariners in the accounts of al-Masʿudi",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+   "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, chapters X and XV, Marc Szwajcer transcription.",
+   "passageNote": "The author describes Kanbalou as a destination of pilots from Oman and recalls sailing with men from Siraf. The island is left unlocated.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The author reports a selection of routes. The headings and spellings follow the French edition. No transport frequency or knowledge of the entire itinerary is implied."
+  }
+ },
+ {
+  "id": "siraf-crews-killah-947",
+  "perspectiveId": "siraf-crews",
+  "featureId": "killah",
+  "firstDocumentedYear": 947,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "masudi",
+    "locator": "XV, digression on the merchant from Samarkand"
+   }
+  ],
+  "description": "The writer says ships from Siraf and Oman met vessels from China at Killah in his time. He contrasts this with earlier direct voyages.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Mariners in the accounts of al-Masʿudi",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+   "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, chapters X and XV, Marc Szwajcer transcription.",
+   "passageNote": "The writer says ships from Siraf and Oman met vessels from China at Killah in his time. He contrasts this with earlier direct voyages.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The author reports a selection of routes. The headings and spellings follow the French edition. No transport frequency or knowledge of the entire itinerary is implied."
+  }
+ },
+ {
+  "id": "siraf-crews-siraf-port-947",
+  "perspectiveId": "siraf-crews",
+  "featureId": "siraf-port",
+  "firstDocumentedYear": 947,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "masudi",
+    "locator": "XV, earlier voyages before the change of meeting place"
+   }
+  ],
+  "description": "The text includes Siraf among the Gulf ports earlier reached by ships from China. It does not give a last sailing date.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Mariners in the accounts of al-Masʿudi",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+   "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, chapters X and XV, Marc Szwajcer transcription.",
+   "passageNote": "The text includes Siraf among the Gulf ports earlier reached by ships from China. It does not give a last sailing date.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The author reports a selection of routes. The headings and spellings follow the French edition. No transport frequency or knowledge of the entire itinerary is implied."
+  }
+ }
+]

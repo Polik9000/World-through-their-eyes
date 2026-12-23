@@ -1,0 +1,888 @@
+{
+ "batch": "2026-12-21-travellers",
+ "checkedOn": "2026-12-21",
+ "checkedBy": "ai_assistant",
+ "method": "Read named chapters of the editions below. The dates of retrospective military and saga narratives are approximate. The authors or participants are subgroups of the catalogue perspectives. A group entry never establishes general readership.",
+ "claims": {
+  "greek-mesopotamia-visited--331": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+    "edition": "Arrian, Anabasis, tr. E. J. Chinnock, Project Gutenberg 46976.",
+    "passageNote": "Arrian takes the army from Arbela towards Babylon. This attests a corridor across Mesopotamia.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The campaign chronology and the compilation date c. 130 CE are conventional. The evidence is a much later narrative.",
+    "corrections": [
+     "Limited the report to participants and the specific stage. No general survey or regional familiarity follows."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "arrian",
+      "locator": "III.16, approach from Arbela"
+     }
+    ],
+    "description": "Arrian takes the army from Arbela towards Babylon. This attests a corridor across Mesopotamia.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Macedonian army and Greek contingents in Arrian",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "greek-babylon-visited--331": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+    "edition": "Arrian, Anabasis, tr. E. J. Chinnock, Project Gutenberg 46976.",
+    "passageNote": "In Arrian, Babylonian leaders meet Alexander outside Babylon. He enters and leaves troops there.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The campaign chronology and the compilation date c. 130 CE are conventional. The evidence is a much later narrative.",
+    "corrections": [
+     "Limited the report to participants and the specific stage. No general survey or regional familiarity follows."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "arrian",
+      "locator": "III.16, surrender and entry [429–431]"
+     }
+    ],
+    "description": "In Arrian, Babylonian leaders meet Alexander outside Babylon. He enters and leaves troops there.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "politics"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Macedonian army and Greek contingents in Arrian",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "greek-oxus-region-visited--329": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+    "edition": "Arrian, Anabasis, tr. E. J. Chinnock, Project Gutenberg 46976.",
+    "passageNote": "Arrian describes the difficulty of bridging the Oxus and the use of stuffed skins to ferry the army across.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The campaign chronology and the compilation date c. 130 CE are conventional. The evidence is a much later narrative.",
+    "corrections": [
+     "Limited the report to participants and the specific stage. No general survey or regional familiarity follows."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "arrian",
+      "locator": "III.29, Oxus [501]"
+     }
+    ],
+    "description": "Arrian describes the difficulty of bridging the Oxus and the use of stuffed skins to ferry the army across.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "accessibility"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Macedonian army and Greek contingents in Arrian",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "greek-bactra-visited--329": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+    "edition": "Arrian, Anabasis, tr. E. J. Chinnock, Project Gutenberg 46976.",
+    "passageNote": "Arrian distinguishes the capture of Bactra from the garrison he specifically places at Aornus.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The campaign chronology and the compilation date c. 130 CE are conventional. The evidence is a much later narrative.",
+    "corrections": [
+     "Limited the report to participants and the specific stage. No general survey or regional familiarity follows."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "arrian",
+      "locator": "III.29, opening"
+     }
+    ],
+    "description": "Arrian distinguishes the capture of Bactra from the garrison he specifically places at Aornus.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "politics"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Macedonian army and Greek contingents in Arrian",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "greek-india-visited-arrian": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+    "edition": "Arrian, Anabasis, tr. E. J. Chinnock, Project Gutenberg 46976.",
+    "passageNote": "After crossing the Indus, the expedition reaches Taxila between the Indus and Hydaspes. Arrian expressly doubts the details of the bridge.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The campaign chronology and the compilation date c. 130 CE are conventional. The evidence is a much later narrative.",
+    "corrections": [
+     "Limited the report to participants and the specific stage. Removed the India outline and the claim of superseding a report on a different place."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "arrian",
+      "locator": "V.8, after [669]"
+     }
+    ],
+    "description": "After crossing the Indus, the expedition reaches Taxila between the Indus and Hydaspes. Arrian expressly doubts the details of the bridge.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Macedonian army and Greek contingents in Arrian",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "featureId": "taxila-arrian",
+    "supersedes": [],
+    "historicalName": "Taxila"
+   }
+  },
+  "latin-europe-britain-visited-731": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/38326/pg38326.txt",
+    "edition": "Bede, Ecclesiastical History, tr. A. M. Sellar, Project Gutenberg 38326.",
+    "passageNote": "Bede relates Britain to the mainland across the sea and describes a short passage south to Gaul.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "731 dates the work. Neither the width comparison nor the climatic claims have been validated as physical geography.",
+    "corrections": [
+     "A literary description does not substantiate a visit. Removed the extrapolation back to 500."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "bede",
+      "locator": "I.1, opening, Albion"
+     }
+    ],
+    "description": "Bede relates Britain to the mainland across the sea and describes a short passage south to Gaul.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "direction",
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Bede’s Northumbrian ecclesiastical history",
+    "knowledgeType": "reliable",
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-europe-ireland-visited-731": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/38326/pg38326.txt",
+    "edition": "Bede, Ecclesiastical History, tr. A. M. Sellar, Project Gutenberg 38326.",
+    "passageNote": "Bede describes migration from Ireland to Britain and contrasts the climates of the islands.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "731 dates the work. Neither the width comparison nor the climatic claims have been validated as physical geography.",
+    "corrections": [
+     "A literary description does not substantiate a visit. Removed the extrapolation back to 500."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "bede",
+      "locator": "I.1, Ireland after the Dalreudini"
+     }
+    ],
+    "description": "Bede describes migration from Ireland to Britain and contrasts the climates of the islands.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "environment",
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Bede’s Northumbrian ecclesiastical history",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-europe-volga-bulgaria-visited-1253": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://depts.washington.edu/silkroad/texts/rubruck.html",
+    "edition": "William of Rubruck, tr. W. W. Rockhill, University of Washington Silk Road text.",
+    "passageNote": "Rubruck saw the Volga. He places Greater Bulgaria upstream to the north and describes its towns from report.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The crossing is not an entry into Volga Bulgaria. Date the written report, not the route segment.",
+    "corrections": [
+     "Removed a visit to a country inferred from crossing its river downstream. Moved to the report of 1255."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "rubruck",
+      "locator": "Tanais to Sartach, Etilia upstream. Compare Jagac, twelve days beyond the Etilia."
+     }
+    ],
+    "description": "Rubruck saw the Volga. He places Greater Bulgaria upstream to the north and describes its towns from report.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "direction",
+     "existence"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Rubruck’s mission report",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "firstDocumentedYear": 1255
+   }
+  },
+  "latin-china-rubruck": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://depts.washington.edu/silkroad/texts/rubruck.html",
+    "edition": "William of Rubruck, tr. W. W. Rockhill, University of Washington Silk Road text.",
+    "passageNote": "Rubruck tentatively connects the people of Cathay with the ancient Seres and associates the name with silk.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The author marks this as a belief. It does not delimit Cathay.",
+    "corrections": [
+     "Dropped the priority claim and the presumption that the identification was secure."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "rubruck",
+      "locator": "Great Cathay, Seres and silk"
+     }
+    ],
+    "description": "Rubruck tentatively connects the people of Cathay with the ancient Seres and associates the name with silk.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "culture",
+     "existence"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Rubruck’s mission report",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-europe-china-reliable-1298": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+    "edition": "Polo and Rustichello, tr. Yule, revised Cordier, vol. II, Project Gutenberg 12410. Main text apart from editorial notes.",
+    "passageNote": "Polo names Kinsay as the capital of Manzi and attributes part of the description to a written account for the Great Khan.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "1298 represents composition, not widespread circulation. The report does not certify the traveller’s presence or the modern outline.",
+    "corrections": [
+     "Replaced a general summary with this chapter’s account. Removed early projections before composition."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "II.76, opening on Kinsay"
+     }
+    ],
+    "description": "Polo names Kinsay as the capital of Manzi and attributes part of the description to a written account for the Great Khan.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "politics"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "The European book tradition of Polo and Rustichello",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null
+   }
+  },
+  "latin-europe-japan-mentioned-1298": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+    "edition": "Polo and Rustichello, tr. Yule, revised Cordier, vol. II, Project Gutenberg 12410. Main text apart from editorial notes.",
+    "passageNote": "Polo places Chipangu far offshore to the east and tells of a palace with a golden roof.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "1298 represents composition, not widespread circulation. The report does not certify the traveller’s presence or the modern outline.",
+    "corrections": [
+     "Replaced a general summary with this chapter’s account. Removed early projections before composition."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "III.2, opening on Chipangu"
+     }
+    ],
+    "description": "Polo places Chipangu far offshore to the east and tells of a palace with a golden roof.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "direction",
+     "culture"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "The European book tradition of Polo and Rustichello",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-india-polo": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+    "edition": "Polo and Rustichello, tr. Yule, revised Cordier, vol. II, Project Gutenberg 12410. Main text apart from editorial notes.",
+    "passageNote": "Polo distinguishes mainland Maabar from Seilan across a gulf where he describes the pearl fishery.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "1298 represents composition, not widespread circulation. The report does not certify the traveller’s presence or the modern outline.",
+    "corrections": [
+     "Replaced a general summary with this chapter’s account. Removed early projections before composition."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "III.16, Maabar and the gulf"
+     }
+    ],
+    "description": "Polo distinguishes mainland Maabar from Seilan across a gulf where he describes the pearl fishery.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "environment"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "The European book tradition of Polo and Rustichello",
+    "knowledgeType": "reliable",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-india-polo-2": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+    "edition": "Polo and Rustichello, tr. Yule, revised Cordier, vol. II, Project Gutenberg 12410. Main text apart from editorial notes.",
+    "passageNote": "Polo locates Seilan by a sailing direction from Angamanain and attributes a larger former circuit to mariners’ charts.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "1298 represents composition, not widespread circulation. The report does not certify the traveller’s presence or the modern outline.",
+    "corrections": [
+     "Replaced a general summary with this chapter’s account. Removed early projections before composition."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "III.14, size of Seilan"
+     }
+    ],
+    "description": "Polo locates Seilan by a sailing direction from Angamanain and attributes a larger former circuit to mariners’ charts.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "direction",
+     "extent"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "The European book tradition of Polo and Rustichello",
+    "knowledgeType": "indirect_report",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-ethiopia-polo": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+    "edition": "Polo and Rustichello, tr. Yule, revised Cordier, vol. II, Project Gutenberg 12410. Main text apart from editorial notes.",
+    "passageNote": "Polo classes mainland Abash as Middle India and describes several kingdoms under a Christian ruler.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "1298 represents composition, not widespread circulation. The report does not certify the traveller’s presence or the modern outline.",
+    "corrections": [
+     "Replaced a general summary with this chapter’s account. Removed early projections before composition."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "polo",
+      "locator": "III.35, opening on Abash"
+     }
+    ],
+    "description": "Polo classes mainland Abash as Middle India and describes several kingdoms under a Christian ruler.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "politics",
+     "location"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "The European book tradition of Polo and Rustichello",
+    "knowledgeType": "indirect_report",
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-india-gama": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+    "edition": "Anonymous Roteiro, tr. E. G. Ravenstein (1898), Project Gutenberg 46440. Only the journal was used.",
+    "passageNote": "The pilot mistakes another coastal town for Calicut. People in local boats point it out, and a pilot later directs the fleet to the anchorage at Pandarani.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Retain the year of the encounter. The account does not establish a European priority, general diffusion or a survey of the coast.",
+    "corrections": [
+     "Delimited the event to the crew and their local interlocutors. No priority inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "diaz-da-gama",
+      "locator": "Calecut, 20–21 and 27 May"
+     }
+    ],
+    "description": "The pilot mistakes another coastal town for Calicut. People in local boats point it out, and a pilot later directs the fleet to the anchorage at Pandarani.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "accessibility"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Participants in the Portuguese fleet of 1497–99",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-india-gama-2": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+    "edition": "Anonymous Roteiro, tr. E. G. Ravenstein (1898), Project Gutenberg 46440. Only the journal was used.",
+    "passageNote": "A man sent ashore at Calicut meets two men from Tunis who speak Castilian and Genoese. They ask why the ships came.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Retain the year of the encounter. The account does not establish a European priority, general diffusion or a survey of the coast.",
+    "corrections": [
+     "Delimited the event to the crew and their local interlocutors. No priority inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "diaz-da-gama",
+      "locator": "Calecut, 21 May, encounter with two men from Tunis"
+     }
+    ],
+    "description": "A man sent ashore at Calicut meets two men from Tunis who speak Castilian and Genoese. They ask why the ships came.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "accessibility"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Participants in the Portuguese fleet of 1497–99",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null
+   }
+  },
+  "latin-europe-east-africa-coast-visited-1498": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+    "edition": "Anonymous Roteiro, tr. E. G. Ravenstein (1898), Project Gutenberg 46440. Only the journal was used.",
+    "passageNote": "The journal records meetings aboard off Mozambique Island, anchoring outside Mombasa and leaving Malindi with a pilot supplied by its ruler.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Retain the year of the encounter. The account does not establish a European priority, general diffusion or a survey of the coast.",
+    "corrections": [
+     "Delimited the event to the crew and their local interlocutors. No priority inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "diaz-da-gama",
+      "locator": "Moçambique [92], Mombaça 7 April, Malindi 15 and 24 April"
+     }
+    ],
+    "description": "The journal records meetings aboard off Mozambique Island, anchoring outside Mombasa and leaving Malindi with a pilot supplied by its ruler.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "accessibility"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Participants in the Portuguese fleet of 1497–99",
+    "knowledgeType": "visited",
+    "earliestPossibleYear": null,
+    "interpretationNotes": null
+   }
+  },
+  "norse-greenland-visited-985": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/17946/pg17946.txt",
+    "edition": "Eiríks saga rauða, tr. J. Sephton (1880), Project Gutenberg 17946.",
+    "passageNote": "The saga takes Eirik back to Iceland after wintering near Eiriksfjordr. He returns to settle the land he calls Greenland.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The dates c. 985 and c. 1200 are conventional, not stated in this passage.",
+    "corrections": [
+     "Restricted a regional visit to a coastal episode in one saga."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sagas-vinland",
+      "locator": "§2, Eiriksfjordr and return to Breidafjordr"
+     }
+    ],
+    "description": "The saga takes Eirik back to Iceland after wintering near Eiriksfjordr. He returns to settle the land he calls Greenland.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "location"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Eirik’s party in later Icelandic tradition",
+    "knowledgeType": "visited",
+    "earliestPossibleYear": null
+   }
+  },
+  "norse-northeast-north-america-visited-1000": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/17946/pg17946.txt",
+    "edition": "Eiríks saga rauða, tr. J. Sephton (1880), Project Gutenberg 17946.",
+    "passageNote": "The saga describes a boat survey of stony Helluland and a forested shore called Markland. The coast locations are uncertain.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The record is retrospective. The years are approximate. The 1347 display cutoff is inherited, not dated by this passage. The circle does not resolve any landfall.",
+    "corrections": [
+     "Removed three specific modern matches and the assertion that a particular voyage in 1347 is the last surviving evidence."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sagas-vinland",
+      "locator": "§7, Bjarneyjar to Helluland and Markland"
+     }
+    ],
+    "description": "The saga describes a boat survey of stony Helluland and a forested shore called Markland. The coast locations are uncertain.",
+    "coverage": "partial",
+    "confidence": "uncertain",
+    "dimensions": [
+     "environment",
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Karlsefni’s party in later Icelandic tradition",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": "The end of the display window is an editorial limit.",
+    "historicalName": "Helluland and Markland",
+    "endKind": "attestation_ends"
+   }
+  }
+ },
+ "sources": {
+  "arrian": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/46976/pg46976.txt"
+    ]
+   }
+  },
+  "bede": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/38326/pg38326.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/38326/pg38326.txt"
+    ]
+   }
+  },
+  "rubruck": {
+   "verification": "locator_checked",
+   "url": "https://depts.washington.edu/silkroad/texts/rubruck.html",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://depts.washington.edu/silkroad/texts/rubruck.html"
+    ]
+   }
+  },
+  "polo": {
+   "verification": "locator_checked",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public domain (Yule/Cordier 1903); Project Gutenberg",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+     "https://www.gutenberg.org/cache/epub/12410/pg12410.txt"
+    ],
+    "identifiers": {
+     "gutenberg_vol1": "10636",
+     "gutenberg_vol2": "12410"
+    }
+   },
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt"
+  },
+  "diaz-da-gama": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/46440/pg46440.txt"
+    ]
+   }
+  },
+  "sagas-vinland": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/17946/pg17946.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/17946/pg17946.txt"
+    ]
+   }
+  }
+ }
+}

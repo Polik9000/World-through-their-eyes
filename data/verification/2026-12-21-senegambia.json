@@ -1,0 +1,114 @@
+{
+ "batch": "2026-12-21-senegambia",
+ "checkedOn": "2026-12-21",
+ "checkedBy": "ai_assistant",
+ "method": "Read the sequences of the two voyages in Kerr, including the chronological warning. Preserve the difference between the narrator’s own route and what he attributes to others. The two supersession links concern different kinds of evidence and are removed. A visit to one port cannot displace an inland report.",
+ "claims": {
+  "latin-europe-azores-madeira-visited-1455": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+    "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, Original Journals of the Voyages of Cada Mosto, chapter IV. The edition warns of conflicting months and years.",
+    "passageNote": "Cadamosto dates his arrival at Machico on Madeira to 28 March, after leaving Porto Santo. He distinguishes Machico from Funchal.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Removed the claim to the Azores, the precise settlement dates and the supersession of a map. An island marker does not fix the exact anchorage. The day and year are those of the itinerary. See the chronological caution at IV.VIII n. 1.",
+    "corrections": [
+     "Removed the claim to the Azores, the precise settlement dates and the supersession of a map. An island marker does not fix the exact anchorage."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cadamosto",
+      "locator": "IV.I, 25 and 28 March, Puerto Santo and Monchrico"
+     }
+    ],
+    "description": "Cadamosto dates his arrival at Machico on Madeira to 28 March, after leaving Porto Santo. He distinguishes Machico from Funchal.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Cadamosto and the crew on the first voyage",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "featureId": "madeira-island",
+    "firstDocumentedYear": 1455,
+    "historicalName": "Madeira",
+    "supersedes": []
+   }
+  },
+  "latin-europe-west-africa-sudan-visited-1444": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+    "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, Original Journals of the Voyages of Cada Mosto, chapter IV. The edition warns of conflicting months and years.",
+    "passageNote": "Cadamosto describes sailing from Arguin to the Senegal River and boarding a caravel there before continuing towards Cape Verde on the mainland.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Replaced an unchecked 1444 priority claim with the first voyage narrated here, conventionally 1455. This leaves earlier Portuguese voyages open. The coastal visit does not supersede the map report about inland Mali. The day and year are those of the itinerary. See the chronological caution at IV.VIII n. 1.",
+    "corrections": [
+     "Replaced an unchecked 1444 priority claim with the first voyage narrated here, conventionally 1455. This leaves earlier Portuguese voyages open. The coastal visit does not supersede the map report about inland Mali."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cadamosto",
+      "locator": "IV.II, sailing from Arguin, and IV.VII, return to the Senegal before rounding Cape Verd"
+     }
+    ],
+    "description": "Cadamosto describes sailing from Arguin to the Senegal River and boarding a caravel there before continuing towards Cape Verde on the mainland.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Cadamosto and the crew on the first voyage",
+    "knowledgeType": "visited",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "featureId": "senegal-river-mouth",
+    "firstDocumentedYear": 1455,
+    "historicalName": "Senegal",
+    "supersedes": []
+   }
+  }
+ },
+ "sources": {
+  "cadamosto": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/10803/pg10803.txt"
+    ]
+   }
+  }
+ }
+}

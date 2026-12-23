@@ -1,0 +1,1633 @@
+{
+ "batch": "2026-12-21-atlantic",
+ "checkedOn": "2026-12-21",
+ "checkedBy": "ai_assistant",
+ "method": "Read the entries and the navigation, notarial and publication contexts. Distinguish the journal abstract, printed letter, Chanca and the Cuba inquiry. Restrict community records to the reports or crews concerned. No sixteenth-century translator or editor speaks for Indigenous interlocutors. IDs retain older years.",
+ "claims": {
+  "columbus-lisbon-visited-1477": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "The returning ship shelters in the Lisbon estuary and passes Restelo in a storm.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Replaced a speculative 1477 arrival with the documented return. Earlier residence is not excluded."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "4 March 1493, Rastelo"
+     }
+    ],
+    "description": "The returning ship shelters in the Lisbon estuary and passes Restelo in a storm.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "accessibility"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "firstDocumentedYear": 1493
+   }
+  },
+  "columbus-azores-madeira-visited-1478": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Third voyage in Las Casas, narrative and introduction.",
+    "passageNote": "Las Casas describes resupply at Madeira after a stop on Porto Santo. An earlier residence is mentioned without a year.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "1561 is an upper bound on the later compilation. The year of previous residence is not recoverable here.",
+    "corrections": [
+     "Replaced the combined Azores and Madeira visit of 1478 with the dated Madeira stop. Funchal is the editor’s identification."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "las-casas-third",
+      "locator": "7–16 June 1498, Puerto Sancto and Madeira, p. 320"
+     }
+    ],
+    "description": "Las Casas describes resupply at Madeira after a stop on Porto Santo. An earlier residence is mentioned without a year.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "connectivity"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "firstDocumentedYear": 1498,
+    "evidenceYear": 1561,
+    "retrospective": true,
+    "featureId": "funchal-madeira",
+    "historicalName": "Madeira"
+   }
+  },
+  "columbus-atlantic-ocean-misconception-1480": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "Columbus reads the directions to Cuba as pointing to Cipango in this part of the Atlantic, invoking maps and globes.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Removed unsubstantiated mileages, the 1480 date and the claim of lifelong continuity."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "24 October 1492, Cuba and the spheres"
+     }
+    ],
+    "description": "Columbus reads the directions to Cuba as pointing to Cipango in this part of the Atlantic, invoking maps and globes.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "direction",
+     "location"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "evidenceType": "primary_source",
+    "firstDocumentedYear": 1492
+   }
+  },
+  "columbus-japan-mentioned-1480": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "Columbus expects to find Cipango and interprets gestures about Cuba in that light, while admitting he cannot understand the language.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "No mileage, pre-voyage date or attribution of Cipango to islanders."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "21 and 24 October 1492"
+     }
+    ],
+    "description": "Columbus expects to find Cipango and interprets gestures about Cuba in that light, while admitting he cannot understand the language.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "firstDocumentedYear": 1492
+   }
+  },
+  "columbus-china-mentioned-1480": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "Columbus intends to seek the Great Khan and deliver letters. The plan does not demonstrate a visit to China.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Used the voyage entry rather than projecting the plan back to 1480."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "21 October 1492, Guisay and the Gran Can"
+     }
+    ],
+    "description": "Columbus intends to seek the Great Khan and deliver letters. The plan does not demonstrate a visit to China.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "politics",
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "firstDocumentedYear": 1492
+   }
+  },
+  "columbus-india-mentioned-1480": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "The prologue describes a westbound mission to rulers of the Indies, including the Great Khan.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Removed the modern Indian outline and the unsupported 1480 date."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "Prologue to the sovereigns, pp. 89–90"
+     }
+    ],
+    "description": "The prologue describes a westbound mission to rulers of the Indies, including the Great Khan.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "direction",
+     "politics"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "firstDocumentedYear": 1492,
+    "featureId": "indies-project"
+   }
+  },
+  "columbus-canary-islands-visited-1492": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "After returning to Gomera Columbus departs from its port on 6 September.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Specified the port island. The Canary marker is only regional."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "2–6 September 1492"
+     }
+    ],
+    "description": "After returning to Gomera Columbus departs from its port on 6 September.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "columbus-guanahani-visited-1492": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "The journal names Guanahani in the Lucayos and records the landing by boat. The modern island is disputed.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Kept the Indigenous name unlocated and separated it from the regional claim."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "12 October 1492, p. 110"
+     }
+    ],
+    "description": "The journal names Guanahani in the Lucayos and records the landing by boat. The modern island is disputed.",
+    "coverage": "partial",
+    "confidence": "secure",
+    "dimensions": [
+     "existence",
+     "accessibility"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "columbus-bahamas-visited-1492": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "After the first landing the ships move among islands in the Lucayos and encounter a man travelling by canoe.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Restricted coverage to the island passage, not the whole archipelago."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "12 and 15 October 1492, pp. 110, 117"
+     }
+    ],
+    "description": "After the first landing the ships move among islands in the Lucayos and encounter a man travelling by canoe.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "columbus-cuba-visited": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "The journal describes entering a river on Cuba, anchoring and going ashore near fishing equipment.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Removed inland coverage and avoided identifying a particular modern harbour."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "28 October 1492, pp. 129–130"
+     }
+    ],
+    "description": "The journal describes entering a river on Cuba, anchoring and going ashore near fishing equipment.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "accessibility"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "columbus-cuba-misconception-1494": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.mercaba.es/america/asentamientos_de_colon_de_fernandez_de_navarrete.pdf",
+    "edition": "Fernández de Navarrete, Colección de los viajes, t. II, pp. 162–164, PDF pp. 166–168.",
+    "passageNote": "Columbus required an inquiry on whether Juana was mainland at the beginning of the Indies. Threats against later contradiction undermine any inference of free agreement.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Removed a claim about his death and distinguished the inquiry from freely held crew beliefs."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-cuba-oath",
+      "locator": "pp. 162–164, request to the notary, sanctions and Francisco Niño"
+     }
+    ],
+    "description": "Columbus required an inquiry on whether Juana was mainland at the beginning of the Indies. Threats against later contradiction undermine any inference of free agreement.",
+    "coverage": "partial",
+    "confidence": "secure",
+    "dimensions": [
+     "shape"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "evidenceType": "primary_source",
+    "historicalName": "Juana",
+    "transmissionId": "columbus-second-voyage"
+   }
+  },
+  "columbus-hispaniola-visited": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "Describing an anchorage with two river mouths, Columbus gives the island the name Española.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Restricted the report to the shore."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "9 December 1492, p. 173"
+     }
+    ],
+    "description": "Describing an anchorage with two river mouths, Columbus gives the island the name Española.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "accessibility"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "columbus-hispaniola-misconception-1492": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "In recording an exchange about gold, the journal equates Cibao with Cipango. This is the narrator’s interpretation of signs.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Dropped the claim about a later change of mind. The equation is not Indigenous testimony."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "26 December 1492, p. 202"
+     }
+    ],
+    "description": "In recording an exchange about gold, the journal equates Cibao with Cipango. This is the narrator’s interpretation of signs.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "columbus-lesser-antilles-visited-1494": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+    "passageNote": "Chanca describes six islands in view and a search for a harbour along the first mountainous shore. The editor identifies Dominica.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Used the shipboard physician’s account and the observed year, separating the editorial identification."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "chanca-1494",
+      "locator": "3 November 1493, p. 285, first two islands and harbour search"
+     }
+    ],
+    "description": "Chanca describes six islands in view and a search for a harbour along the first mountainous shore. The editor identifies Dominica.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "accessibility",
+     "environment"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "firstDocumentedYear": 1493,
+    "retrospective": true,
+    "evidenceYear": 1494,
+    "historicalName": null
+   }
+  },
+  "latin-europe-lesser-antilles-visited-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+    "passageNote": "Chanca describes six islands in view and a search for a harbour along the first mountainous shore. The editor identifies Dominica.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "Used the shipboard physician’s account and the observed year, separating the editorial identification."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "chanca-1494",
+      "locator": "3 November 1493, p. 285, first two islands and harbour search"
+     }
+    ],
+    "description": "Chanca describes six islands in view and a search for a harbour along the first mountainous shore. The editor identifies Dominica.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "accessibility",
+     "environment"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Members of the expedition in this account",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "firstDocumentedYear": 1493,
+    "retrospective": true,
+    "evidenceYear": 1494,
+    "historicalName": null
+   }
+  },
+  "columbus-greater-antilles-other-visited-1494": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.mercaba.es/america/asentamientos_de_colon_de_fernandez_de_navarrete.pdf",
+    "edition": "Fernández de Navarrete, Colección de los viajes, t. II, pp. 162–164, PDF pp. 166–168.",
+    "passageNote": "The notary records the passage along Jamaica from east to west before the return to Cuba.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Separated Jamaica from Puerto Rico. Their voyages have different dates and evidence."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-cuba-oath",
+      "locator": "pp. 162–163, Jamayca before the return to Juana"
+     }
+    ],
+    "description": "The notary records the passage along Jamaica from east to west before the return to Cuba.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "direction",
+     "connectivity"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "featureId": "greater-antilles-other",
+    "historicalName": "Jamayca"
+   }
+  },
+  "latin-europe-greater-antilles-other-visited-1494": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.mercaba.es/america/asentamientos_de_colon_de_fernandez_de_navarrete.pdf",
+    "edition": "Fernández de Navarrete, Colección de los viajes, t. II, pp. 162–164, PDF pp. 166–168.",
+    "passageNote": "The notary records the passage along Jamaica from east to west before the return to Cuba.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "Separated Jamaica from Puerto Rico. Their voyages have different dates and evidence."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-cuba-oath",
+      "locator": "pp. 162–163, Jamayca before the return to Juana"
+     }
+    ],
+    "description": "The notary records the passage along Jamaica from east to west before the return to Cuba.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "direction",
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Members of the expedition in this account",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "featureId": "greater-antilles-other",
+    "historicalName": "Jamayca"
+   }
+  },
+  "columbus-azores-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "Communication from shore identifies the island of Santa Maria in the Azores, where the journal records anchoring.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Removed Madeira from the footprint of this visit."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "18 and 22 February 1493, Santa Maria"
+     }
+    ],
+    "description": "Communication from shore identifies the island of Santa Maria in the Azores, where the journal records anchoring.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "accessibility"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "featureId": "santa-maria-azores",
+    "historicalName": "Santa Maria"
+   }
+  },
+  "columbus-paria-visited": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/selectlettersch00colugoog/selectlettersch00colugoog_djvu.txt",
+    "edition": "R. H. Major, Select Letters of Christopher Columbus, Hakluyt Society, third voyage letter, English with Spanish text. Internet Archive scan.",
+    "passageNote": "Columbus reports a narrow channel between Trinidad and the land he calls Gracia, with strong currents and fresh water.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Limited to a maritime observation rather than an inland landing."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Third voyage, passage north from Punta del Arenal to the channel between Trinidad and Gracia"
+     }
+    ],
+    "description": "Columbus reports a narrow channel between Trinidad and the land he calls Gracia, with strong currents and fresh water.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "accessibility",
+     "environment"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "latin-europe-venezuela-paria-visited-1498": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/selectlettersch00colugoog/selectlettersch00colugoog_djvu.txt",
+    "edition": "R. H. Major, Select Letters of Christopher Columbus, Hakluyt Society, third voyage letter, English with Spanish text. Internet Archive scan.",
+    "passageNote": "Columbus reports a narrow channel between Trinidad and the land he calls Gracia, with strong currents and fresh water.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "Limited to a maritime observation rather than an inland landing."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Third voyage, passage north from Punta del Arenal to the channel between Trinidad and Gracia"
+     }
+    ],
+    "description": "Columbus reports a narrow channel between Trinidad and the land he calls Gracia, with strong currents and fresh water.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "accessibility",
+     "environment"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Members of the expedition in this account",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "columbus-venezuela-paria-misconception-1498": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/selectlettersch00colugoog/selectlettersch00colugoog_djvu.txt",
+    "edition": "R. H. Major, Select Letters of Christopher Columbus, Hakluyt Society, third voyage letter, English with Spanish text. Internet Archive scan.",
+    "passageNote": "Columbus considers a vast southern land as an alternative explanation if the river does not flow from Paradise.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "The mainland inference itself is not a geographical error. Removed an unsupported assertion of separation from Asia."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Third voyage, concluding alternative after the comparison with the Sea of Galilee"
+     }
+    ],
+    "description": "Columbus considers a vast southern land as an alternative explanation if the river does not flow from Paradise.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "extent",
+     "environment"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Columbus as represented in the named record",
+    "knowledgeType": "mentioned",
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "evidenceType": "primary_source",
+    "historicalName": null
+   }
+  },
+  "columbus-earthly-paradise-legendary-1498": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/selectlettersch00colugoog/selectlettersch00colugoog_djvu.txt",
+    "edition": "R. H. Major, Select Letters of Christopher Columbus, Hakluyt Society, third voyage letter, English with Spanish text. Internet Archive scan.",
+    "passageNote": "Columbus favours an origin of the waters in the Earthly Paradise, which he regards as inaccessible without divine permission.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Removed a precise coastal placement. The letter allows a distant source."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Third voyage, ascent to Paradise and concluding comparison with the Dead Sea"
+     }
+    ],
+    "description": "Columbus favours an origin of the waters in the Earthly Paradise, which he regards as inaccessible without divine permission.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "cosmology",
+     "accessibility"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Columbus as represented in the named record",
+    "interpretationNotes": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "columbus-veragua-visited": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+    "passageNote": "Columbus reports stopping for repairs at Cariay and two local guides taking him to Carambaru. He hears the name Veragua on this leg.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Distinguished the 1502 coastal leg from the entry into a harbour at Veragua on Epiphany 1503 (p. 400)."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Fourth voyage, Cariay and the guides to Carambaru, pp. 393–394"
+     }
+    ],
+    "description": "Columbus reports stopping for repairs at Cariay and two local guides taking him to Carambaru. He hears the name Veragua on this leg.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "accessibility"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "retrospective": true,
+    "evidenceYear": 1503,
+    "historicalName": "Cariay and Carambaru"
+   }
+  },
+  "latin-europe-central-america-coast-visited-1502": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+    "passageNote": "Columbus reports stopping for repairs at Cariay and two local guides taking him to Carambaru. He hears the name Veragua on this leg.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "Distinguished the 1502 coastal leg from the entry into a harbour at Veragua on Epiphany 1503 (p. 400)."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Fourth voyage, Cariay and the guides to Carambaru, pp. 393–394"
+     }
+    ],
+    "description": "Columbus reports stopping for repairs at Cariay and two local guides taking him to Carambaru. He hears the name Veragua on this leg.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "accessibility"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Members of the expedition in this account",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "retrospective": true,
+    "evidenceYear": 1503,
+    "historicalName": "Cariay and Carambaru"
+   }
+  },
+  "columbus-central-america-coast-misconception-1503": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+    "passageNote": "The letter places the Ganges ten days from Ciguare. This is Columbus’s rendering of a report, with no secure modern location for Ciguare.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates follow the account. The identification, scope and exact location can be uncertain.",
+    "corrections": [
+     "Corrected the point of reference from Veragua to Ciguare. Removed the coastline from an unlocated report."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Fourth voyage, pp. 394–395, Ciguare, immediately before the comparison to Tortosa"
+     }
+    ],
+    "description": "The letter places the Ganges ten days from Ciguare. This is Columbus’s rendering of a report, with no secure modern location for Ciguare.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "distance",
+     "location"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Columbus as represented in the named record",
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "featureId": "ciguare-report",
+    "historicalName": "Ciguare"
+   }
+  },
+  "latin-europe-bahamas-visited-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+    "passageNote": "The 1493 letter lists Guanaham and the following islands under the names assigned by the expedition.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Santángel, p. 263, first four names"
+     }
+    ],
+    "description": "The 1493 letter lists Guanaham and the following islands under the names assigned by the expedition.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Members of the expedition in this account",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "latin-europe-cuba-visited-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+    "passageNote": "The 1493 letter describes following the coast of Juana westward and seeing small settlements.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Santángel, p. 263, Juana"
+     }
+    ],
+    "description": "The 1493 letter describes following the coast of Juana westward and seeing small settlements.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Members of the expedition in this account",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "latin-europe-hispaniola-visited-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+    "passageNote": "The letter describes crossing east to Española and following its northern shore.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Santángel, p. 264, La Spañola"
+     }
+    ],
+    "description": "The letter describes crossing east to Española and following its northern shore.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Members of the expedition in this account",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source"
+   }
+  },
+  "latin-europe-bahamas-misconception-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+    "passageNote": "The writer includes the first islands in his claim to have crossed to the Indies. The identification belongs to the letter.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Santángel, p. 263, Indies and Guanaham"
+     }
+    ],
+    "description": "The writer includes the first islands in his claim to have crossed to the Indies. The identification belongs to the letter.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "The 1493 letter tradition in Europe",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": "1507 limits this display of a competing reading. It does not date a general change of belief.",
+    "evidenceType": "primary_source",
+    "endKind": "attestation_ends"
+   }
+  },
+  "latin-europe-cuba-misconception-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+    "passageNote": "The letter entertains the possibility that Juana was part of the mainland of Cathay.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Santángel, p. 263, Juana as possible Cathay"
+     }
+    ],
+    "description": "The letter entertains the possibility that Juana was part of the mainland of Cathay.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "The 1493 letter tradition in Europe",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": "1507 limits this display of a competing reading. It does not date a general change of belief.",
+    "evidenceType": "primary_source",
+    "endKind": "attestation_ends"
+   }
+  },
+  "latin-europe-hispaniola-misconception-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+    "passageNote": "The letter includes Española among the islands reached on what it calls a voyage to the Indies.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-writings",
+      "locator": "Santángel, pp. 263–264, Indies and La Spañola"
+     }
+    ],
+    "description": "The letter includes Española among the islands reached on what it calls a voyage to the Indies.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "The 1493 letter tradition in Europe",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": "1507 limits this display of a competing reading. It does not date a general change of belief.",
+    "evidenceType": "primary_source",
+    "endKind": "attestation_ends"
+   }
+  },
+  "latin-europe-northeast-north-america-visited-1497": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Pasqualigo to his brothers.",
+    "passageNote": "Pasqualigo reports a Bristol ship’s return, a landing and signs of inhabitants. He relays a claim about the Great Khan’s territory. The place is uncertain.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "A reported landfall cannot supersede the different account of Vinland. Removed the implied correction."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cabot-records",
+      "locator": "Pasqualigo to his brothers, p. 423"
+     }
+    ],
+    "description": "Pasqualigo reports a Bristol ship’s return, a landing and signs of inhabitants. He relays a claim about the Great Khan’s territory. The place is uncertain.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "existence",
+     "accessibility"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Members of the expedition in this account",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "interpretationNotes": null,
+    "evidenceType": "primary_source",
+    "supersedes": [],
+    "historicalName": null
+   }
+  },
+  "columbus-borinquen-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+    "passageNote": "Chanca records sailing along Burenquen for a day and staying for two. He distinguishes those who went ashore from the expedition as a whole.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Puerto Rico is an editorial identification. The dot locates the island, not a particular landing. No claim that Columbus personally went ashore."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "chanca-1494",
+      "locator": "Chanca pp. 294–295 and editorial n. 294-2"
+     }
+    ],
+    "description": "Chanca records sailing along Burenquen for a day and staying for two. He distinguishes those who went ashore from the expedition as a whole.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "personally_experienced",
+    "subgroup": "The second voyage as reported by Chanca",
+    "knowledgeType": "visited",
+    "evidenceYear": 1494,
+    "retrospective": true
+   }
+  },
+  "latin-europe-borinquen-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+    "passageNote": "Chanca records sailing along Burenquen for a day and staying for two. He distinguishes those who went ashore from the expedition as a whole.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Puerto Rico is an editorial identification. The dot locates the island, not a particular landing. No claim that Columbus personally went ashore."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "chanca-1494",
+      "locator": "Chanca pp. 294–295 and editorial n. 294-2"
+     }
+    ],
+    "description": "Chanca records sailing along Burenquen for a day and staying for two. He distinguishes those who went ashore from the expedition as a whole.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "The second voyage as reported by Chanca",
+    "knowledgeType": "visited",
+    "evidenceYear": 1494,
+    "retrospective": true
+   }
+  },
+  "island-informants-bahamas-1492": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "The journal describes a man paddling alone between islands. An earlier stop inferred from beads in his basket is less certain.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The written witness mediates both the identification and the agency of the people aboard. No ethnic assignment or shared itinerary is assumed."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "15 October, canoe between Santa Maria and Fernandina, p. 117"
+     }
+    ],
+    "description": "The journal describes a man paddling alone between islands. An earlier stop inferred from beads in his basket is less certain.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Different island travellers reported by the fleet",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "island-informants-cuba-1492": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+    "passageNote": "The journal attributes a canoe journey estimate of a day and a half to people aboard. The equation of Cuba with Cipango is Columbus’s.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The written witness mediates both the identification and the agency of the people aboard. No ethnic assignment or shared itinerary is assumed."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "columbus-diario",
+      "locator": "24 and 26 October, signs and canoe time"
+     }
+    ],
+    "description": "The journal attributes a canoe journey estimate of a day and a half to people aboard. The equation of Cuba with Cipango is Columbus’s.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "distance"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Different island travellers reported by the fleet",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "island-informants-hispaniola-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+    "passageNote": "Chanca credits Indigenous women aboard with recognising Española when veterans of the previous voyage did not recognise the land.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The written witness mediates both the identification and the agency of the people aboard. No ethnic assignment or shared itinerary is assumed."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "chanca-1494",
+      "locator": "p. 295, first sighting after Burenquen"
+     }
+    ],
+    "description": "Chanca credits Indigenous women aboard with recognising Española when veterans of the previous voyage did not recognise the land.",
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "location"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Different island travellers reported by the fleet",
+    "knowledgeType": "indirect_report",
+    "evidenceYear": 1494,
+    "retrospective": true
+   }
+  }
+ },
+ "sources": {
+  "columbus-diario": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+    ]
+   }
+  },
+  "columbus-writings": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+     "https://archive.org/download/selectlettersch00colugoog/selectlettersch00colugoog_djvu.txt"
+    ]
+   }
+  },
+  "cabot-records": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+    ]
+   }
+  },
+  "chanca-1494": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+    ]
+   }
+  },
+  "las-casas-third": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+    ]
+   }
+  },
+  "columbus-cuba-oath": {
+   "verification": "locator_checked",
+   "url": "https://www.mercaba.es/america/asentamientos_de_colon_de_fernandez_de_navarrete.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.mercaba.es/america/asentamientos_de_colon_de_fernandez_de_navarrete.pdf"
+    ]
+   }
+  }
+ }
+}

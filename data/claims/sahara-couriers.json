@@ -1,0 +1,212 @@
+[
+ {
+  "id": "sahara-couriers-sigilmasa-1352",
+  "perspectiveId": "sahara-couriers",
+  "featureId": "sigilmasa",
+  "firstDocumentedYear": 1352,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-gibb",
+    "locator": "Sahara, Gibb pp. 317–323 and following, preparations at Sijilmasa"
+   }
+  ],
+  "description": "Merchants from Sijilmasa joined the departure in February 1352. The narrator bought camels and forage there.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Merchants of Sijilmasa",
+  "knowledgeType": "indirect_report",
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+   "edition": "H. A. R. Gibb, Travels in Asia and Africa (1929), Fordham extracts. Narrative dates separated from completion of dictation.",
+   "passageNote": "Merchants from Sijilmasa joined the departure in February 1352. The narrator bought camels and forage there.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Direct description by a participant, indirect attribution to the named occupations. No inference that workers knew the sources of all their provisions."
+  }
+ },
+ {
+  "id": "sahara-couriers-taghaza-1352",
+  "perspectiveId": "sahara-couriers",
+  "featureId": "taghaza",
+  "firstDocumentedYear": 1352,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-gibb",
+    "locator": "Sahara, Gibb pp. 317–323 and following, saltworks"
+   }
+  ],
+  "description": "The caravan reached the salt works after 25 days. Enslaved workers mined the slabs. The text distinguishes buyers coming from the south.",
+  "coverage": "partial",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Caravan and buyers of salt",
+  "knowledgeType": "indirect_report",
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+   "edition": "H. A. R. Gibb, Travels in Asia and Africa (1929), Fordham extracts. Narrative dates separated from completion of dictation.",
+   "passageNote": "The caravan reached the salt works after 25 days. Enslaved workers mined the slabs. The text distinguishes buyers coming from the south.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Direct description by a participant, indirect attribution to the named occupations. No inference that workers knew the sources of all their provisions."
+  }
+ },
+ {
+  "id": "sahara-couriers-tisarahla-1352",
+  "perspectiveId": "sahara-couriers",
+  "featureId": "tisarahla",
+  "firstDocumentedYear": 1352,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-gibb",
+    "locator": "Sahara, Gibb pp. 317–323 and following, oasis of Tisarahla"
+   }
+  ],
+  "description": "At the water stop the caravan hired a Massufa courier. Moving sand made the approach difficult even for experienced guides.",
+  "coverage": "partial",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Massufa couriers",
+  "knowledgeType": "indirect_report",
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+   "edition": "H. A. R. Gibb, Travels in Asia and Africa (1929), Fordham extracts. Narrative dates separated from completion of dictation.",
+   "passageNote": "At the water stop the caravan hired a Massufa courier. Moving sand made the approach difficult even for experienced guides.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Direct description by a participant, indirect attribution to the named occupations. No inference that workers knew the sources of all their provisions."
+  }
+ },
+ {
+  "id": "sahara-couriers-walata-1352",
+  "perspectiveId": "sahara-couriers",
+  "featureId": "walata",
+  "firstDocumentedYear": 1352,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-gibb",
+    "locator": "Sahara, Gibb pp. 317–323 and following, takshif and arrival"
+   }
+  ],
+  "description": "Letters sent ahead to Walata arranged lodgings and a water party. The travellers saw the welcoming fires on the seventh night after the stop.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Couriers and Walata hosts",
+  "knowledgeType": "indirect_report",
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+   "edition": "H. A. R. Gibb, Travels in Asia and Africa (1929), Fordham extracts. Narrative dates separated from completion of dictation.",
+   "passageNote": "Letters sent ahead to Walata arranged lodgings and a water party. The travellers saw the welcoming fires on the seventh night after the stop.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Direct description by a participant, indirect attribution to the named occupations. No inference that workers knew the sources of all their provisions."
+  }
+ },
+ {
+  "id": "sahara-couriers-mali-capital-1352",
+  "perspectiveId": "sahara-couriers",
+  "featureId": "mali-capital",
+  "firstDocumentedYear": 1352,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-battuta-gibb",
+    "locator": "Sahara, Gibb pp. 317–323 and following, departure from Iwalatan for Malli"
+   }
+  ],
+  "description": "For the next leg to Malli the narrator hired a Massufa guide. He gives 24 days for a fast journey. The capital remains unplaced.",
+  "coverage": "partial",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "A hired Massufa guide",
+  "knowledgeType": "indirect_report",
+  "retrospective": true,
+  "evidenceYear": 1355,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+   "edition": "H. A. R. Gibb, Travels in Asia and Africa (1929), Fordham extracts. Narrative dates separated from completion of dictation.",
+   "passageNote": "For the next leg to Malli the narrator hired a Massufa guide. He gives 24 days for a fast journey. The capital remains unplaced.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Direct description by a participant, indirect attribution to the named occupations. No inference that workers knew the sources of all their provisions."
+  }
+ }
+]

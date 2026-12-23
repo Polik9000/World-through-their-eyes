@@ -99,7 +99,7 @@ export const cs: Partial<Record<Key, string>> = {
   cver_unreviewed: 'Neověřeno', cver_source_located: 'Pramen nalezen', cver_locator_confirmed: 'Odkaz potvrzen', cver_passage_supports: 'Pasáž přečtena (kontrola AI, ne odborník)', cver_expert_reviewed: 'Posouzeno odborníkem',
   cverHint: 'Ověření tohoto tvrzení. „Pasáž přečtena“ znamená, že citovanou pasáž přečetl AI asistent; není to odborné posouzení.',
   ver_source_located: 'Pramen nalezen',
-  verDetails: 'Podrobnosti ověření', verBy: 'Ověřil(a)', verOn: 'Datum ověření', verEdition: 'Použité vydání', verPassage: 'Co říká pasáž', verCorrections: 'Provedené opravy', verCompeting: 'Konkurující výklady', verUncertainty: 'Nejistota',
+  verDetails: 'Podrobnosti ověření', verBy: 'Ověřil(a)', verChecks: 'Kontroly', by_ai_assistant: 'AI asistent', by_human_researcher: 'badatel(ka)', by_qualified_expert: 'odborník (odbornice)', verOn: 'Datum ověření', verEdition: 'Použité vydání', verPassage: 'Co říká pasáž', verCorrections: 'Provedené opravy', verCompeting: 'Konkurující výklady', verUncertainty: 'Nejistota',
   chk_locator: 'Odkaz', chk_passageSupportsClaim: 'Pasáž tvrzení podporuje', chk_perspective: 'Perspektiva', chk_date: 'Datum', chk_place: 'Místo', chk_classification: 'Zařazení',
   chk_confirmed: 'potvrzeno', chk_partial: 'částečně', chk_not_supported: 'nepodpořeno', chk_unchecked: 'neověřeno',
   gq_point: 'Jediný bod', gq_route: 'Trasa (přibližné body)', gq_coastline: 'Úsek pobřeží (přibližný)', gq_approximate_region: 'Přibližná oblast', gq_schematic_circle: 'Schematický kruh (ilustrační)', gq_modern_reference: 'Obrys moderního státu (jen orientačně)',

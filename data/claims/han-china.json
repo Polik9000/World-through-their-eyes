@@ -3,25 +3,47 @@
   "id": "han-china-china-visited-80",
   "perspectiveId": "han-china",
   "featureId": "han-core",
-  "knowledgeType": "visited",
+  "knowledgeType": "reliable",
   "firstDocumentedYear": 80,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "hanshu",
-    "locator": "Ch. 28 (geographical treatise, Dili zhi)"
-   },
-   {
-    "sourceId": "hoc2-2",
-    "locator": "Chapter on Han-era maps (e.g. the Mawangdui finds)"
+    "locator": "28A, Jingzhao yin 京兆尹, Yuanshi 2, list beginning with Chang’an"
    }
   ],
-  "description": "The Han empire's own territory, organised in commanderies. Only part of modern China was under Han administration; Tibet, Xinjiang's far west and the north-east were not.",
+  "description": "The register for the capital district lists twelve counties including Chang’an, with household and population totals for the district.",
   "historicalName": "Han (commanderies and kingdoms)",
-  "earliestPossibleYear": -202,
-  "coverage": "partial",
-  "interpretationNotes": "The modern outline of China is a coarse reference shape; Han control did not extend over all of it. Drawn as an approximate heartland outline; actual Han boundaries changed over time and included protectorates beyond it."
+  "earliestPossibleYear": null,
+  "coverage": "local",
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://zh.wikisource.org/zh-hant/%E6%BC%A2%E6%9B%B8/%E5%8D%B7028",
+   "edition": "Hanshu, received Chinese text. Geographical treatise at Chinese Wikisource and Western Regions §6 in the Chinese Text Project parallel display.",
+   "passageNote": "The register for the capital district lists twelve counties including Chang’an, with household and population totals for the district.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The entry refers back to 2 CE. The display date approximates compilation. A register does not establish visits across the entire Han heartland.",
+   "corrections": [
+    "The entry refers back to 2 CE. The display date approximates compilation. A register does not establish visits across the entire Han heartland."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "politics"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Compilers of administrative geography"
  },
  {
   "id": "han-china-mongolia-reliable--100",
@@ -29,18 +51,44 @@
   "featureId": "mongolia",
   "knowledgeType": "reliable",
   "firstDocumentedYear": -100,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "shiji",
-    "locator": "Ch. 110 (Xiongnu liezhuan)"
+    "locator": "110, Xiongnu, Zhao Xin 趙信, withdrawal north of the desert, Han pursuit and peace mission"
    }
   ],
-  "description": "Long wars and diplomacy with the Xiongnu confederation on the steppe.",
+  "description": "The account follows a Han campaign beyond the desert and describes envoys crossing between the two courts after the fighting.",
   "historicalName": "Xiongnu",
-  "earliestPossibleYear": -200,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98/%E5%8D%B7110",
+   "edition": "Shiji, received Chinese text at Chinese Wikisource. For 115 use the base text in the Three Commentaries edition.",
+   "passageNote": "The account follows a Han campaign beyond the desert and describes envoys crossing between the two courts after the fighting.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The writing date is approximate. Neither the location of Zhao Xin’s stronghold nor the political extent of the Xiongnu follows the modern outline.",
+   "corrections": [
+    "The writing date is approximate. Neither the location of Zhao Xin’s stronghold nor the political extent of the Xiongnu follows the modern outline."
+   ]
+  },
+  "dimensions": [
+   "direction",
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Military and diplomatic reporters at the Han court"
  },
  {
   "id": "han-china-tarim-basin-visited--60",
@@ -48,23 +96,46 @@
   "featureId": "tarim-basin",
   "knowledgeType": "visited",
   "firstDocumentedYear": -60,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "hanshu",
-    "locator": "Ch. 96 (Xiyu zhuan, Western Regions)"
-   },
-   {
-    "sourceId": "hulsewe-loewe",
-    "locator": "Translation of Hanshu 96"
+    "locator": "96A, Western Regions §6, Shenjue 3, Zheng Ji 鄭吉 and the seat at Wulei 烏壘"
    }
   ],
-  "description": "The Protectorate of the Western Regions (est. 60 BCE) administered the oasis states of the Tarim Basin.",
+  "description": "The account places Han staff at Wulei. Zheng Ji’s remit extended from the southern to the northern route. He was to report developments among other polities.",
   "historicalName": "Xiyu (Western Regions)",
-  "earliestPossibleYear": -138,
+  "earliestPossibleYear": null,
   "retrospective": true,
-  "evidenceYear": 80
+  "evidenceYear": 80,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://ctext.org/text.pl?if=gb&node=68057&remap=gb&show=parallel",
+   "edition": "Hanshu, received Chinese text. Geographical treatise at Chinese Wikisource and Western Regions §6 in the Chinese Text Project parallel display.",
+   "passageNote": "The account places Han staff at Wulei. Zheng Ji’s remit extended from the southern to the northern route. He was to report developments among other polities.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The retrospective account links the appointment to events of 60 BCE. The office may date to 59 BCE. Supervision of routes cannot establish direct rule over all the oases.",
+   "corrections": [
+    "The retrospective account links the appointment to events of 60 BCE. The office may date to 59 BCE. Supervision of routes cannot establish direct rule over all the oases."
+   ]
+  },
+  "coverage": "local",
+  "dimensions": [
+   "location",
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Protector-general and his staff"
  },
  {
   "id": "han-china-ferghana-visited--126",
@@ -484,23 +555,47 @@
   "featureId": "korea",
   "knowledgeType": "visited",
   "firstDocumentedYear": -108,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "shiji",
-    "locator": "Ch. 115 (Chaoxian liezhuan)"
-   },
-   {
-    "sourceId": "hanshu",
-    "locator": "Ch. 28B"
+    "locator": "115, Chaoxian, summer of Yuanfeng 3 and the resistance at Wangxian 王險"
    }
   ],
-  "description": "Wudi's conquest of Wiman Joseon (108 BCE) created four commanderies in the north of the peninsula.",
-  "historicalName": "Chaoxian / Lelang",
-  "howKnown": "Military conquest and administration",
-  "earliestPossibleYear": -108,
-  "coverage": "partial"
+  "description": "The Han campaign continued after the death of the ruler of Chaoxian. The account ends the fighting with a division into four commanderies.",
+  "historicalName": "Chaoxian",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98%E4%B8%89%E5%AE%B6%E8%A8%BB/%E5%8D%B7115",
+   "edition": "Shiji, received Chinese text at Chinese Wikisource. For 115 use the base text in the Three Commentaries edition.",
+   "passageNote": "The Han campaign continued after the death of the ruler of Chaoxian. The account ends the fighting with a division into four commanderies.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The list of four names is in commentary. The narrative supplies no peninsula-wide boundary. The summer date attaches to the death of the ruler.",
+   "corrections": [
+    "The list of four names is in commentary. The narrative supplies no peninsula-wide boundary. The summer date attaches to the death of the ruler."
+   ]
+  },
+  "dimensions": [
+   "politics",
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Han expedition and court historians",
+  "retrospective": true,
+  "evidenceYear": -100
  },
  {
   "id": "han-japan-indirect-hanshu",
@@ -513,13 +608,40 @@
   "citations": [
    {
     "sourceId": "hanshu",
-    "locator": "Ch. 28B (Wo, 'over a hundred states')"
+    "locator": "28B, Yan region, conclusion of the paragraph beginning Xuantu and Lelang 玄菟、樂浪"
    }
   ],
-  "description": "Wo lay in the sea beyond Lelang, divided into more than a hundred states, some sending tribute.",
+  "description": "The treatise reports Wa communities in the sea off Lelang, divided into more than a hundred polities, with periodic presentations of gifts.",
   "historicalName": "Wo",
-  "howKnown": "Contact via the Lelang commandery",
-  "earliestPossibleYear": -108
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://zh.wikisource.org/zh-hant/%E6%BC%A2%E6%9B%B8/%E5%8D%B7028",
+   "edition": "Hanshu, received Chinese text. Geographical treatise at Chinese Wikisource and Western Regions §6 in the Chinese Text Project parallel display.",
+   "passageNote": "The treatise reports Wa communities in the sea off Lelang, divided into more than a hundred polities, with periodic presentations of gifts.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The count and visits are reported. The notice supplies neither a list of the participants nor the extent of the archipelago. No secure date of first contact.",
+   "corrections": [
+    "The count and visits are reported. The notice supplies neither a list of the participants nor the extent of the archipelago. No secure date of first contact."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "direction",
+   "politics"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Compilers of court geography"
  },
  {
   "id": "han-china-japan-reliable-57",
@@ -532,15 +654,42 @@
   "citations": [
    {
     "sourceId": "hou-hanshu",
-    "locator": "Ch. 85 (Wo; embassy of 57 CE and the gold seal)"
+    "locator": "85, Eastern peoples, Wa, Jianwu Zhongyuan 2 建武中元二年, before the next mission in Yongchu 1"
    }
   ],
-  "description": "Emperor Guangwu gave a seal to an envoy from Wo in 57 CE; a gold seal found in Japan is widely linked to this event.",
-  "historicalName": "Wo / Na",
-  "howKnown": "Embassy",
-  "earliestPossibleYear": 57,
+  "description": "The later history records a tribute mission from a Wa polity in 57 CE and a grant of a seal and ribbon by Guangwu.",
+  "historicalName": "Wa (倭奴國)",
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "retrospective": true,
-  "evidenceYear": 430
+  "evidenceYear": 430,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://zh.wikisource.org/zh-hant/%E5%BE%8C%E6%BC%A2%E6%9B%B8%E9%9B%86%E8%A7%A3/%E5%8D%B7%E5%85%AB%E5%8D%81%E4%BA%94",
+   "edition": "Hou Hanshu, Chinese Wikisource, Jijie edition. Base text of the Wa section, separated from the notes on the calendar.",
+   "passageNote": "The later history records a tribute mission from a Wa polity in 57 CE and a grant of a seal and ribbon by Guangwu.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The text does not specify gold or identify an excavated object. The location and reading of the polity name remain separate questions.",
+   "corrections": [
+    "The text does not specify gold or identify an excavated object. The location and reading of the polity name remain separate questions."
+   ]
+  },
+  "coverage": "local",
+  "dimensions": [
+   "connectivity",
+   "politics"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Court receiving foreign envoys"
  },
  {
   "id": "han-china-penglai-legendary--110",
@@ -553,12 +702,39 @@
   "citations": [
    {
     "sourceId": "shiji",
-    "locator": "Ch. 28 (Fengshan shu: expeditions to find the isles of the immortals)"
+    "locator": "12, eastern tour before the Mount Tai rites, Yuanfeng 1, and closing assessment of the search for Penglai 蓬萊"
    }
   ],
-  "description": "Emperor Wu sent seekers to islands of the immortals said to lie in the eastern sea. They are documented as a belief.",
+  "description": "The emperor sent ships in search of the immortals of Penglai. The account explicitly says that the search produced no confirmation.",
   "historicalName": "Penglai",
-  "howKnown": "Court magicians and seekers",
-  "coverage": "point"
+  "howKnown": null,
+  "coverage": "point",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7012",
+   "edition": "Shiji, received Chinese text at Chinese Wikisource. For 115 use the base text in the Three Commentaries edition.",
+   "passageNote": "The emperor sent ships in search of the immortals of Penglai. The account explicitly says that the search produced no confirmation.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Use the received annals without deciding their authorship. The date anchors one search. The place is legendary and has no recoverable position.",
+   "corrections": [
+    "Use the received annals without deciding their authorship. The date anchors one search. The place is legendary and has no recoverable position."
+   ]
+  },
+  "dimensions": [
+   "cosmology"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Court ritual advisers and seekers",
+  "retrospective": true,
+  "evidenceYear": -100
  }
 ]

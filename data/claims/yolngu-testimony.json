@@ -1,0 +1,82 @@
+[
+ {
+  "id": "yolngu-testimony-arnhem-land-2008",
+  "perspectiveId": "yolngu-testimony",
+  "featureId": "arnhem-land",
+  "firstDocumentedYear": 2008,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "burarrwanga-2008",
+    "locator": "Makassar bound, Laklak Burarrwanga (2008)"
+   }
+  ],
+  "description": "Laklak Burarrwanga recalls visitors coming to Arnhem Land with the north-east wind. She describes the exchange of trepang for knives and fabric.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Laklak Burarrwanga as quoted",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.nma.gov.au/exhibitions/encounters/places/north-east-arnhem-land",
+   "edition": "National Museum of Australia, Encounters, North-east Arnhem Land, quoted testimony.",
+   "passageNote": "Laklak Burarrwanga recalls visitors coming to Arnhem Land with the north-east wind. She describes the exchange of trepang for knives and fabric.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Evidence of recollection in 2008 only. Do not project the modern country name back onto early encounters."
+  }
+ },
+ {
+  "id": "yolngu-testimony-mangatharra-origin-2008",
+  "perspectiveId": "yolngu-testimony",
+  "featureId": "mangatharra-origin",
+  "firstDocumentedYear": 2008,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "burarrwanga-2008",
+    "locator": "Makassar bound, Laklak Burarrwanga (2008)"
+   }
+  ],
+  "description": "The elder places the visitors’ home to the north in Indonesia. The account does not locate a particular port or state that the hosts visited it.",
+  "coverage": "partial",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Laklak Burarrwanga as quoted",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.nma.gov.au/exhibitions/encounters/places/north-east-arnhem-land",
+   "edition": "National Museum of Australia, Encounters, North-east Arnhem Land, quoted testimony.",
+   "passageNote": "The elder places the visitors’ home to the north in Indonesia. The account does not locate a particular port or state that the hosts visited it.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Evidence of recollection in 2008 only. Do not project the modern country name back onto early encounters."
+  }
+ }
+]

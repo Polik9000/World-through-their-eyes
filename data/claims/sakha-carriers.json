@@ -1,0 +1,86 @@
+[
+ {
+  "id": "sakha-carriers-okhotsk-1763",
+  "perspectiveId": "sakha-carriers",
+  "featureId": "okhotsk",
+  "firstDocumentedYear": 1763,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "gibson-1969",
+    "locator": "Overland-Oversea Provisionment, pp. 88–89, complaints from 1763"
+   }
+  ],
+  "description": "Gibson links complaints by Sakha suppliers about heavier freight and a shortage of horses to the track to Okhotsk. Knowledge of the destination is inferred.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Sakha contractors and carriers",
+  "knowledgeType": "indirect_report",
+  "retrospective": true,
+  "evidenceYear": 1969,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://ndl.ethernet.edu.et/bitstream/123456789/52054/1/18.pdf#page=118",
+   "edition": "University of Wisconsin Press, 1969. Printed pages 88–89, notes 68–72 and discussion of obligations. JSTOR jj.36075963.",
+   "passageNote": "Gibson links complaints by Sakha suppliers about heavier freight and a shortage of horses to the track to Okhotsk. Knowledge of the destination is inferred.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Obligations changed over time. Later figures for the number of pack horses are excluded from this eighteenth-century sample."
+  }
+ },
+ {
+  "id": "sakha-carriers-yakutsk-1772",
+  "perspectiveId": "sakha-carriers",
+  "featureId": "yakutsk",
+  "firstDocumentedYear": 1772,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "secondary_academic",
+  "citations": [
+   {
+    "sourceId": "gibson-1969",
+    "locator": "Overland-Oversea Provisionment, pp. 88–89, Yakutsk fair and ferry, n. 68"
+   }
+  ],
+  "description": "Near Yakutsk a government ferry operated by exiles helped gather freight for the eastward journey. Gibson dates its foundation to 1772.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Sakha contractors and carriers",
+  "knowledgeType": "indirect_report",
+  "retrospective": true,
+  "evidenceYear": 1969,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://ndl.ethernet.edu.et/bitstream/123456789/52054/1/18.pdf#page=118",
+   "edition": "University of Wisconsin Press, 1969. Printed pages 88–89, notes 68–72 and discussion of obligations. JSTOR jj.36075963.",
+   "passageNote": "Near Yakutsk a government ferry operated by exiles helped gather freight for the eastward journey. Gibson dates its foundation to 1772.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Obligations changed over time. Later figures for the number of pack horses are excluded from this eighteenth-century sample."
+  }
+ }
+]

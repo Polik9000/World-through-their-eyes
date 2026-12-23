@@ -1,0 +1,242 @@
+[
+ {
+  "id": "swahili-shipping-zanzibar-1516",
+  "perspectiveId": "swahili-shipping",
+  "featureId": "zanzibar",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Island of Mombaza, destination list / Penda, Manfia, and Zanzibar, opening"
+   }
+  ],
+  "description": "The account reports vessels leaving Mombasa for Zanzibar. It also describes islanders trading provisions with the mainland.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Crews serving the islands",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The account reports vessels leaving Mombasa for Zanzibar. It also describes islanders trading provisions with the mainland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. Island marker only."
+  }
+ },
+ {
+  "id": "swahili-shipping-mafia-island-1516",
+  "perspectiveId": "swahili-shipping",
+  "featureId": "mafia-island",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Island of Mombaza, destination list / Penda, Manfia, and Zanzibar, opening"
+   }
+  ],
+  "description": "The account reports vessels leaving Mombasa for Mafia. It also describes islanders trading provisions with the mainland.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Crews serving the islands",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The account reports vessels leaving Mombasa for Mafia. It also describes islanders trading provisions with the mainland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. Island marker only."
+  }
+ },
+ {
+  "id": "swahili-shipping-pemba-1516",
+  "perspectiveId": "swahili-shipping",
+  "featureId": "pemba",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Island of Mombaza, destination list / Penda, Manfia, and Zanzibar, opening"
+   }
+  ],
+  "description": "The account reports vessels leaving Mombasa for Pemba. It also describes islanders trading provisions with the mainland.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Crews serving the islands",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The account reports vessels leaving Mombasa for Pemba. It also describes islanders trading provisions with the mainland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. Island marker only."
+  }
+ },
+ {
+  "id": "swahili-shipping-sofala-1516",
+  "perspectiveId": "swahili-shipping",
+  "featureId": "sofala",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Sofala, first paragraph and Island of Mombaza"
+   }
+  ],
+  "description": "Smaller vessels from Kilwa, Mombasa and Malindi took cloth and beads to Sofala. Larger ships had brought goods to the northern ports.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Coastal carriers",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Smaller vessels from Kilwa, Mombasa and Malindi took cloth and beads to Sofala. Larger ships had brought goods to the northern ports.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. Break of carriage at northern ports. The text does not put these crews in Gujarat."
+  }
+ },
+ {
+  "id": "swahili-shipping-mombasa-1516",
+  "perspectiveId": "swahili-shipping",
+  "featureId": "mombasa",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Penda, Manfia, and Zanzibar, purchase of cloth"
+   }
+  ],
+  "description": "The account locates purchases of silk and cotton by islanders at Mombasa and describes merchants from Cambay living there.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Island traders",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The account locates purchases of silk and cotton by islanders at Mombasa and describes merchants from Cambay living there.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. Collective description, no named buyer."
+  }
+ },
+ {
+  "id": "swahili-shipping-khambhat-1516",
+  "perspectiveId": "swahili-shipping",
+  "featureId": "khambhat",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Melinde, exchange of cloth / Island of Mombaza, arrivals"
+   }
+  ],
+  "description": "Malindi traders dealt with cloth merchants from the kingdom of Cambay. Mombasa also received vessels from there. The marker stands for the Gulf region.",
+  "coverage": "point",
+  "confidence": "uncertain",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Local trading partners",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Malindi traders dealt with cloth merchants from the kingdom of Cambay. Mombasa also received vessels from there. The marker stands for the Gulf region.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. The compilation also uses Cambay for the kingdom of Gujarat. Awareness of an origin is inferred. No specific port or voyage from Africa is established."
+  }
+ }
+]

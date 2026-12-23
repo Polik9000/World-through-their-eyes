@@ -1,0 +1,122 @@
+[
+ {
+  "id": "pegu-shippers-pegu-1516",
+  "perspectiveId": "pegu-shippers",
+  "featureId": "pegu",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Peygu, opening paragraph, city and ports"
+   }
+  ],
+  "description": "The account distinguishes the inland river city of Pegu from several seaports serving the kingdom.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Shippers of the Pegu kingdom",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The account distinguishes the inland river city of Pegu from several seaports serving the kingdom.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. A river city is not a seaport. Samatara is an approximate island-level identification."
+  }
+ },
+ {
+  "id": "pegu-shippers-melaka-1516",
+  "perspectiveId": "pegu-shippers",
+  "featureId": "melaka",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Peygu, opening paragraph, Malaca"
+   }
+  ],
+  "description": "Large ships from ports of Pegu provisioned Melaka. The text lists rice and sugar among their cargoes.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Shippers of the Pegu kingdom",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Large ships from ports of Pegu provisioned Melaka. The text lists rice and sugar among their cargoes.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. A river city is not a seaport. Samatara is an approximate island-level identification."
+  }
+ },
+ {
+  "id": "pegu-shippers-sumatra-island-1516",
+  "perspectiveId": "pegu-shippers",
+  "featureId": "sumatra-island",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Peygu, opening paragraph, Samatara"
+   }
+  ],
+  "description": "Sumatra is another named market for provisions shipped from Pegu. The account gives no exact landing here.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Shippers of the Pegu kingdom",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Sumatra is another named market for provisions shipped from Pegu. The account gives no exact landing here.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. A river city is not a seaport. Samatara is an approximate island-level identification."
+  }
+ }
+]

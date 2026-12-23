@@ -1,0 +1,578 @@
+{
+ "batch": "2026-12-21-courts-roads-and-letters",
+ "checkedOn": "2026-12-21",
+ "checkedBy": "ai_assistant",
+ "method": "Distinguish a dynastic title from presence, the excavated network from its users’ mental geography, a quoted merchant account from an autograph, and a courier from the recipients of letters.",
+ "claims": {
+  "copan-court-copan-731": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf",
+    "edition": "R. Agurcia Fasquelle and V. Veliz (eds.), Manual de los monumentos de Copán, part 1 (2010), English interpretation and translated inscription.",
+    "passageNote": "The editors read Copán in position 1 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "A modern epigraphic reading. The association with a centre is interpretive. The four directions are not mapped one to one onto the names."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "copan-stela-a",
+      "locator": "Stela A, pp. 66 and 86, period ending, lordship sequence, title 1"
+     }
+    ],
+    "description": "The editors read Copán in position 1 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Commissioners of Stela A",
+    "knowledgeType": "mentioned"
+   }
+  },
+  "copan-court-tikal-731": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf",
+    "edition": "R. Agurcia Fasquelle and V. Veliz (eds.), Manual de los monumentos de Copán, part 1 (2010), English interpretation and translated inscription.",
+    "passageNote": "The editors read Tikal in position 2 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "A modern epigraphic reading. The association with a centre is interpretive. The four directions are not mapped one to one onto the names."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "copan-stela-a",
+      "locator": "Stela A, pp. 66 and 86, period ending, lordship sequence, title 2"
+     }
+    ],
+    "description": "The editors read Tikal in position 2 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Commissioners of Stela A",
+    "knowledgeType": "mentioned"
+   }
+  },
+  "copan-court-calakmul-731": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf",
+    "edition": "R. Agurcia Fasquelle and V. Veliz (eds.), Manual de los monumentos de Copán, part 1 (2010), English interpretation and translated inscription.",
+    "passageNote": "The editors read Calakmul in position 3 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "A modern epigraphic reading. The association with a centre is interpretive. The four directions are not mapped one to one onto the names."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "copan-stela-a",
+      "locator": "Stela A, pp. 66 and 86, period ending, lordship sequence, title 3"
+     }
+    ],
+    "description": "The editors read Calakmul in position 3 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Commissioners of Stela A",
+    "knowledgeType": "mentioned"
+   }
+  },
+  "copan-court-palenque-731": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf",
+    "edition": "R. Agurcia Fasquelle and V. Veliz (eds.), Manual de los monumentos de Copán, part 1 (2010), English interpretation and translated inscription.",
+    "passageNote": "The editors read Palenque in position 4 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "A modern epigraphic reading. The association with a centre is interpretive. The four directions are not mapped one to one onto the names."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "copan-stela-a",
+      "locator": "Stela A, pp. 66 and 86, period ending, lordship sequence, title 4"
+     }
+    ],
+    "description": "The editors read Palenque in position 4 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "existence"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Commissioners of Stela A",
+    "knowledgeType": "mentioned"
+   }
+  },
+  "xingu-road-users-ipatse-1400": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf",
+    "edition": "Science 301 (2003), 1710–1714, doi:10.1126/science.1086112, author text, table and mapped links.",
+    "passageNote": "A mapped north–south road linked plazas X6 and X13. Local users could have known how to get between them. The dot only indicates the wider region.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "Settlement integration dated approximately 1250–1400. The later bound is a sample, not the dating of each path. The structures alone cannot identify any traveller."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "heckenberger-2003",
+      "locator": "Settlement chronology before table 1 and fig. 3 caption, Ipatse"
+     }
+    ],
+    "description": "A mapped north–south road linked plazas X6 and X13. Local users could have known how to get between them. The dot only indicates the wider region.",
+    "coverage": "point",
+    "confidence": "uncertain",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Possible local road users",
+    "knowledgeType": "indirect_report",
+    "retrospective": true,
+    "evidenceYear": 2003
+   }
+  },
+  "xingu-road-users-xingu-high-ground-1400": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf",
+    "edition": "Science 301 (2003), 1710–1714, doi:10.1126/science.1086112, author text, table and mapped links.",
+    "passageNote": "Roads across higher ground led to X17 and X22. Their users may have known those approaches.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "Settlement integration dated approximately 1250–1400. The later bound is a sample, not the dating of each path. The structures alone cannot identify any traveller."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "heckenberger-2003",
+      "locator": "Settlement chronology before table 1 and fig. 3 caption, Upper Xingu upland links"
+     }
+    ],
+    "description": "Roads across higher ground led to X17 and X22. Their users may have known those approaches.",
+    "coverage": "partial",
+    "confidence": "uncertain",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Possible local road users",
+    "knowledgeType": "indirect_report",
+    "retrospective": true,
+    "evidenceYear": 2003
+   }
+  },
+  "xingu-road-users-xingu-x11-1400": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf",
+    "edition": "Science 301 (2003), 1710–1714, doi:10.1126/science.1086112, author text, table and mapped links.",
+    "passageNote": "Four smaller sites were linked to X11 by roads. Knowledge of these nearby settlements is an inference from the connections.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "Settlement integration dated approximately 1250–1400. The later bound is a sample, not the dating of each path. The structures alone cannot identify any traveller."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "heckenberger-2003",
+      "locator": "Settlement chronology before table 1 and fig. 3 caption, X11 and neighbouring sites"
+     }
+    ],
+    "description": "Four smaller sites were linked to X11 by roads. Knowledge of these nearby settlements is an inference from the connections.",
+    "coverage": "partial",
+    "confidence": "uncertain",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "collective_tradition",
+    "subgroup": "Possible local road users",
+    "knowledgeType": "indirect_report",
+    "retrospective": true,
+    "evidenceYear": 2003
+   }
+  },
+  "prague-market-prague-965": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://muzeumkrakowa.pl/plik-do-pobrania/86",
+    "edition": "Quotation in the POLIN market installation, photo reproduced in Krzysztofory 35, PDF p. 4. A museum translation of a transmitted account.",
+    "passageNote": "The report places trade in furs, tin and enslaved people at Prague and mentions traders bringing weights.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Approximate mid-to-late tenth-century sample. The translated quotation is mediated, and does not demonstrate a visit by the narrator to Kraków."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibrahim-prague-quote",
+      "locator": "Market scene caption and quoted account, PDF p. 4, Prague"
+     }
+    ],
+    "description": "The report places trade in furs, tin and enslaved people at Prague and mentions traders bringing weights.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Traders described in a tenth-century account",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "prague-market-krakow-965": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://muzeumkrakowa.pl/plik-do-pobrania/86",
+    "edition": "Quotation in the POLIN market installation, photo reproduced in Krzysztofory 35, PDF p. 4. A museum translation of a transmitted account.",
+    "passageNote": "The account associates arrivals at Prague with Karako, read as Kraków by the exhibit. This gives a direction of travel without identifying intermediate stops.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Approximate mid-to-late tenth-century sample. The translated quotation is mediated, and does not demonstrate a visit by the narrator to Kraków."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibrahim-prague-quote",
+      "locator": "Market scene caption and quoted account, PDF p. 4, Kraków"
+     }
+    ],
+    "description": "The account associates arrivals at Prague with Karako, read as Kraków by the exhibit. This gives a direction of travel without identifying intermediate stops.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Traders described in a tenth-century account",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "sahara-couriers-sigilmasa-1352": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+    "edition": "H. A. R. Gibb, Travels in Asia and Africa (1929), Fordham extracts. Narrative dates separated from completion of dictation.",
+    "passageNote": "Merchants from Sijilmasa joined the departure in February 1352. The narrator bought camels and forage there.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Direct description by a participant, indirect attribution to the named occupations. No inference that workers knew the sources of all their provisions."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-gibb",
+      "locator": "Sahara, Gibb pp. 317–323 and following, preparations at Sijilmasa"
+     }
+    ],
+    "description": "Merchants from Sijilmasa joined the departure in February 1352. The narrator bought camels and forage there.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Merchants of Sijilmasa",
+    "knowledgeType": "indirect_report",
+    "retrospective": true,
+    "evidenceYear": 1355
+   }
+  },
+  "sahara-couriers-taghaza-1352": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+    "edition": "H. A. R. Gibb, Travels in Asia and Africa (1929), Fordham extracts. Narrative dates separated from completion of dictation.",
+    "passageNote": "The caravan reached the salt works after 25 days. Enslaved workers mined the slabs. The text distinguishes buyers coming from the south.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Direct description by a participant, indirect attribution to the named occupations. No inference that workers knew the sources of all their provisions."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-gibb",
+      "locator": "Sahara, Gibb pp. 317–323 and following, saltworks"
+     }
+    ],
+    "description": "The caravan reached the salt works after 25 days. Enslaved workers mined the slabs. The text distinguishes buyers coming from the south.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Caravan and buyers of salt",
+    "knowledgeType": "indirect_report",
+    "retrospective": true,
+    "evidenceYear": 1355
+   }
+  },
+  "sahara-couriers-tisarahla-1352": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+    "edition": "H. A. R. Gibb, Travels in Asia and Africa (1929), Fordham extracts. Narrative dates separated from completion of dictation.",
+    "passageNote": "At the water stop the caravan hired a Massufa courier. Moving sand made the approach difficult even for experienced guides.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Direct description by a participant, indirect attribution to the named occupations. No inference that workers knew the sources of all their provisions."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-gibb",
+      "locator": "Sahara, Gibb pp. 317–323 and following, oasis of Tisarahla"
+     }
+    ],
+    "description": "At the water stop the caravan hired a Massufa courier. Moving sand made the approach difficult even for experienced guides.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Massufa couriers",
+    "knowledgeType": "indirect_report",
+    "retrospective": true,
+    "evidenceYear": 1355
+   }
+  },
+  "sahara-couriers-walata-1352": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+    "edition": "H. A. R. Gibb, Travels in Asia and Africa (1929), Fordham extracts. Narrative dates separated from completion of dictation.",
+    "passageNote": "Letters sent ahead to Walata arranged lodgings and a water party. The travellers saw the welcoming fires on the seventh night after the stop.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Direct description by a participant, indirect attribution to the named occupations. No inference that workers knew the sources of all their provisions."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-gibb",
+      "locator": "Sahara, Gibb pp. 317–323 and following, takshif and arrival"
+     }
+    ],
+    "description": "Letters sent ahead to Walata arranged lodgings and a water party. The travellers saw the welcoming fires on the seventh night after the stop.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Couriers and Walata hosts",
+    "knowledgeType": "indirect_report",
+    "retrospective": true,
+    "evidenceYear": 1355
+   }
+  },
+  "sahara-couriers-mali-capital-1352": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+    "edition": "H. A. R. Gibb, Travels in Asia and Africa (1929), Fordham extracts. Narrative dates separated from completion of dictation.",
+    "passageNote": "For the next leg to Malli the narrator hired a Massufa guide. He gives 24 days for a fast journey. The capital remains unplaced.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Direct description by a participant, indirect attribution to the named occupations. No inference that workers knew the sources of all their provisions."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-battuta-gibb",
+      "locator": "Sahara, Gibb pp. 317–323 and following, departure from Iwalatan for Malli"
+     }
+    ],
+    "description": "For the next leg to Malli the narrator hired a Massufa guide. He gives 24 days for a fast journey. The capital remains unplaced.",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "A hired Massufa guide",
+    "knowledgeType": "indirect_report",
+    "retrospective": true,
+    "evidenceYear": 1355
+   }
+  }
+ },
+ "sources": {
+  "copan-stela-a": {
+   "verification": "locator_checked",
+   "url": "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf"
+    ]
+   }
+  },
+  "heckenberger-2003": {
+   "verification": "locator_checked",
+   "url": "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf"
+    ]
+   }
+  },
+  "ibrahim-prague-quote": {
+   "verification": "locator_checked",
+   "url": "https://muzeumkrakowa.pl/plik-do-pobrania/86",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://muzeumkrakowa.pl/plik-do-pobrania/86"
+    ]
+   }
+  },
+  "ibn-battuta-gibb": {
+   "verification": "locator_checked",
+   "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp"
+    ]
+   }
+  }
+ }
+}

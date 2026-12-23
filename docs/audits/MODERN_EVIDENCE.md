@@ -1,5 +1,7 @@
 # Geographic information and access, 1800–2026
 
+> **Note, December 2026.** This audit examined the model with fixed leads and a fixed speed of news (up to commit `e780b7f`). It has since been replaced by [figures on schooling, literacy and radio](../MODERN.md#how-the-model-decides). The numbers of the scenario below describe the former model, its findings on the sources still apply.
+
 **Finding.** A wider range of sources over time is plausible. The dates at which an ordinary person learns of each continent remain uncalibrated. The model compresses local differences twice. It uses a single pair of dates for 41 areas, then gives every baseline area the same highest tier for all seven continents by 2026. A publisher, a school, a cable station and a recipient provide different kinds of evidence.
 
 The [new local cases](../../data/settlement/contacts.json) can affect a point on the map. The [indicator data](../../data/research/modern-indicators.csv) are an independent research input for a future revision. No dates, radii, weights, functions or fallback parameters of the globalization model were adjusted.

@@ -15,7 +15,7 @@ export const en = {
   estimateMethod: "How this estimate was made",
   cModelLimit: "A link can carry news of a place. Its shape and extent need separate evidence.",
   traceWindow: "Model interval",
-  traceEnd: "When a contact ends, the model keeps the knowledge in living memory for about three generations. Beyond that it needs a text, a map or a kept tradition. If a place drops off the map, that is no evidence that people forgot the place.",
+  traceEnd: "When a contact ends, the model keeps the knowledge in living memory, a guess for one generation and firmer knowledge for about three. Beyond that it needs a text, a map or a kept tradition. If a place drops off the map, that is no evidence that people forgot the place.",
   estimateGap: "No estimate for this selection",
   estimateFiltered: "Documented only hides all estimates.",
   reportsFiltered: "Restricted access excludes information channels from the model.",

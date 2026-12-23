@@ -16,7 +16,7 @@ export const cs: Partial<Record<Key, string>> = {
   estimateMethod: "Jak odhad vznikl",
   cModelLimit: "Spojení může přinést zprávu o existenci místa. Jeho tvar a rozsah vyžadují další doklady.",
   traceWindow: "Období modelu",
-  traceEnd: "Když kontakt skončí, model znalost ještě asi tři generace drží v živé paměti. Dál už potřebuje text, mapu nebo udržovanou tradici. Zmizí-li místo z mapy, neznamená to, že na ně lidé zapomněli.",
+  traceEnd: "Když kontakt skončí, drží model znalost v živé paměti: domněnku jednu generaci, pevnější znalost asi tři. Dál už potřebuje text, mapu nebo udržovanou tradici. Zmizí-li místo z mapy, neznamená to, že na ně lidé zapomněli.",
   estimateGap: "Pro tento výběr nemáme odhad",
   estimateFiltered: "Volba Pouze doložené skryje všechny odhady.",
   reportsFiltered: "Při omezeném přístupu ke zprávám model vynechá informační vazby.",

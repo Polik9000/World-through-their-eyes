@@ -26,6 +26,14 @@ research/*.mjs|py ──▶ data/research/*.json, docs/audits/VERIFICATION_REPOR
 
 `src/lib/settlement.ts` (who lived here: `locate`, `candidatesAt`, `cultureStrip`, `nearestHabitable`), `src/lib/local.ts` (`buildObserver`: role-gated documented claims plus labelled estimates, a synthetic `Perspective` with id `local:<zone>`), `src/lib/figure.ts` (`figureAt`, `figureChangeYears`). `App.tsx` derives the perspective from place, year, role and evidence mode instead of storing it. Data: `data/settlement/*.json` → `scripts/lib/settlement.mjs` (adjacency, generic regional zones, knowledge-area geometry clipped to land) → `public/data/settlement.json` and area features in `geometry.json`. See `docs/LOCAL_PERSPECTIVE.md`.
 
+## Knowledge model
+
+`src/lib/knowledge/` decides how an estimate arises, travels, lasts and ends ([method](KNOWLEDGE_DIFFUSION.md)). `buildObserver` first collects what the person had at first hand (`firstHand`: surroundings, networks, contacts, documented claims) and then adds what outlived its source: living memory (`memory.ts`, `lineage.ts`) and records (`records.ts`). `graph.ts` searches dated trade links, `neighbours.ts` decides who lived next door, `schooling.ts` reads the figures for the time after 1800. All functions are pure and deterministic, and compiled networks and neighbours are cached per dataset.
+
+The data in `data/knowledge/` are imported by the engine and bundled with it, so code and assumptions always come from the same release. `settlement.json` is unchanged. `withKnowledgeSources` adds the references of the model to the bibliography when the data load. `scripts/lib/knowledge.mjs` validates the files during `npm run data:validate`. A test or an analysis can pass another model in the context (`LocalCtx.model`).
+
+`explain.ts` answers why a place is or is not on the map. It searches other years and occupations with the same engine. The searches are generators and `KnowledgeStory.tsx` runs them in slices of 8 ms after the figure and the timeline have stopped, so they never delay a movement. `npm run knowledge:compare` and `npm run knowledge:sensitivity` load two or more versions of the engine through Vite and print the tables of the [report](audits/KNOWLEDGE_MODEL_REPORT.md).
+
 ## Data versions and return visits
 
 The production Vite build emits each dataset as `assets/<content hash>/<name>.json`.
@@ -51,7 +59,7 @@ WebGL again.
 ## Observer and historical map data
 
 1. The build [validates local contacts](../scripts/lib/contacts.mjs) and compiles dated directions into the settlement channels. It then [partitions the land mask](../scripts/lib/modern.mjs) for coarse contemporary region locators. The runtime has no download or third-party API dependency for either calculation.
-2. The [observer](../src/lib/local.ts) resolves role and access before ranking claims. Bounded network segments, explicitly authored contact directions and continental awareness are independent inputs. Their read-only outputs never seed more contacts. See [contact rules](CONTACTS.md) and [time parameters](MODERN.md).
+2. The [observer](../src/lib/local.ts) resolves role and access before ranking claims. Dated network links, explicitly authored contact directions and continental awareness are independent inputs. Their read-only outputs never seed more contacts. See [contact rules](CONTACTS.md) and the [figures behind the time after 1800](MODERN.md).
 3. [Knowledge profiles](../src/lib/knowledgeProfile.ts) classify the subject and support of the same selected statement. The reader retains the verification and citations of that statement. Reconstructed features have no first attestation. [The observer matrix](../scripts/research/observer-matrix.mjs) uses the application resolver against generated data.
 4. The overview keeps the global land mask, broad awareness and local detail in separate drawing passes. MapLibre tiles the active geometry and retains a separate geographic index for uncoloured places. Paired views share a camera. The hash key `bf=1` selects the record on side B.
 5. The [Historical Worldview catalogue](../data/worldviews.ts) and SVG plates are loaded on demand. A selected illustration never modifies claim or route geometry. See [the document and copy distinctions](WORLDVIEW.md).

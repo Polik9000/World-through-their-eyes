@@ -7,7 +7,7 @@
           {"year": -500, "how": "written", "text": {"en": "Around this time Hecataeus of Miletus describes the coasts of Europe and Asia and improves a map of the world.", "cs": "Kolem této doby popisuje Hekataios z Milétu pobřeží Evropy a Asie a zdokonaluje mapu světa."}, "refs": ["kn-hecataeus"]},
           {"year": -430, "how": "read", "text": {"en": "Herodotus quotes him and argues with him.", "cs": "Hérodotos ho cituje a polemizuje s ním."}, "refs": ["kn-hecataeus-fragments"]},
           {"year": 23, "how": "read", "text": {"en": "Strabo quotes some longer passages.", "cs": "Strabón cituje několik delších úryvků."}, "refs": ["kn-hecataeus-fragments"]},
-          {"year": 530, "how": "read", "text": {"en": "Around this time Stephanus of Byzantium takes about 300 place names from him.", "cs": "Kolem této doby z něj Stefanos Byzantský přebírá asi 300 místních jmen."}, "refs": ["kn-hecataeus"]}
+          {"year": 530, "how": "read", "text": {"en": "Around this time Stephanus of Byzantium takes about 300 place names from him.", "cs": "Kolem této doby z něj Stefanos z Byzantia přebírá asi 300 místních jmen."}, "refs": ["kn-hecataeus"]}
         ]
       }
     ] },

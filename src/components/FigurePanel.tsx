@@ -8,7 +8,7 @@ import { baseIdOf } from '../lib/coverage'
 import { areaOf, txt, type Settlement, type Pos } from '../lib/settlement'
 import { informationTier, isLocalId, type Evidence } from '../lib/local'
 import { formatYear } from '../lib/years'
-import { REGION_FACTOR, roundReach } from '../lib/reach'
+import { hearsayKm, roundReach } from '../lib/reach'
 
 /** "Who am I here and now": the local person the figure stands for, what that person probably knew, and how far that can be trusted.
  *  The facts come from three separate layers (who lived here, what is documented, what is estimated); this card keeps them apart. */
@@ -98,7 +98,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
         </div>}
         <details className="fig-details"><summary>{t('fgHowEstimated')}</summary>
           <p>{t('fgMethod')}</p>
-          <p className="note" data-testid="figure-reach">{obs.positionBased ? t('fgPositionBased') : t('fgNoPosition')}{obs.positionBased && evidence === 'reconstruction' ? ' ' + t('fgReach').replace('{near}', String(roundReach(obs.reachKm))).replace('{region}', String(roundReach(obs.reachKm * REGION_FACTOR))) : ''}</p>
+          <p className="note" data-testid="figure-reach">{obs.positionBased ? t('fgPositionBased') : t('fgNoPosition')}{obs.positionBased && evidence === 'reconstruction' ? ' ' + t('fgReach').replace('{near}', String(roundReach(obs.reachKm))).replace('{region}', String(roundReach(hearsayKm(obs.reachKm, obs.role)))) : ''}</p>
           <ul>
             <li><b>{t('fgRingHome')}:</b> {list(obs.homeAreas)}</li>
             {evidence === 'reconstruction' && obs.bands.near.filter((a) => !obs.homeAreas.includes(a)).length > 0 && obs.positionBased && <li><b>{t('fgRingNear')}:</b> {list(obs.bands.near.filter((a) => !obs.homeAreas.includes(a)))}</li>}

@@ -8,6 +8,7 @@ import type { Index, ReconTier } from '../resolve'
 import type { Claim } from '../types'
 import type { RoleId } from '../roles'
 import { haversineKm } from '../reach'
+import { surrounds } from './lineage'
 import type { Carrier, Copy, KnowledgeModel } from './model'
 
 /** dated = between two dated witnesses of this copy; assumed = after the last one, for a limited time. */
@@ -35,7 +36,7 @@ function contentOf(index: Index, model: KnowledgeModel): Map<string, Claim[]> {
 /** The communities the people of a zone belong to, each with the year in which they joined. A small local sample belongs to the wider society that surrounds it. */
 export function membershipsOf(S: Settlement, model: KnowledgeModel, zone: Zone, year: number, areas: string[], pos?: Pos): Map<string, number> {
   const wider = pos && !zone.generic && !model.lineages.newcomers.includes(zone.id)
-    ? candidatesAt(S, pos, year).filter(z => !z.generic && z.id !== zone.id && z.from < zone.from && z.to > zone.to) : []
+    ? candidatesAt(S, pos, year).filter(z => surrounds(z, zone) && z.from < zone.from && z.to > zone.to) : []
   const out = new Map<string, number>(), join = (id: string, from: number) => out.set(id, Math.min(from, out.get(id) ?? Infinity))
   for (const [id, c] of Object.entries(model.communities)) {
     if (zone.generic) { if (c.regional && zone.areaIds.some(a => c.regional!.includes(a))) join(id, c.regionalFrom ?? -Infinity); continue }

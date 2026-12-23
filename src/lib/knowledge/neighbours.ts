@@ -25,3 +25,6 @@ export function neighboursOf(S: Settlement, model: KnowledgeModel): Map<string, 
   }
   return m
 }
+/** Does open sea separate the people of `home` from an area, although its outline comes close to them or touches theirs? Not when one of their own areas borders on it by land. */
+export const overSea = (S: Settlement, model: KnowledgeModel, home: string[], id: string): boolean =>
+  home.some(h => model.apart.some(p => p.areas.includes(h) && p.areas.includes(id))) && !home.some(h => h === id || neighboursOf(S, model).get(h)?.has(id))

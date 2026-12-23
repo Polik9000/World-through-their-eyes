@@ -7,14 +7,14 @@
 import { resolveKnowledge, perspectiveExistsAt, changeYears, type Index, type ReconTier, type Resolution, type ResolvedFeature, type ClaimView } from './resolve'
 import type { Claim, Perspective, ReconBasis, ReconRing } from './types'
 import { activeAt, areaOf, areaSettledAt, candidatesAt, inAnyRing, memberActive, txt, zoneOf, type Contact, type NetMember, type Network, type Settlement, type Ring, type Zone, type Pos } from './settlement'
-import { ROLE_REACH_FACTOR, REGION_FACTOR, VAST_FACTOR, bandOf, distanceToRingKm, extentKm, reachKm, type Band } from './reach'
+import { ROLE_REACH_FACTOR, REGION_FACTOR, VAST_FACTOR, bandOf, distanceToRingKm, extentKm, hearsayKm, reachKm, type Band } from './reach'
 import type { RoleId } from './roles'
 import { inContactRange, networkInRange } from './contacts'
 import { isHorizon, modernChangeYears, modernHorizon, type ModernHorizon } from './modern'
 import { addYears, yearsBetween } from './years'
 import { MODEL, type KnowledgeModel } from './knowledge/model'
 import { networkEnds, networkReach, networkStarts, reachedTier, type Reached } from './knowledge/graph'
-import { neighboursOf } from './knowledge/neighbours'
+import { neighboursOf, overSea } from './knowledge/neighbours'
 import { lineage, type Forebear, type Lineage } from './knowledge/lineage'
 import { remember, type Retained, type Suppressed } from './knowledge/memory'
 import { endsAfter, held, heldFeatures, membershipsOf, recordChangeYears, recordEnds, type HeldFeature } from './knowledge/records'
@@ -249,11 +249,12 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
     homeAreas = sorted.filter(([, d]) => d === 0).map(([id]) => id)
     if (!homeAreas.length) homeAreas = zone.areaIds.filter((a) => areaSettledAt(areaOf(S, a), year)).slice(0, 1)
     around = [...dist.keys()]
+    for (const [id, d] of dist) if (bandOf(d, R) === 'near' && !overSea(S, model, homeAreas, id)) bands.near.push(id)
     // Beyond their own reach people only heard of an area that somebody next door to them lived in, or that belonged to their own society. A distance is not a mechanism.
-    const within = [...new Set([...homeAreas, ...sorted.filter(([, d]) => bandOf(d, R) === 'near').map(([id]) => id)])]
-    const heard = (id: string) => within.includes(id) || (!zone.generic && zone.areaIds.includes(id)) || within.some(a => next.get(a)?.has(id))
+    const within = [...new Set([...homeAreas, ...bands.near])], hearsay = hearsayKm(R, role)
+    const heard = (id: string) => within.includes(id) || (dist.get(id)! <= hearsay && ((!zone.generic && zone.areaIds.includes(id)) || (!overSea(S, model, homeAreas, id) && within.some(a => next.get(a)?.has(id)))))
     adjacentAreas = sorted.filter(([id]) => !homeAreas.includes(id) && heard(id)).map(([id]) => id)
-    for (const [id, d] of dist) if (bandOf(d, R) === 'near') bands.near.push(id); else if (heard(id)) bands.region.push(id)
+    for (const id of dist.keys()) if (!bands.near.includes(id) && heard(id)) bands.region.push(id)
   } else {
     homeAreas = zone.areaIds.filter((a) => areaSettledAt(areaOf(S, a), year))
     const beside = (of: (a: string) => Iterable<string>) => [...new Set(zone.areaIds.flatMap(a => [...of(a)]))].filter((a) => !zone.areaIds.includes(a) && areaSettledAt(areaOf(S, a), year))
@@ -265,7 +266,7 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
   const channels = evidence === 'attested' ? [] : allChannels(ctx).filter(c => inContactRange(c, pos) && activeAt(c, year) && concerns(c, zone))
   const networks: Network[] = [], reached: { n: Network; list: Reached[] }[] = []
   for (const n of S.networks) if (activeAt(n, year)) {
-    const entry = networkEntry(model, n, ownAreas(zone, homeAreas), a => positional && dist.has(a) && bandOf(dist.get(a)!, R) === 'near')
+    const entry = networkEntry(model, n, ownAreas(zone, homeAreas), a => positional && bands.near.includes(a))
     const list = entry.size ? networkReach(S, model, n, entry, year) : []
     if (!list.length) continue
     const listed = new Set([...entry.keys(), ...list.map(r => r.member.area)])
@@ -386,7 +387,7 @@ function endsOf(ctx: LocalCtx, zone: Zone, role: RoleId | undefined, pos?: Pos):
   if (access !== 'restricted') for (const c of allChannels(ctx))
     if (inContactRange(c, pos) && concerns(c, zone) && (!role || informationTier(c, role, access))) ys.add(c.to)
   for (const n of networksNear(ctx, zone, pos, role)) for (const y of networkEnds(S, model, n)) ys.add(y)
-  if (access !== 'restricted') for (const y of recordEnds(model, membershipsOf(S, model, zone, zone.from, zone.areaIds, pos), role, access === 'connected', pos)) ys.add(y)
+  if (access !== 'restricted') for (const y of recordEnds(model, readersAt(ctx, zone, pos), role, access === 'connected', pos)) ys.add(y)
   return [...ys]
 }
 /** What these people knew in a year: at first hand, and from records that were out of reach right afterwards, because the copy was gone or because people with
@@ -403,10 +404,17 @@ function lastKnown(ctx: LocalCtx, f: Forebear, year: number, role: RoleId, pos?:
 }
 const fromRecord = (zone: Zone, r: HeldFeature, role: RoleId, year: number) => synthFeature(synthClaim(zone, localIdOf(zone.id), r.featureId, r.tier, 'record', role, year,
   { contextClaim: r.claim?.id, record: { carrierId: r.carrier.id, copyId: r.copy.id, state: r.state } }, r.claim), r.tier, localIdOf(zone.id))
+/** Areas in which the figure stands, whether settled in a given year or not. Without a position, the areas of the society. */
+const areasHere = (ctx: LocalCtx, zone: Zone, pos?: Pos): string[] => {
+  const here = pos ? [...distancesFrom(ctx.S, pos)].filter(([, d]) => d === 0).map(([id]) => id) : []
+  return here.length ? here : zone.areaIds
+}
+/** Readers, listeners and congregations these people ever belonged to, with the year they joined. */
+const readersAt = (ctx: LocalCtx, zone: Zone, pos?: Pos) => membershipsOf(ctx.S, modelOf(ctx), zone, zone.from, areasHere(ctx, zone, pos), pos)
 /** Networks whose members lie where these people live or within their easy reach. */
 function networksNear(ctx: LocalCtx, zone: Zone, pos?: Pos, role?: RoleId): Network[] {
   const km = pos && distancesFrom(ctx.S, pos), R = reachKm(zone.economy, role ?? 'merchant')
-  return ctx.S.networks.filter(n => networkEntry(modelOf(ctx), n, km ? ownAreas(zone, [...km].filter(([, d]) => d === 0).map(([id]) => id)) : zone.areaIds, a => !!km && km.get(a)! <= R).size)
+  return ctx.S.networks.filter(n => networkEntry(modelOf(ctx), n, ownAreas(zone, areasHere(ctx, zone, pos)), a => !!km && km.get(a)! <= R).size)
 }
 
 const RECORD_BEATS = new Set<ReconRing>(['memory', 'society', 'individual'])
@@ -490,7 +498,7 @@ export function observerChangeYears(ctx: LocalCtx, zone: Zone, pos?: Pos, role?:
       if (!stop || stop.year >= y) break
       y = stop.year
     }
-    if (access !== 'restricted') for (const y of recordChangeYears(model, membershipsOf(S, model, zone, zone.from, zone.areaIds, pos), role, access === 'connected', pos)) ys.add(y)
+    if (access !== 'restricted') for (const y of recordChangeYears(model, readersAt(ctx, zone, pos), role, access === 'connected', pos)) ys.add(y)
     for (const h of homelandsOf(model, zone)) ys.add(h.from)
     for (const l of model.losses) { ys.add(l.from); if (l.to != null) ys.add(nextYear(l.to)) }
   }

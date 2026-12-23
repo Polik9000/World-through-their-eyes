@@ -528,7 +528,7 @@ export const cs: Partial<Record<Key, string>> = {
   fgRingNear: "V dosahu",
   fgNoPosition: "Pro tuto společnost není vybráno místo (srovnání): obecný obraz společnosti, ne jednoho místa.",
   fgPositionBased: "Odhad závisí na tom, kde panáček stojí: posunete-li ho, oblasti se změní.",
-  fgReach: "Použitý dosah: asi {near} km kolem panáčka (bezprostřední okolí) a až asi {region} km (širší region). Hrubá míra pro tento způsob života a roli, ne historická hranice.",
+  fgReach: "Použitý dosah: asi {near} km kolem panáčka (bezprostřední okolí) a až asi {region} km pro zprávy od sousedů (širší region). Hrubá míra pro tento způsob života a roli, ne historická hranice.",
   fgAttestedNote: "„Doloženo“ znamená, že prameny tuto znalost ukazují u společnosti nebo skupiny, do které člověk patří. Že se dostala právě k tomuto člověku, je modelovaný krok, ne záznam.",
   fgIndividualNote: "{n} míst je doloženo jen jako osobní zkušenost či dílo jednoho jmenovaného člověka (cestovatele nebo autora). To neříká nic o tom, co věděl typický člověk této role, proto se pro panáčka nepočítají jako doložená.",
   fgTierIndividual: "zaznamenáno jen pro jednoho člověka",

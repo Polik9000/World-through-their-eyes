@@ -529,7 +529,7 @@ export const en = {
   fgRingNear: "Within reach",
   fgNoPosition: "No place is chosen for this society (comparison): a general picture of the society, not of one place.",
   fgPositionBased: "The estimate depends on where the figure stands: move it and the regions change.",
-  fgReach: "Reach used: about {near} km around the figure (immediate surroundings) and up to about {region} km (wider region). A rough scale for this way of life and role, not a historical border.",
+  fgReach: "Reach used: about {near} km around the figure (immediate surroundings) and up to about {region} km for what neighbours told (wider region). A rough scale for this way of life and role, not a historical border.",
   fgAttestedNote: "“Attested” means the sources show this knowledge within the society or group this person belongs to. That it reached this particular person is a modelled step, not a record.",
   fgIndividualNote: "{n} places are documented only as the personal experience or work of one named person (a traveller or author). That says nothing about what a typical person of this role knew, so they are not counted as documented for this figure.",
   fgTierIndividual: "recorded for one person only",

@@ -50,7 +50,8 @@ function since(S: Settlement, zone: Zone, year: number, here: (z: Zone) => boole
   return from
 }
 
-const surrounds = (wide: Zone, sample: Zone) => !wide.generic && wide.id !== sample.id && wide.size > sample.size && sample.areaIds.every(a => wide.areaIds.includes(a))
+/** Is one of them a local sample of the other, like a city of its people? Merely sharing the place is not enough. */
+export const surrounds = (wide: Zone, sample: Zone) => !wide.generic && wide.id !== sample.id && wide.size > sample.size && sample.areaIds.every(a => wide.areaIds.includes(a))
 
 /** Who lived here just before `from`, when `zone` begins to describe the people of this place. */
 function predecessor(S: Settlement, model: KnowledgeModel, zone: Zone, from: number, pos?: Pos): { zone: Zone; link: LinkClass; kind: LineageKind; refs: string[] } | { zone: Zone | null; stop: LineageStop['kind'] } {
@@ -96,7 +97,7 @@ export function lineage(S: Settlement, model: KnowledgeModel, zone: Zone, year: 
     if (z.from < f.zone.from && order(z, f.zone) > 0) continue
     if (z.generic || z.to >= year || z.to < limit || z.to < f.from || (met >= 0 && people[met].to >= z.to) || model.lineages.newcomers.includes(z.id)) continue
     const l = linkOf(model, z, f.zone)
-    if (l ? l.kind === 'replaced' : z.from < f.from || z.to >= f.to || !surrounds(f.zone, z)) continue
+    if (l ? l.kind === 'replaced' : z.from < f.from || z.to > f.to || !surrounds(f.zone, z)) continue
     if (pos ? !zoneContains(S, z, pos) : !z.areaIds.every(a => f.zone.areaIds.includes(a))) continue
     if (met >= 0) people.splice(met, 1)
     people.push({ zone: z, from: z.from, to: z.to, link: l?.cls ?? 'nested', weak: f.weak || l?.kind === 'mixed', refs: l?.refs ?? [] })

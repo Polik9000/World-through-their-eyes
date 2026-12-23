@@ -9,6 +9,7 @@
   "korean": {"name": {"en": "readers of literary Chinese in Korea", "cs": "čtenáři klasické čínštiny v Koreji"}, "members": ["korea-silla-joseon"], "regional": ["korea"]},
   "japanese": {"name": {"en": "readers in Japan", "cs": "čtenáři v Japonsku"}, "members": ["japan-classical-medieval", "edo-japan"], "regional": ["japan"]},
   "russian": {"name": {"en": "the Ambassadorial Office in Moscow", "cs": "Posolský prikaz v Moskvě"}, "members": ["muscovy"]},
+  "russian-readers": {"name": {"en": "readers of Russian", "cs": "čtenáři ruštiny"}, "members": ["muscovy"], "regional": ["east-european-forest", "northern-russia"], "regionalFrom": 1801},
   "mughal": {"name": {"en": "the Mughal court", "cs": "mughalský dvůr"}, "members": ["delhi-mughal"]},
   "icelandic": {"name": {"en": "readers of Icelandic", "cs": "čtenáři islandštiny"}, "members": ["norse-iceland"], "regional": ["iceland-faroe"]},
   "andean": {"name": {"en": "readers of Spanish in the Andes", "cs": "čtenáři španělštiny v Andách"}, "members": ["andean-colonial"], "regional": ["central-andes", "northern-andes"], "regionalFrom": 1801},

@@ -81,7 +81,7 @@ export function validateKnowledge(raw, S, atlas) {
     const w = `centre ${h.id}`
     if (!slug(h.id) || hubIds.has(h.id)) err(w, 'missing or duplicate id')
     hubIds.add(h.id); text(w, h.name); text(w, h.context); span(w, h.from, h.to); refs(w, h.refs, true); roles(w, h.roles); site(w, h.site)
-    if (!h.site || !Object.keys(h.roles).length || !h.targets?.length) err(w, 'needs a site, roles and targets')
+    if (!Object.keys(h.roles).length || !h.targets?.length) err(w, 'needs roles and targets')
     if (Number(!!h.zones) + Number(!!h.areas) !== 1 || !(h.zones ?? h.areas).length || (h.zones ?? []).some((z) => !zones.has(z)) || (h.areas ?? []).some((a) => !areas.has(a))) err(w, 'needs either known societies or known areas')
     for (const t of h.targets ?? []) if (!areas.has(t)) err(w, `unknown target ${t}`)
   }

@@ -14,7 +14,7 @@ import { isHorizon, modernChangeYears, modernHorizon, type ModernHorizon } from 
 import { addYears, yearsBetween } from './years'
 import { MODEL, type KnowledgeModel } from './knowledge/model'
 import { networkEnds, networkReach, networkStarts, reachedTier, type Reached } from './knowledge/graph'
-import { neighboursOf, overSea } from './knowledge/neighbours'
+import { neighboursOf, overSea, withinReach } from './knowledge/neighbours'
 import { lineage, type Forebear, type Lineage } from './knowledge/lineage'
 import { remember, type Retained, type Suppressed } from './knowledge/memory'
 import { endsAfter, held, heldFeatures, membershipsOf, recordChangeYears, recordEnds, type HeldFeature } from './knowledge/records'
@@ -186,13 +186,36 @@ interface View {
   features: Map<string, ResolvedFeature>; withheldIds: string[]; individualIds: string[]; documentedFrom: string[]; documented: number; inferred: number
 }
 // A timeline drag reuses one place for many years, and living memory asks for several years of that place. Only the most recent place is kept, never a trail of locations.
-const lastDistances = new WeakMap<Settlement, { lon: number; lat: number; km: Map<string, number> }>()
-function distancesFrom(S: Settlement, pos: Pos): Map<string, number> {
-  const last = lastDistances.get(S)
-  if (last && last.lon === pos.lon && last.lat === pos.lat) return last.km
-  const km = new Map(S.areas.map(a => [a.id, distanceToRingKm(pos, a.polygon, a.bbox)]))
-  lastDistances.set(S, { lon: pos.lon, lat: pos.lat, km })
-  return km
+interface Distances { lon: number; lat: number; outline: Map<string, number>; land: Map<string, number> }
+const lastDistances = new WeakMap<Settlement, Distances>()
+function distancesAt(S: Settlement, pos: Pos): Distances {
+  let last = lastDistances.get(S)
+  if (!last || last.lon !== pos.lon || last.lat !== pos.lat)
+    lastDistances.set(S, last = { lon: pos.lon, lat: pos.lat, outline: new Map(S.areas.map(a => [a.id, distanceToRingKm(pos, a.polygon, a.bbox)])), land: new Map() })
+  return last
+}
+/** Distance to the rough outline of every area. It is 0 where the figure stands, and it is what documented records are filtered by. */
+const distancesFrom = (S: Settlement, pos: Pos) => distancesAt(S, pos).outline
+const shapes = new WeakMap<GeoJSON.FeatureCollection, Map<string, Ring[]>>()
+function landRings(fc: GeoJSON.FeatureCollection, areaId: string): Ring[] {
+  let m = shapes.get(fc)
+  if (!m) shapes.set(fc, m = new Map(fc.features.flatMap(f => {
+    const id = String(f.id ?? f.properties?.id ?? ''), g = f.geometry
+    if (!isAreaFeature(id) || (g?.type !== 'Polygon' && g?.type !== 'MultiPolygon')) return []
+    return [[id.slice('area-'.length), (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(p => p[0] as Ring)] as const]
+  })))
+  return m.get(areaId) ?? []
+}
+/** Distance to the land of an area as the map draws it. The rough outline also covers sea: that of New Guinea comes within sight of Arnhem Land. */
+function landKm(ctx: LocalCtx, pos: Pos, areaId: string): number {
+  const { outline, land } = distancesAt(ctx.S, pos), rough = outline.get(areaId)!
+  if (!rough) return 0
+  let d = land.get(areaId)
+  if (d === undefined) {
+    const rings = landRings(ctx.geometry, areaId)
+    land.set(areaId, d = rings.length ? Math.min(...rings.map(r => distanceToRingKm(pos, r))) : rough)
+  }
+  return d
 }
 const lastViews = new WeakMap<Index, { S: Settlement; model: KnowledgeModel; pos?: Pos; views: Map<string, View> }>()
 function firstHandAt(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, pos?: Pos): View {
@@ -238,23 +261,26 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
   const former = epoch && (pos ? candidatesAt(S, pos, addYears(S.epochs[0].from, -1))[0]?.economy : areaOf(S, zone.areaIds[0])?.phases.filter(p => p.to < S.epochs[0].from).at(-1)?.economy)
   const R = epoch ? Math.max(epoch.km * ROLE_REACH_FACTOR[role], former ? reachKm(former, role) : 0) : reachKm(zone.economy, role)
   // 1. Where the person can reach. With a position: each settled area by its distance from the figure (0 = the figure stands in it); without: the society's own regions and their neighbours.
-  const dist = new Map<string, number>(), bands = { near: [] as string[], region: [] as string[] }
+  const dist = new Map<string, number>(), away = new Map<string, number>(), bands = { near: [] as string[], region: [] as string[] }
   let homeAreas: string[], adjacentAreas: string[]
   /** Regions near enough for a documented record about them to concern this person (claimAccess). Unlike the estimate it only looks at the distance. */
   let around: string[]
   if (pos) {
     const km = distancesFrom(S, pos)
     for (const a of S.areas) if (areaSettledAt(a, year)) { const d = km.get(a.id)!; if (d <= R * REGION_FACTOR) dist.set(a.id, d) }
-    const sorted = [...dist.entries()].sort((x, y) => x[1] - y[1] || x[0].localeCompare(y[0]))
-    homeAreas = sorted.filter(([, d]) => d === 0).map(([id]) => id)
+    homeAreas = [...dist].filter(([, d]) => d === 0).map(([id]) => id).sort((x, y) => x.localeCompare(y))
     if (!homeAreas.length) homeAreas = zone.areaIds.filter((a) => areaSettledAt(areaOf(S, a), year)).slice(0, 1)
     around = [...dist.keys()]
-    for (const [id, d] of dist) if (bandOf(d, R) === 'near' && !overSea(S, model, homeAreas, id)) bands.near.push(id)
+    const hearsay = hearsayKm(R, role)
+    for (const [id, d] of dist) if (d <= hearsay) away.set(id, landKm(ctx, pos, id))
+    const sorted = [...away].sort((x, y) => x[1] - y[1] || x[0].localeCompare(y[0]))
+    // Since 1801 anybody might go on board a ship, before that only people who lived from the sea.
+    bands.near = withinReach(S, model, homeAreas, sorted.filter(([, d]) => bandOf(d, R) === 'near').map(([id]) => id), !!epoch || zone.economy === 'maritime')
     // Beyond their own reach people only heard of an area that somebody next door to them lived in, or that belonged to their own society. A distance is not a mechanism.
-    const within = [...new Set([...homeAreas, ...bands.near])], hearsay = hearsayKm(R, role)
-    const heard = (id: string) => within.includes(id) || (dist.get(id)! <= hearsay && ((!zone.generic && zone.areaIds.includes(id)) || (!overSea(S, model, homeAreas, id) && within.some(a => next.get(a)?.has(id)))))
+    const within = [...new Set([...homeAreas, ...bands.near])]
+    const heard = (id: string) => within.includes(id) || (away.get(id)! <= hearsay && ((!zone.generic && zone.areaIds.includes(id)) || (!overSea(S, model, homeAreas, id) && within.some(a => next.get(a)?.has(id)))))
     adjacentAreas = sorted.filter(([id]) => !homeAreas.includes(id) && heard(id)).map(([id]) => id)
-    for (const id of dist.keys()) if (!bands.near.includes(id) && heard(id)) bands.region.push(id)
+    for (const [id] of sorted) if (!bands.near.includes(id) && heard(id)) bands.region.push(id)
   } else {
     homeAreas = zone.areaIds.filter((a) => areaSettledAt(areaOf(S, a), year))
     const beside = (of: (a: string) => Iterable<string>) => [...new Set(zone.areaIds.flatMap(a => [...of(a)]))].filter((a) => !zone.areaIds.includes(a) && areaSettledAt(areaOf(S, a), year))
@@ -352,7 +378,7 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
     // Inside their own society people on the move heard of its other areas without an intermediary.
     const outer = (a: string) => (adj && MOVES_WITHIN_SOCIETY.has(role) && !zone.generic && zone.areaIds.includes(a) ? h : adj)
     for (const a of adjacentAreas.slice().reverse()) {
-      const d = dist.get(a)
+      const d = away.get(a)
       if (positional) {
         const band: Band = bandOf(d ?? Infinity, R), base = band === 'near' ? h : outer(a)
         if (!base) continue

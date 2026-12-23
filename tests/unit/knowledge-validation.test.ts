@@ -33,7 +33,7 @@ describe('Knowledge data', () => {
     'a sea between a region and itself': [r => { r.apart[0].areas[1] = r.apart[0].areas[0] }, /needs two different known areas/],
     // Centres.
     'a centre for an unknown society': [r => { r.hubs[0] = { ...r.hubs[0], zones: ['atlantis'], areas: undefined } }, /needs either known societies or known areas/],
-    'a centre that leads nowhere': [r => { r.hubs[0].targets = [] }, /needs a site, roles and targets/],
+    'a centre that leads nowhere': [r => { r.hubs[0].targets = [] }, /needs roles and targets/],
     // Lineages.
     'newcomers who inherit': [r => { r.lineages.links.new_rule.push('algonquian-northeast>british-american-colonies') }, /newcomers cannot inherit/],
     'an heir who died first': [r => { r.lineages.links.new_rule.push('muscovy>kievan-rus') }, /the heir must outlive its forebear/],

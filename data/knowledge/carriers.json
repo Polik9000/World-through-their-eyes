@@ -6,7 +6,9 @@
           {"year": -430, "how": "written", "text": {"en": "Herodotus completes his work.", "cs": "Hérodotos dokončuje své dílo."}},
           {"year": 150, "how": "copied", "text": {"en": "Most papyri with the text were copied in the 1st and 2nd centuries.", "cs": "Většina papyrů s textem byla opsána v 1. a 2. století."}, "refs": ["kn-herodotus"]},
           {"year": 850, "how": "read", "text": {"en": "Photius in Constantinople describes all nine books.", "cs": "Fótios v Konstantinopoli popisuje všech devět knih."}, "refs": ["kn-photius"]},
-          {"year": 1050, "how": "copied", "text": {"en": "Two complete Byzantine manuscripts, of the 10th and 11th centuries.", "cs": "Dva úplné byzantské rukopisy z 10. a 11. století."}, "refs": ["kn-herodotus"]}
+          {"year": 1050, "how": "copied", "text": {"en": "Two complete Byzantine manuscripts, of the 10th and 11th centuries.", "cs": "Dva úplné byzantské rukopisy z 10. a 11. století."}, "refs": ["kn-herodotus"]},
+          {"year": 1318, "how": "copied", "text": {"en": "Demetrius Triclines copies the text.", "cs": "Text opisuje Démétrios Triklinios."}, "refs": ["kn-laonikos"]},
+          {"year": 1464, "how": "read", "text": {"en": "Laonikos Chalkokondyles, who owned that copy, ends a history modelled on Herodotus.", "cs": "Laonikos Chalkokondylés, majitel tohoto opisu, končí dějiny psané podle Hérodotova vzoru."}, "refs": ["kn-laonikos"]}
         ]
       },
       { "id": "latin", "community": "latin", "lang": "la", "parent": "greek", "roles": {"scholar": "hypothetical"},
@@ -25,7 +27,8 @@
           {"year": 250, "how": "copied", "text": {"en": "Papyri of the 2nd and 3rd centuries.", "cs": "Papyry z 2. a 3. století."}, "refs": ["kn-strabo"]},
           {"year": 450, "how": "copied", "text": {"en": "A 5th-century manuscript, later scraped off and written over.", "cs": "Rukopis z 5. století, později seškrábaný a přepsaný."}, "refs": ["kn-strabo"]},
           {"year": 950, "how": "copied", "text": {"en": "Byzantine manuscripts of the 10th century.", "cs": "Byzantské rukopisy z 10. století."}, "refs": ["kn-strabo"]},
-          {"year": 1250, "how": "copied", "text": {"en": "A manuscript of the whole work, 13th century.", "cs": "Rukopis celého díla, 13. století."}, "refs": ["kn-strabo"]}
+          {"year": 1250, "how": "copied", "text": {"en": "A manuscript of the whole work, 13th century.", "cs": "Rukopis celého díla, 13. století."}, "refs": ["kn-strabo"]},
+          {"year": 1439, "how": "read", "text": {"en": "Plethon takes a copy with him to Florence.", "cs": "Pléthón si bere opis s sebou do Florencie."}, "refs": ["kn-plethon"]}
         ]
       },
       { "id": "latin", "community": "latin", "lang": "la", "parent": "greek", "roles": {"scholar": "hypothetical"},
@@ -81,7 +84,8 @@
           {"year": 833, "how": "translated", "text": {"en": "Al-Khwarazmi reworks its coordinates in Arabic.", "cs": "Al-Chwárizmí přepracovává jeho souřadnice do arabštiny."}, "refs": ["kn-tibbetts"]},
           {"year": 956, "how": "read", "text": {"en": "Al-Masʿudi has seen a copy with maps.", "cs": "Al-Masʿúdí viděl exemplář s mapami."}, "refs": ["kn-ptolemy-prints"]},
           {"year": 1037, "how": "copied", "text": {"en": "Dated copy of al-Khwarazmi’s version.", "cs": "Datovaný opis al-Chwárizmího verze."}, "refs": ["kn-ptolemy-prints"]},
-          {"year": 1154, "how": "read", "text": {"en": "Al-Idrisi names Ptolemy among his sources.", "cs": "Al-Idrísí uvádí Ptolemaia mezi svými prameny."}, "refs": ["kn-idrisi"]}
+          {"year": 1154, "how": "read", "text": {"en": "Al-Idrisi names Ptolemy among his sources.", "cs": "Al-Idrísí uvádí Ptolemaia mezi svými prameny."}, "refs": ["kn-idrisi"]},
+          {"year": 1286, "how": "read", "text": {"en": "Ibn Saʿid, who died in this year, still used al-Khwarazmi’s version.", "cs": "Ibn Saʿíd, který toho roku zemřel, ještě používal al-Chwárizmího verzi."}, "refs": ["kn-idrisi"]}
         ]
       },
       { "id": "byzantine", "community": "greek", "lang": "grc", "parent": "greek", "roles": {"scholar": "hypothetical"},
@@ -147,7 +151,10 @@
           {"year": 1375, "how": "read", "text": {"en": "Its names appear on the Catalan Atlas.", "cs": "Jména z něj uvádí Katalánský atlas."}, "refs": ["kn-polo"]},
           {"year": 1450, "how": "read", "text": {"en": "Fra Mauro uses it for his world map.", "cs": "Fra Mauro podle něj kreslí mapu světa."}, "refs": ["kn-polo"]},
           {"year": 1559, "how": "printed", "text": {"en": "Ramusio’s Italian collection.", "cs": "Ramusiova italská sbírka."}, "refs": ["kn-polo"]},
-          {"year": 1579, "how": "translated", "text": {"en": "English translation by John Frampton.", "cs": "Anglický překlad Johna Framptona."}, "refs": ["kn-polo"]}
+          {"year": 1579, "how": "translated", "text": {"en": "English translation by John Frampton.", "cs": "Anglický překlad Johna Framptona."}, "refs": ["kn-polo"]},
+          {"year": 1818, "how": "translated", "text": {"en": "English translation by William Marsden.", "cs": "Anglický překlad Williama Marsdena."}, "refs": ["kn-polo"]},
+          {"year": 1871, "how": "translated", "text": {"en": "Henry Yule’s edition.", "cs": "Vydání Henryho Yulea."}, "refs": ["kn-polo"]},
+          {"year": 2016, "how": "translated", "text": {"en": "English translation by Sharon Kinoshita.", "cs": "Anglický překlad Sharon Kinoshitaové."}, "refs": ["kn-polo"]}
         ]
       }
     ] },
@@ -347,12 +354,14 @@
         ]
       }
     ] },
-  { "id": "jesuit-maps", "kind": "map", "name": {"en": "Jesuit world maps in Chinese", "cs": "Jezuitské mapy světa v čínštině"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america"],
+  { "id": "jesuit-maps", "kind": "map", "name": {"en": "Jesuit maps and geographies of the world in Chinese", "cs": "Jezuitské mapy a zeměpisy světa v čínštině"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america"],
     "copies": [
       { "id": "chinese", "community": "chinese", "lang": "zh", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
         "events": [
           {"year": 1602, "how": "printed", "text": {"en": "Matteo Ricci’s world map is printed in Beijing.", "cs": "V Pekingu vychází mapa světa Mattea Ricciho."}, "refs": ["kn-ricci"]},
-          {"year": 1674, "how": "printed", "text": {"en": "Ferdinand Verbiest’s world map.", "cs": "Mapa světa Ferdinanda Verbiesta."}, "refs": ["kn-ricci"]}
+          {"year": 1623, "how": "printed", "text": {"en": "Giulio Aleni’s geography of the continents.", "cs": "Zeměpis světadílů od Giulia Aleniho."}, "refs": ["kn-zhifang"]},
+          {"year": 1674, "how": "printed", "text": {"en": "Ferdinand Verbiest’s world map.", "cs": "Mapa světa Ferdinanda Verbiesta."}, "refs": ["kn-ricci"]},
+          {"year": 1782, "how": "copied", "text": {"en": "The imperial library is completed with Aleni’s geography in it.", "cs": "Je dokončena císařská knihovna, do které byl zařazen i Aleniho zeměpis."}, "refs": ["kn-zhifang", "kn-siku"]}
         ]
       },
       { "id": "korean", "community": "korean", "lang": "zh", "parent": "chinese", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
@@ -408,6 +417,26 @@
       { "id": "russian", "community": "russian", "lang": "ru", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
         "events": [
           {"year": 1637, "how": "translated", "text": {"en": "Bogdan Lykov and Ivan Dorn translate it for the Ambassadorial Office.", "cs": "Pro Posolský prikaz ji překládají Bogdan Lykov a Ivan Dorn."}, "refs": ["kn-mercator-moscow"]}
+        ]
+      }
+    ] },
+  { "id": "russian-geographies", "kind": "text", "name": {"en": "Printed geographies in Russian", "cs": "Tištěné ruské zeměpisy"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america"],
+    "copies": [
+      { "id": "russian", "community": "russian-readers", "lang": "ru", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1710, "how": "printed", "text": {"en": "A short description of the whole earth is printed in Moscow and long serves as a textbook.", "cs": "V Moskvě vychází stručný popis celé země, který dlouho sloužil jako učebnice."}, "refs": ["kn-varenius-moscow"]},
+          {"year": 1719, "how": "printed", "text": {"en": "After Varenius in 1718, Hübner’s textbook appears in Russian too.", "cs": "Po Vareniovi z roku 1718 vychází rusky i Hübnerova učebnice."}, "refs": ["kn-varenius-moscow"]},
+          {"year": 1818, "how": "printed", "text": {"en": "Konstantin Arsenyev’s general geography appears, for a long time the only Russian textbook.", "cs": "Vychází všeobecný zeměpis Konstantina Arseňjeva, nadlouho jediná ruská učebnice."}, "refs": ["kn-arsenyev"]},
+          {"year": 1849, "how": "printed", "text": {"en": "Its twentieth edition.", "cs": "Její dvacáté vydání."}, "refs": ["kn-arsenyev"]}
+        ]
+      }
+    ] },
+  { "id": "arabic-atlas", "kind": "map", "name": {"en": "First world atlas printed in Arabic", "cs": "První tištěný atlas světa v arabštině"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america", "horizon-oceania"],
+    "copies": [
+      { "id": "arabic", "community": "arabic", "lang": "ar", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1833, "how": "printed", "text": {"en": "Printed in Malta for readers in the Ottoman Empire, to go with a geography by al-Tahtawi.", "cs": "Vytištěn na Maltě pro čtenáře v Osmanské říši jako doplněk al-Tahtáwího zeměpisu."}, "refs": ["kn-arabic-atlas"]},
+          {"year": 1835, "how": "printed", "text": {"en": "Second edition.", "cs": "Druhé vydání."}, "refs": ["kn-arabic-atlas"]}
         ]
       }
     ] },
@@ -552,7 +581,18 @@
           {"year": 1250, "how": "written", "text": {"en": "The sagas are written down in the 13th century.", "cs": "Ságy jsou sepsány ve 13. století."}, "refs": ["kn-erik-saga"]},
           {"year": 1390, "how": "copied", "text": {"en": "The Saga of the Greenlanders is copied into Flateyjarbók.", "cs": "Sága o Gróňanech je opsána do Flateyjarbóku."}, "refs": ["kn-greenlanders-saga"]},
           {"year": 1450, "how": "copied", "text": {"en": "The Saga of Erik the Red is copied into Skálholtsbók.", "cs": "Sága o Eriku Rudém je opsána do Skálholtsbóku."}, "refs": ["kn-erik-saga"]},
-          {"year": 1590, "how": "read", "text": {"en": "Sigurður Stefánsson draws Greenland, Markland and Vinland from them.", "cs": "Sigurður Stefánsson podle nich kreslí Grónsko, Markland a Vinland."}, "refs": ["kn-vinland-map"]}
+          {"year": 1590, "how": "read", "text": {"en": "Sigurður Stefánsson draws Greenland, Markland and Vinland from them.", "cs": "Sigurður Stefánsson podle nich kreslí Grónsko, Markland a Vinland."}, "refs": ["kn-vinland-map"]},
+          {"year": 1705, "how": "read", "text": {"en": "The Icelander Thormodus Torfæus publishes a history of ancient Vinland.", "cs": "Islanďan Thormodus Torfæus vydává dějiny starého Vinlandu."}, "refs": ["kn-torfaeus"]},
+          {"year": 1837, "how": "printed", "text": {"en": "Carl Christian Rafn prints the texts in Icelandic, Danish and Latin.", "cs": "Carl Christian Rafn tiskne texty islandsky, dánsky a latinsky."}, "refs": ["kn-rafn"]},
+          {"year": 2026, "how": "edition", "text": {"en": "The saga of Erik the Red is online in modern Icelandic spelling.", "cs": "Sága o Eriku Rudém je na internetu v dnešním islandském pravopisu."}, "refs": ["kn-erik-saga"]}
+        ]
+      },
+      { "id": "latin", "community": "latin", "lang": "la", "parent": "icelandic", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1705, "how": "translated", "text": {"en": "Thormodus Torfæus publishes his history of ancient Vinland in Latin.", "cs": "Thormodus Torfæus vydává latinsky dějiny starého Vinlandu."}, "refs": ["kn-torfaeus"]},
+          {"year": 1837, "how": "printed", "text": {"en": "Carl Christian Rafn prints the texts in Icelandic, Danish and Latin.", "cs": "Carl Christian Rafn tiskne texty islandsky, dánsky a latinsky."}, "refs": ["kn-rafn"]},
+          {"year": 1890, "how": "translated", "text": {"en": "English translation by Arthur Middleton Reeves.", "cs": "Anglický překlad Arthura Middletona Reevese."}, "refs": ["kn-erik-saga"]},
+          {"year": 2001, "how": "translated", "text": {"en": "English translation by Keneva Kunz.", "cs": "Anglický překlad Kenevy Kunzové."}, "refs": ["kn-erik-saga"]}
         ]
       }
     ] },
@@ -592,7 +632,8 @@
       { "id": "maori", "community": "maori", "lang": "mi", "reason": {"en": "The tradition was still told 320 years after long voyages had faded.", "cs": "Tradice se vyprávěla ještě 320 let poté, co dálkové plavby ustaly."}, "roles": {"scholar": "probable", "official": "hypothetical", "commoner": "hypothetical", "traveller": "hypothetical", "merchant": "hypothetical"},
         "events": [
           {"year": 1250, "how": "told", "text": {"en": "The ancestors arrive from East Polynesia.", "cs": "Předkové připlouvají z východní Polynésie."}, "refs": ["kn-rolett"]},
-          {"year": 1770, "how": "told", "text": {"en": "People in the Bay of Islands tell Cook that their ancestors had been in a distant land to the north.", "cs": "Lidé v Zátoce ostrovů říkají Cookovi, že jejich předkové byli v daleké zemi na severu."}, "refs": ["kn-maori"]}
+          {"year": 1770, "how": "told", "text": {"en": "People in the Bay of Islands tell Cook that their ancestors had been in a distant land to the north.", "cs": "Lidé v Zátoce ostrovů říkají Cookovi, že jejich předkové byli v daleké zemi na severu."}, "refs": ["kn-maori"]},
+          {"year": 2026, "how": "told", "text": {"en": "Songs, proverbs and farewells to the dead still name Hawaiki, the land of the ancestors.", "cs": "Písně, přísloví i rozloučení se zemřelými dodnes jmenují Hawaiki, zemi předků."}, "refs": ["kn-hawaiki"]}
         ]
       }
     ] },

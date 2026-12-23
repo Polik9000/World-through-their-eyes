@@ -4,6 +4,7 @@ import type { Atlas, ScenarioFile, Source } from '../lib/types'
 import { activeNetworks, resolveScenario, SCENARIO_CATEGORIES, type ResolvedItem, type ScenarioResult } from '../lib/scenario'
 import { formatYear, isValidYear } from '../lib/years'
 import type { ScenarioSideState } from '../lib/urlstate'
+import { clsKey } from '../lib/messages'
 import type { Key, T } from '../i18n'
 import ScenarioMap from './ScenarioMap'
 
@@ -20,7 +21,7 @@ export function ItemView({ t, atlas, item }: { t: T; atlas: Atlas; item: Resolve
       <p className="note">
         {item.basis !== 'none' && <span className="badge" data-basis={item.basis}>{t(`scBasis_${item.basis}` as Key)}</span>}{' '}
         {evidential && <span className={`vbadge v-${item.verification}`}>{t(vk as Key)}</span>}{' '}
-        {item.knowledgeType && <span className="badge">{item.knowledgeType.replace(/_/g, ' ')}{item.retrospective ? ` · ${t('scRetro')}` : ''}</span>}
+        {item.knowledgeType && <span className="badge">{t(clsKey(item.knowledgeType))}{item.retrospective ? ` · ${t('scRetro')}` : ''}</span>}
       </p>
       {item.citations.length > 0 && <p className="note sc-cites">{item.citations.map((c, i) => { const s = src(c.sourceId), u = sourceUrl(s); return <span key={i}>{i > 0 && '; '}{u ? <a href={u} target="_blank" rel="noreferrer">{sourceLabel(s, c.sourceId)}</a> : sourceLabel(s, c.sourceId)}, {c.locator}</span> })}</p>}
       {item.note && <p className="note">{item.note}</p>}
@@ -49,7 +50,7 @@ export default function ScenarioCard({ t, atlas, file, land, side, onChange, lab
       </div>
       {tpl && <p className="note"><b>{tpl.title}</b>: {tpl.summary}</p>}
       {tpl && <p className="note">{t('scWindow').replace('{a}', formatYear(tpl.validFrom)).replace('{b}', formatYear(tpl.validTo))} {tpl.region.label}. {tpl.culture}.</p>}
-      {r.available && lead && <blockquote className="first-evidence"><small>{t(`scCat_${lead.category}` as Key)}</small><p lang="en">{lead.statement}</p>{lead.featureId && <button className="linkish" onClick={() => setSelected(lead.featureId!)}>{fname(lead.featureId)} ↗</button>}</blockquote>}
+      {r.available && lead && <blockquote className="first-evidence"><small>{t(`scCat_${lead.category}` as Key)}</small><p>{lead.statement}</p>{lead.featureId && <button className="linkish" onClick={() => setSelected(lead.featureId!)}>{fname(lead.featureId)} ↗</button>}</blockquote>}
       <details className="sc-tuning" open={undefined}><summary>{t('scNetworks')} · {t('scTravel')}</summary><div className="sc-controls">
       {tpl && tpl.inputs.networks.length > 0 && (
         <fieldset className="sc-fieldset"><legend>{t('scNetworks')}</legend>
@@ -86,7 +87,7 @@ export default function ScenarioCard({ t, atlas, file, land, side, onChange, lab
             <details className="sc-withheld" data-testid={`${testId}-withheld`}><summary>{t('scWithheld').replace('{n}', String(r.withheld.length))}</summary>
               <p className="note">{t('scWithheldNote')}</p>
               <ul>{r.withheld.map((w) => <li key={w.itemId}><span>{w.statement}</span> <small className="note">— {w.why}</small></li>)}</ul></details>)}
-          {r.assumptions.length > 0 && <details open><summary>{t('scAssumptions')}</summary><ul>{r.assumptions.map((a) => <li key={a.id}>{a.text} <small className="note">({a.status})</small></li>)}</ul></details>}
+          {r.assumptions.length > 0 && <details open><summary>{t('scAssumptions')}</summary><ul>{r.assumptions.map((a) => <li key={a.id}>{a.text} <small className="note">({t(`asm_${a.status}` as Key)})</small></li>)}</ul></details>}
           <details><summary>{t('scContext')}</summary>
             {tpl!.institutions.length > 0 && <><h5>{t('scInstitutions')}</h5><ul>{tpl!.institutions.map((i) => <li key={i.id}><b>{i.label}.</b> {i.note}</li>)}</ul></>}
             <h5>{t('scMobility')}</h5><ul>{tpl!.mobilityEvidence.length ? tpl!.mobilityEvidence.map((m, i) => <li key={i}>{m.text}</li>) : <li>{t('scNoneRecorded')}</li>}</ul>

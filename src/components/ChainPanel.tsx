@@ -35,7 +35,7 @@ export default function ChainPanel({ t, atlas, chain, stage, onChange, onShowFea
       </div>
       <section aria-label={ch.title}>
         <h3>{ch.title}</h3>
-        <details><summary>{t('p6HistoricalContext')}</summary><p lang="en">{ch.summary}</p></details>
+        <details><summary>{t('p6HistoricalContext')}</summary><p>{ch.summary}</p></details>
         <p className="note" data-testid="chain-counts">{CERTAINTY_ORDER.filter((c) => counts[c]).map((c) => `${counts[c]} × ${cl(c)}`).join(' · ')}</p>
         <ol className="kc-flow" aria-label={t('kcStages')}>
           {ch.stages.map((s, i) => (
@@ -57,7 +57,7 @@ export default function ChainPanel({ t, atlas, chain, stage, onChange, onShowFea
           </dl>
           <h5>{t('kcEvidence')}</h5>
           {st.evidence.length ? <ul>{st.evidence.map((e, i) => <li key={i}><b>{sources.get(e.sourceId)?.title ?? e.sourceId}</b> — {e.locator}</li>)}</ul> : <p className="note" data-testid="chain-no-evidence">{t('kcNoEvidence')}</p>}
-          {!!st.claimIds?.length && <><h5>{t('kcClaims')}</h5><ul>{st.claimIds.map((id) => { const c = claims.get(id); return <li key={id}>{c ? `${c.featureId} · ${c.verification?.level ?? 'unreviewed'}` : id}</li> })}</ul></>}
+          {!!st.claimIds?.length && <><h5>{t('kcClaims')}</h5><ul>{st.claimIds.map((id) => { const c = claims.get(id); return <li key={id}>{c ? `${features.get(c.featureId)?.modernName ?? c.featureId} · ${t(`cver_${c.verification?.level ?? 'unreviewed'}` as Key)}` : id}</li> })}</ul></>}
           <h5>{t('kcLimits')}</h5>
           <p>{st.limits}</p>
         </article>

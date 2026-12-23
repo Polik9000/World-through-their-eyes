@@ -89,7 +89,7 @@ export default function Timeline(p: Props) {
         </div> : <div className="tl-events">
           {p.events.filter(ev=>ev.year>=start).map((ev) => (
             <button key={ev.id} className={`tl-event${p.relevant.has(ev.id) ? ' rel' : ''}`} style={{ left: `${at(ev.year) * 100}%` }}
-              title={`${formatYear(ev.year)}${ev.approximate ? ' (approx.)' : ''} — ${ev.title}`} aria-label={`${ev.title}, ${formatYear(ev.year)}`} onClick={() => p.onYear(ev.year)} />
+              title={`${formatYear(ev.year)}${ev.approximate ? ` (${t('tlApprox')})` : ''} — ${ev.title}`} aria-label={`${ev.title}, ${formatYear(ev.year)}`} onClick={() => p.onYear(ev.year)} />
           ))}
         </div>}
       </div>

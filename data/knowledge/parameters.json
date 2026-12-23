@@ -1,0 +1,50 @@
+{
+  "witnessYears": {
+    "value": 30, "low": 20, "high": 40, "unit": "years", "refs": ["kn-assmann"],
+    "name": { "en": "Living witnesses", "cs": "Žijící pamětníci" },
+    "reason": { "en": "About one generation. People who took part in the contact can still tell others, so the estimate keeps its strength.", "cs": "Zhruba jedna generace. Lidé, kteří kontakt zažili, o něm mohou ještě vyprávět, proto odhad neslábne." }
+  },
+  "livingMemoryYears": {
+    "value": 80, "low": 60, "high": 120, "unit": "years", "refs": ["kn-assmann", "kn-greenland", "kn-calicut-1499"],
+    "name": { "en": "Living memory", "cs": "Živá paměť" },
+    "reason": { "en": "Assmann puts everyday memory at about 80 years, three interacting generations. Two dated cases fit: a papal letter of 1492/93 still recalled Greenland 80 years after the last ship, and people in Calicut in 1499 recalled foreign ships of some 80 years earlier, though no longer whose they were.", "cs": "Assmann klade běžnou paměť zhruba na 80 let, tedy tři souběžně žijící generace. Odpovídají tomu dva datované případy: papežský list z let 1492/93 si pamatoval Grónsko 80 let po poslední lodi a lidé v Kalikatu roku 1499 vzpomínali na cizí lodě staré asi 80 let, už ale nevěděli čí." }
+  },
+  "recordYears": {
+    "value": 100, "low": 50, "high": 200, "unit": "years", "refs": [],
+    "name": { "en": "Record after its last dated witness", "cs": "Záznam po posledním datovaném svědectví" },
+    "reason": { "en": "A manuscript or book does not vanish in the year of its last known reader. The length is an editorial choice, not a survival rate.", "cs": "Rukopis ani kniha nezmizí v roce, kdy je naposledy doložen čtenář. Délku volí redakce, není to míra dochování." }
+  },
+  "relayLagYears": {
+    "value": 1, "low": 0, "high": 20, "unit": "years", "refs": ["kn-temporal"],
+    "name": { "en": "Delay of a relayed report", "cs": "Zpoždění zprávy přes prostředníka" },
+    "reason": { "en": "A report passed on by an intermediary cannot arrive in the season it set out. One year is the resolution of the model.", "cs": "Zpráva předaná prostředníkem nemůže dorazit v téže sezoně, kdy vyšla. Jeden rok je rozlišení modelu." }
+  },
+  "maxLegs": {
+    "value": 2, "low": 1, "high": 3, "unit": "legs", "refs": ["kn-temporal", "kn-spiro"],
+    "name": { "en": "Legs of a trade network", "cs": "Úseky obchodní sítě" },
+    "reason": { "en": "A direct partner, or one intermediary at most. Goods travelled further than knowledge of where they came from: despite 150 years of search, a single obsidian scraper is the first proven Mesoamerican object from a Mississippian site.", "cs": "Přímý partner, nebo nejvýš jeden prostředník. Zboží docestovalo dál než znalost jeho původu: po 150 letech hledání je první prokázanou středoamerickou věcí z mississippského naleziště jediné obsidiánové škrabadlo." }
+  },
+  "schoolBackcastYears": {
+    "value": 30, "low": 0, "high": 40, "unit": "years", "refs": ["kn-schooling"],
+    "name": { "en": "Schooling before the first statistic", "cs": "Školství před první statistikou" },
+    "reason": { "en": "People aged 15–64 in 1870 went to school from about 1811. Where most of them had, some adults a generation earlier must have too. This only ever supports a hypothesis.", "cs": "Lidé, kterým bylo v roce 1870 mezi 15 a 64 lety, chodili do školy zhruba od roku 1811. Kde do ní chodila většina, musela do ní chodit i část dospělých o generaci dřív. Opírá se o to nejvýš hypotéza." }
+  },
+  "literacyFrom": {
+    "value": 1820, "low": 1800, "high": 1870, "unit": "year", "refs": ["mh-gros", "mh-students"],
+    "name": { "en": "Literacy counts from", "cs": "Gramotnost se počítá od roku" },
+    "reason": { "en": "Dated school maps and a printed world map survive from 1818–1821. Earlier the model does not assume that a person who could read also met a map.", "cs": "Datované školní mapy a tištěná mapa světa se dochovaly z let 1818–1821. Pro dřívější dobu model nepředpokládá, že kdo uměl číst, setkal se i s mapou." }
+  },
+  "radioPerHundred": {
+    "value": 20, "low": 10, "high": 30, "unit": "receivers per 100 people", "refs": ["kn-chat"],
+    "name": { "en": "Radio within reach", "cs": "Rozhlas na dosah" },
+    "reason": { "en": "One receiver for five people is about one per household. Radio alone supports a hypothesis; together with schooling it supports a stronger estimate.", "cs": "Jeden přijímač na pět lidí odpovídá zhruba jednomu na domácnost. Samotný rozhlas podporuje hypotézu, spolu se školou silnější odhad." }
+  },
+  "schoolShare": {
+    "unit": "% of people aged 15–64 with some formal schooling", "refs": ["kn-schooling", "kn-literacy"],
+    "name": { "en": "Share of people with schooling", "cs": "Podíl lidí se školním vzděláním" },
+    "reason": { "en": "An estimate is probable when the schooled share reaches down to the assumed position of the role in society: half for an ordinary person, the upper third for merchants and travellers, the upper fifth for officials and scholars. It is hypothetical when a noticeable minority of the group had been to school. The positions are assumptions and are varied in the sensitivity analysis.", "cs": "Odhad je pravděpodobný, když vzdělaný podíl obyvatel sahá až k předpokládanému postavení dané role: polovina u běžného člověka, horní třetina u obchodníků a cestovatelů, horní pětina u úředníků a učenců. Hypotetický je, když školou prošla znatelná menšina skupiny. Postavení rolí jsou předpoklady a analýza citlivosti je obměňuje." },
+    "value": { "commoner": [20, 50], "traveller": [10, 35], "merchant": [10, 35], "official": [2, 20], "scholar": [2, 20] },
+    "low": { "commoner": [10, 35], "traveller": [5, 25], "merchant": [5, 25], "official": [1, 10], "scholar": [1, 10] },
+    "high": { "commoner": [35, 65], "traveller": [20, 50], "merchant": [20, 50], "official": [5, 35], "scholar": [5, 35] }
+  }
+}

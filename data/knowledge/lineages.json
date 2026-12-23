@@ -1,0 +1,77 @@
+{
+  "classes": {
+    "part_of": {"kind": "same", "text": {"en": "One was part of the other. The same people went on living here.", "cs": "Jedna byla součástí druhé. Žili tu dál titíž lidé."}},
+    "new_rule": {"kind": "successor", "text": {"en": "Rule or period changed, most of the population stayed.", "cs": "Změnila se vláda nebo období, většina obyvatel zůstala."}},
+    "atlas_gap": {"kind": "successor", "text": {"en": "The atlas has a gap between two periods of the same society.", "cs": "Atlas má mezeru mezi dvěma obdobími téže společnosti."}},
+    "language_shift": {"kind": "mixed", "text": {"en": "Part of the population stayed, but language or elite changed. Memory may have broken, so the estimate is never more than possible.", "cs": "Část obyvatel zůstala, změnil se ale jazyk nebo elita. Paměť se mohla přetrhnout, odhad proto není víc než možný."}},
+    "newcomers": {"kind": "replaced", "text": {"en": "The society formed from people who came from elsewhere. The model does not pass on the memory of those who lived here before.", "cs": "Společnost vytvořili lidé odjinud. Model jí nepřipisuje paměť těch, kdo tu žili předtím."}}
+  },
+  "newcomers": ["british-american-colonies", "new-france", "new-spain-colonial", "spanish-caribbean", "brazil-ports", "dutch-cape", "colonial-sydney", "greenland-norse", "norse-iceland"],
+  "homelands": {
+    "british-american-colonies": [
+      {"areas": ["british-isles"], "from": 1607, "to": 1776, "tier": "probable", "text": {"en": "Emigrants from Britain were the largest group, and new ones kept arriving until the end of the colonies.", "cs": "Nejpočetnější byli vystěhovalci z Británie a noví připlouvali až do konce kolonií."}, "refs": ["kn-atlantic-migration"]}
+    ],
+    "new-france": [
+      {"areas": ["gaul-france"], "from": 1608, "to": 1763, "tier": "probable", "text": {"en": "Settlers came from nearly every French province. Only about one in a hundred was a foreigner.", "cs": "Osadníci přišli téměř ze všech francouzských provincií. Cizinec byl asi jen každý stý."}, "refs": ["kn-new-france"]}
+    ],
+    "spanish-caribbean": [
+      {"areas": ["iberia"], "from": 1493, "to": 1800, "tier": "probable", "text": {"en": "The colonists came from Spain, a large share of them from Andalusia.", "cs": "Osadníci přišli ze Španělska, velká část z nich z Andalusie."}, "refs": ["kn-atlantic-migration"]}
+    ],
+    "new-spain-colonial": [
+      {"areas": ["iberia"], "from": 1521, "to": 1800, "tier": "probable", "commoner": "hypothetical", "text": {"en": "Emigrants kept coming from Spain. Many ordinary inhabitants were of mixed descent and had never lived there.", "cs": "Ze Španělska přicházeli stále noví lidé. Řada obyčejných obyvatel měla smíšený původ a nikdy tam nežila."}, "refs": ["kn-atlantic-migration"]}
+    ],
+    "brazil-ports": [
+      {"areas": ["iberia"], "from": 1600, "to": 1821, "tier": "probable", "commoner": "hypothetical", "text": {"en": "Portuguese settlers kept arriving, in the gold years 3,000 to 4,000 a year. Even so, only about 28 percent of the people of Brazil were white in 1808.", "cs": "Stále přicházeli osadníci z Portugalska, v letech zlaté horečky 3 000 až 4 000 ročně. V roce 1808 přesto tvořili běloši jen asi 28 % obyvatel Brazílie."}, "refs": ["kn-brazil-population"]},
+      {"areas": ["west-african-coast", "angola-congo-south"], "from": 1600, "to": 1821, "tier": "hypothetical", "text": {"en": "Enslaved people were brought from the Gulf of Guinea and from Angola. In the 17th century they already outnumbered Europeans.", "cs": "Od Guinejského zálivu a z Angoly byli přiváženi zotročení lidé. V 17. století jich tu bylo už víc než Evropanů."}, "refs": ["kn-brazil-africans", "kn-bahia-trade"]}
+    ],
+    "dutch-cape": [
+      {"areas": ["central-europe"], "from": 1652, "to": 1800, "tier": "probable", "commoner": "hypothetical", "text": {"en": "Settlers came from the Netherlands, about a quarter of them from the German lands. The atlas counts both to Central Europe. Many other inhabitants were enslaved people from elsewhere.", "cs": "Osadníci přišli z Nizozemska, asi čtvrtina z německých zemí. Atlas obojí počítá ke střední Evropě. Mnoho dalších obyvatel byli zotročení lidé odjinud."}, "refs": ["kn-cape-dutch"]},
+      {"areas": ["madagascar", "deccan-south-india", "zambezi-southeast-africa"], "from": 1658, "to": 1800, "tier": "hypothetical", "text": {"en": "Enslaved people were brought from India, Madagascar and the coast of Mozambique.", "cs": "Zotročení lidé byli přiváženi z Indie, z Madagaskaru a z mosambického pobřeží."}, "refs": ["kn-cape-slavery"]}
+    ],
+    "colonial-sydney": [
+      {"areas": ["british-isles"], "from": 1788, "to": 1800, "tier": "probable", "text": {"en": "The convicts of the First Fleet came mostly from England, many from Ireland and Scotland.", "cs": "Trestanci z První flotily pocházeli většinou z Anglie, mnozí z Irska a Skotska."}, "refs": ["kn-first-fleet"]}
+    ],
+    "norse-iceland": [
+      {"areas": ["scandinavia"], "from": 870, "to": 930, "tier": "probable", "text": {"en": "Written tradition traces most settlers to Norway.", "cs": "Písemná tradice odvozuje většinu osadníků z Norska."}, "refs": ["kn-iceland-settlers"]},
+      {"areas": ["british-isles"], "from": 870, "to": 930, "tier": "hypothetical", "text": {"en": "Genetic studies show that many founders came from Ireland and Scotland.", "cs": "Podle genetických studií přišla řada zakladatelů z Irska a Skotska."}, "refs": ["kn-iceland-settlers"]}
+    ],
+    "greenland-norse": [
+      {"areas": ["iceland-faroe"], "from": 985, "to": 1000, "tier": "probable", "text": {"en": "About twenty-five households set out from Iceland with Erik the Red.", "cs": "S Erikem Rudým vyrazilo z Islandu asi pětadvacet domácností."}, "refs": ["kn-norse-emigration"]}
+    ]
+  },
+  "links": {
+    "part_of": [
+      "greek-poleis>macedon", "macedon>greek-poleis", "macedon>greeks-under-rome", "athens>greek-poleis", "athens>greeks-under-rome",
+      "sparta>greek-poleis", "sparta>greeks-under-rome", "greek-poleis>athens", "greek-poleis>sparta", "rome-city>roman-italy",
+      "roman-italy>rome-city", "mississippian>cahokia", "cahokia>mississippian", "islamic-near-east>abbasid-iraq", "abbasid-iraq>islamic-near-east",
+      "tamil-south>calicut-port", "delhi-mughal>calicut-port", "gao-port>songhai", "mali>gao-port", "triple-alliance-subjects>nahua-new-spain",
+      "inca-cusco>andean-colonial", "eastern-polynesians>society-islanders", "algonquian-northeast>lenape", "thule-inuit>greenland-inuit", "inca-empire>inca-cusco",
+      "bantu-farmers>swahili", "bantu-farmers>kongo"
+    ],
+    "new_rule": [
+      "babylonia>achaemenid-realm", "assyria-heartland>babylonia", "phoenicians>achaemenid-realm", "achaemenid-realm>sogdian-bactrian", "vedic-gangetic>maurya-gupta",
+      "maurya-gupta>tamil-south", "tamil-south>delhi-mughal", "greeks-under-rome>byzantine", "roman-provinces>byzantine", "germanic-peoples>medieval-latin-europe",
+      "aksum>ethiopian-highlands", "srivijaya-melayu>malay-world", "majapahit-java>malay-world", "mali>songhai", "south-china-peoples>dai-viet",
+      "new-france>st-lawrence-british", "kievan-rus>muscovy", "adena-hopewell>great-lakes-woodland", "plains-peoples>caddoan-peoples", "islamic-near-east>ottoman-balkans-anatolia"
+    ],
+    "atlas_gap": [
+      "china-divided-tang>south-china-peoples", "china-divided-tang>tibetan", "south-china-peoples>song-china", "tibetan>song-china"
+    ],
+    "language_shift": [
+      "indus-valley>vedic-gangetic", "jomon>yayoi-kofun", "amazigh>carthage", "carthage>roman-provinces", "carthage>roman-italy",
+      "etruscans>roman-italy", "etruscans>rome-city", "celts>roman-italy", "celts>roman-provinces", "amazigh>roman-provinces",
+      "celts>germanic-peoples", "south-china-peoples>han-china", "roman-provinces>germanic-peoples", "roman-italy>germanic-peoples", "roman-provinces>amazigh",
+      "amazigh>christian-nubia", "kerma-kush>amazigh", "kerma-kush>christian-nubia", "parthia-sasanian>islamic-near-east", "medieval-latin-europe>al-andalus",
+      "al-andalus>medieval-latin-europe", "sogdian-bactrian>islamic-near-east", "sogdian-bactrian>steppe-nomads", "tarim-oases>steppe-nomads", "tarim-oases>turkic-mongol",
+      "steppe-nomads>turkic-mongol", "amazigh>gao-port", "amazigh>mali", "amazigh>songhai", "ghana-sahel>amazigh",
+      "songhai>amazigh", "mali>amazigh", "christian-nubia>amazigh", "christian-nubia>egypt-islamic", "great-lakes-woodland>mississippian",
+      "plains-peoples>mississippian", "great-lakes-woodland>haudenosaunee", "chimu>inca-empire", "muisca>andean-colonial", "zapotec>nahua-new-spain",
+      "maya>nahua-new-spain", "tarascan>nahua-new-spain", "mixtec>nahua-new-spain", "malay-world>manila-bay", "nahua-new-spain>acapulco-port",
+      "new-spain-colonial>acapulco-port"
+    ],
+    "newcomers": [
+      "palaeo-inuit>thule-inuit", "greenland-norse>greenland-inuit", "khoe-san>nguni", "khoe-san>mapungubwe", "khoe-san>great-zimbabwe"
+    ]
+  },
+  "refs": {"palaeo-inuit>thule-inuit": ["kn-arctic-dna"]}
+}

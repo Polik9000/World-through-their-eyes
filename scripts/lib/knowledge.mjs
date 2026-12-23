@@ -1,0 +1,174 @@
+// Checks the data of the knowledge model (data/knowledge). The engine imports the files as they are, so a mistake here would reach the map unnoticed.
+// Rules worth stating: every date and transfer needs a source or an explicit reason, nothing crosses a language without a dated translation (maps excepted),
+// and a "probable" reading public has to be argued for.
+import fs from 'node:fs'
+import path from 'node:path'
+import { compile, render } from '../knowledge/modern-access.mjs'
+import { ROOT } from './data.mjs'
+
+const FILES = { parameters: 'parameters', legs: 'legs', hubs: 'hubs', lineages: 'lineages', communities: 'communities', carriers: 'carriers', losses: 'losses', access: 'modern-access', countries: 'area-countries', sources: 'sources' }
+export function loadKnowledgeRaw(dataDir = path.join(ROOT, 'data')) {
+  const read = (name) => fs.readFileSync(path.join(dataDir, 'knowledge', name), 'utf8')
+  const modern = (name) => JSON.parse(fs.readFileSync(path.join(dataDir, 'settlement', `modern-${name}.json`), 'utf8'))
+  return { ...Object.fromEntries(Object.entries(FILES).map(([key, name]) => [key, JSON.parse(read(name + '.json'))])), csv: read('modern-countries.csv'), horizons: modern('horizons').map((h) => h.id), modernSources: modern('sources') }
+}
+
+const ROLES = ['commoner', 'merchant', 'traveller', 'official', 'scholar'], TIERS = ['probable', 'hypothetical'], CONTACTS = ['attested', 'probable', 'hypothetical']
+const EVENTS = ['written', 'copied', 'read', 'translated', 'printed', 'edition', 'told'], ENDS = ['lost', 'unreadable', 'removed', 'isolated', 'refused'], KINDS = ['same', 'successor', 'mixed', 'replaced']
+const POSITIVE = ['visited', 'reliable', 'indirect_report', 'mentioned']
+const bilingual = (t) => !!t && ['en', 'cs'].every((k) => typeof t[k] === 'string' && t[k].trim().length > 0)
+const isYear = (y) => Number.isInteger(y) && y !== 0 && y >= -3000 && y <= 2026
+const slug = (s) => typeof s === 'string' && /^[a-z][a-z0-9-]*$/.test(s)
+
+export function validateKnowledge(raw, S, atlas) {
+  const errors = [], warnings = [], usedRefs = new Set()
+  const err = (where, what) => errors.push(`knowledge ${where}: ${what}`)
+  const areas = new Set(S.areas.map((a) => a.id)), zones = new Map(S.zones.map((z) => [z.id, z])), networks = new Map(S.networks.map((n) => [n.id, n]))
+  const horizons = new Set(raw.horizons), features = new Set(atlas.modernGeometry.features.map((f) => String(f.id ?? f.properties?.id)))
+  const atlasSources = new Set(atlas.sources.map((s) => s.id)), perspectives = new Set(atlas.perspectives.map((p) => p.id))
+  const bibliography = { ...S.bibliography, ...raw.modernSources, ...raw.sources }
+  const refs = (where, list, required = false) => {
+    if (required && !list?.length) err(where, 'needs a source')
+    for (const r of list ?? []) { usedRefs.add(r); if (!bibliography[r]) err(where, `unknown source ${r}`) }
+  }
+  const meet = (a, b) => a.areaIds.some((x) => b.areaIds.includes(x)) || [0, 1].every((i) => a.bbox[i] <= b.bbox[i + 2] && b.bbox[i] <= a.bbox[i + 2])
+  const text = (where, t) => { if (!bilingual(t)) err(where, 'needs English and Czech text') }
+  const span = (where, from, to) => {
+    for (const y of [from, to]) if (y != null && !isYear(y)) err(where, `invalid year ${y}`)
+    if (from != null && to != null && to < from) err(where, `ends before it begins (${from} to ${to})`)
+  }
+  const roles = (where, r) => { for (const [k, t] of Object.entries(r ?? {})) if (!ROLES.includes(k) || !TIERS.includes(t)) err(where, `unknown role or tier ${k}: ${t}`) }
+  const site = (where, s) => { if (s && (!(Math.abs(s.lon) <= 180) || !(Math.abs(s.lat) <= 90) || !(s.radiusKm > 0 && s.radiusKm <= 300) || !bilingual(s.name))) err(where, 'invalid site') }
+
+  for (const [id, s] of Object.entries(raw.sources)) if (!/^kn-[a-z0-9-]+$/.test(id) || !s.title?.trim() || !/^https?:\/\//.test(s.url ?? '')) err(`source ${id}`, 'needs an id kn-…, a title and a link')
+
+  for (const [id, p] of Object.entries(raw.parameters)) {
+    const w = `parameter ${id}`
+    text(w, p.name); text(w, p.reason); refs(w, p.refs)
+    const flat = (v) => (typeof v === 'number' ? [v] : ROLES.flatMap((r) => v?.[r] ?? [NaN])), [lo, mid, hi] = [p.low, p.value, p.high].map(flat)
+    if (!mid.every((v, i) => Number.isFinite(v) && lo[i] <= v && v <= hi[i])) err(w, 'the value must lie between low and high')
+    if (typeof p.value !== 'number') for (const v of [p.low, p.value, p.high]) for (const r of ROLES) if (!(v[r]?.[0] <= v[r]?.[1])) err(w, `${r}: the hypothetical share must not exceed the probable one`)
+  }
+
+  for (const [id, n] of networks) {
+    const def = raw.legs[id], w = `network ${id}`
+    if (!def) { err(w, 'has no legs, so nobody could deal with anybody'); continue }
+    const members = new Set([...n.core, ...n.extended].map((m) => m.area)), reached = new Set(), seen = []
+    for (const l of def.legs) {
+      const lw = `${w}, ${l.a}–${l.b}`
+      if (l.a === l.b || !members.has(l.a) || !members.has(l.b)) err(lw, 'must join two different members of the network')
+      if (l.contact && !CONTACTS.includes(l.contact)) err(lw, `unknown contact ${l.contact}`)
+      span(lw, l.from, l.to); refs(lw, l.refs); if (l.note) text(lw, l.note)
+      const key = [l.a, l.b].sort().join(), from = l.from ?? -Infinity, to = l.to ?? Infinity
+      if (seen.some((s) => s.key === key && s.from <= to && from <= s.to)) err(lw, 'is given twice for the same years')
+      seen.push({ key, from, to }); reached.add(l.a); reached.add(l.b)
+    }
+    for (const u of def.unlinked ?? []) { text(`${w}, ${u.area}`, u.reason); refs(`${w}, ${u.area}`, u.refs); if (!members.has(u.area) || reached.has(u.area)) err(`${w}, ${u.area}`, 'is listed as unlinked but is not, or is no member') }
+    for (const m of members) if (!reached.has(m) && !(def.unlinked ?? []).some((u) => u.area === m)) err(`${w}, ${m}`, 'has no leg and no reason why')
+    for (const o of def.origins ?? []) if (!members.has(o)) err(w, `origin ${o} is no member`)
+  }
+  for (const id of Object.keys(raw.legs)) if (!networks.has(id)) err(`network ${id}`, 'does not exist in the settlement data')
+
+  const hubIds = new Set(S.channels.map((c) => c.id).filter(Boolean))
+  for (const h of raw.hubs) {
+    const w = `centre ${h.id}`
+    if (!slug(h.id) || hubIds.has(h.id)) err(w, 'missing or duplicate id')
+    hubIds.add(h.id); text(w, h.name); text(w, h.context); span(w, h.from, h.to); refs(w, h.refs, true); roles(w, h.roles); site(w, h.site)
+    if (!h.site || !Object.keys(h.roles).length || !h.targets?.length) err(w, 'needs a site, roles and targets')
+    if (Number(!!h.zones) + Number(!!h.areas) !== 1 || !(h.zones ?? h.areas).length || (h.zones ?? []).some((z) => !zones.has(z)) || (h.areas ?? []).some((a) => !areas.has(a))) err(w, 'needs either known societies or known areas')
+    for (const t of h.targets ?? []) if (!areas.has(t)) err(w, `unknown target ${t}`)
+  }
+
+  const L = raw.lineages, linked = new Set()
+  for (const [cls, c] of Object.entries(L.classes)) { text(`lineage class ${cls}`, c.text); if (!KINDS.includes(c.kind)) err(`lineage class ${cls}`, `unknown kind ${c.kind}`) }
+  for (const id of L.newcomers) if (!zones.has(id)) err(`newcomers`, `unknown society ${id}`)
+  for (const [cls, pairs] of Object.entries(L.links)) for (const pair of pairs) {
+    const w = `lineage ${pair}`, [a, b] = pair.split('>').map((id) => zones.get(id))
+    if (!L.classes[cls]) err(w, `unknown class ${cls}`)
+    if (!a || !b) { err(w, 'unknown society'); continue }
+    if (linked.has(pair)) err(w, 'is given twice')
+    linked.add(pair)
+    if (L.newcomers.includes(b.id)) err(w, 'newcomers cannot inherit')
+    if (a.from >= b.to || (a.from > b.from && a.to >= b.to)) err(w, 'the heir must outlive its forebear')
+    if (!meet(a, b)) err(w, 'the two societies never lived in the same place')
+  }
+  for (const [pair, r] of Object.entries(L.refs ?? {})) { refs(`lineage ${pair}`, r, true); if (!linked.has(pair)) err(`lineage ${pair}`, 'has sources but is not linked') }
+  for (const [id, list] of Object.entries(L.homelands)) for (const o of list) {
+    const z = zones.get(id), w = `homeland of ${id}`
+    if (!z) { err(w, 'unknown society'); continue }
+    text(w, o.text); refs(w, o.refs, true); span(w, o.from, o.to)
+    if (o.from == null || o.to == null || o.from < z.from || o.to > z.to) err(w, 'the years must lie within those of the society')
+    if (!TIERS.includes(o.tier) || (o.commoner && !TIERS.includes(o.commoner))) err(w, 'unknown tier')
+    if (!o.areas?.length || o.areas.some((a) => !areas.has(a) || z.areaIds.includes(a))) err(w, 'needs known areas outside the society itself')
+  }
+
+  for (const [id, c] of Object.entries(raw.communities)) {
+    const w = `community ${id}`
+    if (!slug(id)) err(w, 'invalid id')
+    text(w, c.name)
+    if (!c.members?.length && !c.regional?.length) err(w, 'has no members')
+    refs(w, c.refs)
+    for (const m of c.members ?? []) {
+      const { zone, areas: only, from } = typeof m === 'string' ? { zone: m } : m, z = zones.get(zone)
+      if (!z) { err(w, `unknown society ${zone}`); continue }
+      for (const a of only ?? []) if (!z.areaIds.includes(a)) err(w, `${zone} does not live in ${a}`)
+      if (from != null && (!isYear(from) || from < z.from || from > z.to)) err(w, `${zone} cannot join in ${from}`)
+    }
+    for (const a of c.regional ?? []) if (!areas.has(a)) err(w, `unknown area ${a}`)
+    if (c.regionalFrom != null && (!isYear(c.regionalFrom) || !c.regional?.length)) err(w, 'the starting year of its regions is invalid')
+  }
+
+  const carriers = new Set()
+  for (const c of raw.carriers) {
+    const w = `record ${c.id}`
+    if (!slug(c.id) || carriers.has(c.id)) err(w, 'missing or duplicate id')
+    carriers.add(c.id); text(w, c.name)
+    if (!['text', 'map', 'archive', 'oral', 'ritual'].includes(c.kind)) err(w, `unknown kind ${c.kind}`)
+    for (const s of c.sources ?? []) if (!atlasSources.has(s)) err(w, `unknown atlas source ${s}`)
+    for (const p of c.perspectives ?? []) if (!perspectives.has(p)) err(w, `unknown perspective ${p}`)
+    for (const p of c.places ?? []) if (!areas.has(p) && !horizons.has(p) && !features.has(p)) err(w, `unknown place ${p}`)
+    const claims = c.sources?.length ? atlas.claims.filter((q) => q.evidenceBasis === 'direct_evidence' && POSITIVE.includes(q.knowledgeType) && q.citations.some((r) => c.sources.includes(r.sourceId)) && (!c.perspectives || c.perspectives.includes(q.perspectiveId))) : []
+    if (!c.places?.length && !claims.length) err(w, 'shows no place')
+    const byId = new Map(c.copies.map((k) => [k.id, k]))
+    if (byId.size !== c.copies.length) err(w, 'two copies share an id')
+    for (const k of c.copies) {
+      const kw = `${w} (${k.id})`, years = k.events.map((e) => e.year), parent = k.parent ? byId.get(k.parent) : null
+      if (!raw.communities[k.community]) err(kw, `unknown community ${k.community}`)
+      if (!k.lang) err(kw, 'needs a language')
+      if (!k.events.length) { err(kw, 'needs a dated event'); continue }
+      roles(kw, k.roles); site(kw, k.site)
+      if (Object.values(k.roles).includes('probable')) text(`${kw}, reason for a probable reading public`, k.reason)
+      k.events.forEach((e, i) => { const ew = `${kw}, ${e.year}`; if (!isYear(e.year) || !EVENTS.includes(e.how) || (i && e.year <= years[i - 1])) err(ew, 'events need a valid year, a known kind and ascending order'); text(ew, e.text); refs(ew, e.refs) })
+      if (!k.events.some((e) => e.refs?.length) && !c.sources?.length) err(kw, 'needs at least one source')
+      if (k.parent && !parent) err(kw, `unknown original ${k.parent}`)
+      if (parent) {
+        if (parent.events[0].year > years[0]) err(kw, 'is older than its original')
+        // Coastlines can be copied without a word being understood. A text cannot.
+        const shared = parent.lang.split('/').some((l) => k.lang.split('/').includes(l))
+        if (c.kind !== 'map' && !shared && k.events[0].how !== 'translated') err(kw, `changes the language from ${parent.lang} to ${k.lang} without a translation`)
+      }
+      if (k.end) { text(`${kw}, end`, k.end.text); refs(`${kw}, end`, k.end.refs); if (!ENDS.includes(k.end.kind) || !isYear(k.end.year) || k.end.year < years.at(-1)) err(`${kw}, end`, 'needs a known kind and a year after the last event') }
+    }
+  }
+
+  const losses = new Set()
+  for (const l of raw.losses) {
+    const w = `loss ${l.id}`
+    if (!slug(l.id) || losses.has(l.id)) err(w, 'missing or duplicate id')
+    losses.add(l.id); text(w, l.name); text(w, l.text); refs(w, l.refs, true); span(w, l.from, l.to); site(w, l.site)
+    if (!['distorted', 'removed'].includes(l.kind)) err(w, `unknown kind ${l.kind}`)
+    if (!l.site && !l.areas?.length) err(w, 'needs a site or areas')
+    if (!l.targets?.length) err(w, 'needs targets')
+    for (const t of [...l.targets, ...(l.areas ?? [])]) if (!areas.has(t) && !horizons.has(t) && !features.has(t)) err(w, `unknown place ${t}`)
+    for (const r of l.roles ?? []) if (!ROLES.includes(r)) err(w, `unknown role ${r}`)
+  }
+
+  for (const a of areas) if (!raw.countries[a]) err(`access ${a}`, 'no countries are listed for this area')
+  for (const a of Object.keys(raw.countries)) if (!areas.has(a)) err(`access ${a}`, 'unknown area')
+  if (render(compile(raw.csv, raw.countries)) !== render(raw.access)) err('access', 'modern-access.json does not match its sources. Run node scripts/knowledge/modern-access.mjs')
+
+  // Works the engine and the documentation quote by name.
+  for (const r of ['kn-schooling', 'kn-literacy', 'kn-chat', 'kn-soviet-literacy']) usedRefs.add(r)
+  for (const id of Object.keys(raw.sources)) if (!usedRefs.has(id)) warnings.push(`knowledge source ${id} is not used`)
+  return { errors, warnings }
+}

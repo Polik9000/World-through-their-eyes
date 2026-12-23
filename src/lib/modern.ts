@@ -1,7 +1,7 @@
-import windows from '../../data/settlement/modern-windows.json'
 import definitions from '../../data/settlement/modern-horizons.json'
+import { MODEL, type KnowledgeModel } from './knowledge/model'
+import { figuresAt, schoolReach, SCHOOL_SERIES_FROM, type SchoolStep } from './knowledge/schooling'
 import type { AccessScenario } from './local'
-import { haversineKm } from './reach'
 import type { ReconTier } from './resolve'
 import type { RoleId } from './roles'
 import type { Channel, Text, Zone } from './settlement'
@@ -18,41 +18,53 @@ export const isHorizon = (id: string) => id.startsWith('horizon-') || id.startsW
 type Region = typeof definitions[number]
 const regionByArea = new Map(definitions.flatMap(r => r.areas.map(id => [id, r] as const)))
 const intersects = (zone: Zone, ids: string[]) => zone.areaIds.some(id => ids.includes(id))
-// These are transparent scenario choices. Attainment in a large region
-// cannot establish the date of first awareness in a community or household.
-const schedule = new Map(windows.flatMap(row => row.areas.map(id => [id, row] as const)))
-const fallback = { possible: 1945, probable: 1970 }
 const roles: RoleId[] = ['commoner','traveller','merchant','official','scholar']
-const roleLead: Record<RoleId,number> = { commoner:0, traveller:10, merchant:20, official:25, scholar:35 }
 const text = (en: string, cs: string) => ({en, cs})
 const unique = (refs: string[]) => [...new Set(refs)]
 
-// The date is a scenario threshold, never an attestation. The distance is
-// between coarse reference points. No household, border or journey is inferred.
-// Contexts, limitations and the full parameters are recorded in docs/MODERN.md.
-function windowFor(zone: Zone, target: Region, role: RoleId, connected: boolean) {
-  const [west,south,east,north] = zone.bbox
-  const local = intersects(zone, target.areas)
-  const distance = haversineKm({lon:(west+east)/2,lat:(south+north)/2}, {lon:target.label[0],lat:target.label[1]})
-  const lag = local ? 0 : 5 * Math.ceil(distance / 2500)
-  const japan = zone.areaIds.includes('japan')
-  const period = schedule.get(zone.areaIds[0]) ?? fallback
-  const lead = roleLead[role] + (connected ? 25 : 0)
-  const polar = target.id === 'horizon-antarctica'
-  let possible = Math.max(1825, period.possible - lead + lag)
-  // Contact-specific paths can predate the general schooling scenario.
-  // Never extrapolate a route to other destinations or to its reverse.
-  if (target.id === 'horizon-north-america' && zone.areaIds.includes('british-isles'))
-    possible = Math.min(possible, 1875)
-  if (japan && target.id === 'horizon-africa')
-    possible = Math.min(possible, role === 'scholar' || connected ? 1869 : 1885)
-  if (intersects(zone, ['southeast-australia','northern-australia']) && target.id === 'horizon-europe')
-    possible = Math.min(possible, role === 'commoner' && !connected ? 1910 : 1880)
-  if (polar) possible = Math.max(connected || role === 'scholar' ? 1850 : 1915, possible + 10)
-  // More than one potential avenue of access is required for a stronger
-  // estimate. Late 20th-century schooling and broadcasting reduce the lag.
-  const probable = Math.max(possible + 20, period.probable + lag - Math.round(lead/2))
-  return {possible, probable, local}
+interface Window { possible?: number; probable?: number; steps: SchoolStep[] }
+/**
+ * From which year a continent can be assumed, and on what evidence. The dates come from schooling and radio figures for the region, never from a distance:
+ * a school map shows all inhabited continents at once. Antarctica has dates of its own, because there was nothing to teach before it had been sighted.
+ */
+function windowFor(model: KnowledgeModel, zone: Zone, target: Region, role: RoleId, connected: boolean): Window {
+  const { possible, probable } = schoolReach(model, zone.areaIds[0], role, connected)
+  const steps = [possible, probable].filter((s): s is SchoolStep => !!s)
+  if (!steps.length) return { steps }
+  if (target.id !== 'horizon-antarctica') return { possible: Math.min(...steps.map(s => s.from)), probable: probable?.from, steps }
+  // Sightings of 1840-41 first reached people who followed voyages of discovery. General readers had the press reports of the expeditions of the 1910s,
+  // everybody else the photograph of 1972.
+  const reader = role === 'scholar' || connected
+  return { possible: Math.max(reader ? 1850 : 1915, Math.min(...steps.map(s => s.from))),
+    probable: probable && Math.max(reader || role === 'official' || role === 'merchant' ? 1915 : 1972, probable.from), steps }
+}
+
+/** Shares in words: one number where the countries of the region agree, a range where they differ. */
+function share(low: number, high: number): Text {
+  const a = Math.round(low), b = Math.round(high)
+  return a === b ? text(`about ${b}%`, `asi ${b} %`) : text(`${a} to ${b}%, depending on the country,`, `podle země ${a} až ${b} %`)
+}
+/** Soviet republics whose literacy comes from the census tables (data/knowledge/soviet-literacy.csv). */
+const SOVIET = new Set(['RUS', 'UKR', 'BLR', 'GEO', 'AZE', 'ARM', 'KAZ', 'UZB', 'TJK', 'TKM'])
+const soviet = (model: KnowledgeModel, zone: Zone, decade: number) => decade >= 1900 && decade < 1990 && !!model.access[zone.areaIds[0]]?.countries.some(c => SOVIET.has(c))
+function schoolReason(model: KnowledgeModel, zone: Zone, year: number, steps: SchoolStep[]): { reason: Text; refs: string[] } {
+  const step = steps.filter(s => s.from <= year).at(-1) ?? steps[0], row = figuresAt(model, zone.areaIds[0], year) ?? step.row
+  if (step.basis === 'backcast') {
+    const s = share(step.row.low, step.row.high)
+    return { reason: text(`In 1870, ${s.en} of adults here had been to school. Some people must have learnt from maps a generation earlier too.`,
+      `V roce 1870 prošlo školou ${s.cs} zdejších dospělých. Část lidí se tedy musela setkat s mapou už o generaci dřív.`), refs: ['kn-schooling'] }
+  }
+  const s = share(row.low, row.high), old = row.asOf ? text(` The figure dates from ${row.asOf}.`, ` Údaj pochází z roku ${row.asOf}.`) : text('', '')
+  const did = row.basis === 'literacy' ? text('could read', 'umělo číst') : row.basis === 'mixed' ? text('had been to school or could read', 'prošlo školou nebo umělo číst') : text('had been to school', 'prošlo školou')
+  const gap = model.access[zone.areaIds[0]]?.partial ? text(' The figures cover whole countries, mostly people who lived elsewhere.', ' Údaje platí pro celé státy, tedy hlavně pro lidi žijící jinde.')
+    : row.missing || row.borrowed ? text(' Part of the region has no figures.', ' Pro část oblasti údaje chybí.') : text('', '')
+  const sets = row.radioHigh ?? row.radio, radio = row.decade >= SCHOOL_SERIES_FROM && sets != null && sets >= model.params.radioPerHundred
+  const count = radio && Math.round(row.radio ?? sets) !== Math.round(sets) ? text(`${Math.round(row.radio!)} to ${Math.round(sets)}`, `${Math.round(row.radio!)} až ${Math.round(sets)}`) : text(`${Math.round(sets ?? 0)}`, `${Math.round(sets ?? 0)}`)
+  const means = row.decade < SCHOOL_SERIES_FROM ? text('A printed map or a geography book could show them the continent.', 'Světadíl jim mohla ukázat tištěná mapa nebo zeměpisná kniha.')
+    : text(`${radio ? `There were ${count.en} radio receivers per 100 people. ` : ''}A lesson, a map${radio ? ' or a broadcast' : ''} could introduce the continent.`,
+      `${radio ? `Na 100 obyvatel připadalo ${count.cs} rozhlasových přijímačů. ` : ''}O světadílu se mohli dozvědět z výuky, z mapy${radio ? ' nebo z vysílání' : ''}.`)
+  return { reason: text(`Around ${row.decade}, ${s.en} of adults here ${did.en}.${old.en}${gap.en} ${means.en}`, `Kolem roku ${row.decade} ${did.cs} ${s.cs} zdejších dospělých.${old.cs}${gap.cs} ${means.cs}`),
+    refs: [...(row.basis !== 'literacy' ? ['kn-schooling'] : []), ...(soviet(model, zone, row.decade) ? ['kn-soviet-literacy'] : row.basis ? ['kn-literacy'] : []), ...(radio ? ['kn-chat'] : [])] }
 }
 
 function context(year:number): { summary: Text; refs: string[] } {
@@ -78,7 +90,7 @@ function context(year:number): { summary: Text; refs: string[] } {
   }
 }
 
-function explain(zone:Zone, target:Region, year:number, local:boolean, channel?:Channel) {
+function explain(model:KnowledgeModel, zone:Zone, target:Region, year:number, steps:SchoolStep[], channel?:Channel) {
   if (target.id === 'horizon-antarctica') return {
     reason: year >= 1972
       ? text('An example of a possible source is the polar ice cap in the Apollo 17 photograph. Its publication does not establish who saw it.',
@@ -87,70 +99,57 @@ function explain(zone:Zone, target:Region, year:number, local:boolean, channel?:
         'Zprávy z jižních výprav mohly naznačovat existenci antarktické pevniny. Zdejší úplný obrys je dnešní.'),
     refs: ['mh-antarctica', ...(year >= 1972 ? ['mh-photo'] : [])],
   }
-  if (target.id === 'horizon-africa' && zone.areaIds.includes('japan') && year >= 1869) return {
-    reason: text('Fukuzawa’s Japanese geography of 1869 included a map of Africa with little detail inland. This is a possible route of access for readers.',
-      'Japonský zeměpis od Fukuzawy z roku 1869 obsahoval mapu Afriky s málo podrobnostmi o vnitrozemí. Čtenáři se o ní mohli dozvědět touto cestou.'),
-    refs: ['mh-japan'],
-  }
-  if (target.id === 'horizon-europe' && intersects(zone,['southeast-australia','northern-australia']) && year >= 1872) return {
+  if (target.id === 'horizon-europe' && intersects(zone,['southeast-australia','northern-australia']) && year >= 1872 && year < 1900) return {
     reason: text('Ships carried letters. From 1872 a telegraph connection via Java sped up news from Europe, with unequal access to it.',
       'Lodě přivážely dopisy. Od roku 1872 telegraf přes Jávu urychlil přenos evropských zpráv, k nimž neměl každý stejný přístup.'),
     refs: ['mh-australia'],
   }
-  if (zone.areaIds.includes('british-isles') && target.id === 'horizon-north-america' && year >= 1866) return {
+  if (zone.areaIds.includes('british-isles') && target.id === 'horizon-north-america' && year >= 1866 && year < 1900) return {
     reason: text('The transatlantic cable of 1866 could speed up reports from North America. This only models possible reception.',
       'Transatlantický kabel z roku 1866 mohl urychlit přenos zpráv ze Severní Ameriky. Příjem zpráv zde pouze odhadujeme.'),
     refs: ['mh-cable'],
   }
-  if (channel) return {
+  if (channel && !steps.some(s => s.from <= year)) return {
     reason: text('A possible source is “' + channel.name.en + '”. A report about one place might also mention the wider region.',
       'Možná cesta přenosu je „' + channel.name.cs + '“. Zpráva o jednom místě mohla zmínit i širší oblast.'),
     refs: channel.refs,
   }
-  return {
-    reason: local
-      ? text('A map or lesson might place the home region within a wider landmass. Local residence alone cannot establish that knowledge.',
-        'Mapa nebo výuka mohla zasadit domovskou oblast do širšího celku. Bydliště samo o sobě takovou znalost nedokládá.')
-      : text('The model allows time for maps and reports to reach the observer’s region. The tint describes the broad region, with no inference about individual places.',
-        'Model počítá se zpožděním, než mapy a zprávy dorazí do oblasti pozorovatele. Barva se vztahuje k celku. Znalost jednotlivých míst z ní nevyplývá.'),
-    refs: [],
-  }
+  return schoolReason(model, zone, year, steps)
 }
 
-export function modernHorizon(zone:Zone, year:number, role:RoleId, access:AccessScenario, channels: Channel[] = []): ModernHorizon | null {
+export function modernHorizon(zone:Zone, year:number, role:RoleId, access:AccessScenario, channels: Channel[] = [], model: KnowledgeModel = MODEL): ModernHorizon | null {
   if (year < 1801 || year > MAX_YEAR || year < zone.from || year > zone.to || access === 'restricted') return null
   const { summary, refs: contextRefs } = context(year)
   const refs = [...contextRefs, 'mh-attainment']
   const areas: ModernHorizon['areas'] = []
   for (const target of definitions) {
-    const {possible,probable,local} = windowFor(zone,target,role,access === 'connected')
-    // Channels are already filtered by the caller for place, society and year.
-    // A dated report can add its own target, never a further relay or a
-    // stronger tier. A temporary report can disappear when its evidence ends.
+    const {possible,probable,steps} = windowFor(model,zone,target,role,access === 'connected')
+    // Channels are already filtered by the caller for place, society and year. A dated report can add its own target, never a further relay or a
+    // stronger tier. When its evidence ends, the knowledge model keeps it as living memory (knowledge/memory.ts).
     const publication = channels.find(c=>c.targets.includes(target.id) && c.site && c.context &&
       c.from<=year && year<=c.to && (access==='connected' || !!c.roles[role]))
     const channel = channels.find(c => c.from <= year && year <= c.to && (access === 'connected' || !!c.roles[role]) &&
       c.targets.some(id => regionByArea.get(id) === target))
-    if (year < possible && !channel && !publication) continue
+    if ((possible == null || year < possible) && !channel && !publication) continue
     const basis = publication?.context ? {reason:publication.context,refs:publication.refs}
-      : explain(zone,target,year,local,channel)
-    areas.push({id:target.id, tier:year >= probable ? 'probable' : 'hypothetical', reason:basis.reason, refs:unique([...basis.refs, ...refs])})
+      : explain(model,zone,target,year,steps,channel)
+    areas.push({id:target.id, tier:probable != null && year >= probable ? 'probable' : 'hypothetical', reason:basis.reason, refs:unique([...basis.refs, ...refs])})
   }
   return areas.length ? {areas, summary, refs:unique(areas.flatMap(a=>a.refs))} : null
 }
 
 // Only include the selected audience's thresholds. A caller without a role
 // can inspect the union. Channel opening and closing dates are added separately.
-export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessScenario): number[] {
+export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessScenario, model: KnowledgeModel = MODEL): number[] {
   if (zone.to < 1801 || access === 'restricted') return []
   const years = new Set([1947,1950,1956,1964,1972,1998,2000,2026])
   if (zone.areaIds.includes('british-isles')) years.add(1866)
-  if (zone.areaIds.includes('japan')) years.add(1869)
   if (intersects(zone,['southeast-australia','northern-australia'])) years.add(1872)
   const scenarios = access ? [access === 'connected'] : [false,true]
   for (const target of definitions) for (const role of selected ? [selected] : roles) for (const connected of scenarios) {
-    const {possible, probable} = windowFor(zone,target,role,connected)
-    years.add(possible); years.add(probable)
+    const {possible, probable} = windowFor(model,zone,target,role,connected)
+    if (possible != null) years.add(possible)
+    if (probable != null) years.add(probable)
   }
   return [...years].filter(y => y >= zone.from && y <= zone.to && y <= MAX_YEAR).sort((a,b)=>a-b)
 }

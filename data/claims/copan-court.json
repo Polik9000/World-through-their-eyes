@@ -1,0 +1,162 @@
+[
+ {
+  "id": "copan-court-copan-731",
+  "perspectiveId": "copan-court",
+  "featureId": "copan",
+  "firstDocumentedYear": 731,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "copan-stela-a",
+    "locator": "Stela A, pp. 66 and 86, period ending, lordship sequence, title 1"
+   }
+  ],
+  "description": "The editors read Copán in position 1 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Commissioners of Stela A",
+  "knowledgeType": "mentioned",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf",
+   "edition": "R. Agurcia Fasquelle and V. Veliz (eds.), Manual de los monumentos de Copán, part 1 (2010), English interpretation and translated inscription.",
+   "passageNote": "The editors read Copán in position 1 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A modern epigraphic reading. The association with a centre is interpretive. The four directions are not mapped one to one onto the names."
+  }
+ },
+ {
+  "id": "copan-court-tikal-731",
+  "perspectiveId": "copan-court",
+  "featureId": "tikal",
+  "firstDocumentedYear": 731,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "copan-stela-a",
+    "locator": "Stela A, pp. 66 and 86, period ending, lordship sequence, title 2"
+   }
+  ],
+  "description": "The editors read Tikal in position 2 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Commissioners of Stela A",
+  "knowledgeType": "mentioned",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf",
+   "edition": "R. Agurcia Fasquelle and V. Veliz (eds.), Manual de los monumentos de Copán, part 1 (2010), English interpretation and translated inscription.",
+   "passageNote": "The editors read Tikal in position 2 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A modern epigraphic reading. The association with a centre is interpretive. The four directions are not mapped one to one onto the names."
+  }
+ },
+ {
+  "id": "copan-court-calakmul-731",
+  "perspectiveId": "copan-court",
+  "featureId": "calakmul",
+  "firstDocumentedYear": 731,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "copan-stela-a",
+    "locator": "Stela A, pp. 66 and 86, period ending, lordship sequence, title 3"
+   }
+  ],
+  "description": "The editors read Calakmul in position 3 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Commissioners of Stela A",
+  "knowledgeType": "mentioned",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf",
+   "edition": "R. Agurcia Fasquelle and V. Veliz (eds.), Manual de los monumentos de Copán, part 1 (2010), English interpretation and translated inscription.",
+   "passageNote": "The editors read Calakmul in position 3 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A modern epigraphic reading. The association with a centre is interpretive. The four directions are not mapped one to one onto the names."
+  }
+ },
+ {
+  "id": "copan-court-palenque-731",
+  "perspectiveId": "copan-court",
+  "featureId": "palenque",
+  "firstDocumentedYear": 731,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "copan-stela-a",
+    "locator": "Stela A, pp. 66 and 86, period ending, lordship sequence, title 4"
+   }
+  ],
+  "description": "The editors read Palenque in position 4 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Commissioners of Stela A",
+  "knowledgeType": "mentioned",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf",
+   "edition": "R. Agurcia Fasquelle and V. Veliz (eds.), Manual de los monumentos de Copán, part 1 (2010), English interpretation and translated inscription.",
+   "passageNote": "The editors read Palenque in position 4 of the four lordly titles on the Copán monument. The marker locates the associated dynastic centre.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A modern epigraphic reading. The association with a centre is interpretive. The four directions are not mapped one to one onto the names."
+  }
+ }
+]

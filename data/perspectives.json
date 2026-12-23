@@ -355,5 +355,225 @@
   "existenceNote": "Modelled from his departure from Chang'an (A.D. 629 in Beal's Introduction) to the presentation of the Si-yu-ki (A.D. 646, Beal's note). Beal's introduction gives his birth as 603 in one place; his death date and the year of his return are not used here. Only the Si-yu-ki as translated by Beal (1884) is read.",
   "description": "A Chinese Buddhist monk and translator whose Si-yu-ki describes the countries of Central and South Asia. The text mixes places he passed through with countries described from report; Beal's notes mark some of the latter (for example Persia and Sri Lanka). Presence in this atlas rests on Beal's Introduction and notes, not on first-person statements in the text.",
   "communityIds": []
+ },
+ {
+  "id": "radhanite-routes",
+  "name": "Jewish merchants in the Book of Roads",
+  "shortName": "Jewish merchants in the Book of Roads",
+  "type": "social_group",
+  "existsFrom": 850,
+  "existsTo": 885,
+  "existenceNote": "A single late ninth-century textual snapshot. The date is a convention for the work.",
+  "description": "Ibn Khurradadhbih describes several routes of the merchants he calls Radhanites. No merchant is shown travelling the whole network. The trade included enslaved people."
+ },
+ {
+  "id": "island-informants",
+  "name": "Caribbean guides and canoe travellers",
+  "shortName": "Caribbean guides and canoe travellers",
+  "type": "social_group",
+  "existsFrom": 1492,
+  "existsTo": 1493,
+  "existenceNote": "Two voyages and several different speakers, including people taken aboard against their will.",
+  "description": "European narrators describe routes and acts of recognition. They could misunderstand words and gestures. These reports cannot stand for every islander."
+ },
+ {
+  "id": "copan-court",
+  "name": "Copán court on Stela A",
+  "shortName": "Copán court on Stela A",
+  "type": "community",
+  "existsFrom": 730,
+  "existsTo": 731,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "The monument names four lordships. Witness formulas may be ceremonial. They cannot establish a route or physical attendance."
+ },
+ {
+  "id": "xingu-road-users",
+  "name": "Road users of the Upper Xingu",
+  "shortName": "Road users of the Upper Xingu",
+  "type": "social_group",
+  "existsFrom": 1400,
+  "existsTo": 1450,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Archaeological reconstruction of local movement. Roads survive, individual itineraries do not. Site codes are those of the research team."
+ },
+ {
+  "id": "prague-market",
+  "name": "Traders at the Prague market",
+  "shortName": "Traders at the Prague market",
+  "type": "social_group",
+  "existsFrom": 965,
+  "existsTo": 970,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "An external account connects the market with Kraków. The sample around 965 is approximate. No complete personal itinerary survives here."
+ },
+ {
+  "id": "sahara-couriers",
+  "name": "Saharan merchants, couriers and guides",
+  "shortName": "Saharan merchants, couriers and guides",
+  "type": "social_group",
+  "existsFrom": 1352,
+  "existsTo": 1353,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "The account distinguishes the people carrying letters, the merchants arranging accommodation, the guide and the party bringing water. Roles need not share every stop."
+ },
+ {
+  "id": "diu-seafarers",
+  "name": "Seafarers from Diu in Gujarat",
+  "shortName": "Seafarers from Diu in Gujarat",
+  "type": "social_group",
+  "existsFrom": 1514,
+  "existsTo": 1516,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "The coastal account lists outward sailings separately from traffic arriving at Diu. Individual crews could specialise in just one route."
+ },
+ {
+  "id": "swahili-shipping",
+  "name": "Swahili coast crews and island traders",
+  "shortName": "Swahili coast crews and island traders",
+  "type": "social_group",
+  "existsFrom": 1514,
+  "existsTo": 1516,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Sailings from Mombasa, smaller vessels to Sofala and purchases by islanders. The source combines accounts from different years around Portuguese attacks."
+ },
+ {
+  "id": "aden-quays",
+  "name": "Traders on the quays of Aden",
+  "shortName": "Traders on the quays of Aden",
+  "type": "social_group",
+  "existsFrom": 1514,
+  "existsTo": 1516,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Trading partners at the meeting of Red Sea, Horn of Africa and Indian Ocean shipping. Names refer to the reported origins of ships."
+ },
+ {
+  "id": "pegu-shippers",
+  "name": "Provisioning ships of Pegu",
+  "shortName": "Provisioning ships of Pegu",
+  "type": "social_group",
+  "existsFrom": 1514,
+  "existsTo": 1516,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Shipping from several ports of the kingdom. Bago itself lay upriver."
+ },
+ {
+  "id": "melaka-sailors",
+  "name": "Sailing communities of Melaka",
+  "shortName": "Sailing communities of Melaka",
+  "type": "social_group",
+  "existsFrom": 1514,
+  "existsTo": 1516,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Foreign traders, shipboard families and outward voyages appear in different parts of the account. The text may describe traffic before the 1511 conquest."
+ },
+ {
+  "id": "port-interpreters",
+  "name": "Boat crews and interpreters in 1498",
+  "shortName": "Boat crews and interpreters in 1498",
+  "type": "social_group",
+  "existsFrom": 1498,
+  "existsTo": 1499,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Portuguese accounts of information obtained from prisoners, small boats and multilingual visitors. Each encounter has distinct speakers."
+ },
+ {
+  "id": "tuki-chart",
+  "name": "Tuki’s chart on Norfolk Island",
+  "shortName": "Tuki’s chart on Norfolk Island",
+  "type": "individual",
+  "existsFrom": 1793,
+  "existsTo": 1794,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "After being taken to Norfolk Island, Tuki recorded a geography shaped by his home in the far north of Aotearoa. The catalogue distinguishes hearsay from familiarity."
+ },
+ {
+  "id": "wangal-voyage",
+  "name": "Yemmerrawanne and Bennelong",
+  "shortName": "Yemmerrawanne and Bennelong",
+  "type": "community",
+  "existsFrom": 1792,
+  "existsTo": 1795,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Two Aboriginal travellers from the Sydney area sailed with Arthur Phillip. Their stories diverge in England. Only Bennelong returned."
+ },
+ {
+  "id": "yolngu-testimony",
+  "name": "Yolŋu memory of the Makasar",
+  "shortName": "Yolŋu memory of the Makasar",
+  "type": "community",
+  "existsFrom": 2008,
+  "existsTo": 2009,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "A named elder’s account recorded in 2008 recalls earlier exchanges. The testimony is dated to its recording."
+ },
+ {
+  "id": "sakha-carriers",
+  "name": "Sakha freight carriers and outfitters",
+  "shortName": "Sakha freight carriers and outfitters",
+  "type": "social_group",
+  "existsFrom": 1763,
+  "existsTo": 1800,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Transport duties, contracts and complaints reveal unequal participation in an imperial supply route. Providing a horse need not mean making the whole trip."
+ },
+ {
+  "id": "bering-letters",
+  "name": "Bering Strait correspondents",
+  "shortName": "Bering Strait correspondents",
+  "type": "community",
+  "existsFrom": 1987,
+  "existsTo": 1988,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "A letter about family links, a school initiative and a travel programme preserve different kinds of evidence. A proposed meeting does not demonstrate arrival."
+ },
+ {
+  "id": "amazon-mail",
+  "name": "Brazilian Amazon mail routes",
+  "shortName": "Brazilian Amazon mail routes",
+  "type": "community",
+  "existsFrom": 1895,
+  "existsTo": 1896,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "In 1895 Brazil authorised a contract for eight routes. The terms required carriage of mailbags and officials, with receipts at postal agencies. This is the geography of the contract."
+ },
+ {
+  "id": "gulf-pilots",
+  "name": "Fishing crews guiding ships to Barygaza",
+  "shortName": "Fishing crews guiding ships to Barygaza",
+  "type": "social_group",
+  "existsFrom": 50,
+  "existsTo": 70,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "The Periplus attributes skilled pilotage to local fishermen in royal service. The account is external and the ancient shoreline uncertain."
+ },
+ {
+  "id": "gambra-crews",
+  "name": "Canoe crews and guides on the Gambia",
+  "shortName": "Canoe crews and guides on the Gambia",
+  "type": "social_group",
+  "existsFrom": 1455,
+  "existsTo": 1456,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Cadamosto represents several different speakers through interpreters, some enslaved. The first meeting followed armed conflict. A later guide offered to accompany the visitors."
+ },
+ {
+  "id": "salt-caravans",
+  "name": "Traders on the Timbuktu routes",
+  "shortName": "Traders on the Timbuktu routes",
+  "type": "social_group",
+  "existsFrom": 1455,
+  "existsTo": 1456,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "In Cadamosto’s account traders explain the uses of salt. He adds a description of routes for gold. Who knew a whole chain of markets remains uncertain."
+ },
+ {
+  "id": "siraf-crews",
+  "name": "Pilots and crews from Siraf and Oman",
+  "shortName": "Pilots and crews from Siraf and Oman",
+  "type": "social_group",
+  "existsFrom": 943,
+  "existsTo": 947,
+  "existenceNote": "Sample around the evidence date. Endpoints only limit the reconstruction.",
+  "description": "Al-Masʿudi alternates between what pilots told him, his own crossings and accounts of changing cargo routes. His compilation date is used for this sample."
  }
 ]

@@ -6,16 +6,17 @@
   "kind": "primary_text",
   "dateFrom": -440,
   "dateTo": -420,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library (A. D. Godley tr.)",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "CC BY-SA (Perseus Digital Library TEI)",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
     "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126",
-    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml",
+    "https://www.gutenberg.org/cache/epub/2707/pg2707.txt"
    ],
    "identifiers": {
     "perseus": "Perseus:text:1999.01.0126",
@@ -31,15 +32,16 @@
   "kind": "primary_text",
   "dateFrom": -431,
   "dateTo": -400,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "CC BY-SA (Perseus Digital Library TEI)",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0003/tlg001/tlg0003.tlg001.perseus-eng4.xml",
+    "https://www.gutenberg.org/cache/epub/7142/pg7142.txt"
    ],
    "identifiers": {
     "cts": "urn:cts:greekLit:tlg0003.tlg001.perseus-eng4"
@@ -54,9 +56,18 @@
   "kind": "primary_text",
   "dateFrom": 130,
   "dateTo": 160,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library (P. A. Brunt tr.)",
-  "note": "Written c. 500 years after Alexander; draws on contemporaries (Ptolemy son of Lagus, Aristobulus, Nearchus)."
+  "note": "Written c. 500 years after Alexander; draws on contemporaries (Ptolemy son of Lagus, Aristobulus, Nearchus).",
+  "url": "https://www.gutenberg.org/cache/epub/46976/pg46976.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/46976/pg46976.txt"
+   ]
+  }
  },
  {
   "id": "strabo",
@@ -65,16 +76,19 @@
   "kind": "primary_text",
   "dateFrom": -10,
   "dateTo": 23,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library (H. L. Jones tr.)",
   "note": "Quotes and criticises lost authors (Pytheas, Eratosthenes, Megasthenes, Onesicritus). Fragments reach us only through him.",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "CC BY-SA (Perseus Digital Library TEI)",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A2%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A1%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/2D%2A.html"
    ],
    "identifiers": {
     "cts": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4"
@@ -100,15 +114,16 @@
   "kind": "primary_text",
   "dateFrom": -52,
   "dateTo": -50,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "CC BY-SA (Perseus Digital Library TEI)",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml"
+    "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml",
+    "https://www.gutenberg.org/cache/epub/10657/pg10657.txt"
    ],
    "identifiers": {
     "cts": "urn:cts:latinLit:phi0448.phi001.perseus-eng2"
@@ -123,15 +138,16 @@
   "kind": "primary_text",
   "dateFrom": 14,
   "dateTo": 14,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "P. A. Brunt & J. M. Moore (1967), Oxford",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public-domain Loeb text (Shipley 1924) transcribed on LacusCurtius",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html"
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html",
+    "https://lexundria.com/aug_anc/26/ship"
    ]
   },
   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html"
@@ -143,15 +159,17 @@
   "kind": "primary_text",
   "dateFrom": 77,
   "dateTo": 79,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Loeb Classical Library (H. Rackham tr.)",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public-domain translation (Bostock & Riley 1855) as digitised by Perseus",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137"
+    "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0137",
+    "https://www.attalus.org/translate/pliny_hn6b.html",
+    "https://www.attalus.org/translate/pliny_hn6c.html"
    ],
    "identifiers": {
     "perseus": "Perseus:text:1999.02.0137",
@@ -264,14 +282,16 @@
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public domain (McCrindle 1879 translation, Project Gutenberg #55054)",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://www.gutenberg.org/ebooks/55054"
+    "https://www.gutenberg.org/ebooks/55054",
+    "https://depts.washington.edu/silkroad/texts/periplus/periplus.html"
    ],
    "identifiers": {
     "gutenberg": "55054"
    }
-  }
+  },
+  "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html"
  },
  {
   "id": "cass-dio",
@@ -300,8 +320,31 @@
   "kind": "primary_text",
   "dateFrom": 140,
   "dateTo": 170,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. L. Berggren & A. Jones, Ptolemy's Geography: An Annotated Translation of the Theoretical Chapters (Princeton 2000); coordinate tables: A. Stückelberger & G. Graßhoff (2006)"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. L. Berggren & A. Jones, Ptolemy's Geography: An Annotated Translation of the Theoretical Chapters (Princeton 2000); coordinate tables: A. Stückelberger & G. Graßhoff (2006)",
+  "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/home.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/home.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/5%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/3/1%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/5/1%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/3%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/7%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/gazetteer/Periods/Roman/_Texts/Ptolemy/2/10/limited.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/3/5%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/1%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/4%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/1%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/2%2A.html",
+    "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/8%2A.html",
+    "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/7%2A.html"
+   ]
+  }
  },
  {
   "id": "shiji",
@@ -310,21 +353,25 @@
   "kind": "primary_text",
   "dateFrom": -100,
   "dateTo": -91,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911); B. Watson, Records of the Grand Historian (1961)",
   "note": " Chapter 123 read in Hirth's 1917 translation; his paragraph numbers (§1–§…) are used as locators. Hirth judges paragraphs 1–79 to rest chiefly on Zhang Qian's own report; later paragraphs were written after Sima Tan's death (110 BCE).",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public domain (1917 translation; JSTOR Early Journal Content)",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://archive.org/details/jstor-592911"
+    "https://archive.org/details/jstor-592911",
+    "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98/%E5%8D%B7110",
+    "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98%E4%B8%89%E5%AE%B6%E8%A8%BB/%E5%8D%B7115",
+    "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7012"
    ],
    "identifiers": {
     "internet_archive": "jstor-592911"
    }
-  }
+  },
+  "url": "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98/%E5%8D%B7110"
  },
  {
   "id": "hanshu",
@@ -335,7 +382,16 @@
   "dateTo": 111,
   "verification": "locator_checked",
   "suggestedEdition": "A. F. P. Hulsewé & M. A. N. Loewe, China in Central Asia (Brill 1979) for ch. 61 and 96",
-  "url": "https://zh.wikisource.org/zh/%E6%BC%A2%E6%9B%B8/%E5%8D%B7028"
+  "url": "https://zh.wikisource.org/zh/%E6%BC%A2%E6%9B%B8/%E5%8D%B7028",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://zh.wikisource.org/zh-hant/%E6%BC%A2%E6%9B%B8/%E5%8D%B7028",
+    "https://ctext.org/text.pl?if=gb&node=68057&remap=gb&show=parallel"
+   ]
+  }
  },
  {
   "id": "hou-hanshu",
@@ -344,21 +400,23 @@
   "kind": "primary_text",
   "dateFrom": 430,
   "dateTo": 445,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "F. Hirth, China and the Roman Orient (Leipzig/Munich/Shanghai/Hong Kong, 1885), pp. 38–42 (translations D and E of Hou Hanshu ch. 88)",
   "note": "Compiled c. 430s CE from Han-era sources (e.g. Ban Yong's report); the Daqin account is therefore a later compilation of earlier information. Chapter 88 (Western Regions) read in Hirth's 1885 translation (sections D and E, bracketed numbers).",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public domain (1885)",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
-    "https://archive.org/details/chinaandromanor00hirtgoog"
+    "https://archive.org/details/chinaandromanor00hirtgoog",
+    "https://zh.wikisource.org/zh-hant/%E5%BE%8C%E6%BC%A2%E6%9B%B8%E9%9B%86%E8%A7%A3/%E5%8D%B7%E5%85%AB%E5%8D%81%E4%BA%94"
    ],
    "identifiers": {
     "internet_archive": "chinaandromanor00hirtgoog"
    }
-  }
+  },
+  "url": "https://zh.wikisource.org/zh-hant/%E5%BE%8C%E6%BC%A2%E6%9B%B8%E9%9B%86%E8%A7%A3/%E5%8D%B7%E5%85%AB%E5%8D%81%E4%BA%94"
  },
  {
   "id": "ibn-khurradadhbih",
@@ -367,9 +425,18 @@
   "kind": "primary_text",
   "dateFrom": 846,
   "dateTo": 885,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "M. J. de Goeje (ed.), BGA vol. 6 (Leiden 1889)",
-  "note": "Two recensions (c. 846–847 and c. 885)."
+  "note": "Two recensions (c. 846–847 and c. 885).",
+  "url": "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://remacle.org/bloodwolf/arabe/khordadheh/routes.htm"
+   ]
+  }
  },
  {
   "id": "sulayman",
@@ -378,9 +445,18 @@
   "kind": "primary_text",
   "dateFrom": 851,
   "dateTo": 916,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "J. Sauvaget (ed. & tr.), Paris 1948",
-  "note": "First part c. 851 (Sulayman), continuation c. 916 (Abu Zayd)."
+  "note": "First part c. 851 (Sulayman), continuation c. 916 (Abu Zayd).",
+  "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt"
+   ]
+  }
  },
  {
   "id": "ibn-fadlan",
@@ -389,8 +465,17 @@
   "kind": "primary_text",
   "dateFrom": 922,
   "dateTo": 925,
-  "verification": "unreviewed",
-  "suggestedEdition": "R. Frye / P. Lunde & C. Stone, Ibn Fadlan and the Land of Darkness (Penguin 2012)"
+  "verification": "locator_checked",
+  "suggestedEdition": "R. Frye / P. Lunde & C. Stone, Ibn Fadlan and the Land of Darkness (Penguin 2012)",
+  "url": "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt"
+   ]
+  }
  },
  {
   "id": "masudi",
@@ -399,8 +484,19 @@
   "kind": "primary_text",
   "dateFrom": 943,
   "dateTo": 947,
-  "verification": "unreviewed",
-  "suggestedEdition": "C. Pellat (ed.), Beirut 1966–79"
+  "verification": "locator_checked",
+  "suggestedEdition": "C. Pellat (ed.), Beirut 1966–79",
+  "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+    "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+    "https://remacle.org/bloodwolf/arabe/massoudi/prairies4.htm"
+   ]
+  }
  },
  {
   "id": "ibn-hawqal",
@@ -409,8 +505,17 @@
   "kind": "primary_text",
   "dateFrom": 967,
   "dateTo": 988,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. H. Kramers (ed.), BGA vol. 2"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. H. Kramers (ed.), BGA vol. 2",
+  "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt"
+   ]
+  }
  },
  {
   "id": "khwarizmi",
@@ -419,9 +524,18 @@
   "kind": "primary_text",
   "dateFrom": 813,
   "dateTo": 833,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "H. von Mžik (ed., 1926)",
-  "note": "Reworking of Ptolemy's Geography with Islamic-era data."
+  "note": "Reworking of Ptolemy's Geography with Islamic-era data.",
+  "url": "https://archive.org/download/razia_jafri/razia_jafri_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/razia_jafri/razia_jafri_djvu.txt"
+   ]
+  }
  },
  {
   "id": "idrisi-nuzhat",
@@ -430,8 +544,19 @@
   "kind": "primary_text",
   "dateFrom": 1154,
   "dateTo": 1154,
-  "verification": "unreviewed",
-  "suggestedEdition": "Opus Geographicum, ed. A. Bombaci et al. (Naples/Rome 1970–84)"
+  "verification": "locator_checked",
+  "suggestedEdition": "Opus Geographicum, ed. A. Bombaci et al. (Naples/Rome 1970–84)",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+    "https://fr.wikisource.org/wiki/G%C3%A9ographie_%28%C3%89drisi%29/tome_2/climat_4/section_1",
+    "https://fr.wikisource.org/wiki/G%C3%A9ographie_%28%C3%89drisi%29/tome_2/climat_4/section_1"
+   ]
+  }
  },
  {
   "id": "bede",
@@ -440,8 +565,17 @@
   "kind": "primary_text",
   "dateFrom": 731,
   "dateTo": 731,
-  "verification": "unreviewed",
-  "suggestedEdition": "B. Colgrave & R. A. B. Mynors, Oxford Medieval Texts"
+  "verification": "locator_checked",
+  "suggestedEdition": "B. Colgrave & R. A. B. Mynors, Oxford Medieval Texts",
+  "url": "https://www.gutenberg.org/cache/epub/38326/pg38326.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/38326/pg38326.txt"
+   ]
+  }
  },
  {
   "id": "adomnan",
@@ -450,8 +584,17 @@
   "kind": "primary_text",
   "dateFrom": 680,
   "dateTo": 688,
-  "verification": "unreviewed",
-  "suggestedEdition": "D. Meehan (ed.), Dublin 1958"
+  "verification": "locator_checked",
+  "suggestedEdition": "D. Meehan (ed.), Dublin 1958",
+  "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf"
+   ]
+  }
  },
  {
   "id": "dicuil",
@@ -460,8 +603,17 @@
   "kind": "primary_text",
   "dateFrom": 825,
   "dateTo": 825,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. J. Tierney (ed.), Dublin 1967"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. J. Tierney (ed.), Dublin 1967",
+  "url": "https://penelope.uchicago.edu/thayer/l/roman/texts/Dicuil/De_mensura_orbis_terrae/Liber_de_mensura_orbis_terrae.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://penelope.uchicago.edu/thayer/l/roman/texts/Dicuil/De_mensura_orbis_terrae/Liber_de_mensura_orbis_terrae.pdf"
+   ]
+  }
  },
  {
   "id": "adam-bremen",
@@ -470,8 +622,17 @@
   "kind": "primary_text",
   "dateFrom": 1072,
   "dateTo": 1076,
-  "verification": "unreviewed",
-  "suggestedEdition": "F. J. Tschan (tr.), Columbia UP 1959"
+  "verification": "locator_checked",
+  "suggestedEdition": "F. J. Tschan (tr.), Columbia UP 1959",
+  "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/"
+   ]
+  }
  },
  {
   "id": "carpine",
@@ -480,8 +641,17 @@
   "kind": "primary_text",
   "dateFrom": 1247,
   "dateTo": 1247,
-  "verification": "unreviewed",
-  "suggestedEdition": "C. Dawson (ed.), The Mongol Mission (1955)"
+  "verification": "locator_checked",
+  "suggestedEdition": "C. Dawson (ed.), The Mongol Mission (1955)",
+  "url": "https://depts.washington.edu/silkroad/texts/carpini.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://depts.washington.edu/silkroad/texts/carpini.html"
+   ]
+  }
  },
  {
   "id": "rubruck",
@@ -490,8 +660,17 @@
   "kind": "primary_text",
   "dateFrom": 1255,
   "dateTo": 1255,
-  "verification": "unreviewed",
-  "suggestedEdition": "P. Jackson & D. Morgan (tr.), The Mission of Friar William of Rubruck (Hakluyt 1990)"
+  "verification": "locator_checked",
+  "suggestedEdition": "P. Jackson & D. Morgan (tr.), The Mission of Friar William of Rubruck (Hakluyt 1990)",
+  "url": "https://depts.washington.edu/silkroad/texts/rubruck.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://depts.washington.edu/silkroad/texts/rubruck.html"
+   ]
+  }
  },
  {
   "id": "polo",
@@ -500,14 +679,14 @@
   "kind": "primary_text",
   "dateFrom": 1298,
   "dateTo": 1300,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903); R. Latham (Penguin 1958)",
   "note": "Transmitted in many divergent manuscripts; route and eyewitness status debated. Book/chapter locators follow Yule's numbering; the Prologue chapters are cited as 'Prologue ch. n'.",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public domain (Yule/Cordier 1903); Project Gutenberg",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
     "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
     "https://www.gutenberg.org/cache/epub/12410/pg12410.txt"
@@ -516,7 +695,8 @@
     "gutenberg_vol1": "10636",
     "gutenberg_vol2": "12410"
    }
-  }
+  },
+  "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt"
  },
  {
   "id": "otto-freising",
@@ -525,9 +705,18 @@
   "kind": "primary_text",
   "dateFrom": 1146,
   "dateTo": 1146,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "A. P. Evans & C. Knapp (tr.), Columbia UP 1928",
-  "note": "Earliest western mention of 'Prester John' (account of 1145)."
+  "note": "Earliest western mention of 'Prester John' (account of 1145).",
+  "url": "https://sourcebooks.web.fordham.edu/source/otto-prester.asp",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://sourcebooks.web.fordham.edu/source/otto-prester.asp"
+   ]
+  }
  },
  {
   "id": "sagas-vinland",
@@ -536,9 +725,18 @@
   "kind": "primary_text",
   "dateFrom": 1200,
   "dateTo": 1300,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "G. Jones, The Norse Atlantic Saga (Oxford 1986) incl. translations",
-  "note": "Written 200+ years after the events; oral tradition. Treat details with caution."
+  "note": "Written 200+ years after the events; oral tradition. Treat details with caution.",
+  "url": "https://www.gutenberg.org/cache/epub/17946/pg17946.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/17946/pg17946.txt"
+   ]
+  }
  },
  {
   "id": "landnamabok",
@@ -547,8 +745,18 @@
   "kind": "primary_text",
   "dateFrom": 1100,
   "dateTo": 1200,
-  "verification": "unreviewed",
-  "suggestedEdition": "H. Pálsson & P. Edwards (tr.), Book of Settlements (Manitoba 1972)"
+  "verification": "locator_checked",
+  "suggestedEdition": "H. Pálsson & P. Edwards (tr.), Book of Settlements (Manitoba 1972)",
+  "url": "https://is.wikisource.org/wiki/Landn%C3%A1mab%C3%B3k/8._kafli",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://is.wikisource.org/wiki/Landn%C3%A1mab%C3%B3k/8._kafli",
+    "https://ait.arnastofnun.is/grein.php?id=703"
+   ]
+  }
  },
  {
   "id": "kuitems-2022",
@@ -569,9 +777,19 @@
   "kind": "contemporary_map",
   "dateFrom": 1375,
   "dateTo": 1375,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Bibliothèque nationale de France, Esp. 30",
-  "note": "Contemporary map; shows Mansa Musa of Mali."
+  "note": "Contemporary map; shows Mansa Musa of Mali.",
+  "url": "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+    "https://eve.fcsh.unl.pt/en/node/5187"
+   ]
+  }
  },
  {
   "id": "fra-mauro",
@@ -580,9 +798,17 @@
   "kind": "contemporary_map",
   "dateFrom": 1448,
   "dateTo": 1459,
-  "verification": "unreviewed",
+  "verification": "source_located",
   "suggestedEdition": "Biblioteca Nazionale Marciana, Venice",
-  "note": "Contemporary map; legend records a ship passing south of Africa c. 1420."
+  "note": "Contemporary map; legend records a ship passing south of Africa c. 1420.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_catalogue_only",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt"
+   ]
+  }
  },
  {
   "id": "jacopo-angeli",
@@ -601,9 +827,18 @@
   "kind": "primary_text",
   "dateFrom": 1498,
   "dateTo": 1552,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "A. Fonseca / Hakluyt Society eds.",
-  "note": "Dias 1488 is known mainly through later chroniclers (Barros, Pina)."
+  "note": "Dias 1488 is known mainly through later chroniclers (Barros, Pina).",
+  "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/46440/pg46440.txt"
+   ]
+  }
  },
  {
   "id": "columbus-diario",
@@ -612,9 +847,18 @@
   "kind": "primary_text",
   "dateFrom": 1492,
   "dateTo": 1493,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "O. Dunn & J. E. Kelley (eds.), The Diario of Christopher Columbus's First Voyage (Oklahoma 1989)",
-  "note": "Original lost; survives as Las Casas's abstract."
+  "note": "Original lost; survives as Las Casas's abstract.",
+  "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+   ]
+  }
  },
  {
   "id": "columbus-writings",
@@ -623,19 +867,38 @@
   "kind": "primary_text",
   "dateFrom": 1493,
   "dateTo": 1503,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. Cummins (ed.), The Voyage of Christopher Columbus; C. Jane (ed.), Select Documents Illustrating the Four Voyages"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. Cummins (ed.), The Voyage of Christopher Columbus; C. Jane (ed.), Select Documents Illustrating the Four Voyages",
+  "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "https://archive.org/download/selectlettersch00colugoog/selectlettersch00colugoog_djvu.txt"
+   ]
+  }
  },
  {
   "id": "columbus-cuba-oath",
-  "author": "Notarial record of the Cuba oath, 12 June 1494",
-  "title": "Proceedings in Fernández de Oviedo / Las Casas transcriptions",
+  "author": "Fernand Pérez de Luna, notary",
+  "title": "Información on Cuba as tierra firme, June 1494",
   "kind": "primary_text",
   "dateFrom": 1494,
   "dateTo": 1494,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Reproduced in Jane (ed.), Select Documents; see also Flint (1992)",
-  "note": "Crew sworn to the belief that Cuba was mainland Asia."
+  "note": "Statements solicited aboard the ships. Sanctions for subsequent contradiction limit their evidentiary value.",
+  "url": "https://www.mercaba.es/america/asentamientos_de_colon_de_fernandez_de_navarrete.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.mercaba.es/america/asentamientos_de_colon_de_fernandez_de_navarrete.pdf"
+   ]
+  }
  },
  {
   "id": "waldseemuller",
@@ -655,18 +918,17 @@
   "kind": "primary_text",
   "dateFrom": 1497,
   "dateTo": 1498,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. A. Williamson, The Cabot Voyages and Bristol Discovery under Henry VII (Hakluyt 1962)"
- },
- {
-  "id": "hoc1",
-  "author": "J. B. Harley & D. Woodward (eds.)",
-  "title": "The History of Cartography, vol. 1: Cartography in Prehistoric, Ancient, and Medieval Europe and the Mediterranean",
-  "kind": "secondary_academic",
-  "dateFrom": 1987,
-  "dateTo": 1987,
-  "verification": "unreviewed",
-  "suggestedEdition": "University of Chicago Press (freely available online from the publisher)"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. A. Williamson, The Cabot Voyages and Bristol Discovery under Henry VII (Hakluyt 1962)",
+  "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+   ]
+  }
  },
  {
   "id": "hoc2-1",
@@ -679,24 +941,23 @@
   "suggestedEdition": "University of Chicago Press (freely available online)"
  },
  {
-  "id": "hoc2-2",
-  "author": "J. B. Harley & D. Woodward (eds.)",
-  "title": "The History of Cartography, vol. 2, book 2: Cartography in the Traditional East and Southeast Asian Societies",
-  "kind": "secondary_academic",
-  "dateFrom": 1994,
-  "dateTo": 1994,
-  "verification": "unreviewed",
-  "suggestedEdition": "University of Chicago Press (freely available online)"
- },
- {
   "id": "hoc3",
   "author": "D. Woodward (ed.)",
   "title": "The History of Cartography, vol. 3: Cartography in the European Renaissance",
   "kind": "secondary_academic",
   "dateFrom": 2007,
   "dateTo": 2007,
-  "verification": "unreviewed",
-  "suggestedEdition": "University of Chicago Press (freely available online)"
+  "verification": "locator_checked",
+  "suggestedEdition": "University of Chicago Press (freely available online)",
+  "url": "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf"
+   ]
+  }
  },
  {
   "id": "romm-1992",
@@ -750,16 +1011,6 @@
   "suggestedEdition": "Brill"
  },
  {
-  "id": "casson-1989",
-  "author": "L. Casson",
-  "title": "The Periplus Maris Erythraei",
-  "kind": "secondary_academic",
-  "dateFrom": 1989,
-  "dateTo": 1989,
-  "verification": "unreviewed",
-  "suggestedEdition": "Princeton University Press"
- },
- {
   "id": "morison-1942",
   "author": "S. E. Morison",
   "title": "Admiral of the Ocean Sea: A Life of Christopher Columbus",
@@ -781,16 +1032,6 @@
   "suggestedEdition": "Princeton University Press"
  },
  {
-  "id": "jones-1986",
-  "author": "G. Jones",
-  "title": "The Norse Atlantic Saga",
-  "kind": "secondary_academic",
-  "dateFrom": 1986,
-  "dateTo": 1986,
-  "verification": "unreviewed",
-  "suggestedEdition": "Oxford University Press"
- },
- {
   "id": "dyer-2002",
   "author": "C. Dyer",
   "title": "Making a Living in the Middle Ages: The People of Britain 850–1520",
@@ -808,9 +1049,18 @@
   "kind": "secondary_academic",
   "dateFrom": 1985,
   "dateTo": 1985,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Routledge & Kegan Paul (tr. G. L. Campbell)",
-  "note": "General account of medieval spatial thinking; not a study of peasants' maps."
+  "note": "General account of medieval spatial thinking; not a study of peasants' maps.",
+  "url": "https://archive.org/download/aron-j.-gurevich-categories-of-medieval-culture-1985/Aron%20J.%20Gurevich%20-%20Categories%20of%20Medieval%20Culture%20%281985%29_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/aron-j.-gurevich-categories-of-medieval-culture-1985/Aron%20J.%20Gurevich%20-%20Categories%20of%20Medieval%20Culture%20%281985%29_djvu.txt"
+   ]
+  }
  },
  {
   "id": "ahmad-1992",
@@ -821,7 +1071,15 @@
   "dateTo": 1992,
   "verification": "locator_checked",
   "suggestedEdition": "In: The History of Cartography vol. 2 book 1 (see hoc2-1)",
-  "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf"
+  "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf"
+   ]
+  }
  },
  {
   "id": "berggren-jones-2000",
@@ -851,8 +1109,17 @@
   "kind": "primary_text",
   "dateFrom": 615,
   "dateTo": 636,
-  "verification": "unreviewed",
-  "suggestedEdition": "W. M. Lindsay (ed.), Oxford 1911"
+  "verification": "locator_checked",
+  "suggestedEdition": "W. M. Lindsay (ed.), Oxford 1911",
+  "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf"
+   ]
+  }
  },
  {
   "id": "almagest",
@@ -861,8 +1128,17 @@
   "kind": "primary_text",
   "dateFrom": 140,
   "dateTo": 160,
-  "verification": "unreviewed",
-  "suggestedEdition": "G. J. Toomer (tr.), Ptolemy's Almagest (Princeton 1998)"
+  "verification": "locator_checked",
+  "suggestedEdition": "G. J. Toomer (tr.), Ptolemy's Almagest (Princeton 1998)",
+  "url": "https://archive.org/download/desclaudiusptole01ptoluoft/desclaudiusptole01ptoluoft_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/desclaudiusptole01ptoluoft/desclaudiusptole01ptoluoft_djvu.txt"
+   ]
+  }
  },
  {
   "id": "asc",
@@ -871,8 +1147,17 @@
   "kind": "primary_text",
   "dateFrom": 890,
   "dateTo": 1154,
-  "verification": "unreviewed",
-  "suggestedEdition": "M. Swanton (tr.), The Anglo-Saxon Chronicle (Routledge 1996)"
+  "verification": "locator_checked",
+  "suggestedEdition": "M. Swanton (tr.), The Anglo-Saxon Chronicle (Routledge 1996)",
+  "url": "https://www.gutenberg.org/cache/epub/657/pg657.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/657/pg657.txt"
+   ]
+  }
  },
  {
   "id": "annals-ulster",
@@ -881,9 +1166,18 @@
   "kind": "primary_text",
   "dateFrom": 800,
   "dateTo": 1500,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "S. Mac Airt & G. Mac Niocaill (eds.), Dublin 1983",
-  "note": "Compiled from earlier monastic chronicles; the 795 entry is a near-contemporary record."
+  "note": "Compiled from earlier monastic chronicles; the 795 entry is a near-contemporary record.",
+  "url": "https://celt.ucc.ie/published/T100001A/text365.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://celt.ucc.ie/published/T100001A/text365.html"
+   ]
+  }
  },
  {
   "id": "ohthere",
@@ -892,8 +1186,17 @@
   "kind": "primary_text",
   "dateFrom": 880,
   "dateTo": 900,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. Bately & A. Englert (eds.), Ohthere's Voyages (Roskilde 2007)"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. Bately & A. Englert (eds.), Ohthere's Voyages (Roskilde 2007)",
+  "url": "https://lrc.la.utexas.edu/eieol/engol/40",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://lrc.la.utexas.edu/eieol/engol/40"
+   ]
+  }
  },
  {
   "id": "alvares",
@@ -902,19 +1205,18 @@
   "kind": "primary_text",
   "dateFrom": 1521,
   "dateTo": 1540,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "C. F. Beckingham & G. W. B. Huntingford (eds.), The Prester John of the Indies (Hakluyt 1961)",
-  "note": "Embassy to Ethiopia 1520–1526; printed 1540."
- },
- {
-  "id": "zurara",
-  "author": "Gomes Eanes de Zurara",
-  "title": "Crónica dos feitos notáveis que se passaram na conquista da Guiné",
-  "kind": "primary_text",
-  "dateFrom": 1453,
-  "dateTo": 1453,
-  "verification": "unreviewed",
-  "suggestedEdition": "C. R. Beazley & E. Prestage (tr.), Hakluyt Society 1896–99"
+  "note": "Embassy to Ethiopia 1520–1526; printed 1540.",
+  "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt"
+   ]
+  }
  },
  {
   "id": "cadamosto",
@@ -923,8 +1225,17 @@
   "kind": "primary_text",
   "dateFrom": 1455,
   "dateTo": 1507,
-  "verification": "unreviewed",
-  "suggestedEdition": "G. R. Crone (tr.), The Voyages of Cadamosto (Hakluyt 1937)"
+  "verification": "locator_checked",
+  "suggestedEdition": "G. R. Crone (tr.), The Voyages of Cadamosto (Hakluyt 1937)",
+  "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/10803/pg10803.txt"
+   ]
+  }
  },
  {
   "id": "caminha",
@@ -933,9 +1244,18 @@
   "kind": "primary_text",
   "dateFrom": 1500,
   "dateTo": 1500,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Multiple modern editions",
-  "note": "Cabral's landfall in Brazil."
+  "note": "Cabral's landfall in Brazil.",
+  "url": "https://portal.iterpa.pa.gov.br/wp-content/uploads/2021/02/CARTA-DO-ESCRIVAO-PERO-VAZ-DE-CAMINHA-1o-MAIO-1500.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://portal.iterpa.pa.gov.br/wp-content/uploads/2021/02/CARTA-DO-ESCRIVAO-PERO-VAZ-DE-CAMINHA-1o-MAIO-1500.pdf"
+   ]
+  }
  },
  {
   "id": "cortes",
@@ -967,9 +1287,18 @@
   "kind": "contemporary_map",
   "dateFrom": 1285,
   "dateTo": 1300,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Hereford Cathedral",
-  "note": "Contemporary map; east at the top, Earthly Paradise at the eastern edge."
+  "note": "Contemporary map; east at the top, Earthly Paradise at the eastern edge.",
+  "url": "https://themappamundi.co.uk/mappa-mundi/",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_catalogue_only",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://themappamundi.co.uk/mappa-mundi/"
+   ]
+  }
  },
  {
   "id": "wood-1995",
@@ -1636,22 +1965,24 @@
   "kind": "primary_text",
   "dateFrom": 646,
   "dateTo": 646,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
   "note": "Twelve-book geographical record presented in 646 (date from Beal's note). It is written in the third person and describes many countries, some by report; it rarely states in so many words that the pilgrim visited a place. Beal's translation carries editorial notes (some citing Hwui-li's Life of Hiuen Tsiang) that say which places the pilgrim visited and which he describes from report. This package uses Beal's Introduction and notes for presence, the main text for descriptions.",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public domain",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-21",
    "urls": [
     "https://archive.org/details/siyukibuddhistre01hsuoft",
-    "https://archive.org/details/siyukibuddhistre02hsuoft"
+    "https://archive.org/details/siyukibuddhistre02hsuoft",
+    "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt"
    ],
    "identifiers": {
     "internet_archive": "siyukibuddhistre01hsuoft; siyukibuddhistre02hsuoft"
    }
-  }
+  },
+  "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt"
  },
  {
   "id": "pegolotti-pratica",
@@ -2231,5 +2562,439 @@
   "suggestedEdition": "Oxford Research Encyclopedia of Latin American History",
   "url": "https://doi.org/10.1093/acrefore/9780199366439.013.645",
   "note": "Abstract consulted. Context for Portuguese trade, not evidence of personal knowledge or exact port extents."
+ },
+ {
+  "id": "chanca-1494",
+  "author": "Diego Álvarez Chanca",
+  "title": "Letter on the second voyage to the council of Seville",
+  "kind": "primary_text",
+  "dateFrom": 1493,
+  "dateTo": 1494,
+  "verification": "locator_checked",
+  "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+   ]
+  }
+ },
+ {
+  "id": "las-casas-third",
+  "author": "Bartolomé de las Casas, drawing on the journal",
+  "title": "Historia de las Indias, narrative of the third voyage",
+  "kind": "primary_text",
+  "dateFrom": 1527,
+  "dateTo": 1561,
+  "verification": "locator_checked",
+  "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/18571/pg18571.txt"
+   ]
+  }
+ },
+ {
+  "id": "copan-stela-a",
+  "author": "Copán court, in the reign of Waxaklaju’n U B’aah K’awiil",
+  "title": "Stela A, Copán (period ending 9.15.0.0.0)",
+  "kind": "primary_text",
+  "dateFrom": 731,
+  "dateTo": 731,
+  "verification": "locator_checked",
+  "url": "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.famsi.org/research/copan/monuments/CopanMonumentManualPart1.pdf"
+   ]
+  }
+ },
+ {
+  "id": "heckenberger-2003",
+  "author": "M. J. Heckenberger, A. Kuikuro, U. Tabata Kuikuro and others",
+  "title": "Amazonia 1492: Pristine Forest or Cultural Parkland?",
+  "kind": "archaeological_report",
+  "dateFrom": 2003,
+  "dateTo": 2003,
+  "verification": "locator_checked",
+  "url": "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://courses.washington.edu/war101/readings/Heckenberger_2003.pdf"
+   ]
+  }
+ },
+ {
+  "id": "ibrahim-prague-quote",
+  "author": "Ibrāhīm ibn Yaʿqūb, attributed account",
+  "title": "Merchants at the market of Prague (translated excerpt)",
+  "kind": "primary_text",
+  "dateFrom": 950,
+  "dateTo": 999,
+  "verification": "locator_checked",
+  "url": "https://muzeumkrakowa.pl/plik-do-pobrania/86",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://muzeumkrakowa.pl/plik-do-pobrania/86"
+   ]
+  }
+ },
+ {
+  "id": "ibn-battuta-gibb",
+  "author": "Ibn Baṭṭūṭa, redacted by Ibn Juzayy",
+  "title": "Riḥla, trans-Saharan itinerary and letters to Iwalatan",
+  "kind": "primary_text",
+  "dateFrom": 1354,
+  "dateTo": 1355,
+  "verification": "locator_checked",
+  "url": "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp"
+   ]
+  }
+ },
+ {
+  "id": "barbosa-stanley",
+  "author": "Attributed to Duarte Barbosa",
+  "title": "A Description of the Coasts of East Africa and Malabar in the Beginning of the Sixteenth Century",
+  "kind": "primary_text",
+  "dateFrom": 1514,
+  "dateTo": 1516,
+  "verification": "locator_checked",
+  "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/38253/pg38253.txt"
+   ]
+  }
+ },
+ {
+  "id": "tuki-1793",
+  "author": "Tuki Te Terenui Whare Pirau",
+  "title": "Chart of New Zealand, Norfolk Island (catalogued copy)",
+  "kind": "contemporary_map",
+  "dateFrom": 1793,
+  "dateTo": 1793,
+  "verification": "locator_checked",
+  "url": "https://natlib.govt.nz/records/22780802",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_catalogue_only",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://natlib.govt.nz/records/22780802",
+    "https://teara.govt.nz/en/zoomify/26785/tukis-1793-map-of-new-zealand"
+   ]
+  }
+ },
+ {
+  "id": "bennelong-smith",
+  "author": "Keith Vincent Smith",
+  "title": "Woollarawarre Bennelong",
+  "kind": "secondary_academic",
+  "dateFrom": 2013,
+  "dateTo": 2013,
+  "verification": "locator_checked",
+  "url": "https://dictionaryofsydney.org/entry/woollarawarre_bennelong",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://dictionaryofsydney.org/entry/woollarawarre_bennelong"
+   ]
+  }
+ },
+ {
+  "id": "yemmerrawanne-smith",
+  "author": "Keith Vincent Smith",
+  "title": "Yemmerrawanne",
+  "kind": "secondary_academic",
+  "dateFrom": 2015,
+  "dateTo": 2015,
+  "verification": "locator_checked",
+  "url": "https://dictionaryofsydney.org/index.php/entry/yemmerrawanne",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://dictionaryofsydney.org/index.php/entry/yemmerrawanne"
+   ]
+  }
+ },
+ {
+  "id": "burarrwanga-2008",
+  "author": "Laklak Burarrwanga",
+  "title": "Makassar bound, oral testimony reproduced by the National Museum of Australia",
+  "kind": "primary_text",
+  "dateFrom": 2008,
+  "dateTo": 2008,
+  "verification": "locator_checked",
+  "url": "https://www.nma.gov.au/exhibitions/encounters/places/north-east-arnhem-land",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www.nma.gov.au/exhibitions/encounters/places/north-east-arnhem-land"
+   ]
+  }
+ },
+ {
+  "id": "gibson-1969",
+  "author": "James R. Gibson",
+  "title": "Feeding the Russian Fur Trade: Provisionment of the Okhotsk Seaboard and the Kamchatka Peninsula, 1639–1856",
+  "kind": "secondary_academic",
+  "dateFrom": 1969,
+  "dateTo": 1969,
+  "verification": "locator_checked",
+  "url": "https://ndl.ethernet.edu.et/bitstream/123456789/52054/1/18.pdf#page=118",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://ndl.ethernet.edu.et/bitstream/123456789/52054/1/18.pdf#page=118",
+    "https://www.jstor.org/stable/jj.36075963"
+   ]
+  }
+ },
+ {
+  "id": "bering-packet",
+  "author": "State of Alaska, with correspondence from Chukotka",
+  "title": "Friendship Flight #1, Nome–Provideniya",
+  "kind": "primary_text",
+  "dateFrom": 1987,
+  "dateTo": 1988,
+  "verification": "locator_checked",
+  "url": "https://library.alaska.gov/hist/hist_docs/docs/asl_F904_F88_1988.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://library.alaska.gov/hist/hist_docs/docs/asl_F904_F88_1988.pdf"
+   ]
+  }
+ },
+ {
+  "id": "brazil-2054",
+  "author": "Federal government of Brazil",
+  "title": "Decreto nº 2.054, de 25 de julho de 1895, Amazon Steam Navigation Company",
+  "kind": "primary_text",
+  "dateFrom": 1895,
+  "dateTo": 1895,
+  "verification": "locator_checked",
+  "url": "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2054-25-julho-1895-518881-publicacaooriginal-1-pe.html"
+   ]
+  }
+ },
+ {
+  "id": "purcell-2014",
+  "author": "Emer Purcell",
+  "title": "The Vikings in ninth-century Ireland: Sources and settlements",
+  "kind": "secondary_academic",
+  "dateFrom": 2014,
+  "dateTo": 2014,
+  "verification": "locator_checked",
+  "url": "https://cora.ucc.ie/server/api/core/bitstreams/ff97e46a-c10c-49fc-b12d-208cd39df62f/content#page=99",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://cora.ucc.ie/server/api/core/bitstreams/ff97e46a-c10c-49fc-b12d-208cd39df62f/content#page=99"
+   ]
+  }
+ },
+ {
+  "id": "saho-dias",
+  "author": "South African History Online",
+  "title": "Bartholomew Dias, Portuguese discoverer of the Cape of Good Hope, drowns at sea",
+  "kind": "secondary_academic",
+  "dateFrom": 2019,
+  "dateTo": 2019,
+  "verification": "locator_checked",
+  "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea"
+   ]
+  }
+ },
+ {
+  "id": "casas-tile",
+  "author": "Bartolomé de las Casas, quoting Columbus",
+  "title": "Historia de las Indias, notes on the five zones",
+  "kind": "primary_text",
+  "dateFrom": 1527,
+  "dateTo": 1561,
+  "verification": "locator_checked",
+  "url": "https://cervantesvirtual.com/portales/bartolome_de_las_casas/obra-visor-din/historia-de-las-indias--0/html/d31cc52d-acd9-4776-a069-ee37b963f399_12.html",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://cervantesvirtual.com/portales/bartolome_de_las_casas/obra-visor-din/historia-de-las-indias--0/html/d31cc52d-acd9-4776-a069-ee37b963f399_12.html"
+   ]
+  }
+ },
+ {
+  "id": "verissimo-madeira",
+  "author": "Nelson Veríssimo",
+  "title": "Madeira, Encyclopaedia of Portuguese Expansion",
+  "kind": "secondary_academic",
+  "dateFrom": 2009,
+  "dateTo": 2009,
+  "verification": "locator_checked",
+  "url": "https://eve.fcsh.unl.pt/en/node/5187",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-21",
+   "urls": [
+    "https://eve.fcsh.unl.pt/en/node/5187"
+   ]
+  }
+ },
+ {
+  "id": "levtzion-1968",
+  "author": "N. Levtzion",
+  "title": "Ibn-Hawqal, the Cheque, and Awdaghost",
+  "kind": "secondary_academic",
+  "dateFrom": 1968,
+  "dateTo": 1968,
+  "verification": "locator_checked",
+  "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/ibnhawqal-the-cheque-and-awdaghost/DAFE5A011369B5292392AC48CC7DDFEE",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "paywalled",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://www.cambridge.org/core/journals/journal-of-african-history/article/ibnhawqal-the-cheque-and-awdaghost/DAFE5A011369B5292392AC48CC7DDFEE"
+   ]
+  }
+ },
+ {
+  "id": "tibbetts-1992-ch4",
+  "author": "G. R. Tibbetts",
+  "title": "The Beginnings of a Cartographic Tradition, The History of Cartography 2.1, chapter 4",
+  "kind": "secondary_academic",
+  "dateFrom": 1992,
+  "dateTo": 1992,
+  "verification": "locator_checked",
+  "url": "https://www.press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://www.press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf"
+   ]
+  }
+ },
+ {
+  "id": "major-1868",
+  "author": "R. H. Major",
+  "title": "The Life of Prince Henry of Portugal, Surnamed the Navigator",
+  "kind": "secondary_academic",
+  "dateFrom": 1868,
+  "dateTo": 1868,
+  "verification": "locator_checked",
+  "url": "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "raven-2024",
+  "author": "M. Raven",
+  "title": "Servile migration and seigniorial reaction in England: the serfs of Great Waltham and High Easter (Essex), c. 1336–1361",
+  "kind": "secondary_academic",
+  "dateFrom": 2024,
+  "dateTo": 2024,
+  "verification": "locator_checked",
+  "url": "https://doi.org/10.1017/S0268416024000183",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://doi.org/10.1017/S0268416024000183"
+   ]
+  }
+ },
+ {
+  "id": "thorpe-1840",
+  "author": "B. Thorpe (ed.)",
+  "title": "Ancient Laws and Institutes of England",
+  "kind": "primary_text",
+  "dateFrom": 960,
+  "dateTo": 1100,
+  "verification": "locator_checked",
+  "url": "https://archive.org/download/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "toomer-dsb-ptolemy",
+  "author": "G. J. Toomer",
+  "title": "Ptolemy, Complete Dictionary of Scientific Biography",
+  "kind": "reference_work",
+  "dateFrom": 1975,
+  "dateTo": 2008,
+  "verification": "locator_checked",
+  "url": "https://mathshistory.st-andrews.ac.uk/DSB/Ptolemy.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://mathshistory.st-andrews.ac.uk/DSB/Ptolemy.pdf"
+   ]
+  }
  }
 ]

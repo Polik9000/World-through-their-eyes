@@ -1,0 +1,162 @@
+[
+ {
+  "id": "port-interpreters-malindi-1498",
+  "perspectiveId": "port-interpreters",
+  "featureId": "malindi",
+  "firstDocumentedYear": 1498,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Malindi, 15 April"
+   }
+  ],
+  "description": "Captives told the expedition about Indian ships at Malindi. The diarist also says that news of the seizure reached the town before people boarded.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Captives and townspeople",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+   "edition": "Anonymous Roteiro, tr. E. G. Ravenstein (1898), Project Gutenberg 46440. Journal entries only.",
+   "passageNote": "Captives told the expedition about Indian ships at Malindi. The diarist also says that news of the seizure reached the town before people boarded.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Attribution rests on the journal’s report of speech and motives. No shared repertoire across the two ports."
+  }
+ },
+ {
+  "id": "port-interpreters-calicut-1498",
+  "perspectiveId": "port-interpreters",
+  "featureId": "calicut",
+  "firstDocumentedYear": 1498,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Calecut, arrival, 20 May"
+   }
+  ],
+  "description": "After the pilot misidentified the anchorage, crews approaching from shore indicated the direction of Calicut.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Crews of four local boats",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+   "edition": "Anonymous Roteiro, tr. E. G. Ravenstein (1898), Project Gutenberg 46440. Journal entries only.",
+   "passageNote": "After the pilot misidentified the anchorage, crews approaching from shore indicated the direction of Calicut.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Attribution rests on the journal’s report of speech and motives. No shared repertoire across the two ports."
+  }
+ },
+ {
+  "id": "port-interpreters-tunis-1498",
+  "perspectiveId": "port-interpreters",
+  "featureId": "tunis",
+  "firstDocumentedYear": 1498,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Calecut, 21 May, first encounter"
+   }
+  ],
+  "description": "The journal identifies two men at Calicut as coming from Tunis and speaking Castilian and Genoese. Their route is unknown.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Two men described as coming from Tunis",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+   "edition": "Anonymous Roteiro, tr. E. G. Ravenstein (1898), Project Gutenberg 46440. Journal entries only.",
+   "passageNote": "The journal identifies two men at Calicut as coming from Tunis and speaking Castilian and Genoese. Their route is unknown.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Attribution rests on the journal’s report of speech and motives. No shared repertoire across the two ports."
+  }
+ },
+ {
+  "id": "port-interpreters-venice-1498",
+  "perspectiveId": "port-interpreters",
+  "featureId": "venice",
+  "firstDocumentedYear": 1498,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "diaz-da-gama",
+    "locator": "Calecut, 21 May, question to the envoy"
+   }
+  ],
+  "description": "In the reported exchange the two men ask why Venice has sent no expedition. This shows a political reference in conversation, without a visit.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "politics"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Two men described as coming from Tunis",
+  "knowledgeType": "mentioned",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+   "edition": "Anonymous Roteiro, tr. E. G. Ravenstein (1898), Project Gutenberg 46440. Journal entries only.",
+   "passageNote": "In the reported exchange the two men ask why Venice has sent no expedition. This shows a political reference in conversation, without a visit.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Attribution rests on the journal’s report of speech and motives. No shared repertoire across the two ports."
+  }
+ }
+]

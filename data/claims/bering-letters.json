@@ -1,0 +1,208 @@
+[
+ {
+  "id": "bering-letters-lavrentiya-1987",
+  "perspectiveId": "bering-letters",
+  "featureId": "lavrentiya",
+  "firstDocumentedYear": 1987,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "bering-packet",
+    "locator": "p. 5, heading and opening"
+   }
+  ],
+  "description": "The writer places her cultural work in Lavrentiya and acknowledges receiving photographs of life in Alaska.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Letter writer in Chukotka",
+  "knowledgeType": "mentioned",
+  "retrospective": true,
+  "evidenceYear": 1988,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://library.alaska.gov/hist/hist_docs/docs/asl_F904_F88_1988.pdf",
+   "edition": "Alaska State Library, ASL F904 F88 1988, contemporary booklet including a dated letter, chronology and schedule. PDF page numbers count the cover.",
+   "passageNote": "The writer places her cultural work in Lavrentiya and acknowledges receiving photographs of life in Alaska.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The printed packet contains a translated letter and an advance itinerary. No confirmation of any planned flight or balloon delivery is inferred."
+  }
+ },
+ {
+  "id": "bering-letters-uelen-1987",
+  "perspectiveId": "bering-letters",
+  "featureId": "uelen",
+  "firstDocumentedYear": 1987,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "bering-packet",
+    "locator": "p. 5, closing family news"
+   }
+  ],
+  "description": "A reply from Lavrentiya reports that a relative lives in Uelen. The recipient’s own visit is not documented.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Letter writer in Chukotka",
+  "knowledgeType": "mentioned",
+  "retrospective": true,
+  "evidenceYear": 1988,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://library.alaska.gov/hist/hist_docs/docs/asl_F904_F88_1988.pdf",
+   "edition": "Alaska State Library, ASL F904 F88 1988, contemporary booklet including a dated letter, chronology and schedule. PDF page numbers count the cover.",
+   "passageNote": "A reply from Lavrentiya reports that a relative lives in Uelen. The recipient’s own visit is not documented.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The printed packet contains a translated letter and an advance itinerary. No confirmation of any planned flight or balloon delivery is inferred."
+  }
+ },
+ {
+  "id": "bering-letters-neshkan-1987",
+  "perspectiveId": "bering-letters",
+  "featureId": "neshkan",
+  "firstDocumentedYear": 1987,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "bering-packet",
+    "locator": "p. 5, closing family news"
+   }
+  ],
+  "description": "The same reply places another branch of the family in Neshkan and promises more information in a later letter.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Letter writer in Chukotka",
+  "knowledgeType": "mentioned",
+  "retrospective": true,
+  "evidenceYear": 1988,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://library.alaska.gov/hist/hist_docs/docs/asl_F904_F88_1988.pdf",
+   "edition": "Alaska State Library, ASL F904 F88 1988, contemporary booklet including a dated letter, chronology and schedule. PDF page numbers count the cover.",
+   "passageNote": "The same reply places another branch of the family in Neshkan and promises more information in a later letter.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The printed packet contains a translated letter and an advance itinerary. No confirmation of any planned flight or balloon delivery is inferred."
+  }
+ },
+ {
+  "id": "bering-letters-nome-1988",
+  "perspectiveId": "bering-letters",
+  "featureId": "nome",
+  "firstDocumentedYear": 1988,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "bering-packet",
+    "locator": "p. 4, governor’s message about fifth-graders"
+   }
+  ],
+  "description": "The governor describes letters from Nome pupils in four languages sent by balloon towards the Soviet coast. Delivery is unknown.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Schoolchildren in Nome",
+  "knowledgeType": "mentioned",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://library.alaska.gov/hist/hist_docs/docs/asl_F904_F88_1988.pdf",
+   "edition": "Alaska State Library, ASL F904 F88 1988, contemporary booklet including a dated letter, chronology and schedule. PDF page numbers count the cover.",
+   "passageNote": "The governor describes letters from Nome pupils in four languages sent by balloon towards the Soviet coast. Delivery is unknown.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The printed packet contains a translated letter and an advance itinerary. No confirmation of any planned flight or balloon delivery is inferred."
+  }
+ },
+ {
+  "id": "bering-letters-provideniya-1988",
+  "perspectiveId": "bering-letters",
+  "featureId": "provideniya",
+  "firstDocumentedYear": 1988,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "bering-packet",
+    "locator": "pp. 3, 7 and 9, itinerary, November 1986 account and town profile"
+   }
+  ],
+  "description": "Organisers in Nome identified Provideniya across the strait. The programme describes the town and plans a visit and an exchange of letters.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Nome organisers",
+  "knowledgeType": "mentioned",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://library.alaska.gov/hist/hist_docs/docs/asl_F904_F88_1988.pdf",
+   "edition": "Alaska State Library, ASL F904 F88 1988, contemporary booklet including a dated letter, chronology and schedule. PDF page numbers count the cover.",
+   "passageNote": "Organisers in Nome identified Provideniya across the strait. The programme describes the town and plans a visit and an exchange of letters.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The printed packet contains a translated letter and an advance itinerary. No confirmation of any planned flight or balloon delivery is inferred."
+  }
+ }
+]

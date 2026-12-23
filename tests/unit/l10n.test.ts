@@ -15,6 +15,11 @@ describe('Czech dataset overlay', () => {
     const missing = [...found].filter((s) => !(s in dict)).flatMap((s) => splitSentences(s)).filter((p: string) => !(p in dict))
     expect(missing.slice(0, 5)).toEqual([])
   })
+  it('translates who a claim is held by and the prose of its verification record, but not the edition read', () => {
+    const v = { level: 'passage_supports', edition: 'Luckenbill 1926', passageNote: 'Conventional.', uncertainty: 'Narrowed.', corrections: ['Narrowed.'] }
+    const out = translateTree({ subgroup: 'court', coverage: 'court', verification: v }, { court: 'dvůr', 'Narrowed.': 'Zúženo.', 'Luckenbill 1926': 'x' }) as any
+    expect(out).toMatchObject({ subgroup: 'dvůr', coverage: 'court', verification: { ...v, uncertainty: 'Zúženo.', corrections: ['Zúženo.'] } })
+  })
   it('never translates enum-like tokens or leaves empty translations', () => {
     for (const [en, cs] of Object.entries(dict)) {
       expect(cs.trim().length, en).toBeGreaterThan(0)

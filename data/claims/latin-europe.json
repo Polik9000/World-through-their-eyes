@@ -3,37 +3,91 @@
   "id": "latin-europe-britain-visited-731",
   "perspectiveId": "latin-europe",
   "featureId": "britain",
-  "knowledgeType": "visited",
+  "knowledgeType": "reliable",
   "firstDocumentedYear": 731,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "bede",
-    "locator": "Book 1, ch. 1 (geography of Britain and Ireland)"
+    "locator": "I.1, opening, Albion"
    }
   ],
-  "description": "Bede's opening chapter describes both islands and their regions.",
+  "description": "Bede relates Britain to the mainland across the sea and describes a short passage south to Gaul.",
   "historicalName": "Britannia",
-  "earliestPossibleYear": 500
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38326/pg38326.txt",
+   "edition": "Bede, Ecclesiastical History, tr. A. M. Sellar, Project Gutenberg 38326.",
+   "passageNote": "Bede relates Britain to the mainland across the sea and describes a short passage south to Gaul.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "731 dates the work. Neither the width comparison nor the climatic claims have been validated as physical geography.",
+   "corrections": [
+    "A literary description does not substantiate a visit. Removed the extrapolation back to 500."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "direction",
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Bede’s Northumbrian ecclesiastical history"
  },
  {
   "id": "latin-europe-ireland-visited-731",
   "perspectiveId": "latin-europe",
   "featureId": "ireland",
-  "knowledgeType": "visited",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 731,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "bede",
-    "locator": "Book 1, ch. 1 (geography of Britain and Ireland)"
+    "locator": "I.1, Ireland after the Dalreudini"
    }
   ],
-  "description": "Bede's opening chapter describes both islands and their regions.",
+  "description": "Bede describes migration from Ireland to Britain and contrasts the climates of the islands.",
   "historicalName": "Hibernia",
-  "earliestPossibleYear": 500
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38326/pg38326.txt",
+   "edition": "Bede, Ecclesiastical History, tr. A. M. Sellar, Project Gutenberg 38326.",
+   "passageNote": "Bede describes migration from Ireland to Britain and contrasts the climates of the islands.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "731 dates the work. Neither the width comparison nor the climatic claims have been validated as physical geography.",
+   "corrections": [
+    "A literary description does not substantiate a visit. Removed the extrapolation back to 500."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "environment",
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Bede’s Northumbrian ecclesiastical history"
  },
  {
   "id": "latin-europe-italy-reliable-625",
@@ -41,18 +95,44 @@
   "featureId": "italy",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 625,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "isidore",
-    "locator": "Etymologiae 14.4 (Europe)"
+    "locator": "XIV.iv.18"
    }
   ],
-  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
+  "description": "Isidore describes Italy as longer than it is broad and relates it to the Alps and the Tyrrhenian and Adriatic seas.",
   "historicalName": "Italia",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+   "edition": "W. M. Lindsay, Isidori Hispalensis Episcopi Etymologiarum sive Originum libri XX, II, Latin text, scan at Koebler.",
+   "passageNote": "Isidore describes Italy as longer than it is broad and relates it to the Alps and the Tyrrhenian and Adriatic seas.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "625 is a conventional date within the compilation period. The text does not show general knowledge in Europe.",
+   "corrections": [
+    "Removed the projection to 500 and restricted the claim to the description in the named section."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Isidore’s Latin encyclopaedia"
  },
  {
   "id": "latin-europe-gaul-reliable-625",
@@ -60,18 +140,44 @@
   "featureId": "gaul",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 625,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "isidore",
-    "locator": "Etymologiae 14.4 (Europe)"
+    "locator": "XIV.iv.25"
    }
   ],
-  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
+  "description": "The entry on Gaul uses the Alps, Ocean, Pyrenees and Rhine as geographical limits.",
   "historicalName": "Gallia",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+   "edition": "W. M. Lindsay, Isidori Hispalensis Episcopi Etymologiarum sive Originum libri XX, II, Latin text, scan at Koebler.",
+   "passageNote": "The entry on Gaul uses the Alps, Ocean, Pyrenees and Rhine as geographical limits.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "625 is a conventional date within the compilation period. The text does not show general knowledge in Europe.",
+   "corrections": [
+    "Removed the projection to 500 and restricted the claim to the description in the named section."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Isidore’s Latin encyclopaedia"
  },
  {
   "id": "latin-europe-iberia-reliable-625",
@@ -79,55 +185,134 @@
   "featureId": "iberia",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 625,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "isidore",
-    "locator": "Etymologiae 14.4 (Europe)"
+    "locator": "XIV.iv.28–29"
    }
   ],
-  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
+  "description": "Isidore locates Hispania between Gaul and Africa and includes Tingitania across the strait in its provincial list.",
   "historicalName": "Hispania",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+   "edition": "W. M. Lindsay, Isidori Hispalensis Episcopi Etymologiarum sive Originum libri XX, II, Latin text, scan at Koebler.",
+   "passageNote": "Isidore locates Hispania between Gaul and Africa and includes Tingitania across the strait in its provincial list.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "625 is a conventional date within the compilation period. The text does not show general knowledge in Europe.",
+   "corrections": [
+    "Removed the projection to 500 and restricted the claim to the description in the named section."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Isidore’s Latin encyclopaedia"
  },
  {
   "id": "latin-europe-germania-reliable-625",
   "perspectiveId": "latin-europe",
   "featureId": "germania",
-  "knowledgeType": "reliable",
-  "firstDocumentedYear": 625,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
-  "citations": [
-   {
-    "sourceId": "isidore",
-    "locator": "Etymologiae 14.4 (Europe)"
-   }
-  ],
-  "description": "The regions of Europe are listed with their peoples and cities, largely from late-antique sources.",
-  "historicalName": "Germania",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
- },
- {
-  "id": "latin-india-mentioned-isidore",
-  "perspectiveId": "latin-europe",
-  "featureId": "india",
-  "knowledgeType": "mentioned",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 625,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "isidore",
-    "locator": "Etymologiae 14.3 (Asia)"
+    "locator": "XIV.iv.4–5"
    }
   ],
-  "description": "Known from the Latin encyclopaedic tradition (Pliny, Solinus), with little first-hand information after antiquity.",
+  "description": "Isidore frames Germania by the Danube, the Rhine and the ocean. These are literary boundaries.",
+  "historicalName": "Germania",
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+   "edition": "W. M. Lindsay, Isidori Hispalensis Episcopi Etymologiarum sive Originum libri XX, II, Latin text, scan at Koebler.",
+   "passageNote": "Isidore frames Germania by the Danube, the Rhine and the ocean. These are literary boundaries.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "625 is a conventional date within the compilation period. The text does not show general knowledge in Europe.",
+   "corrections": [
+    "Removed the projection to 500 and restricted the claim to the description in the named section."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Isidore’s Latin encyclopaedia"
+ },
+ {
+  "id": "latin-india-mentioned-isidore",
+  "perspectiveId": "latin-europe",
+  "featureId": "india",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 625,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "isidore",
+    "locator": "XIV.iii.5–6"
+   }
+  ],
+  "description": "Isidore explains the name India by the Indus and places that river along its western side.",
   "historicalName": "India",
-  "earliestPossibleYear": 500
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.koeblergerhard.de/Fontes/IsidoriHispalensisEpiscopiTeil2.pdf",
+   "edition": "W. M. Lindsay, Isidori Hispalensis Episcopi Etymologiarum sive Originum libri XX, II, Latin text, scan at Koebler.",
+   "passageNote": "Isidore explains the name India by the Indus and places that river along its western side.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "625 is a conventional date within the compilation period. The text does not show general knowledge in Europe.",
+   "corrections": [
+    "Removed the projection to 500 and restricted the claim to the description in the named section."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "location",
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Isidore’s Latin encyclopaedia"
  },
  {
   "id": "latin-europe-levant-visited-680",
@@ -135,19 +320,46 @@
   "featureId": "levant",
   "knowledgeType": "visited",
   "firstDocumentedYear": 680,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adomnan",
-    "locator": "De locis sanctis (pilgrim Arculf's journey)"
+    "locator": "II.29, end, Mount Thabor to Damascus"
    }
   ],
-  "description": "The pilgrim Arculf's account of Jerusalem and the Holy Land. Pilgrimage made the Holy Land the best-known region beyond Europe.",
+  "description": "Adomnán reports seven days from Mount Tabor to Damascus and compares the traveller’s account with Jerome.",
   "historicalName": "Terra Sancta",
-  "howKnown": "Pilgrimage",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+   "edition": "Denis Meehan, ed. and tr., Dublin (1958), introduction on chronology and translated text.",
+   "passageNote": "Adomnán reports seven days from Mount Tabor to Damascus and compares the traveller’s account with Jerome.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_experienced",
+  "subgroup": "Arculf as reported by Adomnán",
+  "retrospective": true,
+  "evidenceYear": 688
  },
  {
   "id": "latin-europe-jerusalem-visited-680",
@@ -155,19 +367,46 @@
   "featureId": "jerusalem",
   "knowledgeType": "visited",
   "firstDocumentedYear": 680,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adomnan",
-    "locator": "De locis sanctis (pilgrim Arculf's journey)"
+    "locator": "Prologue before I.1, nine-month stay"
    }
   ],
-  "description": "The pilgrim Arculf's account of Jerusalem and the Holy Land. Pilgrimage made the Holy Land the best-known region beyond Europe.",
+  "description": "Adomnán describes Arculf visiting sites in Jerusalem for nine months and answering questions that the author first recorded on tablets.",
   "historicalName": "Hierosolyma",
-  "howKnown": "Pilgrimage",
-  "earliestPossibleYear": 500,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+   "edition": "Denis Meehan, ed. and tr., Dublin (1958), introduction on chronology and translated text.",
+   "passageNote": "Adomnán describes Arculf visiting sites in Jerusalem for nine months and answering questions that the author first recorded on tablets.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_experienced",
+  "subgroup": "Arculf as reported by Adomnán",
+  "retrospective": true,
+  "evidenceYear": 688
  },
  {
   "id": "latin-europe-egypt-visited-680",
@@ -180,72 +419,175 @@
   "citations": [
    {
     "sourceId": "adomnan",
-    "locator": "De locis sanctis (Alexandria and the Nile)"
+    "locator": "II.30, pp. 99–101, journey from Joppe"
    }
   ],
-  "description": "Arculf's journey included Egypt.",
+  "description": "The text places Arculf at Alexandria after a forty-day journey from Joppa. The author also used written descriptions of Egypt.",
   "historicalName": "Aegyptus",
-  "howKnown": "Pilgrimage",
-  "earliestPossibleYear": 680,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://almuslih.org/wp-content/uploads/2024/11/Meehan-Adomnans-De-Locis-Sanctis.pdf",
+   "edition": "Denis Meehan, ed. and tr., Dublin (1958), introduction on chronology and translated text.",
+   "passageNote": "The text places Arculf at Alexandria after a forty-day journey from Joppa. The author also used written descriptions of Egypt.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Approximate itinerary around 680. Meehan discusses the uncertainty of the date. Nothing establishes relative popularity across Europe."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_experienced",
+  "subgroup": "Arculf as reported by Adomnán",
+  "retrospective": true,
+  "evidenceYear": 688
  },
  {
   "id": "latin-iceland-dicuil",
   "perspectiveId": "latin-europe",
-  "featureId": "iceland",
-  "knowledgeType": "visited",
+  "featureId": "thile-dicuil",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 825,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "dicuil",
-    "locator": "Book 7 (Irish clerics on 'Thule', 795)"
+    "locator": "VII, pp. 28–30, Trigesimus nunc annus, after Isidore, Priscian and Solinus"
    }
   ],
-  "description": "Dicuil reports that Irish monks had spent a summer on an island six days north of Britain. The identification with Iceland is likely but not certain.",
-  "historicalName": "Thule",
-  "howKnown": "Irish monks' voyage (c. 795)",
-  "earliestPossibleYear": 795,
-  "coverage": "partial",
-  "interpretationNotes": "Dicuil's 'Thule' is generally taken to be Iceland."
+  "description": "Dicuil recalls clerics who told him thirty years earlier about a February to August stay on Thile. Near the solstice the sun briefly disappeared but there was still light to work by.",
+  "historicalName": "Thile",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://penelope.uchicago.edu/thayer/l/roman/texts/Dicuil/De_mensura_orbis_terrae/Liber_de_mensura_orbis_terrae.pdf",
+   "edition": "Latin text of De mensura orbis terrae, digitised copy at LacusCurtius. Printed pagination.",
+   "passageNote": "Dicuil recalls clerics who told him thirty years earlier about a February to August stay on Thile. Near the solstice the sun briefly disappeared but there was still light to work by.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Do not attach an ancient sailing time to these informants. A stay on Thile does not prove a landing at any one modern candidate.",
+   "corrections": [
+    "Do not attach an ancient sailing time to these informants. A stay on Thile does not prove a landing at any one modern candidate."
+   ]
+  },
+  "dimensions": [
+   "environment"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Clerics reporting to Dicuil"
  },
  {
   "id": "latin-europe-iceland-reliable-1075",
   "perspectiveId": "latin-europe",
   "featureId": "iceland",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1075,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adam-bremen",
-    "locator": "Book 4 (4.35–36, Island)"
+    "locator": "Book IV, Thyle nunc Island and Isleph"
    }
   ],
-  "description": "Adam of Bremen describes Iceland, its bishops and customs from reports from the northern missions.",
+  "description": "Adam calls Iceland Thule and describes the consecration of Isleph. His account idealises the Christian community.",
   "historicalName": "Islandia",
-  "earliestPossibleYear": 1072
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+   "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+   "passageNote": "Adam calls Iceland Thule and describes the consecration of Isleph. His account idealises the Christian community.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "culture"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Adam and Hamburg-Bremen clerics"
  },
  {
   "id": "latin-europe-scandinavia-reliable-1075",
   "perspectiveId": "latin-europe",
   "featureId": "scandinavia",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1075,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adam-bremen",
-    "locator": "Book 4 (Denmark, Sweden, Norway)"
+    "locator": "Book IV, Alterum fecit episcopatum in Ripa, Arhusam"
    }
   ],
-  "description": "The northern kingdoms, as seen from the archbishopric of Hamburg-Bremen.",
+  "description": "Adam describes sea routes from Aarhus towards Funen, Zealand, Scania and Norway.",
   "historicalName": "Dania, Suedia, Nortmannia",
-  "earliestPossibleYear": 1072,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+   "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+   "passageNote": "Adam describes sea routes from Aarhus towards Funen, Zealand, Scania and Norway.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Adam and Hamburg-Bremen clerics"
  },
  {
   "id": "latin-europe-greenland-indirect_report-1075",
@@ -253,17 +595,43 @@
   "featureId": "greenland",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1075,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adam-bremen",
-    "locator": "4.36 (Gruonland)"
+    "locator": "Book IV, Sunt autem plures aliae, Gronland"
    }
   ],
-  "description": "Named as an island in the ocean beyond Iceland.",
+  "description": "Adam reports five or seven days sailing from the Norwegian coast to Greenland. He presents the duration as hearsay.",
   "historicalName": "Gruonland",
-  "earliestPossibleYear": 1072
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+   "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+   "passageNote": "Adam reports five or seven days sailing from the Norwegian coast to Greenland. He presents the duration as hearsay.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Adam and Hamburg-Bremen clerics"
  },
  {
   "id": "latin-neamerica-mentioned-adam",
@@ -271,18 +639,44 @@
   "featureId": "northeast-north-america",
   "knowledgeType": "mentioned",
   "firstDocumentedYear": 1075,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "adam-bremen",
-    "locator": "4.38 (Vinland, reported by King Sven)"
+    "locator": "Book IV, Praeterea unam adhuc insulam, Winland"
    }
   ],
-  "description": "Adam reports from the Danish king an island 'Wineland' where wild vines grow, but says nothing more. This is the earliest surviving continental European mention.",
+  "description": "Adam attributes reports of vines and unsown crops on an island called Winland to Danish informants. The passage gives no usable landing coordinates.",
   "historicalName": "Vinland",
-  "howKnown": "Report from King Sven Estridsen of Denmark",
-  "earliestPossibleYear": 1072
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://ancientlibrary.net/adam-of-bremen-gesta-hammaburgensis-ecclesiae-pontificum/5/",
+   "edition": "Gesta, Descriptio insularum aquilonis, Latin transcription at Ancient Library. Find by incipit or place name, chapter divisions vary.",
+   "passageNote": "Adam attributes reports of vines and unsown crops on an island called Winland to Danish informants. The passage gives no usable landing coordinates.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The date samples composition. The informants, terminology and modern regional association do not establish coordinates or general readership."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Adam and Hamburg-Bremen clerics"
  },
  {
   "id": "latin-prester-john",
@@ -290,17 +684,45 @@
   "featureId": "prester-john-kingdom",
   "knowledgeType": "legendary",
   "firstDocumentedYear": 1145,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "otto-freising",
-    "locator": "Book 7 (account of a priest-king in the east)"
+    "locator": "Chronicon VII.33, Bishop of Jabala, Dec. 1145, including the failed Tigris crossing"
    }
   ],
-  "description": "A Christian priest-king beyond Persia and Armenia is reported. The documented belief is real; it has no geographical referent.",
+  "description": "Otto reports hearing the bishop of Jabala describe a Christian priest and ruler east of Persia and Armenia whose army supposedly failed to cross the Tigris.",
   "historicalName": "Presbyter Johannes",
-  "interpretationNotes": "Not placed on the map."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sourcebooks.web.fordham.edu/source/otto-prester.asp",
+   "edition": "J. Brundage (1962), translation from Pertz, pp. 334–335, excerpt at Fordham.",
+   "passageNote": "Otto reports hearing the bishop of Jabala describe a Christian priest and ruler east of Persia and Armenia whose army supposedly failed to cross the Tigris.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Date the hearing separately from the chronicle. The reported king and campaign have no secure identification here.",
+   "corrections": [
+    "Date the hearing separately from the chronicle. The reported king and campaign have no secure identification here."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "direction"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Otto and the bishop’s audience",
+  "retrospective": true,
+  "evidenceYear": 1146
  },
  {
   "id": "latin-europe-earthly-paradise-legendary-1300",
@@ -308,21 +730,44 @@
   "featureId": "earthly-paradise",
   "knowledgeType": "legendary",
   "firstDocumentedYear": 1300,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "contemporary_map",
   "citations": [
    {
     "sourceId": "hereford",
-    "locator": "The eastern edge of the map"
-   },
-   {
-    "sourceId": "hoc1",
-    "locator": "Chapters on medieval mappaemundi"
+    "locator": "Mappa Mundi Exploration, Eden, circular enclosure at top"
    }
   ],
-  "description": "On the Hereford Mappa Mundi the Earthly Paradise lies at the eastern edge of the world. This records a geographical belief, not a place that could be visited.",
+  "description": "The map places Eden on an island at its eastern extreme. Fire, water, walls and closed gates mark it as inaccessible.",
   "historicalName": "Paradisus",
-  "interpretationNotes": "Not placed on the map."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://themappamundi.co.uk/mappa-mundi/",
+   "edition": "Hereford Mappa Mundi exhibition, curatorial description of Eden. No reading of the whole Latin inscription.",
+   "passageNote": "The map places Eden on an island at its eastern extreme. Fire, water, walls and closed gates mark it as inaccessible.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates.",
+   "corrections": [
+    "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "cosmology",
+   "accessibility"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Hereford mapmakers and viewers"
  },
  {
   "id": "latin-europe-mongolia-visited-1246",
@@ -330,23 +775,46 @@
   "featureId": "mongolia",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1246,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "carpine",
-    "locator": "Historia Mongalorum (journey to Karakorum, 1245–47)"
-   },
-   {
-    "sourceId": "rubruck",
-    "locator": "Itinerarium (1253–55)"
+    "locator": "XVIII–XIX, pp. 17–18, after the Naiman country, 22 July"
    }
   ],
-  "description": "Franciscan missions reached the Mongol court at Karakorum, crossing the Pontic and Kazakh steppe.",
+  "description": "Carpine describes three weeks of riding in Mongol country before reaching Güyük’s court during preparations for the election.",
   "historicalName": "Mongolia / Tartaria",
-  "howKnown": "Diplomatic and missionary journeys",
-  "earliestPossibleYear": 1245,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://depts.washington.edu/silkroad/texts/carpini.html",
+   "edition": "W. W. Rockhill (1900), translated itinerary in the University of Washington Silk Road excerpt.",
+   "passageNote": "Carpine describes three weeks of riding in Mongol country before reaching Güyük’s court during preparations for the election.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Arrival at the court is distinct from a visit to the city of Karakorum. Restrict to this mission.",
+   "corrections": [
+    "Arrival at the court is distinct from a visit to the city of Karakorum. Restrict to this mission."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Franciscan envoys on the 1246 journey",
+  "retrospective": true,
+  "evidenceYear": 1247
  },
  {
   "id": "latin-europe-black-sea-steppe-visited-1246",
@@ -354,42 +822,92 @@
   "featureId": "black-sea-steppe",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1246,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "carpine",
-    "locator": "Historia Mongalorum (journey to Karakorum, 1245–47)"
-   },
-   {
-    "sourceId": "rubruck",
-    "locator": "Itinerarium (1253–55)"
+    "locator": "IX, pp. 8–9, late February to early April, and XIV, Comania"
    }
   ],
-  "description": "Franciscan missions reached the Mongol court at Karakorum, crossing the Pontic and Kazakh steppe.",
+  "description": "Carpine recalls riding across the plains of the Cumans and spending days on the frozen Dnieper. He also names the Don and the Volga.",
   "historicalName": "Cumania",
-  "howKnown": "Diplomatic and missionary journeys",
-  "earliestPossibleYear": 1245,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://depts.washington.edu/silkroad/texts/carpini.html",
+   "edition": "W. W. Rockhill (1900), translated itinerary in the University of Washington Silk Road excerpt.",
+   "passageNote": "Carpine recalls riding across the plains of the Cumans and spending days on the frozen Dnieper. He also names the Don and the Volga.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The account conflates drainage into different seas. Do not use it as a hydrographic survey. Restrict to this mission.",
+   "corrections": [
+    "The account conflates drainage into different seas. Do not use it as a hydrographic survey. Restrict to this mission."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Franciscan envoys on the 1246 journey",
+  "retrospective": true,
+  "evidenceYear": 1247
  },
  {
   "id": "latin-europe-volga-bulgaria-visited-1253",
   "perspectiveId": "latin-europe",
   "featureId": "volga-bulgaria",
-  "knowledgeType": "visited",
-  "firstDocumentedYear": 1253,
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1255,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "rubruck",
-    "locator": "Itinerarium (crossing of the Volga)"
+    "locator": "Tanais to Sartach, Etilia upstream. Compare Jagac, twelve days beyond the Etilia."
    }
   ],
-  "description": "Rubruck crossed the Volga region on his way east.",
+  "description": "Rubruck saw the Volga. He places Greater Bulgaria upstream to the north and describes its towns from report.",
   "historicalName": "Great Bulgaria",
-  "howKnown": "Rubruck's journey",
-  "earliestPossibleYear": 1253
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://depts.washington.edu/silkroad/texts/rubruck.html",
+   "edition": "William of Rubruck, tr. W. W. Rockhill, University of Washington Silk Road text.",
+   "passageNote": "Rubruck saw the Volga. He places Greater Bulgaria upstream to the north and describes its towns from report.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The crossing is not an entry into Volga Bulgaria. Date the written report, not the route segment.",
+   "corrections": [
+    "Removed a visit to a country inferred from crossing its river downstream. Moved to the report of 1255."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "direction",
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Rubruck’s mission report"
  },
  {
   "id": "latin-china-rubruck",
@@ -397,71 +915,143 @@
   "featureId": "china",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1255,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "rubruck",
-    "locator": "Itinerarium (Cathay is the land of the Seres)"
+    "locator": "Great Cathay, Seres and silk"
    }
   ],
-  "description": "Rubruck first argued that Cathay was the land of the ancient Seres and gathered reports about it from the Mongol court.",
+  "description": "Rubruck tentatively connects the people of Cathay with the ancient Seres and associates the name with silk.",
   "historicalName": "Cathay",
-  "howKnown": "Reports at Karakorum",
-  "earliestPossibleYear": 1253
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://depts.washington.edu/silkroad/texts/rubruck.html",
+   "edition": "William of Rubruck, tr. W. W. Rockhill, University of Washington Silk Road text.",
+   "passageNote": "Rubruck tentatively connects the people of Cathay with the ancient Seres and associates the name with silk.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The author marks this as a belief. It does not delimit Cathay.",
+   "corrections": [
+    "Dropped the priority claim and the presumption that the identification was secure."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "culture",
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Rubruck’s mission report"
  },
  {
   "id": "latin-europe-china-reliable-1298",
   "perspectiveId": "latin-europe",
   "featureId": "china",
-  "knowledgeType": "reliable",
-  "firstDocumentedYear": 1298,
-  "confidence": "disputed",
-  "evidenceType": "primary_source",
-  "citations": [
-   {
-    "sourceId": "polo",
-    "locator": "Books 2–3 (Cathay and Manzi)"
-   },
-   {
-    "sourceId": "wood-1995",
-    "locator": "Argument against Polo's presence"
-   },
-   {
-    "sourceId": "haw-2006",
-    "locator": "Argument for Polo's presence"
-   }
-  ],
-  "description": "Marco Polo's book describes the court of Khubilai Khan and southern China in detail. How much is first-hand is disputed.",
-  "historicalName": "Cathay / Mangi",
-  "howKnown": "Marco Polo's book, circulated in many versions",
-  "earliestPossibleYear": 1275,
-  "coverage": "partial",
-  "supersedes": [
-   "latin-china-rubruck"
-  ],
-  "interpretationNotes": "Attributed to the Latin community because the book circulated; Polo's eyewitness claim is contested.",
-  "transmissionId": "marco-polo-journey"
- },
- {
-  "id": "latin-europe-japan-mentioned-1298",
-  "perspectiveId": "latin-europe",
-  "featureId": "japan",
-  "knowledgeType": "mentioned",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1298,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "polo",
-    "locator": "Book 3 (Cipangu)"
+    "locator": "II.76, opening on Kinsay"
    }
   ],
-  "description": "An island east of China, said to be rich in gold, with palaces roofed with gold. Information is second-hand.",
+  "description": "Polo names Kinsay as the capital of Manzi and attributes part of the description to a written account for the Great Khan.",
+  "historicalName": "Cathay / Mangi",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "supersedes": [
+   "latin-china-rubruck"
+  ],
+  "interpretationNotes": null,
+  "transmissionId": "marco-polo-journey",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "Polo and Rustichello, tr. Yule, revised Cordier, vol. II, Project Gutenberg 12410. Main text apart from editorial notes.",
+   "passageNote": "Polo names Kinsay as the capital of Manzi and attributes part of the description to a written account for the Great Khan.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "1298 represents composition, not widespread circulation. The report does not certify the traveller’s presence or the modern outline.",
+   "corrections": [
+    "Replaced a general summary with this chapter’s account. Removed early projections before composition."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "politics"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "The European book tradition of Polo and Rustichello"
+ },
+ {
+  "id": "latin-europe-japan-mentioned-1298",
+  "perspectiveId": "latin-europe",
+  "featureId": "japan",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1298,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "polo",
+    "locator": "III.2, opening on Chipangu"
+   }
+  ],
+  "description": "Polo places Chipangu far offshore to the east and tells of a palace with a golden roof.",
   "historicalName": "Cipangu",
-  "howKnown": "Marco Polo's book",
-  "earliestPossibleYear": 1275,
-  "transmissionId": "marco-polo-journey"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "transmissionId": "marco-polo-journey",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "Polo and Rustichello, tr. Yule, revised Cordier, vol. II, Project Gutenberg 12410. Main text apart from editorial notes.",
+   "passageNote": "Polo places Chipangu far offshore to the east and tells of a palace with a golden roof.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "1298 represents composition, not widespread circulation. The report does not certify the traveller’s presence or the modern outline.",
+   "corrections": [
+    "Replaced a general summary with this chapter’s account. Removed early projections before composition."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "direction",
+   "culture"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "The European book tradition of Polo and Rustichello"
  },
  {
   "id": "latin-india-polo",
@@ -474,39 +1064,91 @@
   "citations": [
    {
     "sourceId": "polo",
-    "locator": "Book 3 (India, Seilan)"
+    "locator": "III.16, Maabar and the gulf"
    }
   ],
-  "description": "Polo's coast-by-coast account of southern India and Ceylon.",
+  "description": "Polo distinguishes mainland Maabar from Seilan across a gulf where he describes the pearl fishery.",
   "historicalName": "India",
-  "howKnown": "Marco Polo's book",
-  "earliestPossibleYear": 1290,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
   "supersedes": [
    "latin-india-mentioned-isidore"
   ],
-  "transmissionId": "marco-polo-journey"
+  "transmissionId": "marco-polo-journey",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "Polo and Rustichello, tr. Yule, revised Cordier, vol. II, Project Gutenberg 12410. Main text apart from editorial notes.",
+   "passageNote": "Polo distinguishes mainland Maabar from Seilan across a gulf where he describes the pearl fishery.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "1298 represents composition, not widespread circulation. The report does not certify the traveller’s presence or the modern outline.",
+   "corrections": [
+    "Replaced a general summary with this chapter’s account. Removed early projections before composition."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "environment"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "The European book tradition of Polo and Rustichello"
  },
  {
   "id": "latin-india-polo-2",
   "perspectiveId": "latin-europe",
   "featureId": "sri-lanka",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1298,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "polo",
-    "locator": "Book 3 (India, Seilan)"
+    "locator": "III.14, size of Seilan"
    }
   ],
-  "description": "Polo's coast-by-coast account of southern India and Ceylon.",
+  "description": "Polo locates Seilan by a sailing direction from Angamanain and attributes a larger former circuit to mariners’ charts.",
   "historicalName": "Seilan",
-  "howKnown": "Marco Polo's book",
-  "earliestPossibleYear": 1290,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
-  "transmissionId": "marco-polo-journey"
+  "transmissionId": "marco-polo-journey",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "Polo and Rustichello, tr. Yule, revised Cordier, vol. II, Project Gutenberg 12410. Main text apart from editorial notes.",
+   "passageNote": "Polo locates Seilan by a sailing direction from Angamanain and attributes a larger former circuit to mariners’ charts.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "1298 represents composition, not widespread circulation. The report does not certify the traveller’s presence or the modern outline.",
+   "corrections": [
+    "Replaced a general summary with this chapter’s account. Removed early projections before composition."
+   ]
+  },
+  "dimensions": [
+   "direction",
+   "extent"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "The European book tradition of Polo and Rustichello"
  },
  {
   "id": "latin-ethiopia-polo",
@@ -519,13 +1161,40 @@
   "citations": [
    {
     "sourceId": "polo",
-    "locator": "Book 3 ('Abash')"
+    "locator": "III.35, opening on Abash"
    }
   ],
-  "description": "Polo reports a Christian kingdom 'Abash' in the south.",
+  "description": "Polo classes mainland Abash as Middle India and describes several kingdoms under a Christian ruler.",
   "historicalName": "Abash",
-  "earliestPossibleYear": 1280,
-  "transmissionId": "marco-polo-journey"
+  "earliestPossibleYear": null,
+  "transmissionId": "marco-polo-journey",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "edition": "Polo and Rustichello, tr. Yule, revised Cordier, vol. II, Project Gutenberg 12410. Main text apart from editorial notes.",
+   "passageNote": "Polo classes mainland Abash as Middle India and describes several kingdoms under a Christian ruler.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "1298 represents composition, not widespread circulation. The report does not certify the traveller’s presence or the modern outline.",
+   "corrections": [
+    "Replaced a general summary with this chapter’s account. Removed early projections before composition."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "politics",
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "The European book tradition of Polo and Rustichello"
  },
  {
   "id": "latin-europe-ethiopia-visited-1520",
@@ -538,16 +1207,45 @@
   "citations": [
    {
     "sourceId": "alvares",
-    "locator": "Embassy of Rodrigo de Lima, 1520–26"
+    "locator": "Opening chapters, arrival at Masawa, 7 April 1520; departure, 28 April 1526"
    }
   ],
-  "description": "A Portuguese embassy spent six years at the Ethiopian court, ending the long search for Prester John in Asia.",
+  "description": "A Portuguese embassy landed opposite Masawa in April 1520 and travelled to the court of the Ethiopian king, whom they called Prester John. It sailed away in April 1526.",
   "historicalName": "Ethiopia ('Prester John's land')",
-  "howKnown": "Portuguese embassy",
-  "earliestPossibleYear": 1493,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "supersedes": [
    "latin-ethiopia-polo"
-  ]
+  ],
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+   "edition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society, Internet Archive OCR.",
+   "passageNote": "A Portuguese embassy landed opposite Masawa in April 1520 and travelled to the court of the Ethiopian king, whom they called Prester John. It sailed away in April 1526.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The narrative was printed in 1540. Its party saw one corridor and a moving court. Dates follow the Julian calendar.",
+   "corrections": [
+    "Dropped the claim that this ended a search in Asia, which the passage does not say, and the start of 1493."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity",
+   "politics"
+  ],
+  "subgroup": "The embassy of Rodrigo de Lima",
+  "retrospective": true,
+  "evidenceYear": 1540,
+  "attribution": "profession_accessible"
  },
  {
   "id": "latin-westafrica-catalan",
@@ -560,54 +1258,135 @@
   "citations": [
    {
     "sourceId": "catalan-atlas",
-    "locator": "The depiction of 'Musse Melly'"
+    "locator": "Panel III.10, Musse Melly"
    }
   ],
-  "description": "The Catalan Atlas shows a crowned king of Mali with a gold nugget, based on information from Saharan trade.",
-  "historicalName": "Rex Melly",
-  "howKnown": "Mediterranean trade with the Maghreb",
-  "earliestPossibleYear": 1324
+  "description": "The map legend attributes the wealth of the ruler Musse Melly to the gold extracted in his lands.",
+  "historicalName": "Musse Melly",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+   "edition": "The Cresques Project, Catalan Atlas, translated legends on panel III, BnF Esp. 30.",
+   "passageNote": "The map legend attributes the wealth of the ruler Musse Melly to the gold extracted in his lands.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The legend alone does not identify a chain of Saharan informants, the location of mines or an exact political boundary.",
+   "corrections": [
+    "The legend alone does not identify a chain of Saharan informants, the location of mines or an exact political boundary."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "politics"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Atlas workshop and readers"
  },
  {
   "id": "latin-europe-west-africa-sudan-visited-1444",
   "perspectiveId": "latin-europe",
-  "featureId": "west-africa-sudan",
+  "featureId": "senegal-river-mouth",
   "knowledgeType": "visited",
-  "firstDocumentedYear": 1444,
-  "confidence": "secure",
+  "firstDocumentedYear": 1455,
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "zurara",
-    "locator": "Chronicle chapters on the Senegal and Cape Verde coast"
+    "sourceId": "cadamosto",
+    "locator": "IV.II, sailing from Arguin, and IV.VII, return to the Senegal before rounding Cape Verd"
    }
   ],
-  "description": "Portuguese ships reached the Senegal river and Cape Verde in the 1440s.",
-  "historicalName": "Terra dos Negros",
-  "howKnown": "Portuguese voyages",
-  "earliestPossibleYear": 1444,
-  "coverage": "coastal",
-  "supersedes": [
-   "latin-westafrica-catalan"
-  ]
+  "description": "Cadamosto describes sailing from Arguin to the Senegal River and boarding a caravel there before continuing towards Cape Verde on the mainland.",
+  "historicalName": "Senegal",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "supersedes": [],
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, Original Journals of the Voyages of Cada Mosto, chapter IV. The edition warns of conflicting months and years.",
+   "passageNote": "Cadamosto describes sailing from Arguin to the Senegal River and boarding a caravel there before continuing towards Cape Verde on the mainland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Replaced an unchecked 1444 priority claim with the first voyage narrated here, conventionally 1455. This leaves earlier Portuguese voyages open. The coastal visit does not supersede the map report about inland Mali. The day and year are those of the itinerary. See the chronological caution at IV.VIII n. 1.",
+   "corrections": [
+    "Replaced an unchecked 1444 priority claim with the first voyage narrated here, conventionally 1455. This leaves earlier Portuguese voyages open. The coastal visit does not supersede the map report about inland Mali."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Cadamosto and the crew on the first voyage"
  },
  {
   "id": "latin-atlantic-islands-catalan",
   "perspectiveId": "latin-europe",
-  "featureId": "azores-madeira",
+  "featureId": "madeira-island",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1375,
   "confidence": "probable",
-  "evidenceType": "contemporary_map",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
+    "sourceId": "verissimo-madeira",
+    "locator": "Madeira, paragraph on the identification in the Medici, Pizzigani and Catalan maps"
+   },
+   {
     "sourceId": "catalan-atlas",
-    "locator": "Atlantic islands"
+    "locator": "BnF Esp. 30, western sheet as identified in the Madeira entry, paragraph listing the Medici, Pizzigani and Catalan maps"
    }
   ],
-  "description": "The Catalan Atlas shows the Canaries and Madeira, with notes on earlier voyages.",
-  "historicalName": "Insulae Fortunatae",
-  "earliestPossibleYear": 1341
+  "description": "A modern study identifies Madeira among the islands on the 1375 atlas. Its identification gives no date for a voyage.",
+  "historicalName": null,
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://eve.fcsh.unl.pt/en/node/5187",
+   "edition": "Nelson Veríssimo (2009), Madeira, Encyclopaedia of Portuguese Expansion. Identification based on his discussion of the western sheet.",
+   "passageNote": "A modern study identifies Madeira among the islands on the 1375 atlas. Its identification gives no date for a voyage.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The identification rests on scholarship. Remove the Azores, the Fortunate Islands label and the suggested early arrival from this record.",
+   "corrections": [
+    "The identification rests on scholarship. Remove the Azores, the Fortunate Islands label and the suggested early arrival from this record."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Atlas workshop as interpreted in later scholarship",
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "latin-atlantic-islands-catalan-2",
@@ -620,34 +1399,85 @@
   "citations": [
    {
     "sourceId": "catalan-atlas",
-    "locator": "Atlantic islands"
+    "locator": "Panel III.4, Fortunate Islands and Canaria, contrasted with III.5"
    }
   ],
-  "description": "The Catalan Atlas shows the Canaries and Madeira, with notes on earlier voyages.",
+  "description": "The island legend names Canaria and invokes earlier authorities on abundance and the supposed paradise. A separate note records Ferrer’s departure for the River of Gold.",
   "historicalName": "Insulae Fortunatae",
-  "earliestPossibleYear": 1341
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.cresquesproject.net/catalan-atlas-legends/panel-iii",
+   "edition": "The Cresques Project, Catalan Atlas, translated legends on panel III, BnF Esp. 30.",
+   "passageNote": "The island legend names Canaria and invokes earlier authorities on abundance and the supposed paradise. A separate note records Ferrer’s departure for the River of Gold.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The adjacent departure notice is no proof of a landing in the Canaries. The identification in brackets is editorial.",
+   "corrections": [
+    "The adjacent departure notice is no proof of a landing in the Canaries. The identification in brackets is editorial."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "existence"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Atlas workshop and readers"
  },
  {
   "id": "latin-europe-azores-madeira-visited-1455",
   "perspectiveId": "latin-europe",
-  "featureId": "azores-madeira",
+  "featureId": "madeira-island",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1455,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "cadamosto",
-    "locator": "Account of Madeira"
+    "locator": "IV.I, 25 and 28 March, Puerto Santo and Monchrico"
    }
   ],
-  "description": "Madeira was settled from 1420 and the Azores reached by 1427; Cadamosto describes them first-hand.",
-  "historicalName": "Madeira / Azores",
-  "howKnown": "Portuguese settlement",
-  "earliestPossibleYear": 1419,
-  "supersedes": [
-   "latin-atlantic-islands-catalan"
-  ]
+  "description": "Cadamosto dates his arrival at Machico on Madeira to 28 March, after leaving Porto Santo. He distinguishes Machico from Funchal.",
+  "historicalName": "Madeira",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "supersedes": [],
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, Original Journals of the Voyages of Cada Mosto, chapter IV. The edition warns of conflicting months and years.",
+   "passageNote": "Cadamosto dates his arrival at Machico on Madeira to 28 March, after leaving Porto Santo. He distinguishes Machico from Funchal.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Removed the claim to the Azores, the precise settlement dates and the supersession of a map. An island marker does not fix the exact anchorage. The day and year are those of the itinerary. See the chronological caution at IV.VIII n. 1.",
+   "corrections": [
+    "Removed the claim to the Azores, the precise settlement dates and the supersession of a map. An island marker does not fix the exact anchorage."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "connectivity",
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Cadamosto and the crew on the first voyage"
  },
  {
   "id": "latin-indian-closed",
@@ -655,28 +1485,50 @@
   "featureId": "indian-ocean",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 1410,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "jacopo-angeli",
-    "locator": "Latin Ptolemy (Geography 7.5: the Indian Ocean as an enclosed sea)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Introduction"
+    "locator": "Geography 7.7 in Angeli’s Latin, quoted in Gautier Dalché n. 134"
    },
    {
     "sourceId": "hoc3",
-    "locator": "Chapters on Ptolemy's Geography in Renaissance Europe"
+    "locator": "Ch. 9, opening pages and nn. 134 and 296"
    }
   ],
-  "description": "The Latin translation of Ptolemy circulated an Indian Ocean closed to the south by land.",
+  "description": "Angeli’s Latin says the ocean does not flow around the known land except in certain parts. Later readers took Ptolemy to enclose the Indian Ocean, and one corrected him from Portuguese voyages.",
   "historicalName": "Mare Indicum",
-  "howKnown": "Latin Ptolemy",
-  "earliestPossibleYear": 1406,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "interpretationNotes": "Ptolemy's closed ocean was not unanimously accepted in medieval Europe.",
-  "transmissionId": "portuguese-india-route"
+  "transmissionId": "portuguese-india-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+   "edition": "P. Gautier Dalché, The Reception of Ptolemy’s Geography, History of Cartography 3.1, chapter 9.",
+   "passageNote": "Angeli’s Latin says the ocean does not flow around the known land except in certain parts. Later readers took Ptolemy to enclose the Indian Ocean, and one corrected him from Portuguese voyages.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Read through Gautier Dalché’s quotations, not in a manuscript. The translation was finished by about 1410. He shows that some early readers already doubted the enclosure.",
+   "corrections": [
+    "Reworded: the Latin text circulated the idea, but readers did not all accept it."
+   ]
+  },
+  "dimensions": [
+   "shape",
+   "connectivity"
+  ],
+  "subgroup": "Readers of the Latin Ptolemy",
+  "attribution": "profession_accessible"
  },
  {
   "id": "latin-europe-indian-ocean-indirect_report-1459",
@@ -689,14 +1541,49 @@
   "citations": [
    {
     "sourceId": "fra-mauro",
-    "locator": "The sea south of Africa and a note on a ship passing the Cape c. 1420"
+    "locator": "Inscription at Cavo di Diab, summarised by Major"
+   },
+   {
+    "sourceId": "major-1868",
+    "locator": "Pp. 311–312"
+   },
+   {
+    "sourceId": "hoc3",
+    "locator": "Ch. 9, on Fra Mauro, nn. 212–214"
    }
   ],
-  "description": "Fra Mauro's map draws the ocean open to the south and records a ship (a junk) said to have sailed far south of Africa. Disputed in its reliability.",
+  "description": "An inscription on the map says that in 1420 a ship from the east passed the southern cape of Africa and turned back after two thousand miles of open sea.",
   "historicalName": "Mare Indicum",
-  "earliestPossibleYear": 1448,
+  "earliestPossibleYear": null,
   "interpretationNotes": "A conflicting view that did not supersede the Ptolemaic belief for the broader community until Dias.",
-  "transmissionId": "portuguese-india-route"
+  "transmissionId": "portuguese-india-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt",
+   "edition": "R. H. Major, The Life of Prince Henry of Portugal (1868), Internet Archive OCR; dating from History of Cartography 3.1, chapter 9.",
+   "passageNote": "An inscription on the map says that in 1420 a ship from the east passed the southern cape of Africa and turned back after two thousand miles of open sea.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Major paraphrases the inscription; the map itself was not read. Gautier Dalché dates the map between 1448 and 1453. Whether the voyage happened is disputed.",
+   "corrections": [
+    "Reduced to what the inscription reports and corrected the citation."
+   ]
+  },
+  "howKnown": null,
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "subgroup": "Fra Mauro and his informants",
+  "attribution": "personally_documented"
  },
  {
   "id": "latin-europe-indian-ocean-visited-1488",
@@ -704,24 +1591,52 @@
   "featureId": "indian-ocean",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1488,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
-    "sourceId": "diaz-da-gama",
-    "locator": "Dias's voyage past the Cape (1487–88), reported by João de Barros"
+    "sourceId": "saho-dias",
+    "locator": "Opening chronology, rounding and eastern landfalls"
    }
   ],
-  "description": "Dias rounded the southern tip of Africa and entered the Indian Ocean, showing that it was open.",
+  "description": "The account takes Dias around southern Africa to Mossel Bay and Kwaaihoek. The passage into the Indian Ocean follows from the sequence of places.",
   "historicalName": "Mare Indicum",
-  "howKnown": "Voyage of Bartolomeu Dias",
-  "earliestPossibleYear": 1488,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "point",
   "supersedes": [
    "latin-indian-closed"
   ],
   "transmissionId": "portuguese-india-route",
-  "interpretationNotes": " The claim is about the ocean's openness, not any shape: it is drawn as an outline with no fill. The rounding of the Cape itself is the separate cape-of-good-hope claim."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+   "edition": "South African History Online, update of 30 September 2019. Secondary educational chronology.",
+   "passageNote": "The account takes Dias around southern Africa to Mossel Bay and Kwaaihoek. The passage into the Indian Ocean follows from the sequence of places.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "personally_experienced",
+  "subgroup": "Dias expedition in a secondary chronology",
+  "retrospective": true,
+  "evidenceYear": 2019,
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "latin-europe-southern-africa-visited-1488",
@@ -729,39 +1644,96 @@
   "featureId": "southern-africa",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1488,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
-    "sourceId": "diaz-da-gama",
-    "locator": "Dias's voyage past the Cape (1487–88), reported by João de Barros"
+    "sourceId": "saho-dias",
+    "locator": "Opening chronology, Mossel Bay and Kwaaihoek"
    }
   ],
-  "description": "Dias rounded the southern tip of Africa and entered the Indian Ocean, showing that it was open.",
+  "description": "South African History Online places a landing at Mossel Bay in February and a stone cross at Kwaaihoek in March 1488.",
   "historicalName": "Cabo da Boa Esperança",
-  "howKnown": "Voyage of Bartolomeu Dias",
-  "earliestPossibleYear": 1488,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
-  "transmissionId": "portuguese-india-route"
+  "transmissionId": "portuguese-india-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+   "edition": "South African History Online, update of 30 September 2019. Secondary educational chronology.",
+   "passageNote": "South African History Online places a landing at Mossel Bay in February and a stone cross at Kwaaihoek in March 1488.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_experienced",
+  "subgroup": "Dias expedition in a secondary chronology",
+  "retrospective": true,
+  "evidenceYear": 2019,
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "latin-europe-cape-of-good-hope-visited-1488",
   "perspectiveId": "latin-europe",
   "featureId": "cape-of-good-hope",
-  "knowledgeType": "visited",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1488,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
-    "sourceId": "diaz-da-gama",
-    "locator": "Dias's voyage"
+    "sourceId": "saho-dias",
+    "locator": "Opening chronology, Cape names and rounding"
    }
   ],
-  "description": "Named the Cape of Storms by Dias, later renamed.",
+  "description": "The secondary account connects Dias with rounding the Cape and retells the change from Cape of Storms to Cape of Good Hope. It does not document a landing at this point.",
   "historicalName": "Cabo das Tormentas",
-  "earliestPossibleYear": 1488,
-  "transmissionId": "portuguese-india-route"
+  "earliestPossibleYear": null,
+  "transmissionId": "portuguese-india-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://sahistory.org.za/dated-event/bartholomew-dias-portuguese-discoverer-cape-good-hope-drowns-sea",
+   "edition": "South African History Online, update of 30 September 2019. Secondary educational chronology.",
+   "passageNote": "The secondary account connects Dias with rounding the Cape and retells the change from Cape of Storms to Cape of Good Hope. It does not document a landing at this point.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. No direct reading of João de Barros. The Cape is a landmark, not the southernmost tip of Africa. Naming priority is not independently verified."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Dias expedition in a secondary chronology",
+  "retrospective": true,
+  "evidenceYear": 2019,
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "latin-india-gama",
@@ -769,20 +1741,46 @@
   "featureId": "india",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1498,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "diaz-da-gama",
-    "locator": "Roteiro of da Gama's first voyage"
+    "locator": "Calecut, 20–21 and 27 May"
    }
   ],
-  "description": "Vasco da Gama reached Calicut in 1498.",
+  "description": "The pilot mistakes another coastal town for Calicut. People in local boats point it out, and a pilot later directs the fleet to the anchorage at Pandarani.",
   "historicalName": "Calecut / India",
-  "howKnown": "Voyage of Vasco da Gama",
-  "earliestPossibleYear": 1498,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
-  "transmissionId": "portuguese-india-route"
+  "transmissionId": "portuguese-india-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+   "edition": "Anonymous Roteiro, tr. E. G. Ravenstein (1898), Project Gutenberg 46440. Only the journal was used.",
+   "passageNote": "The pilot mistakes another coastal town for Calicut. People in local boats point it out, and a pilot later directs the fleet to the anchorage at Pandarani.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Retain the year of the encounter. The account does not establish a European priority, general diffusion or a survey of the coast.",
+   "corrections": [
+    "Delimited the event to the crew and their local interlocutors. No priority inferred."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Participants in the Portuguese fleet of 1497–99"
  },
  {
   "id": "latin-india-gama-2",
@@ -790,20 +1788,46 @@
   "featureId": "calicut",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1498,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "diaz-da-gama",
-    "locator": "Roteiro of da Gama's first voyage"
+    "locator": "Calecut, 21 May, encounter with two men from Tunis"
    }
   ],
-  "description": "Vasco da Gama reached Calicut in 1498.",
+  "description": "A man sent ashore at Calicut meets two men from Tunis who speak Castilian and Genoese. They ask why the ships came.",
   "historicalName": "Calecut",
-  "howKnown": "Voyage of Vasco da Gama",
-  "earliestPossibleYear": 1498,
-  "coverage": "coastal",
-  "transmissionId": "portuguese-india-route"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "transmissionId": "portuguese-india-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+   "edition": "Anonymous Roteiro, tr. E. G. Ravenstein (1898), Project Gutenberg 46440. Only the journal was used.",
+   "passageNote": "A man sent ashore at Calicut meets two men from Tunis who speak Castilian and Genoese. They ask why the ships came.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Retain the year of the encounter. The account does not establish a European priority, general diffusion or a survey of the coast.",
+   "corrections": [
+    "Delimited the event to the crew and their local interlocutors. No priority inferred."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Participants in the Portuguese fleet of 1497–99"
  },
  {
   "id": "latin-europe-east-africa-coast-visited-1498",
@@ -811,19 +1835,45 @@
   "featureId": "swahili-coast-portuguese-1498",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1498,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "diaz-da-gama",
-    "locator": "Roteiro (Mozambique, Mombasa, Malindi)"
+    "locator": "Moçambique [92], Mombaça 7 April, Malindi 15 and 24 April"
    }
   ],
-  "description": "Portuguese ships under Vasco da Gama called at Mozambique, Mombasa and Malindi: the first documented visit by Latin Europeans.",
+  "description": "The journal records meetings aboard off Mozambique Island, anchoring outside Mombasa and leaving Malindi with a pilot supplied by its ruler.",
   "historicalName": "Terra dos Mouros",
-  "earliestPossibleYear": 1498,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
-  "interpretationNotes": "'First' is from the Latin-European perspective only. The coast was already part of Indian Ocean trade and known to its own Swahili towns, to Arab and Indian merchants, and had been visited by Ibn Battuta in the 1330s (see the ibn-battuta perspective); this atlas does not treat 1498 as a discovery."
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/46440/pg46440.txt",
+   "edition": "Anonymous Roteiro, tr. E. G. Ravenstein (1898), Project Gutenberg 46440. Only the journal was used.",
+   "passageNote": "The journal records meetings aboard off Mozambique Island, anchoring outside Mombasa and leaving Malindi with a pilot supplied by its ruler.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Retain the year of the encounter. The account does not establish a European priority, general diffusion or a survey of the coast.",
+   "corrections": [
+    "Delimited the event to the crew and their local interlocutors. No priority inferred."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Participants in the Portuguese fleet of 1497–99"
  },
  {
   "id": "latin-europe-bahamas-visited-1493",
@@ -831,23 +1881,45 @@
   "featureId": "bahamas",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 on the first voyage"
-   },
-   {
-    "sourceId": "columbus-diario",
-    "locator": "12 Oct – Dec 1492"
+    "locator": "Santángel, p. 263, first four names"
    }
   ],
-  "description": "The islands were visited by Columbus's fleet in 1492, and the news spread across Europe in 1493.",
+  "description": "The 1493 letter lists Guanaham and the following islands under the names assigned by the expedition.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's first voyage",
-  "earliestPossibleYear": 1492,
-  "transmissionId": "columbus-first-voyage"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "transmissionId": "columbus-first-voyage",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The 1493 letter lists Guanaham and the following islands under the names assigned by the expedition.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-cuba-visited-1493",
@@ -855,23 +1927,45 @@
   "featureId": "cuba",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 on the first voyage"
-   },
-   {
-    "sourceId": "columbus-diario",
-    "locator": "12 Oct – Dec 1492"
+    "locator": "Santángel, p. 263, Juana"
    }
   ],
-  "description": "The islands were visited by Columbus's fleet in 1492, and the news spread across Europe in 1493.",
+  "description": "The 1493 letter describes following the coast of Juana westward and seeing small settlements.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's first voyage",
-  "earliestPossibleYear": 1492,
-  "transmissionId": "columbus-first-voyage"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "transmissionId": "columbus-first-voyage",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The 1493 letter describes following the coast of Juana westward and seeing small settlements.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-hispaniola-visited-1493",
@@ -879,23 +1973,45 @@
   "featureId": "hispaniola",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 on the first voyage"
-   },
-   {
-    "sourceId": "columbus-diario",
-    "locator": "12 Oct – Dec 1492"
+    "locator": "Santángel, p. 264, La Spañola"
    }
   ],
-  "description": "The islands were visited by Columbus's fleet in 1492, and the news spread across Europe in 1493.",
+  "description": "The letter describes crossing east to Española and following its northern shore.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's first voyage",
-  "earliestPossibleYear": 1492,
-  "transmissionId": "columbus-first-voyage"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "transmissionId": "columbus-first-voyage",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The letter describes crossing east to Española and following its northern shore.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-bahamas-misconception-1493",
@@ -903,28 +2019,47 @@
   "featureId": "bahamas",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 (the islands are of 'the Indies')"
-   },
-   {
-    "sourceId": "flint-1992",
-    "locator": "Interpretation"
-   },
-   {
-    "sourceId": "waldseemuller",
-    "locator": "1507 map showing a separate New World"
+    "locator": "Santángel, p. 263, Indies and Guanaham"
    }
   ],
-  "description": "The islands were called the Indies and thought to lie off Asia. After 1507 cartographers began to depict a separate New World.",
+  "description": "The writer includes the first islands in his claim to have crossed to the Indies. The identification belongs to the letter.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's report",
-  "earliestPossibleYear": 1493,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "validUntilYear": 1507,
-  "interpretationNotes": "Not unanimous: informed scholars debated this from the start."
+  "interpretationNotes": "1507 limits this display of a competing reading. It does not date a general change of belief.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The writer includes the first islands in his claim to have crossed to the Indies. The identification belongs to the letter.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "The 1493 letter tradition in Europe",
+  "endKind": "attestation_ends"
  },
  {
   "id": "latin-europe-cuba-misconception-1493",
@@ -932,28 +2067,47 @@
   "featureId": "cuba",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 (the islands are of 'the Indies')"
-   },
-   {
-    "sourceId": "flint-1992",
-    "locator": "Interpretation"
-   },
-   {
-    "sourceId": "waldseemuller",
-    "locator": "1507 map showing a separate New World"
+    "locator": "Santángel, p. 263, Juana as possible Cathay"
    }
   ],
-  "description": "The islands were called the Indies and thought to lie off Asia. After 1507 cartographers began to depict a separate New World.",
+  "description": "The letter entertains the possibility that Juana was part of the mainland of Cathay.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's report",
-  "earliestPossibleYear": 1493,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "validUntilYear": 1507,
-  "interpretationNotes": "Not unanimous: informed scholars debated this from the start."
+  "interpretationNotes": "1507 limits this display of a competing reading. It does not date a general change of belief.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The letter entertains the possibility that Juana was part of the mainland of Cathay.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "The 1493 letter tradition in Europe",
+  "endKind": "attestation_ends"
  },
  {
   "id": "latin-europe-hispaniola-misconception-1493",
@@ -961,28 +2115,47 @@
   "featureId": "hispaniola",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Letter of 1493 (the islands are of 'the Indies')"
-   },
-   {
-    "sourceId": "flint-1992",
-    "locator": "Interpretation"
-   },
-   {
-    "sourceId": "waldseemuller",
-    "locator": "1507 map showing a separate New World"
+    "locator": "Santángel, pp. 263–264, Indies and La Spañola"
    }
   ],
-  "description": "The islands were called the Indies and thought to lie off Asia. After 1507 cartographers began to depict a separate New World.",
+  "description": "The letter includes Española among the islands reached on what it calls a voyage to the Indies.",
   "historicalName": "Indias",
-  "howKnown": "Columbus's report",
-  "earliestPossibleYear": 1493,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "validUntilYear": 1507,
-  "interpretationNotes": "Not unanimous: informed scholars debated this from the start."
+  "interpretationNotes": "1507 limits this display of a competing reading. It does not date a general change of belief.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "The letter includes Española among the islands reached on what it calls a voyage to the Indies.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to the printed report of 1493. Neither continental circulation nor a universal correction in 1507 is inferred."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "The 1493 letter tradition in Europe",
+  "endKind": "attestation_ends"
  },
  {
   "id": "latin-europe-lesser-antilles-visited-1493",
@@ -990,17 +2163,46 @@
   "featureId": "lesser-antilles",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1493,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "columbus-writings",
-    "locator": "Second voyage (1493–96)"
+    "sourceId": "chanca-1494",
+    "locator": "3 November 1493, p. 285, first two islands and harbour search"
    }
   ],
-  "description": "Visited on Columbus's second voyage.",
-  "historicalName": "Caribes",
-  "earliestPossibleYear": 1493
+  "description": "Chanca describes six islands in view and a search for a harbour along the first mountainous shore. The editor identifies Dominica.",
+  "historicalName": null,
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+   "passageNote": "Chanca describes six islands in view and a search for a harbour along the first mountainous shore. The editor identifies Dominica.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Used the shipboard physician’s account and the observed year, separating the editorial identification."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "accessibility",
+   "environment"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account",
+  "retrospective": true,
+  "evidenceYear": 1494
  },
  {
   "id": "latin-europe-greater-antilles-other-visited-1494",
@@ -1008,17 +2210,44 @@
   "featureId": "greater-antilles-other",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1494,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "columbus-writings",
-    "locator": "Second voyage (1493–96)"
+    "sourceId": "columbus-cuba-oath",
+    "locator": "pp. 162–163, Jamayca before the return to Juana"
    }
   ],
-  "description": "Visited on Columbus's second voyage.",
-  "historicalName": "Jamaica / San Juan",
-  "earliestPossibleYear": 1493
+  "description": "The notary records the passage along Jamaica from east to west before the return to Cuba.",
+  "historicalName": "Jamayca",
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.mercaba.es/america/asentamientos_de_colon_de_fernandez_de_navarrete.pdf",
+   "edition": "Fernández de Navarrete, Colección de los viajes, t. II, pp. 162–164, PDF pp. 166–168.",
+   "passageNote": "The notary records the passage along Jamaica from east to west before the return to Cuba.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Separated Jamaica from Puerto Rico. Their voyages have different dates and evidence."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "direction",
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-venezuela-paria-visited-1498",
@@ -1026,18 +2255,44 @@
   "featureId": "venezuela-paria",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1498,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Third voyage letter (1498)"
+    "locator": "Third voyage, passage north from Punta del Arenal to the channel between Trinidad and Gracia"
    }
   ],
-  "description": "The coast of Paria was visited on the third voyage.",
+  "description": "Columbus reports a narrow channel between Trinidad and the land he calls Gracia, with strong currents and fresh water.",
   "historicalName": "Tierra de Gracia",
-  "earliestPossibleYear": 1498,
-  "coverage": "coastal"
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/selectlettersch00colugoog/selectlettersch00colugoog_djvu.txt",
+   "edition": "R. H. Major, Select Letters of Christopher Columbus, Hakluyt Society, third voyage letter, English with Spanish text. Internet Archive scan.",
+   "passageNote": "Columbus reports a narrow channel between Trinidad and the land he calls Gracia, with strong currents and fresh water.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Limited to a maritime observation rather than an inland landing."
+   ]
+  },
+  "dimensions": [
+   "accessibility",
+   "environment"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-central-america-coast-visited-1502",
@@ -1045,18 +2300,46 @@
   "featureId": "central-america-coast",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1502,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "columbus-writings",
-    "locator": "Lettera rarissima (1503)"
+    "locator": "Fourth voyage, Cariay and the guides to Carambaru, pp. 393–394"
    }
   ],
-  "description": "The coast from Honduras to Panama was explored on the fourth voyage.",
-  "historicalName": "Veragua",
-  "earliestPossibleYear": 1502,
-  "coverage": "coastal"
+  "description": "Columbus reports stopping for repairs at Cariay and two local guides taking him to Carambaru. He hears the name Veragua on this leg.",
+  "historicalName": "Cariay and Carambaru",
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to Santángel or fourth voyage letter as specified.",
+   "passageNote": "Columbus reports stopping for repairs at Cariay and two local guides taking him to Carambaru. He hears the name Veragua on this leg.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "Distinguished the 1502 coastal leg from the entry into a harbour at Veragua on Epiphany 1503 (p. 400)."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account",
+  "retrospective": true,
+  "evidenceYear": 1503
  },
  {
   "id": "latin-europe-northeast-north-america-visited-1497",
@@ -1069,18 +2352,42 @@
   "citations": [
    {
     "sourceId": "cabot-records",
-    "locator": "Letters on Cabot's voyage (1497)"
+    "locator": "Pasqualigo to his brothers, p. 423"
    }
   ],
-  "description": "John Cabot's ship, sailing from Bristol, reached a coast in the north-west Atlantic. The exact landfall is debated.",
-  "historicalName": "Terra Nova",
-  "howKnown": "Voyage of John Cabot",
-  "earliestPossibleYear": 1497,
+  "description": "Pasqualigo reports a Bristol ship’s return, a landing and signs of inhabitants. He relays a claim about the Great Khan’s territory. The place is uncertain.",
+  "historicalName": null,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
-  "supersedes": [
-   "latin-neamerica-mentioned-adam"
+  "supersedes": [],
+  "interpretationNotes": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Pasqualigo to his brothers.",
+   "passageNote": "Pasqualigo reports a Bristol ship’s return, a landing and signs of inhabitants. He relays a claim about the Great Khan’s territory. The place is uncertain.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+   "corrections": [
+    "A reported landfall cannot supersede the different account of Vinland. Removed the implied correction."
+   ]
+  },
+  "dimensions": [
+   "existence",
+   "accessibility"
   ],
-  "interpretationNotes": "Landfall (Newfoundland, Cape Breton, Labrador) debated."
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the expedition in this account"
  },
  {
   "id": "latin-europe-brazil-visited-1500",
@@ -1088,18 +2395,43 @@
   "featureId": "cabral-landfall",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1500,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "caminha",
-    "locator": "Letter to King Manuel"
+    "locator": "Letter, account of 21–23 April, Monte Pascoal and Coelho’s boat, followed by the landing near the river mouth"
    }
   ],
-  "description": "Cabral's fleet landed on the Brazilian coast in 1500.",
+  "description": "Caminha describes a high rounded mountain named Monte Pascoal, the approach by boat and people gathering on the beach near the river mouth.",
   "historicalName": "Terra de Vera Cruz",
-  "earliestPossibleYear": 1500,
-  "coverage": "point"
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://portal.iterpa.pa.gov.br/wp-content/uploads/2021/02/CARTA-DO-ESCRIVAO-PERO-VAZ-DE-CAMINHA-1o-MAIO-1500.pdf",
+   "edition": "Letter to Manuel, 1 May 1500, Portuguese transcription hosted by ITERPA, Pará.",
+   "passageNote": "Caminha describes a high rounded mountain named Monte Pascoal, the approach by boat and people gathering on the beach near the river mouth.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Use an approximate coastal locality. The text does not fix a modern landing coordinate or represent the experience of people on shore.",
+   "corrections": [
+    "Use an approximate coastal locality. The text does not fix a modern landing coordinate or represent the experience of people on shore."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Members of the Portuguese fleet"
  },
  {
   "id": "latin-europe-tenochtitlan-visited-1519",
@@ -1138,5 +2470,89 @@
    "uncertainty": "Cortes' spelling in MacNutt's translation is 'Temixtitan'; the exact entry date (8 Nov) is stated in the same letter. 'Entered' is Cortes' own claim."
   },
   "interpretationNotes": "Cortes' second letter is the Spanish conqueror's report, not Mexica knowledge. Verified in MacNutt 1908; the exact entry date of 8 November 1519 appears in the same letter."
+ },
+ {
+  "id": "latin-europe-borinquen-1493",
+  "perspectiveId": "latin-europe",
+  "featureId": "borinquen",
+  "firstDocumentedYear": 1493,
+  "evidenceBasis": "direct_evidence",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "chanca-1494",
+    "locator": "Chanca pp. 294–295 and editorial n. 294-2"
+   }
+  ],
+  "description": "Chanca records sailing along Burenquen for a day and staying for two. He distinguishes those who went ashore from the expedition as a whole.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "The second voyage as reported by Chanca",
+  "knowledgeType": "visited",
+  "evidenceYear": 1494,
+  "retrospective": true,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+   "passageNote": "Chanca records sailing along Burenquen for a day and staying for two. He distinguishes those who went ashore from the expedition as a whole.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Puerto Rico is an editorial identification. The dot locates the island, not a particular landing. No claim that Columbus personally went ashore."
+  }
+ },
+ {
+  "id": "latin-europe-massawa-1520",
+  "perspectiveId": "latin-europe",
+  "featureId": "massawa",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1520,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "alvares",
+    "locator": "Opening chapters, the fleet at Masawa, 7 April 1520"
+   }
+  ],
+  "description": "A Portuguese fleet reached the island of Masawa on 7 April 1520 and found it empty. Its people had carried their goods to the mainland, two crossbow shots away.",
+  "coverage": "point",
+  "dimensions": [
+   "location",
+   "accessibility"
+  ],
+  "subgroup": "The embassy of Rodrigo de Lima",
+  "retrospective": true,
+  "evidenceYear": 1540,
+  "attribution": "profession_accessible",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+   "edition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society, Internet Archive OCR.",
+   "passageNote": "A Portuguese fleet reached the island of Masawa on 7 April 1520 and found it empty. Its people had carried their goods to the mainland, two crossbow shots away.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The narrative was printed in 1540. It gives the visitors’ view of why the islanders left."
+  }
  }
 ]

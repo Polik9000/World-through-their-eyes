@@ -1,0 +1,162 @@
+[
+ {
+  "id": "salt-caravans-timbuktu-1455",
+  "perspectiveId": "salt-caravans",
+  "featureId": "timbuktu",
+  "firstDocumentedYear": 1455,
+  "evidenceBasis": "plausible_estimate",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cadamosto",
+    "locator": "IV.III, Tegazza and Tombuctu, n. 1"
+   }
+  ],
+  "description": "The account reckons forty days on horseback to Timbuktu from Tegazza. The departure point is contested even in the edition’s notes.",
+  "coverage": "point",
+  "confidence": "uncertain",
+  "dimensions": [
+   "distance"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Possible knowledge among caravan traders",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+   "passageNote": "The account reckons forty days on horseback to Timbuktu from Tegazza. The departure point is contested even in the edition’s notes.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The route is reported by the writer. Knowledge at Timbuktu is inferred, and goods might pass through several hands. Exclude the precise shares and the silent barter anecdote."
+  }
+ },
+ {
+  "id": "salt-caravans-tunis-1455",
+  "perspectiveId": "salt-caravans",
+  "featureId": "tunis",
+  "firstDocumentedYear": 1455,
+  "evidenceBasis": "plausible_estimate",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cadamosto",
+    "locator": "IV.III, gold via Toet"
+   }
+  ],
+  "description": "The text describes gold reaching Tunis by way of Timbuktu and Toet. Traders may have known the next market without knowing the coast.",
+  "coverage": "point",
+  "confidence": "uncertain",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Possible knowledge among caravan traders",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+   "passageNote": "The text describes gold reaching Tunis by way of Timbuktu and Toet. Traders may have known the next market without knowing the coast.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The route is reported by the writer. Knowledge at Timbuktu is inferred, and goods might pass through several hands. Exclude the precise shares and the silent barter anecdote."
+  }
+ },
+ {
+  "id": "salt-caravans-oran-1455",
+  "perspectiveId": "salt-caravans",
+  "featureId": "oran",
+  "firstDocumentedYear": 1455,
+  "evidenceBasis": "plausible_estimate",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cadamosto",
+    "locator": "IV.III, gold via Hoden"
+   }
+  ],
+  "description": "The account places Oran on a different branch via Hoden. The list includes several destinations on that branch.",
+  "coverage": "point",
+  "confidence": "uncertain",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Possible knowledge among caravan traders",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+   "passageNote": "The account places Oran on a different branch via Hoden. The list includes several destinations on that branch.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The route is reported by the writer. Knowledge at Timbuktu is inferred, and goods might pass through several hands. Exclude the precise shares and the silent barter anecdote."
+  }
+ },
+ {
+  "id": "salt-caravans-arguin-1455",
+  "perspectiveId": "salt-caravans",
+  "featureId": "arguin",
+  "firstDocumentedYear": 1455,
+  "evidenceBasis": "plausible_estimate",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "cadamosto",
+    "locator": "IV.III, barter with the Portuguese"
+   }
+  ],
+  "description": "One reported outlet for gold from Hoden was Arguin, where it could be exchanged with Portuguese traders.",
+  "coverage": "point",
+  "confidence": "uncertain",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Possible knowledge among caravan traders",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+   "passageNote": "One reported outlet for gold from Hoden was Arguin, where it could be exchanged with Portuguese traders.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The route is reported by the writer. Knowledge at Timbuktu is inferred, and goods might pass through several hands. Exclude the precise shares and the silent barter anecdote."
+  }
+ }
+]

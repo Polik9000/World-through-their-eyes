@@ -1,0 +1,362 @@
+[
+ {
+  "id": "diu-seafarers-aden-1516",
+  "perspectiveId": "diu-seafarers",
+  "featureId": "aden",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Duy, opening list of outward sailings, Aden"
+   }
+  ],
+  "description": "Aden appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Seafarers of Diu",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Aden appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. The listed ports are alternatives. No direct nonstop voyage or return is assumed."
+  }
+ },
+ {
+  "id": "diu-seafarers-zaila-1516",
+  "perspectiveId": "diu-seafarers",
+  "featureId": "zaila",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Duy, opening list of outward sailings, Zeyla"
+   }
+  ],
+  "description": "Zeila appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Seafarers of Diu",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Zeila appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. The listed ports are alternatives. No direct nonstop voyage or return is assumed."
+  }
+ },
+ {
+  "id": "diu-seafarers-berbera-1516",
+  "perspectiveId": "diu-seafarers",
+  "featureId": "berbera",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Duy, opening list of outward sailings, Barbara"
+   }
+  ],
+  "description": "Berbera appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Seafarers of Diu",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Berbera appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. The listed ports are alternatives. No direct nonstop voyage or return is assumed."
+  }
+ },
+ {
+  "id": "diu-seafarers-mogadishu-1516",
+  "perspectiveId": "diu-seafarers",
+  "featureId": "mogadishu",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Duy, opening list of outward sailings, Magadoxo"
+   }
+  ],
+  "description": "Mogadishu appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Seafarers of Diu",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Mogadishu appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. The listed ports are alternatives. No direct nonstop voyage or return is assumed."
+  }
+ },
+ {
+  "id": "diu-seafarers-barawa-1516",
+  "perspectiveId": "diu-seafarers",
+  "featureId": "barawa",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Duy, opening list of outward sailings, Brava"
+   }
+  ],
+  "description": "Barawa appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Seafarers of Diu",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Barawa appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. The listed ports are alternatives. No direct nonstop voyage or return is assumed."
+  }
+ },
+ {
+  "id": "diu-seafarers-malindi-1516",
+  "perspectiveId": "diu-seafarers",
+  "featureId": "malindi",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Duy, opening list of outward sailings, Melinde"
+   }
+  ],
+  "description": "Malindi appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Seafarers of Diu",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Malindi appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. The listed ports are alternatives. No direct nonstop voyage or return is assumed."
+  }
+ },
+ {
+  "id": "diu-seafarers-mombasa-1516",
+  "perspectiveId": "diu-seafarers",
+  "featureId": "mombasa",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Duy, opening list of outward sailings, Mombaza"
+   }
+  ],
+  "description": "Mombasa appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Seafarers of Diu",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Mombasa appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. The listed ports are alternatives. No direct nonstop voyage or return is assumed."
+  }
+ },
+ {
+  "id": "diu-seafarers-hormuz-1516",
+  "perspectiveId": "diu-seafarers",
+  "featureId": "hormuz",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Duy, opening list of outward sailings, Ormuz"
+   }
+  ],
+  "description": "Hormuz appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Seafarers of Diu",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "Hormuz appears among the destinations of people sailing from Diu. The account gives no sequence of calls.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. The listed ports are alternatives. No direct nonstop voyage or return is assumed."
+  }
+ },
+ {
+  "id": "diu-seafarers-diu-1516",
+  "perspectiveId": "diu-seafarers",
+  "featureId": "diu",
+  "firstDocumentedYear": 1516,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "barbosa-stanley",
+    "locator": "Duy, opening and return cargoes"
+   }
+  ],
+  "description": "The harbour received shipping from Malabar and other ports. The text distinguishes cargoes brought to Diu from the horses, grain and cloth loaded for return voyages.",
+  "coverage": "point",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Crews and traders at Diu",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/38253/pg38253.txt",
+   "edition": "H. E. J. Stanley (tr.), Hakluyt Society (1866), Gutenberg 38253, section headings and opening paragraphs. See introduction on attribution and dating.",
+   "passageNote": "The harbour received shipping from Malabar and other ports. The text distinguishes cargoes brought to Diu from the horses, grain and cloth loaded for return voyages.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Early sixteenth-century compilation, attributed authorship. The date samples the text, not an individual voyage. Different crews can account for different ports. Points identify vicinity only. "
+  }
+ }
+]

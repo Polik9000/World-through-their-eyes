@@ -1,0 +1,127 @@
+[
+ {
+  "id": "island-informants-bahamas-1492",
+  "perspectiveId": "island-informants",
+  "featureId": "bahamas",
+  "firstDocumentedYear": 1492,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-diario",
+    "locator": "15 October, canoe between Santa Maria and Fernandina, p. 117"
+   }
+  ],
+  "description": "The journal describes a man paddling alone between islands. An earlier stop inferred from beads in his basket is less certain.",
+  "coverage": "coastal",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity",
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Different island travellers reported by the fleet",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+   "passageNote": "The journal describes a man paddling alone between islands. An earlier stop inferred from beads in his basket is less certain.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The written witness mediates both the identification and the agency of the people aboard. No ethnic assignment or shared itinerary is assumed."
+  }
+ },
+ {
+  "id": "island-informants-cuba-1492",
+  "perspectiveId": "island-informants",
+  "featureId": "cuba",
+  "firstDocumentedYear": 1492,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "columbus-diario",
+    "locator": "24 and 26 October, signs and canoe time"
+   }
+  ],
+  "description": "The journal attributes a canoe journey estimate of a day and a half to people aboard. The equation of Cuba with Cipango is Columbus’s.",
+  "coverage": "coastal",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity",
+   "distance"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Different island travellers reported by the fleet",
+  "knowledgeType": "indirect_report",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Journal as abridged by Las Casas, not the lost autograph.",
+   "passageNote": "The journal attributes a canoe journey estimate of a day and a half to people aboard. The equation of Cuba with Cipango is Columbus’s.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The written witness mediates both the identification and the agency of the people aboard. No ethnic assignment or shared itinerary is assumed."
+  }
+ },
+ {
+  "id": "island-informants-hispaniola-1493",
+  "perspectiveId": "island-informants",
+  "featureId": "hispaniola",
+  "firstDocumentedYear": 1493,
+  "evidenceBasis": "scholarly_generalization",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "chanca-1494",
+    "locator": "p. 295, first sighting after Burenquen"
+   }
+  ],
+  "description": "Chanca credits Indigenous women aboard with recognising Española when veterans of the previous voyage did not recognise the land.",
+  "coverage": "coastal",
+  "confidence": "probable",
+  "dimensions": [
+   "connectivity",
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Different island travellers reported by the fleet",
+  "knowledgeType": "indirect_report",
+  "evidenceYear": 1494,
+  "retrospective": true,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+   "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+   "passageNote": "Chanca credits Indigenous women aboard with recognising Española when veterans of the previous voyage did not recognise the land.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The written witness mediates both the identification and the agency of the people aboard. No ethnic assignment or shared itinerary is assumed."
+  }
+ }
+]

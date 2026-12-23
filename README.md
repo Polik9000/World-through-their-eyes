@@ -57,13 +57,13 @@ Development branch snapshot, 21 December 2026. The public link follows the last 
 
 | Content | Count |
 |---|---:|
-| Perspectives (including the aggregate perspective) | 31 |
-| Historical claims | 570 |
-| Geographical features | 309 |
-| Atlas sources | 153 |
-| Settlement areas / dated information channels | 95 / 75 |
-| Local contact events / directions within those channels | 22 / 37 |
-| Contact / modern reference entries (separate bibliographies) | 34 / 16 |
+| Perspectives (including the aggregate perspective) | 53 |
+| Historical claims | 682 |
+| Geographical features | 396 |
+| Atlas sources | 172 |
+| Settlement areas / dated information channels | 95 / 111 |
+| Local contact events / directions within those channels | 43 / 73 |
+| Contact / modern reference entries (separate bibliographies) | 54 / 16 |
 | Historical Worldview schematics / annotated details | 5 / 15 |
 | Historical events | 33 |
 | Transmission records | 14 |
@@ -77,12 +77,12 @@ The current claim chronology extends approximately from 2480 BCE to 1803 CE. Cov
 
 | Claim verification level | Claims |
 |---|---:|
-| Passage checked with AI assistance | 376 |
-| Locator confirmed only | 20 |
-| Unreviewed | 174 |
+| Passage checked with AI assistance | 682 |
+| Locator confirmed only | 0 |
+| Unreviewed | 0 |
 | Expert reviewed | 0 |
 
-An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **194 claims still await passage-level verification** (174 unreviewed and 20 with only the locator confirmed). See the [research queue](data/research/queue.json).
+An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **0 claims still await passage-level verification** (0 unreviewed and 0 with only the locator confirmed). See the [research queue](data/research/queue.json).
 
 The dataset is Eurasia-centred, with more limited evidence for Africa, the Americas and the Pacific. Some geographical shapes are approximate modern outlines or schematic circles. Historical reproductions are currently loaded from external Wikimedia Commons URLs and may fail to load. The Czech dataset text is a translation overlay; consult the cited original editions for research.
 

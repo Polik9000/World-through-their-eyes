@@ -1,0 +1,1639 @@
+{
+ "batch": "2026-12-23-last-queue",
+ "checkedOn": "2026-12-23",
+ "checkedBy": "ai_assistant",
+ "method": "Read the named passages in the editions listed per claim, mostly archive.org OCR. This batch clears the 27 claims left in the queue and adds 14 records from the same passages. Copyrighted or gated works were not used beyond what was open; for Levtzion only the abstract was read.",
+ "claims": {
+  "abbasid-india-visited-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+    "passageNote": "Ships from Siraf sailed by way of Muscat to Kulam of Malaya in about a month of moderate wind. Ships bound for China paid a transit duty there.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows. Kulam of Malaya is conventionally placed at Quilon.",
+    "corrections": [
+     "Narrowed from both Indian coasts to the one port the passage names."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I [16–17], Muscat to Kulam of Malaya"
+     }
+    ],
+    "description": "Ships from Siraf sailed by way of Muscat to Kulam of Malaya in about a month of moderate wind. Ships bound for China paid a transit duty there.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "accessibility"
+    ],
+    "subgroup": "Merchants and mariners of the Gulf–China route in the 851 account",
+    "attribution": "profession_accessible"
+   }
+  },
+  "abbasid-golden-chersonese-visited-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+    "passageNote": "The route ran from Langabalus to Kalah-bar, about a month from Kulam, and then ten days to Tiyuma. Ships took on well water at these stops.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows. Kalah has been placed at Kedah, Kra and elsewhere on the peninsula.",
+    "corrections": [
+     "Named the stages and distances; dropped the start of 750."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I [18–19], Langabalus, Kalah-bar and Tiyuma"
+     }
+    ],
+    "description": "The route ran from Langabalus to Kalah-bar, about a month from Kulam, and then ten days to Tiyuma. Ships took on well water at these stops.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "distance"
+    ],
+    "subgroup": "Merchants and mariners of the Gulf–China route in the 851 account",
+    "interpretationNotes": "Kalah's identification (Kedah, Kra isthmus) is debated.",
+    "attribution": "profession_accessible"
+   }
+  },
+  "abbasid-china-visited-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+    "passageNote": "Ships passed the Gates of China and anchored at Khanfu, the city Arab merchants visited. Abu Zayd reports that its sack in 878 killed Muslims, Jews, Christians and Zoroastrians who traded there and broke off the voyages.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Book I is dated 851 by Abu Zayd, who wrote later. His figure of 120,000 dead is hearsay. Khanfu is conventionally Guangzhou.",
+    "corrections": [
+     "Limited to one port. The report of the sack belongs to the later continuation, not to 851."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I [20–21], the Gates of China and Khanfu"
+     },
+     {
+      "sourceId": "sulayman",
+      "locator": "Book II [61–63], Abu Zayd on the date and the fall of Khanfu"
+     }
+    ],
+    "description": "Ships passed the Gates of China and anchored at Khanfu, the city Arab merchants visited. Abu Zayd reports that its sack in 878 killed Muslims, Jews, Christians and Zoroastrians who traded there and broke off the voyages.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "accessibility"
+    ],
+    "subgroup": "Merchants and mariners of the Gulf–China route in the 851 account",
+    "attribution": "profession_accessible"
+   }
+  },
+  "abbasid-volga-bulgaria-visited-922": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt",
+    "edition": "M. Canard (tr.), Ibn Fadlân, Voyage chez les Bulgares de la Volga, Internet Archive OCR.",
+    "passageNote": "The embassy left Baghdad on 21 June 921 and reached the king of the Volga Bulgars on 12 May 922, seventy days after leaving Jurjaniya.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The dates are the translator’s conversions. The king’s camp is not a fixed site and the drawn circle is schematic. The report shows what one party saw.",
+    "corrections": [
+     "Replaced the start of 921 with the date of arrival and limited the holder to the embassy."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-fadlan",
+      "locator": "Departure from Baghdad, 11 Safar 309; arrival, 12 Muharram 310 (Canard p. 87)"
+     }
+    ],
+    "description": "The embassy left Baghdad on 21 June 921 and reached the king of the Volga Bulgars on 12 May 922, seventy days after leaving Jurjaniya.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "partial",
+    "confidence": "secure",
+    "dimensions": [
+     "connectivity",
+     "distance"
+    ],
+    "subgroup": "Members of the caliphal embassy of 921–922",
+    "attribution": "profession_accessible"
+   }
+  },
+  "abbasid-west-africa-sudan-reliable-977": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+    "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+    "passageNote": "Ibn Hawqal gives travel times from Sijilmasa to Awdaghust and on to Ghana and Kugha, and describes merchants whose caravans traded with Bilad al-Sudan south of the desert.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The book was revised over decades, so 977 is only a sample date. Levtzion argues, in the abstract read here, that Ibn Hawqal gathered his Saharan reports north of the desert and never crossed it.",
+    "corrections": [
+     "Changed from reliable to an indirect report. The passage does not show that the author reached the Sudan."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-hawqal",
+      "locator": "Kramers–Wiet pp. 58, 90–92, 97–98, Awdaghust, Ghana and Kugha"
+     },
+     {
+      "sourceId": "levtzion-1968",
+      "locator": "Abstract"
+     }
+    ],
+    "description": "Ibn Hawqal gives travel times from Sijilmasa to Awdaghust and on to Ghana and Kugha, and describes merchants whose caravans traded with Bilad al-Sudan south of the desert.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "knowledgeType": "indirect_report",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "distance",
+     "connectivity"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Ibn Hawqal"
+   }
+  },
+  "abbasid-sahara-interior-reliable-977": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+    "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+    "passageNote": "The old road from Egypt to Ghana had been given up because of sandstorms and bandits. Caravans went by Sijilmasa instead, two months from Awdaghust.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The book was revised over decades, so 977 is only a sample date. Levtzion argues, in the abstract read here, that Ibn Hawqal gathered his Saharan reports north of the desert and never crossed it.",
+    "corrections": [
+     "Changed from reliable to an indirect report and named the two routes."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-hawqal",
+      "locator": "Kramers–Wiet pp. 58 and 90, the abandoned Egypt–Ghana road and the Sijilmasa route"
+     },
+     {
+      "sourceId": "levtzion-1968",
+      "locator": "Abstract"
+     }
+    ],
+    "description": "The old road from Egypt to Ghana had been given up because of sandstorms and bandits. Caravans went by Sijilmasa instead, two months from Awdaghust.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "knowledgeType": "indirect_report",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "accessibility"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Ibn Hawqal"
+   }
+  },
+  "abbasid-nile-sources-mentioned-833": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf",
+    "edition": "G. R. Tibbetts, History of Cartography 2.1, chapter 4; entries checked in S. Razia Jafri’s translation (Aligarh thesis, 1967), Internet Archive OCR.",
+    "passageNote": "Al-Khwarizmi’s tables make the Nile rise in the Mountain of the Moon, from which five rivers run into a round lake. Tibbetts notes that the name comes from Ptolemy.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "833 closes the reign of al-Ma’mun and is not a date in the text. The surviving copy is later. The tables place the mountains by coordinates inherited from Ptolemy, not by a visit.",
+    "corrections": [
+     "Added the entry numbers and separated the inherited name from observation."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "khwarizmi",
+      "locator": "Nos. 552–553 and 1607, the Mountain of the Moon and the first lake"
+     },
+     {
+      "sourceId": "tibbetts-1992-ch4",
+      "locator": "Pp. 105–106, the Nile map"
+     }
+    ],
+    "description": "Al-Khwarizmi’s tables make the Nile rise in the Mountain of the Moon, from which five rivers run into a round lake. Tibbetts notes that the name comes from Ptolemy.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "confidence": "probable",
+    "dimensions": [
+     "existence",
+     "location"
+    ],
+    "attribution": "personally_documented",
+    "subgroup": "Al-Khwarizmi"
+   }
+  },
+  "al-idrisi-arabia-reliable-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Al-Idrisi lists the stages and miles of a six-day road from Mecca to Medina and describes Medina’s walls, palms and water supply.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain.",
+    "corrections": [
+     "Limited to the described road instead of the whole peninsula."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate II, section 5, Jaubert I pp. 139–141, Mecca to Medina"
+     }
+    ],
+    "description": "Al-Idrisi lists the stages and miles of a six-day road from Mecca to Medina and describes Medina’s walls, palms and water supply.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "distance"
+    ],
+    "attribution": "personally_documented"
+   }
+  },
+  "al-idrisi-sri-lanka-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Serendib is a large, famous island, eighty parasanges each way, with the mountain where Adam came down and pearl fisheries on its coasts.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The size is far too large.",
+    "corrections": [
+     "Added the locator and the stated size."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate I, section 8, Jaubert I pp. 71–73, Serendib"
+     }
+    ],
+    "description": "Serendib is a large, famous island, eighty parasanges each way, with the mountain where Adam came down and pearl fisheries on its coasts.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "existence",
+     "extent",
+     "environment"
+    ],
+    "attribution": "personally_documented"
+   }
+  },
+  "al-idrisi-korea-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "The islands of Sila are many and close together. Visitors to their city are said to settle and never wish to leave, and gold is plentiful.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. Sila is often read as Silla in Korea, but the text describes islands and names no mainland.",
+    "corrections": [
+     "Moved from an outline of Korea to an unplaced feature, as already done for the Book of Roads."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate I, section 10, Jaubert I p. 94, the islands of Sila"
+     }
+    ],
+    "description": "The islands of Sila are many and close together. Visitors to their city are said to settle and never wish to leave, and gold is plentiful.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "featureId": "sila-report",
+    "confidence": "uncertain",
+    "dimensions": [
+     "existence",
+     "environment"
+    ],
+    "attribution": "personally_documented"
+   }
+  },
+  "al-idrisi-west-africa-sudan-reliable-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Ghana consists of two towns on either side of a river and draws rich merchants. Wangara, eight days away, is an island flooded by the Nile where people gather gold.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The river is a conflation of the Nile with West African rivers.",
+    "corrections": [
+     "Changed from reliable to an indirect report because the account rests on informants and a mistaken river."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate I, section 2, Jaubert I pp. 16–18, Ghana and Wangara"
+     }
+    ],
+    "description": "Ghana consists of two towns on either side of a river and draws rich merchants. Wangara, eight days away, is an island flooded by the Nile where people gather gold.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "knowledgeType": "indirect_report",
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "existence",
+     "environment",
+     "connectivity"
+    ],
+    "attribution": "personally_documented"
+   }
+  },
+  "al-idrisi-sahara-interior-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "On the road from Sijilmasa to Ghana caravans go fourteen days without finding water and carry it on camels.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain.",
+    "corrections": [
+     "Named the route and the waterless stretch."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate I, section 1, Jaubert I p. 11, the Sijilmasa–Ghana desert"
+     }
+    ],
+    "description": "On the road from Sijilmasa to Ghana caravans go fourteen days without finding water and carry it on camels.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "accessibility",
+     "environment"
+    ],
+    "attribution": "personally_documented"
+   }
+  },
+  "al-idrisi-east-africa-coast-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Coastal towns of the Zanj follow one another at sailing distances, with iron mines and hunting. The Zanj have no seagoing ships, and vessels from Oman come to trade.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The statement that the Zanj had no ships is an outsider’s report.",
+    "corrections": [
+     "Added the towns, trade and locator."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate I, section 7, Jaubert I pp. 56–59, the coast of the Zanj"
+     }
+    ],
+    "description": "Coastal towns of the Zanj follow one another at sailing distances, with iron mines and hunting. The Zanj have no seagoing ships, and vessels from Oman come to trade.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "coastal",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity",
+     "environment"
+    ],
+    "attribution": "personally_documented"
+   }
+  },
+  "latin-europe-ethiopia-visited-1520": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+    "edition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society, Internet Archive OCR.",
+    "passageNote": "A Portuguese embassy landed opposite Masawa in April 1520 and travelled to the court of the Ethiopian king, whom they called Prester John. It sailed away in April 1526.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The narrative was printed in 1540. Its party saw one corridor and a moving court. Dates follow the Julian calendar.",
+    "corrections": [
+     "Dropped the claim that this ended a search in Asia, which the passage does not say, and the start of 1493."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "alvares",
+      "locator": "Opening chapters, arrival at Masawa, 7 April 1520; departure, 28 April 1526"
+     }
+    ],
+    "description": "A Portuguese embassy landed opposite Masawa in April 1520 and travelled to the court of the Ethiopian king, whom they called Prester John. It sailed away in April 1526.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "partial",
+    "confidence": "secure",
+    "dimensions": [
+     "connectivity",
+     "politics"
+    ],
+    "subgroup": "The embassy of Rodrigo de Lima",
+    "retrospective": true,
+    "evidenceYear": 1540,
+    "attribution": "profession_accessible"
+   }
+  },
+  "latin-indian-closed": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+    "edition": "P. Gautier Dalché, The Reception of Ptolemy’s Geography, History of Cartography 3.1, chapter 9.",
+    "passageNote": "Angeli’s Latin says the ocean does not flow around the known land except in certain parts. Later readers took Ptolemy to enclose the Indian Ocean, and one corrected him from Portuguese voyages.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Read through Gautier Dalché’s quotations, not in a manuscript. The translation was finished by about 1410. He shows that some early readers already doubted the enclosure.",
+    "corrections": [
+     "Reworded: the Latin text circulated the idea, but readers did not all accept it."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "jacopo-angeli",
+      "locator": "Geography 7.7 in Angeli’s Latin, quoted in Gautier Dalché n. 134"
+     },
+     {
+      "sourceId": "hoc3",
+      "locator": "Ch. 9, opening pages and nn. 134 and 296"
+     }
+    ],
+    "description": "Angeli’s Latin says the ocean does not flow around the known land except in certain parts. Later readers took Ptolemy to enclose the Indian Ocean, and one corrected him from Portuguese voyages.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "confidence": "probable",
+    "dimensions": [
+     "shape",
+     "connectivity"
+    ],
+    "subgroup": "Readers of the Latin Ptolemy",
+    "attribution": "profession_accessible"
+   }
+  },
+  "latin-europe-indian-ocean-indirect_report-1459": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt",
+    "edition": "R. H. Major, The Life of Prince Henry of Portugal (1868), Internet Archive OCR; dating from History of Cartography 3.1, chapter 9.",
+    "passageNote": "An inscription on the map says that in 1420 a ship from the east passed the southern cape of Africa and turned back after two thousand miles of open sea.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Major paraphrases the inscription; the map itself was not read. Gautier Dalché dates the map between 1448 and 1453. Whether the voyage happened is disputed.",
+    "corrections": [
+     "Reduced to what the inscription reports and corrected the citation."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "fra-mauro",
+      "locator": "Inscription at Cavo di Diab, summarised by Major"
+     },
+     {
+      "sourceId": "major-1868",
+      "locator": "Pp. 311–312"
+     },
+     {
+      "sourceId": "hoc3",
+      "locator": "Ch. 9, on Fra Mauro, nn. 212–214"
+     }
+    ],
+    "description": "An inscription on the map says that in 1420 a ship from the east passed the southern cape of Africa and turned back after two thousand miles of open sea.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "confidence": "disputed",
+    "dimensions": [
+     "connectivity",
+     "accessibility"
+    ],
+    "subgroup": "Fra Mauro and his informants",
+    "attribution": "personally_documented"
+   }
+  },
+  "medieval-peasants-britain-visited-1250": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://doi.org/10.1017/S0268416024000183",
+    "edition": "M. Raven, Servile migration and seigniorial reaction in England, Continuity and Change 39 (2024), open access.",
+    "passageNote": "Of 21 recorded moves by serfs from two Essex manors, almost half ended within nine miles and almost three quarters within twenty. A few went more than forty miles.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The rolls cover 1336–1361 and record serfs living away from the manor, not daily travel. The sample is small and concerns only two manors in Essex.",
+    "corrections": [
+     "Replaced a general textbook citation with counted court-roll evidence and moved the date from 1250 to 1336."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "raven-2024",
+      "locator": "Pp. 108–109, table 2, and notes 58–62"
+     }
+    ],
+    "description": "Of 21 recorded moves by serfs from two Essex manors, almost half ended within nine miles and almost three quarters within twenty. A few went more than forty miles.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "firstDocumentedYear": 1336,
+    "evidenceType": "secondary_academic",
+    "evidenceBasis": "scholarly_generalization",
+    "coverage": "local",
+    "confidence": "probable",
+    "dimensions": [
+     "distance",
+     "accessibility"
+    ],
+    "subgroup": "Serfs of Great Waltham and High Easter, Essex",
+    "attribution": "community_accessible"
+   }
+  },
+  "medieval-peasants-jerusalem-mentioned-1100": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/aron-j.-gurevich-categories-of-medieval-culture-1985/Aron%20J.%20Gurevich%20-%20Categories%20of%20Medieval%20Culture%20%281985%29_djvu.txt",
+    "edition": "A. J. Gurevich, Categories of Medieval Culture, tr. G. L. Campbell (1985), Internet Archive OCR.",
+    "passageNote": "Gurevich reports that ordinary people on the First Crusade asked at every town whether it was Jerusalem. For them it was the scene of the Passion more than a point on a map.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "A modern summary of a crusade anecdote by educated writers. It concerns people who left home, not villages in general.",
+    "corrections": [
+     "Replaced an inference about preaching with the passage actually found."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "gurevich-1985",
+      "locator": "Pp. 74–75, Macrocosm and microcosm"
+     }
+    ],
+    "description": "Gurevich reports that ordinary people on the First Crusade asked at every town whether it was Jerusalem. For them it was the scene of the Passion more than a point on a map.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "evidenceType": "secondary_academic",
+    "evidenceBasis": "scholarly_generalization",
+    "confidence": "uncertain",
+    "coverage": "point",
+    "dimensions": [
+     "existence",
+     "cosmology"
+    ],
+    "subgroup": "Ordinary participants in the First Crusade",
+    "attribution": "community_accessible"
+   }
+  },
+  "medieval-peasants-rome-mentioned-1100": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
+    "edition": "B. Thorpe (ed. and tr.), Ancient Laws and Institutes of England (1840), Internet Archive OCR.",
+    "passageNote": "English church law made priests remind people of the Rome-fee due by St Peter’s Mass. In Northumbria two thanes in each district collected every Rome-penny.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The laws state a duty, not that it was always paid. They show the name of Rome in a village due, not any idea of where it lay. Both texts are usually dated before 1100, the atlas’s sample year.",
+    "corrections": [
+     "Replaced an unsupported general citation with two laws naming the due."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "thorpe-1840",
+      "locator": "Canons under King Edgar 54; Law of the Northumbrian Priests 57–59"
+     }
+    ],
+    "description": "English church law made priests remind people of the Rome-fee due by St Peter’s Mass. In Northumbria two thanes in each district collected every Rome-penny.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "evidenceType": "primary_source",
+    "evidenceBasis": "scholarly_generalization",
+    "confidence": "uncertain",
+    "coverage": "point",
+    "dimensions": [
+     "existence",
+     "politics"
+    ],
+    "subgroup": "Households liable for the Rome-penny in England",
+    "attribution": "community_accessible"
+   }
+  },
+  "ptolemy-alexandria-visited-127": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://mathshistory.st-andrews.ac.uk/DSB/Ptolemy.pdf",
+    "edition": "G. J. Toomer, Ptolemy, Dictionary of Scientific Biography; eclipses checked in K. Manitius’s German Almagest, vol. 1, Internet Archive OCR.",
+    "passageNote": "Ptolemy’s dated observations run from 26 March 127 to 2 February 141. Alexandria is the only place he names for them, and he says he observed three eclipses there himself.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The dates come from Toomer. Where Ptolemy was born and whether he travelled are unknown.",
+    "corrections": [
+     "Added the two limiting dates and the eclipse passage."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "toomer-dsb-ptolemy",
+      "locator": "Opening paragraphs, dates and place of the observations"
+     },
+     {
+      "sourceId": "almagest",
+      "locator": "IV.6, eclipses of Hadrian’s years 17, 19 and 20"
+     }
+    ],
+    "description": "Ptolemy’s dated observations run from 26 March 127 to 2 February 141. Alexandria is the only place he names for them, and he says he observed three eclipses there himself.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "point",
+    "confidence": "secure",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "personally_experienced"
+   }
+  },
+  "ptolemy-greece-reliable-150": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://topostext.org/work/209",
+    "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+    "passageNote": "Ptolemy gives coordinates for Athens, Corinth, Argos and many other towns, capes and islands of Achaia and the Peloponnese.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+    "corrections": [
+     "Replaced a shared description of all regions with the section that lists this one."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ptolemy-geo",
+      "locator": "3.14, Achaia and the Peloponnese"
+     }
+    ],
+    "description": "Ptolemy gives coordinates for Athens, Corinth, Argos and many other towns, capes and islands of Achaia and the Peloponnese.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+   }
+  },
+  "ptolemy-levant-reliable-150": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://topostext.org/work/209",
+    "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+    "passageNote": "Ptolemy lists the cities of Syria district by district, among them Antioch, Apamea and Emesa, and continues with Palestine and Arabia Petraea.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+    "corrections": [
+     "Replaced a shared description of all regions with the section that lists this one."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ptolemy-geo",
+      "locator": "5.15–5.17, Syria, Palestine and Arabia Petraea"
+     }
+    ],
+    "description": "Ptolemy lists the cities of Syria district by district, among them Antioch, Apamea and Emesa, and continues with Palestine and Arabia Petraea.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+   }
+  },
+  "ptolemy-mesopotamia-reliable-150": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://topostext.org/work/209",
+    "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+    "passageNote": "Ptolemy bounds Mesopotamia by the Euphrates and Tigris and lists places along both rivers and inland, among them Edessa, Nisibis and Seleucia.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+    "corrections": [
+     "Replaced a shared description of all regions with the section that lists this one."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ptolemy-geo",
+      "locator": "5.18, Mesopotamia"
+     }
+    ],
+    "description": "Ptolemy bounds Mesopotamia by the Euphrates and Tigris and lists places along both rivers and inland, among them Edessa, Nisibis and Seleucia.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+   }
+  },
+  "ptolemy-persia-reliable-150": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://topostext.org/work/209",
+    "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+    "passageNote": "Ptolemy sets the borders of Persis and gives coordinates for its coast and inland towns, among them Persepolis and Pasargadae.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+    "corrections": [
+     "Replaced a shared description of all regions with the section that lists this one."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ptolemy-geo",
+      "locator": "6.4, Persis"
+     }
+    ],
+    "description": "Ptolemy sets the borders of Persis and gives coordinates for its coast and inland towns, among them Persepolis and Pasargadae.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+   }
+  },
+  "ptolemy-arabia-reliable-150": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://topostext.org/work/209",
+    "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+    "passageNote": "Ptolemy follows the coast of Arabia Felix from the Gulf of Aqaba round to the Persian Gulf and lists inland places, among them Makoraba.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+    "corrections": [
+     "Replaced a shared description of all regions with the section that lists this one."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ptolemy-geo",
+      "locator": "6.7, Arabia Felix"
+     }
+    ],
+    "description": "Ptolemy follows the coast of Arabia Felix from the Gulf of Aqaba round to the Persian Gulf and lists inland places, among them Makoraba.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "partial",
+    "confidence": "probable",
+    "dimensions": [
+     "location",
+     "existence"
+    ],
+    "attribution": "personally_documented",
+    "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+   }
+  },
+  "ptolemy-britain-misconception-150": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://topostext.org/work/209",
+    "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+    "passageNote": "Ptolemy’s northern coast of Albion runs east from the Novantae at 21° to Cape Tarvedum at 31° 20′, while the latitude hardly changes. Scotland therefore lies on its side.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions. The turn is read off the coordinates; Ptolemy does not comment on it.",
+    "corrections": [
+     "Tied the distortion to two sets of coordinates."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ptolemy-geo",
+      "locator": "2.3.1 and 2.3.4, the coasts of Albion"
+     }
+    ],
+    "description": "Ptolemy’s northern coast of Albion runs east from the Novantae at 21° to Cape Tarvedum at 31° 20′, while the latitude hardly changes. Scotland therefore lies on its side.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "coverage": "full",
+    "confidence": "secure",
+    "dimensions": [
+     "shape",
+     "direction"
+    ],
+    "attribution": "personally_documented"
+   }
+  },
+  "ptolemy-canary-islands-reliable-150": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://topostext.org/work/209",
+    "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+    "passageNote": "Ptolemy lists six Fortunate Islands, all at longitude 1°, and takes the Islands of the Blest as the western limit of the inhabited world.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions. Their latitudes, 10° 30′ to 16°, are far too southerly for the Canaries.",
+    "corrections": [
+     "Removed the statement about the westernmost island, which this list does not support."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ptolemy-geo",
+      "locator": "1.11.1 and 4.6.34, the Fortunate Islands"
+     }
+    ],
+    "description": "Ptolemy lists six Fortunate Islands, all at longitude 1°, and takes the Islands of the Blest as the western limit of the inhabited world.",
+    "howKnown": null,
+    "earliestPossibleYear": null,
+    "confidence": "probable",
+    "dimensions": [
+     "existence",
+     "location"
+    ],
+    "attribution": "personally_documented"
+   }
+  },
+  "abbasid-siraf-port-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+    "passageNote": "Most ships for China loaded at Siraf. Goods came there from Basra and Oman because the water in other places was shallow and the sea rough.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I [14–15], loading at Siraf"
+     }
+    ]
+   }
+  },
+  "abbasid-muscat-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+    "passageNote": "Ships took on water from a well at Muscat, about 200 parasanges from Siraf, before crossing to India.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I [15–16], Siraf to Muscat"
+     }
+    ]
+   }
+  },
+  "abbasid-quilon-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+    "passageNote": "At Kulam of Malaya a ship bound for China paid a thousand dirhams in transit duty; smaller ships paid one to ten dinars.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows. Kulam of Malaya is conventionally placed at Quilon."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I [16–17], Kulam of Malaya"
+     }
+    ]
+   }
+  },
+  "abbasid-langabalus-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+    "passageNote": "Islanders paddled out in dugout canoes to trade coconuts, sugar cane and bananas for iron. They bargained by signs because they shared no language with the crews.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows. Ferrand reads Langabalus as the Nicobar Islands. The islanders’ own view is not recorded."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I [17–18], Langabalus"
+     }
+    ]
+   }
+  },
+  "abbasid-bukhara-921": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt",
+    "edition": "M. Canard (tr.), Ibn Fadlân, Voyage chez les Bulgares de la Volga, Internet Archive OCR.",
+    "passageNote": "The embassy to the Volga stayed twenty-eight days in Bukhara and was received by the young Samanid emir Nasr. Fear of winter hurried it on.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year follows from the departure from Baghdad in June 921 and the winter that came after. The text gives no day for Bukhara."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-fadlan",
+      "locator": "Bukhara, audience and stay of twenty-eight days"
+     }
+    ]
+   }
+  },
+  "abbasid-urgench-922": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt",
+    "edition": "M. Canard (tr.), Ibn Fadlân, Voyage chez les Bulgares de la Volga, Internet Archive OCR.",
+    "passageNote": "The embassy wintered at Jurjaniya, where the cold split the ground and trees. It bought camels and left on 4 March 922.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date is the translator’s conversion. Jurjaniya is the medieval town near Kunya-Urgench, and its site is only approximated by the point."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-fadlan",
+      "locator": "Jurjaniya, winter stay and departure on 2 Dhu l-Qa‘da 309"
+     }
+    ]
+   }
+  },
+  "abbasid-sijilmasa-951": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+    "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+    "passageNote": "Ibn Hawqal says he visited Sijilmasa in 340 AH (951). He describes steady caravan trade with Bilad al-Sudan and large profits.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The book was finished decades after the visit. Ibn Hawqal wrote under other dynasties as well as for readers in the Abbasid lands."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-hawqal",
+      "locator": "Kramers–Wiet pp. 89 and 97, visit of 340 AH"
+     }
+    ]
+   }
+  },
+  "abbasid-awdaghust-951": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+    "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+    "passageNote": "Ibn Hawqal tells of a debt of 42,000 dinars owed by a merchant of Awdaghust to one in Sijilmasa and puts the two towns two months apart.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The translation has him see the document at Awdaghust. Levtzion argues that he met the creditor at Sijilmasa and never crossed the desert. Only the abstract of that article was read."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-hawqal",
+      "locator": "Kramers–Wiet pp. 58, 90 and 97–98, Awdaghust and the 42,000-dinar debt"
+     },
+     {
+      "sourceId": "levtzion-1968",
+      "locator": "Abstract"
+     }
+    ]
+   }
+  },
+  "latin-europe-massawa-1520": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+    "edition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society, Internet Archive OCR.",
+    "passageNote": "A Portuguese fleet reached the island of Masawa on 7 April 1520 and found it empty. Its people had carried their goods to the mainland, two crossbow shots away.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The narrative was printed in 1540. It gives the visitors’ view of why the islanders left."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "alvares",
+      "locator": "Opening chapters, the fleet at Masawa, 7 April 1520"
+     }
+    ]
+   }
+  },
+  "al-idrisi-medina-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Medina stands on a salty plain among date palms. It has earthen walls, little trade and water brought from the east by the caliph Umar.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate II, section 5, Jaubert I pp. 140–141, Medina"
+     }
+    ]
+   }
+  },
+  "al-idrisi-sigilmasa-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Sijilmasa is named as the northern end of the desert road to Ghana, on which caravans carry their water.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate I, section 1, Jaubert I p. 11, the road to Ghana"
+     }
+    ]
+   }
+  },
+  "al-idrisi-malindi-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Malindi is a large town at a river mouth, three days and nights by sea along the coast. Its people hunt, sell salted fish and mine iron.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The town may not have stood on the modern site."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate I, section 7, Jaubert I p. 56, Melinde"
+     }
+    ]
+   }
+  },
+  "al-idrisi-mombasa-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Two days beyond Malindi lies a small town where the king of the Zanj lives. Its people mine iron and hunt with red dogs.",
+    "checks": {
+     "locator": "partial",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. One manuscript reads Manisa; Jaubert corrects it to Mombasa from two others."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate I, section 7, Jaubert I pp. 56–57, Manisa or Monbasa"
+     }
+    ]
+   }
+  },
+  "al-idrisi-sofala-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-23",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Beyond the last town of the Zanj begins Sofala, the land of gold. Gold is found throughout the country.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. Sofala is a country here, so the point marks only the later port."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate I, sections 7–8, Jaubert I pp. 57 and 65–67, Sofala"
+     }
+    ]
+   }
+  }
+ },
+ "sources": {
+  "sulayman": {
+   "verification": "locator_checked",
+   "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt"
+    ]
+   }
+  },
+  "ibn-fadlan": {
+   "verification": "locator_checked",
+   "url": "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt"
+    ]
+   }
+  },
+  "ibn-hawqal": {
+   "verification": "locator_checked",
+   "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt"
+    ]
+   }
+  },
+  "khwarizmi": {
+   "verification": "locator_checked",
+   "url": "https://archive.org/download/razia_jafri/razia_jafri_djvu.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/razia_jafri/razia_jafri_djvu.txt"
+    ]
+   }
+  },
+  "alvares": {
+   "verification": "locator_checked",
+   "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt"
+    ]
+   }
+  },
+  "gurevich-1985": {
+   "verification": "locator_checked",
+   "url": "https://archive.org/download/aron-j.-gurevich-categories-of-medieval-culture-1985/Aron%20J.%20Gurevich%20-%20Categories%20of%20Medieval%20Culture%20%281985%29_djvu.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/aron-j.-gurevich-categories-of-medieval-culture-1985/Aron%20J.%20Gurevich%20-%20Categories%20of%20Medieval%20Culture%20%281985%29_djvu.txt"
+    ]
+   }
+  },
+  "almagest": {
+   "verification": "locator_checked",
+   "url": "https://archive.org/download/desclaudiusptole01ptoluoft/desclaudiusptole01ptoluoft_djvu.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/desclaudiusptole01ptoluoft/desclaudiusptole01ptoluoft_djvu.txt"
+    ]
+   }
+  },
+  "hoc3": {
+   "verification": "locator_checked",
+   "url": "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf"
+    ]
+   }
+  },
+  "fra-mauro": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_catalogue_only",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt"
+    ]
+   }
+  }
+ }
+}

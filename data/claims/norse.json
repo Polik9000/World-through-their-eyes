@@ -5,18 +5,44 @@
   "featureId": "britain",
   "knowledgeType": "visited",
   "firstDocumentedYear": 793,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "asc",
-    "locator": "Annal for 793 (Lindisfarne)"
+    "locator": "Annal 793, attack on Holy Island"
    }
   ],
-  "description": "Norse raiding and later settlement.",
-  "historicalName": "Bretland",
-  "earliestPossibleYear": 793,
-  "coverage": "coastal"
+  "description": "The annal describes a raid on the church at Holy Island. The text calls the attackers heathens. The Viking attribution comes from historical interpretation.",
+  "historicalName": null,
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/657/pg657.txt",
+   "edition": "Ingram and Giles, Anglo-Saxon Chronicle, Gutenberg 657.",
+   "passageNote": "The annal describes a raid on the church at Holy Island. The text calls the attackers heathens. The Viking attribution comes from historical interpretation.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Only the coastal raid is supported. The annal does not identify a homeland or attest settlement. Compare English Heritage, The Viking Raid on Lindisfarne, opening: https://www.english-heritage.org.uk/visit/places/lindisfarne-priory/history/viking-raid/",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Only the coastal raid is supported. The annal does not identify a homeland or attest settlement."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Raiders reported by a Northumbrian tradition",
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "norse-ireland-visited-795",
@@ -24,36 +50,92 @@
   "featureId": "ireland",
   "knowledgeType": "visited",
   "firstDocumentedYear": 795,
-  "confidence": "secure",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "annals-ulster",
-    "locator": "Entry for 795"
+    "locator": "U795.3, Rechru and Scí"
+   },
+   {
+    "sourceId": "purcell-2014",
+    "locator": "Discussion following p. 89, Rechru, nn. 35–39"
    }
   ],
-  "description": "Norse raids begin in 795.",
-  "historicalName": "Írland",
-  "earliestPossibleYear": 795,
-  "coverage": "coastal"
+  "description": "The annals report burning at Rechru. Rathlin and Lambay are competing identifications. The entry does not establish a first raid on mainland Ireland.",
+  "historicalName": null,
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://celt.ucc.ie/published/T100001A/text365.html",
+   "edition": "CELT, University College Cork, translated annals, T100001A, part 365.",
+   "passageNote": "The annals report burning at Rechru. Rathlin and Lambay are competing identifications. The entry does not establish a first raid on mainland Ireland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The assignment to a Norse group is interpretive. The annal year and the actual calendar date may differ.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The assignment to a Norse group is interpretive. The annal year and the actual calendar date may differ."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Raiders in Irish annalistic tradition",
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "norse-scandinavia-visited-890",
   "perspectiveId": "norse",
   "featureId": "scandinavia",
-  "knowledgeType": "visited",
+  "knowledgeType": "reliable",
   "firstDocumentedYear": 890,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ohthere",
-    "locator": "Account of Ohthere"
+    "locator": "Lesson 4, lines 63–97, opening description of Norðmanna land"
    }
   ],
-  "description": "Ohthere describes a voyage along the Norwegian coast to the White Sea.",
+  "description": "Ohthere describes the long narrow inhabited strip along the Norwegian shore and contrasts its farmland with moorland inland.",
   "historicalName": "Norðvegr",
-  "earliestPossibleYear": 793
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://lrc.la.utexas.edu/eieol/engol/40",
+   "edition": "University of Texas, Old English Online, lesson 4, lines 63–97 of the Onions selection and parallel English translation.",
+   "passageNote": "Ohthere describes the long narrow inhabited strip along the Norwegian shore and contrasts its farmland with moorland inland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The excerpt supports familiarity with the coast. It cannot establish the White Sea as the terminus.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The excerpt supports familiarity with the coast. It cannot establish the White Sea as the terminus."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ohthere in the Old English account"
  },
  {
   "id": "norse-iceland-visited-874",
@@ -66,14 +148,40 @@
   "citations": [
    {
     "sourceId": "landnamabok",
-    "locator": "Settlement narrative"
+    "locator": "Chapter 8, Ingólfur takes up residence at Reykjarvík"
    }
   ],
-  "description": "Settled from about 870.",
+  "description": "Settlement tradition places Ingólfur’s home at Reykjavík and describes land he claimed around the southwest of Iceland.",
   "historicalName": "Ísland",
-  "earliestPossibleYear": 870,
+  "earliestPossibleYear": null,
   "retrospective": true,
-  "evidenceYear": 1100
+  "evidenceYear": 1100,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://is.wikisource.org/wiki/Landn%C3%A1mab%C3%B3k/8._kafli",
+   "edition": "Icelandic text on Wikiheimild. Conventional dating checked against Íslensk málsaga §1.1 at the Árni Magnússon Institute.",
+   "passageNote": "Settlement tradition places Ingólfur’s home at Reykjavík and describes land he claimed around the southwest of Iceland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "874 is conventional. The year 1100 represents early compilation, not a date for the surviving recension or an eyewitness. Do not infer settlement of the whole island.",
+   "corrections": [
+    "874 is conventional. The year 1100 represents early compilation, not a date for the surviving recension or an eyewitness. Do not infer settlement of the whole island."
+   ]
+  },
+  "coverage": "coastal",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Settlement tradition recorded by Icelanders"
  },
  {
   "id": "norse-greenland-visited-985",
@@ -86,16 +194,42 @@
   "citations": [
    {
     "sourceId": "sagas-vinland",
-    "locator": "Eiríks saga rauða (Erik the Red)"
+    "locator": "§2, Eiriksfjordr and return to Breidafjordr"
    }
   ],
-  "description": "Erik the Red explored and settled the south-west of Greenland.",
+  "description": "The saga takes Eirik back to Iceland after wintering near Eiriksfjordr. He returns to settle the land he calls Greenland.",
   "historicalName": "Grœnland",
-  "earliestPossibleYear": 985,
-  "coverage": "partial",
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
   "transmissionId": "norse-westward",
   "retrospective": true,
-  "evidenceYear": 1200
+  "evidenceYear": 1200,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/17946/pg17946.txt",
+   "edition": "Eiríks saga rauða, tr. J. Sephton (1880), Project Gutenberg 17946.",
+   "passageNote": "The saga takes Eirik back to Iceland after wintering near Eiriksfjordr. He returns to settle the land he calls Greenland.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The dates c. 985 and c. 1200 are conventional, not stated in this passage.",
+   "corrections": [
+    "Restricted a regional visit to a coastal episode in one saga."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "location"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Eirik’s party in later Icelandic tradition"
  },
  {
   "id": "norse-northeast-north-america-visited-1000",
@@ -103,28 +237,51 @@
   "featureId": "northeast-north-america",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1000,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "sagas-vinland",
-    "locator": "Grænlendinga saga and Eiríks saga rauða"
-   },
-   {
-    "sourceId": "jones-1986",
-    "locator": "Chapters on the Vinland voyages"
+    "locator": "§7, Bjarneyjar to Helluland and Markland"
    }
   ],
-  "description": "The sagas report landings on three coasts west of Greenland, probably in Baffin Island, Labrador and Newfoundland. Their names cannot be securely tied to modern places.",
-  "historicalName": "Helluland, Markland, Vinland",
-  "howKnown": "Voyages from Greenland",
-  "earliestPossibleYear": 986,
+  "description": "The saga describes a boat survey of stony Helluland and a forested shore called Markland. The coast locations are uncertain.",
+  "historicalName": "Helluland and Markland",
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "validUntilYear": 1347,
   "coverage": "partial",
-  "interpretationNotes": "Valid until the last record of a Markland voyage (1347). After that, no surviving evidence.",
+  "interpretationNotes": "The end of the display window is an editorial limit.",
   "transmissionId": "norse-westward",
   "retrospective": true,
-  "evidenceYear": 1200
+  "evidenceYear": 1200,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.gutenberg.org/cache/epub/17946/pg17946.txt",
+   "edition": "Eiríks saga rauða, tr. J. Sephton (1880), Project Gutenberg 17946.",
+   "passageNote": "The saga describes a boat survey of stony Helluland and a forested shore called Markland. The coast locations are uncertain.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The record is retrospective. The years are approximate. The 1347 display cutoff is inherited, not dated by this passage. The circle does not resolve any landfall.",
+   "corrections": [
+    "Removed three specific modern matches and the assertion that a particular voyage in 1347 is the last surviving evidence."
+   ]
+  },
+  "dimensions": [
+   "environment",
+   "connectivity"
+  ],
+  "attribution": "collective_tradition",
+  "subgroup": "Karlsefni’s party in later Icelandic tradition",
+  "endKind": "attestation_ends"
  },
  {
   "id": "norse-lanse-aux-meadows-visited-1021",

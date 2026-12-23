@@ -4,22 +4,48 @@
   "perspectiveId": "medieval-peasants",
   "featureId": "britain",
   "knowledgeType": "visited",
-  "firstDocumentedYear": 1250,
-  "confidence": "uncertain",
+  "firstDocumentedYear": 1336,
+  "confidence": "probable",
   "evidenceType": "secondary_academic",
   "citations": [
    {
-    "sourceId": "dyer-2002",
-    "locator": "Chapters on movement, markets and migration"
+    "sourceId": "raven-2024",
+    "locator": "Pp. 108–109, table 2, and notes 58–62"
    }
   ],
-  "description": "Studies of English court rolls and markets suggest that most villagers' regular movement was within a few miles, with occasional longer trips (fairs, pilgrimage, migration). This is a generalisation from English evidence, not a map of what any one person knew.",
+  "description": "Of 21 recorded moves by serfs from two Essex manors, almost half ended within nine miles and almost three quarters within twenty. A few went more than forty miles.",
   "historicalName": "Local manor, parish and market town",
-  "howKnown": "Everyday movement",
-  "earliestPossibleYear": 1100,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "local",
   "evidenceBasis": "scholarly_generalization",
-  "interpretationNotes": "England only; do not extend to other regions. Local geography was detailed but is not preserved as maps or descriptions."
+  "interpretationNotes": "England only; do not extend to other regions. Local geography was detailed but is not preserved as maps or descriptions.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://doi.org/10.1017/S0268416024000183",
+   "edition": "M. Raven, Servile migration and seigniorial reaction in England, Continuity and Change 39 (2024), open access.",
+   "passageNote": "Of 21 recorded moves by serfs from two Essex manors, almost half ended within nine miles and almost three quarters within twenty. A few went more than forty miles.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The rolls cover 1336–1361 and record serfs living away from the manor, not daily travel. The sample is small and concerns only two manors in Essex.",
+   "corrections": [
+    "Replaced a general textbook citation with counted court-roll evidence and moved the date from 1250 to 1336."
+   ]
+  },
+  "dimensions": [
+   "distance",
+   "accessibility"
+  ],
+  "subgroup": "Serfs of Great Waltham and High Easter, Essex",
+  "attribution": "community_accessible"
  },
  {
   "id": "medieval-peasants-jerusalem-mentioned-1100",
@@ -28,20 +54,46 @@
   "knowledgeType": "mentioned",
   "firstDocumentedYear": 1100,
   "confidence": "uncertain",
-  "evidenceType": "reasoned_inference",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
     "sourceId": "gurevich-1985",
-    "locator": "Chapters on medieval conceptions of space"
+    "locator": "Pp. 74–75, Macrocosm and microcosm"
    }
   ],
-  "description": "Jerusalem was familiar as a sacred centre through preaching and liturgy, but nothing is known about what ordinary villagers pictured.",
+  "description": "Gurevich reports that ordinary people on the First Crusade asked at every town whether it was Jerusalem. For them it was the scene of the Passion more than a point on a map.",
   "historicalName": "Jerusalem",
-  "howKnown": "Preaching, liturgy, images in churches",
-  "earliestPossibleYear": 500,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "point",
-  "evidenceBasis": "plausible_estimate",
-  "interpretationNotes": "Inference from the Christian context, not from a source about peasants."
+  "evidenceBasis": "scholarly_generalization",
+  "interpretationNotes": "Inference from the Christian context, not from a source about peasants.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/aron-j.-gurevich-categories-of-medieval-culture-1985/Aron%20J.%20Gurevich%20-%20Categories%20of%20Medieval%20Culture%20%281985%29_djvu.txt",
+   "edition": "A. J. Gurevich, Categories of Medieval Culture, tr. G. L. Campbell (1985), Internet Archive OCR.",
+   "passageNote": "Gurevich reports that ordinary people on the First Crusade asked at every town whether it was Jerusalem. For them it was the scene of the Passion more than a point on a map.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A modern summary of a crusade anecdote by educated writers. It concerns people who left home, not villages in general.",
+   "corrections": [
+    "Replaced an inference about preaching with the passage actually found."
+   ]
+  },
+  "dimensions": [
+   "existence",
+   "cosmology"
+  ],
+  "subgroup": "Ordinary participants in the First Crusade",
+  "attribution": "community_accessible"
  },
  {
   "id": "medieval-peasants-rome-mentioned-1100",
@@ -50,17 +102,44 @@
   "knowledgeType": "mentioned",
   "firstDocumentedYear": 1100,
   "confidence": "uncertain",
-  "evidenceType": "reasoned_inference",
+  "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "gurevich-1985",
-    "locator": "Chapters on medieval conceptions of space"
+    "sourceId": "thorpe-1840",
+    "locator": "Canons under King Edgar 54; Law of the Northumbrian Priests 57–59"
    }
   ],
-  "description": "Rome as the seat of the Church. No direct evidence of rural knowledge of its location.",
+  "description": "English church law made priests remind people of the Rome-fee due by St Peter’s Mass. In Northumbria two thanes in each district collected every Rome-penny.",
   "historicalName": "Rome",
-  "earliestPossibleYear": 500,
+  "earliestPossibleYear": null,
   "coverage": "point",
-  "evidenceBasis": "plausible_estimate"
+  "evidenceBasis": "scholarly_generalization",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
+   "edition": "B. Thorpe (ed. and tr.), Ancient Laws and Institutes of England (1840), Internet Archive OCR.",
+   "passageNote": "English church law made priests remind people of the Rome-fee due by St Peter’s Mass. In Northumbria two thanes in each district collected every Rome-penny.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The laws state a duty, not that it was always paid. They show the name of Rome in a village due, not any idea of where it lay. Both texts are usually dated before 1100, the atlas’s sample year.",
+   "corrections": [
+    "Replaced an unsupported general citation with two laws naming the due."
+   ]
+  },
+  "howKnown": null,
+  "dimensions": [
+   "existence",
+   "politics"
+  ],
+  "subgroup": "Households liable for the Rome-penny in England",
+  "attribution": "community_accessible"
  }
 ]

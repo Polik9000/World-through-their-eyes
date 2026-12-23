@@ -589,17 +589,21 @@
  },
  {
   "id": "greater-antilles-other",
-  "modernName": "Jamaica and Puerto Rico",
-  "kind": "region",
+  "modernName": "Jamaica (island locator)",
+  "kind": "island",
   "geometry": {
-   "type": "countries",
-   "iso": [
-    "JAM",
-    "PRI"
-   ],
-   "allowDisjoint": true
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -77.3,
+     18.1
+    ]
+   }
   },
-  "geometryNotes": "Modern country outlines (Natural Earth) are used only as a coarse reference shape. They are NOT ancient borders."
+  "geometryQuality": "point",
+  "geometrySource": "Editorial centre of Jamaica from the existing second voyage waypoint.",
+  "geometryMethod": "Locates the island only. Puerto Rico is a separate record."
  },
  {
   "id": "venezuela-paria",
@@ -760,21 +764,6 @@
     13.5
    ],
    "radiusKm": 1000,
-   "clipToLand": true
-  },
-  "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
- },
- {
-  "id": "central-africa-interior",
-  "modernName": "Interior of Central Africa",
-  "kind": "region",
-  "geometry": {
-   "type": "circle",
-   "center": [
-    22,
-    0
-   ],
-   "radiusKm": 1300,
    "clipToLand": true
   },
   "geometryNotes": "Circle drawn around a modern reference point; the radius expresses how loosely the ancient or medieval term can be located. Not a boundary."
@@ -4853,5 +4842,1438 @@
   },
   "geometryNotes": "Section 63 uses the name for both a continental extremity and an island near the Ganges. A single modern outline would conceal that ambiguity.",
   "disputed": true
+ },
+ {
+  "id": "sila-report",
+  "modernName": "Sila in the Book of Roads",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The text does not resolve competing modern identifications."
+ },
+ {
+  "id": "farama",
+  "modernName": "Al-Farama (Pelusium vicinity)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     32.55,
+     31.04
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "qulzum",
+  "modernName": "Al-Qulzum (Suez vicinity)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     32.55,
+     29.98
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "jeddah",
+  "modernName": "Jeddah",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.18,
+     21.49
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "antioch-orontes",
+  "modernName": "Antioch on the Orontes",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     36.16,
+     36.2
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "taxila-arrian",
+  "modernName": "Taxila (archaeological area, Pakistan)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     72.83,
+     33.75
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "sera-metropolis",
+  "modernName": "Sera of the Seres",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The trade account does not identify a modern Chinese city or border."
+ },
+ {
+  "id": "stone-tower",
+  "modernName": "Stone Tower in Marinus’s itinerary",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The turning point of the route is disputed."
+ },
+ {
+  "id": "agisymba",
+  "modernName": "Agisymba",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The ancient text supplies no secure modern match in the Sahara or Sahel."
+ },
+ {
+  "id": "santa-maria-azores",
+  "modernName": "Santa Maria, Azores",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -25.1,
+     36.98
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "borinquen",
+  "modernName": "Borikén / Puerto Rico",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -66.5,
+     18.22
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "indies-project",
+  "modernName": "Indies of the 1492 project",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "An intended destination encompassing several lands. No modern border follows."
+ },
+ {
+  "id": "ciguare-report",
+  "modernName": "Ciguare in the 1503 letter",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Neither the name nor the reported travel time establishes a modern site."
+ },
+ {
+  "id": "copan",
+  "modernName": "Copán",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -89.14,
+     14.84
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "tikal",
+  "modernName": "Tikal",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -89.62,
+     17.22
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "calakmul",
+  "modernName": "Calakmul",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -89.81,
+     18.11
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "palenque",
+  "modernName": "Palenque",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -92.05,
+     17.48
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "ipatse",
+  "modernName": "Ipatse cluster, Upper Xingu",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -53.1,
+     -12.5
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Broad Upper Xingu locator. Deliberately coarse, not the coordinates of a particular settlement."
+ },
+ {
+  "id": "xingu-high-ground",
+  "modernName": "Upper Xingu upland links",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Local links recorded without assigning a separate settlement point."
+ },
+ {
+  "id": "xingu-x11",
+  "modernName": "X11 and neighbouring sites",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Local links recorded without assigning a separate settlement point."
+ },
+ {
+  "id": "prague",
+  "modernName": "Prague",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     14.42,
+     50.08
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "krakow",
+  "modernName": "Kraków",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     19.94,
+     50.06
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "walata",
+  "modernName": "Walata (Iwalatan)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -7.03,
+     17.3
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "tisarahla",
+  "modernName": "Tisarahla halt",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A staging place in the narrative, without a secure point here."
+ },
+ {
+  "id": "diu",
+  "modernName": "Diu",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     70.99,
+     20.72
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "malindi",
+  "modernName": "Malindi",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     40.12,
+     -3.22
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "sofala",
+  "modernName": "Sofala",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     34.7,
+     -20.18
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "berbera",
+  "modernName": "Berbera",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     45,
+     10.43
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "barawa",
+  "modernName": "Barawa",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     44.03,
+     1.11
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "pemba",
+  "modernName": "Pemba",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.73,
+     -5.24
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "mafia-island",
+  "modernName": "Mafia Island",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.75,
+     -7.85
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "khambhat",
+  "modernName": "Gulf of Khambhat",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     72.61,
+     22.31
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "pegu",
+  "modernName": "Bago (Pegu)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     96.48,
+     17.33
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "melaka",
+  "modernName": "Melaka",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     102.25,
+     2.2
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "banda-islands",
+  "modernName": "Banda Islands",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     129.9,
+     -4.55
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "java-island",
+  "modernName": "Java (island)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     110.3,
+     -7.2
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "sumatra-island",
+  "modernName": "Sumatra (island)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     101.7,
+     -0.6
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "timor-island",
+  "modernName": "Timor (island)",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     125,
+     -9.2
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "moluccas",
+  "modernName": "Maluku spice islands",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     127.5,
+     0.75
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "tunis",
+  "modernName": "Tunis",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     10.18,
+     36.8
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "north-island",
+  "modernName": "North Island, Aotearoa",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     175.6,
+     -38.5
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "One island marker. No outline or proportion inferred."
+ },
+ {
+  "id": "south-island",
+  "modernName": "South Island, Aotearoa",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     170.5,
+     -43.5
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "One island marker. No outline or proportion inferred."
+ },
+ {
+  "id": "te-reinga",
+  "modernName": "Te Rēinga",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     172.68,
+     -34.43
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded coastal locator. The spiritual route is not drawn."
+ },
+ {
+  "id": "sydney-cove",
+  "modernName": "Sydney Cove",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     151.21,
+     -33.86
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "falmouth",
+  "modernName": "Falmouth",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -5.07,
+     50.15
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "london",
+  "modernName": "London",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -0.12,
+     51.51
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "eltham",
+  "modernName": "Eltham, Kent",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     0.05,
+     51.45
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "arnhem-land",
+  "modernName": "North-east Arnhem Land",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     136.7,
+     -12.3
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Regional marker only. No camp identified."
+ },
+ {
+  "id": "yakutsk",
+  "modernName": "Yakutsk",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     129.72,
+     62.03
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "okhotsk",
+  "modernName": "Okhotsk",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     143.2,
+     59.37
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "lavrentiya",
+  "modernName": "Lavrentiya",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -171,
+     65.58
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "uelen",
+  "modernName": "Uelen",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -169.8,
+     66.16
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "neshkan",
+  "modernName": "Neshkan",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -172.9,
+     67.02
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "nome",
+  "modernName": "Nome",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -165.4,
+     64.5
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "provideniya",
+  "modernName": "Provideniya",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -173.24,
+     64.42
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "mangatharra-origin",
+  "modernName": "Northern homeland of the Mangatharra",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The speaker gives a direction and Indonesia, without naming an embarkation port."
+ },
+ {
+  "id": "belem",
+  "modernName": "Belém",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -48.48,
+     -1.46
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "santarem-para",
+  "modernName": "Santarém, Pará",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -54.71,
+     -2.44
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "manaus",
+  "modernName": "Manaus",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -60.02,
+     -3.1
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "tabatinga",
+  "modernName": "Tabatinga",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -69.94,
+     -4.24
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "iquitos",
+  "modernName": "Iquitos",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -73.25,
+     -3.75
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "baiao",
+  "modernName": "Baião",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -49.67,
+     -2.79
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "macapa",
+  "modernName": "Macapá",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -51.06,
+     0.04
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "labrea",
+  "modernName": "Lábrea",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -64.8,
+     -7.26
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "humaita",
+  "modernName": "Humaitá, Madeira",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -63.02,
+     -7.51
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "santa-isabel-negro",
+  "modernName": "Santa Isabel do Rio Negro",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -65.02,
+     -0.41
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "ferreira-gomes",
+  "modernName": "Ferreira Gomes",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -51.18,
+     0.86
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "tile-columbus",
+  "modernName": "Tile in Columbus’s notes",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "The identification of this northern island is disputed."
+ },
+ {
+  "id": "thile-dicuil",
+  "modernName": "Thile in Dicuil’s account",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "An island of long summer twilight, possibly Iceland."
+ },
+ {
+  "id": "madeira-island",
+  "modernName": "Madeira Island",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -16.96,
+     32.75
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "qanbalu",
+  "modernName": "Kanbalou (Qanbalu)",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Island in the sea of the Zanj. Its modern position is disputed."
+ },
+ {
+  "id": "narbonne",
+  "modernName": "Narbonne",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     3,
+     43.18
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "senegal-river-mouth",
+  "modernName": "Lower Senegal River",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -16.46,
+     15.98
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Approximate lower river vicinity. The mouth has moved. The point does not locate a historical anchorage."
+ },
+ {
+  "id": "lower-gambia",
+  "modernName": "Lower Gambia River",
+  "kind": "region",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -16.5,
+     13.43
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Near the lower river. The author says he forgot the river name in the first exchange. The actual meeting place is unknown."
+ },
+ {
+  "id": "gambra-upriver",
+  "modernName": "Residence three days upriver",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A relative description with no reliable point. The different speakers need not mean the same place."
+ },
+ {
+  "id": "battimansa",
+  "modernName": "Residence of Battimansa",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A relative description with no reliable point. The different speakers need not mean the same place."
+ },
+ {
+  "id": "forosangoli",
+  "modernName": "Seat of Forosangoli",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A relative description with no reliable point. The different speakers need not mean the same place."
+ },
+ {
+  "id": "arguin",
+  "modernName": "Arguin Island",
+  "kind": "island",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -16.46,
+     20.6
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "oran",
+  "modernName": "Oran",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -0.64,
+     35.7
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "siraf-port",
+  "modernName": "Siraf",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     52.34,
+     27.67
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "killah",
+  "modernName": "Killah in al-Masʿudi",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "An intermediate meeting point. Identifying a specific port would require additional evidence."
+ },
+ {
+  "id": "berberi-sea",
+  "modernName": "Sea of Berbera",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "A stretch of sea described by pilots. Its historical limits remain unclear."
+ },
+ {
+  "id": "muscat",
+  "modernName": "Muscat",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     58.59,
+     23.61
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "bukhara",
+  "modernName": "Bukhara",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     64.42,
+     39.77
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "medina",
+  "modernName": "Medina",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.61,
+     24.47
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "massawa",
+  "modernName": "Massawa (island), Eritrea",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     39.47,
+     15.61
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall."
+ },
+ {
+  "id": "awdaghust",
+  "modernName": "Awdaghust (Tegdaoust), Mauritania",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -10.41,
+     17.42
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Editorial locator, approximate modern coordinates. Identification follows the cited claim, subject to its place check.",
+  "geometryMethod": "Rounded modern vicinity for orientation only. Neither an exact historic site nor a surveyed landfall.",
+  "geometryNotes": "The identification with the ruins at Tegdaoust is the usual one and is not stated in the text."
+ },
+ {
+  "id": "langabalus",
+  "modernName": "Langabalus in the accounts of India and China",
+  "kind": "region",
+  "disputed": true,
+  "geometry": {
+   "type": "unlocated"
+  },
+  "geometryNotes": "Usually read as the Nicobar Islands. The text gives only its place in the sailing order."
  }
 ]

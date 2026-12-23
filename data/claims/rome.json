@@ -262,35 +262,44 @@
   "featureId": "gaul",
   "knowledgeType": "visited",
   "firstDocumentedYear": -52,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "caesar-bg",
-    "locator": "1.1 (the three parts of Gaul)"
+    "locator": "VII.68–69, camp and reconnaissance at Alesia"
    }
   ],
-  "description": "Caesar's conquest (58–50 BCE) gave a detailed first-hand description; the south had been a province since c. 121 BCE.",
+  "description": "Caesar describes camping at Alesia and surveying the hill, rivers and plain before the siege.",
   "historicalName": "Gallia",
-  "earliestPossibleYear": -121,
+  "earliestPossibleYear": null,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi001/phi0448.phi001.perseus-eng2.xml",
-   "edition": "Julius Caesar, The Gallic War, tr. W. A. McDevitte & W. S. Bohn (1869-72), Perseus Digital Library TEI phi0448.phi001.perseus-eng2 (CC BY-SA)",
-   "passageNote": "BG 1.1: Gaul is divided into three parts (Belgae, Aquitani, Celts/Gauls) with boundaries given by the Garonne, Marne, Seine, Rhine and Rhone; the Belgae are said to be furthest from 'our Province' and least visited by merchants. This confirms the geographical description and the existence of the Roman Province in the south. It does not itself state that Caesar was present (that is shown by the narrative of later books, e.g. 4.20-5.23, where he marches and sails from Gaul), and it does not date the conquest to 58-50 BCE or the province to c. 121 BCE.",
+   "url": "https://www.gutenberg.org/cache/epub/10657/pg10657.txt",
+   "edition": "W. A. McDevitte, De Bello Gallico, Gutenberg 10657.",
+   "passageNote": "Caesar describes camping at Alesia and surveying the hill, rivers and plain before the siege.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
-    "classification": "partial"
+    "place": "partial",
+    "classification": "confirmed"
    },
-   "uncertainty": "The first-hand character rests on the Commentarii as a whole (read here only at 1.1 and 4.20-5.23). Caesar's 'Gaul' is his own construction of three parts; the Province's start date (c. 121 BCE) is not in the passage. The text was composed c. 52-50 BCE (source record), after the events."
+   "uncertainty": "The campaign supports local terrain knowledge. The passage cannot establish knowledge of all Gaul.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The campaign supports local terrain knowledge. The passage cannot establish knowledge of all Gaul."
+   ]
   },
-  "interpretationNotes": "BG 1.1 supplies the geographical description and mentions 'our Province'. Presence in Gaul (58-50 BCE) is established by the narrative of the work, not by 1.1; the c. 121 BCE date of the Province is not in the cited passage. Caesar's three-part Gaul is a Roman author's framing, and the Commentarii are also political self-presentation."
+  "interpretationNotes": null,
+  "coverage": "partial",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Caesar’s field army"
  },
  {
   "id": "rome-britain-visited-caesar",
@@ -528,40 +537,44 @@
   "featureId": "germania",
   "knowledgeType": "visited",
   "firstDocumentedYear": 14,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "res-gestae",
-    "locator": "26 (Roman fleet reaches the Cimbrian peninsula; armies to the Elbe)"
-   },
-   {
-    "sourceId": "strabo",
-    "locator": "7.1.3-4 (Rhine-Elbe region; Drusus on the Ems; Elbe as limit; Varus) [Hamilton-Falconer]"
+    "locator": "26, Elbe and expedition from the Rhine"
    }
   ],
-  "description": "Roman campaigns in Germany reached the Rhine-Elbe region (Drusus beat the Bructeri on the Ems and died between the Sala and the Rhine); Augustus did not allow his generals to cross the Elbe, Varus's legions were destroyed by the Cherusci, and Germanicus triumphed over German captives (Strabo 7.1.3-4); the Romans had not sailed beyond the Elbe (7.2.4).",
+  "description": "Augustus names the mouth of the Elbe and says his fleet sailed from the Rhine towards the lands of the Cimbri.",
   "historicalName": "Germania",
-  "earliestPossibleYear": -12,
-  "coverage": "partial",
+  "earliestPossibleYear": null,
+  "coverage": "coastal",
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/5*.html",
-   "edition": "Res Gestae Divi Augusti, Latin text and English tr. F. W. Shipley, Loeb Classical Library (1924), as transcribed on LacusCurtius (B. Thayer), section 5 = chapters 25-31; Thayer's footnotes are editorial",
-   "passageNote": "Res Gestae 26: 'the Gauls, the Spains and Germany, bounded by the ocean from Gades to the mouth of the Elbe, I reduced to a state of peace'; Augustus's fleet sailed from the Rhine mouth east as far as the Cimbri, where no Roman had gone before, and Cimbri, Charydes, Semnones and other German peoples sent envoys. Strabo 7.1.3-4: the Rhine-Elbe region became known through wars; Drusus defeated the Bructeri on the Ems; Augustus did not allow his generals to cross the Elbe; the Roman losses under Varus are mentioned. This supports Roman presence up to the Elbe and a sea voyage to the Cimbrian coast. The claim's 'abandoned after 9 CE' is not stated in either passage (Strabo names the Varus disaster without a date).",
+   "url": "https://lexundria.com/aug_anc/26/ship",
+   "edition": "F. W. Shipley, Deeds of the Divine Augustus, chapter 26 at Lexundria.",
+   "passageNote": "Augustus names the mouth of the Elbe and says his fleet sailed from the Rhine towards the lands of the Cimbri.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "RG 26 is Augustan self-presentation: 'pacified' overstates what Strabo 7.1.4 describes (a war with revolts; the Elbe was a limit). The claim's -12 earliest year and 9 CE abandonment come from outside the passages. Strabo's text is cited at 7.1.3; the Elbe/Varus material is in 7.1.4."
+   "uncertainty": "Imperial self-presentation. The date belongs to the inscription. Military control of the interior cannot be assumed.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Imperial self-presentation. The date belongs to the inscription. Military control of the interior cannot be assumed."
+   ]
   },
-  "interpretationNotes": "RG 26 claims pacification of Germany to the mouth of the Elbe and a naval voyage to the Cimbri; Strabo 7.1.4 records that Augustus did not let his generals cross the Elbe and that Varus lost three legions. Augustus's claim is rhetorical. The 9 CE end of the conquest is not in these passages."
+  "interpretationNotes": null,
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Augustan naval command"
  },
  {
   "id": "rome-germania-indirect_report-98",
@@ -661,29 +674,38 @@
   "citations": [
    {
     "sourceId": "pliny-nh",
-    "locator": "6 (Bostock-Riley chs. 16, 29: Persians/Parthia; eighteen Parthian kingdoms)"
+    "locator": "VI.29 §112, Parthian kingdoms"
    }
   ],
-  "description": "Parthia was Rome's neighbour and rival; Pliny catalogues its provinces.",
-  "historicalName": "Parthia / Persis",
-  "earliestPossibleYear": -100,
+  "description": "Pliny divides the Parthian empire into eighteen kingdoms and discusses the Caspian side. His geography does not coincide with modern Iran.",
+  "historicalName": "Parthian realms",
+  "earliestPossibleYear": null,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0978/phi001/phi0978.phi001.perseus-eng1.xml",
-   "edition": "Pliny the Elder, Natural History, tr. J. Bostock & H. T. Riley (1855), Perseus TEI phi0978.phi001.perseus-eng1. Chapter numbering is Bostock-Riley's, not the Latin section numbering of the claim locator.",
-   "passageNote": "Natural History 6 (Bostock-Riley ch. 16 and ch. 29): 'The kingdom of the Persians, by which we now understand that of Parthia' lies on the Caucasus between the Persian and Hyrcanian seas (ch. 16); the Parthian kingdoms are eighteen in all, eleven Upper and seven Lower provinces (ch. 29). Supports Pliny's cataloguing of Parthia's provinces. Rivalry with Rome is not in these chapters.",
+   "url": "https://www.attalus.org/translate/pliny_hn6b.html",
+   "edition": "H. Rackham, Natural History VI, Attalus text with adapted spellings. Numbering by section.",
+   "passageNote": "Pliny divides the Parthian empire into eighteen kingdoms and discusses the Caspian side. His geography does not coincide with modern Iran.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Pliny's Asia is compiled from Greek and Roman informants, which fits 'indirect_report'; 'Rome's rival' is background, not in the chapters read. Bostock-Riley numbering is used (Latin sections not checked here). 77 is the dedication date."
-  }
+   "uncertainty": "The number is Pliny’s classification. The territorial extent is uncertain.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The number is Pliny’s classification. The territorial extent is uncertain."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "politics"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Roman readers of Pliny"
  },
  {
   "id": "rome-mesopotamia-visited-116",
@@ -848,35 +870,42 @@
   "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "seneca-nq",
-    "locator": "6.8.3-4 (Clarke Book VI ch. 8: two centurions sent by Nero; Ethiopian king helps; marshes) - Meroe not named"
-   },
-   {
     "sourceId": "pliny-nh",
-    "locator": "6 (Bostock-Riley ch. 35: Neronian report of the distance Syene-Meroe, 871 miles)"
+    "locator": "VI.35 §§184–185, Neronian report on Meroë"
    }
   ],
-  "description": "A reconnaissance sent by Nero explored the Nile far above Egypt: Pliny records its measured distance from Syene to Meroe (871 Roman miles), and Seneca records that two centurions, helped by the King of Ethiopia, reached impassable marshes far to the south.",
+  "description": "Pliny transmits a route from Syene and distinguishes the island of Meroë from the town and its harbour.",
   "historicalName": "Meroe",
-  "earliestPossibleYear": 61,
+  "earliestPossibleYear": null,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/seneca-natural-questions-clarke-1910/Seneca_Natural_Questions_Clarke_1910_djvu.txt",
-   "edition": "Seneca, Naturales Quaestiones, in L. Clarke (tr.), Physical Science in the Time of Nero (London: Macmillan, 1910), Internet Archive seneca-natural-questions-clarke-1910 (OCR text); Book VI ch. 8",
-   "passageNote": "Seneca, NQ 6.8.3-4 (Clarke Book VI ch. 8): Seneca says he himself heard two centurions sent by Nero to find the sources of the Nile; the King of Ethiopia supplied help and letters to neighbouring kings, and they went far into Africa to huge marshes where the river was choked with plants. Meroe is not named. Pliny NH 6 (Bostock-Riley ch. 35) says the persons sent by Nero reported the distance from Syene to Meroe as 871 miles, with stage names, and that the praetorians reported only deserts on their route. So the expedition's contact with Meroe comes from Pliny, not Seneca. 'Passed Meroe' is an inference from the northern marsh being far south of it.",
+   "url": "https://www.attalus.org/translate/pliny_hn6c.html",
+   "edition": "H. Rackham, Natural History VI, Attalus text with adapted spellings. Numbering by section.",
+   "passageNote": "Pliny transmits a route from Syene and distinguishes the island of Meroë from the town and its harbour.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The cited Seneca passage does not mention Meroe. Pliny confirms a Neronian measurement of the road to Meroe; it does not say the party went beyond it. Neither text dates the expedition to 61-62; Clarke's introduction supplies context."
+   "uncertainty": "The year of exploration is approximate. The edition differs from the earlier mileage. Seneca does not supply the place name. No distance is adopted.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. The year of exploration is approximate. The edition differs from the earlier mileage. Seneca does not supply the place name. No distance is adopted."
+   ]
   },
-  "interpretationNotes": "Correction: the original description said the party 'passed Meroe', and cited only Seneca, who does not name Meroe. Pliny (NH 6, ch. 35) gives the Syene-Meroe distance as reported by Nero's explorers. That they went beyond Meroe is inferred, not stated, in either text."
+  "interpretationNotes": null,
+  "coverage": "point",
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Scouts commissioned by Nero as reported by Pliny",
+  "retrospective": true,
+  "evidenceYear": 77
  },
  {
   "id": "rome-nile-sources-documented_unknown-62",
@@ -1041,42 +1070,47 @@
   "featureId": "india",
   "knowledgeType": "visited",
   "firstDocumentedYear": 60,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "periplus",
-    "locator": "41–64 (Barygaza; Muziris 53–54)"
-   },
-   {
-    "sourceId": "casson-1989",
-    "locator": "Commentary"
+    "locator": "Periplus §§49, 56–57"
    }
   ],
-  "description": "Merchants from Roman Egypt sailed the monsoon route to Barygaza and Muziris and reported in detail on the coast.",
+  "description": "The guide describes departures from Egypt around July and offshore sailing towards western Indian markets.",
   "historicalName": "India (west coast)",
-  "howKnown": "Merchants of Roman Egypt",
-  "earliestPossibleYear": 1,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
-  "interpretationNotes": "Place-points are those given by Pleiades; the inland is known only by report.",
+  "interpretationNotes": null,
   "transmissionId": "periplus-monsoon-route",
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-10",
-   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
-   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
-   "passageNote": "Sections 49 and 54, read in McCrindle: Mediterranean goods at Barygaza and Greek ships from Egypt at Muziris. This supports trade between Roman Egypt and the Indian coast. The 'monsoon route' and 'reported in detail' elements were not confirmed in the sections read.",
+   "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+   "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+   "passageNote": "The guide describes departures from Egypt around July and offshore sailing towards western Indian markets.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "As for Barygaza and Muziris: partial."
-  }
+   "uncertainty": "Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Merchant shipping from Roman Egypt",
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "rome-muziris-visited-60",
@@ -1084,42 +1118,47 @@
   "featureId": "muziris",
   "knowledgeType": "visited",
   "firstDocumentedYear": 60,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "periplus",
-    "locator": "41–64 (Barygaza; Muziris 53–54)"
-   },
-   {
-    "sourceId": "casson-1989",
-    "locator": "Commentary"
+    "locator": "Periplus §§53–54, 56"
    }
   ],
-  "description": "Merchants from Roman Egypt sailed the monsoon route to Barygaza and Muziris and reported in detail on the coast.",
+  "description": "Muziris is a river port receiving ships from Arabia and Greek shippers. The guide places it upstream of the shore.",
   "historicalName": "Muziris",
-  "howKnown": "Merchants of Roman Egypt",
-  "earliestPossibleYear": 1,
-  "coverage": "coastal",
-  "interpretationNotes": "Place-points are those given by Pleiades; the inland is known only by report.",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "interpretationNotes": null,
   "transmissionId": "periplus-monsoon-route",
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-10",
-   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
-   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
-   "passageNote": "Section 54: Muziris, in the kingdom of Kêprobotres, is a city at the height of prosperity, frequented by ships from Ariakê and by Greek ships from Egypt; it lies near a river, 500 stadia from Tundis and 20 stadia from the mouth of its own river. Nelkunda lies about 500 stadia away in the kingdom of Pandiôn. This supports Egyptian Greek ships at Muziris. The 'monsoon route' and 'reported in detail on the coast' parts of the shared claim text were not each confirmed in the sections read.",
+   "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+   "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+   "passageNote": "Muziris is a river port receiving ships from Arabia and Greek shippers. The guide places it upstream of the shore.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The shared claim wording bundles Barygaza, Muziris and the monsoon; this check covers only the Muziris passage."
-  }
+   "uncertainty": "Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Merchant shipping from Roman Egypt",
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "rome-barygaza-visited-60",
@@ -1127,78 +1166,93 @@
   "featureId": "barygaza",
   "knowledgeType": "visited",
   "firstDocumentedYear": 60,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "periplus",
-    "locator": "41–64 (Barygaza; Muziris 53–54)"
-   },
-   {
-    "sourceId": "casson-1989",
-    "locator": "Commentary"
+    "locator": "Periplus §§43–46, 49"
    }
   ],
-  "description": "Merchants from Roman Egypt sailed the monsoon route to Barygaza and Muziris and reported in detail on the coast.",
+  "description": "Sailors approaching Barygaza had to negotiate shoals and strong tides. Local pilots helped incoming vessels. The guide describes departures from Egypt.",
   "historicalName": "Barygaza",
-  "howKnown": "Merchants of Roman Egypt",
-  "earliestPossibleYear": 1,
-  "coverage": "coastal",
-  "interpretationNotes": "Place-points are those given by Pleiades; the inland is known only by report.",
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "interpretationNotes": null,
   "transmissionId": "periplus-monsoon-route",
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-10",
-   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
-   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
-   "passageNote": "Section 49 lists the imports of Barygaza, including Italian, Laodicean and Arabian wine, coral, glass, and gold and silver coin, which shows Mediterranean goods arriving at the port. The statement that merchants from Roman Egypt themselves sailed there, and the monsoon route, were not confirmed in the sections read in this check.",
+   "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+   "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+   "passageNote": "Sailors approaching Barygaza had to negotiate shoals and strong tides. Local pilots helped incoming vessels. The guide describes departures from Egypt.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "This check read the import list only. Other sections (the approach to Barygaza, the pilots) were not re-read for this claim."
-  }
+   "uncertainty": "Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown."
+   ]
+  },
+  "dimensions": [
+   "connectivity"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Merchant shipping from Roman Egypt",
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "rome-berenike-visited-60",
   "perspectiveId": "rome",
   "featureId": "berenike",
-  "knowledgeType": "visited",
+  "knowledgeType": "reliable",
   "firstDocumentedYear": 60,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "periplus",
-    "locator": "1–3 (Berenike and Myos Hormos)"
+    "locator": "Periplus §§1, sequence from Myos Hormos"
    }
   ],
-  "description": "Red Sea harbour used for the Indian trade.",
+  "description": "The guide locates Berenike along the coast from Myos Hormos and describes both as harbours at the edge of Egypt.",
   "historicalName": "Berenike",
-  "earliestPossibleYear": 1,
+  "earliestPossibleYear": null,
   "transmissionId": "periplus-monsoon-route",
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-10",
-   "url": "https://www.gutenberg.org/cache/epub/55054/pg55054.txt",
-   "edition": "The Periplus of the Erythraean Sea, tr. J. W. McCrindle (1879), Project Gutenberg #55054 (public domain). McCrindle's section numbers agree with the usual 1-66 numbering; his commentary and footnotes are the editor's, not the Periplus text, and are not used as evidence.",
-   "passageNote": "Section 1: Myos Hormos is the first port on the Red Sea and the first of its great trading marts; Berenike lies 1,800 stadia beyond it. This confirms Berenike as a Red Sea harbour. The part of the claim saying it served the Indian trade is not stated in section 1 and rests on the work as a whole and on commentary, which was not treated as evidence.",
+   "url": "https://depts.washington.edu/silkroad/texts/periplus/periplus.html",
+   "edition": "W. H. Schoff (1912), University of Washington Silk Road, sections 1, 43–49, 53–57. Bracketed additions kept distinct.",
+   "passageNote": "The guide locates Berenike along the coast from Myos Hormos and describes both as harbours at the edge of Egypt.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Berenike's role in the Indian trade is well established elsewhere (excavations, other texts) but this check did not read those."
-  }
+   "uncertainty": "Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown.",
+   "corrections": [
+    "Replaced broad or unsupported detail with a narrower reading at the cited locator. Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown."
+   ]
+  },
+  "coverage": "point",
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "profession_accessible",
+  "subgroup": "Merchant shipping from Roman Egypt",
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "rome-sri-lanka-reliable-77",

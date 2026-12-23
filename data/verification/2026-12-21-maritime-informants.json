@@ -1,0 +1,507 @@
+{
+ "batch": "2026-12-21-maritime-informants",
+ "checkedOn": "2026-12-21",
+ "checkedBy": "ai_assistant",
+ "method": "Identify who speaks in reported conversations and who is only inferred from the movement of goods. Distinguish the experience of individual crews from possible circulation in nearby communities. Treat the voyages as editorial samples. The sections on gold and shipping give itineraries, without assigning continuous travel to one person.",
+ "claims": {
+  "gambra-crews-senegal-river-mouth-1455": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+    "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+    "passageNote": "The canoe crew reportedly already had news of the visitors’ dealings with people of Senegal. The river marker gives only regional context.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The foreign narrator selects and translates the speech. The dates follow the voyage headings and may be off by a year. No independent transcript or representative survey survives here."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cadamosto",
+      "locator": "IV.VII, reply from the canoe after the exchange of fire"
+     }
+    ],
+    "description": "The canoe crew reportedly already had news of the visitors’ dealings with people of Senegal. The river marker gives only regional context.",
+    "coverage": "point",
+    "confidence": "uncertain",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "community_accessible",
+    "subgroup": "Canoe interlocutors",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "gambra-crews-gambra-upriver-1455": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+    "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+    "passageNote": "The speakers reportedly placed their lord three days upriver. The text gives no speed, season of travel or fixed distance.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The foreign narrator selects and translates the speech. The dates follow the voyage headings and may be off by a year. No independent transcript or representative survey survives here."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cadamosto",
+      "locator": "IV.VII, same reply, the destination of seized goods"
+     }
+    ],
+    "description": "The speakers reportedly placed their lord three days upriver. The text gives no speed, season of travel or fixed distance.",
+    "coverage": "point",
+    "confidence": "uncertain",
+    "dimensions": [
+     "distance",
+     "direction"
+    ],
+    "attribution": "community_accessible",
+    "subgroup": "Canoe interlocutors",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "gambra-crews-lower-gambia-1456": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+    "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+    "passageNote": "A man who understood an interpreter identified the country as Gambia. His role in the exchange is more specific than the shipboard account’s general statements about river communities.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The foreign narrator selects and translates the speech. The dates follow the voyage headings and may be off by a year. No independent transcript or representative survey survives here."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cadamosto",
+      "locator": "IV.VIII, visitor aboard the caravel"
+     }
+    ],
+    "description": "A man who understood an interpreter identified the country as Gambia. His role in the exchange is more specific than the shipboard account’s general statements about river communities.",
+    "coverage": "point",
+    "confidence": "uncertain",
+    "dimensions": [
+     "location"
+    ],
+    "attribution": "community_accessible",
+    "subgroup": "Guide speaking through an interpreter",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "gambra-crews-forosangoli-1456": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+    "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+    "passageNote": "The guide placed the chief’s residence nine or ten days away, between south and southwest. The travel time cannot be converted into a surveyed distance.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The foreign narrator selects and translates the speech. The dates follow the voyage headings and may be off by a year. No independent transcript or representative survey survives here."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cadamosto",
+      "locator": "IV.VIII, estimate given through the interpreter"
+     }
+    ],
+    "description": "The guide placed the chief’s residence nine or ten days away, between south and southwest. The travel time cannot be converted into a surveyed distance.",
+    "coverage": "point",
+    "confidence": "uncertain",
+    "dimensions": [
+     "distance",
+     "direction"
+    ],
+    "attribution": "community_accessible",
+    "subgroup": "Guide speaking through an interpreter",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "gambra-crews-battimansa-1456": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+    "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+    "passageNote": "The guide offered to introduce the visitors to Battimansa and went upriver with them. Cadamosto’s estimate of the mileage is separate.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The foreign narrator selects and translates the speech. The dates follow the voyage headings and may be off by a year. No independent transcript or representative survey survives here."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cadamosto",
+      "locator": "IV.VIII, offer and journey to Battimansa"
+     }
+    ],
+    "description": "The guide offered to introduce the visitors to Battimansa and went upriver with them. Cadamosto’s estimate of the mileage is separate.",
+    "coverage": "point",
+    "confidence": "uncertain",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "community_accessible",
+    "subgroup": "Guide speaking through an interpreter",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "salt-caravans-timbuktu-1455": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+    "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+    "passageNote": "The account reckons forty days on horseback to Timbuktu from Tegazza. The departure point is contested even in the edition’s notes.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The route is reported by the writer. Knowledge at Timbuktu is inferred, and goods might pass through several hands. Exclude the precise shares and the silent barter anecdote."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cadamosto",
+      "locator": "IV.III, Tegazza and Tombuctu, n. 1"
+     }
+    ],
+    "description": "The account reckons forty days on horseback to Timbuktu from Tegazza. The departure point is contested even in the edition’s notes.",
+    "coverage": "point",
+    "confidence": "uncertain",
+    "dimensions": [
+     "distance"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Possible knowledge among caravan traders",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "salt-caravans-tunis-1455": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+    "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+    "passageNote": "The text describes gold reaching Tunis by way of Timbuktu and Toet. Traders may have known the next market without knowing the coast.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The route is reported by the writer. Knowledge at Timbuktu is inferred, and goods might pass through several hands. Exclude the precise shares and the silent barter anecdote."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cadamosto",
+      "locator": "IV.III, gold via Toet"
+     }
+    ],
+    "description": "The text describes gold reaching Tunis by way of Timbuktu and Toet. Traders may have known the next market without knowing the coast.",
+    "coverage": "point",
+    "confidence": "uncertain",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Possible knowledge among caravan traders",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "salt-caravans-oran-1455": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+    "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+    "passageNote": "The account places Oran on a different branch via Hoden. The list includes several destinations on that branch.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The route is reported by the writer. Knowledge at Timbuktu is inferred, and goods might pass through several hands. Exclude the precise shares and the silent barter anecdote."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cadamosto",
+      "locator": "IV.III, gold via Hoden"
+     }
+    ],
+    "description": "The account places Oran on a different branch via Hoden. The list includes several destinations on that branch.",
+    "coverage": "point",
+    "confidence": "uncertain",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Possible knowledge among caravan traders",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "salt-caravans-arguin-1455": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+    "edition": "R. Kerr, A General History and Collection of Voyages and Travels, II, Project Gutenberg 10803, chapter IV. First and second voyages as headed in this edition, subject to the chronological caution at IV.VIII n. 1.",
+    "passageNote": "One reported outlet for gold from Hoden was Arguin, where it could be exchanged with Portuguese traders.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The route is reported by the writer. Knowledge at Timbuktu is inferred, and goods might pass through several hands. Exclude the precise shares and the silent barter anecdote."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cadamosto",
+      "locator": "IV.III, barter with the Portuguese"
+     }
+    ],
+    "description": "One reported outlet for gold from Hoden was Arguin, where it could be exchanged with Portuguese traders.",
+    "coverage": "point",
+    "confidence": "uncertain",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Possible knowledge among caravan traders",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "siraf-crews-berberi-sea-947": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+    "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, chapters X and XV, Marc Szwajcer transcription.",
+    "passageNote": "Pilots from Oman gave an estimate of the scale of the crossing larger than the writer’s. He records a sailors’ refrain about the waves.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The author reports a selection of routes. The headings and spellings follow the French edition. No transport frequency or knowledge of the entire itinerary is implied."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "masudi",
+      "locator": "X, pilots and verses about the waves"
+     }
+    ],
+    "description": "Pilots from Oman gave an estimate of the scale of the crossing larger than the writer’s. He records a sailors’ refrain about the waves.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "environment",
+     "extent"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Mariners in the accounts of al-Masʿudi",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "siraf-crews-qanbalu-947": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+    "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, chapters X and XV, Marc Szwajcer transcription.",
+    "passageNote": "The author describes Kanbalou as a destination of pilots from Oman and recalls sailing with men from Siraf. The island is left unlocated.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The author reports a selection of routes. The headings and spellings follow the French edition. No transport frequency or knowledge of the entire itinerary is implied."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "masudi",
+      "locator": "X, destination and crossing in AH 304"
+     }
+    ],
+    "description": "The author describes Kanbalou as a destination of pilots from Oman and recalls sailing with men from Siraf. The island is left unlocated.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Mariners in the accounts of al-Masʿudi",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "siraf-crews-killah-947": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+    "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, chapters X and XV, Marc Szwajcer transcription.",
+    "passageNote": "The writer says ships from Siraf and Oman met vessels from China at Killah in his time. He contrasts this with earlier direct voyages.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The author reports a selection of routes. The headings and spellings follow the French edition. No transport frequency or knowledge of the entire itinerary is implied."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "masudi",
+      "locator": "XV, digression on the merchant from Samarkand"
+     }
+    ],
+    "description": "The writer says ships from Siraf and Oman met vessels from China at Killah in his time. He contrasts this with earlier direct voyages.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Mariners in the accounts of al-Masʿudi",
+    "knowledgeType": "indirect_report"
+   }
+  },
+  "siraf-crews-siraf-port-947": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-21",
+    "checkedBy": "ai_assistant",
+    "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+    "edition": "C. Barbier de Meynard and Pavet de Courteille, Les Prairies d’or, vol. 1, chapters X and XV, Marc Szwajcer transcription.",
+    "passageNote": "The text includes Siraf among the Gulf ports earlier reached by ships from China. It does not give a last sailing date.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The author reports a selection of routes. The headings and spellings follow the French edition. No transport frequency or knowledge of the entire itinerary is implied."
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "masudi",
+      "locator": "XV, earlier voyages before the change of meeting place"
+     }
+    ],
+    "description": "The text includes Siraf among the Gulf ports earlier reached by ships from China. It does not give a last sailing date.",
+    "coverage": "point",
+    "confidence": "probable",
+    "dimensions": [
+     "connectivity"
+    ],
+    "attribution": "profession_accessible",
+    "subgroup": "Mariners in the accounts of al-Masʿudi",
+    "knowledgeType": "indirect_report"
+   }
+  }
+ },
+ "sources": {
+  "cadamosto": {
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/10803/pg10803.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/10803/pg10803.txt"
+    ]
+   }
+  },
+  "masudi": {
+   "verification": "locator_checked",
+   "url": "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://remacle.org/bloodwolf/arabe/massoudi/prairies2.htm",
+     "https://remacle.org/bloodwolf/arabe/massoudi/prairies3.htm",
+     "https://remacle.org/bloodwolf/arabe/massoudi/prairies4.htm"
+    ]
+   }
+  }
+ }
+}

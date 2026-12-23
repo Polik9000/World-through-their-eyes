@@ -13,37 +13,38 @@
     "locator": "Beal vol. 1, Introduction, 'Hiuen Tsiang', pp. xviii-xix"
    }
   ],
-  "description": "Beal's Introduction (after the Life) says that, stirred by the memory of Faxian, Xuanzang resolved at Chang'an, at the age of twenty-six, to go west and set out from the city in 629; the Si-yu-ki itself does not describe the start.",
-  "howKnown": "Beal's summary of the Life",
+  "description": "Beal locates the decision to go west at Chang’an. The pilgrim set out with a priest from Tsing-chau.",
+  "howKnown": null,
   "coverage": "point",
   "dimensions": [
-   "existence",
-   "politics"
+   "connectivity"
   ],
-  "earliestPossibleYear": 629,
+  "earliestPossibleYear": null,
   "retrospective": true,
   "evidenceYear": 646,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
-   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
-   "passageNote": "Introduction, p. xviii: 'He accordingly set out from Chang'an in company with a priest of Tsing-chau'.",
+   "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+   "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+   "passageNote": "Beal locates the decision to go west at Chang’an. The pilgrim set out with a priest from Tsing-chau.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
+    "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "partial",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own. Beal also gives his birth as 603 here, though other passages imply 599; the age is not used.",
+   "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
    "corrections": [
-    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+    "Narrowed the scope and made the separate basis for a visit explicit."
    ]
   },
-  "interpretationNotes": "Source is Beal's Introduction, a secondary account of the Life, not the Si-yu-ki. Reused feature 'xian' (modern Xi'an point); the Tang city of Chang'an lay on the site."
+  "interpretationNotes": null,
+  "attribution": "personally_documented",
+  "subgroup": "Xuanzang in the translated account and editorial itinerary"
  },
  {
   "id": "xuanzang-gaochang-visited-629",
@@ -59,38 +60,39 @@
     "locator": "Beal vol. 1, Introduction p. xix; Book I p. 17 (note 48 and transition passage)"
    }
   ],
-  "description": "Per Beal's Introduction the pilgrim was summoned by the prince of Kao-chang (Turfan), who tried in vain to keep him, before being sent on to Agni; the Si-yu-ki itself only says 'leaving the old country of Kau-chang' there begins Agni.",
-  "howKnown": "Beal's summary of the Life; the Si-yu-ki transition sentence",
+  "description": "In Beal’s summary the ruler of Gaochang summoned the pilgrim, tried to keep him there, then sent him on towards Karashahr.",
+  "howKnown": null,
   "coverage": "point",
   "dimensions": [
-   "existence",
-   "politics",
-   "location"
+   "connectivity",
+   "politics"
   ],
-  "earliestPossibleYear": 629,
+  "earliestPossibleYear": null,
   "retrospective": true,
   "evidenceYear": 646,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
-   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
-   "passageNote": "Introduction, p. xix: 'From this place he was summoned by the prince of Kao-chang (Turfan)'.",
+   "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+   "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+   "passageNote": "In Beal’s summary the ruler of Gaochang summoned the pilgrim, tried to keep him there, then sent him on towards Karashahr.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
+    "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "partial",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own.",
+   "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
    "corrections": [
-    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+    "Narrowed the scope and made the separate basis for a visit explicit."
    ]
   },
-  "interpretationNotes": "Source for presence is Beal's Introduction. No country description of Kao-chang in this text; the text starts Book I's Agni section after it."
+  "interpretationNotes": null,
+  "attribution": "personally_documented",
+  "subgroup": "Xuanzang in the translated account and editorial itinerary"
  },
  {
   "id": "xuanzang-agni-karashahr-visited-629",
@@ -103,41 +105,41 @@
   "citations": [
    {
     "sourceId": "xuanzang-xiyuji",
-    "locator": "Book I, 'O-ki-ni (Agni), Beal vol. 1 pp. 17-18; Introduction p. xix"
+    "locator": "Book I, 'O-ki-ni (Agni), Beal vol. 1 pp. 17-18; Introduction p. xix and Introduction p. xix"
    }
   ],
-  "description": "The Si-yu-ki describes Agni as about 500 li east-west and 400 li north-south, with a chief town of 6-7 li in circuit ringed by hills, irrigated fields of millet, wheat, grapes and pears, a native king, about ten sangharamas and some two thousand Hinayana (Sarvastivada) monks, and a script close to that of India; the Introduction says he was sent on to 'O-ki-ni (Karashar).",
-  "howKnown": "Country description in the Si-yu-ki; presence from Beal's Introduction",
+  "description": "The summary places Agni between Gaochang and Kucha. Book I describes irrigation channels and steep approaches to the main town.",
+  "howKnown": null,
   "coverage": "partial",
   "dimensions": [
-   "existence",
-   "extent",
-   "culture",
-   "politics"
+   "connectivity",
+   "accessibility"
   ],
-  "earliestPossibleYear": 629,
+  "earliestPossibleYear": null,
   "retrospective": true,
   "evidenceYear": 646,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
-   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
-   "passageNote": "Book I p. 18: the chief town 'is in circuit 6 or 7 li... girt with hills'; 'This country has no annals'; Introduction: remitted to 'O-ki-ni.",
+   "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+   "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+   "passageNote": "The summary places Agni between Gaochang and Kucha. Book I describes irrigation channels and steep approaches to the main town.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
+    "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "partial",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own.",
+   "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
    "corrections": [
-    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+    "Narrowed the scope and made the separate basis for a visit explicit."
    ]
-  }
+  },
+  "attribution": "personally_documented",
+  "subgroup": "Xuanzang in the translated account and editorial itinerary"
  },
  {
   "id": "xuanzang-kucha-visited-630",
@@ -153,37 +155,38 @@
     "locator": "Book I, K'iu-chi (Kucha), Beal vol. 1 pp. 19-23; Introduction p. xix"
    }
   ],
-  "description": "The Si-yu-ki describes Kucha as about a thousand li east-west and 600 li north-south, with a capital of 17-18 li in circuit, producing rice, grain, grapes and pomegranates; Beal's Introduction has the pilgrim advance from Agni to Kuche and on through its territory toward Baluka (Bai).",
-  "howKnown": "Country description; presence from Beal's Introduction",
+  "description": "Beal places the pilgrim at Kucha. The kingdom entry estimates a circuit of 17 to 18 li for the capital and comments on its writing.",
+  "howKnown": null,
   "coverage": "partial",
   "dimensions": [
-   "existence",
    "extent",
    "culture"
   ],
-  "earliestPossibleYear": 629,
+  "earliestPossibleYear": null,
   "retrospective": true,
   "evidenceYear": 646,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
-   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
-   "passageNote": "Book I p. 19: 'The capital of the realm is from 17 to 18 li in circuit'; Introduction: 'from which he advanced to Kuche'.",
+   "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+   "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+   "passageNote": "Beal places the pilgrim at Kucha. The kingdom entry estimates a circuit of 17 to 18 li for the capital and comments on its writing.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
+    "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "partial",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own.",
+   "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
    "corrections": [
-    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+    "Narrowed the scope and made the separate basis for a visit explicit."
    ]
-  }
+  },
+  "attribution": "personally_documented",
+  "subgroup": "Xuanzang in the translated account and editorial itinerary"
  },
  {
   "id": "xuanzang-hwo-kunduz-visited-630",
@@ -199,37 +202,39 @@
     "locator": "Beal vol. 1, Book I, note 126 (pp. 38-39)"
    }
   ],
-  "description": "Beal's note 126 says that, of the countries between the Oxus and the Hindu Kush, Xuanzang is shown by the text's route and the Life only to have gone to Hwo (Kunduz), where he met the eldest son of the Turkish khan and obtained letters of recommendation before going on to Balkh.",
-  "howKnown": "Beal's editorial note citing Hwui-lih",
+  "description": "Beal reconstructs a crossing of the Oxus to Hwo and identifies it tentatively with Kunduz. He places a meeting with the khan’s son there.",
+  "howKnown": null,
   "coverage": "point",
   "dimensions": [
-   "existence",
+   "connectivity",
    "politics"
   ],
-  "earliestPossibleYear": 629,
+  "earliestPossibleYear": null,
   "retrospective": true,
   "evidenceYear": 646,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
-   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
-   "passageNote": "Book I note 126: 'he proceeded across the Oxus to the country called Hwo. This almost certainly is represented by Kunduz'.",
+   "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+   "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+   "passageNote": "Beal reconstructs a crossing of the Oxus to Hwo and identifies it tentatively with Kunduz. He places a meeting with the khan’s son there.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
+    "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "partial",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own. The note is partly garbled in the OCR; the sentence on the Turkish prince is read from it with that caveat.",
+   "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
    "corrections": [
-    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+    "Narrowed the scope and made the separate basis for a visit explicit."
    ]
   },
-  "interpretationNotes": "Source is Beal's note 126. The OCR of this note is partly corrupted; confidence is probable, not secure."
+  "interpretationNotes": null,
+  "attribution": "personally_documented",
+  "subgroup": "Xuanzang in the translated account and editorial itinerary"
  },
  {
   "id": "xuanzang-bactra-visited-630",
@@ -245,37 +250,38 @@
     "locator": "Book I, Po-ho (Balkh), Beal vol. 1 pp. 43-44; note 126 (p. 39)"
    }
   ],
-  "description": "The Si-yu-ki describes Po-ho (Balkh) as about 800 li east-west and 400 li north-south, bordered on the north by the Oxus, a thinly peopled but strongly fortified capital of 20 li called 'little Rajagriha', with about 100 convents and 3000 Hinayana monks and the Navasangharama outside the south-west; Beal's note 126 says the pilgrim went there with priests from Balkh and stayed some days examining relics.",
-  "howKnown": "Country description; presence from Beal's note 126",
+  "description": "Beal’s note describes a stay examining relics at Balkh. The kingdom entry separately places the Oxus on its northern side.",
+  "howKnown": null,
   "coverage": "partial",
   "dimensions": [
-   "existence",
-   "extent",
+   "location",
    "culture"
   ],
-  "earliestPossibleYear": 629,
+  "earliestPossibleYear": null,
   "retrospective": true,
   "evidenceYear": 646,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
-   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
-   "passageNote": "Book I p. 44: 'There are about 100 convents and 3000 monks'; note 126: 'proceeded, in company with some priests from Balkh, to that city (Po-ho)'.",
+   "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+   "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+   "passageNote": "Beal’s note describes a stay examining relics at Balkh. The kingdom entry separately places the Oxus on its northern side.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
+    "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "partial",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own.",
+   "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
    "corrections": [
-    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+    "Narrowed the scope and made the separate basis for a visit explicit."
    ]
-  }
+  },
+  "attribution": "personally_documented",
+  "subgroup": "Xuanzang in the translated account and editorial itinerary"
  },
  {
   "id": "xuanzang-bamiyan-visited-630",
@@ -291,38 +297,38 @@
     "locator": "Book I, Fan-yen-na (Bamiyan), Beal vol. 1 pp. 49-53; note 126"
    }
   ],
-  "description": "The Si-yu-ki describes Bamiyan as a kingdom about 2000 li east-west in the middle of the Snowy Mountains, with a standing stone Buddha 140 or 150 feet high whose golden hues sparkle on every side, a standing figure of metallic stone of 100 feet, and a reclining Buddha said to be about 1000 feet long; Beal's note 126 makes it the next stop after Balkh.",
-  "howKnown": "Country description; presence from Beal's note 126",
+  "description": "Beal reconstructs a southward journey to Bamiyan. The entry sets the capital beside a valley backed by cliffs in the Snowy Mountains.",
+  "howKnown": null,
   "coverage": "point",
   "dimensions": [
-   "existence",
    "location",
-   "extent",
-   "culture"
+   "connectivity"
   ],
-  "earliestPossibleYear": 629,
+  "earliestPossibleYear": null,
   "retrospective": true,
   "evidenceYear": 646,
   "verification": {
-   "level": "locator_confirmed",
+   "level": "passage_supports",
+   "checkedOn": "2026-12-21",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/details/siyukibuddhistre01hsuoft",
-   "edition": "S. Beal (tr.), Si-yu-ki: Buddhist Records of the Western World, translated from the Chinese of Hiuen Tsiang (A.D. 629) (London: Trubner, 1884), vol. 1 (Books I-V; Internet Archive siyukibuddhistre01hsuoft) and vol. 2 (Books VI-XII; siyukibuddhistre02hsuoft); page numbers, section headings and footnotes are Beal's",
-   "passageNote": "Book I p. 51: 'Its golden hues sparkle on every side, and its precious ornaments dazzle the eyes'.",
+   "url": "https://archive.org/download/siyukibuddhistre01hsuoft/siyukibuddhistre01hsuoft_djvu.txt",
+   "edition": "Samuel Beal, Si-yu-ki I (1884), University of Toronto scan, Internet Archive siyukibuddhistre01hsuoft. Read OCR across page breaks and distinguish the notes.",
+   "passageNote": "Beal reconstructs a southward journey to Bamiyan. The entry sets the capital beside a valley backed by cliffs in the Snowy Mountains.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "partial",
+    "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "partial",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Presence rests on Beal's Introduction and notes (which summarise Hwui-li's Life of Hiuen Tsiang), not on a first-person statement in the Si-yu-ki; the country description is the text's own. The measurements are the text's own figures in feet, as translated.",
+   "uncertainty": "The stage year is approximate. Presence follows Beal’s editorial reconstruction using the Life. The 646 date applies to the record. The scan OCR is damaged, especially in note 126.",
    "corrections": [
-    "Presence at the place rests on Beal's Introduction or his note 126 (summarising Hwui-li's Life of Hiuen Tsiang), not on the Si-yu-ki text, which gives only the country description; the claim is worded accordingly and the country description is the main text's own."
+    "Narrowed the scope and made the separate basis for a visit explicit."
    ]
-  }
+  },
+  "attribution": "personally_documented",
+  "subgroup": "Xuanzang in the translated account and editorial itinerary"
  },
  {
   "id": "xuanzang-kashmir-srinagar-reliable-631",

@@ -1,17 +1,21 @@
 // Which fields of the dataset are user-visible prose, shared by the build script, the runtime and the tests.
-// Everything else (ids, locators, source titles, licences, verification notes) stays as researched.
+// Everything else (ids, locators, editions, source titles, licences) stays as researched.
 export const TRANSLATABLE_KEYS = new Set([
   'name', 'shortName', 'existenceNote', 'description', 'modernName', 'geometryNotes', 'title', 'summary', 'text', 'caution', 'caveats', 'note', 'label',
   'statement', 'carries', 'limits', 'effect', 'basis', 'caveat', 'coverage', 'orientationProjection', 'historicalContext', 'limitations', 'overlayNote',
   'altText', 'orientationNote', 'transformNote', 'modernEquivalent', 'identificationNote', 'commentary', 'dateNote', 'culture', 'setting', 'placeName',
-  'interpretationNotes', 'unsupportedConditions', 'role', 'occupation', 'region', 'historicalName',
+  'interpretationNotes', 'unsupportedConditions', 'role', 'occupation', 'region', 'historicalName', 'subgroup', 'howKnown',
+  // inside a claim's verification record
+  'passageNote', 'uncertainty', 'corrections', 'competingInterpretations',
 ])
 // Subtrees that are research records, not prose for readers.
-export const SKIP_KEYS = new Set(['verification', 'citations', 'evidence', 'image', 'geometry', 'coordinates', 'state', 'sources'])
+export const SKIP_KEYS = new Set(['citations', 'evidence', 'image', 'geometry', 'coordinates', 'state', 'sources'])
 // lower-case single tokens (full, partial, first_hand …) are enum values the code compares against, never prose
-const isProse = (s) => typeof s === 'string' && /[A-Za-z]{3}/.test(s) && !/^[a-z][a-z_]*$/.test(s)
+// (except in fields that are always free text: a claim held by the "court")
+const FREE_TEXT_KEYS = new Set(['subgroup'])
+const isProse = (s, key) => typeof s === 'string' && /[A-Za-z]{3}/.test(s) && (FREE_TEXT_KEYS.has(key) || !/^[a-z][a-z_]*$/.test(s))
 export function walk(node, visit, key = '') {
-  if (typeof node === 'string') { if (TRANSLATABLE_KEYS.has(key) && isProse(node)) visit(node, key); return }
+  if (typeof node === 'string') { if (TRANSLATABLE_KEYS.has(key) && isProse(node, key)) visit(node, key); return }
   if (Array.isArray(node)) { for (const x of node) walk(x, visit, key); return }
   // an annotation's `label` is the text as written on the historical map, never translated
   if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) { if (!SKIP_KEYS.has(k) && !(k === 'label' && 'labelLegible' in node)) walk(v, visit, k) }
@@ -30,7 +34,7 @@ export function translateString(s, dict) {
 }
 /** Returns a copy of `node` with every translatable string replaced by its translation (unknown strings stay English). */
 export function translateTree(node, dict, key = '', parent = null) {
-  if (typeof node === 'string') return TRANSLATABLE_KEYS.has(key) && isProse(node) ? translateString(node, dict) : node
+  if (typeof node === 'string') return TRANSLATABLE_KEYS.has(key) && isProse(node, key) ? translateString(node, dict) : node
   if (Array.isArray(node)) return node.map((x) => translateTree(x, dict, key))
   if (node && typeof node === 'object') {
     const out = {}

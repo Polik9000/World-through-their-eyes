@@ -2,7 +2,7 @@
 // at one place and decides, society by society, whether the people stayed (their memory goes on), partly changed (it may have broken) or were replaced.
 // The links between named societies are curated in data/knowledge/lineages.json. Where nobody has decided, the walk stops: unknown is not continuity.
 import { addYears, yearsBetween } from '../years'
-import { candidatesAt, zoneContains, type Pos, type Settlement, type Zone } from '../settlement'
+import { candidatesAt, order, zoneContains, type Pos, type Settlement, type Zone } from '../settlement'
 import type { KnowledgeModel, LineageKind } from './model'
 
 export type LinkClass = 'own' | 'region' | 'nested' | 'part_of' | 'new_rule' | 'atlas_gap' | 'language_shift' | 'newcomers'
@@ -90,10 +90,15 @@ export function lineage(S: Settlement, model: KnowledgeModel, zone: Zone, year: 
   // Societies that ended here while the one above already lived in the same place: a city state inside its people, a kingdom inside the realm that absorbed it.
   // Their people went on living here too, so what they knew is part of the memory.
   for (const f of [...people]) for (const z of S.zones) {
-    if (z.generic || z.to >= year || z.to < limit || z.to < f.from || people.some(q => q.zone.id === z.id) || model.lineages.newcomers.includes(z.id)) continue
+    // The walk above may have met them already, up to the year in which the later society begins. If the atlas goes on naming them here until their own end,
+    // their knowledge ended only then. If it names the later society from its first year on, they had become part of it by that time.
+    const met = people.findIndex(q => q.zone.id === z.id)
+    if (z.from < f.zone.from && order(z, f.zone) > 0) continue
+    if (z.generic || z.to >= year || z.to < limit || z.to < f.from || (met >= 0 && people[met].to >= z.to) || model.lineages.newcomers.includes(z.id)) continue
     const l = linkOf(model, z, f.zone)
     if (l ? l.kind === 'replaced' : z.from < f.from || z.to >= f.to || !surrounds(f.zone, z)) continue
     if (pos ? !zoneContains(S, z, pos) : !z.areaIds.every(a => f.zone.areaIds.includes(a))) continue
+    if (met >= 0) people.splice(met, 1)
     people.push({ zone: z, from: z.from, to: z.to, link: l?.cls ?? 'nested', weak: f.weak || l?.kind === 'mixed', refs: l?.refs ?? [] })
   }
   return { people, stop }

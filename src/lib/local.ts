@@ -17,7 +17,7 @@ import { networkEnds, networkReach, networkStarts, reachedTier, type Reached } f
 import { neighboursOf } from './knowledge/neighbours'
 import { lineage, type Forebear, type Lineage } from './knowledge/lineage'
 import { remember, type Retained, type Suppressed } from './knowledge/memory'
-import { held, heldFeatures, membershipsOf, recordChangeYears, type HeldFeature } from './knowledge/records'
+import { endsAfter, held, heldFeatures, membershipsOf, recordChangeYears, recordEnds, type HeldFeature } from './knowledge/records'
 import type { Lang } from '../i18n'
 
 export type Evidence = 'reconstruction' | 'attested'
@@ -175,6 +175,8 @@ export function perspectiveFor(zone: Zone, S: Settlement, lang: Lang | string): 
 }
 
 const lowerTier = (t: ReconTier): ReconTier => (t === 'probable' ? 'hypothetical' : t)
+/** Does an estimate of this strength say more than what is there already? Documented knowledge always stays. */
+const outranks = (tier: ReconTier, cur?: ResolvedFeature) => !cur || (cur.status === 'reconstructed' && TIER_RANK[tier] < TIER_RANK[cur.tier ?? 'hypothetical'])
 
 // ---- first-hand view -------------------------------------------------------------------------------------------------------------------------------
 /** What people of this society and role could have at first hand in this very year: their records, their surroundings, their trade and their news. */
@@ -369,7 +371,7 @@ const documentedPerspectives = (zone: Zone, role?: RoleId) =>
 
 // ---- what outlives its source ---------------------------------------------------------------------------------------------------------------------
 const nextYear = (y: number) => addYears(y, 1)
-/** Last years after which something can be missing from the first-hand view of a society: ends of claims, contacts, communication centres, trade legs, immigration and of the society itself. */
+/** Last years after which something can be missing from what a society knew: ends of claims, contacts, communication centres, trade legs, immigration, records and of the society itself. */
 function endsOf(ctx: LocalCtx, zone: Zone, role: RoleId | undefined, pos?: Pos): number[] {
   const { S, index } = ctx, model = modelOf(ctx), access = ctx.access ?? 'baseline', ys = new Set<number>([zone.to, ...homelandsOf(model, zone).map(h => h.to)])
   for (const pid of documentedPerspectives(zone, role)) {
@@ -384,8 +386,23 @@ function endsOf(ctx: LocalCtx, zone: Zone, role: RoleId | undefined, pos?: Pos):
   if (access !== 'restricted') for (const c of allChannels(ctx))
     if (inContactRange(c, pos) && concerns(c, zone) && (!role || informationTier(c, role, access))) ys.add(c.to)
   for (const n of networksNear(ctx, zone, pos, role)) for (const y of networkEnds(S, model, n)) ys.add(y)
+  if (access !== 'restricted') for (const y of recordEnds(model, membershipsOf(S, model, zone, zone.from, zone.areaIds, pos), role, access === 'connected', pos)) ys.add(y)
   return [...ys]
 }
+/** What these people knew in a year: at first hand, and from records that were out of reach right afterwards, because the copy was gone or because people with
+ *  other languages and customs followed them. A record without a trace is not counted. The model lends it a limited time already (recordYears). */
+function lastKnown(ctx: LocalCtx, f: Forebear, year: number, role: RoleId, pos?: Pos): Map<string, ResolvedFeature> {
+  const { S, index } = ctx, model = modelOf(ctx), access = ctx.access ?? 'baseline', { features, homeAreas } = firstHandAt(ctx, f.zone, year, role, pos)
+  if (access === 'restricted') return features
+  const theirLast = f.link !== 'own' && year === f.to
+  const closing = held(S, model, f.zone, year, role, access === 'connected', homeAreas, pos).filter(h => h.state === 'dated' && (theirLast || endsAfter(h.copy, year)))
+  if (!closing.length) return features
+  const all = new Map(features)
+  for (const [fid, r] of heldFeatures(index, S, model, closing)) if (outranks(r.tier, all.get(fid))) all.set(fid, fromRecord(f.zone, r, role, year))
+  return all
+}
+const fromRecord = (zone: Zone, r: HeldFeature, role: RoleId, year: number) => synthFeature(synthClaim(zone, localIdOf(zone.id), r.featureId, r.tier, 'record', role, year,
+  { contextClaim: r.claim?.id, record: { carrierId: r.carrier.id, copyId: r.copy.id, state: r.state } }, r.claim), r.tier, localIdOf(zone.id))
 /** Networks whose members lie where these people live or within their easy reach. */
 function networksNear(ctx: LocalCtx, zone: Zone, pos?: Pos, role?: RoleId): Network[] {
   const km = pos && distancesFrom(ctx.S, pos), R = reachKm(zone.economy, role ?? 'merchant')
@@ -397,16 +414,15 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
   const { index, S } = ctx, model = modelOf(ctx)
   const pid = localIdOf(zone.id), perspective = perspectiveFor(zone, S, lang), access = ctx.access ?? 'baseline'
   const now = evidence === 'attested' ? firstHand(ctx, zone, year, role, evidence, pos) : firstHandAt(ctx, zone, year, role, pos)
-  const features = new Map(now.features), ring = (id: string) => features.get(id)?.primary.claim.recon?.ring
-  const stronger = (id: string, tier: ReconTier) => { const cur = features.get(id); return !cur || (cur.status === 'reconstructed' && TIER_RANK[tier] < TIER_RANK[cur.tier ?? 'hypothetical']) }
+  const features = new Map(now.features)
   let ancestry: Lineage | null = null, remembered = new Map<string, Retained>(), recorded = new Map<string, HeldFeature>(), suppressed: Suppressed[] = [], horizon = now.horizon
   if (evidence === 'reconstruction') {
-    // 4. Living memory of what these people, or the society they continue, had at first hand within the last few generations.
+    // 4. Living memory of what these people, or the society they continue, knew within the last few generations.
     ancestry = lineage(S, model, zone, year, model.params.livingMemoryYears, pos)
     const ends = new Map<Forebear, number[]>()
-    const memory = remember({ model, S, people: ancestry.people, year, role, areas: now.homeAreas, pos, wanted: stronger,
+    const memory = remember({ model, S, people: ancestry.people, year, role, areas: now.homeAreas, pos, wanted: (id, tier) => outranks(tier, features.get(id)),
       ends: (f, from, to) => { let all = ends.get(f); if (!all) ends.set(f, all = endsOf(ctx, f.zone, role, pos)); return [...new Set([...all, ...(f.link === 'own' ? [] : [f.to])])].filter(y => y >= from && y <= to) },
-      view: (f, y) => firstHandAt(ctx, f.zone, y, role, pos).features })
+      view: (f, y) => lastKnown(ctx, f, y, role, pos) })
     remembered = memory.kept; suppressed = memory.suppressed
     for (const [fid, m] of remembered) {
       const claim = m.held.primary.claim, basis = claim.recon
@@ -415,9 +431,10 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
     }
     // 5. Texts, maps, archives and traditions these people could read or were told. A record explains a tie better than fading memory or one traveller's own experience.
     if (access !== 'restricted') for (const [fid, r] of heldFeatures(index, S, model, held(S, model, zone, year, role, access === 'connected', now.homeAreas, pos))) {
-      if (!stronger(fid, r.tier) && !(features.get(fid)?.tier === r.tier && RECORD_BEATS.has(ring(fid)!))) continue
+      const cur = features.get(fid)
+      if (!outranks(r.tier, cur) && !(cur?.tier === r.tier && RECORD_BEATS.has(cur.primary.claim.recon!.ring))) continue
       recorded.set(fid, r); remembered.delete(fid)
-      features.set(fid, synthFeature(synthClaim(zone, pid, fid, r.tier, 'record', role, year, { contextClaim: r.claim?.id, record: { carrierId: r.carrier.id, copyId: r.copy.id, state: r.state } }, r.claim), r.tier, pid))
+      features.set(fid, fromRecord(zone, r, role, year))
     }
     horizon = widerHorizon(now.horizon, features, recorded, remembered)
   }

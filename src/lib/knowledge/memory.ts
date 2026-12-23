@@ -11,7 +11,7 @@ import type { KnowledgeModel, Loss } from './model'
 
 export interface Retained {
   featureId: string; tier: ReconTier
-  /** Last year in which people here still had it at first hand: from a record of their society, a contact or their surroundings. */
+  /** Last year in which people here still had it from its source: a claim about their society, a contact, their surroundings, a text or a map they could use. */
   lastYear: number; age: number
   /** witnesses = people who lived then can tell; handed_down = heard from them. */
   state: 'witnesses' | 'handed_down'
@@ -44,10 +44,10 @@ const better = (a: Retained, b: Retained | undefined) => !b || (a.tier !== b.tie
 
 export function remember(p: {
   model: KnowledgeModel; S: Settlement; people: Forebear[]; year: number; role: RoleId; areas: string[]; pos?: Pos
-  /** Last years after which something can be missing from the first-hand view of these people, within an interval. */
+  /** Last years after which something can be missing from what these people knew, within an interval. */
   ends: (f: Forebear, from: number, to: number) => number[]
   view: (f: Forebear, year: number) => Map<string, ResolvedFeature>
-  /** Only what the present view lacks, or holds more weakly, is worth keeping. */
+  /** Only what the people lack today, or hold more weakly, is worth keeping. */
   wanted: (featureId: string, tier: ReconTier) => boolean
 }): { kept: Map<string, Retained>; suppressed: Suppressed[] } {
   const { model, year } = p, kept = new Map<string, Retained>(), suppressed = new Map<string, Suppressed>()

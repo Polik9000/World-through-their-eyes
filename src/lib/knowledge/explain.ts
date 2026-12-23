@@ -59,11 +59,13 @@ export function lifeOf(ctx: LocalCtx, o: Observer, featureId: string): Fact[] {
   const basis = o.resolution.features.get(featureId)?.primary.claim.recon
   if (!basis || PLAIN_RINGS.has(basis.ring)) return []
   const held = o.recorded.get(featureId), kept = o.remembered.get(featureId)
-  if (held) return recordFacts(ctx, o, held)
+  if (held) return recordFacts(ctx, o.year, held)
   if (!kept) return sourceFacts(ctx, o, featureId, basis)
   const { holder, lastYear, state } = kept, was = kept.held.primary.claim.recon, facts: Fact[] = []
   // The source is described as it stood in the last year it worked.
-  if (was) facts.push(...sourceFacts(ctx, buildObserver(ctx, holder.zone, lastYear, o.role, o.evidence, 'en', o.pos), featureId, was))
+  const text = was?.record && heldAs(ctx, featureId, was.record, lastYear)
+  if (text) facts.push(...recordFacts(ctx, lastYear, text, true))
+  else if (was) facts.push(...sourceFacts(ctx, buildObserver(ctx, holder.zone, lastYear, o.role, o.evidence, 'en', o.pos), featureId, was))
   else facts.push({ label: 'lifeOrigin', key: 'lifeFromRecord', support: 'documented', refs: [] })
   if (holder.zone.id !== o.zone.id) {
     facts.push({ label: 'lifePath', key: 'lifeInherited', values: { name: holder.zone.name }, support: 'modelled', refs: holder.refs })
@@ -107,15 +109,20 @@ function sourceFacts(ctx: LocalCtx, o: Observer, featureId: string, b: ReconBasi
   return out
 }
 
-/** The history of a copy as far as it matters in this year: how it began, the last trace before the year and the first one after it. */
-function recordFacts(ctx: LocalCtx, o: Observer, { carrier, copy, state, tier, last }: HeldFeature): Fact[] {
+function heldAs(ctx: LocalCtx, featureId: string, { carrierId, copyId }: { carrierId: string; copyId: string }, year: number): HeldFeature | null {
+  const model = modelOf(ctx), carrier = model.carriers.find(c => c.id === carrierId), copy = carrier?.copies.find(c => c.id === copyId), kept = copy && custody(model, copy, year)
+  return carrier && copy && kept ? { carrier, copy, ...kept, tier: 'hypothetical', featureId } : null
+}
+/** The history of a copy as far as it matters in this year: how it began, the last trace before the year and the first one after it.
+ *  Of a record that is only remembered the reader learns what it was and whose, not what became of it among others. */
+function recordFacts(ctx: LocalCtx, year: number, { carrier, copy, state, tier, last }: HeldFeature, remembered = false): Fact[] {
   const model = modelOf(ctx), readers = model.communities[copy.community]
-  const past = copy.events.filter(e => e.year <= o.year), next = copy.events.find(e => e.year > o.year)
+  const past = copy.events.filter(e => e.year <= year), next = remembered ? undefined : copy.events.find(e => e.year > year)
   return [
     { label: 'lifeOrigin', key: `carrier_${carrier.kind}`, values: { name: carrier.name }, support: 'documented', refs: carrier.contentRefs ?? [] },
     ...unique([past[0], past[past.length - 1], next]).map((e): Fact => ({ label: 'lifeTraces', key: 'lifeTrace', values: { year: e.year, text: e.text }, support: 'documented', refs: e.refs ?? [] })),
-    state === 'dated' ? { label: 'lifeLasts', key: 'lifeBetweenTraces', support: 'documented', refs: [] }
-      : { label: 'lifeLasts', key: 'lifeAfterTraces', values: { year: last, until: addYears(last, model.params.recordYears) }, support: 'modelled', refs: [] },
+    ...(remembered ? [] : [state === 'dated' ? { label: 'lifeLasts', key: 'lifeBetweenTraces', support: 'documented', refs: [] } satisfies Fact
+      : { label: 'lifeLasts', key: 'lifeAfterTraces', values: { year: last, until: addYears(last, model.params.recordYears) }, support: 'modelled', refs: [] } satisfies Fact]),
     { label: 'lifeReach', key: copy.site ? 'lifeKeptAt' : 'lifeReaders', values: { name: readers.name, ...(copy.site ? { site: copy.site.name } : {}) }, support: 'modelled', refs: readers.refs ?? [] },
     ...(tier === 'probable' && copy.reason ? [{ label: 'lifeReach', text: copy.reason, support: 'modelled', refs: [] } satisfies Fact] : []),
   ]

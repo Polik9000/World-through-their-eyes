@@ -87,7 +87,13 @@
       { "id": "byzantine", "community": "greek", "lang": "grc", "parent": "greek", "roles": {"scholar": "hypothetical"},
         "events": [
           {"year": 1295, "how": "copied", "text": {"en": "Planudes finds the text and has maps drawn.", "cs": "Planudes text objevuje a dává kreslit mapy."}, "refs": ["kn-ptolemy-mss"]},
-          {"year": 1400, "how": "copied", "text": {"en": "Byzantine copies reach Florence.", "cs": "Byzantské opisy se dostávají do Florencie."}, "refs": ["kn-ptolemy-latin"]}
+          {"year": 1400, "how": "copied", "text": {"en": "Byzantine copies reach Florence.", "cs": "Byzantské opisy se dostávají do Florencie."}, "refs": ["kn-ptolemy-latin"]},
+          {"year": 1465, "how": "read", "text": {"en": "George Amiroutzes uses it for Mehmed II, to draw a map of the world with Arabic names.", "cs": "Jiří Amirutzes podle ní kreslí Mehmedovi II. mapu světa s arabskými názvy."}, "refs": ["kn-amiroutzes"]}
+        ]
+      },
+      { "id": "ottoman", "community": "ottoman", "lang": "ar", "parent": "byzantine", "site": {"lon": 28.97, "lat": 41.01, "radiusKm": 40, "name": {"en": "the sultan’s court in Constantinople", "cs": "sultánův dvůr v Konstantinopoli"}}, "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1465, "how": "translated", "text": {"en": "After the map, Amiroutzes and his son are asked for a new Arabic translation.", "cs": "Po mapě dostávají Amirutzes a jeho syn za úkol nový arabský překlad."}, "refs": ["kn-amiroutzes"]}
         ]
       },
       { "id": "latin", "community": "latin", "lang": "la", "parent": "byzantine", "roles": {"scholar": "hypothetical"},
@@ -626,10 +632,11 @@
         ]
       }
     ] },
-  { "id": "jerusalem-liturgy", "kind": "ritual", "name": {"en": "Jerusalem in services, images and pilgrimage", "cs": "Jeruzalém v bohoslužbě, obrazech a na poutích"}, "places": ["jerusalem"],
+  { "id": "jerusalem-liturgy", "kind": "ritual", "name": {"en": "Jerusalem in worship, stories and pilgrimage", "cs": "Jeruzalém v bohoslužbě, vyprávění a na poutích"}, "places": ["jerusalem"],
     "copies": [
       { "id": "early", "community": "christian", "lang": "la/grc", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical", "commoner": "hypothetical"},
         "events": [
+          {"year": 333, "how": "told", "text": {"en": "A Christian from Bordeaux travels by way of Constantinople to Jerusalem and writes down the route.", "cs": "Křesťan z Bordeaux putuje přes Konstantinopol do Jeruzaléma a zapisuje trasu."}, "refs": ["kn-bordeaux-pilgrim"]},
           {"year": 800, "how": "told", "text": {"en": "Carolingian liturgy and church building take Jerusalem and the Holy Sepulchre as their model.", "cs": "Karolinská bohoslužba a stavba kostelů se inspirují Jeruzalémem a Božím hrobem."}, "refs": ["kn-jerusalem-liturgy"]},
           {"year": 1095, "how": "told", "text": {"en": "Preachers call for an expedition to Jerusalem.", "cs": "Kazatelé vyzývají k výpravě do Jeruzaléma."}, "refs": ["kn-first-crusade"]}
         ]
@@ -643,11 +650,28 @@
           {"year": 2013, "how": "told", "text": {"en": "About a million Christian visitors to Israel call themselves pilgrims.", "cs": "Za poutníky se označuje asi milion křesťanských návštěvníků Izraele."}, "refs": ["kn-holy-land-visitors"]}
         ]
       },
-      { "id": "americas", "community": "christian-americas", "lang": "la/es/nah/pt/en", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical", "commoner": "hypothetical"},
+      { "id": "ottoman", "community": "christian-mixed", "lang": "grc/cu", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical", "commoner": "hypothetical"},
+        "events": [
+          {"year": 1454, "how": "told", "text": {"en": "Mehmed II has a new patriarch enthroned in Constantinople. The Orthodox Church stays in being under Ottoman rule.", "cs": "Mehmed II. dává v Konstantinopoli dosadit nového patriarchu. Pravoslavná církev působí i pod osmanskou vládou."}, "refs": ["kn-gennadios"]},
+          {"year": 1700, "how": "told", "text": {"en": "By about this time Serbian pilgrims bring home large painted canvases called “Jerusalem”.", "cs": "Přibližně od této doby si srbští poutníci vozí domů velká malovaná plátna zvaná „Jeruzalém“."}, "refs": ["kn-serbian-jerusalem"]},
+          {"year": 1794, "how": "told", "text": {"en": "One of these painted pictures of Jerusalem bears this date.", "cs": "Tento letopočet nese jeden z malovaných obrazů Jeruzaléma."}, "refs": ["kn-serbian-jerusalem"]}
+        ]
+      },
+      { "id": "night-journey", "community": "muslim", "lang": "ar/fa/tr", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical", "commoner": "hypothetical"},
+        "events": [
+          {"year": 1047, "how": "told", "text": {"en": "Nasir-i Khusraw writes that people of Syria who cannot go to Mecca go to Jerusalem instead, in some years as many as twenty thousand of them.", "cs": "Násir-i Chusrau píše, že lidé ze Sýrie, kteří se nemohou vydat do Mekky, putují do Jeruzaléma. Některé roky jich bývá až dvacet tisíc."}, "refs": ["kn-khusraw"]},
+          {"year": 1200, "how": "told", "text": {"en": "Persian poets such as Nizami retell the Prophet’s night journey to Jerusalem.", "cs": "Perští básníci jako Nizámí převyprávějí Prorokovu noční cestu do Jeruzaléma."}, "refs": ["kn-night-journey"]},
+          {"year": 1574, "how": "told", "text": {"en": "Since the reign of Selim II minarets in Anatolia are lit on holy nights, also on the night that recalls this journey.", "cs": "Od vlády Selima II. se v Anatolii o svatých nocích rozsvěcují minarety, i v noci, která tuto cestu připomíná."}, "refs": ["kn-kandil", "kn-miraj-ottoman"]},
+          {"year": 2026, "how": "told", "text": {"en": "People gather in mosques all over Turkey for the night of the journey.", "cs": "V noci připomínající cestu se lidé scházejí v mešitách po celém Turecku."}, "refs": ["kn-miraj-2026"]}
+        ]
+      },
+      { "id": "overseas", "community": "christian-overseas", "lang": "la/es/nah/pt/en", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical", "commoner": "hypothetical"},
         "events": [
           {"year": 1539, "how": "told", "text": {"en": "Hundreds of people of Tlaxcala perform a play about the conquest of Jerusalem on the town square.", "cs": "Stovky lidí z Tlaxcaly hrají na náměstí hru o dobytí Jeruzaléma."}, "refs": ["kn-tlaxcala-jerusalem"]},
           {"year": 1874, "how": "told", "text": {"en": "At Chautauqua in New York, Sunday school teachers learn biblical geography on a large model of Palestine.", "cs": "V Chautauqua ve státě New York se učitelé nedělních škol učí biblický zeměpis na velkém modelu Palestiny."}, "refs": ["kn-palestine-park"]},
+          {"year": 1901, "how": "told", "text": {"en": "In the Australian census 96 percent of people are counted as Christians.", "cs": "Při sčítání lidu v Austrálii je za křesťany počítáno 96 % obyvatel."}, "refs": ["kn-australia-religion"]},
           {"year": 1960, "how": "told", "text": {"en": "At least 90 percent of Latin Americans are still Catholic.", "cs": "Ke katolické církvi se stále hlásí nejméně 90 % obyvatel Latinské Ameriky."}, "refs": ["kn-pew-latin-america"]},
+          {"year": 2010, "how": "told", "text": {"en": "Christians make up 95 percent of the population in Mexico, 96 percent in Peru, 93 percent in the Philippines and 72 percent in Australia.", "cs": "Křesťané tvoří 95 % obyvatel Mexika, 96 % Peru, 93 % Filipín a 72 % Austrálie."}, "refs": ["kn-pew-christianity"]},
           {"year": 2013, "how": "told", "text": {"en": "About a million Christian visitors to Israel call themselves pilgrims.", "cs": "Za poutníky se označuje asi milion křesťanských návštěvníků Izraele."}, "refs": ["kn-holy-land-visitors"]}
         ]
       }

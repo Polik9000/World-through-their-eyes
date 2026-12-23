@@ -130,7 +130,7 @@ export type Transition = { kind: 'from' | 'to'; zone: Zone }
 export type Located = { status: 'ok'; primary: Zone; others: Zone[]; ambiguous: boolean; transition?: Transition } | NotInhabited
 const CERT: Record<Certainty, number> = { core: 0, probable: 1, uncertain: 2 }
 /** Higher precedence wins; then more certain; then the smaller (more specific) shape; then the later zone, so a successor wins in the year of change. */
-const order = (a: Zone, b: Zone) => b.precedence - a.precedence || CERT[a.certainty] - CERT[b.certainty] || a.size - b.size || b.from - a.from || a.id.localeCompare(b.id)
+export const order = (a: Zone, b: Zone) => b.precedence - a.precedence || CERT[a.certainty] - CERT[b.certainty] || a.size - b.size || b.from - a.from || a.id.localeCompare(b.id)
 const NEAR_TRANSITION = 30
 
 export function locate(s: Settlement, land: Land, p: Pos, year: number): Located {

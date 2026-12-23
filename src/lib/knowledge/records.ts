@@ -86,9 +86,16 @@ export function heldFeatures(index: Index, S: Settlement, model: KnowledgeModel,
   return out
 }
 
+const usable = (model: KnowledgeModel, memberships: Map<string, number>, role: RoleId | undefined, connected: boolean, pos?: Pos): Copy[] =>
+  model.carriers.flatMap(c => c.copies).filter(c => memberships.has(c.community) && atSite(c, pos) && (!role || roleTier(c, role, connected)))
+/** Was this the last year in which the copy could be read? A copy that was turned away had no readers who could remember it. */
+export const endsAfter = (c: Copy, year: number) => !!c.end && c.end.kind !== 'refused' && c.end.year === addYears(year, 1)
+/** Last years in which one of these copies could be read. */
+export const recordEnds = (model: KnowledgeModel, memberships: Map<string, number>, role: RoleId | undefined, connected: boolean, pos?: Pos): number[] =>
+  usable(model, memberships, role, connected, pos).flatMap(c => (c.end ? [addYears(c.end.year, -1)] : []))
 /** Years at which a copy comes within reach, weakens after its last dated witness, or falls out of reach. */
 export function recordChangeYears(model: KnowledgeModel, memberships: Map<string, number>, role: RoleId | undefined, connected: boolean, pos?: Pos): number[] {
-  return model.carriers.flatMap(c => c.copies).filter(c => memberships.has(c.community) && atSite(c, pos) && (!role || roleTier(c, role, connected))).flatMap(c => {
+  return usable(model, memberships, role, connected, pos).flatMap(c => {
     const last = lastYearOf(c)
     return [Math.max(c.events[0].year, memberships.get(c.community)!), ...(c.end ? [c.end.year] : []), ...(!c.end || c.end.year > last ? [addYears(last, 1), addYears(last, model.params.recordYears + 1)] : [])]
   })

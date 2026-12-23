@@ -15,6 +15,7 @@ import CompareKey, { overlayKinds } from '../../src/components/CompareKey'
 import FigurePanel from '../../src/components/FigurePanel'
 import { areaFeatureId, buildObserver, localIdOf, type Evidence, type LocalCtx } from '../../src/lib/local'
 import { zoneOf, type Land, type Settlement } from '../../src/lib/settlement'
+import { withKnowledgeSources } from '../../src/lib/knowledge/model'
 import type { Atlas } from '../../src/lib/types'
 
 const raw = normalise(loadRaw()) as Record<string, unknown>
@@ -23,7 +24,8 @@ atlas.scenarioIndex = (raw.scenarios as { templates: any[] }).templates.map((t) 
 const index = buildIndex(atlas)
 // the app uses public/data/geometry.json (with historical helper shapes and the knowledge areas of the reconstruction layer)
 const geo = JSON.parse(fs.readFileSync('public/data/geometry.json', 'utf8')) as GeoJSON.FeatureCollection
-const S = JSON.parse(fs.readFileSync('public/data/settlement.json', 'utf8')) as Settlement
+// ... and joins the sources of the knowledge model to those of the settlement data when it loads them
+const S = withKnowledgeSources(JSON.parse(fs.readFileSync('public/data/settlement.json', 'utf8')) as Settlement)
 const land = JSON.parse(fs.readFileSync('public/data/land.json', 'utf8')) as Land
 const ctx: LocalCtx = { index, S, geometry: geo }
 const ROME = { lon: 12.5, lat: 41.9 }, LUOYANG = { lon: 112.45, lat: 34.62 }, ATHENS = { lon: 23.73, lat: 37.98 }, TENOCH = { lon: -99.13, lat: 19.43 }, CHICAGO = { lon: -87.6, lat: 41.9 }, BEIJING = { lon: 116.4, lat: 39.9 }

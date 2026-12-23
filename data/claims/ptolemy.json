@@ -9,15 +9,43 @@
   "evidenceType": "primary_source",
   "citations": [
    {
+    "sourceId": "toomer-dsb-ptolemy",
+    "locator": "Opening paragraphs, dates and place of the observations"
+   },
+   {
     "sourceId": "almagest",
-    "locator": "Observations dated 127–141 CE"
+    "locator": "IV.6, eclipses of Hadrian’s years 17, 19 and 20"
    }
   ],
-  "description": "Ptolemy made his astronomical observations at Alexandria; there is no evidence that he travelled widely.",
+  "description": "Ptolemy’s dated observations run from 26 March 127 to 2 February 141. Alexandria is the only place he names for them, and he says he observed three eclipses there himself.",
   "historicalName": "Alexandreia",
-  "howKnown": "Residence in Alexandria",
-  "earliestPossibleYear": 127,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "point",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://mathshistory.st-andrews.ac.uk/DSB/Ptolemy.pdf",
+   "edition": "G. J. Toomer, Ptolemy, Dictionary of Scientific Biography; eclipses checked in K. Manitius’s German Almagest, vol. 1, Internet Archive OCR.",
+   "passageNote": "Ptolemy’s dated observations run from 26 March 127 to 2 February 141. Alexandria is the only place he names for them, and he says he observed three eclipses there himself.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The dates come from Toomer. Where Ptolemy was born and whether he travelled are unknown.",
+   "corrections": [
+    "Added the two limiting dates and the eclipse passage."
+   ]
+  },
+  "dimensions": [
+   "location"
+  ],
+  "attribution": "personally_experienced"
  },
  {
   "id": "ptolemy-egypt-visited-127",
@@ -117,24 +145,45 @@
   "featureId": "greece",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "3.14, Achaia and the Peloponnese"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy gives coordinates for Athens, Corinth, Argos and many other towns, capes and islands of Achaia and the Peloponnese.",
   "historicalName": "Hellas",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy gives coordinates for Athens, Corinth, Argos and many other towns, capes and islands of Achaia and the Peloponnese.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+   "corrections": [
+    "Replaced a shared description of all regions with the section that lists this one."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "existence"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-anatolia-reliable-150",
@@ -188,24 +237,45 @@
   "featureId": "levant",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "5.15–5.17, Syria, Palestine and Arabia Petraea"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy lists the cities of Syria district by district, among them Antioch, Apamea and Emesa, and continues with Palestine and Arabia Petraea.",
   "historicalName": "Syria / Phoinike",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy lists the cities of Syria district by district, among them Antioch, Apamea and Emesa, and continues with Palestine and Arabia Petraea.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+   "corrections": [
+    "Replaced a shared description of all regions with the section that lists this one."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "existence"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-iberia-reliable-150",
@@ -399,24 +469,45 @@
   "featureId": "persia",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "6.4, Persis"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy sets the borders of Persis and gives coordinates for its coast and inland towns, among them Persepolis and Pasargadae.",
   "historicalName": "Persis",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy sets the borders of Persis and gives coordinates for its coast and inland towns, among them Persepolis and Pasargadae.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+   "corrections": [
+    "Replaced a shared description of all regions with the section that lists this one."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "existence"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-mesopotamia-reliable-150",
@@ -424,24 +515,45 @@
   "featureId": "mesopotamia",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "5.18, Mesopotamia"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy bounds Mesopotamia by the Euphrates and Tigris and lists places along both rivers and inland, among them Edessa, Nisibis and Seleucia.",
   "historicalName": "Mesopotamia",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy bounds Mesopotamia by the Euphrates and Tigris and lists places along both rivers and inland, among them Edessa, Nisibis and Seleucia.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+   "corrections": [
+    "Replaced a shared description of all regions with the section that lists this one."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "existence"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-arabia-reliable-150",
@@ -449,24 +561,45 @@
   "featureId": "arabia",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "Books 2–7 (regional coordinate tables)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Chapters on Ptolemy's sources"
+    "locator": "6.7, Arabia Felix"
    }
   ],
-  "description": "Coordinates are given for hundreds of places, compiled from itineraries, periploi and earlier authors (above all Marinus of Tyre). Positions are systematically distorted: for example the Mediterranean is too long east-west. Ptolemy himself did not survey these places.",
+  "description": "Ptolemy follows the coast of Arabia Felix from the Gulf of Aqaba round to the Persian Gulf and lists inland places, among them Makoraba.",
   "historicalName": "Arabia",
-  "howKnown": "Compilation from earlier writers",
-  "earliestPossibleYear": 127,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'."
+  "interpretationNotes": "Reliable here means 'systematically catalogued', not 'accurately located'.",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy follows the coast of Arabia Felix from the Gulf of Aqaba round to the Persian Gulf and lists inland places, among them Makoraba.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions.",
+   "corrections": [
+    "Replaced a shared description of all regions with the section that lists this one."
+   ]
+  },
+  "dimensions": [
+   "location",
+   "existence"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-maghreb-reliable-150",
@@ -572,13 +705,39 @@
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "2.2–3 (Albion and Ierne)"
+    "locator": "2.3.1 and 2.3.4, the coasts of Albion"
    }
   ],
-  "description": "Ptolemy's Britain is a recognisable island, but Scotland is rotated to point east, a well-known distortion.",
+  "description": "Ptolemy’s northern coast of Albion runs east from the Novantae at 21° to Cape Tarvedum at 31° 20′, while the latitude hardly changes. Scotland therefore lies on its side.",
   "historicalName": "Albion",
-  "earliestPossibleYear": 127,
-  "coverage": "full"
+  "earliestPossibleYear": null,
+  "coverage": "full",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy’s northern coast of Albion runs east from the Novantae at 21° to Cape Tarvedum at 31° 20′, while the latitude hardly changes. Scotland therefore lies on its side.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions. The turn is read off the coordinates; Ptolemy does not comment on it.",
+   "corrections": [
+    "Tied the distortion to two sets of coordinates."
+   ]
+  },
+  "howKnown": null,
+  "dimensions": [
+   "shape",
+   "direction"
+  ],
+  "attribution": "personally_documented"
  },
  {
   "id": "ptolemy-ireland-reliable-150",
@@ -1305,16 +1464,42 @@
   "featureId": "canary-islands",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 150,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ptolemy-geo",
-    "locator": "1.12; 4.6 (the Fortunate Islands and the prime meridian)"
+    "locator": "1.11.1 and 4.6.34, the Fortunate Islands"
    }
   ],
-  "description": "Ptolemy's prime meridian runs through the westernmost of the Fortunate Islands.",
+  "description": "Ptolemy lists six Fortunate Islands, all at longitude 1°, and takes the Islands of the Blest as the western limit of the inhabited world.",
   "historicalName": "Makaron nesoi",
-  "earliestPossibleYear": 127
+  "earliestPossibleYear": null,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://topostext.org/work/209",
+   "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+   "passageNote": "Ptolemy lists six Fortunate Islands, all at longitude 1°, and takes the Islands of the Blest as the western limit of the inhabited world.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions. Their latitudes, 10° 30′ to 16°, are far too southerly for the Canaries.",
+   "corrections": [
+    "Removed the statement about the westernmost island, which this list does not support."
+   ]
+  },
+  "howKnown": null,
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "attribution": "personally_documented"
  }
 ]

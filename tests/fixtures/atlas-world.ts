@@ -11,7 +11,7 @@ import { withKnowledgeSources } from '../../src/lib/knowledge/model'
 import type { AccessScenario, Evidence, LocalCtx, Observer } from '../../src/lib/local'
 import { buildIndex, type ResolvedFeature } from '../../src/lib/resolve'
 import type { RoleId } from '../../src/lib/roles'
-import { inAnyRing, type Land, type Pos, type Ring, type Settlement } from '../../src/lib/settlement'
+import { inAnyRing, isLandOrIsle, type Area, type Land, type Pos, type Ring, type Settlement } from '../../src/lib/settlement'
 import type { Atlas } from '../../src/lib/types'
 
 const read = (name: string) => JSON.parse(readFileSync('public/data/' + name + '.json', 'utf8'))
@@ -39,6 +39,17 @@ const context = { baseline: ctx, restricted: { ...ctx, access: 'restricted' as c
 export const ctxWith = (access: AccessScenario): LocalCtx => context[access]
 export const observe = (pos: Pos, year: number, role: RoleId = 'commoner', evidence: Evidence = 'reconstruction', access: AccessScenario = 'baseline', lang = 'en'): Observer | null =>
   figureAt(context[access], land, pos, year, role, evidence, lang, null, false).observer
+
+/** One place to stand in every region: the point nearest to its middle where people of the region lived around 1900. */
+export const SPOTS: ReadonlyMap<string, Pos> = new Map(S.areas.map(a => [a.id, spotIn(a)]))
+function spotIn(a: Area): Pos {
+  const [w, s, e, n] = a.bbox, steps = Array.from({ length: 11 }, (_, i) => (i + 1) / 12), off = (p: Pos) => Math.hypot(p.lon - (w + e) / 2, p.lat - (s + n) / 2)
+  const inside = steps.flatMap(x => steps.map(y => ({ lon: w + (e - w) * x, lat: s + (n - s) * y }))).filter(p => inAnyRing([a.polygon], p) && isLandOrIsle(S, land, p))
+  const spots = [...inside.sort((p, q) => off(p) - off(q) || p.lon - q.lon || p.lat - q.lat), ...S.islands.filter(i => i.areaId === a.id).map(({ lon, lat }) => ({ lon, lat }))]
+  const spot = spots.find(p => observe(p, 1900)?.homeAreas.includes(a.id))
+  if (!spot) throw new Error(`Nobody lives in ${a.id}`)
+  return spot
+}
 
 /** A region of the reconstruction, a continent (horizon-…) or a named place of the atlas. */
 export const featureOf = (target: string) => (target.startsWith('horizon-') || S.areas.some(a => a.id === target) ? 'area-' + target : target)

@@ -4,7 +4,7 @@
 import type { Key } from '../../i18n'
 import { figureAt, figureChangeYears } from '../figure'
 import { areaFeatureId, buildObserver, featureNear, informationTier, isAreaFeature, observerChangeYears, ROLE_REACH, type LocalCtx, type Observer } from '../local'
-import { isHorizon } from '../modern'
+import { isHorizon, schoolGap } from '../modern'
 import { bandOf } from '../reach'
 import type { ReconTier, ResolvedFeature } from '../resolve'
 import { ROLES, type RoleId } from '../roles'
@@ -120,7 +120,8 @@ function recordFacts(ctx: LocalCtx, year: number, { carrier, copy, state, tier, 
   const past = copy.events.filter(e => e.year <= year), next = remembered ? undefined : copy.events.find(e => e.year > year)
   return [
     { label: 'lifeOrigin', key: `carrier_${carrier.kind}`, values: { name: carrier.name }, support: 'documented', refs: carrier.contentRefs ?? [] },
-    ...unique([past[0], past[past.length - 1], next]).map((e): Fact => ({ label: 'lifeTraces', key: 'lifeTrace', values: { year: e.year, text: e.text }, support: 'documented', refs: e.refs ?? [] })),
+    // Where a trace is the atlas citing the work, the work itself is the source.
+    ...unique([past[0], past[past.length - 1], next]).map((e): Fact => ({ label: 'lifeTraces', key: 'lifeTrace', values: { year: e.year, text: e.text }, support: 'documented', refs: e.refs ?? carrier.sources ?? [] })),
     ...(remembered ? [] : [state === 'dated' ? { label: 'lifeLasts', key: 'lifeBetweenTraces', support: 'documented', refs: [] } satisfies Fact
       : { label: 'lifeLasts', key: 'lifeAfterTraces', values: { year: last, until: addYears(last, model.params.recordYears) }, support: 'modelled', refs: [] } satisfies Fact]),
     { label: 'lifeReach', key: copy.site ? 'lifeKeptAt' : 'lifeReaders', values: { name: readers.name, ...(copy.site ? { site: copy.site.name } : {}) }, support: 'modelled', refs: readers.refs ?? [] },
@@ -224,6 +225,9 @@ export function* whyAbsent(lens: Lens, o: Observer, featureId: string): Search<F
   const others = rolesWith(lens, o.year, featureId)
   if (others.length) out.push({ label: 'lifeOthers', key: 'lifeRoles', values: { roles: { roles: others } }, support: 'modelled', refs: [] })
   if (before == null) {
+    // Schools, books and radio showed whole continents, but not yet to enough people here.
+    const school = isHorizon(featureId) ? schoolGap(o.zone, o.year, o.role, o.access === 'connected', areaId(featureId), model) : null
+    if (school) out.push({ label: 'lifePath', text: school.reason, support: school.support, refs: school.refs })
     // Only on the coarse map do they live next door.
     const sea = model.apart.find(p => p.areas.includes(areaId(featureId)) && p.areas.some(a => o.homeAreas.includes(a)))
     if (sea) out.push({ label: 'lifePath', text: sea.reason, support: 'modelled', refs: sea.refs ?? [] })
@@ -234,10 +238,12 @@ export function* whyAbsent(lens: Lens, o: Observer, featureId: string): Search<F
       const way = ways.sort((a, b) => a.path.length - b.path.length || a.n.id.localeCompare(b.n.id))[0]
       if (way) out.push({ label: 'lifePath', key: way.path.length - 1 > model.params.maxLegs ? 'gapFar' : 'gapWeak', values: { name: way.n.name, path: { path: way.path.slice().reverse() } }, support: 'modelled', refs: ['kn-spiro'] })
     }
-    // Somebody had written it down, but not for these people.
+    // Somebody had written it down, but not for these people. If others here knew, that says enough.
     const mine = membershipsOf(S, model, o.zone, o.year, o.homeAreas, o.pos), wanted = isAreaFeature(featureId) ? areaFeatureId(area) : placeFeature(S, featureId)
     const closed = model.carriers.flatMap(carrier => carrier.copies.filter(c => !mine.has(c.community) || !atSite(c, o.pos)).flatMap(copy => { const c = custody(model, copy, o.year); return c ? [{ carrier, copy, ...c, tier: 'hypothetical' as const }] : [] }))
-    const text = closed.find(h => heldFeatures(ctx.index, S, model, [h]).has(wanted))
+    // A copy in the same community first, then the oldest one.
+    const near = (h: typeof closed[number]) => Number(!mine.has(h.copy.community))
+    const text = !others.length && !school && closed.sort((a, b) => near(a) - near(b) || a.since - b.since || a.copy.id.localeCompare(b.copy.id)).find(h => heldFeatures(ctx.index, S, model, [h]).has(wanted))
     if (text) {
       const { carrier: { name }, copy } = text, refs = unique(copy.events.flatMap(e => e.refs ?? []))
       out.push({ label: 'lifeElsewhere', support: 'documented', refs, ...(copy.site && mine.has(copy.community) ? { key: 'gapSite', values: { name, site: copy.site.name } }

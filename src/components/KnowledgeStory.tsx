@@ -34,7 +34,8 @@ function useSearch<R>(start: () => Search<R>, paused: boolean): R | null {
   return found?.start === start ? found.value : null
 }
 
-function sentence({ key, text, values }: Fact, { t, lang, names }: StoryProps): string {
+/** A line of the explanation in the language of the page. */
+export function sentence({ key, text, values }: Fact, { t, lang, names }: Pick<StoryProps, 't' | 'lang' | 'names'>): string {
   if (!key) return text ? txt(text, lang) : ''
   const show = (v: Value) => typeof v === 'number' ? formatYear(v) : typeof v === 'string' ? v
     : 'path' in v ? v.path.map(a => names.get(areaFeatureId(a)) ?? a).join(' → ')

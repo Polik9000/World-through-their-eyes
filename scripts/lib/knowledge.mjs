@@ -146,8 +146,7 @@ export function validateKnowledge(raw, S, atlas) {
       if (!k.events.length) { err(kw, 'needs a dated event'); continue }
       roles(kw, k.roles); site(kw, k.site)
       if (Object.values(k.roles).includes('probable')) text(`${kw}, reason for a probable reading public`, k.reason)
-      k.events.forEach((e, i) => { const ew = `${kw}, ${e.year}`; if (!isYear(e.year) || !EVENTS.includes(e.how) || (i && e.year <= years[i - 1])) err(ew, 'events need a valid year, a known kind and ascending order'); text(ew, e.text); refs(ew, e.refs) })
-      if (!k.events.some((e) => e.refs?.length) && !c.sources?.length) err(kw, 'needs at least one source')
+      k.events.forEach((e, i) => { const ew = `${kw}, ${e.year}`; if (!isYear(e.year) || !EVENTS.includes(e.how) || (i && e.year <= years[i - 1])) err(ew, 'events need a valid year, a known kind and ascending order'); text(ew, e.text); refs(ew, e.refs, !c.sources?.length) })
       if (k.parent && !parent) err(kw, `unknown original ${k.parent}`)
       if (parent) {
         if (parent.events[0].year > years[0]) err(kw, 'is older than its original')

@@ -17,11 +17,12 @@ import { knowledgeProfile } from '../../src/lib/knowledgeProfile'
 import { figureAt, figureChangeYears, parsePos, type RoleId } from '../../src/lib/figure'
 import { DEFAULT_STATE, decodeState, encodeState } from '../../src/lib/urlstate'
 import { addYears } from '../../src/lib/years'
+import { withKnowledgeSources } from '../../src/lib/knowledge/model'
 import { inContactRange } from '../../src/lib/contacts'
 import type { Atlas } from '../../src/lib/types'
 
 const read = (name:string) => JSON.parse(readFileSync('public/data/'+name+'.json','utf8'))
-const S: Settlement = read('settlement'), land: Land = read('land')
+const S: Settlement = withKnowledgeSources(read('settlement')), land: Land = read('land')
 const geometry:GeoJSON.FeatureCollection = read('geometry')
 const atlas:Atlas = read('atlas'), index = buildIndex(atlas)
 const ctx = { index, S, geometry }
@@ -105,8 +106,9 @@ describe('Modern mass information is separate from settlement and certified know
   })
   it('steps through the selected role and suppresses transmission dates in strict mode',()=>{
     const z=at(rome,1900)!.zone
-    expect(modernChangeYears(z,'scholar','baseline')).toContain(1855)
-    expect(modernChangeYears(z,'commoner','baseline')).not.toContain(1855)
+    // Schooling in Italy: enough for readers by 1900, for everybody else only later. No occupation has a fixed lead in years any more.
+    expect(modernChangeYears(z,'scholar','baseline')).toContain(1900)
+    expect(modernChangeYears(z,'commoner','baseline')).not.toContain(1900)
     expect(modernChangeYears(z,'scholar','restricted')).toEqual([])
     expect(figureChangeYears(ctx,land,sites.lahaina,'scholar')).toContain(1840)
     expect(figureChangeYears(ctx,land,sites.lahaina,'commoner')).not.toContain(1840)
@@ -115,7 +117,11 @@ describe('Modern mass information is separate from settlement and certified know
   it('changes by place, period, role and opportunities for access',()=>{
     expect(covered(rome,100)).toBe(0)
     expect(covered({lon:2.35,lat:48.86},1250)).toBe(0)
-    expect(covered(sites.sendai,1800,'scholar')).toBe(0)
+    // Maps after Ricci were printed in Japan throughout the closed century. Scholars could own one, ordinary people are not assumed to.
+    expect(covered(sites.sendai,1800)).toBe(0)
+    const maps = at(sites.sendai,1800,'scholar')!
+    expect(maps.horizon!.areas.map(a=>a.id).sort()).toEqual(['africa','asia','europe','north-america','south-america'].map(x=>'horizon-'+x))
+    expect([...maps.recorded.values()].filter(r=>isHorizon(r.featureId)).every(r=>r.carrier.id==='jesuit-maps' && r.tier==='hypothetical')).toBe(true)
     expect(covered(sites.sendai,1869,'scholar')).toBeGreaterThan(covered(sites.sendai,1869))
     expect(covered(rome,1900)).toBeGreaterThan(0)
     expect(covered(rome,1900)).toBeLessThan(covered(rome,1950))
@@ -198,12 +204,16 @@ describe('Passages and historical maps',()=>{
 
 describe('Print access and the coastal fallback',()=>{
   it('distinguishes publication sites from national audiences and never turns a plate into surveyed geography',()=>{
-    for (const [site,year,destination] of [[sites.lahaina,1840,'africa'],[sites.istanbul,1804,'south-america'],[sites.guangzhou,1844,'europe']] as const) {
+    for (const [site,year,destination,id,older] of [[sites.lahaina,1840,'africa','lahaina-school:lahaina',undefined],[sites.istanbul,1804,'south-america','cedid-atlas:istanbul','hind-garbi'],
+      [sites.guangzhou,1844,'europe','wei-maps:guangzhou','jesuit-maps']] as const) {
       const area = 'area-horizon-'+destination
       const scholar = at(site,year,'scholar')!.resolution.features.get(area)
       expect(knowledgeProfile(scholar)).toEqual({scope:'Awareness',support:'Possible'})
       expect(at(site,year,'commoner')?.resolution.features.has(area)).toBe(false)
-      expect(at(site,year-1,'scholar')?.resolution.features.has(area)).toBe(false)
+      expect(at(site,year,'scholar')!.channels.map(c=>c.id)).toContain(id)
+      expect(at(site,year-1,'scholar')!.channels.map(c=>c.id)).not.toContain(id)
+      // A year earlier the publication shows nothing. Older books already did in Istanbul and Guangzhou, but not in Hawaiʻi.
+      expect(at(site,year-1,'scholar')?.recorded.get(area)?.carrier.id).toBe(older)
       expect(at(site,year,'scholar','attested')?.resolution.features.has(area)).toBe(false)
     }
     expect(covered({lon:-157.85,lat:21.32},1840,'scholar')).toBe(0)

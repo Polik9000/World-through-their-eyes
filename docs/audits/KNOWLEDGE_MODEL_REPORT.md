@@ -194,6 +194,7 @@ Každý parametr byl posunut na oba konce rozumného rozpětí, vše ostatní z�
 * **Hrubé oblasti.** Obrysy se překrývají (Lhasa leží v oblasti Gangy, Ágra v tibetské). Nizozemsko patří ke střední Evropě. Některé obecné společnosti pokrývají i dvě oblasti, například Arábii a Africký roh, takže obchodník z Adulis kolem začátku letopočtu dostává vazby obou břehů. To jsou vlastnosti dat, ne enginu.
 * **Přechody v datech.** Po roce 1240 má Kyjev jen obecný regionální model. Mayové, Quito a Lima nemají do roku 1578 vazbu na Iberii, mughalský dvůr na evropské oblasti.
 * **Moderní údaje.** Etiopie nemá údaj mezi rokem 1950 a devadesátými lety, středoatlantské pobřeží USA před rokem 1870. Údaje za státy zakrývají rozdíly uvnitř zemí, mezi ženami a muži i mezi městem a venkovem.
+* **Licence údajů.** Údaje o školách nesou poznámku o autorských právech autorů a údaje o rozhlasu žádnou licenci neuvádějí. Repozitář z nich obsahuje jen výpis po desetiletích, podmínky shrnuje [LICENSING.md](../LICENSING.md#third-party-material-in-or-used-by-the-repo).
 * **Posouzení.** Prameny jsem dohledal a přečetl jako AI. Řada z nich jsou přehledy a encyklopedie, ne edice pramenů. Model ani jeho data neposuzoval historik.
 
 ## Změněné starší testy

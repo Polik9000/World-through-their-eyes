@@ -6,11 +6,12 @@
 //
 // The downloads (retrieved 2026-12-23) are not committed. Only the rows the model uses are, as whole decades:
 //   schooling.csv  https://ourworldindata.org/grapher/population-having-attained-at-least-basic-education-by-region.csv
-//                  share of people aged 15–64 with some formal education, 1870–2020 (Lee & Lee 2016, Barro & Lee 2015; CC BY)
+//                  share of people aged 15–64 with some formal education, 1870–2020 (Lee & Lee 2016, Barro & Lee 2015)
 //   literacy.csv   https://ourworldindata.org/grapher/cross-country-literacy-rates.csv
-//                  adult literacy, historical estimates, UNESCO and World Bank (CC BY)
+//                  adult literacy (UNESCO 1953, 1957 and 2026; Buringh & van Zanden 2009; van Zanden et al. 2014)
 //   radio.csv      https://data.nber.org/data-appendix/w15319/FinalCHAT_72909.csv
 //                  radio receivers and population (Comin & Hobijn 2009)
+// Terms of use are listed in docs/LICENSING.md.
 // The Soviet republics are missing from these tables before 1990. Their literacy comes from data/knowledge/soviet-literacy.csv, typed in from the census table in
 // Narodnoe obrazovanie, nauka i kul'tura v SSSR (Moscow 1971), pp. 21-22. It counts people aged 9-49 only and is an official figure.
 import fs from 'node:fs'

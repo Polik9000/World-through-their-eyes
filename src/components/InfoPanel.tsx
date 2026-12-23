@@ -26,10 +26,10 @@ function Verification({ c, t }: { c: Claim; t: T }) {
         <details>
           <summary>{t('verDetails')}</summary>
           <dl>
-            {v.checkedBy && <><dt>{t('verBy')}</dt><dd>{v.checkedBy.replace(/_/g, ' ')}{v.reviewer ? ` (${v.reviewer})` : ''}{v.checkedOn ? ` · ${v.checkedOn}` : ''}</dd></>}
+            {v.checkedBy && <><dt>{t('verBy')}</dt><dd>{t(`by_${v.checkedBy}` as Key)}{v.reviewer ? ` (${v.reviewer})` : ''}{v.checkedOn ? ` · ${v.checkedOn}` : ''}</dd></>}
             {v.edition && <><dt>{t('verEdition')}</dt><dd>{v.url ? <a href={v.url} target="_blank" rel="noreferrer">{v.edition}</a> : v.edition}</dd></>}
             {v.passageNote && <><dt>{t('verPassage')}</dt><dd>{v.passageNote}</dd></>}
-            {v.checks && <><dt>Checks</dt><dd className="checks">{Object.entries(v.checks).map(([k, r]) => <span key={k} className={`badge chk ${r}`}>{t(`chk_${k}` as Key)}: {t(`chk_${r}` as Key)}</span>)}</dd></>}
+            {v.checks && <><dt>{t('verChecks')}</dt><dd className="checks">{Object.entries(v.checks).map(([k, r]) => <span key={k} className={`badge chk ${r}`}>{t(`chk_${k}` as Key)}: {t(`chk_${r}` as Key)}</span>)}</dd></>}
             {v.uncertainty && <><dt>{t('verUncertainty')}</dt><dd>{v.uncertainty}</dd></>}
             {!!v.competingInterpretations?.length && <><dt>{t('verCompeting')}</dt><dd><ul>{v.competingInterpretations.map((x, i) => <li key={i}>{x}</li>)}</ul></dd></>}
             {!!v.corrections?.length && <><dt>{t('verCorrections')}</dt><dd><ul>{v.corrections.map((x, i) => <li key={i}>{x}</li>)}</ul></dd></>}

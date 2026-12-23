@@ -31,8 +31,11 @@ const table = (title: string, rows: Row[]) => describe(title, () => {
 
 table('People who dealt with each other knew of each other', [
   ['London', [-790, -300], 'm', 'gaul-france', 'probable network', 'metal crossed the Channel'],
+  ['Tyre', [-700], 'm', 'iberia', 'probable network', 'Phoenician colonies in southern Spain'],
+  ['Athens', [-590, -440], 'm', 'gaul-france', 'probable network', 'Massalia was a Greek city'],
   ['Carthage', [-300], 'm', 'iberia italy balkans-greece nile-egypt', 'probable network', 'Punic harbours traded with all of them'],
   ['Adulis', [100], 'm', 'nile-egypt', 'probable network', 'ships from Egypt called at Adulis'],
+  ['Adulis', [100, 500], 'm', 'indus-punjab', 'hypothetical network', 'ships from Barygaza called at other ports of the Horn'],
   ['Luoyang', [100], 'm', 'tarim-dzungaria', 'probable network', 'the first leg of the road to the west'],
   ['Constantinople', [1000], 'm', 'italy mesopotamia nile-egypt', 'probable network', 'the city was the hinge of the eastern Mediterranean'],
   ['Timbuktu', [1200, 1300, 1400, 1500], 'm', 'maghreb-libya', 'probable network', 'caravans crossed the Sahara'],
@@ -44,6 +47,7 @@ table('People who dealt with each other knew of each other', [
   ['Cusco', [1500], 'm', 'northern-andes chile-south-andes', 'probable', 'Inka roads led to both ends of the realm'],
   ['Merida', [1000, 1490], 'm', 'central-mexico oaxaca-veracruz central-america', 'probable network', 'canoes sailed round the peninsula'],
   ['Tahiti', [900], 'm', 'western-polynesia', 'probable network', 'voyages between the island groups'],
+  ['Iceland', [1000, 1300], 'mt', 'greenland-coast', 'probable information', 'Greenland was settled from Iceland'],
   ['Iceland', [1000, 1300, 1700], 'mos', 'scandinavia', 'probable information', 'ships from Norway, later from Denmark'],
   ['Greenland', [1100, 1300], 'mos', 'iceland-faroe scandinavia', 'probable information', 'the royal ship sailed until 1369'],
   ['Bergen', [1250], 'm', 'iceland-faroe greenland-coast', 'probable information', 'the trade of the Norse islands went through Bergen'],
@@ -71,7 +75,28 @@ table('A chain of partners does not carry knowledge from end to end', [
   ['Samoa', [-800, 600], ALL, 'hawaii new-zealand eastern-polynesia', 'no', 'the east was not settled yet'],
 ])
 
+table('News that came with an office or an envoy stays with those who served', [
+  ['Thebes', [-1350], 'o', 'mesopotamia anatolia levant', 'probable information', 'the letters found at Amarna'],
+  ['Babylon', [-1350], 'o', 'nile-egypt', 'probable information', 'the other end of the same letters'],
+  ['Thebes', [-1350], 'cmt', 'anatolia', 'no', 'letters between kings'],
+  ['Babylon', [-1350], 'cmt', 'nile-egypt', 'no', 'letters between kings'],
+  ['Thebes', [-1320], 'o', 'mesopotamia anatolia', 'probable memory', 'the last letters were not a generation old'],
+  ['Athens', [-440], 'o', 'iran-plateau mesopotamia', 'probable information', 'embassies to Susa'],
+  ['Luoyang', [-150], ALL, 'turan-afghanistan tarim-dzungaria', 'no', 'Zhang Qian had not come back yet'],
+  ['Luoyang', [-100, 90], 'o', 'turan-afghanistan tarim-dzungaria', 'probable information', 'envoys and protectors general reported to the court'],
+  ['Luoyang', [30, 120], 'o', 'turan-afghanistan', 'probable memory', 'the post had been given up, the men who held it were alive'],
+  ['Rome', [-300], ALL, 'british-isles', 'no', 'Caesar landed in 55 BCE'],
+  ['Rome', [-150], 'cmto', 'british-isles', 'no', 'Caesar landed in 55 BCE'],
+  ['Rome', [98, 300], 'o', 'british-isles iberia gaul-france levant nile-egypt', 'probable information', 'governors were replaced every few years'],
+  ['Rome', [420], 'o', 'british-isles', 'probable memory', 'the government of Britain had ended'],
+  ['Baghdad', [790, 850], 'o', 'maghreb-libya', 'probable information', 'governors of the caliph'],
+  ['Baghdad', [790, 850], 'c', 'maghreb-libya', 'no', 'the post brought its reports to the palace'],
+  ['Baghdad', [930], 'o', 'maghreb-libya', 'probable memory', 'the Fatimids had ended the tribute in 909'],
+])
+
 table('No anachronisms', [
+  ['Athens', [-590], ALL, 'iran-plateau indus-punjab', 'no', 'the Persians had not reached the Aegean yet'],
+  ['Iceland', [950], ALL, 'greenland-coast', 'no', 'Erik the Red sailed in the 980s'],
   ['Seville', [1000, 1250, 1450, 1491], ALL, AMERICAS, 'no', 'Columbus came back in 1493'],
   ['Timbuktu', [1350, 1490], ALL, AMERICAS, 'no', 'no voyage across the Atlantic is documented'],
   ['Beijing', [1421, 1450], ALL, [...AMERICAS, ...OCEANIA], 'no', 'the Ming fleets reached East Africa, not America or Australia'],
@@ -112,6 +137,9 @@ table('The end of a contact is not forgetting, and memory is not forever', [
   ['Tenochtitlan', [1577], 'o', 'iberia', 'hypothetical memory', 'the next generation'],
   ['Baghdad', [1270], 'mos', 'china india', 'probable memory', 'the caliphate fell in 1258'],
   ['Baghdad', [1345], 'cmo', 'china', 'no', 'beyond living memory'],
+  ['Tyre', [-500], 'm', 'iberia', 'hypothetical network', 'the colonies had declined and news came through Carthage'],
+  ['Iceland', [1430], 'mt', 'greenland-coast', 'probable memory', 'the last ship had come back in 1410'],
+  ['Iceland', [1500], 'c', 'greenland-coast', 'no', 'three generations later'],
   ['Greenland', [1380], 'mos', 'scandinavia iceland-faroe', 'probable memory', 'the last regular ship had sunk in 1369'],
   ['Greenland', [1420, 1440], 'cmos', 'scandinavia iceland-faroe', 'hypothetical memory', 'the last visitors left in 1410'],
   ['Kongo', [1500, 1641], 'o', 'iberia', 'probable information', 'letters and envoys'],
@@ -120,6 +148,10 @@ table('The end of a contact is not forgetting, and memory is not forever', [
 ])
 
 table('Texts, maps and traditions outlast memory for those who could use them', [
+  ['Athens', [-480], 's', 'indus-punjab arabia', 'hypothetical record', 'Hecataeus had described the coasts of Asia'],
+  ['Athens', [-480], 'cm', 'indus-punjab arabia', 'no', 'his book was for the few'],
+  ['Rome', [-300], 's', 'britain', 'no', 'Greek learning is documented in Rome from 240 BCE'],
+  ['Rome', [-150], 's', 'britain', 'hypothetical record', 'Greek books on the tin islands and the voyage of Pytheas'],
   ['Rome', [1300], 's', 'thule', 'probable record', 'Isidore was one of the most copied books of the age'],
   ['Rome', [1300], 'c', 'thule', 'no', 'ordinary people did not read him'],
   ['Paris', [1200], 'o', 'thule', 'hypothetical record', 'officials might have had access to a library'],

@@ -23,7 +23,7 @@ export const ctx: LocalCtx = { index: buildIndex(atlas), S, geometry }
 
 export const PLACES = {
   Rome: { lon: 12.5, lat: 41.9 }, Athens: { lon: 23.73, lat: 37.98 }, Constantinople: { lon: 28.9, lat: 41.05 }, Alexandria: { lon: 29.9, lat: 31.2 }, Cairo: { lon: 31.24, lat: 30.04 }, Thebes: { lon: 32.64, lat: 25.7 },
-  Babylon: { lon: 44.42, lat: 32.54 }, Baghdad: { lon: 44.4, lat: 33.3 }, Carthage: { lon: 9.9, lat: 36.6 }, London: { lon: -0.12, lat: 51.51 }, Paris: { lon: 2.35, lat: 48.86 }, Seville: { lon: -5.99, lat: 37.4 },
+  Tyre: { lon: 35.25, lat: 33.25 }, Babylon: { lon: 44.42, lat: 32.54 }, Baghdad: { lon: 44.4, lat: 33.3 }, Carthage: { lon: 9.9, lat: 36.6 }, London: { lon: -0.12, lat: 51.51 }, Paris: { lon: 2.35, lat: 48.86 }, Seville: { lon: -5.99, lat: 37.4 },
   Bergen: { lon: 5.32, lat: 60.39 }, Trondheim: { lon: 10.4, lat: 63.42 }, Iceland: { lon: -21.2, lat: 64.1 }, Greenland: { lon: -45.5, lat: 60.98 }, Moscow: { lon: 37.6, lat: 55.75 }, Kyiv: { lon: 30.5, lat: 50.45 },
   Luoyang: { lon: 112.45, lat: 34.62 }, Beijing: { lon: 116.4, lat: 39.9 }, Hangzhou: { lon: 120.15, lat: 30.25 }, Seoul: { lon: 126.98, lat: 37.56 }, Kyoto: { lon: 135.75, lat: 35 }, Sendai: { lon: 140.88, lat: 38.26 },
   Samarkand: { lon: 66.97, lat: 39.65 }, Kabul: { lon: 69.2, lat: 34.5 }, Delhi: { lon: 77.2, lat: 28.6 }, Calicut: { lon: 75.78, lat: 11.25 }, Malacca: { lon: 102.26, lat: 2.24 }, Manila: { lon: 121, lat: 14.6 },

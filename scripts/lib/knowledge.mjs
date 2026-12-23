@@ -6,7 +6,7 @@ import path from 'node:path'
 import { compile, render } from '../knowledge/modern-access.mjs'
 import { ROOT } from './data.mjs'
 
-const FILES = { parameters: 'parameters', legs: 'legs', hubs: 'hubs', lineages: 'lineages', communities: 'communities', carriers: 'carriers', losses: 'losses', access: 'modern-access', countries: 'area-countries', sources: 'sources' }
+const FILES = { parameters: 'parameters', legs: 'legs', apart: 'apart', hubs: 'hubs', lineages: 'lineages', communities: 'communities', carriers: 'carriers', losses: 'losses', access: 'modern-access', countries: 'area-countries', sources: 'sources' }
 export function loadKnowledgeRaw(dataDir = path.join(ROOT, 'data')) {
   const read = (name) => fs.readFileSync(path.join(dataDir, 'knowledge', name), 'utf8')
   const modern = (name) => JSON.parse(fs.readFileSync(path.join(dataDir, 'settlement', `modern-${name}.json`), 'utf8'))
@@ -69,6 +69,13 @@ export function validateKnowledge(raw, S, atlas) {
   }
   for (const id of Object.keys(raw.legs)) if (!networks.has(id)) err(`network ${id}`, 'does not exist in the settlement data')
 
+  for (const p of raw.apart) {
+    const w = `sea between ${p.areas?.join(' and ')}`, [a, b] = p.areas ?? []
+    text(w, p.reason); refs(w, p.refs)
+    if (p.areas?.length !== 2 || a === b || !areas.has(a) || !areas.has(b)) err(w, 'needs two different known areas')
+    if (raw.apart.some((q) => q !== p && q.areas.includes(a) && q.areas.includes(b))) err(w, 'is given twice')
+  }
+
   const hubIds = new Set(S.channels.map((c) => c.id).filter(Boolean))
   for (const h of raw.hubs) {
     const w = `centre ${h.id}`
@@ -127,6 +134,7 @@ export function validateKnowledge(raw, S, atlas) {
     for (const s of c.sources ?? []) if (!atlasSources.has(s)) err(w, `unknown atlas source ${s}`)
     for (const p of c.perspectives ?? []) if (!perspectives.has(p)) err(w, `unknown perspective ${p}`)
     for (const p of c.places ?? []) if (!areas.has(p) && !horizons.has(p) && !features.has(p)) err(w, `unknown place ${p}`)
+    refs(w, c.contentRefs, !!c.places?.length && !!c.sources?.length)
     const claims = c.sources?.length ? atlas.claims.filter((q) => q.evidenceBasis === 'direct_evidence' && POSITIVE.includes(q.knowledgeType) && q.citations.some((r) => c.sources.includes(r.sourceId)) && (!c.perspectives || c.perspectives.includes(q.perspectiveId))) : []
     if (!c.places?.length && !claims.length) err(w, 'shows no place')
     const byId = new Map(c.copies.map((k) => [k.id, k]))

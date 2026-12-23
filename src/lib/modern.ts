@@ -61,8 +61,8 @@ function schoolReason(model: KnowledgeModel, zone: Zone, year: number, steps: Sc
   const sets = row.radioHigh ?? row.radio, radio = row.decade >= SCHOOL_SERIES_FROM && sets != null && sets >= model.params.radioPerHundred
   const count = radio && Math.round(row.radio ?? sets) !== Math.round(sets) ? text(`${Math.round(row.radio!)} to ${Math.round(sets)}`, `${Math.round(row.radio!)} až ${Math.round(sets)}`) : text(`${Math.round(sets ?? 0)}`, `${Math.round(sets ?? 0)}`)
   const means = row.decade < SCHOOL_SERIES_FROM ? text('A printed map or a geography book could show them the continent.', 'Světadíl jim mohla ukázat tištěná mapa nebo zeměpisná kniha.')
-    : text(`${radio ? `There were ${count.en} radio receivers per 100 people. ` : ''}A lesson, a map${radio ? ' or a broadcast' : ''} could introduce the continent.`,
-      `${radio ? `Na 100 obyvatel připadalo ${count.cs} rozhlasových přijímačů. ` : ''}O světadílu se mohli dozvědět z výuky, z mapy${radio ? ' nebo z vysílání' : ''}.`)
+    : text(`${radio ? `There were ${count.en} radio receivers per 100 people. ` : ''}${radio ? 'A lesson, a map or a broadcast' : 'A lesson or a map'} could introduce the continent.`,
+      `${radio ? `Na 100 obyvatel připadalo ${count.cs} rozhlasových přijímačů. ` : ''}O světadílu se mohli dozvědět ${radio ? 'z výuky, z mapy nebo z vysílání' : 'z výuky nebo z mapy'}.`)
   return { reason: text(`Around ${row.decade}, ${s.en} of adults here ${did.en}.${old.en}${gap.en} ${means.en}`, `Kolem roku ${row.decade} ${did.cs} ${s.cs} zdejších dospělých.${old.cs}${gap.cs} ${means.cs}`),
     refs: [...(row.basis !== 'literacy' ? ['kn-schooling'] : []), ...(soviet(model, zone, row.decade) ? ['kn-soviet-literacy'] : row.basis ? ['kn-literacy'] : []), ...(radio ? ['kn-chat'] : [])] }
 }

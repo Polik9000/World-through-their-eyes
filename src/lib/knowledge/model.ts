@@ -5,6 +5,7 @@ import type { ReconTier } from '../resolve'
 import type { RoleId } from '../roles'
 import parameters from '../../../data/knowledge/parameters.json'
 import legs from '../../../data/knowledge/legs.json'
+import apart from '../../../data/knowledge/apart.json'
 import hubs from '../../../data/knowledge/hubs.json'
 import lineages from '../../../data/knowledge/lineages.json'
 import communities from '../../../data/knowledge/communities.json'
@@ -22,6 +23,9 @@ export interface NetworkLegs {
   /** Members that no leg reaches, with the reason. */
   unlinked?: { area: string; reason: Text; refs?: string[] }[]
 }
+
+/** Two areas that look like neighbours on the coarse map although open sea lies between their lands. */
+export interface Apart { areas: string[]; reason: Text; refs?: string[] }
 
 /** What kind of link joins a society to the one that lived in the same place before it. */
 export type LineageKind = 'same' | 'successor' | 'mixed' | 'replaced'
@@ -54,8 +58,8 @@ export interface Copy {
 /** A text, map, archive, told tradition or religious practice that outlives the people who first held the knowledge. */
 export interface Carrier {
   id: string; kind: 'text' | 'map' | 'archive' | 'oral' | 'ritual'; name: Text
-  /** Content: claims of the atlas that cite one of these sources, or a list of places. */
-  sources?: string[]; perspectives?: string[]; places?: string[]
+  /** Content: claims of the atlas that cite one of these sources, and further places it names or draws, with the passage that shows it. */
+  sources?: string[]; perspectives?: string[]; places?: string[]; contentRefs?: string[]
   copies: Copy[]
 }
 
@@ -83,7 +87,7 @@ export interface Params {
   schoolShare: Record<RoleId, [number, number]>
 }
 export interface KnowledgeModel {
-  params: Params; legs: Record<string, NetworkLegs>; hubs: Channel[]; lineages: Lineages
+  params: Params; legs: Record<string, NetworkLegs>; apart: Apart[]; hubs: Channel[]; lineages: Lineages
   communities: Record<string, Community>; carriers: Carrier[]; losses: Loss[]; access: Record<string, AreaAccess>
 }
 
@@ -95,7 +99,7 @@ export function paramsWith(name?: keyof Params, side: 'low' | 'high' = 'low'): P
 }
 
 export const MODEL: KnowledgeModel = {
-  params: paramsWith(), legs: legs as Record<string, NetworkLegs>, hubs: hubs as unknown as Channel[], lineages: lineages as unknown as Lineages,
+  params: paramsWith(), legs: legs as Record<string, NetworkLegs>, apart, hubs: hubs as unknown as Channel[], lineages: lineages as unknown as Lineages,
   communities: communities as Record<string, Community>, carriers: carriers as unknown as Carrier[], losses: losses as unknown as Loss[],
   access: access.areas as unknown as Record<string, AreaAccess>,
 }

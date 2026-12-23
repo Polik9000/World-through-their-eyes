@@ -38,7 +38,7 @@
         ]
       }
     ] },
-  { "id": "pliny", "kind": "text", "name": {"en": "Pliny the Elder, Natural History", "cs": "Plinius Starší, Přírodní dějiny"}, "sources": ["pliny-nh"],
+  { "id": "pliny", "kind": "text", "name": {"en": "Pliny the Elder, Natural History", "cs": "Plinius Starší, Přírodní dějiny"}, "sources": ["pliny-nh"], "places": ["thule"], "contentRefs": ["kn-thule-pliny"],
     "copies": [
       { "id": "latin", "community": "latin", "lang": "la", "roles": {"scholar": "hypothetical"},
         "events": [
@@ -99,7 +99,7 @@
         ]
       }
     ] },
-  { "id": "isidore", "kind": "text", "name": {"en": "Isidore of Seville, Etymologies", "cs": "Isidor ze Sevilly, Etymologie"}, "sources": ["isidore"],
+  { "id": "isidore", "kind": "text", "name": {"en": "Isidore of Seville, Etymologies", "cs": "Isidor ze Sevilly, Etymologie"}, "sources": ["isidore"], "places": ["thule"], "contentRefs": ["kn-thule-isidore"],
     "copies": [
       { "id": "latin", "community": "latin", "lang": "la", "reason": {"en": "A standard textbook throughout the Middle Ages.", "cs": "Po celý středověk základní učebnice."}, "roles": {"scholar": "probable", "official": "hypothetical"},
         "events": [

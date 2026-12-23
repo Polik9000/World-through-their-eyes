@@ -21,6 +21,7 @@ const ChainPanel = lazy(() => import('./components/ChainPanel'))
 const WorldMapViewer = lazy(() => import('./components/WorldMapViewer'))
 import About from './components/About'
 import EvidencePreview from './components/EvidencePreview'
+import { KnowledgeGap } from './components/KnowledgeStory'
 import { horizons, isHorizon } from './lib/modern'
 import FigurePanel from './components/FigurePanel'
 import { loadCsDict, setDataLocale, translate, type Dict } from './lib/l10n'
@@ -470,6 +471,8 @@ export default function App() {
     : record.obs.evidence === 'attested' ? 'estimateFiltered'
     : record.obs.access === 'restricted' ? 'reportsFiltered'
     : readB ? 'cmpRegionHint' : 'traceEnd'
+  // The explanation of an estimate looks at the same place in other years and through other eyes.
+  const story = { ctx: localCtx!, land: data.land, names, playing, pick: !readB && lock && isLocalId(lock) ? zoneIdOf(lock) : null }
   const setBYear = (yearB: number) => patch({ linkDates: false, yearB })
   const current = record.res.features.get(s.featureId ?? ''), selected = featureMap.get(s.featureId ?? '')
   const primary = current?.primary.claim
@@ -625,7 +628,7 @@ export default function App() {
           </div>}
           {(s.mode==='known'||compare) && selected && current && <EvidencePreview
             t={t} lang={lang} feature={selected} current={current} atlas={atlas} observer={record.obs}
-            settlement={data.settlement} title={recordPerspective.shortName} year={record.res.year}
+            {...story} title={recordPerspective.shortName} year={record.res.year}
             level={evidenceLevel} onLevel={setEvidenceLevel} />}
           {s.mode === 'journey' && !journey && <p className="note" role="status">{t('jLoading')}</p>}
           {s.mode === 'journey' && journey && (
@@ -633,7 +636,7 @@ export default function App() {
               playing={playing} onPlay={setPlaying} speed={jspeed} onSpeed={setJspeed} onTime={setJT} onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)}
               selectedSeg={s.journeySeg} onSeg={(id) => patch({ journeySeg: id })} selectedStop={jStopOf?.id ?? null} onStop={(id) => patch({ featureId: id ? journey.stops.find((x) => x.id === id)?.featureId ?? null : null })} />
           )}
-          {(s.mode !== 'journey' || (s.featureId && !jStopOf)) && (s.mode!=='known'||!selected||!primary||evidenceLevel===2) && <InfoPanel modelGapHint={modelGapHint} background={record.obs?.backgroundRefs} t={t} theme={theme} atlas={atlas} index={index} res={record.res} year={record.res.year} perspectiveId={record.res.perspectiveId} persp={recordPerspective} members={record.obs?.documentedFrom} features={featureMap} featureId={s.featureId} txId={txSel}
+          {(s.mode !== 'journey' || (s.featureId && !jStopOf)) && (s.mode!=='known'||!selected||!primary||evidenceLevel===2) && <InfoPanel modelGapHint={modelGapHint} gap={record.obs && s.featureId && <KnowledgeGap t={t} lang={lang} atlas={atlas} observer={record.obs} featureId={s.featureId} {...story} />} background={record.obs?.backgroundRefs} t={t} theme={theme} atlas={atlas} index={index} res={record.res} year={record.res.year} perspectiveId={record.res.perspectiveId} persp={recordPerspective} members={record.obs?.documentedFrom} features={featureMap} featureId={s.featureId} txId={txSel}
             onFeature={(id) => { setTxSel(null); patch({ featureId: id }) }} onTx={setTxSel} onYear={readB ? setBYear : setYear} onPerspective={(id, y) => readB ? patch({ compareB: id, yearB: y, linkDates: false }) : goTo(id, y)} onGallery={() => setGallery(true)} />}
         </aside>}
         </>}

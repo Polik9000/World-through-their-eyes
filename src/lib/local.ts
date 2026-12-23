@@ -76,7 +76,7 @@ function samplePoints(fc: GeoJSON.FeatureCollection): Map<string, [number, numbe
   return m
 }
 /** A documented feature counts as "near" when a representative point of it lies in one of the given areas (coarse, deliberately generous to the person). */
-function featureNear(ctx: LocalCtx, featureId: string, rings: Ring[]): boolean {
+export function featureNear(ctx: LocalCtx, featureId: string, rings: Ring[]): boolean {
   const pts = samplePoints(ctx.geometry).get(featureId.split('~')[0])
   return !!pts && pts.some(([x, y]) => inAnyRing(rings, { lon: x, lat: y }))
 }
@@ -231,7 +231,7 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
   const epoch = S.epochs.find(e => activeAt(e, year))
   const access = ctx.access ?? 'baseline'
   const positional = !!pos
-  const [h, adj, nc, ne] = ROLE_REACH[role], next = neighboursOf(S)
+  const [h, adj, nc, ne] = ROLE_REACH[role], next = neighboursOf(S, model)
   // The regional model of the modern era has no way of life of its own. Its people travel at least as far as the last society the atlas describes here.
   const former = epoch && (pos ? candidatesAt(S, pos, addYears(S.epochs[0].from, -1))[0]?.economy : areaOf(S, zone.areaIds[0])?.phases.filter(p => p.to < S.epochs[0].from).at(-1)?.economy)
   const R = epoch ? Math.max(epoch.km * ROLE_REACH_FACTOR[role], former ? reachKm(former, role) : 0) : reachKm(zone.economy, role)
@@ -438,7 +438,7 @@ function widerHorizon(modern: ModernHorizon | null, features: Map<string, Resolv
     const id = fid.slice('area-'.length), r = recorded.get(fid), m = remembered.get(fid)
     if (!isHorizon(fid) || (!r && !m)) continue
     const i = areas.findIndex(a => a.id === id), tier = f.tier ?? 'hypothetical'
-    const entry = r ? { id, tier, reason: r.carrier.name, refs: [...new Set(r.copy.events.flatMap(e => e.refs ?? []))] }
+    const entry = r ? { id, tier, reason: { en: `A source within their reach showed the continent: ${r.carrier.name.en}.`, cs: `Světadíl ukazoval pramen, ke kterému měli přístup: ${r.carrier.name.cs}.` }, refs: [...new Set(r.copy.events.flatMap(e => e.refs ?? []))] }
       : { id, tier, reason: { en: 'An earlier report that people here could still tell.', cs: 'Dřívější zpráva, o které tu lidé ještě mohli vyprávět.' }, refs: [] }
     if (i < 0) areas.push(entry); else areas[i] = entry
   }
@@ -464,7 +464,7 @@ export function observerChangeYears(ctx: LocalCtx, zone: Zone, pos?: Pos, role?:
     for (const y of modernChangeYears(zone, role, access, model)) ys.add(y)
     if (access !== 'restricted') for (const c of allChannels(ctx)) if (inContactRange(c, pos) && concerns(c, zone) && (!role || informationTier(c, role, access))) ys.add(c.from)
     for (const n of networksNear(ctx, zone, pos, role)) for (const y of networkStarts(S, model, n)) ys.add(y)
-    for (const id of new Set(zone.areaIds.flatMap(a => [...neighboursOf(S).get(a) ?? []]))) for (const ph of areaOf(S, id)!.phases) ys.add(ph.from)
+    for (const id of new Set(zone.areaIds.flatMap(a => [...neighboursOf(S, model).get(a) ?? []]))) for (const ph of areaOf(S, id)!.phases) ys.add(ph.from)
     // Whatever ends, for these people or for the ones they descend from, fades in two steps. Where the walk back stops, it starts again for those who lived here earlier.
     for (let y = nextYear(zone.to); y > zone.from;) {
       const { people, stop } = lineage(S, model, zone, y, yearsBetween(zone.from, y) + livingMemoryYears, pos)

@@ -1,15 +1,16 @@
 import type { Key, T, Lang } from '../i18n'
 import type { Atlas, Feature } from '../lib/types'
 import type { ResolvedFeature } from '../lib/resolve'
-import type { Observer } from '../lib/local'
+import type { LocalCtx, Observer } from '../lib/local'
 import { informationTier } from '../lib/local'
-import { txt, type Settlement } from '../lib/settlement'
+import { txt, type Land } from '../lib/settlement'
 import { formatYear } from '../lib/years'
 import { knowledgeProfile } from '../lib/knowledgeProfile'
+import { KnowledgeStory } from './KnowledgeStory'
 
 type Props = {
   t: T; lang: Lang; feature: Feature; current: ResolvedFeature; atlas: Atlas
-  observer: Observer | null; settlement: Settlement; title: string; year: number
+  observer: Observer | null; ctx: LocalCtx; land: Land; names: Map<string, string>; pick: string | null; playing: boolean; title: string; year: number
   level: number; onLevel: (level: number) => void
 }
 
@@ -22,18 +23,16 @@ export function Profile({ current, t }: { current?: ResolvedFeature; t: T }) {
 }
 
 /** Only show channels active at the selected point, for this role, carrying this destination. */
-function Estimate({ current, observer, settlement, lang, t, atlas, level }: Props) {
+function Estimate({ current, observer, ctx, land, names, pick, playing, lang, t, atlas, level }: Props) {
   const basis = current.primary.claim.recon!
   const area = current.featureId.replace(/^area-/, '')
   const broad = observer?.horizon?.areas.find(r => r.id === area)
   const channels = observer?.channels.filter(c => c.targets.includes(area) && informationTier(c, observer.role, observer.access)) ?? []
-  const network = observer?.networks.find(n => n.id === basis.networkId)
-  const refs = new Set([...(broad?.refs ?? []), ...channels.flatMap(c => c.refs)])
+  const refs = [...(broad?.refs ?? []), ...channels.flatMap(c => c.refs)]
   const context = atlas.claims.find(c => c.id === basis.contextClaim)
   return <>
     <p className="lead">{broad ? txt(broad.reason, lang) : t(('reconRing_'+basis.ring) as Key)}</p>
     {broad && <p>{t('horizonLegend')}</p>}
-    {network && <p>{txt(network.name,lang)} · {formatYear(network.from)} – {formatYear(network.to)}</p>}
     {basis.distanceKm != null && basis.distanceKm > 0 && <p>{t('reconDistance').replace('{km}', String(basis.distanceKm))}</p>}
     {channels.map((c,i) => <div key={c.id ?? i} className="contact-source" data-testid="evidence-channel">
       <strong>{txt(c.name,lang)}</strong>
@@ -43,17 +42,10 @@ function Estimate({ current, observer, settlement, lang, t, atlas, level }: Prop
     </div>)}
     {channels.length > 0 && <p className="note" data-testid="channel-limit">{t('traceEnd')}</p>}
     <p className="note warn" data-testid="recon-warning">{t('fgReconWarn').replace('{tier}',current.tier === 'probable' ? t('fgTierProbable') : t('fgTierHypothetical'))}</p>
-    {!!refs.size && <details open={level >= 1} data-testid="evidence-links"><summary>{t('originSource')}</summary>
-      <p className="note">{t('cModelLimit')}</p>
-      <ul>{[...refs].map(id => {
-        const ref = settlement.bibliography[id]
-        return ref && <li key={id}><a href={ref.url} target="_blank" rel="noreferrer">{ref.title}</a></li>
-      })}</ul>
-    </details>}
+    {observer && <KnowledgeStory {...{ t, lang, ctx, land, atlas, names, observer, pick, playing, refs }} featureId={current.featureId} open={level >= 1} said={broad?.reason.en} />}
     {level >= 1 && <>
       {context && <p>{context.description}</p>}
       {context?.citations.map((c,i)=><p key={i}><cite>{atlas.sources.find(x=>x.id===c.sourceId)?.title}</cite> — {c.locator}</p>)}
-      {network && <ul>{network.refs.map(id => <li key={id}><cite>{atlas.sources.find(s => s.id === id)?.title ?? id}</cite></li>)}</ul>}
       <p className="note">{t('scopeWarning')}</p>
     </>}
   </>

@@ -46,7 +46,8 @@
       "roman-italy>rome-city", "mississippian>cahokia", "cahokia>mississippian", "islamic-near-east>abbasid-iraq", "abbasid-iraq>islamic-near-east",
       "tamil-south>calicut-port", "delhi-mughal>calicut-port", "gao-port>songhai", "mali>gao-port", "triple-alliance-subjects>nahua-new-spain",
       "inca-cusco>andean-colonial", "eastern-polynesians>society-islanders", "algonquian-northeast>lenape", "thule-inuit>greenland-inuit", "inca-empire>inca-cusco",
-      "bantu-farmers>swahili", "bantu-farmers>kongo"
+      "bantu-farmers>swahili", "bantu-farmers>kongo",
+      "amazigh>walata-caravan", "walata-caravan>amazigh", "maya>copan-plaza", "copan-plaza>maya"
     ],
     "new_rule": [
       "babylonia>achaemenid-realm", "assyria-heartland>babylonia", "phoenicians>achaemenid-realm", "achaemenid-realm>sogdian-bactrian", "vedic-gangetic>maurya-gupta",
@@ -73,5 +74,5 @@
       "palaeo-inuit>thule-inuit", "greenland-norse>greenland-inuit", "khoe-san>nguni", "khoe-san>mapungubwe", "khoe-san>great-zimbabwe"
     ]
   },
-  "refs": {"palaeo-inuit>thule-inuit": ["kn-arctic-dna"]}
+  "refs": {"palaeo-inuit>thule-inuit": ["kn-arctic-dna"], "amazigh>walata-caravan": ["kn-walata"], "walata-caravan>amazigh": ["kn-walata"]}
 }

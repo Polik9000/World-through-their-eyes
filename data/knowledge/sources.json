@@ -43,6 +43,7 @@
   "kn-ricci-korea": { "title": "Seo Yoonjung (2023) · Ricci’s and later Jesuit world maps in Korea, 1603–1708", "url": "https://doi.org/10.30687/978-88-6969-717-3/009" },
   "kn-japan-maps": { "title": "University of Zurich, Ad fontes Japan · printed world maps of the Edo period from 1645", "url": "https://histadfontes02.uzh.ch/tutorium/old-japanese-maps/momoyama-edo-period-maps" },
   "kn-japan-osher": { "title": "Osher Map Library · Map with explanations of the lands and oceans (Nagakubo, 1788, print of about 1850)", "url": "https://oshermaps.org/exhibitions/map-commentaries/world-map-explanations-lands-and-oceans" },
+  "kn-ottoman-maps": { "title": "Pınar Emiralioğlu, Cartography and the Ottoman Imperial Project in the Sixteenth Century, Center for Hellenic Studies, Harvard", "url": "https://www-current.chs.harvard.edu/?p=228901" },
   "kn-hind-garbi": { "title": "Newberry Library · Tarih-i Hind-i garbi, an Ottoman history of the New World of about 1580, printed in 1730", "url": "https://collections.newberry.org/archive/-2KXJ8ZSFB47B9.html" },
   "kn-cihannuma": { "title": "Cambridge University Library · Cihannüma, printed in Istanbul in 1732 with more than 40 maps", "url": "https://specialcollections-blog.lib.cam.ac.uk/?p=1162" },
   "kn-polo": { "title": "Wikipedia, The Travels of Marco Polo · about 150 manuscripts, Catalan Atlas (1375), Fra Mauro (1450), Ramusio (1559)", "url": "https://en.wikipedia.org/wiki/The_Travels_of_Marco_Polo" },
@@ -132,8 +133,18 @@
   "kn-miraj-ottoman": { "title": "M. Şerifoğlu, Ottoman Celebrations of the Night Journey and Ascension, Journal of Islamicjerusalem Studies 21/3 (2021), pp. 411–432 · abstract", "url": "https://dergipark.org.tr/en/pub/beytulmakdis/issue/67832/972619" },
   "kn-miraj-2026": { "title": "Daily Sabah, Laylat al-Miraj observed in Türkiye with prayers, community gatherings (January 2026)", "url": "https://www.dailysabah.com/turkiye/laylat-al-miraj-observed-in-turkiye-with-prayers-community-gatherings/news" },
   "kn-almoravids": { "title": "Library of Congress Country Studies, Mauritania · Islam in the western Sahara and the Almoravids, 1039–1090", "url": "https://countrystudies.us/mauritania/6.htm" },
+  "kn-walata": { "title": "Ibn Battuta, Travels in Asia and Africa, tr. H. A. R. Gibb, London 1929 · the Massufa of Walata in 1352, Muslims who keep the prayers", "url": "https://faculty.tnstate.edu/tcorse/h120/ibn_battuta.htm" },
   "kn-manila-diocese": { "title": "Catholic Encyclopedia, Archdiocese of Manila · see founded in 1578, first bishop arrived in 1581", "url": "https://www.newadvent.org/cathen/09597b.htm" },
   "kn-australia-religion": { "title": "Australian Bureau of Statistics · share of Christians in the censuses of 1901–2001", "url": "https://www.abs.gov.au/ausstats/abs@.nsf/0/BFDDA1CA506D6CFACA2570DE0014496E" },
   "kn-pew-christianity": { "title": "Pew Research Center, Global Christianity (2011) · Christians as a percentage of the population by country, 2010", "url": "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/" },
-  "kn-amiroutzes": { "title": "G. Modaffari, Portraying the World at the Court of Mehmed II, Bollettino dell’Associazione Italiana di Cartografia (2020) · map of the world and Arabic translation of Ptolemy, 1465", "url": "https://unora.unior.it/handle/11574/236862" }
+  "kn-amiroutzes": { "title": "G. Modaffari, Portraying the World at the Court of Mehmed II, Bollettino dell’Associazione Italiana di Cartografia (2020) · map of the world and Arabic translation of Ptolemy, 1465", "url": "https://unora.unior.it/handle/11574/236862" },
+  "kn-taino": { "title": "Wikipedia, Taíno · census of 1514, forced labour and tribute on Hispaniola", "url": "https://en.wikipedia.org/wiki/Taino" },
+  "kn-aztecs-abroad": { "title": "Caroline Dodds Pennock, Aztecs Abroad? Uncovering the Early Indigenous Atlantic · Nahua and Tlaxcalan nobles in Spain, 1519–1535", "url": "https://eprints.whiterose.ac.uk/163923/3/Pennock%20-%20Aztecs%20Abroad%20Accepted.pdf" },
+  "kn-paullu": { "title": "Wikipedia, Paullu Inca · the letter of Charles V", "url": "https://en.wikipedia.org/wiki/Paullu_Inca" },
+  "kn-titu-cusi": { "title": "Review of An Inca Account of the Conquest of Peru · dictated by Titu Cusi Yupanqui in 1570 for Philip II", "url": "https://muse.jhu.edu/article/206246/summary" },
+  "kn-kongo-kingdom": { "title": "Royal Museum for Central Africa, The Kongo kingdom · letters, students and embassies, 1491–1640s", "url": "https://www.africamuseum.be/en/discover/history_articles/kongo-kingdom" },
+  "kn-malacca-portuguese": { "title": "World History Encyclopedia, Portuguese Malacca, 1511–1641", "url": "https://worldhistory.org/Portuguese_Malacca" },
+  "kn-malacca-dutch": { "title": "Wikipedia, Dutch Malacca, 1641–1795 and 1818–1825", "url": "https://en.wikipedia.org/wiki/Dutch_Malacca" },
+  "kn-manila-capital": { "title": "Intramuros Administration, Manila · capital of the Spanish East Indies from 1571, administered through New Spain until 1821", "url": "https://intramuros.gov.ph/2015/01/04/intramuros/" },
+  "kn-nobrega": { "title": "Wikipedia, Manuel da Nóbrega · the founding of Salvador in 1549 and the Jesuit schools", "url": "https://en.wikipedia.org/wiki/Manuel_da_N%C3%B3brega" }
 }

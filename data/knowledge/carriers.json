@@ -224,7 +224,7 @@
         ]
       }
     ] },
-  { "id": "ibn-battuta", "kind": "text", "name": {"en": "Ibn Battuta, Travels", "cs": "Ibn Battúta, Cesty"}, "sources": ["ibn-battuta-lee-1829"],
+  { "id": "ibn-battuta", "kind": "text", "name": {"en": "Ibn Battuta, Travels", "cs": "Ibn Battúta, Cesty"}, "sources": ["ibn-battuta-lee-1829", "ibn-battuta-gibb"],
     "copies": [
       { "id": "arabic", "community": "arabic", "lang": "ar", "roles": {"scholar": "hypothetical"},
         "events": [
@@ -392,6 +392,17 @@
       { "id": "chinese", "community": "chinese", "lang": "zh", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
         "events": [
           {"year": 1861, "how": "read", "text": {"en": "At first it drew little notice. It became influential in the 1860s.", "cs": "Zpočátku si ho všiml málokdo. Vliv získal v 60. letech 19. století."}, "refs": ["kn-weiyuan"]}
+        ]
+      }
+    ] },
+  { "id": "ottoman-court-maps", "kind": "map", "name": {"en": "World maps at the Ottoman court", "cs": "Mapy světa na osmanském dvoře"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america"],
+    "copies": [
+      { "id": "ottoman", "community": "ottoman", "lang": "ota", "site": {"lon": 28.98, "lat": 41.01, "radiusKm": 40, "name": {"en": "Istanbul", "cs": "Istanbul"}}, "roles": {"official": "hypothetical", "scholar": "hypothetical"},
+        "events": [
+          {"year": 1517, "how": "read", "text": {"en": "Piri Reis presents his world map of 1513 to Selim I.", "cs": "Pírí Reis předává Selimu I. svou mapu světa z roku 1513."}, "refs": ["kn-ottoman-maps"]},
+          {"year": 1528, "how": "copied", "text": {"en": "He draws a second one. Its north-western corner survives.", "cs": "Kreslí druhou. Dochoval se její severozápadní roh."}, "refs": ["kn-ottoman-maps"]},
+          {"year": 1559, "how": "translated", "text": {"en": "A world map after Oronce Fine is prepared in Ottoman Turkish in Venice.", "cs": "V Benátkách vzniká mapa světa podle Oronce Finého v osmanské turečtině."}, "refs": ["kn-ottoman-maps"]},
+          {"year": 1567, "how": "copied", "text": {"en": "The atlas of Ali Macar Reis includes a copy of Gastaldi’s world map.", "cs": "Atlas Alího Macara Reise obsahuje kopii Gastaldiho mapy světa."}, "refs": ["kn-ottoman-maps"]}
         ]
       }
     ] },

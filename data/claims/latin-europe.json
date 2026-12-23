@@ -1207,16 +1207,45 @@
   "citations": [
    {
     "sourceId": "alvares",
-    "locator": "Embassy of Rodrigo de Lima, 1520–26"
+    "locator": "Opening chapters, arrival at Masawa, 7 April 1520; departure, 28 April 1526"
    }
   ],
-  "description": "A Portuguese embassy spent six years at the Ethiopian court, ending the long search for Prester John in Asia.",
+  "description": "A Portuguese embassy landed opposite Masawa in April 1520 and travelled to the court of the Ethiopian king, whom they called Prester John. It sailed away in April 1526.",
   "historicalName": "Ethiopia ('Prester John's land')",
-  "howKnown": "Portuguese embassy",
-  "earliestPossibleYear": 1493,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "supersedes": [
    "latin-ethiopia-polo"
-  ]
+  ],
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+   "edition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society, Internet Archive OCR.",
+   "passageNote": "A Portuguese embassy landed opposite Masawa in April 1520 and travelled to the court of the Ethiopian king, whom they called Prester John. It sailed away in April 1526.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The narrative was printed in 1540. Its party saw one corridor and a moving court. Dates follow the Julian calendar.",
+   "corrections": [
+    "Dropped the claim that this ended a search in Asia, which the passage does not say, and the start of 1493."
+   ]
+  },
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity",
+   "politics"
+  ],
+  "subgroup": "The embassy of Rodrigo de Lima",
+  "retrospective": true,
+  "evidenceYear": 1540,
+  "attribution": "profession_accessible"
  },
  {
   "id": "latin-westafrica-catalan",
@@ -1456,28 +1485,50 @@
   "featureId": "indian-ocean",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 1410,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "jacopo-angeli",
-    "locator": "Latin Ptolemy (Geography 7.5: the Indian Ocean as an enclosed sea)"
-   },
-   {
-    "sourceId": "berggren-jones-2000",
-    "locator": "Introduction"
+    "locator": "Geography 7.7 in Angeli’s Latin, quoted in Gautier Dalché n. 134"
    },
    {
     "sourceId": "hoc3",
-    "locator": "Chapters on Ptolemy's Geography in Renaissance Europe"
+    "locator": "Ch. 9, opening pages and nn. 134 and 296"
    }
   ],
-  "description": "The Latin translation of Ptolemy circulated an Indian Ocean closed to the south by land.",
+  "description": "Angeli’s Latin says the ocean does not flow around the known land except in certain parts. Later readers took Ptolemy to enclose the Indian Ocean, and one corrected him from Portuguese voyages.",
   "historicalName": "Mare Indicum",
-  "howKnown": "Latin Ptolemy",
-  "earliestPossibleYear": 1406,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "interpretationNotes": "Ptolemy's closed ocean was not unanimously accepted in medieval Europe.",
-  "transmissionId": "portuguese-india-route"
+  "transmissionId": "portuguese-india-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+   "edition": "P. Gautier Dalché, The Reception of Ptolemy’s Geography, History of Cartography 3.1, chapter 9.",
+   "passageNote": "Angeli’s Latin says the ocean does not flow around the known land except in certain parts. Later readers took Ptolemy to enclose the Indian Ocean, and one corrected him from Portuguese voyages.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Read through Gautier Dalché’s quotations, not in a manuscript. The translation was finished by about 1410. He shows that some early readers already doubted the enclosure.",
+   "corrections": [
+    "Reworded: the Latin text circulated the idea, but readers did not all accept it."
+   ]
+  },
+  "dimensions": [
+   "shape",
+   "connectivity"
+  ],
+  "subgroup": "Readers of the Latin Ptolemy",
+  "attribution": "profession_accessible"
  },
  {
   "id": "latin-europe-indian-ocean-indirect_report-1459",
@@ -1490,14 +1541,49 @@
   "citations": [
    {
     "sourceId": "fra-mauro",
-    "locator": "The sea south of Africa and a note on a ship passing the Cape c. 1420"
+    "locator": "Inscription at Cavo di Diab, summarised by Major"
+   },
+   {
+    "sourceId": "major-1868",
+    "locator": "Pp. 311–312"
+   },
+   {
+    "sourceId": "hoc3",
+    "locator": "Ch. 9, on Fra Mauro, nn. 212–214"
    }
   ],
-  "description": "Fra Mauro's map draws the ocean open to the south and records a ship (a junk) said to have sailed far south of Africa. Disputed in its reliability.",
+  "description": "An inscription on the map says that in 1420 a ship from the east passed the southern cape of Africa and turned back after two thousand miles of open sea.",
   "historicalName": "Mare Indicum",
-  "earliestPossibleYear": 1448,
+  "earliestPossibleYear": null,
   "interpretationNotes": "A conflicting view that did not supersede the Ptolemaic belief for the broader community until Dias.",
-  "transmissionId": "portuguese-india-route"
+  "transmissionId": "portuguese-india-route",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt",
+   "edition": "R. H. Major, The Life of Prince Henry of Portugal (1868), Internet Archive OCR; dating from History of Cartography 3.1, chapter 9.",
+   "passageNote": "An inscription on the map says that in 1420 a ship from the east passed the southern cape of Africa and turned back after two thousand miles of open sea.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Major paraphrases the inscription; the map itself was not read. Gautier Dalché dates the map between 1448 and 1453. Whether the voyage happened is disputed.",
+   "corrections": [
+    "Reduced to what the inscription reports and corrected the citation."
+   ]
+  },
+  "howKnown": null,
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "subgroup": "Fra Mauro and his informants",
+  "attribution": "personally_documented"
  },
  {
   "id": "latin-europe-indian-ocean-visited-1488",
@@ -2425,6 +2511,48 @@
     "classification": "confirmed"
    },
    "uncertainty": "Puerto Rico is an editorial identification. The dot locates the island, not a particular landing. No claim that Columbus personally went ashore."
+  }
+ },
+ {
+  "id": "latin-europe-massawa-1520",
+  "perspectiveId": "latin-europe",
+  "featureId": "massawa",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 1520,
+  "confidence": "secure",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "alvares",
+    "locator": "Opening chapters, the fleet at Masawa, 7 April 1520"
+   }
+  ],
+  "description": "A Portuguese fleet reached the island of Masawa on 7 April 1520 and found it empty. Its people had carried their goods to the mainland, two crossbow shots away.",
+  "coverage": "point",
+  "dimensions": [
+   "location",
+   "accessibility"
+  ],
+  "subgroup": "The embassy of Rodrigo de Lima",
+  "retrospective": true,
+  "evidenceYear": 1540,
+  "attribution": "profession_accessible",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+   "edition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society, Internet Archive OCR.",
+   "passageNote": "A Portuguese fleet reached the island of Masawa on 7 April 1520 and found it empty. Its people had carried their goods to the mainland, two crossbow shots away.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The narrative was printed in 1540. It gives the visitors’ view of why the islanders left."
   }
  }
 ]

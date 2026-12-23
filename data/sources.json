@@ -445,9 +445,18 @@
   "kind": "primary_text",
   "dateFrom": 851,
   "dateTo": 916,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "J. Sauvaget (ed. & tr.), Paris 1948",
-  "note": "First part c. 851 (Sulayman), continuation c. 916 (Abu Zayd)."
+  "note": "First part c. 851 (Sulayman), continuation c. 916 (Abu Zayd).",
+  "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt"
+   ]
+  }
  },
  {
   "id": "ibn-fadlan",
@@ -456,8 +465,17 @@
   "kind": "primary_text",
   "dateFrom": 922,
   "dateTo": 925,
-  "verification": "unreviewed",
-  "suggestedEdition": "R. Frye / P. Lunde & C. Stone, Ibn Fadlan and the Land of Darkness (Penguin 2012)"
+  "verification": "locator_checked",
+  "suggestedEdition": "R. Frye / P. Lunde & C. Stone, Ibn Fadlan and the Land of Darkness (Penguin 2012)",
+  "url": "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt"
+   ]
+  }
  },
  {
   "id": "masudi",
@@ -487,8 +505,17 @@
   "kind": "primary_text",
   "dateFrom": 967,
   "dateTo": 988,
-  "verification": "unreviewed",
-  "suggestedEdition": "J. H. Kramers (ed.), BGA vol. 2"
+  "verification": "locator_checked",
+  "suggestedEdition": "J. H. Kramers (ed.), BGA vol. 2",
+  "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt"
+   ]
+  }
  },
  {
   "id": "khwarizmi",
@@ -497,9 +524,18 @@
   "kind": "primary_text",
   "dateFrom": 813,
   "dateTo": 833,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "H. von Mžik (ed., 1926)",
-  "note": "Reworking of Ptolemy's Geography with Islamic-era data."
+  "note": "Reworking of Ptolemy's Geography with Islamic-era data.",
+  "url": "https://archive.org/download/razia_jafri/razia_jafri_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/razia_jafri/razia_jafri_djvu.txt"
+   ]
+  }
  },
  {
   "id": "idrisi-nuzhat",
@@ -762,9 +798,17 @@
   "kind": "contemporary_map",
   "dateFrom": 1448,
   "dateTo": 1459,
-  "verification": "unreviewed",
+  "verification": "source_located",
   "suggestedEdition": "Biblioteca Nazionale Marciana, Venice",
-  "note": "Contemporary map; legend records a ship passing south of Africa c. 1420."
+  "note": "Contemporary map; legend records a ship passing south of Africa c. 1420.",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_catalogue_only",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt"
+   ]
+  }
  },
  {
   "id": "jacopo-angeli",
@@ -903,8 +947,17 @@
   "kind": "secondary_academic",
   "dateFrom": 2007,
   "dateTo": 2007,
-  "verification": "unreviewed",
-  "suggestedEdition": "University of Chicago Press (freely available online)"
+  "verification": "locator_checked",
+  "suggestedEdition": "University of Chicago Press (freely available online)",
+  "url": "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf"
+   ]
+  }
  },
  {
   "id": "romm-1992",
@@ -996,9 +1049,18 @@
   "kind": "secondary_academic",
   "dateFrom": 1985,
   "dateTo": 1985,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "Routledge & Kegan Paul (tr. G. L. Campbell)",
-  "note": "General account of medieval spatial thinking; not a study of peasants' maps."
+  "note": "General account of medieval spatial thinking; not a study of peasants' maps.",
+  "url": "https://archive.org/download/aron-j.-gurevich-categories-of-medieval-culture-1985/Aron%20J.%20Gurevich%20-%20Categories%20of%20Medieval%20Culture%20%281985%29_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/aron-j.-gurevich-categories-of-medieval-culture-1985/Aron%20J.%20Gurevich%20-%20Categories%20of%20Medieval%20Culture%20%281985%29_djvu.txt"
+   ]
+  }
  },
  {
   "id": "ahmad-1992",
@@ -1066,8 +1128,17 @@
   "kind": "primary_text",
   "dateFrom": 140,
   "dateTo": 160,
-  "verification": "unreviewed",
-  "suggestedEdition": "G. J. Toomer (tr.), Ptolemy's Almagest (Princeton 1998)"
+  "verification": "locator_checked",
+  "suggestedEdition": "G. J. Toomer (tr.), Ptolemy's Almagest (Princeton 1998)",
+  "url": "https://archive.org/download/desclaudiusptole01ptoluoft/desclaudiusptole01ptoluoft_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/desclaudiusptole01ptoluoft/desclaudiusptole01ptoluoft_djvu.txt"
+   ]
+  }
  },
  {
   "id": "asc",
@@ -1134,9 +1205,18 @@
   "kind": "primary_text",
   "dateFrom": 1521,
   "dateTo": 1540,
-  "verification": "unreviewed",
+  "verification": "locator_checked",
   "suggestedEdition": "C. F. Beckingham & G. W. B. Huntingford (eds.), The Prester John of the Indies (Hakluyt 1961)",
-  "note": "Embassy to Ethiopia 1520–1526; printed 1540."
+  "note": "Embassy to Ethiopia 1520–1526; printed 1540.",
+  "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt"
+   ]
+  }
  },
  {
   "id": "cadamosto",
@@ -2806,6 +2886,114 @@
    "checkedOn": "2026-12-21",
    "urls": [
     "https://eve.fcsh.unl.pt/en/node/5187"
+   ]
+  }
+ },
+ {
+  "id": "levtzion-1968",
+  "author": "N. Levtzion",
+  "title": "Ibn-Hawqal, the Cheque, and Awdaghost",
+  "kind": "secondary_academic",
+  "dateFrom": 1968,
+  "dateTo": 1968,
+  "verification": "locator_checked",
+  "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/ibnhawqal-the-cheque-and-awdaghost/DAFE5A011369B5292392AC48CC7DDFEE",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "paywalled",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://www.cambridge.org/core/journals/journal-of-african-history/article/ibnhawqal-the-cheque-and-awdaghost/DAFE5A011369B5292392AC48CC7DDFEE"
+   ]
+  }
+ },
+ {
+  "id": "tibbetts-1992-ch4",
+  "author": "G. R. Tibbetts",
+  "title": "The Beginnings of a Cartographic Tradition, The History of Cartography 2.1, chapter 4",
+  "kind": "secondary_academic",
+  "dateFrom": 1992,
+  "dateTo": 1992,
+  "verification": "locator_checked",
+  "url": "https://www.press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://www.press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf"
+   ]
+  }
+ },
+ {
+  "id": "major-1868",
+  "author": "R. H. Major",
+  "title": "The Life of Prince Henry of Portugal, Surnamed the Navigator",
+  "kind": "secondary_academic",
+  "dateFrom": 1868,
+  "dateTo": 1868,
+  "verification": "locator_checked",
+  "url": "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "raven-2024",
+  "author": "M. Raven",
+  "title": "Servile migration and seigniorial reaction in England: the serfs of Great Waltham and High Easter (Essex), c. 1336–1361",
+  "kind": "secondary_academic",
+  "dateFrom": 2024,
+  "dateTo": 2024,
+  "verification": "locator_checked",
+  "url": "https://doi.org/10.1017/S0268416024000183",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://doi.org/10.1017/S0268416024000183"
+   ]
+  }
+ },
+ {
+  "id": "thorpe-1840",
+  "author": "B. Thorpe (ed.)",
+  "title": "Ancient Laws and Institutes of England",
+  "kind": "primary_text",
+  "dateFrom": 960,
+  "dateTo": 1100,
+  "verification": "locator_checked",
+  "url": "https://archive.org/download/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_scan",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://archive.org/download/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt"
+   ]
+  }
+ },
+ {
+  "id": "toomer-dsb-ptolemy",
+  "author": "G. J. Toomer",
+  "title": "Ptolemy, Complete Dictionary of Scientific Biography",
+  "kind": "reference_work",
+  "dateFrom": 1975,
+  "dateTo": 2008,
+  "verification": "locator_checked",
+  "url": "https://mathshistory.st-andrews.ac.uk/DSB/Ptolemy.pdf",
+  "access": {
+   "exists": "confirmed",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-23",
+   "urls": [
+    "https://mathshistory.st-andrews.ac.uk/DSB/Ptolemy.pdf"
    ]
   }
  }

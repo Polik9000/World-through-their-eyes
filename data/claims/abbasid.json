@@ -365,20 +365,46 @@
   "featureId": "india",
   "knowledgeType": "visited",
   "firstDocumentedYear": 851,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "sulayman",
-    "locator": "Accounts of India (merchants' voyages)"
+    "locator": "Book I [16–17], Muscat to Kulam of Malaya"
    }
   ],
-  "description": "Merchants sailed from Siraf and Basra to the Indian west and east coasts.",
+  "description": "Ships from Siraf sailed by way of Muscat to Kulam of Malaya in about a month of moderate wind. Ships bound for China paid a transit duty there.",
   "historicalName": "Hind",
-  "howKnown": "Maritime trade (Persian Gulf to India)",
-  "earliestPossibleYear": 750,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
-  "transmissionId": "gulf-china-trade"
+  "transmissionId": "gulf-china-trade",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+   "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+   "passageNote": "Ships from Siraf sailed by way of Muscat to Kulam of Malaya in about a month of moderate wind. Ships bound for China paid a transit duty there.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows. Kulam of Malaya is conventionally placed at Quilon.",
+   "corrections": [
+    "Narrowed from both Indian coasts to the one port the passage names."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "subgroup": "Merchants and mariners of the Gulf–China route in the 851 account",
+  "attribution": "profession_accessible"
  },
  {
   "id": "abbasid-sri-lanka-reliable-885",
@@ -436,16 +462,42 @@
   "citations": [
    {
     "sourceId": "sulayman",
-    "locator": "Route past Kalah and the Malay coast"
+    "locator": "Book I [18–19], Langabalus, Kalah-bar and Tiyuma"
    }
   ],
-  "description": "The sea route passes through the Malay peninsula region on the way to China; the exact places are not securely identified.",
+  "description": "The route ran from Langabalus to Kalah-bar, about a month from Kulam, and then ten days to Tiyuma. Ships took on well water at these stops.",
   "historicalName": "Kalah / Zabaj",
-  "howKnown": "Maritime trade",
-  "earliestPossibleYear": 750,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
   "interpretationNotes": "Kalah's identification (Kedah, Kra isthmus) is debated.",
-  "transmissionId": "gulf-china-trade"
+  "transmissionId": "gulf-china-trade",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+   "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+   "passageNote": "The route ran from Langabalus to Kalah-bar, about a month from Kulam, and then ten days to Tiyuma. Ships took on well water at these stops.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows. Kalah has been placed at Kedah, Kra and elsewhere on the peninsula.",
+   "corrections": [
+    "Named the stages and distances; dropped the start of 750."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "distance"
+  ],
+  "subgroup": "Merchants and mariners of the Gulf–China route in the 851 account",
+  "attribution": "profession_accessible"
  },
  {
   "id": "abbasid-china-visited-851",
@@ -453,20 +505,50 @@
   "featureId": "china",
   "knowledgeType": "visited",
   "firstDocumentedYear": 851,
-  "confidence": "secure",
+  "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "sulayman",
-    "locator": "Accounts of China (Khanfu/Guangzhou)"
+    "locator": "Book I [20–21], the Gates of China and Khanfu"
+   },
+   {
+    "sourceId": "sulayman",
+    "locator": "Book II [61–63], Abu Zayd on the date and the fall of Khanfu"
    }
   ],
-  "description": "Merchants traded at Guangzhou ('Khanfu') in sizeable communities until the sack of 878.",
+  "description": "Ships passed the Gates of China and anchored at Khanfu, the city Arab merchants visited. Abu Zayd reports that its sack in 878 killed Muslims, Jews, Christians and Zoroastrians who traded there and broke off the voyages.",
   "historicalName": "Sin",
-  "howKnown": "Maritime trade",
-  "earliestPossibleYear": 750,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
-  "transmissionId": "gulf-china-trade"
+  "transmissionId": "gulf-china-trade",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+   "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+   "passageNote": "Ships passed the Gates of China and anchored at Khanfu, the city Arab merchants visited. Abu Zayd reports that its sack in 878 killed Muslims, Jews, Christians and Zoroastrians who traded there and broke off the voyages.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Book I is dated 851 by Abu Zayd, who wrote later. His figure of 120,000 dead is hearsay. Khanfu is conventionally Guangzhou.",
+   "corrections": [
+    "Limited to one port. The report of the sack belongs to the later continuation, not to 851."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "subgroup": "Merchants and mariners of the Gulf–China route in the 851 account",
+  "attribution": "profession_accessible"
  },
  {
   "id": "abbasid-korea-indirect_report-885",
@@ -613,54 +695,141 @@
   "citations": [
    {
     "sourceId": "ibn-fadlan",
-    "locator": "Risala (embassy of 921–922)"
+    "locator": "Departure from Baghdad, 11 Safar 309; arrival, 12 Muharram 310 (Canard p. 87)"
    }
   ],
-  "description": "An embassy sent by the caliph al-Muqtadir travelled via Khwarazm to the Middle Volga.",
+  "description": "The embassy left Baghdad on 21 June 921 and reached the king of the Volga Bulgars on 12 May 922, seventy days after leaving Jurjaniya.",
   "historicalName": "Bulghar / Saqaliba",
-  "howKnown": "Embassy of Ibn Fadlan",
-  "earliestPossibleYear": 921,
+  "howKnown": null,
+  "earliestPossibleYear": null,
   "coverage": "partial",
-  "transmissionId": "ibn-fadlan-embassy"
+  "transmissionId": "ibn-fadlan-embassy",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt",
+   "edition": "M. Canard (tr.), Ibn Fadlân, Voyage chez les Bulgares de la Volga, Internet Archive OCR.",
+   "passageNote": "The embassy left Baghdad on 21 June 921 and reached the king of the Volga Bulgars on 12 May 922, seventy days after leaving Jurjaniya.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The dates are the translator’s conversions. The king’s camp is not a fixed site and the drawn circle is schematic. The report shows what one party saw.",
+   "corrections": [
+    "Replaced the start of 921 with the date of arrival and limited the holder to the embassy."
+   ]
+  },
+  "dimensions": [
+   "connectivity",
+   "distance"
+  ],
+  "subgroup": "Members of the caliphal embassy of 921–922",
+  "attribution": "profession_accessible"
  },
  {
   "id": "abbasid-west-africa-sudan-reliable-977",
   "perspectiveId": "abbasid",
   "featureId": "west-africa-sudan",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 977,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ibn-hawqal",
-    "locator": "Chapters on the Maghrib and the Sudan (Awdaghust, Ghana)"
+    "locator": "Kramers–Wiet pp. 58, 90–92, 97–98, Awdaghust, Ghana and Kugha"
+   },
+   {
+    "sourceId": "levtzion-1968",
+    "locator": "Abstract"
    }
   ],
-  "description": "Ibn Hawqal travelled through the Maghrib and reports on the trans-Saharan trade and the gold country.",
+  "description": "Ibn Hawqal gives travel times from Sijilmasa to Awdaghust and on to Ghana and Kugha, and describes merchants whose caravans traded with Bilad al-Sudan south of the desert.",
   "historicalName": "Bilad al-Sudan",
-  "howKnown": "Traders and the author's travels",
-  "earliestPossibleYear": 951,
-  "coverage": "partial"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+   "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+   "passageNote": "Ibn Hawqal gives travel times from Sijilmasa to Awdaghust and on to Ghana and Kugha, and describes merchants whose caravans traded with Bilad al-Sudan south of the desert.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The book was revised over decades, so 977 is only a sample date. Levtzion argues, in the abstract read here, that Ibn Hawqal gathered his Saharan reports north of the desert and never crossed it.",
+   "corrections": [
+    "Changed from reliable to an indirect report. The passage does not show that the author reached the Sudan."
+   ]
+  },
+  "dimensions": [
+   "distance",
+   "connectivity"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ibn Hawqal"
  },
  {
   "id": "abbasid-sahara-interior-reliable-977",
   "perspectiveId": "abbasid",
   "featureId": "sahara-interior",
-  "knowledgeType": "reliable",
+  "knowledgeType": "indirect_report",
   "firstDocumentedYear": 977,
   "confidence": "probable",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "ibn-hawqal",
-    "locator": "Trans-Saharan routes"
+    "locator": "Kramers–Wiet pp. 58 and 90, the abandoned Egypt–Ghana road and the Sijilmasa route"
+   },
+   {
+    "sourceId": "levtzion-1968",
+    "locator": "Abstract"
    }
   ],
-  "description": "Caravan routes across the desert.",
+  "description": "The old road from Egypt to Ghana had been given up because of sandstorms and bandits. Caravans went by Sijilmasa instead, two months from Awdaghust.",
   "historicalName": "Sahra",
-  "earliestPossibleYear": 900,
-  "coverage": "partial"
+  "earliestPossibleYear": null,
+  "coverage": "partial",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+   "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+   "passageNote": "The old road from Egypt to Ghana had been given up because of sandstorms and bandits. Caravans went by Sijilmasa instead, two months from Awdaghust.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The book was revised over decades, so 977 is only a sample date. Levtzion argues, in the abstract read here, that Ibn Hawqal gathered his Saharan reports north of the desert and never crossed it.",
+   "corrections": [
+    "Changed from reliable to an indirect report and named the two routes."
+   ]
+  },
+  "howKnown": null,
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ibn Hawqal"
  },
  {
   "id": "abbasid-nubia-sudan-indirect_report-885",
@@ -718,14 +887,44 @@
   "citations": [
    {
     "sourceId": "khwarizmi",
-    "locator": "Kitab surat al-ard (Nile from the 'Mountains of the Moon')"
+    "locator": "Nos. 552–553 and 1607, the Mountain of the Moon and the first lake"
+   },
+   {
+    "sourceId": "tibbetts-1992-ch4",
+    "locator": "Pp. 105–106, the Nile map"
    }
   ],
-  "description": "Inherited from Ptolemy's Geography in al-Khwarizmi's updated table.",
+  "description": "Al-Khwarizmi’s tables make the Nile rise in the Mountain of the Moon, from which five rivers run into a round lake. Tibbetts notes that the name comes from Ptolemy.",
   "historicalName": "Jabal al-Qamar",
-  "howKnown": "Greek-to-Arabic transmission",
-  "earliestPossibleYear": 813,
-  "transmissionId": "ptolemy-to-baghdad"
+  "howKnown": null,
+  "earliestPossibleYear": null,
+  "transmissionId": "ptolemy-to-baghdad",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://www.press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf",
+   "edition": "G. R. Tibbetts, History of Cartography 2.1, chapter 4; entries checked in S. Razia Jafri’s translation (Aligarh thesis, 1967), Internet Archive OCR.",
+   "passageNote": "Al-Khwarizmi’s tables make the Nile rise in the Mountain of the Moon, from which five rivers run into a round lake. Tibbetts notes that the name comes from Ptolemy.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "833 closes the reign of al-Ma’mun and is not a date in the text. The surviving copy is later. The tables place the mountains by coordinates inherited from Ptolemy, not by a visit.",
+   "corrections": [
+    "Added the entry numbers and separated the inherited name from observation."
+   ]
+  },
+  "dimensions": [
+   "existence",
+   "location"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Al-Khwarizmi"
  },
  {
   "id": "abbasid-atlantic-ocean-legendary-947",
@@ -903,5 +1102,333 @@
   ],
   "attribution": "collective_tradition",
   "subgroup": "Ibn Khurradadhbih’s road book in the Abbasid administrative tradition"
+ },
+ {
+  "id": "abbasid-siraf-port-851",
+  "perspectiveId": "abbasid",
+  "featureId": "siraf-port",
+  "knowledgeType": "reliable",
+  "firstDocumentedYear": 851,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sulayman",
+    "locator": "Book I [14–15], loading at Siraf"
+   }
+  ],
+  "description": "Most ships for China loaded at Siraf. Goods came there from Basra and Oman because the water in other places was shallow and the sea rough.",
+  "coverage": "point",
+  "dimensions": [
+   "connectivity",
+   "accessibility"
+  ],
+  "subgroup": "Merchants and mariners of the Gulf–China route in the 851 account",
+  "attribution": "profession_accessible",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+   "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+   "passageNote": "Most ships for China loaded at Siraf. Goods came there from Basra and Oman because the water in other places was shallow and the sea rough.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows."
+  }
+ },
+ {
+  "id": "abbasid-muscat-851",
+  "perspectiveId": "abbasid",
+  "featureId": "muscat",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 851,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sulayman",
+    "locator": "Book I [15–16], Siraf to Muscat"
+   }
+  ],
+  "description": "Ships took on water from a well at Muscat, about 200 parasanges from Siraf, before crossing to India.",
+  "coverage": "point",
+  "dimensions": [
+   "distance",
+   "accessibility"
+  ],
+  "subgroup": "Merchants and mariners of the Gulf–China route in the 851 account",
+  "attribution": "profession_accessible",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+   "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+   "passageNote": "Ships took on water from a well at Muscat, about 200 parasanges from Siraf, before crossing to India.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows."
+  }
+ },
+ {
+  "id": "abbasid-quilon-851",
+  "perspectiveId": "abbasid",
+  "featureId": "quilon",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 851,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sulayman",
+    "locator": "Book I [16–17], Kulam of Malaya"
+   }
+  ],
+  "description": "At Kulam of Malaya a ship bound for China paid a thousand dirhams in transit duty; smaller ships paid one to ten dinars.",
+  "coverage": "point",
+  "dimensions": [
+   "accessibility",
+   "politics"
+  ],
+  "subgroup": "Merchants and mariners of the Gulf–China route in the 851 account",
+  "attribution": "profession_accessible",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+   "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+   "passageNote": "At Kulam of Malaya a ship bound for China paid a thousand dirhams in transit duty; smaller ships paid one to ten dinars.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows. Kulam of Malaya is conventionally placed at Quilon."
+  }
+ },
+ {
+  "id": "abbasid-langabalus-851",
+  "perspectiveId": "abbasid",
+  "featureId": "langabalus",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 851,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "sulayman",
+    "locator": "Book I [17–18], Langabalus"
+   }
+  ],
+  "description": "Islanders paddled out in dugout canoes to trade coconuts, sugar cane and bananas for iron. They bargained by signs because they shared no language with the crews.",
+  "coverage": "partial",
+  "dimensions": [
+   "connectivity",
+   "culture"
+  ],
+  "subgroup": "Merchants and mariners of the Gulf–China route in the 851 account",
+  "attribution": "profession_accessible",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+   "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Internet Archive OCR. Bracketed page numbers refer to the Arabic text.",
+   "passageNote": "Islanders paddled out in dugout canoes to trade coconuts, sugar cane and bananas for iron. They bargained by signs because they shared no language with the crews.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The account is anonymous in Book I and its title is a later convention. Merchants and crews used this route; no general Abbasid familiarity follows. Ferrand reads Langabalus as the Nicobar Islands. The islanders’ own view is not recorded."
+  }
+ },
+ {
+  "id": "abbasid-bukhara-921",
+  "perspectiveId": "abbasid",
+  "featureId": "bukhara",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 921,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-fadlan",
+    "locator": "Bukhara, audience and stay of twenty-eight days"
+   }
+  ],
+  "description": "The embassy to the Volga stayed twenty-eight days in Bukhara and was received by the young Samanid emir Nasr. Fear of winter hurried it on.",
+  "coverage": "point",
+  "dimensions": [
+   "connectivity",
+   "politics"
+  ],
+  "subgroup": "Members of the caliphal embassy of 921–922",
+  "attribution": "profession_accessible",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt",
+   "edition": "M. Canard (tr.), Ibn Fadlân, Voyage chez les Bulgares de la Volga, Internet Archive OCR.",
+   "passageNote": "The embassy to the Volga stayed twenty-eight days in Bukhara and was received by the young Samanid emir Nasr. Fear of winter hurried it on.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year follows from the departure from Baghdad in June 921 and the winter that came after. The text gives no day for Bukhara."
+  }
+ },
+ {
+  "id": "abbasid-urgench-922",
+  "perspectiveId": "abbasid",
+  "featureId": "urgench",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 922,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-fadlan",
+    "locator": "Jurjaniya, winter stay and departure on 2 Dhu l-Qa‘da 309"
+   }
+  ],
+  "description": "The embassy wintered at Jurjaniya, where the cold split the ground and trees. It bought camels and left on 4 March 922.",
+  "coverage": "point",
+  "dimensions": [
+   "environment",
+   "accessibility"
+  ],
+  "subgroup": "Members of the caliphal embassy of 921–922",
+  "attribution": "profession_accessible",
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt",
+   "edition": "M. Canard (tr.), Ibn Fadlân, Voyage chez les Bulgares de la Volga, Internet Archive OCR.",
+   "passageNote": "The embassy wintered at Jurjaniya, where the cold split the ground and trees. It bought camels and left on 4 March 922.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "confirmed",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The date is the translator’s conversion. Jurjaniya is the medieval town near Kunya-Urgench, and its site is only approximated by the point."
+  }
+ },
+ {
+  "id": "abbasid-sijilmasa-951",
+  "perspectiveId": "abbasid",
+  "featureId": "sigilmasa",
+  "knowledgeType": "visited",
+  "firstDocumentedYear": 951,
+  "confidence": "probable",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-hawqal",
+    "locator": "Kramers–Wiet pp. 89 and 97, visit of 340 AH"
+   }
+  ],
+  "description": "Ibn Hawqal says he visited Sijilmasa in 340 AH (951). He describes steady caravan trade with Bilad al-Sudan and large profits.",
+  "coverage": "point",
+  "dimensions": [
+   "connectivity",
+   "culture"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ibn Hawqal",
+  "retrospective": true,
+  "evidenceYear": 977,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+   "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+   "passageNote": "Ibn Hawqal says he visited Sijilmasa in 340 AH (951). He describes steady caravan trade with Bilad al-Sudan and large profits.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "confirmed",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The book was finished decades after the visit. Ibn Hawqal wrote under other dynasties as well as for readers in the Abbasid lands."
+  }
+ },
+ {
+  "id": "abbasid-awdaghust-951",
+  "perspectiveId": "abbasid",
+  "featureId": "awdaghust",
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 951,
+  "confidence": "disputed",
+  "evidenceType": "primary_source",
+  "citations": [
+   {
+    "sourceId": "ibn-hawqal",
+    "locator": "Kramers–Wiet pp. 58, 90 and 97–98, Awdaghust and the 42,000-dinar debt"
+   },
+   {
+    "sourceId": "levtzion-1968",
+    "locator": "Abstract"
+   }
+  ],
+  "description": "Ibn Hawqal tells of a debt of 42,000 dinars owed by a merchant of Awdaghust to one in Sijilmasa and puts the two towns two months apart.",
+  "coverage": "point",
+  "dimensions": [
+   "distance",
+   "connectivity"
+  ],
+  "attribution": "personally_documented",
+  "subgroup": "Ibn Hawqal",
+  "retrospective": true,
+  "evidenceYear": 977,
+  "verification": {
+   "level": "passage_supports",
+   "checkedOn": "2026-12-23",
+   "checkedBy": "ai_assistant",
+   "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+   "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+   "passageNote": "Ibn Hawqal tells of a debt of 42,000 dinars owed by a merchant of Awdaghust to one in Sijilmasa and puts the two towns two months apart.",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "confirmed",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The translation has him see the document at Awdaghust. Levtzion argues that he met the creditor at Sijilmasa and never crossed the desert. Only the abstract of that article was read."
+  }
  }
 ]

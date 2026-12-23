@@ -34,6 +34,18 @@ Dobře navržené a zachované zůstalo oddělení dokladů od odhadů, směrov�
 
 Oba enginy dostaly stejná data a stejné otázky. Původní je commit `e780b7f`, tedy hlavní větev těsně před touto změnou.
 
+### Jeden příklad v atlasu
+
+Běžný obyvatel Kalikatu roku 1440, sedm let po poslední výpravě Čeng Chea. Původní model mu nechal jen jižní Indii a Srí Lanku. Nový ukazuje i jižní Čínu, o které ještě mohli vyprávět pamětníci, tři oblasti, se kterými přístav dál obchodoval, a Mekku, ke které se obracela modlitba místních muslimů. U každého místa vysvětluje proč.
+
+| Původní | Nový |
+|---|---|
+| ![Kalikat 1440 v původním modelu: na mapě je jen jižní Indie a Srí Lanka, u jižní Číny chybí odhad](knowledge-model/calicut-1440-before.jpg) | ![Kalikat 1440 v novém modelu: přibyla jižní Čína, Malajské souostroví, Arábie, Írán a Mekka, panel vysvětluje původ znalosti a živou paměť](knowledge-model/calicut-1440-after.jpg) |
+
+Roku 1470 už jižní Čína na mapě není a panel řekne, kdy a proč skončila:
+
+<img src="knowledge-model/calicut-1470-why.jpg" width="380" alt="Kalikat 1470: jižní Čína byla na mapě naposledy roku 1463, zdroj skončil 1433 a šlo jen o hypotézu, kterou model drží jednu generaci">
+
 ### Historické případy
 
 190 případů s historickým důvodem je v [history-cases.ts](../../tests/fixtures/history-cases.ts). Posuzuje se jen stupeň (nezná, možná, pravděpodobně, doloženo), protože původní engine své důvody pojmenovával jinak.

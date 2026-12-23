@@ -80,6 +80,17 @@ try {
   await world.nth(1).waitFor()
   assert.equal(await world.count(), 2)
   assert.equal(await page.getByTestId('compare-b').inputValue(), 'rome')
+  // A link to a place the atlas does not have opens the rest of the view and says so (it used to leave a blank page).
+  for (const missing of ['nowhere', 'area-nowhere']) {
+    await page.goto('about:blank')
+    await page.goto(url + '#p=abbasid&y=977&m=known&f=' + missing)
+    await page.waitForURL(/#p=abbasid&y=977&m=known$/)
+    await page.locator('.toast').waitFor()
+    await world.first().waitFor()
+  }
+  await page.evaluate(() => { location.hash = '#p=abbasid&y=978&m=known&f=nowhere' })
+  await page.waitForURL(/#p=abbasid&y=978&m=known$/)
+  await world.first().waitFor()
   assert.deepEqual(errors, [])
   await page.route('**/assets/*/settlement.json', route => route.fulfill({ json: { zones: [] } }))
   await page.reload()

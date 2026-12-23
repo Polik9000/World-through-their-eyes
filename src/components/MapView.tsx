@@ -1,3 +1,4 @@
+import { msg } from '../lib/messages'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { isHorizon } from '../lib/modern'
 import { circleRing } from '../lib/reach'
@@ -104,7 +105,7 @@ export default function MapView(p: Props) {
     try {
       map = new maplibregl.Map({
         container: box.current!, center: p.view?.center ?? [25, 28], zoom: p.view?.zoom ?? 1.5, minZoom: p.fitIds || p.testId === 'map-b' ? -1.6 : 0.6, maxZoom: 8, renderWorldCopies: false,
-        attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+        attributionControl: false, locale: { 'Map.Title': msg('mapControlTitle'), 'NavigationControl.ZoomIn': msg('mapZoomIn'), 'NavigationControl.ZoomOut': msg('mapZoomOut'), 'AttributionControl.ToggleAttribution': msg('mapToggleAttribution') }, dragRotate: false, pitchWithRotate: false, touchPitch: false,
         style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': pal.ocean } }] },
       })
     } catch (error) {
@@ -115,7 +116,7 @@ export default function MapView(p: Props) {
     }
     map.touchZoomRotate.disableRotation()
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
-    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Reference geometry: Natural Earth (public domain) · Place coordinates: Pleiades (CC BY 3.0)' }), 'bottom-right')
+    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: msg('mapAttribution') }), 'bottom-right')
     // the compact attribution opens by default and covers small panes; keep it behind its (i) button until asked
     requestAnimationFrame(() => map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'))
     map.on('load', () => {

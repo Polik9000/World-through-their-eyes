@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Atlas, Story } from '../lib/types'
 import { loadStories } from '../lib/data'
+import { clsKey } from '../lib/messages'
 import type { Key, T } from '../i18n'
 
 /** Story menu (storyId null) or the docked step card. Steps only point at existing atlas data; the claims shown are read from the atlas. */
@@ -37,7 +38,7 @@ export default function StoryPanel({ t, atlas, storyId, step, onOpen, onStep, on
       {st.caution && <p className="note caution" data-testid="story-caution">⚠ {st.caution}</p>}
       {claims.map((c) => (
         <div key={c.id} className="story-claim">
-          <p><span className={`badge kt ${c.knowledgeType}`}>{c.knowledgeType.replace('_', ' ')}</span> <span className="badge">{c.confidence}</span> {c.description}</p>
+          <p><span className={`badge kt ${c.knowledgeType}`}>{t(clsKey(c.knowledgeType))}</span> <span className="badge">{t(`conf_${c.confidence}` as Key)}</span> {c.description}</p>
           <ul className="srcs">{c.citations.map((ct, i) => { const s = atlas.sources.find((x) => x.id === ct.sourceId); return <li key={i} className="src"><span className="src-main">{s ? <cite>{s.title.split('(')[0].slice(0, 80)}</cite> : ct.sourceId} — {ct.locator}</span>{s && <span className={`badge ver ${c.verification.level === 'passage_supports' ? 'passage_supports' : s.verification}`}>{t(`ver_${s.verification}` as Key)}</span>}</li> })}</ul>
         </div>))}
       <nav className="story-nav"><button onClick={onClose}>{t('p6OpenAtlas')} ↗</button>

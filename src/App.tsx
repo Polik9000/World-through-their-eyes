@@ -39,6 +39,8 @@ import { styleCompare, styleResolution, labelFor, labelsForStyles } from './lib/
 import CosmologyDiagram from './components/CosmologyDiagram'
 import { catalogOf } from './lib/coverage'
 import { bare, firstView, openView, preferences, savedView, VIEW_KEY } from './lib/preferences'
+import { existingView } from './lib/existingView'
+import { msg } from './lib/messages'
 import { DEFAULT_STATE, decodeState, encodeState, type AppState, type Mode } from './lib/urlstate'
 import type { Theme } from './lib/palette'
 import type { Key } from './i18n'
@@ -106,7 +108,9 @@ export default function App() {
     let cancelled = false
     loadAll().then(loaded => {
       if (cancelled) return
-      setS(comparisonView(openView(location.hash, id => loaded.atlas.perspectives.some(p => p.id === id)), loaded, !!decodeState(location.hash).compareB))
+      const opened = openView(location.hash, id => loaded.atlas.perspectives.some(p => p.id === id)), found = existingView(opened, loaded)
+      if (found !== opened) setToast(makeT(lang)('linkUnknown'))
+      setS(comparisonView(found, loaded, !!decodeState(location.hash).compareB))
       setData(loaded)
     }).catch(e => { if (!cancelled) setError(String(e)) })
     return () => { cancelled = true }
@@ -123,12 +127,13 @@ export default function App() {
   const lastRoute = useRef('')
   useEffect(() => {
     const restore = () => {
-      const restored = openView(location.hash, known)
+      const opened = openView(location.hash, known), restored = dataRaw ? existingView(opened, dataRaw) : opened
+      if (restored !== opened) setToast(t('linkUnknown'))
       const next = dataRaw ? comparisonView(restored, dataRaw, !!decodeState(location.hash).compareB) : restored
       lastRoute.current = routeKey(next); setPlaying(false); setQuiet(false); setPlacing(false); setTxSel(null); setIntro(false); setPanel(null); setDetailHidden(false); setSheet(next.featureId ? 'info' : 'none'); setS(next) }
     window.addEventListener('popstate',restore); window.addEventListener('hashchange',restore)
     return () => {window.removeEventListener('popstate',restore);window.removeEventListener('hashchange',restore)}
-  },[known, dataRaw])
+  },[known, dataRaw, t])
   useEffect(() => { if (!dataRaw || playing) return
     const key = routeKey(s), hash = '#' + encodeState(s)
     if (location.hash !== hash) {
@@ -203,9 +208,9 @@ export default function App() {
     if (id === NONE_ID) return { res: { perspectiveId: id, year, exists: true, features: new Map() }, persp: nonePerspective, obs: null }
     if (isLocalId(id)) {
       const zone = zoneOf(data.settlement, zoneIdOf(id))
-      if (!zone) return { res: { perspectiveId: id, year, exists: false, reason: 'Unknown perspective', features: new Map() }, obs: null }
+      if (!zone) return { res: { perspectiveId: id, year, exists: false, reason: t('unknownPerspective'), features: new Map() }, obs: null }
       const persp = perspectiveFor(zone, data.settlement, lang)
-      if (!activeAt(zone, year)) return { res: { perspectiveId: id, year, exists: false, reason: `${persp.name} is only modelled for ${formatYear(zone.from)} – ${formatYear(zone.to)}`, features: new Map() }, persp, obs: null }
+      if (!activeAt(zone, year)) return { res: { perspectiveId: id, year, exists: false, reason: msg('notModelledFor', { name: persp.name, from: formatYear(zone.from), to: formatYear(zone.to) }), features: new Map() }, persp, obs: null }
       const obs = buildObserver(localCtx, zone, year, s.role, s.evidence, lang)
       return { res: obs.resolution, persp: obs.perspective, obs }
     }
@@ -445,7 +450,7 @@ export default function App() {
   const modeHint = t(MODES.find((m) => m.id === s.mode)!.hint)
   const jumpYear = (() => { const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return s.year < perspective.existsFrom ? cy[0] ?? perspective.existsFrom : cy[cy.length - 1] ?? perspective.existsTo })()
   const share = async () => { try { await navigator.clipboard.writeText(location.href); setToast(t('copied')) } catch { setToast(location.href) } }
-  const reasonText = (r: Resolution, p: typeof perspective) => (r.reason?.includes('only modelled for') ? t('notModelledFor').replace('{name}', p.shortName).replace('{from}', displayYear(p.existsFrom)).replace('{to}', displayYear(p.existsTo)) : r.reason ?? '')
+  const reasonText = (r: Resolution, p: typeof perspective) => (r.reason ? t('notModelledFor').replace('{name}', p.shortName).replace('{from}', displayYear(p.existsFrom)).replace('{to}', displayYear(p.existsTo)) : '')
   const perspB = sideB?.persp ?? perspective
 
   const dismissIntro = () => {setIntro(false);preferences.setItem('wtte-intro','1')}
@@ -551,7 +556,7 @@ export default function App() {
           <div className={`maps${compare && !overlay ? ' two' : ''}`}>
             <div className="pane">
               {compare && !overlay && <div className="pane-title">A · {perspective.shortName} · {displayYear(s.year)}</div>}
-              {world ? <World reach={reach} data={data} styles={stylesA} labels={labelsA} selected={s.featureId} onSelect={onSelect} cam={cam} onCam={setCam} lang={lang} title={perspective.name} frameKey={compare ? 'compare' : s.figure ? 'figure' : perspective.id} figure={s.figure} placing={placing} onFigure={placeFigure} figureLabel={t('fgFigure')} /> : <MapView {...mapProps} fitIds={compare ? [...stylesA.keys(), ...stylesB.keys()] : undefined} actual={s.mode === 'actual'} styles={stylesA} labels={labelsA} ariaLabel={t('p6MapAria').replace('{name}', perspective.name).replace('{year}', formatYear(s.year))} testId="map-a" />}
+              {world ? <World reach={reach} data={data} styles={stylesA} labels={labelsA} selected={s.featureId} onSelect={onSelect} cam={cam} onCam={setCam} lang={lang} title={perspective.name} frameKey={compare ? 'compare' : s.figure ? 'figure' : perspective.id} figure={s.figure} placing={placing} onFigure={placeFigure} figureLabel={t('fgFigure')} /> : <MapView key={lang} {...mapProps} fitIds={compare ? [...stylesA.keys(), ...stylesB.keys()] : undefined} actual={s.mode === 'actual'} styles={stylesA} labels={labelsA} ariaLabel={t('p6MapAria').replace('{name}', perspective.name).replace('{year}', formatYear(s.year))} testId="map-a" />}
               {compare && <CompareGap t={t} side="A" res={resA} perspective={perspective} jump={resA.exists || figureDrives ? null : jumpYear} onYear={setYear} />}
               {overlay && <CompareGap t={t} side="B" res={resB} perspective={perspB} onYear={setBYear} />}
               {!compare && !resA.exists && s.mode !== 'actual' && (
@@ -573,7 +578,7 @@ export default function App() {
                 <div className="pane-title">B · {perspB.shortName} · {displayYear(yearB)}</div>
                 {world ? <World data={data} styles={stylesB} labels={labelsB} selected={s.featureId} onSelect={id => onSelect(id, 'B')}
                   cam={cam} onCam={setCam} lang={lang} title={perspB.name} frameKey="compare" />
-                : <MapView {...mapProps} reach={null} figure={null} placing={false} onFigure={undefined} fitToken={0}
+                : <MapView key={lang} {...mapProps} reach={null} figure={null} placing={false} onFigure={undefined} fitToken={0}
                   onSelect={id => onSelect(id, 'B')} actual={false} styles={stylesB} labels={labelsB} hist={NO_LAYERS} tx={NO_LAYERS}
                   ariaLabel={t('p6MapAria').replace('{name}', perspB.name).replace('{year}', formatYear(yearB))} testId="map-b" />}
                 <CompareGap t={t} side="B" res={resB} perspective={perspB} onYear={setBYear} />
@@ -600,7 +605,7 @@ export default function App() {
           {s.mode === 'recon' && (
             <div className="recon-panel" role="region" aria-label={t('modeReconstruction')}>
               {hist.length === 0 ? <p>{t('reconNone')}</p> : hist.map((h) => (
-                <div key={h.id} className="recon-item" data-space={h.coordinateSpace}><strong>{h.title}</strong> <span className="badge">{h.kind.replace(/_/g, ' ')}</span>{h.diagram && <CosmologyDiagram d={h.diagram} title={h.title} />}<p>{h.basis}</p><p className="note warn">{h.caveat}</p></div>
+                <div key={h.id} className="recon-item" data-space={h.coordinateSpace}><strong>{h.title}</strong> <span className="badge">{t(`hg_${h.kind}` as Key)}</span>{h.diagram && <CosmologyDiagram t={t} d={h.diagram} title={h.title} />}<p>{h.basis}</p><p className="note warn">{h.caveat}</p></div>
               ))}
               <button className="linkish" onClick={() => goMode('worldview')}>{t('modeWorldview')} →</button>
               <button className="linkish" onClick={() => setGallery(true)}>{t('gallery')} →</button>

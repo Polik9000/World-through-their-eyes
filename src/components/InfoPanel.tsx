@@ -58,8 +58,8 @@ function SourceRef({ atlas, c, t }: { atlas: Atlas; c: Citation; t: T }) {
     <li className="src">
       <span className="src-main">{s.author}, <cite>{s.title}</cite> — {c.locator}</span>
       <span className={`badge ver ${s.verification}`}>{t(`ver_${s.verification}` as Key)}</span>
-      {s.access?.accessible && <small>{s.access.accessible.replace(/_/g, ' ')}{s.access.license ? ` · ${s.access.license}` : ''}</small>}
-      {s.suggestedEdition && <small>Edition to consult: {s.suggestedEdition}</small>}
+      {s.access?.accessible && <small>{t(`acc_${s.access.accessible}` as Key)}{s.access.license ? ` · ${s.access.license}` : ''}</small>}
+      {s.suggestedEdition && <small>{t('ipEdition')}: {s.suggestedEdition}</small>}
       {s.note && <small>{s.note}</small>}
       {s.url && <small><a href={s.url} target="_blank" rel="noreferrer">{s.url.replace(/^https?:\/\//, '')}</a></small>}
     </li>
@@ -89,21 +89,21 @@ export default function InfoPanel(p: Props) {
       <div className="info" data-testid="info-panel">
         <button className="back" onClick={() => p.onTx(null)}>← {t('overview')}</button>
         <h2>{tx.name}</h2>
-        <p className="meta">{tx.type.replace(/_/g, ' ')} · {formatYear(tx.startYear)}{tx.endYear !== tx.startYear ? ` – ${formatYear(tx.endYear)}` : ''}{tx.timingUncertaintyYears ? ` (timing ± ${tx.timingUncertaintyYears} y)` : ''}</p>
-        <p><span className="badge">Direction: {tx.directionCertainty}</span> <span className="badge">Route: {tx.routeCertainty.replace(/_/g, ' ')}</span></p>
+        <p className="meta">{t(`tx_${tx.type}` as Key)} · {formatYear(tx.startYear)}{tx.endYear !== tx.startYear ? ` – ${formatYear(tx.endYear)}` : ''}{tx.timingUncertaintyYears ? ` (${fill(t('txTiming'), { n: tx.timingUncertaintyYears })})` : ''}</p>
+        <p><span className="badge">{t('txDirection')}: {t(`txDir_${tx.directionCertainty}` as Key)}</span> <span className="badge">{t('txRoute')}: {t(`txRoute_${tx.routeCertainty}` as Key)}</span></p>
         <p>{tx.description}</p>
-        {tx.effect && <p><strong>Effect on knowledge:</strong> {tx.effect}</p>}
-        <h3>Waypoints</h3>
+        {tx.effect && <p><strong>{t('txEffect')}:</strong> {tx.effect}</p>}
+        <h3>{t('txWaypoints')}</h3>
         <ol className="wp">{tx.path.map((w) => <li key={w.name}>{w.documented ? '●' : '○'} {w.name}{w.note ? <small> — {w.note}</small> : null}</li>)}</ol>
-        <p className="note">● named in the sources · ○ plausible but not named. Lines between waypoints are schematic connectors, not routes taken.</p>
+        <p className="note">{t('txWaypointNote')}</p>
         <h3>{t('sources')}</h3>
         <ul className="srcs">{tx.citations.map((c, i) => <SourceRef key={i} atlas={atlas} c={c} t={t} />)}</ul>
       </div>
     )
   }
 
-  if (p.featureId) {
-    const feature = featureOf(p.featureId) as Feature
+  const feature = p.featureId ? featureOf(p.featureId) : undefined
+  if (p.featureId && feature) {
     const f = res.features.get(p.featureId)
     const mine = atlas.claims.filter((c) => c.featureId === feature.id && memberIds.includes(c.perspectiveId)).sort((a, b) => claimStart(a) - claimStart(b))
     const others = atlas.claims.filter((c) => c.featureId === feature.id && !memberIds.includes(c.perspectiveId))
@@ -179,7 +179,7 @@ export default function InfoPanel(p: Props) {
                     <header>
                       <button className="yr" onClick={() => p.onYear(claimStart(c))} title={t('ipGoToYear')}>{formatYear(claimStart(c))}</button>
                       <Badge cls={clsOf(c.knowledgeType)} theme={p.theme} t={t} />
-                      <span className="state">{st === 'active' ? t('ipInEffect') : st === 'possible' ? t('ipPossible') : st === 'inferred' ? t('stateInferred') : st === 'lapsed' ? t('stateLapsed') : st === 'ended' ? fill(t('ipEnded'), { year: formatYear(c.validUntilYear!) }) + (c.endKind ? ' (' + c.endKind.replace(/_/g, ' ') + ')' : '') : t('ipLater')}</span>
+                      <span className="state">{st === 'active' ? t('ipInEffect') : st === 'possible' ? t('ipPossible') : st === 'inferred' ? t('stateInferred') : st === 'lapsed' ? t('stateLapsed') : st === 'ended' ? fill(t('ipEnded'), { year: formatYear(c.validUntilYear!) }) + (c.endKind ? ' (' + t(`end_${c.endKind}` as Key) + ')' : '') : t('ipLater')}</span>
                     </header>
                     <p>{c.historicalName ? <strong>{c.historicalName}. </strong> : null}{c.description}</p>
                     <p className="chips">
@@ -221,8 +221,8 @@ export default function InfoPanel(p: Props) {
           {feature.geometryQuality && <p><span className={`badge gq ${feature.geometryQuality}${isApproximate(feature) ? ' approx' : ''}`} data-gq={feature.geometryQuality}>{t(`gq_${feature.geometryQuality}` as Key)}</span></p>}
           <p className="note">{feature.geometryQuality ? t(`gqHint_${feature.geometryQuality}` as Key) : t('referenceShapeNote')}{feature.geometryNotes ? ' ' + feature.geometryNotes : ''}</p>
           {feature.disputed && <p className="note warn">{t('disputedLocation')}</p>}
-          {feature.geometrySource && <p className="note"><strong>Source:</strong> {feature.geometrySource}. {feature.geometryMethod}</p>}
-          {feature.pleiadesId && <p className="note"><a href={`https://pleiades.stoa.org/places/${feature.pleiadesId}`} target="_blank" rel="noreferrer">Pleiades record {feature.pleiadesId}</a> (CC BY 3.0)</p>}
+          {feature.geometrySource && <p className="note"><strong>{t('ipSource')}:</strong> {feature.geometrySource}. {feature.geometryMethod}</p>}
+          {feature.pleiadesId && <p className="note"><a href={`https://pleiades.stoa.org/places/${feature.pleiadesId}`} target="_blank" rel="noreferrer">{t('ipPleiades')} {feature.pleiadesId}</a> (CC BY 3.0)</p>}
         </section>
       </div>
     )
@@ -239,7 +239,7 @@ export default function InfoPanel(p: Props) {
   return (
     <div className="info" data-testid="info-panel">
       <h2>{per.name}</h2>
-      <p className="meta">{t('existsBetween')} {formatYear(per.existsFrom)} – {formatYear(per.existsTo)} · {per.type.replace('_', ' ')}</p>
+      <p className="meta">{t('existsBetween')} {formatYear(per.existsFrom)} – {formatYear(per.existsTo)} · {t(`perType_${per.type}` as Key)}</p>
       <p>{per.description}</p>
       <p className="note">{per.existenceNote}</p>
       {!res.exists && <p className="note warn">{res.reason}</p>}
@@ -247,7 +247,7 @@ export default function InfoPanel(p: Props) {
         <>
           <h3>{t('coverage')} · {formatYear(p.year)}</h3>
           <ul className="stats">{CLASS_ORDER.filter((c) => c !== 'no_evidence' && stats[c] > 0).map((c) => <li key={c}><Badge cls={c} theme={p.theme} t={t} /> <b>{stats[c]}</b></li>)}</ul>
-          <p className="note">Counts are of documented regions in this dataset. They measure coverage of the sources, not accuracy.</p>
+          <p className="note">{t('ipCountsNote')}</p>
           <h3>{t('placesKnown')}</h3>
           {located.length === 0 && <p className="note">{t('noEvidenceBody')}</p>}
           <ul className="places">{located.map((f) => (

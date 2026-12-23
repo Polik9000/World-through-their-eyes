@@ -11,7 +11,8 @@ const dict = JSON.parse((fs as any).readFileSync('data/i18n/cs.json', 'utf8')) a
 describe('Czech dataset overlay', () => {
   it('translates every user-visible sentence of the dataset', () => {
     const found = new Set<string>()
-    for (const [k, v] of Object.entries(raw)) { if (k === 'modernGeometry' || k === 'meta' || k === 'sources') continue; collectStrings(v, found) }
+    const { modernGeometry: _g, meta: _m, ...rest } = raw
+    collectStrings(rest, found)
     const missing = [...found].filter((s) => !(s in dict)).flatMap((s) => splitSentences(s)).filter((p: string) => !(p in dict))
     expect(missing.slice(0, 5)).toEqual([])
   })

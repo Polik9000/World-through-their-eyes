@@ -5,10 +5,7 @@ import { perspectiveExistsAt } from '../lib/resolve'
 import type { Atlas } from '../lib/types'
 import type { T, Key } from '../i18n'
 
-const GROUPS: { type: PerspectiveType; label: string; short: string }[] = [
-  { type: 'aggregate', label: 'Aggregate', short: 'All peoples' }, { type: 'civilization', label: 'Civilizations & political entities', short: 'Civilizations' }, { type: 'community', label: 'Cultural communities', short: 'Communities' },
-  { type: 'social_group', label: 'Social & professional groups', short: 'Groups' }, { type: 'individual', label: 'Historical individuals', short: 'Individuals' },
-]
+const GROUPS: { type: PerspectiveType }[] = [{ type: 'aggregate' }, { type: 'civilization' }, { type: 'community' }, { type: 'social_group' }, { type: 'individual' }]
 interface Props {
   t: T; atlas: Atlas; year: number; selected: string; onSelect: (id: string) => void; includeCommunity: boolean; includePossible: boolean
   onCommunity: (v: boolean) => void; onPossible: (v: boolean) => void; label?: string; hideToggles?: boolean
@@ -40,7 +37,7 @@ export default function PerspectivePanel(p: Props) {
                   <li key={x.id}>
                     <button className={`persp-item${x.id === p.selected ? ' on' : ''}${here ? '' : ' away'}`} aria-pressed={x.id === p.selected} onClick={() => p.onSelect(x.id)} data-id={x.id}>
                       <span className="pname">{x.name}</span>
-                      <span className="pyears">{formatYear(x.existsFrom)} – {formatYear(x.existsTo)} · {nClaims(x.id)} {p.t('peCitations').replace('citations','claims')}{here ? '' : ' · '+p.t('p6Jump')}</span>
+                      <span className="pyears">{formatYear(x.existsFrom)} – {formatYear(x.existsTo)} · {nClaims(x.id)} {p.t('claimsCount')}{here ? '' : ' · '+p.t('p6Jump')}</span>
                     </button>
                   </li>
                 )

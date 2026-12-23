@@ -9,7 +9,7 @@ import { TRANSLATABLE_KEYS, SKIP_KEYS, collectStrings, splitSentences } from '..
 
 const raw = normalise(loadRaw())
 const found = new Set()
-for (const [k, v] of Object.entries(raw)) { if (k === 'modernGeometry' || k === 'meta' || k === 'sources') continue; collectStrings(v, found) }
+{ const { modernGeometry, meta, ...rest } = raw; collectStrings(rest, found) }
 const dictPath = path.join(ROOT, 'data', 'i18n', 'cs.json')
 const dict = fs.existsSync(dictPath) ? JSON.parse(fs.readFileSync(dictPath, 'utf8')) : {}
 const missing = [...new Set([...found].filter((s) => !(s in dict)).flatMap((s) => splitSentences(s)).filter((p) => !(p in dict)))]

@@ -106,7 +106,7 @@ describe('Why it is on the map', () => {
     ['Kyoto', 1300, 'scholar', 'nalanda', ['carrier_text', 'Xuanzang', '1102 CE', 'lifeBetweenTraces', 'readers in Japan']],
     ['Moscow', 1650, 'scholar', 'horizon-north-america', ['carrier_map', '1637 CE', 'lifeTraces']],
     ['Philadelphia', 1700, 'commoner', 'british-isles', ['lifeOrigin', 'lifeSpanTier']],
-    ['Luoyang', 100, 'merchant', 'central-asia-steppe', ['lifeNetwork', 'lifeRelay', 'loses one level of certainty']],
+    ['Luoyang', 200, 'merchant', 'central-asia-steppe', ['lifeNetwork', 'lifeRelay', 'loses one level of certainty']],
     ['Kilwa', 1200, 'merchant', 'arabia', ['lifeNetwork', 'lifeDirect']],
     ['London', 1950, 'commoner', 'horizon-asia', ['adults here had been to school', 'lifeRoles']],
     ['Kabul', 2020, 'commoner', 'horizon-africa', ['depending on the country']],

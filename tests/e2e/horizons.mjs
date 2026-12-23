@@ -155,17 +155,29 @@ try {
     assert.equal(await get('knowledge-profile').getAttribute('data-support'),'Possible')
     const limit = phone ? /zapomněli/ : /forgot the place/
     assert.match(await get('channel-limit').textContent(),limit)
-    // The local contact is inclusive through 1500. Its disappearance does not
-    // count as a documented change in knowledge. Scrubbing back restores it.
+    // The end of a contact is not forgetting. Spaniards had settled among the Taíno, and the story goes on in the next year.
     const year = page.locator('#year-a')
-    for (const y of [1500,1501,1500]) {
+    const go = async y => {
       await year.fill(String(y))
       await year.press('Enter')
       await page.waitForURL(u=>new URLSearchParams(u.hash.slice(1)).get('y')===String(y))
-      const active = y === 1500
-      await get(active ? 'channel-limit' : 'estimate-gap').waitFor({state:'attached'})
-      assert.match(await get(active ? 'channel-limit' : 'estimate-gap').textContent(),limit)
-      assert.equal(await get('evidence-channel').count(),active ? 1 : 0)
+    }
+    for (const y of [1500,1501]) {
+      await go(y)
+      await get('evidence-channel').first().waitFor({state:'attached'})
+      assert.equal(await get('knowledge-profile').getAttribute('data-support'),'Possible')
+    }
+    // Calicut met Chinese ships until 1433. Ordinary people could remember them for one generation. Then the place is gone, with the reason,
+    // and scrubbing back restores it.
+    await page.goto(server.resolvedUrls.local[0]+'#y=1433&fg=75.78,11.25&f=area-south-china')
+    for (const [y,reason,support] of [[1433,'lifeContact','documented'],[1463,'lifeWitnesses','modelled'],[1464,'gapFadedGuess','modelled'],[1463,'lifeWitnesses','modelled']]) {
+      await go(y)
+      const line = get('knowledge-story').locator(`[data-fact=${reason}]`)
+      await line.waitFor({state:'attached'})
+      assert.equal(await line.getAttribute('data-support'),support)
+      assert.equal(await get('estimate-gap').count(),y === 1464 ? 1 : 0)
+      assert.equal(await page.locator('.world [data-geo=area-south-china]').count(),y === 1464 ? 0 : 1)
+      if (y === 1464) assert.match(await line.textContent(),phone ? /Zdroj skončil v roce 1433.*jedinou generaci \(30 let\)/ : /source ended in 1433.*one generation \(30 years\)/)
     }
     await get('open-discover').click()
     await get('open-contacts').click()

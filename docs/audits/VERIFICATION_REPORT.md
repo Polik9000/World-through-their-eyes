@@ -44,10 +44,10 @@ A source marked `unreviewed` has no recorded edition check here. Of 56 such sour
 |---|---:|---:|---:|---:|
 | locator | 658 | 0 | 0 | 0 |
 | passageSupportsClaim | 658 | 0 | 0 | 0 |
-| perspective | 494 | 164 | 0 | 0 |
+| perspective | 493 | 165 | 0 | 0 |
 | date | 144 | 514 | 0 | 0 |
-| place | 91 | 480 | 87 | 0 |
-| classification | 615 | 43 | 0 | 0 |
+| place | 90 | 481 | 87 | 0 |
+| classification | 614 | 44 | 0 | 0 |
 
 29 of these 658 records have all six checks marked confirmed. The same claim may have several limitations. An unsupported place check is allowed only for a name deliberately left without geometry. A textual mention can be secure while its modern location is unknown.
 
@@ -108,7 +108,7 @@ A source marked `unreviewed` has no recorded edition check here. Of 56 such sour
 | Traders on the Timbuktu routes | 4 | 4 | 0 |
 | Pilots and crews from Siraf and Oman | 4 | 4 | 0 |
 
-## Corrections made as a result of checking (255 claims)
+## Corrections made as a result of checking (257 claims)
 
 - **abbasid-mesopotamia-visited-885**: Replaced visited at regional scale with the evidence of the named itinerary or report. No earlier start inferred.
 - **abbasid-persia-visited-885**: Replaced visited at regional scale with the evidence of the named itinerary or report. No earlier start inferred.
@@ -195,13 +195,14 @@ A source marked `unreviewed` has no recorded edition check here. Of 56 such sour
 - **columbus-central-america-coast-misconception-1503**: Corrected the point of reference from Veragua to Ciguare. Removed the coastline from an unlocated report.
 - **greek-egypt-visited--440**: Replaced broad or unsupported detail with a narrower reading at the cited locator. The year samples the account. Neither a seventh-century foundation nor mercenary residence follows from these chapters.
 - **greek-italy-visited--420**: Replaced broad or unsupported detail with a narrower reading at the cited locator. Sicily only. This is a retrospective foundation tradition. The display date samples the classical period.
-- **greek-libya-visited--440**: Checked the continuation of the foundation narrative. Removed a calendar year absent from this passage.
+- **greek-libya-visited--440**: Checked the continuation of the foundation narrative. Removed a calendar year absent from this passage. The cited passage identifies a settlement. Replaced the modern coastal strip with a point.
 - **greek-mesopotamia-visited--331**: Limited the report to participants and the specific stage. No general survey or regional familiarity follows.
 - **greek-babylon-visited--331**: Limited the report to participants and the specific stage. No general survey or regional familiarity follows.
 - **greek-oxus-region-visited--329**: Limited the report to participants and the specific stage. No general survey or regional familiarity follows.
 - **greek-bactra-visited--329**: Limited the report to participants and the specific stage. No general survey or regional familiarity follows.
 - **greek-india-visited-arrian**: Limited the report to participants and the specific stage. Removed the India outline and the claim of superseding a report on a different place.
 - **greek-india-reliable--300**: Replaced broad or unsupported detail with a narrower reading at the cited locator. The testimony survives in a later compilation. The year of the embassy is approximate. No measurement is adopted.
+- **greek-palibothra-reliable--300**: The earlier batch recorded only a locator. Checked the later witness and separated the embassy from the city description.
 - **greek-sri-lanka-indirect_report--325**: Replaced broad or unsupported detail with a narrower reading at the cited locator. Taprobane is linked provisionally to Sri Lanka. The source preserves incompatible estimates.
 - **greek-britain-indirect_report--325**: Replaced broad or unsupported detail with a narrower reading at the cited locator. A report nested within a hostile discussion. A complete walk around the island cannot be established.
 - **han-china-china-visited-80**: The entry refers back to 2 CE. The display date approximates compilation. A register does not establish visits across the entire Han heartland.
@@ -343,6 +344,7 @@ A source marked `unreviewed` has no recorded edition check here. Of 56 such sour
 - **rome-berenike-visited-60**: Replaced broad or unsupported detail with a narrower reading at the cited locator. Mid-first-century date approximate. Commercial calls concern crews collectively. The author need not have visited and individual citizenship is unknown.
 - **rome-golden-chersonese-mentioned-60**: Corrected the locator from §56 to §63 and removed the modern peninsula marker.
 - **rome-china-indirect_report-60**: Attached the existing unlocated Thina record in place of the polygon for China.
+- **rome-black-sea-steppe-reliable-20**: The older locator-only entry was upgraded without a matching batch. Rechecked Olbia and removed the inference about the state’s sources. The cited passage identifies a settlement. Replaced the modern coastal strip with a point.
 - **rome-canary-islands-visited-77**: Reclassified from visited to indirect_report: the passage shows reported information, not a documented visit. Description corrected: an expedition is not stated in the passage.
 - **society-islands-navigators-boscawen-keppel-islands-indirect-report-1769**: The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated. Separate the journal writer’s calculation from Tupaia’s report. Check which islands the travel times concern.
 - **song-maritime-china-sanfotsi-palembang-reliable-1178**: The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded. Reversed the erroneous direction of the Java leg. The passage says vessels from Java, not bound for Java.
@@ -571,7 +573,7 @@ These records include open questions in the queue. The list identifies each part
 - greek-bactra-visited--329: date, place
 - greek-india-visited-arrian: date, place
 - greek-india-reliable--300: perspective, date, place
-- greek-palibothra-reliable--300: date
+- greek-palibothra-reliable--300: perspective, date
 - greek-sri-lanka-indirect_report--325: perspective, date, place
 - greek-sahara-interior-indirect_report--440: place
 - greek-southern-africa-indirect_report--440: date, place
@@ -892,7 +894,7 @@ These records include open questions in the queue. The list identifies each part
 - rome-oxus-region-indirect_report-77: date, place
 - rome-maghreb-visited-77: date
 - rome-sahara-interior-visited-77: date, place
-- rome-black-sea-steppe-reliable-20: perspective, date
+- rome-black-sea-steppe-reliable-20: perspective, date, place, classification
 - rome-canary-islands-visited-77: date
 - sahara-couriers-sigilmasa-1352: perspective, place
 - sahara-couriers-taghaza-1352: perspective, place

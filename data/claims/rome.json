@@ -1534,7 +1534,7 @@
  {
   "id": "rome-black-sea-steppe-reliable-20",
   "perspectiveId": "rome",
-  "featureId": "black-sea-steppe",
+  "featureId": "olbia-pontica",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 20,
   "confidence": "probable",
@@ -1542,31 +1542,37 @@
   "citations": [
    {
     "sourceId": "strabo",
-    "locator": "7.3.1, 7.3.17 (Olbia), 7.4.1 (Chersonese) [Hamilton-Falconer]"
+    "locator": "7.3.17, approach to Olbia on the Borysthenes"
    }
   ],
-  "description": "Known from the Black Sea cities and Greek sources.",
-  "historicalName": "Scythia / Sarmatia",
-  "earliestPossibleYear": -100,
-  "coverage": "coastal",
+  "description": "Strabo describes sailing up the Borysthenes to Olbia. He calls the city a trading centre founded by Milesians.",
+  "historicalName": "Olbia",
+  "earliestPossibleYear": null,
+  "coverage": "point",
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-26",
    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
    "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
-   "passageNote": "Strabo 7.3.17 and 7.4.1: the coast and rivers from the Danube to the Crimea - the Dnieper, the island at its mouth, Olbia 'a great emporium and a foundation of the Milesians', the Getae, Tyregetae, Jazyges, Bastarnae, mostly nomads; Perekop and the Crimean isthmus. 7.3.1 admits ignorance of the interior and rejects Pytheas on the northern ocean. Supports coastal knowledge from Greek cities and sources.",
+   "passageNote": "Strabo describes sailing up the Borysthenes to Olbia. He calls the city a trading centre founded by Milesians.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
-    "classification": "confirmed"
+    "place": "partial",
+    "classification": "partial"
    },
-   "uncertainty": "Strabo was a Greek from Pontus writing under Augustus and Tiberius; he reports Roman-period and earlier Greek knowledge, so the 'Rome' attribution reflects the empire's information, not a distinct Roman source. The inland steppe is admitted to be little known."
+   "uncertainty": "A Greek geographer writing under Roman rule describes one approach from the sea. This does not establish Roman knowledge of the inland steppe or the extent of the modern state. The year is approximate.",
+   "corrections": [
+    "The older locator-only entry was upgraded without a matching batch. Rechecked Olbia and removed the inference about the state’s sources.",
+    "The cited passage identifies a settlement. Replaced the modern coastal strip with a point."
+   ]
   },
-  "interpretationNotes": "Strabo (7.3.1, 7.3.17, 7.4.1) is an author of Greek Pontus writing in the Roman empire. The Pontic coast is known well through Greek cities such as Olbia, the interior poorly (7.3.1). Treat as the empire's inherited Greek knowledge."
+  "interpretationNotes": "Strabo (7.3.1, 7.3.17, 7.4.1) is an author of Greek Pontus writing in the Roman empire. The Pontic coast is known well through Greek cities such as Olbia, the interior poorly (7.3.1). Treat as the empire's inherited Greek knowledge.",
+  "attribution": "personally_documented",
+  "subgroup": "Strabo, a Greek geographer writing under Roman rule"
  },
  {
   "id": "rome-canary-islands-visited-77",

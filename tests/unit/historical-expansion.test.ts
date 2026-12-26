@@ -130,6 +130,16 @@ describe('Research records', () => {
       }
     }
   })
+  it('separates the later witness from a lost work and places city reports at points', () => {
+    const claim = (id: string) => atlas.claims.find(c => c.id === id)!
+    expect(claim('greek-palibothra-reliable--300')).toMatchObject({
+      retrospective: true, firstDocumentedYear: -300, evidenceYear: -10,
+    })
+    for (const [id,featureId] of [['greek-libya-visited--440','kyrene'], ['rome-black-sea-steppe-reliable-20','olbia-pontica']]) {
+      expect(claim(id)).toMatchObject({ featureId, coverage: 'point' })
+      expect(atlas.features.find(f => f.id === featureId)?.geometry).toMatchObject({ type: 'inline', geojson: { type: 'Point' } })
+    }
+  })
   it('keeps blank cells separate from zero and preserves the chart group ordering', () => {
     const csv:string = readFileSync('data/research/modern-indicators.csv','utf8')
     const rows = csv.trimEnd().split('\n').slice(1)

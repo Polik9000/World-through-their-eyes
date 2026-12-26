@@ -836,10 +836,12 @@
     },
     "uncertainty": "The account reports a settlement tradition. The display year dates the author approximately. Only a small part of the coast is described.",
     "corrections": [
-     "Checked the continuation of the foundation narrative. Removed a calendar year absent from this passage."
+     "Checked the continuation of the foundation narrative. Removed a calendar year absent from this passage.",
+     "The cited passage identifies a settlement. Replaced the modern coastal strip with a point."
     ]
    },
    "set": {
+    "featureId": "kyrene",
     "citations": [
      {
       "sourceId": "hdt",
@@ -847,9 +849,50 @@
      }
     ],
     "description": "Herodotus describes settlers from Thera moving from an island to the Libyan coast and eventually to the spring of Apollo at Cyrene.",
+    "historicalName": "Kyrene",
     "earliestPossibleYear": null,
+    "coverage": "point",
     "attribution": "collective_tradition",
     "subgroup": "Settlers from Thera in Herodotus"
+   }
+  },
+  "greek-palibothra-reliable--300": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://topostext.org/work/144#15.1.36",
+    "edition": "Strabo, Geography, ToposText, §§2.1.9 and 15.1.36, compared with Hamilton–Falconer in Perseus.",
+    "passageNote": "Strabo reports that Megasthenes was sent to Palimbothra. In a separate passage he describes Palibothra at a river confluence and gives its dimensions as eighty by fifteen stadia.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The embassy is attributed to Megasthenes. The measurements are in Strabo, who does not explicitly assign them to that envoy. The mission date is approximate. The evidence year is the lower bound used in the atlas for Strabo’s work.",
+    "corrections": [
+     "The earlier batch recorded only a locator. Checked the later witness and separated the embassy from the city description."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "strabo",
+      "locator": "2.1.9, envoys to Palimbothra, and 15.1.36, measurements of Palibothra"
+     },
+     {
+      "sourceId": "megasthenes",
+      "locator": "Embassy as reported in Strabo 2.1.9. Lost work, attribution of measurements uncertain."
+     }
+    ],
+    "description": "Strabo reports that Megasthenes was sent to Palimbothra. In a separate passage he describes Palibothra at a river confluence and gives its dimensions as eighty by fifteen stadia.",
+    "retrospective": true,
+    "evidenceYear": -10,
+    "attribution": "personally_documented",
+    "subgroup": "Strabo, reporting on Greek envoys"
    }
   },
   "han-china-ferghana-visited--126": {
@@ -1852,6 +1895,44 @@
     "coverage": "coastal"
    }
   },
+  "rome-black-sea-steppe-reliable-20": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+    "passageNote": "Strabo describes sailing up the Borysthenes to Olbia. He calls the city a trading centre founded by Milesians.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "A Greek geographer writing under Roman rule describes one approach from the sea. This does not establish Roman knowledge of the inland steppe or the extent of the modern state. The year is approximate.",
+    "corrections": [
+     "The older locator-only entry was upgraded without a matching batch. Rechecked Olbia and removed the inference about the state’s sources.",
+     "The cited passage identifies a settlement. Replaced the modern coastal strip with a point."
+    ]
+   },
+   "set": {
+    "featureId": "olbia-pontica",
+    "citations": [
+     {
+      "sourceId": "strabo",
+      "locator": "7.3.17, approach to Olbia on the Borysthenes"
+     }
+    ],
+    "description": "Strabo describes sailing up the Borysthenes to Olbia. He calls the city a trading centre founded by Milesians.",
+    "historicalName": "Olbia",
+    "earliestPossibleYear": null,
+    "coverage": "point",
+    "attribution": "personally_documented",
+    "subgroup": "Strabo, a Greek geographer writing under Roman rule"
+   }
+  },
   "society-islands-navigators-boscawen-keppel-islands-indirect-report-1769": {
    "verification": {
     "level": "locator_confirmed",
@@ -2339,6 +2420,24 @@
     "identifiers": {
      "perseus": "Perseus:text:1999.01.0126",
      "cts": "urn:cts:greekLit:tlg0016.tlg001.perseus-eng2"
+    }
+   }
+  },
+  "strabo": {
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://topostext.org/work/144",
+     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A2%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A1%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/2D%2A.html"
+    ],
+    "identifiers": {
+     "cts": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4"
     }
    }
   },

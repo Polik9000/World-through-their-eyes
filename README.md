@@ -59,7 +59,7 @@ Development branch snapshot, 26 December 2026. The public link follows the last 
 |---|---:|
 | Perspectives (including the aggregate perspective) | 53 |
 | Historical claims | 682 |
-| Geographical features | 403 |
+| Geographical features | 405 |
 | Atlas sources | 174 |
 | Settlement areas / dated information channels | 95 / 111 |
 | Local contact events / directions within those channels | 43 / 73 |

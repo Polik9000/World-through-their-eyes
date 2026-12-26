@@ -6361,5 +6361,41 @@
   },
   "disputed": true,
   "geometryNotes": "The identification with Madagascar is an editorial conjecture."
+ },
+ {
+  "id": "kyrene",
+  "modernName": "Cyrene (Shahhat)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     21.86,
+     32.82
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "ToposText, https://topostext.org/place/328219PCyr",
+  "geometryMethod": "Site coordinates rounded to 0.01 degree. The marker represents the settlement alone."
+ },
+ {
+  "id": "olbia-pontica",
+  "modernName": "Olbia Pontica (near Parutyne)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     31.9,
+     46.7
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "ToposText, https://topostext.org/place/467319UOlb",
+  "geometryMethod": "Site coordinates rounded to 0.01 degree. The marker represents the settlement alone."
  }
 ]

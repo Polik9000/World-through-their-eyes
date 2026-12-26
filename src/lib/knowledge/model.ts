@@ -74,15 +74,15 @@ export interface AccessRow {
   decade: number; low: number; high: number
   /** Receivers per 100 people: in the weakest country, given only when all have a figure, and in the strongest one where that differs. */
   radio?: number; radioHigh?: number
-  /** Absent when every country has a schooling figure; "literacy" when none has, "mixed" when some do. */
-  basis?: 'literacy' | 'mixed'
+  /** Absent for schooling alone, "mixed" for schooling and literacy together. */
+  basis?: 'literacy' | 'mixed'; incompleteSchool?: boolean
   asOf?: number; missing?: number; borrowed?: boolean
 }
-export interface AreaAccess { countries: string[]; proxy?: string[]; partial?: boolean; from?: number; series: AccessRow[] }
+export interface AreaAccess { countries: string[]; partial?: boolean; from?: number; series: AccessRow[] }
 
 export interface Params {
   witnessYears: number; livingMemoryYears: number; recordYears: number; relayLagYears: number; maxLegs: number
-  schoolBackcastYears: number; literacyFrom: number; radioPerHundred: number
+  radioPerHundred: number
   /** Share of people with some schooling at which a role's estimate becomes [hypothetical, probable]. */
   schoolShare: Record<RoleId, [number, number]>
 }

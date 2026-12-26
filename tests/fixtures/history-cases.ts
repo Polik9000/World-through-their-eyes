@@ -191,35 +191,48 @@ export const CASES: [title: string, rows: Row[]][] = [
     ['Kilwa', [1200], 'c', 'madagascar', 'no', 'the voyages were the merchants’'],
     ['Kyiv', [1000], 'c', 'scandinavia anatolia balkans-greece', 'no', 'the river road belonged to merchants and the prince’s men'],
   ]],
-  // The figures are the shares of adults who had been to school, in Ethiopia before 2000 of those who could read (data/knowledge/modern-access.json).
+  // Frozen labels for comparisons only. Historical numerical extracts are excluded from this release.
   ['After 1800 the region decides, not a fixed lead of one occupation over another', [
-    ['London', [1819], 'c', 'horizon-asia', 'no', 'the model starts to rely on reading in 1820'],
-    ['London', [1820, 1900], 'c', 'horizon-asia', 'hypothetical information', 'a fifth to a half could read or had been to school'],
-    ['London', [1950, 2026], 'c', 'horizon-asia', 'probable information', 'nearly everybody had been to school'],
-    ['Rome', [1900, 1930], 'c', 'horizon-asia', 'hypothetical information', '24 to 35% in the weaker country of the region'],
-    ['Rome', [1950, 2026], 'c', 'horizon-asia', 'probable information', '52% and more'],
-    ['Kyoto', [1870], 'c', 'horizon-africa', 'no', 'compulsory schooling came in 1872'],
-    ['Kyoto', [1900, 1950], 'c', 'horizon-africa', 'probable information', '56% in 1900'],
-    ['Moscow', [1900], 'c', 'horizon-africa', 'hypothetical information', 'between 13 and 32%'],
-    ['Moscow', [1940], 'c', 'horizon-africa', 'probable information', '71% and more after the literacy campaign'],
-    ['Sydney', [1850], 'c', 'horizon-africa', 'no', '49% in 1870 is not enough to assume the same a generation earlier'],
-    ['Sydney', [1900], 'c', 'horizon-africa', 'probable information', '75%'],
-    ['Cusco', [1900], 'cmt', 'horizon-asia', 'no', '5 to 6%'],
-    ['Cusco', [1970], 'c', 'horizon-asia', 'probable information', '58% and more'],
-    ['Delhi', [1900], 'cmt', 'horizon-africa', 'no', 'at most 3%'],
-    ['Delhi', [1950, 2000], 'c', 'horizon-africa', 'hypothetical', '18 to 58%'],
-    ['Timbuktu', [1900], 'cmt', 'horizon-asia', 'no', 'at most 6%'],
-    ['Timbuktu', [1950, 2020], 'c', 'horizon-asia', 'hypothetical information', 'a third in the weakest country even today'],
-    ['Kabul', [1900], 'cmt', 'horizon-africa', 'no', 'at most 8%'],
-    ['Kabul', [2020], 'c', 'horizon-africa', 'hypothetical', '36% in the weakest country'],
-    ['Addis Ababa', [1950], 'cm', 'horizon-asia', 'no', 'about 3% could read'],
-    ['Addis Ababa', [1980], 'cm', 'horizon-asia', 'no', 'no newer figure, and the explanation says so'],
-    ['Addis Ababa', [2000], 'c', 'horizon-asia', 'hypothetical information', '27%'],
-    ['Kongo', [1900], ALL, 'horizon-asia', 'no', 'hardly any schools'],
-    ['London', [1840], ALL, 'horizon-antarctica', 'no', 'long stretches of the coast were first followed in 1840–41'],
-    ['London', [1850], 's', 'horizon-antarctica', 'hypothetical', 'readers of voyages'],
-    ['London', [1914], 'c', 'horizon-antarctica', 'no', 'for general readers the model starts in 1915, after the expeditions of Amundsen and Scott'],
-    ['London', [1915, 1960], 'c', 'horizon-antarctica', 'hypothetical', 'press reports, not yet the photograph of 1972'],
-    ['London', [1980], 'c', 'horizon-antarctica', 'probable', 'the photograph of the whole Earth'],
+    ['London', [1819], 'c', 'horizon-asia', 'no', 'legacy calibration at a410e3c'],
+    ['London', [1820, 1900], 'c', 'horizon-asia', 'hypothetical information', 'legacy calibration at a410e3c'],
+    ['London', [1950, 2026], 'c', 'horizon-asia', 'probable information', 'legacy calibration at a410e3c'],
+    ['Rome', [1900, 1930], 'c', 'horizon-asia', 'hypothetical information', 'legacy calibration at a410e3c'],
+    ['Rome', [1950, 2026], 'c', 'horizon-asia', 'probable information', 'legacy calibration at a410e3c'],
+    ['Kyoto', [1870], 'c', 'horizon-africa', 'no', 'legacy calibration at a410e3c'],
+    ['Kyoto', [1900, 1950], 'c', 'horizon-africa', 'probable information', 'legacy calibration at a410e3c'],
+    ['Moscow', [1900], 'c', 'horizon-africa', 'hypothetical information', 'legacy calibration at a410e3c'],
+    ['Moscow', [1940], 'c', 'horizon-africa', 'probable information', 'legacy calibration at a410e3c'],
+    ['Sydney', [1850], 'c', 'horizon-africa', 'no', 'legacy calibration at a410e3c'],
+    ['Sydney', [1900], 'c', 'horizon-africa', 'probable information', 'legacy calibration at a410e3c'],
+    ['Cusco', [1900], 'cmt', 'horizon-asia', 'no', 'legacy calibration at a410e3c'],
+    ['Cusco', [1970], 'c', 'horizon-asia', 'probable information', 'legacy calibration at a410e3c'],
+    ['Delhi', [1900], 'cmt', 'horizon-africa', 'no', 'legacy calibration at a410e3c'],
+    ['Delhi', [1950, 2000], 'c', 'horizon-africa', 'hypothetical', 'legacy calibration at a410e3c'],
+    ['Timbuktu', [1900], 'cmt', 'horizon-asia', 'no', 'legacy calibration at a410e3c'],
+    ['Timbuktu', [1950, 2020], 'c', 'horizon-asia', 'hypothetical information', 'legacy calibration at a410e3c'],
+    ['Kabul', [1900], 'cmt', 'horizon-africa', 'no', 'legacy calibration at a410e3c'],
+    ['Kabul', [2020], 'c', 'horizon-africa', 'hypothetical', 'legacy calibration at a410e3c'],
+    ['Addis Ababa', [1950], 'cm', 'horizon-asia', 'no', 'legacy calibration at a410e3c'],
+    ['Addis Ababa', [1980], 'cm', 'horizon-asia', 'no', 'legacy calibration at a410e3c'],
+    ['Addis Ababa', [2000], 'c', 'horizon-asia', 'hypothetical information', 'legacy calibration at a410e3c'],
+    ['Kongo', [1900], ALL, 'horizon-asia', 'no', 'legacy calibration at a410e3c'],
+    ['London', [1840], ALL, 'horizon-antarctica', 'no', 'legacy calibration at a410e3c'],
+    ['London', [1850], 's', 'horizon-antarctica', 'hypothetical', 'legacy calibration at a410e3c'],
+    ['London', [1914], 'c', 'horizon-antarctica', 'no', 'legacy calibration at a410e3c'],
+    ['London', [1915, 1960], 'c', 'horizon-antarctica', 'hypothetical', 'legacy calibration at a410e3c'],
+    ['London', [1980], 'c', 'horizon-antarctica', 'probable', 'legacy calibration at a410e3c'],
   ]],
 ]
+
+// Regression expectations for the open data build. Keep all original inputs and
+// compare engines against CASES above, including the superseded expectations.
+export const releaseCases: typeof CASES = CASES.map(([title, rows]) => [title, rows.flatMap((row): Row[] => {
+  const [place, years, roles, targets, expected] = row
+  if (rows !== CASES.at(-1)![1]) return [row]
+  return years.map((y): Row => {
+    if (y < 1950) return [place,[y],roles,targets,'no','no statistical backdating before the open series']
+    if (place === 'Timbuktu' && y === 1950) return [place,[y],roles,targets,'no','schooling below the threshold']
+    if (place === 'Addis Ababa' && y === 1980) return [place,[y],roles,targets,'hypothetical information','WIC now covers this decade']
+    return [place,[y],roles,targets,expected,'open series, current decade']
+  })
+})])

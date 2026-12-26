@@ -245,8 +245,10 @@ function networkEntry(model: KnowledgeModel, n: Network, homeAreas: string[], ne
   return new Map(members.filter(near).map(a => [a, 1]))
 }
 /** Core regions of the networks a merchant's home belongs to. Documented records about them concern the merchant (claimAccess), however far the estimate reaches. */
+// These eligibility rules predate diffusion. Editing a graph cannot grant access to a group record.
+const documentOrigin: Record<string, string> = { 'northern-plains-fur-trade': 'northern-plains', 'southern-plains-spanish-trade': 'southern-plains' }
 const tradeRegions = (ctx: LocalCtx, year: number, homeAreas: string[], near: (area: string) => boolean): string[] =>
-  ctx.S.networks.filter(n => activeAt(n, year) && (modelOf(ctx).legs[n.id]?.origins ?? homeAreas).some(a => homeAreas.includes(a))).flatMap(n => {
+  ctx.S.networks.filter(n => activeAt(n, year) && (!documentOrigin[n.id] || homeAreas.includes(documentOrigin[n.id]))).flatMap(n => {
     const joins = (m: NetMember) => memberActive(ctx.S, n, m, year) && near(m.area), { core, extended } = networkInRange(n, joins)
     return [...core, ...extended].some(joins) ? core.filter(m => memberActive(ctx.S, n, m, year)).map(m => m.area) : []
   })
@@ -259,7 +261,7 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
   const epoch = S.epochs.find(e => activeAt(e, year))
   const access = ctx.access ?? 'baseline'
   const positional = !!pos
-  const [h, adj, nc, ne] = ROLE_REACH[role], next = neighboursOf(S, model)
+  const [h, adj, nc, ne] = ROLE_REACH[role], strict = evidence === 'attested'
   // The regional model of the modern era has no way of life of its own. Its people travel at least as far as the last society the atlas describes here.
   const former = epoch && (pos ? candidatesAt(S, pos, addYears(S.epochs[0].from, -1))[0]?.economy : areaOf(S, zone.areaIds[0])?.phases.filter(p => p.to < S.epochs[0].from).at(-1)?.economy)
   const R = epoch ? Math.max(epoch.km * ROLE_REACH_FACTOR[role], former ? reachKm(former, role) : 0) : reachKm(zone.economy, role)
@@ -274,27 +276,32 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
     homeAreas = [...dist].filter(([, d]) => d === 0).map(([id]) => id).sort((x, y) => x.localeCompare(y))
     if (!homeAreas.length) homeAreas = zone.areaIds.filter((a) => areaSettledAt(areaOf(S, a), year)).slice(0, 1)
     around = [...dist.keys()]
-    const hearsay = hearsayKm(R, role)
-    for (const [id, d] of dist) if (d <= hearsay) away.set(id, landKm(ctx, pos, id))
-    const sorted = [...away].sort((x, y) => x[1] - y[1] || x[0].localeCompare(y[0]))
-    // Since 1801 anybody might go on board a ship, before that only people who lived from the sea.
-    bands.near = withinReach(S, model, homeAreas, sorted.filter(([, d]) => bandOf(d, R) === 'near').map(([id]) => id), !!epoch || zone.economy === 'maritime')
-    // Beyond their own reach people only heard of an area that somebody next door to them lived in, or that belonged to their own society. A distance is not a mechanism.
-    const within = [...new Set([...homeAreas, ...bands.near])]
-    const heard = (id: string) => within.includes(id) || (away.get(id)! <= hearsay && ((!zone.generic && zone.areaIds.includes(id)) || (!overSea(S, model, homeAreas, id) && within.some(a => next.get(a)?.has(id)))))
-    adjacentAreas = sorted.filter(([id]) => !homeAreas.includes(id) && heard(id)).map(([id]) => id)
-    for (const [id] of sorted) if (!bands.near.includes(id) && heard(id)) bands.region.push(id)
+    if (strict) {
+      adjacentAreas = []
+    } else {
+      const next = neighboursOf(S, model)
+      const hearsay = hearsayKm(R, role)
+      for (const [id, d] of dist) if (d <= hearsay) away.set(id, landKm(ctx, pos, id))
+      const sorted = [...away].sort((x, y) => x[1] - y[1] || x[0].localeCompare(y[0]))
+      // Since 1801 anybody might go on board a ship, before that only people who lived from the sea.
+      bands.near = withinReach(S, model, homeAreas, sorted.filter(([, d]) => bandOf(d, R) === 'near').map(([id]) => id), !!epoch || zone.economy === 'maritime')
+      // Beyond their own reach people only heard of an area that somebody next door to them lived in, or that belonged to their own society. A distance is not a mechanism.
+      const within = [...new Set([...homeAreas, ...bands.near])]
+      const heard = (id: string) => within.includes(id) || (away.get(id)! <= hearsay && ((!zone.generic && zone.areaIds.includes(id)) || (!overSea(S, model, homeAreas, id) && within.some(a => next.get(a)?.has(id)))))
+      adjacentAreas = sorted.filter(([id]) => !homeAreas.includes(id) && heard(id)).map(([id]) => id)
+      for (const [id] of sorted) if (!bands.near.includes(id) && heard(id)) bands.region.push(id)
+    }
   } else {
     homeAreas = zone.areaIds.filter((a) => areaSettledAt(areaOf(S, a), year))
     const beside = (of: (a: string) => Iterable<string>) => [...new Set(zone.areaIds.flatMap(a => [...of(a)]))].filter((a) => !zone.areaIds.includes(a) && areaSettledAt(areaOf(S, a), year))
-    adjacentAreas = beside(a => next.get(a) ?? [])
+    adjacentAreas = strict ? [] : beside(a => neighboursOf(S, model).get(a) ?? [])
     around = [...homeAreas, ...beside(a => areaOf(S, a)?.adjacent ?? [])]
     bands.near = homeAreas; bands.region = adjacentAreas
   }
   // 2. Exchange networks: direct partners and, one step weaker, whoever a partner could tell about (src/lib/knowledge/graph.ts).
   const channels = evidence === 'attested' ? [] : allChannels(ctx).filter(c => inContactRange(c, pos) && activeAt(c, year) && concerns(c, zone))
   const networks: Network[] = [], reached: { n: Network; list: Reached[] }[] = []
-  for (const n of S.networks) if (activeAt(n, year)) {
+  if (!strict) for (const n of S.networks) if (activeAt(n, year)) {
     const entry = networkEntry(model, n, ownAreas(zone, homeAreas), a => positional && bands.near.includes(a))
     const list = entry.size ? networkReach(S, model, n, entry, year) : []
     if (!list.length) continue
@@ -422,12 +429,21 @@ function endsOf(ctx: LocalCtx, zone: Zone, role: RoleId | undefined, pos?: Pos):
 /** What these people knew in a year: at first hand, and from records that were out of reach right afterwards, because the copy was gone or because people with
  *  other languages and customs followed them. A record without a trace is not counted. The model lends it a limited time already (recordYears). */
 function lastKnown(ctx: LocalCtx, f: Forebear, year: number, role: RoleId, pos?: Pos): Map<string, ResolvedFeature> {
-  const { S, index } = ctx, model = modelOf(ctx), access = ctx.access ?? 'baseline', { features, homeAreas } = firstHandAt(ctx, f.zone, year, role, pos)
+  const { S, index } = ctx, model = modelOf(ctx), access = ctx.access ?? 'baseline', { features, homeAreas, horizon } = firstHandAt(ctx, f.zone, year, role, pos)
   if (access === 'restricted') return features
+  // A statistical opportunity is not an event somebody can retell. An unrelated
+  // channel closing in the same year must never renew an old school estimate.
+  const prior = horizon ? new Map(features) : features
+  for (const entry of horizon?.areas ?? []) {
+    const id = areaFeatureId(entry.id)
+    if (prior.get(id)?.primary.claim.recon?.ring !== 'information') continue
+    if (!entry.report) prior.delete(id)
+    else if (entry.tier === 'probable') prior.set(id, synthFeature(synthClaim(f.zone, localIdOf(f.zone.id), id, 'hypothetical', 'information', role, year), 'hypothetical', localIdOf(f.zone.id)))
+  }
   const theirLast = f.link !== 'own' && year === f.to
   const closing = held(S, model, f.zone, year, role, access === 'connected', homeAreas, pos).filter(h => h.state === 'dated' && (theirLast || endsAfter(h.copy, year)))
-  if (!closing.length) return features
-  const all = new Map(features)
+  if (!closing.length) return prior
+  const all = new Map(prior)
   for (const [fid, r] of heldFeatures(index, S, model, closing)) if (outranks(r.tier, all.get(fid))) all.set(fid, fromRecord(f.zone, r, role, year))
   return all
 }

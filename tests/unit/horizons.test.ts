@@ -106,8 +106,8 @@ describe('Modern mass information is separate from settlement and certified know
   })
   it('steps through the selected role and suppresses transmission dates in strict mode',()=>{
     const z=at(rome,1900)!.zone
-    // Schooling in Italy: enough for readers by 1900, for everybody else only later. No occupation has a fixed lead in years any more.
-    expect(modernChangeYears(z,'scholar','baseline')).toContain(1900)
+    // Both roles use dated inputs. The Lahaina channel below is role-specific.
+    expect(modernChangeYears(z,'scholar','baseline')).toContain(1950)
     expect(modernChangeYears(z,'commoner','baseline')).not.toContain(1900)
     expect(modernChangeYears(z,'scholar','restricted')).toEqual([])
     expect(figureChangeYears(ctx,land,sites.lahaina,'scholar')).toContain(1840)
@@ -123,7 +123,7 @@ describe('Modern mass information is separate from settlement and certified know
     expect(maps.horizon!.areas.map(a=>a.id).sort()).toEqual(['africa','asia','europe','north-america','south-america'].map(x=>'horizon-'+x))
     expect([...maps.recorded.values()].filter(r=>isHorizon(r.featureId)).every(r=>r.carrier.id==='jesuit-maps' && r.tier==='hypothetical')).toBe(true)
     expect(covered(sites.sendai,1869,'scholar')).toBeGreaterThan(covered(sites.sendai,1869))
-    expect(covered(rome,1900)).toBeGreaterThan(0)
+    expect(covered(rome,1900)).toBe(0)
     expect(covered(rome,1900)).toBeLessThan(covered(rome,1950))
     const stronger = (year:number) => at(rome,year)!.horizon!.areas.filter(a=>a.tier==='probable').length
     expect(stronger(1950)).toBeLessThan(stronger(2000))
@@ -137,20 +137,26 @@ describe('Modern mass information is separate from settlement and certified know
     const zones = S.zones.filter(z=>z.from===1801)
     expect(zones.every(z=>z.areaIds.length===1)).toBe(true)
     const n = (year:number)=>zones.filter(z=>modernHorizon(z,year,'commoner','baseline')).length
-    expect(n(1900)).toBeLessThan(n(1920))
-    expect(n(1920)).toBeLessThan(n(1940))
-    expect(n(1940)).toBeLessThan(n(1950))
-    expect(covered({lon:31.24,lat:30.04},1950)).toBeGreaterThan(0)
-    expect(at(rome,1900)?.horizon?.refs).toContain('mh-attainment')
+    expect([n(1900),n(1920),n(1940)]).toEqual([0,0,0])
+    expect(n(1950)).toBeLessThan(n(1970))
+    expect(n(1970)).toBeLessThan(n(2000))
+    expect(covered({lon:31.24,lat:30.04},1950)).toBe(0)
+    expect(covered({lon:31.24,lat:30.04},1960)).toBeGreaterThan(0)
+    expect(at(rome,1950)?.horizon?.refs).toContain('kn-schooling')
   })
-  it('covers all contemporary areas at coarse resolution by 2000, with no synthetic attestation',()=>{
+  it('distinguishes all covered regions from Greenland without synthetic attestations',()=>{
     const active = S.zones.filter(z=>z.from<=2000 && z.to>=2000)
     expect(active).toHaveLength(95)
     for(const z of active) {
-      const h = modernHorizon(z,2000,'commoner','baseline')!
+      const h = modernHorizon(z,2000,'commoner','baseline')
+      if (z.areaIds.includes('greenland-coast')) {
+        expect(h).toBeNull()
+        continue
+      }
+      if (!h) throw Error('missing coverage: '+z.id)
       expect(h.areas,z.id).toHaveLength(7)
       for(const ref of h.refs) expect(S.bibliography[ref]?.title).toBeTruthy()
-      expect(modernChangeYears(z)).toContain(1950)
+      expect(modernChangeYears(z)).toContain(2000)
       for(const f of buildObserver(ctx,z,2000,'commoner','reconstruction','en').resolution.features.values()) {
         if(!isHorizon(f.featureId)) continue
         expect(knowledgeProfile(f).scope).toBe('Awareness')

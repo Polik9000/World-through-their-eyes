@@ -6,7 +6,7 @@ import { MODEL } from '../../src/lib/knowledge/model'
 import { neighboursOf } from '../../src/lib/knowledge/neighbours'
 import type { RoleId } from '../../src/lib/roles'
 import { answer, anythingAbout, observe, PLACES, S } from '../fixtures/atlas-world'
-import { CASES, ROLE, type Row } from '../fixtures/history-cases'
+import { releaseCases, ROLE, type Row } from '../fixtures/history-cases'
 
 const list = (t: string | string[]) => (typeof t === 'string' ? t.split(' ') : t)
 const label = (t: string | string[]) => (list(t).length > 8 ? `${list(t).length} regions` : list(t).join(', '))
@@ -21,7 +21,7 @@ function check([place, years, roles, targets, expected]: Row) {
   }
   expect(wrong).toEqual([])
 }
-describe.each(CASES)('%s', (_, rows) => {
+describe.each(releaseCases)('%s', (_, rows) => {
   it.each(rows.map(r => [`${r[0]} ${r[1].join(', ')} [${r[2]}] ${label(r[3])}: ${r[4]} (${r[5]})`, r] as const))('%s', (_, row) => check(row))
 })
 

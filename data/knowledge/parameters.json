@@ -24,23 +24,13 @@
     "name": { "en": "Legs of a trade network", "cs": "Úseky obchodní sítě" },
     "reason": { "en": "A direct partner, or one intermediary at most. Goods travelled further than knowledge of where they came from: despite 150 years of search, a single obsidian scraper is the first proven Mesoamerican object from a Mississippian site.", "cs": "Přímý partner, nebo nejvýš jeden prostředník. Zboží docestovalo dál než znalost jeho původu: po 150 letech hledání je první prokázanou středoamerickou věcí z mississippského naleziště jediné obsidiánové škrabadlo." }
   },
-  "schoolBackcastYears": {
-    "value": 30, "low": 0, "high": 40, "unit": "years", "refs": ["kn-schooling"],
-    "name": { "en": "Schooling before the first statistic", "cs": "Školství před první statistikou" },
-    "reason": { "en": "People aged 15–64 in 1870 went to school from about 1811. Where most of them had, some adults a generation earlier must have too. This only ever supports a hypothesis.", "cs": "Lidé, kterým bylo v roce 1870 mezi 15 a 64 lety, chodili do školy zhruba od roku 1811. Kde do ní chodila většina, musela do ní chodit i část dospělých o generaci dřív. Opírá se o to nejvýš hypotéza." }
-  },
-  "literacyFrom": {
-    "value": 1820, "low": 1800, "high": 1870, "unit": "year", "refs": ["mh-gros", "mh-students"],
-    "name": { "en": "Literacy counts from", "cs": "Gramotnost se počítá od roku" },
-    "reason": { "en": "Dated school maps and a printed world map survive from 1818–1821. Earlier the model does not assume that a person who could read also met a map.", "cs": "Datované školní mapy a tištěná mapa světa se dochovaly z let 1818–1821. Pro dřívější dobu model nepředpokládá, že kdo uměl číst, setkal se i s mapou." }
-  },
   "radioPerHundred": {
-    "value": 20, "low": 10, "high": 30, "unit": "receivers per 100 people", "refs": ["kn-chat"],
-    "name": { "en": "Radio within reach", "cs": "Rozhlas na dosah" },
+    "value": 20, "low": 10, "high": 30, "unit": "receivers per 100 people", "refs": [],
+    "name": { "en": "Radio (synthetic scenarios only)", "cs": "Rozhlas (pouze simulace)" },
     "reason": { "en": "One receiver for five people is about one per household. Radio alone supports a hypothesis; together with schooling it supports a stronger estimate.", "cs": "Jeden přijímač na pět lidí odpovídá zhruba jednomu na domácnost. Samotný rozhlas podporuje hypotézu, spolu se školou silnější odhad." }
   },
   "schoolShare": {
-    "unit": "% of people aged 15–64 with some formal schooling", "refs": ["kn-schooling", "kn-literacy"],
+    "unit": "% of people aged 15+ with some schooling or literacy", "refs": ["kn-schooling", "kn-literacy"],
     "name": { "en": "Share of people with schooling", "cs": "Podíl lidí se školním vzděláním" },
     "reason": { "en": "An estimate is probable when the schooled share reaches down to the assumed position of the role in society: half for an ordinary person, the upper third for merchants and travellers, the upper fifth for officials and scholars. It is hypothetical when a noticeable minority of the group had been to school. The positions are assumptions and are varied in the sensitivity analysis.", "cs": "Odhad je pravděpodobný, když vzdělaný podíl obyvatel sahá až k předpokládanému postavení dané role: polovina u běžného člověka, horní třetina u obchodníků a cestovatelů, horní pětina u úředníků a učenců. Hypotetický je, když školou prošla znatelná menšina skupiny. Postavení rolí jsou předpoklady a analýza citlivosti je obměňuje." },
     "value": { "commoner": [20, 50], "traveller": [10, 35], "merchant": [10, 35], "official": [2, 20], "scholar": [2, 20] },

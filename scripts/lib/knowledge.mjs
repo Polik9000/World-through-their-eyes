@@ -10,7 +10,7 @@ const FILES = { parameters: 'parameters', legs: 'legs', apart: 'apart', hubs: 'h
 export function loadKnowledgeRaw(dataDir = path.join(ROOT, 'data')) {
   const read = (name) => fs.readFileSync(path.join(dataDir, 'knowledge', name), 'utf8')
   const modern = (name) => JSON.parse(fs.readFileSync(path.join(dataDir, 'settlement', `modern-${name}.json`), 'utf8'))
-  return { ...Object.fromEntries(Object.entries(FILES).map(([key, name]) => [key, JSON.parse(read(name + '.json'))])), csv: read('modern-countries.csv'), horizons: modern('horizons').map((h) => h.id), modernSources: modern('sources') }
+  return { ...Object.fromEntries(Object.entries(FILES).map(([key, name]) => [key, JSON.parse(read(name + '.json'))])), csv: read('access-open.csv'), horizons: modern('horizons').map((h) => h.id), modernSources: modern('sources') }
 }
 
 const ROLES = ['commoner', 'merchant', 'traveller', 'official', 'scholar'], TIERS = ['probable', 'hypothetical'], CONTACTS = ['attested', 'probable', 'hypothetical']
@@ -172,10 +172,10 @@ export function validateKnowledge(raw, S, atlas) {
 
   for (const a of areas) if (!raw.countries[a]) err(`access ${a}`, 'no countries are listed for this area')
   for (const a of Object.keys(raw.countries)) if (!areas.has(a)) err(`access ${a}`, 'unknown area')
-  if (render(compile(raw.csv, raw.countries)) !== render(raw.access)) err('access', 'modern-access.json does not match its sources. Run node scripts/knowledge/modern-access.mjs')
+  try {
+    if (render(compile(raw.csv, raw.countries)) !== render(raw.access)) err('access', 'modern-access.json does not match its sources. Run node scripts/knowledge/modern-access.mjs')
+  } catch (error) { err('access', error.message) }
 
-  // Works the engine and the documentation quote by name.
-  for (const r of ['kn-schooling', 'kn-literacy', 'kn-chat', 'kn-soviet-literacy']) usedRefs.add(r)
   for (const id of Object.keys(raw.sources)) if (!usedRefs.has(id)) warnings.push(`knowledge source ${id} is not used`)
   return { errors, warnings }
 }

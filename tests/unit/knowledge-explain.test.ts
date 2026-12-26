@@ -108,8 +108,8 @@ describe('Why it is on the map', () => {
     ['Philadelphia', 1700, 'commoner', 'british-isles', ['lifeOrigin', 'lifeSpanTier']],
     ['Luoyang', 200, 'merchant', 'central-asia-steppe', ['lifeNetwork', 'lifeRelay', 'loses one level of certainty']],
     ['Kilwa', 1200, 'merchant', 'arabia', ['lifeNetwork', 'lifeDirect']],
-    ['London', 1950, 'commoner', 'horizon-asia', ['adults here had been to school', 'lifeRoles']],
-    ['Kabul', 2020, 'commoner', 'horizon-africa', ['depending on the country']],
+    ['London', 1950, 'commoner', 'horizon-asia', ['at least some schooling', 'lifeRoles']],
+    ['Kabul', 2020, 'commoner', 'horizon-africa', ['schooling and literacy, separate indicators']],
   ])('%s %i %s → %s', (place, year, role, target, lines) => {
     const { shown, facts } = story(place, year, role, target)
     expect(shown).toBe(true)
@@ -128,10 +128,10 @@ describe('Why it is not on the map', () => {
     ['Merida', 1000, 'merchant', 'greater-antilles', ['Yucatán Channel'], 'modelled'],
     ['Seoul', 1500, 'commoner', 'horizon-africa', ['lifeRoles', 'Scholar'], 'modelled'],
     ['Kongo', 1600, 'commoner', 'horizon-asia', ['gapReaders'], 'documented'],
-    ['Delhi', 1900, 'commoner', 'horizon-africa', ['1 to 3%', 'waits until 20%'], 'modelled'],
-    ['Addis Ababa', 1980, 'commoner', 'horizon-asia', ['The latest figure is from 1950: about 3%'], 'missing'],
-    ['Sydney', 1850, 'commoner', 'horizon-africa', ['no figures on reading or schooling here before 1870'], 'missing'],
-    ['London', 1810, 'commoner', 'horizon-asia', ['relies on reading only from 1820'], 'modelled'],
+    ['Delhi', 1900, 'commoner', 'horizon-africa', ['No usable schooling', 'does not imply ignorance'], 'missing'],
+    ['Addis Ababa', 1950, 'commoner', 'horizon-asia', ['requires 20%'], 'modelled'],
+    ['Sydney', 1850, 'commoner', 'horizon-africa', ['No usable schooling'], 'missing'],
+    ['London', 1810, 'commoner', 'horizon-asia', ['No usable schooling'], 'missing'],
     ['London', 1900, 'commoner', 'horizon-antarctica', ['1840–41', 'from 1915'], 'modelled'],
   ])('%s %i %s → %s', (place, year, role, target, lines, support) => {
     const { shown, facts } = story(place, year, role, target)

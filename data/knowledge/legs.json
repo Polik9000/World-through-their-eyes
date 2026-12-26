@@ -1,0 +1,289 @@
+{
+  "silk-roads": {
+    "legs": [
+      {"a": "south-china", "b": "north-china", "direction": "both"},
+      {"a": "north-china", "b": "tarim-dzungaria", "direction": "both"},
+      {"a": "north-china", "b": "mongolian-plateau", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "tarim-dzungaria", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "central-asia-steppe", "direction": "both"},
+      {"a": "tarim-dzungaria", "b": "central-asia-steppe", "direction": "both"},
+      {"a": "tarim-dzungaria", "b": "turan-afghanistan", "direction": "both"},
+      {"a": "tarim-dzungaria", "b": "indus-punjab", "direction": "both"},
+      {"a": "central-asia-steppe", "b": "turan-afghanistan", "direction": "both"},
+      {"a": "turan-afghanistan", "b": "iran-plateau", "direction": "both"},
+      {"a": "turan-afghanistan", "b": "indus-punjab", "direction": "both"},
+      {"a": "iran-plateau", "b": "indus-punjab", "direction": "both"},
+      {"a": "iran-plateau", "b": "mesopotamia", "direction": "both"},
+      {"a": "iran-plateau", "b": "caucasus", "direction": "both"},
+      {"a": "mesopotamia", "b": "levant", "direction": "both"},
+      {"a": "mesopotamia", "b": "anatolia", "direction": "both"},
+      {"a": "mesopotamia", "b": "arabia", "direction": "both"},
+      {"a": "levant", "b": "arabia", "direction": "both"},
+      {"a": "levant", "b": "anatolia", "direction": "both"},
+      {"a": "levant", "b": "balkans-greece", "direction": "both"},
+      {"a": "levant", "b": "italy", "direction": "both"},
+      {"a": "anatolia", "b": "caucasus", "direction": "both"},
+      {"a": "anatolia", "b": "balkans-greece", "direction": "both"},
+      {"a": "balkans-greece", "b": "italy", "direction": "both"}
+    ]
+  },
+  "indian-ocean": {
+    "legs": [
+      {"a": "swahili-coast", "b": "arabia", "direction": "both"},
+      {"a": "swahili-coast", "b": "ethiopia-horn", "direction": "both"},
+      {"a": "swahili-coast", "b": "indus-punjab", "from": 1000, "contact": "hypothetical", "refs": ["kn-pires"], "note": {"en": "Merchants of Kilwa, Malindi and Mombasa are named in Gujarat in 1512–1515. Earlier centuries are inferred.", "cs": "Obchodníci z Kilwy, Malindi a Mombasy jsou v Gudžarátu doloženi v letech 1512–1515. Starší století jsou odhad."}, "direction": "both"},
+      {"a": "swahili-coast", "b": "zambezi-southeast-africa", "refs": ["kn-battuta"], "direction": "both"},
+      {"a": "swahili-coast", "b": "madagascar", "direction": "both"},
+      {"a": "swahili-coast", "b": "east-african-lakes", "from": 1700, "contact": "hypothetical", "note": {"en": "Caravans reached the lakes from the coast only late in this period.", "cs": "Karavany z pobřeží dorazily k jezerům až ke konci tohoto období."}, "direction": "both"},
+      {"a": "arabia", "b": "indus-punjab", "direction": "both"},
+      {"a": "arabia", "b": "deccan-south-india", "direction": "both"},
+      {"a": "arabia", "b": "sri-lanka", "direction": "both"},
+      {"a": "arabia", "b": "ethiopia-horn", "direction": "both"},
+      {"a": "arabia", "b": "nile-egypt", "direction": "both"},
+      {"a": "arabia", "b": "mesopotamia", "direction": "both"},
+      {"a": "mesopotamia", "b": "indus-punjab", "direction": "both"},
+      {"a": "mesopotamia", "b": "deccan-south-india", "direction": "both"},
+      {"a": "mesopotamia", "b": "south-china", "from": 851, "to": 878, "refs": ["kn-guangzhou"], "note": {"en": "The Arabic account of 851 describes direct sailings between the Gulf and southern China. The killing of foreign merchants there in 878–879 is taken as their end.", "cs": "Přímé plavby mezi Perským zálivem a jižní Čínou popisuje arabská zpráva z roku 851. Za jejich konec bereme vyvraždění cizích obchodníků v letech 878–879."}, "direction": "a-knows-b"},
+      {"a": "nile-egypt", "b": "ethiopia-horn", "direction": "both"},
+      {"a": "nile-egypt", "b": "deccan-south-india", "from": -30, "to": 550, "refs": ["kn-strabo-alexandria", "kn-periplus"], "direction": "a-knows-b"},
+      {"a": "indus-punjab", "b": "ethiopia-horn", "from": 60, "contact": "probable", "refs": ["kn-periplus-text", "kn-pires"], "note": {"en": "Around 60 CE ships from Barygaza supplied the ports of the Horn of Africa. In 1512–1515 their merchants are named in Cambay. The time between is inferred.", "cs": "Kolem roku 60 n. l. zásobovaly přístavy Afrického rohu lodě z Barygazy. V letech 1512–1515 jsou tamní obchodníci doloženi v Kambáji. Doba mezi tím je odhad."}, "direction": "both"},
+      {"a": "nile-egypt", "b": "indus-punjab", "from": -30, "to": 550, "refs": ["kn-strabo-alexandria", "kn-periplus"], "direction": "a-knows-b"},
+      {"a": "deccan-south-india", "b": "indus-punjab", "direction": "both"},
+      {"a": "deccan-south-india", "b": "sri-lanka", "direction": "both"},
+      {"a": "deccan-south-india", "b": "ganges", "direction": "both"},
+      {"a": "deccan-south-india", "b": "mainland-southeast-asia", "direction": "both"},
+      {"a": "deccan-south-india", "b": "maritime-southeast-asia", "direction": "both"},
+      {"a": "deccan-south-india", "b": "south-china", "from": 1100, "to": 1433, "refs": ["kn-calicut", "kn-calicut-1499", "kn-maokun"], "note": {"en": "Chinese merchants and fleets in the ports of Malabar, to the last voyage of Zheng He.", "cs": "Čínští obchodníci a flotily v malabárských přístavech do poslední plavby Čeng Chea."}, "direction": "both"},
+      {"a": "sri-lanka", "b": "ganges", "direction": "both"},
+      {"a": "sri-lanka", "b": "maritime-southeast-asia", "direction": "both"},
+      {"a": "ganges", "b": "mainland-southeast-asia", "direction": "both"},
+      {"a": "mainland-southeast-asia", "b": "maritime-southeast-asia", "direction": "both"},
+      {"a": "mainland-southeast-asia", "b": "south-china", "direction": "both"},
+      {"a": "maritime-southeast-asia", "b": "south-china", "direction": "both"},
+      {"a": "maritime-southeast-asia", "b": "philippines", "direction": "both"},
+      {"a": "maritime-southeast-asia", "b": "wallacea", "direction": "both"},
+      {"a": "philippines", "b": "wallacea", "direction": "both"},
+      {"a": "philippines", "b": "south-china", "from": 980, "direction": "both"}
+    ]
+  },
+  "mediterranean": {
+    "legs": [
+      {"a": "iberia", "b": "maghreb-libya", "direction": "both"},
+      {"a": "iberia", "b": "italy", "direction": "both"},
+      {"a": "iberia", "b": "gaul-france", "direction": "both"},
+      {"a": "gaul-france", "b": "italy", "direction": "both"},
+      {"a": "gaul-france", "b": "central-europe", "direction": "both"},
+      {"a": "gaul-france", "b": "british-isles", "from": -325, "note": {"en": "From the voyage of Pytheas of Massalia. Earlier tin trade does not show that people knew where the tin came from.", "cs": "Od plavby Pýthea z Massalie. Starší obchod s cínem nedokládá, že lidé věděli, odkud cín pochází."}, "direction": "both"},
+      {"a": "italy", "b": "maghreb-libya", "direction": "both"},
+      {"a": "italy", "b": "balkans-greece", "direction": "both"},
+      {"a": "italy", "b": "levant", "direction": "both"},
+      {"a": "italy", "b": "anatolia", "direction": "both"},
+      {"a": "italy", "b": "nile-egypt", "from": -250, "direction": "both"},
+      {"a": "italy", "b": "central-europe", "direction": "both"},
+      {"a": "italy", "b": "british-isles", "from": 1275, "refs": ["kn-wool"], "note": {"en": "Italian merchants in the English wool trade.", "cs": "Italští obchodníci v anglickém obchodu s vlnou."}, "direction": "both"},
+      {"a": "balkans-greece", "b": "anatolia", "direction": "both"},
+      {"a": "balkans-greece", "b": "levant", "direction": "both"},
+      {"a": "balkans-greece", "b": "central-europe", "direction": "both"},
+      {"a": "balkans-greece", "b": "pontic-steppe", "from": -650, "direction": "both"},
+      {"a": "balkans-greece", "b": "nile-egypt", "from": -630, "direction": "both"},
+      {"a": "balkans-greece", "b": "maghreb-libya", "from": -631, "direction": "both"},
+      {"a": "anatolia", "b": "levant", "direction": "both"},
+      {"a": "anatolia", "b": "nile-egypt", "direction": "both"},
+      {"a": "anatolia", "b": "caucasus", "direction": "both"},
+      {"a": "anatolia", "b": "pontic-steppe", "from": -650, "direction": "both"},
+      {"a": "levant", "b": "nile-egypt", "direction": "both"},
+      {"a": "levant", "b": "maghreb-libya", "direction": "both"},
+      {"a": "levant", "b": "iberia", "to": -600, "refs": ["kn-aubet"], "note": {"en": "Phoenician colonies in southern Spain, whose trade was at its height in the 7th century BCE. The end around 600 BCE is an assumption of the atlas.", "cs": "Fénické osady na jihu Španělska, jejichž obchod vrcholil v 7. století př. n. l. Konec kolem roku 600 př. n. l. je předpoklad atlasu."}, "direction": "both"},
+      {"a": "balkans-greece", "b": "gaul-france", "from": -600, "refs": ["kn-massalia"], "note": {"en": "Through Massalia, founded around 600 BCE by Greeks from Phocaea.", "cs": "Přes Massalii, kterou kolem roku 600 př. n. l. založili Řekové z Fókaie."}, "direction": "both"},
+      {"a": "anatolia", "b": "gaul-france", "from": -600, "to": -545, "refs": ["kn-massalia"], "note": {"en": "Phocaea on the coast of Asia Minor was the mother city of Massalia until the Persians destroyed it in 545 BCE.", "cs": "Fókaia na pobřeží Malé Asie byla mateřským městem Massalie, dokud ji roku 545 př. n. l. nezničili Peršané."}, "direction": "both"},
+      {"a": "levant", "b": "mesopotamia", "direction": "both"},
+      {"a": "british-isles", "b": "levant", "from": 1592, "refs": ["kn-levant-company"], "direction": "both"},
+      {"a": "british-isles", "b": "anatolia", "from": 1592, "refs": ["kn-levant-company"], "direction": "both"},
+      {"a": "nile-egypt", "b": "maghreb-libya", "direction": "both"},
+      {"a": "maghreb-libya", "b": "sahara", "direction": "both"}
+    ]
+  },
+  "trans-saharan": {
+    "legs": [
+      {"a": "maghreb-libya", "b": "sahara", "direction": "both"},
+      {"a": "sahara", "b": "sahel-west", "direction": "both"},
+      {"a": "nile-egypt", "b": "sahara", "direction": "both"},
+      {"a": "iberia", "b": "maghreb-libya", "direction": "both"},
+      {"a": "maghreb-libya", "b": "sahel-west", "from": 750, "refs": ["kn-battuta"], "note": {"en": "Caravans crossed the desert with the same merchants on both sides, as Ibn Battuta saw in 1352–1353.", "cs": "Pouští procházely karavany týchž obchodníků, jak to viděl Ibn Battúta v letech 1352–1353."}, "direction": "both"},
+      {"a": "sahel-west", "b": "west-african-coast", "direction": "both"},
+      {"a": "west-african-coast", "b": "central-african-forest", "direction": "both"}
+    ]
+  },
+  "nile-red-sea": {
+    "unlinked": [
+      {"area": "east-african-lakes", "reason": {"en": "No dated link between the lakes and the Red Sea trade was found.", "cs": "Datované spojení mezi jezerní oblastí a obchodem v Rudém moři jsme nenašli."}}
+    ],
+    "legs": [
+      {"a": "nile-egypt", "b": "nubia-sudan", "direction": "both"},
+      {"a": "nile-egypt", "b": "levant", "direction": "both"},
+      {"a": "nile-egypt", "b": "sahara", "direction": "both"},
+      {"a": "nile-egypt", "b": "arabia", "from": -1000, "direction": "both"},
+      {"a": "nile-egypt", "b": "ethiopia-horn", "from": -2500, "refs": ["kn-punt"], "note": {"en": "An approximate window for Egyptian expeditions. The location of Punt and continuity between expeditions are uncertain.", "cs": "Přibližné období egyptských výprav. Poloha Puntu i souvislost mezi výpravami jsou nejisté."}, "to": -1100, "contact": "hypothetical", "direction": "a-knows-b"},
+      {"a": "nubia-sudan", "b": "ethiopia-horn", "direction": "both"},
+      {"a": "nubia-sudan", "b": "sahara", "direction": "both"},
+      {"a": "ethiopia-horn", "b": "arabia", "direction": "both"}
+    ]
+  },
+  "mesoamerican-exchange": {
+    "unlinked": [
+      {"area": "mississippi-valley", "refs": ["kn-spiro"], "reason": {"en": "One obsidian scraper is the only proven Mesoamerican object from a Mississippian site. An object that passed through many hands does not show that people knew Mexico.", "cs": "Jedinou prokázanou středoamerickou věcí z mississippského naleziště je obsidiánové škrabadlo. Předmět, který prošel mnoha rukama, nedokládá, že lidé znali Mexiko."}},
+      {"area": "greater-antilles", "reason": {"en": "No dated evidence of regular contact was found.", "cs": "Datovaný doklad pravidelného kontaktu jsme nenašli."}}
+    ],
+    "legs": [
+      {"a": "central-mexico", "b": "oaxaca-veracruz", "direction": "both"},
+      {"a": "central-mexico", "b": "maya-yucatan", "direction": "both"},
+      {"a": "central-mexico", "b": "northwest-mexico", "direction": "both"},
+      {"a": "oaxaca-veracruz", "b": "maya-yucatan", "direction": "both"},
+      {"a": "maya-yucatan", "b": "central-america", "direction": "both"},
+      {"a": "northwest-mexico", "b": "southwest", "from": 900, "direction": "both"}
+    ]
+  },
+  "andean-exchange": {
+    "legs": [
+      {"a": "central-andes", "b": "northern-andes", "direction": "both"},
+      {"a": "central-andes", "b": "chile-south-andes", "direction": "both"},
+      {"a": "central-andes", "b": "amazon", "direction": "both"},
+      {"a": "northern-andes", "b": "caribbean-south-coast", "direction": "both"},
+      {"a": "northern-andes", "b": "amazon", "direction": "both"},
+      {"a": "chile-south-andes", "b": "chaco-pampas", "direction": "both"}
+    ]
+  },
+  "mississippian-exchange": {
+    "legs": [
+      {"a": "mississippi-valley", "b": "southeast-woodlands", "direction": "both"},
+      {"a": "mississippi-valley", "b": "great-lakes", "direction": "both"},
+      {"a": "mississippi-valley", "b": "southern-plains", "direction": "both"},
+      {"a": "mississippi-valley", "b": "northern-plains", "direction": "both"},
+      {"a": "southeast-woodlands", "b": "mid-atlantic", "direction": "both"},
+      {"a": "southeast-woodlands", "b": "southern-plains", "direction": "both"},
+      {"a": "great-lakes", "b": "northeast-woodlands", "direction": "both"},
+      {"a": "great-lakes", "b": "northern-plains", "direction": "both"},
+      {"a": "northeast-woodlands", "b": "mid-atlantic", "direction": "both"}
+    ]
+  },
+  "southwest-exchange": {
+    "legs": [
+      {"a": "southwest", "b": "northwest-mexico", "direction": "both"},
+      {"a": "southwest", "b": "california-great-basin", "direction": "both"},
+      {"a": "southwest", "b": "southern-plains", "direction": "both"},
+      {"a": "northwest-mexico", "b": "central-mexico", "direction": "both"},
+      {"a": "california-great-basin", "b": "pacific-northwest", "direction": "both"}
+    ]
+  },
+  "north-european-exchange": {
+    "legs": [
+      {"a": "scandinavia", "b": "central-europe", "direction": "both"},
+      {"a": "scandinavia", "b": "british-isles", "from": 790, "direction": "both"},
+      {"a": "scandinavia", "b": "east-european-forest", "from": 750, "direction": "both"},
+      {"a": "scandinavia", "b": "iceland-faroe", "from": 870, "direction": "both"},
+      {"a": "scandinavia", "b": "northern-russia", "from": 870, "direction": "both"},
+      {"a": "iceland-faroe", "b": "british-isles", "direction": "both"},
+      {"a": "british-isles", "b": "gaul-france", "direction": "both"},
+      {"a": "british-isles", "b": "central-europe", "direction": "both"},
+      {"a": "gaul-france", "b": "central-europe", "direction": "both"},
+      {"a": "central-europe", "b": "east-european-forest", "direction": "both"},
+      {"a": "central-europe", "b": "italy", "from": -600, "direction": "both"},
+      {"a": "east-european-forest", "b": "northern-russia", "direction": "both"},
+      {"a": "east-european-forest", "b": "pontic-steppe", "direction": "both"}
+    ]
+  },
+  "pacific-voyaging": {
+    "legs": [
+      {"a": "new-guinea", "b": "melanesia", "direction": "both"},
+      {"a": "melanesia", "b": "western-polynesia", "direction": "both"},
+      {"a": "melanesia", "b": "micronesia", "direction": "both"},
+      {"a": "western-polynesia", "b": "eastern-polynesia", "from": 800, "to": 1450, "refs": ["kn-rolett"], "direction": "both"},
+      {"a": "western-polynesia", "b": "eastern-polynesia", "from": 1451, "to": 1800, "contact": "hypothetical", "refs": ["kn-rolett"], "note": {"en": "Long voyages declined after about 1450.", "cs": "Dálkové plavby po roce 1450 upadaly."}, "direction": "both"},
+      {"a": "eastern-polynesia", "b": "hawaii", "from": 1000, "to": 1450, "refs": ["kn-rolett"], "direction": "both"},
+      {"a": "eastern-polynesia", "b": "new-zealand", "from": 1250, "to": 1450, "refs": ["kn-rolett"], "direction": "both"}
+    ]
+  },
+  "steppe-corridor": {
+    "legs": [
+      {"a": "mongolian-plateau", "b": "manchuria-amur", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "north-china", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "tarim-dzungaria", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "siberia-west", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "central-asia-steppe", "direction": "both"},
+      {"a": "central-asia-steppe", "b": "tarim-dzungaria", "direction": "both"},
+      {"a": "central-asia-steppe", "b": "siberia-west", "direction": "both"},
+      {"a": "central-asia-steppe", "b": "pontic-steppe", "direction": "both"},
+      {"a": "pontic-steppe", "b": "caucasus", "direction": "both"},
+      {"a": "pontic-steppe", "b": "east-european-forest", "direction": "both"}
+    ]
+  },
+  "east-asian-maritime": {
+    "legs": [
+      {"a": "korea", "b": "japan", "direction": "both"},
+      {"a": "korea", "b": "north-china", "direction": "both"},
+      {"a": "korea", "b": "manchuria-amur", "direction": "both"},
+      {"a": "korea", "b": "south-china", "from": 1000, "direction": "both"},
+      {"a": "japan", "b": "north-china", "direction": "both"},
+      {"a": "japan", "b": "south-china", "from": 600, "direction": "both"},
+      {"a": "japan", "b": "mainland-southeast-asia", "from": 1604, "to": 1635, "refs": ["kn-red-seal"], "direction": "both"},
+      {"a": "japan", "b": "philippines", "from": 1604, "to": 1635, "refs": ["kn-red-seal"], "direction": "a-knows-b"},
+      {"a": "north-china", "b": "south-china", "direction": "both"},
+      {"a": "north-china", "b": "manchuria-amur", "direction": "both"},
+      {"a": "south-china", "b": "mainland-southeast-asia", "direction": "both"},
+      {"a": "south-china", "b": "maritime-southeast-asia", "direction": "both"},
+      {"a": "south-china", "b": "philippines", "from": 980, "direction": "both"},
+      {"a": "mainland-southeast-asia", "b": "maritime-southeast-asia", "direction": "both"}
+    ]
+  },
+  "caribbean-sea-lanes": {
+    "unlinked": [
+      {"area": "maya-yucatan", "reason": {"en": "No dated evidence of regular contact was found.", "cs": "Datovaný doklad pravidelného kontaktu jsme nenašli."}}
+    ],
+    "legs": [
+      {"a": "greater-antilles", "b": "lesser-antilles", "direction": "both"},
+      {"a": "lesser-antilles", "b": "caribbean-south-coast", "direction": "both"},
+      {"a": "lesser-antilles", "b": "guianas-orinoco", "direction": "both"},
+      {"a": "caribbean-south-coast", "b": "guianas-orinoco", "direction": "both"},
+      {"a": "caribbean-south-coast", "b": "central-america", "direction": "both"}
+    ]
+  },
+  "zambezi-gold-ivory": {
+    "unlinked": [
+      {"area": "east-african-lakes", "reason": {"en": "No dated link between the lakes and the gold trade was found.", "cs": "Datované spojení mezi jezerní oblastí a obchodem se zlatem jsme nenašli."}}
+    ],
+    "legs": [
+      {"a": "zambezi-southeast-africa", "b": "swahili-coast", "refs": ["kn-battuta"], "direction": "both"},
+      {"a": "zambezi-southeast-africa", "b": "southern-africa", "direction": "both"},
+      {"a": "zambezi-southeast-africa", "b": "angola-congo-south", "direction": "both"}
+    ]
+  },
+  "amazon-orinoco-rivers": {
+    "legs": [
+      {"a": "amazon", "b": "guianas-orinoco", "direction": "both"},
+      {"a": "amazon", "b": "central-andes", "direction": "both"},
+      {"a": "amazon", "b": "atlantic-brazil", "direction": "both"},
+      {"a": "amazon", "b": "brazilian-interior", "direction": "both"},
+      {"a": "guianas-orinoco", "b": "caribbean-south-coast", "direction": "both"}
+    ]
+  },
+  "northern-plains-fur-trade": {
+    "origins": ["northern-plains"],
+    "legs": [
+      {"a": "northern-plains", "b": "great-lakes", "direction": "both"},
+      {"a": "northern-plains", "b": "subarctic-canada", "direction": "both"},
+      {"a": "northern-plains", "b": "northeast-woodlands", "direction": "both"},
+      {"a": "northern-plains", "b": "british-isles", "direction": "both"},
+      {"a": "northern-plains", "b": "gaul-france", "direction": "both"},
+      {"a": "great-lakes", "b": "northeast-woodlands", "direction": "both"},
+      {"a": "great-lakes", "b": "subarctic-canada", "direction": "both"}
+    ]
+  },
+  "southern-plains-spanish-trade": {
+    "origins": ["southern-plains"],
+    "legs": [
+      {"a": "southern-plains", "b": "southwest", "direction": "both"},
+      {"a": "southern-plains", "b": "iberia", "direction": "both"},
+      {"a": "southwest", "b": "northwest-mexico", "direction": "both"}
+    ]
+  }
+}

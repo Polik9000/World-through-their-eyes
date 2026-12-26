@@ -33,12 +33,18 @@ export interface Claim {
   /** Only on modelled (never authored) claims of the local-perspective layer: how the estimate was made. */
   recon?: ReconBasis
 }
-export type ReconRing = 'information' | 'home' | 'adjacent' | 'network' | 'network_extended' | 'society' | 'individual'
+export type ReconRing = 'information' | 'origin' | 'home' | 'adjacent' | 'network' | 'network_extended' | 'society' | 'individual' | 'memory' | 'record'
 export interface ReconBasis { tier: 'probable' | 'hypothetical'; ring: ReconRing; zoneId: string; role: string; networkId?: string; contextClaim?: string; basisKinds: string[]
   /** Distance from the figure to the nearest edge of the area (0 inside), when the estimate depends on where the figure stands. */
   distanceKm?: number
-  /** Level of the contact that links the area to the observer's society: attested, probable or only a hypothetical possibility. */
-  contact?: 'attested' | 'probable' | 'hypothetical' }
+  /** Weakest contact on the way between the area and the observer's society: attested, probable or only a hypothetical possibility. */
+  contact?: 'attested' | 'probable' | 'hypothetical'
+  /** Exchange network: the areas on the way, from the observer's side, and the last year the intermediary could have heard, when their own dealings had ended. */
+  path?: string[]; legIndices?: number[]; legs?: number; recalledFrom?: number
+  /** Ring "memory": when people here last had it at first hand, how, and which society that was. */
+  memory?: { lastYear: number; state: 'witnesses' | 'handed_down'; ring: ReconRing | 'documented'; zoneId: string; networkId?: string }
+  /** Ring "record": the text, map, archive or tradition, and the copy these people could use. */
+  record?: { carrierId: string; copyId: string; state: 'dated' | 'assumed' } }
 export interface Perspective {
   id: string; type: PerspectiveType; name: string; shortName: string; existsFrom: number; existsTo: number; existenceNote: string; description: string
   communityIds?: string[]; members?: string[]

@@ -15,6 +15,7 @@ import CompareKey, { overlayKinds } from '../../src/components/CompareKey'
 import FigurePanel from '../../src/components/FigurePanel'
 import { areaFeatureId, buildObserver, localIdOf, type Evidence, type LocalCtx } from '../../src/lib/local'
 import { zoneOf, type Land, type Settlement } from '../../src/lib/settlement'
+import { withKnowledgeSources } from '../../src/lib/knowledge/model'
 import type { Atlas } from '../../src/lib/types'
 
 const raw = normalise(loadRaw()) as Record<string, unknown>
@@ -23,7 +24,8 @@ atlas.scenarioIndex = (raw.scenarios as { templates: any[] }).templates.map((t) 
 const index = buildIndex(atlas)
 // the app uses public/data/geometry.json (with historical helper shapes and the knowledge areas of the reconstruction layer)
 const geo = JSON.parse(fs.readFileSync('public/data/geometry.json', 'utf8')) as GeoJSON.FeatureCollection
-const S = JSON.parse(fs.readFileSync('public/data/settlement.json', 'utf8')) as Settlement
+// ... and joins the sources of the knowledge model to those of the settlement data when it loads them
+const S = withKnowledgeSources(JSON.parse(fs.readFileSync('public/data/settlement.json', 'utf8')) as Settlement)
 const land = JSON.parse(fs.readFileSync('public/data/land.json', 'utf8')) as Land
 const ctx: LocalCtx = { index, S, geometry: geo }
 const ROME = { lon: 12.5, lat: 41.9 }, LUOYANG = { lon: 112.45, lat: 34.62 }, ATHENS = { lon: 23.73, lat: 37.98 }, TENOCH = { lon: -99.13, lat: 19.43 }, CHICAGO = { lon: -87.6, lat: 41.9 }, BEIJING = { lon: 116.4, lat: 39.9 }
@@ -280,24 +282,33 @@ describe('Directed information channels', () => {
     const travel=at(plains,1791,'traveller').observer!
     expect(travel.reachKm).toBe(at(plains,1791,'merchant').observer!.reachKm)
     expect(travel.resolution.features.has(target)).toBe(false)
-    expect(at(east,1800,'traveller').observer!.resolution.features.get(target)?.tier).toBe('hypothetical')
+    // The letters of 1800 carry less for a traveller than for a merchant. What travellers did have is the memory of emigrants from before the Revolution,
+    // and once it is gone only the letters are left.
+    const link=(year:number)=>{ const f=at(east,year,'traveller').observer!.resolution.features.get(target); return [f?.tier,f?.primary.claim.recon?.ring] }
+    expect(link(1800)).toEqual(['probable','memory'])
+    expect(link(1806)).toEqual(['hypothetical','information'])
     expect(at(east,1800,'merchant').observer!.resolution.features.get(target)?.tier).toBe('probable')
     expect(decodeState(encodeState({...DEFAULT_STATE,figure:east,role:'traveller'})).role).toBe('traveller')
   })
-  it('does not generalise the 1710 delegation to a society or other years', () => {
+  it('does not generalise the 1710 delegation to a society, to earlier years or beyond one generation', () => {
     const person=(year:number,ev:Evidence='reconstruction') =>
       figureAt(ctx,land,{lon:-75,lat:43},year,'official',ev,'en','haudenosaunee').observer!
     expect(person(1710).zone.id).toBe('haudenosaunee')
     expect(person(1710).resolution.features.get('area-british-isles')?.tier).toBe('hypothetical')
-    for(const o of [person(1709),person(1711),person(1710,'attested')])
+    for(const o of [person(1709),person(1710,'attested'),person(1711,'attested')])
       expect(o.resolution.features.has('area-british-isles')).toBe(false)
+    // The envoys did not forget London on their way home. As the reach of their report is only a hypothesis, the model keeps it for one generation.
+    for(const year of [1711,1740]) expect(person(year).resolution.features.get('area-british-isles')).toMatchObject({tier:'hypothetical',primary:{claim:{recon:{ring:'memory',memory:{lastYear:1710}}}}})
+    expect(person(1741).resolution.features.has('area-british-isles')).toBe(false)
   })
-  it('limits news of the cable to the event year', () => {
+  it('dates news of the cable to the event and lets it fade within a generation', () => {
     const london={lon:-.12,lat:51.51}
     const news=(y:number)=>at(london,y,'scholar').observer!.resolution.features.get('area-northeast-woodlands')
     expect(news(1865)).toBeUndefined()
     expect(news(1866)?.tier).toBe('hypothetical')
-    expect(news(1867)).toBeUndefined()
+    expect(news(1866)?.primary.claim.recon?.ring).toBe('information')
+    for (const year of [1867,1896]) expect(news(year)?.primary.claim.recon?.memory?.lastYear).toBe(1866)
+    expect(news(1897)).toBeUndefined()
   })
   it('distinguishes Philadelphia, Indigenous neighbours, and the Plains', () => {
     const target = 'area-british-isles'

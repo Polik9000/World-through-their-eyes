@@ -1,0 +1,943 @@
+{
+  "decades": [1950,2020],
+  "areas": {
+    "arctic-na": { "countries": ["CAN"], "partial": true, "from": 1870, "series": [
+      {"decade":1950,"low":99.9906,"high":99.9906},
+      {"decade":1960,"low":99.9923,"high":99.9923},
+      {"decade":1970,"low":99.9939,"high":99.9939},
+      {"decade":1980,"low":99.9957,"high":99.9957},
+      {"decade":1990,"low":99.9968,"high":99.9968},
+      {"decade":2000,"low":99.9976,"high":99.9976},
+      {"decade":2010,"low":99.9982,"high":99.9982},
+      {"decade":2020,"low":99.9902,"high":99.9902}
+    ] },
+    "alaska-southwest": { "countries": ["USA"], "partial": true, "from": 1870, "series": [
+      {"decade":1950,"low":95.9101,"high":95.9101},
+      {"decade":1960,"low":96.5437,"high":96.5437},
+      {"decade":1970,"low":97.2433,"high":97.2433},
+      {"decade":1980,"low":97.798,"high":97.798},
+      {"decade":1990,"low":98.1965,"high":98.1965},
+      {"decade":2000,"low":98.5514,"high":98.5514},
+      {"decade":2010,"low":98.8564,"high":98.8564},
+      {"decade":2020,"low":99.1009,"high":99.1009}
+    ] },
+    "subarctic-canada": { "countries": ["CAN"], "partial": true, "from": 1870, "series": [
+      {"decade":1950,"low":99.9906,"high":99.9906},
+      {"decade":1960,"low":99.9923,"high":99.9923},
+      {"decade":1970,"low":99.9939,"high":99.9939},
+      {"decade":1980,"low":99.9957,"high":99.9957},
+      {"decade":1990,"low":99.9968,"high":99.9968},
+      {"decade":2000,"low":99.9976,"high":99.9976},
+      {"decade":2010,"low":99.9982,"high":99.9982},
+      {"decade":2020,"low":99.9902,"high":99.9902}
+    ] },
+    "pacific-northwest": { "countries": ["USA","CAN"], "from": 1860, "series": [
+      {"decade":1950,"low":95.9101,"high":99.9906},
+      {"decade":1960,"low":96.5437,"high":99.9923},
+      {"decade":1970,"low":97.2433,"high":99.9939},
+      {"decade":1980,"low":97.798,"high":99.9957},
+      {"decade":1990,"low":98.1965,"high":99.9968},
+      {"decade":2000,"low":98.5514,"high":99.9976},
+      {"decade":2010,"low":98.8564,"high":99.9982},
+      {"decade":2020,"low":99.1009,"high":99.9902}
+    ] },
+    "california-great-basin": { "countries": ["USA"], "from": 1850, "series": [
+      {"decade":1950,"low":95.9101,"high":95.9101},
+      {"decade":1960,"low":96.5437,"high":96.5437},
+      {"decade":1970,"low":97.2433,"high":97.2433},
+      {"decade":1980,"low":97.798,"high":97.798},
+      {"decade":1990,"low":98.1965,"high":98.1965},
+      {"decade":2000,"low":98.5514,"high":98.5514},
+      {"decade":2010,"low":98.8564,"high":98.8564},
+      {"decade":2020,"low":99.1009,"high":99.1009}
+    ] },
+    "northern-plains": { "countries": ["USA","CAN"], "from": 1890, "series": [
+      {"decade":1950,"low":95.9101,"high":99.9906},
+      {"decade":1960,"low":96.5437,"high":99.9923},
+      {"decade":1970,"low":97.2433,"high":99.9939},
+      {"decade":1980,"low":97.798,"high":99.9957},
+      {"decade":1990,"low":98.1965,"high":99.9968},
+      {"decade":2000,"low":98.5514,"high":99.9976},
+      {"decade":2010,"low":98.8564,"high":99.9982},
+      {"decade":2020,"low":99.1009,"high":99.9902}
+    ] },
+    "southern-plains": { "countries": ["USA"], "from": 1890, "series": [
+      {"decade":1950,"low":95.9101,"high":95.9101},
+      {"decade":1960,"low":96.5437,"high":96.5437},
+      {"decade":1970,"low":97.2433,"high":97.2433},
+      {"decade":1980,"low":97.798,"high":97.798},
+      {"decade":1990,"low":98.1965,"high":98.1965},
+      {"decade":2000,"low":98.5514,"high":98.5514},
+      {"decade":2010,"low":98.8564,"high":98.8564},
+      {"decade":2020,"low":99.1009,"high":99.1009}
+    ] },
+    "southwest": { "countries": ["USA"], "from": 1910, "series": [
+      {"decade":1950,"low":95.9101,"high":95.9101},
+      {"decade":1960,"low":96.5437,"high":96.5437},
+      {"decade":1970,"low":97.2433,"high":97.2433},
+      {"decade":1980,"low":97.798,"high":97.798},
+      {"decade":1990,"low":98.1965,"high":98.1965},
+      {"decade":2000,"low":98.5514,"high":98.5514},
+      {"decade":2010,"low":98.8564,"high":98.8564},
+      {"decade":2020,"low":99.1009,"high":99.1009}
+    ] },
+    "great-lakes": { "countries": ["USA","CAN"], "series": [
+      {"decade":1950,"low":95.9101,"high":99.9906},
+      {"decade":1960,"low":96.5437,"high":99.9923},
+      {"decade":1970,"low":97.2433,"high":99.9939},
+      {"decade":1980,"low":97.798,"high":99.9957},
+      {"decade":1990,"low":98.1965,"high":99.9968},
+      {"decade":2000,"low":98.5514,"high":99.9976},
+      {"decade":2010,"low":98.8564,"high":99.9982},
+      {"decade":2020,"low":99.1009,"high":99.9902}
+    ] },
+    "northeast-woodlands": { "countries": ["USA","CAN"], "series": [
+      {"decade":1950,"low":95.9101,"high":99.9906},
+      {"decade":1960,"low":96.5437,"high":99.9923},
+      {"decade":1970,"low":97.2433,"high":99.9939},
+      {"decade":1980,"low":97.798,"high":99.9957},
+      {"decade":1990,"low":98.1965,"high":99.9968},
+      {"decade":2000,"low":98.5514,"high":99.9976},
+      {"decade":2010,"low":98.8564,"high":99.9982},
+      {"decade":2020,"low":99.1009,"high":99.9902}
+    ] },
+    "mid-atlantic": { "countries": ["USA"], "series": [
+      {"decade":1950,"low":95.9101,"high":95.9101},
+      {"decade":1960,"low":96.5437,"high":96.5437},
+      {"decade":1970,"low":97.2433,"high":97.2433},
+      {"decade":1980,"low":97.798,"high":97.798},
+      {"decade":1990,"low":98.1965,"high":98.1965},
+      {"decade":2000,"low":98.5514,"high":98.5514},
+      {"decade":2010,"low":98.8564,"high":98.8564},
+      {"decade":2020,"low":99.1009,"high":99.1009}
+    ] },
+    "mississippi-valley": { "countries": ["USA"], "series": [
+      {"decade":1950,"low":95.9101,"high":95.9101},
+      {"decade":1960,"low":96.5437,"high":96.5437},
+      {"decade":1970,"low":97.2433,"high":97.2433},
+      {"decade":1980,"low":97.798,"high":97.798},
+      {"decade":1990,"low":98.1965,"high":98.1965},
+      {"decade":2000,"low":98.5514,"high":98.5514},
+      {"decade":2010,"low":98.8564,"high":98.8564},
+      {"decade":2020,"low":99.1009,"high":99.1009}
+    ] },
+    "southeast-woodlands": { "countries": ["USA"], "series": [
+      {"decade":1950,"low":95.9101,"high":95.9101},
+      {"decade":1960,"low":96.5437,"high":96.5437},
+      {"decade":1970,"low":97.2433,"high":97.2433},
+      {"decade":1980,"low":97.798,"high":97.798},
+      {"decade":1990,"low":98.1965,"high":98.1965},
+      {"decade":2000,"low":98.5514,"high":98.5514},
+      {"decade":2010,"low":98.8564,"high":98.8564},
+      {"decade":2020,"low":99.1009,"high":99.1009}
+    ] },
+    "northwest-mexico": { "countries": ["MEX"], "series": [
+      {"decade":1950,"low":31.7216,"high":31.7216},
+      {"decade":1960,"low":46.4789,"high":46.4789},
+      {"decade":1970,"low":61.2861,"high":61.2861},
+      {"decade":1980,"low":73.1161,"high":82.99,"basis":"mixed"},
+      {"decade":1990,"low":82.3395,"high":87.56,"basis":"mixed"},
+      {"decade":2000,"low":88.1041,"high":90.54,"basis":"mixed"},
+      {"decade":2010,"low":92.0667,"high":93.07,"basis":"mixed"},
+      {"decade":2020,"low":94.8621,"high":95.25,"basis":"mixed"}
+    ] },
+    "central-mexico": { "countries": ["MEX"], "series": [
+      {"decade":1950,"low":31.7216,"high":31.7216},
+      {"decade":1960,"low":46.4789,"high":46.4789},
+      {"decade":1970,"low":61.2861,"high":61.2861},
+      {"decade":1980,"low":73.1161,"high":82.99,"basis":"mixed"},
+      {"decade":1990,"low":82.3395,"high":87.56,"basis":"mixed"},
+      {"decade":2000,"low":88.1041,"high":90.54,"basis":"mixed"},
+      {"decade":2010,"low":92.0667,"high":93.07,"basis":"mixed"},
+      {"decade":2020,"low":94.8621,"high":95.25,"basis":"mixed"}
+    ] },
+    "oaxaca-veracruz": { "countries": ["MEX"], "series": [
+      {"decade":1950,"low":31.7216,"high":31.7216},
+      {"decade":1960,"low":46.4789,"high":46.4789},
+      {"decade":1970,"low":61.2861,"high":61.2861},
+      {"decade":1980,"low":73.1161,"high":82.99,"basis":"mixed"},
+      {"decade":1990,"low":82.3395,"high":87.56,"basis":"mixed"},
+      {"decade":2000,"low":88.1041,"high":90.54,"basis":"mixed"},
+      {"decade":2010,"low":92.0667,"high":93.07,"basis":"mixed"},
+      {"decade":2020,"low":94.8621,"high":95.25,"basis":"mixed"}
+    ] },
+    "maya-yucatan": { "countries": ["MEX","GTM","BLZ"], "series": [
+      {"decade":1950,"low":31.1919,"high":58.4726},
+      {"decade":1960,"low":34.8523,"high":67.5351},
+      {"decade":1970,"low":40.7658,"high":76.0331},
+      {"decade":1980,"low":48.7378,"high":83.4204,"basis":"mixed"},
+      {"decade":1990,"low":57.4077,"high":88.3698,"basis":"mixed"},
+      {"decade":2000,"low":64.21,"high":92.3023,"basis":"mixed","asOf":1994},
+      {"decade":2010,"low":69.1,"high":94.9045,"basis":"mixed","asOf":2002},
+      {"decade":2020,"low":80.81,"high":96.6236,"basis":"mixed","asOf":2015}
+    ] },
+    "central-america": { "countries": ["HND","NIC","CRI","PAN","SLV","GTM"], "series": [
+      {"decade":1950,"low":29.0203,"high":74.5146},
+      {"decade":1960,"low":34.8523,"high":79.5765},
+      {"decade":1970,"low":40.7658,"high":85.3446},
+      {"decade":1980,"low":48.7378,"high":89.9142,"basis":"mixed"},
+      {"decade":1990,"low":57.4077,"high":92.63,"basis":"mixed","asOf":1984},
+      {"decade":2000,"low":64.21,"high":94.87,"basis":"mixed","asOf":1992},
+      {"decade":2010,"low":69.1,"high":96.1945,"basis":"mixed","asOf":2002},
+      {"decade":2020,"low":80.81,"high":97.41,"basis":"mixed","asOf":2011}
+    ] },
+    "greater-antilles": { "countries": ["CUB","HTI","DOM","JAM"], "series": [
+      {"decade":1950,"low":14.1354,"high":90.3499},
+      {"decade":1960,"low":17.4918,"high":93.1042},
+      {"decade":1970,"low":22.1389,"high":95.1454},
+      {"decade":1980,"low":29.6028,"high":97.0781},
+      {"decade":1990,"low":34.73,"high":98.2962,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":54.4792,"high":99.0154,"basis":"mixed","asOf":1999},
+      {"decade":2010,"low":58.74,"high":99.8,"basis":"mixed","asOf":2002},
+      {"decade":2020,"low":68.01,"high":99.5631,"basis":"mixed","asOf":2017}
+    ] },
+    "lesser-antilles": { "countries": ["BRB","TTO"], "series": [
+      {"decade":1950,"low":73.9637,"high":73.9637,"missing":1},
+      {"decade":1960,"low":82.7477,"high":82.7477,"missing":1},
+      {"decade":1970,"low":88.3975,"high":99.27,"basis":"mixed","incompleteSchool":true},
+      {"decade":1980,"low":93.3215,"high":94.97,"basis":"mixed","missing":1},
+      {"decade":1990,"low":95.9142,"high":96.94,"basis":"mixed","missing":1},
+      {"decade":2000,"low":97.5406,"high":97.5406,"missing":1},
+      {"decade":2010,"low":98.3278,"high":98.3278,"missing":1},
+      {"decade":2020,"low":96.1971,"high":98.7918}
+    ] },
+    "caribbean-south-coast": { "countries": ["COL","VEN"], "series": [
+      {"decade":1950,"low":53.9206,"high":63.9852},
+      {"decade":1960,"low":65.1741,"high":70.0882},
+      {"decade":1970,"low":75.6758,"high":77.3069},
+      {"decade":1980,"low":83.5621,"high":83.7064},
+      {"decade":1990,"low":88.0028,"high":89.83,"basis":"mixed"},
+      {"decade":2000,"low":91.013,"high":92.2111,"basis":"mixed","asOf":1996},
+      {"decade":2010,"low":93.2122,"high":95.3924,"basis":"mixed"},
+      {"decade":2020,"low":94.8524,"high":97.1837,"basis":"mixed","asOf":2017}
+    ] },
+    "northern-andes": { "countries": ["COL","ECU"], "series": [
+      {"decade":1950,"low":56.875,"high":63.9852},
+      {"decade":1960,"low":64.055,"high":70.0882},
+      {"decade":1970,"low":72.5527,"high":77.3069},
+      {"decade":1980,"low":80.1746,"high":83.7064},
+      {"decade":1990,"low":85.874,"high":88.3,"basis":"mixed"},
+      {"decade":2000,"low":89.645,"high":91.21,"basis":"mixed","asOf":1996},
+      {"decade":2010,"low":91.85,"high":93.37,"basis":"mixed"},
+      {"decade":2020,"low":93.63,"high":95.64,"basis":"mixed"}
+    ] },
+    "central-andes": { "countries": ["PER","BOL"], "series": [
+      {"decade":1950,"low":35.4672,"high":57.6206},
+      {"decade":1960,"low":47.8805,"high":64.7722},
+      {"decade":1970,"low":60.4855,"high":73.0751},
+      {"decade":1980,"low":63.21,"high":80.8541,"basis":"mixed","asOf":1976},
+      {"decade":1990,"low":81.6287,"high":87.0511,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":79.99,"high":90.9646,"basis":"mixed","asOf":1992},
+      {"decade":2010,"low":89.59,"high":93.3206,"basis":"mixed","asOf":2007},
+      {"decade":2020,"low":93.85,"high":95.6925,"basis":"mixed"}
+    ] },
+    "amazon": { "countries": ["BRA","PER"], "partial": true, "series": [
+      {"decade":1950,"low":52.2035,"high":57.6206},
+      {"decade":1960,"low":59.9503,"high":64.7722},
+      {"decade":1970,"low":68.6884,"high":73.0751},
+      {"decade":1980,"low":74.59,"high":80.8541,"basis":"mixed"},
+      {"decade":1990,"low":81.92,"high":87.0511,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":86.37,"high":90.9646,"basis":"mixed","asOf":1993},
+      {"decade":2010,"low":89.59,"high":93.3206,"basis":"mixed","asOf":2007},
+      {"decade":2020,"low":93.4731,"high":95.6155,"basis":"mixed"}
+    ] },
+    "guianas-orinoco": { "countries": ["GUY","VEN"], "series": [
+      {"decade":1950,"low":53.9206,"high":71.6227},
+      {"decade":1960,"low":65.1741,"high":81.5657},
+      {"decade":1970,"low":75.6758,"high":88.8344},
+      {"decade":1980,"low":83.5621,"high":93.4948},
+      {"decade":1990,"low":88.7281,"high":95.8518,"basis":"mixed"},
+      {"decade":2000,"low":92.2111,"high":97.115},
+      {"decade":2010,"low":94.6085,"high":97.9014,"basis":"mixed"},
+      {"decade":2020,"low":85.64,"high":98.4347,"basis":"mixed","asOf":2017}
+    ] },
+    "atlantic-brazil": { "countries": ["BRA"], "series": [
+      {"decade":1950,"low":52.2035,"high":52.2035},
+      {"decade":1960,"low":59.9503,"high":59.9503},
+      {"decade":1970,"low":68.6884,"high":68.6884},
+      {"decade":1980,"low":74.59,"high":77.0117,"basis":"mixed"},
+      {"decade":1990,"low":82.9833,"high":82.9833},
+      {"decade":2000,"low":86.37,"high":87.6789,"basis":"mixed"},
+      {"decade":2010,"low":90.38,"high":91.1346,"basis":"mixed"},
+      {"decade":2020,"low":93.4731,"high":94.7444,"basis":"mixed"}
+    ] },
+    "brazilian-interior": { "countries": ["BRA"], "series": [
+      {"decade":1950,"low":52.2035,"high":52.2035},
+      {"decade":1960,"low":59.9503,"high":59.9503},
+      {"decade":1970,"low":68.6884,"high":68.6884},
+      {"decade":1980,"low":74.59,"high":77.0117,"basis":"mixed"},
+      {"decade":1990,"low":82.9833,"high":82.9833},
+      {"decade":2000,"low":86.37,"high":87.6789,"basis":"mixed"},
+      {"decade":2010,"low":90.38,"high":91.1346,"basis":"mixed"},
+      {"decade":2020,"low":93.4731,"high":94.7444,"basis":"mixed"}
+    ] },
+    "chaco-pampas": { "countries": ["ARG","PRY","URY"], "series": [
+      {"decade":1950,"low":65.8508,"high":83.0503},
+      {"decade":1960,"low":77.0367,"high":87.5983},
+      {"decade":1970,"low":85.2187,"high":91.1373},
+      {"decade":1980,"low":89.5926,"high":93.91,"basis":"mixed","asOf":1975},
+      {"decade":1990,"low":78.46,"high":95.796,"basis":"mixed","asOf":1982},
+      {"decade":2000,"low":90.27,"high":97.2987,"basis":"mixed","asOf":1991},
+      {"decade":2010,"low":93.87,"high":98.5632,"basis":"mixed","asOf":2001},
+      {"decade":2020,"low":94.54,"high":99.2671,"basis":"mixed"}
+    ] },
+    "chile-south-andes": { "countries": ["CHL"], "series": [
+      {"decade":1950,"low":78.6746,"high":78.6746},
+      {"decade":1960,"low":83.4439,"high":83.4439},
+      {"decade":1970,"low":88.0997,"high":88.0997},
+      {"decade":1980,"low":91.9088,"high":91.9088},
+      {"decade":1990,"low":91.13,"high":94.463,"basis":"mixed","asOf":1982},
+      {"decade":2000,"low":94.29,"high":96.2198,"basis":"mixed","asOf":1992},
+      {"decade":2010,"low":95.72,"high":97.4655,"basis":"mixed","asOf":2002},
+      {"decade":2020,"low":96.4,"high":98.349,"basis":"mixed","asOf":2017}
+    ] },
+    "patagonia": { "countries": ["ARG","CHL"], "series": [
+      {"decade":1950,"low":78.6746,"high":83.0503},
+      {"decade":1960,"low":83.4439,"high":87.5983},
+      {"decade":1970,"low":88.0997,"high":91.1373},
+      {"decade":1980,"low":91.9088,"high":93.91,"basis":"mixed"},
+      {"decade":1990,"low":91.13,"high":95.796,"basis":"mixed","asOf":1982},
+      {"decade":2000,"low":94.29,"high":97.1926,"basis":"mixed","asOf":1991},
+      {"decade":2010,"low":95.72,"high":98.1271,"basis":"mixed","asOf":2001},
+      {"decade":2020,"low":96.4,"high":99.14,"basis":"mixed","asOf":2017}
+    ] },
+    "iberia": { "countries": ["ESP","PRT"], "series": [
+      {"decade":1950,"low":46.558,"high":78.9796},
+      {"decade":1960,"low":53.9175,"high":84.7882},
+      {"decade":1970,"low":62.78,"high":89.6114},
+      {"decade":1980,"low":71.6339,"high":93.2888},
+      {"decade":1990,"low":78.7634,"high":95.6213,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":84.7922,"high":97.1304,"basis":"mixed","asOf":1991},
+      {"decade":2010,"low":89.3125,"high":98.0746,"basis":"mixed"},
+      {"decade":2020,"low":92.9956,"high":98.6441,"basis":"mixed","asOf":2011}
+    ] },
+    "gaul-france": { "countries": ["FRA","BEL"], "series": [
+      {"decade":1950,"low":77.3053,"high":91.8282},
+      {"decade":1960,"low":81.5167,"high":93.7217},
+      {"decade":1970,"low":86.0341,"high":95.3527},
+      {"decade":1980,"low":89.9033,"high":96.4565},
+      {"decade":1990,"low":92.7523,"high":97.2633},
+      {"decade":2000,"low":94.931,"high":97.8152},
+      {"decade":2010,"low":96.6778,"high":98.2438},
+      {"decade":2020,"low":97.9027,"high":98.5816}
+    ] },
+    "british-isles": { "countries": ["GBR","IRL"], "series": [
+      {"decade":1950,"low":99.9917,"high":100},
+      {"decade":1960,"low":99.9923,"high":100},
+      {"decade":1970,"low":99.9931,"high":100},
+      {"decade":1980,"low":99.9939,"high":100},
+      {"decade":1990,"low":99.9948,"high":100},
+      {"decade":2000,"low":99.9956,"high":100},
+      {"decade":2010,"low":99.9963,"high":100},
+      {"decade":2020,"low":99.9896,"high":99.9898}
+    ] },
+    "scandinavia": { "countries": ["DNK","NOR","SWE","FIN"], "series": [
+      {"decade":1950,"low":99.599,"high":99.9929},
+      {"decade":1960,"low":99.5907,"high":99.9935},
+      {"decade":1970,"low":99.5746,"high":99.9942},
+      {"decade":1980,"low":99.5863,"high":99.9955},
+      {"decade":1990,"low":99.6154,"high":99.9975},
+      {"decade":2000,"low":99.6401,"high":99.9986},
+      {"decade":2010,"low":99.6777,"high":99.9987},
+      {"decade":2020,"low":99.7341,"high":99.9906}
+    ] },
+    "iceland-faroe": { "countries": ["ISL"], "series": [
+      {"decade":1950,"low":75.2798,"high":75.2798},
+      {"decade":1960,"low":85.2604,"high":85.2604},
+      {"decade":1970,"low":93.2749,"high":93.2749},
+      {"decade":1980,"low":97.6263,"high":97.6263},
+      {"decade":1990,"low":99.4751,"high":99.4751},
+      {"decade":2000,"low":99.9533,"high":99.9533},
+      {"decade":2010,"low":99.9602,"high":99.9602},
+      {"decade":2020,"low":99.9662,"high":99.9662}
+    ] },
+    "italy": { "countries": ["ITA","MLT"], "series": [
+      {"decade":1950,"low":82.0554,"high":87.2088},
+      {"decade":1960,"low":85.8212,"high":90.9382},
+      {"decade":1970,"low":89.738,"high":93.8596},
+      {"decade":1980,"low":92.7108,"high":96.0423},
+      {"decade":1990,"low":86.93,"high":97.5091,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":87.87,"high":98.3758,"basis":"mixed","asOf":1995},
+      {"decade":2010,"low":92.36,"high":98.9836,"basis":"mixed","asOf":2001},
+      {"decade":2020,"low":93.31,"high":99.3635,"basis":"mixed","asOf":2011}
+    ] },
+    "central-europe": { "countries": ["DEU","AUT","CZE","POL","HUN","NLD","CHE"], "series": [
+      {"decade":1950,"low":89.4914,"high":99.9985},
+      {"decade":1960,"low":92.1313,"high":99.999},
+      {"decade":1970,"low":94.3316,"high":99.9992},
+      {"decade":1980,"low":95.6709,"high":99.9994,"basis":"mixed","asOf":1978},
+      {"decade":1990,"low":96.7634,"high":99.9996},
+      {"decade":2000,"low":97.5513,"high":99.9997},
+      {"decade":2010,"low":98.1289,"high":99.9997,"basis":"mixed","asOf":2001},
+      {"decade":2020,"low":98.4804,"high":99.9993,"basis":"mixed","asOf":2016}
+    ] },
+    "balkans-greece": { "countries": ["GRC","BGR","ROU","SRB","ALB"], "series": [
+      {"decade":1950,"low":31.4012,"high":84.8787},
+      {"decade":1960,"low":52.4895,"high":89.8964},
+      {"decade":1970,"low":69.6168,"high":93.5235},
+      {"decade":1980,"low":82.492,"high":95.941},
+      {"decade":1990,"low":89.087,"high":97.4673,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":92.61,"high":98.3664,"basis":"mixed","asOf":1991},
+      {"decade":2010,"low":93.91,"high":98.7406,"basis":"mixed","asOf":2001},
+      {"decade":2020,"low":97.3117,"high":99.48,"basis":"mixed","asOf":2011}
+    ] },
+    "pontic-steppe": { "countries": ["UKR","RUS"], "series": [
+      {"decade":1950,"low":60.4885,"high":97.5079},
+      {"decade":1960,"low":74.1515,"high":98.4574},
+      {"decade":1970,"low":82.2123,"high":99.1012},
+      {"decade":1980,"low":89.5697,"high":99.4629},
+      {"decade":1990,"low":95.0053,"high":99.6416,"basis":"mixed","asOf":1989},
+      {"decade":2000,"low":98.4317,"high":99.727},
+      {"decade":2010,"low":99.43,"high":99.7576,"basis":"mixed","asOf":2001},
+      {"decade":2020,"low":99.7631,"high":99.8459}
+    ] },
+    "east-european-forest": { "countries": ["RUS","BLR"], "series": [
+      {"decade":1950,"low":76.7946,"high":97.5079},
+      {"decade":1960,"low":86.9621,"high":98.4574},
+      {"decade":1970,"low":92.4891,"high":99.1012},
+      {"decade":1980,"low":96.2057,"high":99.4629},
+      {"decade":1990,"low":97.88,"high":99.6416,"basis":"mixed","asOf":1989},
+      {"decade":2000,"low":99.2689,"high":99.727,"basis":"mixed","asOf":1999},
+      {"decade":2010,"low":99.62,"high":99.7576,"basis":"mixed","asOf":2009},
+      {"decade":2020,"low":99.7631,"high":99.87,"basis":"mixed","asOf":2019}
+    ] },
+    "northern-russia": { "countries": ["RUS"], "series": [
+      {"decade":1950,"low":97.5079,"high":97.5079},
+      {"decade":1960,"low":98.4574,"high":98.4574},
+      {"decade":1970,"low":99.1012,"high":99.1012},
+      {"decade":1980,"low":99.4629,"high":99.4629},
+      {"decade":1990,"low":97.99,"high":99.6416,"basis":"mixed","asOf":1989},
+      {"decade":2000,"low":99.727,"high":99.727},
+      {"decade":2010,"low":99.68,"high":99.7576,"basis":"mixed"},
+      {"decade":2020,"low":99.7631,"high":99.7631}
+    ] },
+    "maghreb-libya": { "countries": ["MAR","DZA","TUN","LBY"], "series": [
+      {"decade":1950,"low":1.1555,"high":3.9173,"missing":1},
+      {"decade":1960,"low":5.193,"high":10.3927,"missing":1},
+      {"decade":1970,"low":14.7171,"high":23.8645,"missing":1},
+      {"decade":1980,"low":24.9428,"high":41.3606,"missing":1},
+      {"decade":1990,"low":30.26,"high":60.16,"basis":"mixed","asOf":1982,"incompleteSchool":true},
+      {"decade":2000,"low":41.59,"high":68.3524,"basis":"mixed","asOf":1994,"missing":1},
+      {"decade":2010,"low":56.08,"high":86.71,"basis":"mixed","asOf":2006,"incompleteSchool":true},
+      {"decade":2020,"low":64.26,"high":83.5045,"basis":"mixed","asOf":2014}
+    ] },
+    "sahara": { "countries": ["MLI","NER","DZA","LBY"], "partial": true, "series": [
+      {"decade":1950,"low":0.2671,"high":3.6424,"missing":1},
+      {"decade":1960,"low":0.7665,"high":9.0258,"missing":1},
+      {"decade":1970,"low":2.3604,"high":22.3437,"missing":1},
+      {"decade":1980,"low":5.6984,"high":38.2268,"basis":"mixed","asOf":1976,"missing":1},
+      {"decade":1990,"low":10.7998,"high":60.16,"basis":"mixed","asOf":1984,"incompleteSchool":true},
+      {"decade":2000,"low":16.2951,"high":68.154,"basis":"mixed","asOf":1998,"missing":1},
+      {"decade":2010,"low":23.8396,"high":86.71,"basis":"mixed","asOf":2005,"incompleteSchool":true},
+      {"decade":2020,"low":33.05,"high":82.3917,"basis":"mixed","asOf":2018}
+    ] },
+    "nile-egypt": { "countries": ["EGY"], "series": [
+      {"decade":1950,"low":17.8092,"high":17.8092},
+      {"decade":1960,"low":20.6661,"high":20.6661},
+      {"decade":1970,"low":26.9199,"high":26.9199},
+      {"decade":1980,"low":36.1306,"high":38.2,"basis":"mixed","asOf":1976},
+      {"decade":1990,"low":44.42,"high":46.9504,"basis":"mixed","asOf":1986},
+      {"decade":2000,"low":55.59,"high":58.1232,"basis":"mixed","asOf":1996},
+      {"decade":2010,"low":67.9206,"high":72.05,"basis":"mixed"},
+      {"decade":2020,"low":71.17,"high":76.4539,"basis":"mixed","asOf":2017}
+    ] },
+    "nubia-sudan": { "countries": ["SDN"], "series": [
+      {"decade":1950,"low":7.2492,"high":7.2492},
+      {"decade":1960,"low":11.2856,"high":11.2856},
+      {"decade":1970,"low":17.6419,"high":17.6419},
+      {"decade":1980,"low":26.3988,"high":26.3988},
+      {"decade":1990,"low":35.4254,"high":35.4254},
+      {"decade":2000,"low":44.8467,"high":61.35,"basis":"mixed"},
+      {"decade":2010,"low":53.4544,"high":53.52,"basis":"mixed","asOf":2008},
+      {"decade":2020,"low":61.0301,"high":61.0301}
+    ] },
+    "ethiopia-horn": { "countries": ["ETH","SOM"], "series": [
+      {"decade":1950,"low":4.5341,"high":9.1178},
+      {"decade":1960,"low":6.2132,"high":13.2541},
+      {"decade":1970,"low":8.6653,"high":19.1976},
+      {"decade":1980,"low":12.3943,"high":26.1404},
+      {"decade":1990,"low":18.2095,"high":32.4439},
+      {"decade":2000,"low":26.4524,"high":39.0542,"basis":"mixed","asOf":1994},
+      {"decade":2010,"low":37.6988,"high":44.8029,"basis":"mixed","asOf":2007},
+      {"decade":2020,"low":49.3809,"high":55.05,"basis":"mixed","asOf":2019}
+    ] },
+    "sahel-west": { "countries": ["SEN","MLI","NER","GMB"], "series": [
+      {"decade":1950,"low":0.2671,"high":3.6424},
+      {"decade":1960,"low":0.7665,"high":6.5264},
+      {"decade":1970,"low":2.3604,"high":11.762},
+      {"decade":1980,"low":5.6984,"high":17.9706,"basis":"mixed","asOf":1976},
+      {"decade":1990,"low":10.7998,"high":26.87,"basis":"mixed","asOf":1988},
+      {"decade":2000,"low":16.2951,"high":36.82,"basis":"mixed","asOf":1998},
+      {"decade":2010,"low":23.8396,"high":48.04,"basis":"mixed","asOf":2005},
+      {"decade":2020,"low":33.05,"high":60.8974,"basis":"mixed","asOf":2018}
+    ] },
+    "west-african-coast": { "countries": ["GHA","BEN","TGO","CIV","LBR","SLE","NGA"], "series": [
+      {"decade":1950,"low":1.9706,"high":20.5191},
+      {"decade":1960,"low":3.8409,"high":28.1287},
+      {"decade":1970,"low":7.7116,"high":39.0187},
+      {"decade":1980,"low":13.8898,"high":49.8129,"basis":"mixed","asOf":1979},
+      {"decade":1990,"low":21.3776,"high":57.1735,"basis":"mixed","asOf":1984},
+      {"decade":2000,"low":27.25,"high":65.2421,"basis":"mixed","asOf":1991},
+      {"decade":2010,"low":34.66,"high":73.0491,"basis":"mixed","asOf":2002},
+      {"decade":2020,"low":43.58,"high":80.1761,"basis":"mixed","asOf":2016}
+    ] },
+    "central-african-savanna": { "countries": ["CMR","SDN","CAF","TCD"], "series": [
+      {"decade":1950,"low":4.3798,"high":23.9957},
+      {"decade":1960,"low":6.5674,"high":31.0368},
+      {"decade":1970,"low":9.7981,"high":40.88},
+      {"decade":1980,"low":14.5752,"high":50.8425,"basis":"mixed","asOf":1975},
+      {"decade":1990,"low":21.3691,"high":59.232,"basis":"mixed","asOf":1988},
+      {"decade":2000,"low":25.65,"high":68.41,"basis":"mixed"},
+      {"decade":2010,"low":28.38,"high":73.4073,"basis":"mixed","asOf":2004},
+      {"decade":2020,"low":30.63,"high":78.7961,"basis":"mixed","asOf":2018}
+    ] },
+    "central-african-forest": { "countries": ["COD","CMR"], "series": [
+      {"decade":1950,"low":23.9957,"high":30.8961},
+      {"decade":1960,"low":31.0368,"high":40.2906},
+      {"decade":1970,"low":40.88,"high":50.7223},
+      {"decade":1980,"low":41.22,"high":61.0288,"basis":"mixed","asOf":1976},
+      {"decade":1990,"low":59.232,"high":71.0176},
+      {"decade":2000,"low":66.9877,"high":78.2033,"basis":"mixed"},
+      {"decade":2010,"low":67.17,"high":83.8738,"basis":"mixed","asOf":2001},
+      {"decade":2020,"low":72.55,"high":88.8858,"basis":"mixed","asOf":2018}
+    ] },
+    "east-african-lakes": { "countries": ["UGA","KEN"], "series": [
+      {"decade":1950,"low":24.7004,"high":28.0814},
+      {"decade":1960,"low":34.0851,"high":36.3228},
+      {"decade":1970,"low":45.8728,"high":46.3592},
+      {"decade":1980,"low":55.1718,"high":59.9419},
+      {"decade":1990,"low":64.7268,"high":71.4307},
+      {"decade":2000,"low":56.11,"high":82.23,"basis":"mixed","asOf":1991},
+      {"decade":2010,"low":73.21,"high":84.3961,"basis":"mixed"},
+      {"decade":2020,"low":72.43,"high":88.5993,"basis":"mixed","asOf":2019}
+    ] },
+    "swahili-coast": { "countries": ["KEN","MOZ","TZA"], "series": [
+      {"decade":1950,"low":10.6942,"high":24.7004},
+      {"decade":1960,"low":13.8097,"high":34.0851},
+      {"decade":1970,"low":17.8428,"high":46.3592},
+      {"decade":1980,"low":24.0227,"high":59.9419,"basis":"mixed"},
+      {"decade":1990,"low":30.5671,"high":71.4307,"basis":"mixed","asOf":1988},
+      {"decade":2000,"low":37.3126,"high":82.23,"basis":"mixed","asOf":1997},
+      {"decade":2010,"low":46.086,"high":84.3961,"basis":"mixed","asOf":2002},
+      {"decade":2020,"low":54.2452,"high":86.6148,"basis":"mixed"}
+    ] },
+    "zambezi-southeast-africa": { "countries": ["ZMB","ZWE","MWI","MOZ"], "series": [
+      {"decade":1950,"low":10.6942,"high":57.4786},
+      {"decade":1960,"low":13.8097,"high":62.5113},
+      {"decade":1970,"low":17.8428,"high":67.6917},
+      {"decade":1980,"low":24.0227,"high":72.8432,"basis":"mixed"},
+      {"decade":1990,"low":30.5671,"high":82.4315,"basis":"mixed","asOf":1982},
+      {"decade":2000,"low":37.3126,"high":88.3401,"basis":"mixed","asOf":1992},
+      {"decade":2010,"low":46.086,"high":91.0932,"basis":"mixed","asOf":2008},
+      {"decade":2020,"low":54.2452,"high":93.23,"basis":"mixed","asOf":2018}
+    ] },
+    "southern-africa": { "countries": ["ZAF","LSO","SWZ"], "series": [
+      {"decade":1950,"low":22.3383,"high":43.7346},
+      {"decade":1960,"low":33.3702,"high":55.9037},
+      {"decade":1970,"low":48.4902,"high":64.1139},
+      {"decade":1980,"low":55.33,"high":76.2,"basis":"mixed","asOf":1976},
+      {"decade":1990,"low":67.24,"high":81.723,"basis":"mixed","asOf":1986},
+      {"decade":2000,"low":81.66,"high":87.6541,"basis":"mixed","asOf":1996},
+      {"decade":2010,"low":66.1,"high":92.88,"basis":"mixed","asOf":2006},
+      {"decade":2020,"low":86.24,"high":95.02,"basis":"mixed","asOf":2018}
+    ] },
+    "angola-congo-south": { "countries": ["COD","ZMB","AGO"], "series": [
+      {"decade":1950,"low":10.9599,"high":57.4786},
+      {"decade":1960,"low":15.8824,"high":62.5113},
+      {"decade":1970,"low":22.7511,"high":67.6917},
+      {"decade":1980,"low":32.3232,"high":72.8432},
+      {"decade":1990,"low":40.571,"high":77.7501,"basis":"mixed"},
+      {"decade":2000,"low":46.1005,"high":81.8748,"basis":"mixed","asOf":1999},
+      {"decade":2010,"low":52.2813,"high":85.3219,"basis":"mixed","asOf":2001},
+      {"decade":2020,"low":63.4542,"high":88.8858,"basis":"mixed","asOf":2015}
+    ] },
+    "madagascar": { "countries": ["MDG"], "series": [
+      {"decade":1950,"low":33.9369,"high":33.9369},
+      {"decade":1960,"low":41.8159,"high":41.8159},
+      {"decade":1970,"low":52.221,"high":52.221},
+      {"decade":1980,"low":62.8064,"high":62.8064},
+      {"decade":1990,"low":71.3634,"high":71.3634},
+      {"decade":2000,"low":70.69,"high":76.7886,"basis":"mixed"},
+      {"decade":2010,"low":79.091,"high":79.091},
+      {"decade":2020,"low":76.68,"high":82.7189,"basis":"mixed","asOf":2018}
+    ] },
+    "anatolia": { "countries": ["TUR","CYP"], "series": [
+      {"decade":1950,"low":38.4694,"high":52.1131},
+      {"decade":1960,"low":52.2795,"high":61.5781},
+      {"decade":1970,"low":65.9463,"high":72.1095},
+      {"decade":1980,"low":65.69,"high":81.1672,"basis":"mixed"},
+      {"decade":1990,"low":79.23,"high":87.5383,"basis":"mixed"},
+      {"decade":2000,"low":86.6521,"high":94.36,"basis":"mixed","asOf":1992},
+      {"decade":2010,"low":92.66,"high":96.8,"basis":"mixed","asOf":2001},
+      {"decade":2020,"low":96.74,"high":98.68,"basis":"mixed","asOf":2011}
+    ] },
+    "caucasus": { "countries": ["ARM","AZE","GEO"], "series": [
+      {"decade":1950,"low":48.9812,"high":80.8432},
+      {"decade":1960,"low":68.6544,"high":89.8065},
+      {"decade":1970,"low":81.4679,"high":94.6757},
+      {"decade":1980,"low":91.1391,"high":97.3831},
+      {"decade":1990,"low":95.7836,"high":98.7663,"basis":"mixed","asOf":1989},
+      {"decade":2000,"low":98.1337,"high":99.4768,"basis":"mixed","asOf":1999},
+      {"decade":2010,"low":99.2408,"high":99.77,"basis":"mixed","asOf":2001},
+      {"decade":2020,"low":99.6162,"high":99.8726,"basis":"mixed","asOf":2018}
+    ] },
+    "levant": { "countries": ["SYR","JOR"], "series": [
+      {"decade":1950,"low":14.2202,"high":23.5349},
+      {"decade":1960,"low":32.9671,"high":33.0444},
+      {"decade":1970,"low":44.8331,"high":53.6437},
+      {"decade":1980,"low":56.9558,"high":69.8122,"basis":"mixed","asOf":1979},
+      {"decade":1990,"low":55.65,"high":79.7646,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":77.602,"high":85.6083},
+      {"decade":2010,"low":80.84,"high":92.55,"basis":"mixed","asOf":2004},
+      {"decade":2020,"low":87.8122,"high":95.43,"basis":"mixed","asOf":2018}
+    ] },
+    "mesopotamia": { "countries": ["IRQ"], "series": [
+      {"decade":1950,"low":10.7637,"high":10.7637},
+      {"decade":1960,"low":17.5205,"high":17.5205},
+      {"decade":1970,"low":29.3097,"high":29.3097},
+      {"decade":1980,"low":44.1308,"high":44.1308},
+      {"decade":1990,"low":62.1904,"high":62.1904},
+      {"decade":2000,"low":74.05,"high":74.0946,"basis":"mixed"},
+      {"decade":2010,"low":80.7722,"high":80.7722},
+      {"decade":2020,"low":85.6,"high":86.1444,"basis":"mixed","asOf":2017}
+    ] },
+    "iran-plateau": { "countries": ["IRN"], "series": [
+      {"decade":1950,"low":16.1149,"high":16.1149},
+      {"decade":1960,"low":21.0815,"high":21.0815},
+      {"decade":1970,"low":32.3743,"high":32.3743},
+      {"decade":1980,"low":36.52,"high":47.3546,"basis":"mixed","asOf":1976},
+      {"decade":1990,"low":52.32,"high":61.8241,"basis":"mixed","asOf":1986},
+      {"decade":2000,"low":73.06,"high":74.6287,"basis":"mixed","asOf":1996},
+      {"decade":2010,"low":83.0787,"high":83.6647,"basis":"mixed"},
+      {"decade":2020,"low":87.2875,"high":87.9028,"basis":"mixed"}
+    ] },
+    "arabia": { "countries": ["YEM","KWT","SAU","OMN"], "series": [
+      {"decade":1950,"low":0.0219,"high":32.1803},
+      {"decade":1960,"low":0.1045,"high":43.4449},
+      {"decade":1970,"low":0.391,"high":59.267},
+      {"decade":1980,"low":1.5093,"high":74.5205,"basis":"mixed"},
+      {"decade":1990,"low":5.6875,"high":83.0305,"basis":"mixed","asOf":1985},
+      {"decade":2000,"low":13.4848,"high":91.5969,"basis":"mixed","asOf":1994},
+      {"decade":2010,"low":24.864,"high":95.0263,"basis":"mixed","asOf":2004},
+      {"decade":2020,"low":42.4524,"high":97.59,"basis":"mixed"}
+    ] },
+    "central-asia-steppe": { "countries": ["KAZ"], "series": [
+      {"decade":1950,"low":85.7062,"high":85.7062},
+      {"decade":1960,"low":92.7472,"high":92.7472},
+      {"decade":1970,"low":96.2583,"high":96.2583},
+      {"decade":1980,"low":98.1575,"high":98.1575},
+      {"decade":1990,"low":97.53,"high":99.0561,"basis":"mixed","asOf":1989},
+      {"decade":2000,"low":99.4886,"high":99.51,"basis":"mixed","asOf":1999},
+      {"decade":2010,"low":99.7024,"high":99.73,"basis":"mixed","asOf":2009},
+      {"decade":2020,"low":99.775,"high":99.775}
+    ] },
+    "turan-afghanistan": { "countries": ["AFG","UZB","TJK","TKM"], "series": [
+      {"decade":1950,"low":2.1688,"high":73.3671,"missing":1},
+      {"decade":1960,"low":3.8944,"high":84.1833,"missing":1},
+      {"decade":1970,"low":6.611,"high":91.5195,"missing":1},
+      {"decade":1980,"low":10.4074,"high":96.1708,"basis":"mixed","asOf":1979,"missing":1},
+      {"decade":1990,"low":13.7889,"high":98.3302,"basis":"mixed","asOf":1989,"missing":1},
+      {"decade":2000,"low":18.1678,"high":99.45,"basis":"mixed","asOf":1995,"incompleteSchool":true},
+      {"decade":2010,"low":26.1429,"high":99.74,"basis":"mixed","missing":1},
+      {"decade":2020,"low":36.015,"high":100,"basis":"mixed","asOf":2019}
+    ] },
+    "tarim-dzungaria": { "countries": ["CHN"], "partial": true, "series": [
+      {"decade":1950,"low":25.428,"high":25.428},
+      {"decade":1960,"low":42.6687,"high":42.6687},
+      {"decade":1970,"low":61.3655,"high":61.3655},
+      {"decade":1980,"low":75.2637,"high":75.2637},
+      {"decade":1990,"low":77.79,"high":85.1187,"basis":"mixed"},
+      {"decade":2000,"low":90.57,"high":90.92,"basis":"mixed"},
+      {"decade":2010,"low":94.3563,"high":95.12,"basis":"mixed"},
+      {"decade":2020,"low":96.6164,"high":96.74,"basis":"mixed"}
+    ] },
+    "indus-punjab": { "countries": ["PAK","IND"], "series": [
+      {"decade":1950,"low":10.5819,"high":26.0873},
+      {"decade":1960,"low":15.3986,"high":29.96},
+      {"decade":1970,"low":20.7478,"high":35.5404},
+      {"decade":1980,"low":27.6727,"high":42.3036},
+      {"decade":1990,"low":25.73,"high":48.979,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":42.1814,"high":56.5889,"basis":"mixed","asOf":1991},
+      {"decade":2010,"low":49.8738,"high":68.3258,"basis":"mixed"},
+      {"decade":2020,"low":57.0447,"high":75.528,"basis":"mixed"}
+    ] },
+    "ganges": { "countries": ["IND","BGD"], "series": [
+      {"decade":1950,"low":20.5748,"high":26.0873},
+      {"decade":1960,"low":24.9961,"high":29.96},
+      {"decade":1970,"low":29.6872,"high":35.5404},
+      {"decade":1980,"low":35.3204,"high":42.3036},
+      {"decade":1990,"low":29.23,"high":48.979,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":35.32,"high":56.5889,"basis":"mixed","asOf":1991},
+      {"decade":2010,"low":47.49,"high":68.3258,"basis":"mixed","asOf":2001},
+      {"decade":2020,"low":70.5502,"high":75.528,"basis":"mixed"}
+    ] },
+    "deccan-south-india": { "countries": ["IND"], "series": [
+      {"decade":1950,"low":26.0873,"high":26.0873},
+      {"decade":1960,"low":29.96,"high":29.96},
+      {"decade":1970,"low":35.5404,"high":35.5404},
+      {"decade":1980,"low":42.3036,"high":42.3036},
+      {"decade":1990,"low":40.76,"high":48.979,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":48.22,"high":56.5889,"basis":"mixed","asOf":1991},
+      {"decade":2010,"low":64.6225,"high":68.3258,"basis":"mixed"},
+      {"decade":2020,"low":72.3734,"high":75.528,"basis":"mixed"}
+    ] },
+    "sri-lanka": { "countries": ["LKA"], "series": [
+      {"decade":1950,"low":43.1793,"high":43.1793},
+      {"decade":1960,"low":50.0291,"high":50.0291},
+      {"decade":1970,"low":58.4676,"high":58.4676},
+      {"decade":1980,"low":65.5625,"high":65.5625},
+      {"decade":1990,"low":72.1058,"high":86.78,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":78.6465,"high":78.6465},
+      {"decade":2010,"low":83.8915,"high":91.18,"basis":"mixed"},
+      {"decade":2020,"low":87.9585,"high":92.38,"basis":"mixed"}
+    ] },
+    "himalaya-tibet": { "countries": ["NPL","BTN","CHN"], "partial": true, "series": [
+      {"decade":1950,"low":3.4623,"high":25.428},
+      {"decade":1960,"low":5.5556,"high":42.6687},
+      {"decade":1970,"low":9.6275,"high":61.3655},
+      {"decade":1980,"low":15.3749,"high":75.2637},
+      {"decade":1990,"low":20.57,"high":85.1187,"basis":"mixed","asOf":1981},
+      {"decade":2000,"low":32.98,"high":90.92,"basis":"mixed","asOf":1991},
+      {"decade":2010,"low":51.0582,"high":95.12,"basis":"mixed","asOf":2005},
+      {"decade":2020,"low":61.9048,"high":96.74,"basis":"mixed","asOf":2017}
+    ] },
+    "siberia-west": { "countries": ["RUS"], "partial": true, "series": [
+      {"decade":1950,"low":97.5079,"high":97.5079},
+      {"decade":1960,"low":98.4574,"high":98.4574},
+      {"decade":1970,"low":99.1012,"high":99.1012},
+      {"decade":1980,"low":99.4629,"high":99.4629},
+      {"decade":1990,"low":97.99,"high":99.6416,"basis":"mixed","asOf":1989},
+      {"decade":2000,"low":99.727,"high":99.727},
+      {"decade":2010,"low":99.68,"high":99.7576,"basis":"mixed"},
+      {"decade":2020,"low":99.7631,"high":99.7631}
+    ] },
+    "siberia-east": { "countries": ["RUS"], "partial": true, "series": [
+      {"decade":1950,"low":97.5079,"high":97.5079},
+      {"decade":1960,"low":98.4574,"high":98.4574},
+      {"decade":1970,"low":99.1012,"high":99.1012},
+      {"decade":1980,"low":99.4629,"high":99.4629},
+      {"decade":1990,"low":97.99,"high":99.6416,"basis":"mixed","asOf":1989},
+      {"decade":2000,"low":99.727,"high":99.727},
+      {"decade":2010,"low":99.68,"high":99.7576,"basis":"mixed"},
+      {"decade":2020,"low":99.7631,"high":99.7631}
+    ] },
+    "chukotka": { "countries": ["RUS"], "partial": true, "series": [
+      {"decade":1950,"low":97.5079,"high":97.5079},
+      {"decade":1960,"low":98.4574,"high":98.4574},
+      {"decade":1970,"low":99.1012,"high":99.1012},
+      {"decade":1980,"low":99.4629,"high":99.4629},
+      {"decade":1990,"low":97.99,"high":99.6416,"basis":"mixed","asOf":1989},
+      {"decade":2000,"low":99.727,"high":99.727},
+      {"decade":2010,"low":99.68,"high":99.7576,"basis":"mixed"},
+      {"decade":2020,"low":99.7631,"high":99.7631}
+    ] },
+    "mongolian-plateau": { "countries": ["MNG"], "series": [
+      {"decade":1950,"low":63.6938,"high":63.6938},
+      {"decade":1960,"low":75.4295,"high":75.4295},
+      {"decade":1970,"low":84.482,"high":84.482},
+      {"decade":1980,"low":92.8564,"high":92.8564},
+      {"decade":1990,"low":96.6621,"high":96.6621},
+      {"decade":2000,"low":97.77,"high":97.8635,"basis":"mixed"},
+      {"decade":2010,"low":97.8456,"high":98.26,"basis":"mixed"},
+      {"decade":2020,"low":97.941,"high":99.18,"basis":"mixed"}
+    ] },
+    "manchuria-amur": { "countries": ["CHN"], "series": [
+      {"decade":1950,"low":25.428,"high":25.428},
+      {"decade":1960,"low":42.6687,"high":42.6687},
+      {"decade":1970,"low":61.3655,"high":61.3655},
+      {"decade":1980,"low":75.2637,"high":75.2637},
+      {"decade":1990,"low":77.79,"high":85.1187,"basis":"mixed"},
+      {"decade":2000,"low":90.57,"high":90.92,"basis":"mixed"},
+      {"decade":2010,"low":94.3563,"high":95.12,"basis":"mixed"},
+      {"decade":2020,"low":96.6164,"high":96.74,"basis":"mixed"}
+    ] },
+    "north-china": { "countries": ["CHN"], "series": [
+      {"decade":1950,"low":25.428,"high":25.428},
+      {"decade":1960,"low":42.6687,"high":42.6687},
+      {"decade":1970,"low":61.3655,"high":61.3655},
+      {"decade":1980,"low":75.2637,"high":75.2637},
+      {"decade":1990,"low":77.79,"high":85.1187,"basis":"mixed"},
+      {"decade":2000,"low":90.57,"high":90.92,"basis":"mixed"},
+      {"decade":2010,"low":94.3563,"high":95.12,"basis":"mixed"},
+      {"decade":2020,"low":96.6164,"high":96.74,"basis":"mixed"}
+    ] },
+    "south-china": { "countries": ["CHN"], "series": [
+      {"decade":1950,"low":25.428,"high":25.428},
+      {"decade":1960,"low":42.6687,"high":42.6687},
+      {"decade":1970,"low":61.3655,"high":61.3655},
+      {"decade":1980,"low":75.2637,"high":75.2637},
+      {"decade":1990,"low":77.79,"high":85.1187,"basis":"mixed"},
+      {"decade":2000,"low":90.57,"high":90.92,"basis":"mixed"},
+      {"decade":2010,"low":94.3563,"high":95.12,"basis":"mixed"},
+      {"decade":2020,"low":96.6164,"high":96.74,"basis":"mixed"}
+    ] },
+    "korea": { "countries": ["KOR","PRK"], "series": [
+      {"decade":1950,"low":38.4001,"high":59.199},
+      {"decade":1960,"low":56.7698,"high":77.4435},
+      {"decade":1970,"low":71.532,"high":86.9004},
+      {"decade":1980,"low":83.6524,"high":93.5383},
+      {"decade":1990,"low":90.4478,"high":97.173},
+      {"decade":2000,"low":94.0326,"high":98.774},
+      {"decade":2010,"low":96.2452,"high":100,"basis":"mixed","asOf":2008},
+      {"decade":2020,"low":97.8464,"high":99.8698}
+    ] },
+    "japan": { "countries": ["JPN"], "series": [
+      {"decade":1950,"low":96.7941,"high":96.7941},
+      {"decade":1960,"low":98.442,"high":98.442},
+      {"decade":1970,"low":99.25,"high":99.25},
+      {"decade":1980,"low":99.5833,"high":99.5833},
+      {"decade":1990,"low":99.7495,"high":99.7495},
+      {"decade":2000,"low":99.8315,"high":99.8315},
+      {"decade":2010,"low":99.8719,"high":99.8719},
+      {"decade":2020,"low":99.8954,"high":99.8954}
+    ] },
+    "mainland-southeast-asia": { "countries": ["THA","MMR","KHM","VNM","LAO"], "series": [
+      {"decade":1950,"low":22.8531,"high":54.823},
+      {"decade":1960,"low":32.338,"high":65.6576},
+      {"decade":1970,"low":44.2449,"high":78.488},
+      {"decade":1980,"low":56.7464,"high":87.98,"basis":"mixed","asOf":1979},
+      {"decade":1990,"low":65.1652,"high":92.2425,"basis":"mixed","asOf":1983},
+      {"decade":2000,"low":67.34,"high":94.7567,"basis":"mixed","asOf":1998},
+      {"decade":2010,"low":72.7,"high":96.43,"basis":"mixed","asOf":2005},
+      {"decade":2020,"low":73.72,"high":97.1557,"basis":"mixed","asOf":2017}
+    ] },
+    "maritime-southeast-asia": { "countries": ["IDN","MYS"], "series": [
+      {"decade":1950,"low":24.842,"high":36.2156},
+      {"decade":1960,"low":36.2833,"high":46.9171},
+      {"decade":1970,"low":52.3477,"high":58.2733},
+      {"decade":1980,"low":67.31,"high":70.283,"basis":"mixed"},
+      {"decade":1990,"low":77.6417,"high":81.52,"basis":"mixed"},
+      {"decade":2000,"low":84.9281,"high":88.69,"basis":"mixed"},
+      {"decade":2010,"low":90.2388,"high":93.12,"basis":"mixed"},
+      {"decade":2020,"low":93.6052,"high":96,"basis":"mixed","asOf":2019}
+    ] },
+    "philippines": { "countries": ["PHL"], "series": [
+      {"decade":1950,"low":68.5344,"high":68.5344},
+      {"decade":1960,"low":81.2866,"high":81.2866},
+      {"decade":1970,"low":88.2174,"high":88.2174},
+      {"decade":1980,"low":83.32,"high":92.6798,"basis":"mixed"},
+      {"decade":1990,"low":93.57,"high":95.4432,"basis":"mixed"},
+      {"decade":2000,"low":92.6,"high":96.9783,"basis":"mixed"},
+      {"decade":2010,"low":97.09,"high":97.8696,"basis":"mixed"},
+      {"decade":2020,"low":98.3859,"high":98.47,"basis":"mixed"}
+    ] },
+    "wallacea": { "countries": ["IDN","TLS"], "series": [
+      {"decade":1950,"low":10.3151,"high":36.2156},
+      {"decade":1960,"low":9.8485,"high":46.9171},
+      {"decade":1970,"low":12.4132,"high":58.2733},
+      {"decade":1980,"low":20.6428,"high":70.283,"basis":"mixed"},
+      {"decade":1990,"low":34.8106,"high":81.52,"basis":"mixed"},
+      {"decade":2000,"low":46.836,"high":87.2829},
+      {"decade":2010,"low":58.31,"high":92.32,"basis":"mixed"},
+      {"decade":2020,"low":65.78,"high":96,"basis":"mixed","asOf":2016}
+    ] },
+    "new-guinea": { "countries": ["PNG"], "series": [
+      {"decade":2000,"low":57.34,"high":57.34,"basis":"literacy"},
+      {"decade":2010,"low":68.9765,"high":68.9765,"basis":"literacy"},
+      {"decade":2020,"low":70.06,"high":87.7654,"basis":"mixed","asOf":2017}
+    ] },
+    "northern-australia": { "countries": ["AUS"], "partial": true, "series": [
+      {"decade":1950,"low":77.2664,"high":77.2664},
+      {"decade":1960,"low":84.9721,"high":84.9721},
+      {"decade":1970,"low":91.0923,"high":91.0923},
+      {"decade":1980,"low":94.803,"high":94.803},
+      {"decade":1990,"low":96.9839,"high":96.9839},
+      {"decade":2000,"low":98.2001,"high":98.2001},
+      {"decade":2010,"low":98.9525,"high":98.9525},
+      {"decade":2020,"low":99.365,"high":99.365}
+    ] },
+    "central-australia": { "countries": ["AUS"], "partial": true, "series": [
+      {"decade":1950,"low":77.2664,"high":77.2664},
+      {"decade":1960,"low":84.9721,"high":84.9721},
+      {"decade":1970,"low":91.0923,"high":91.0923},
+      {"decade":1980,"low":94.803,"high":94.803},
+      {"decade":1990,"low":96.9839,"high":96.9839},
+      {"decade":2000,"low":98.2001,"high":98.2001},
+      {"decade":2010,"low":98.9525,"high":98.9525},
+      {"decade":2020,"low":99.365,"high":99.365}
+    ] },
+    "southeast-australia": { "countries": ["AUS"], "series": [
+      {"decade":1950,"low":77.2664,"high":77.2664},
+      {"decade":1960,"low":84.9721,"high":84.9721},
+      {"decade":1970,"low":91.0923,"high":91.0923},
+      {"decade":1980,"low":94.803,"high":94.803},
+      {"decade":1990,"low":96.9839,"high":96.9839},
+      {"decade":2000,"low":98.2001,"high":98.2001},
+      {"decade":2010,"low":98.9525,"high":98.9525},
+      {"decade":2020,"low":99.365,"high":99.365}
+    ] },
+    "southwest-australia": { "countries": ["AUS"], "series": [
+      {"decade":1950,"low":77.2664,"high":77.2664},
+      {"decade":1960,"low":84.9721,"high":84.9721},
+      {"decade":1970,"low":91.0923,"high":91.0923},
+      {"decade":1980,"low":94.803,"high":94.803},
+      {"decade":1990,"low":96.9839,"high":96.9839},
+      {"decade":2000,"low":98.2001,"high":98.2001},
+      {"decade":2010,"low":98.9525,"high":98.9525},
+      {"decade":2020,"low":99.365,"high":99.365}
+    ] },
+    "melanesia": { "countries": ["FJI","SLB","VUT","NCL"], "series": [
+      {"decade":1950,"low":20.6081,"high":74.7375},
+      {"decade":1960,"low":33.1445,"high":82.8268},
+      {"decade":1970,"low":47.9393,"high":88.9597},
+      {"decade":1980,"low":52.87,"high":93.7647,"basis":"mixed","asOf":1976},
+      {"decade":1990,"low":70.2811,"high":96.4029,"basis":"mixed","asOf":1989},
+      {"decade":2000,"low":74,"high":98.1062,"basis":"mixed","asOf":1996},
+      {"decade":2010,"low":83.1952,"high":99.0832},
+      {"decade":2020,"low":87.0011,"high":99.353,"basis":"mixed"}
+    ] },
+    "micronesia": { "countries": ["KIR","MHL","PLW","FSM"], "series": [
+      {"decade":1950,"low":20.3209,"high":35.865,"missing":2},
+      {"decade":1960,"low":38.7234,"high":46.4151,"missing":2},
+      {"decade":1970,"low":58.5209,"high":58.5987,"missing":2},
+      {"decade":1980,"low":70.7865,"high":91.92,"basis":"mixed","incompleteSchool":true,"missing":1},
+      {"decade":1990,"low":79.2325,"high":83.1793,"missing":2},
+      {"decade":2000,"low":85.086,"high":88.8554,"missing":2},
+      {"decade":2010,"low":89.823,"high":96.9,"basis":"mixed","missing":2},
+      {"decade":2020,"low":92.8661,"high":98.608,"basis":"mixed","asOf":2015,"incompleteSchool":true}
+    ] },
+    "western-polynesia": { "countries": ["TON","WSM"], "series": [
+      {"decade":1950,"low":92.2794,"high":96.4365},
+      {"decade":1960,"low":95.2247,"high":97.6364},
+      {"decade":1970,"low":96.6814,"high":98.3847},
+      {"decade":1980,"low":97.597,"high":99.59,"basis":"mixed","asOf":1976},
+      {"decade":1990,"low":98.1356,"high":99.1911},
+      {"decade":2000,"low":97.94,"high":99.2593,"basis":"mixed","asOf":1991},
+      {"decade":2010,"low":98.9537,"high":99.4915,"basis":"mixed","asOf":2006},
+      {"decade":2020,"low":91.05,"high":99.6215,"basis":"mixed","asOf":2019}
+    ] },
+    "eastern-polynesia": { "countries": ["PYF"], "series": [
+      {"decade":1950,"low":49.8599,"high":49.8599},
+      {"decade":1960,"low":63.4249,"high":63.4249},
+      {"decade":1970,"low":75.5556,"high":75.5556},
+      {"decade":1980,"low":85.2818,"high":85.2818},
+      {"decade":1990,"low":90.9842,"high":90.9842},
+      {"decade":2000,"low":94.1667,"high":94.1667},
+      {"decade":2010,"low":96.1429,"high":96.1429},
+      {"decade":2020,"low":97.3459,"high":97.3459}
+    ] },
+    "hawaii": { "countries": ["USA"], "partial": true, "from": 1900, "series": [
+      {"decade":1950,"low":95.9101,"high":95.9101},
+      {"decade":1960,"low":96.5437,"high":96.5437},
+      {"decade":1970,"low":97.2433,"high":97.2433},
+      {"decade":1980,"low":97.798,"high":97.798},
+      {"decade":1990,"low":98.1965,"high":98.1965},
+      {"decade":2000,"low":98.5514,"high":98.5514},
+      {"decade":2010,"low":98.8564,"high":98.8564},
+      {"decade":2020,"low":99.1009,"high":99.1009}
+    ] },
+    "new-zealand": { "countries": ["NZL"], "series": [
+      {"decade":1950,"low":98.3241,"high":98.3241},
+      {"decade":1960,"low":98.3186,"high":98.3186},
+      {"decade":1970,"low":98.294,"high":98.294},
+      {"decade":1980,"low":98.2716,"high":98.2716},
+      {"decade":1990,"low":98.3058,"high":98.3058},
+      {"decade":2000,"low":98.4117,"high":98.4117},
+      {"decade":2010,"low":98.518,"high":98.518},
+      {"decade":2020,"low":98.7475,"high":98.7475}
+    ] },
+    "greenland-coast": { "countries": ["GRL"], "series": [
+
+    ] }
+  }
+}

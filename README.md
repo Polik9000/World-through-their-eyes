@@ -23,7 +23,7 @@ In the atlas, open **Discover → Start here** for a ready-made Rome and Han Chi
 
 - **Place or drag the figure.** Choose a role and year. Coordinates can also be entered from settings. On water, before settlement or where the model is missing, the pin stays in place. If there is a nearby modelled point you can move there and undo the move.
 - **Read the evidence.** Select a feature or use the index. The extent of knowledge, its evidential basis and the verification of the passage are separate. *Documented only* removes inferences and estimates from the local map.
-- **Trace a report.** Open *Discover → How news travelled*. Compare Seville in 1493 with northern Hispaniola in 1494. An estimate can disappear when its [model interval](docs/CONTACTS.md) ends. This tells us nothing about whether people forgot the place.
+- **Trace a report.** Open *Discover → How news travelled*. Compare Seville in 1493 with northern Hispaniola in 1494. When a contact ends, the [knowledge model](docs/KNOWLEDGE_DIFFUSION.md) keeps the report in living memory, in books or in traditions for a limited time. Select the place, or a place that is missing, to read why it is there and what ended.
 - **Compare two perspectives.** Put them side by side or overlay them, link or separate the years and inspect evidence from either side. Only A can use the figure’s coordinates. A regional selection on B omits contacts that require proximity to a particular site.
 - **Follow a journey.** Play Marco Polo, Ibn Battuta, Faxian, Xuanzang or James Cook. Compare movement with the claims attributed to that traveller. The itinerary gives another way to reach crowded stops.
 - **Read a historical map.** Choose [Historical Worldview (Beta)](docs/WORLDVIEW.md) and compare our schematic reconstruction of a specific work with modern geography. The dates select individual maps. They cannot tell us how an entire society imagined the world over time.
@@ -31,7 +31,7 @@ In the atlas, open **Discover → Start here** for a ready-made Rome and Han Chi
 
 ### What changes after 1800?
 
-Place the figure in Rome at 12.5° E, 41.9° N. Try 1900, 1950 and 2000. Cyan means that a source of general information could introduce the existence of a continent. Knowledge of specific places requires a separate explanation. Open the figure details and change access to news to test that assumption. Read about the [regional information model](docs/MODERN.md) and [local perspective](docs/LOCAL_PERSPECTIVE.md).
+Place the figure in Rome at 12.5° E, 41.9° N. Try 1900, 1950 and 2000. Cyan means that a source of general information could introduce the existence of a continent. Knowledge of specific places requires a separate explanation. Open the figure details and change access to news to test that assumption. Read about the [regional information model](docs/MODERN.md), [local perspective](docs/LOCAL_PERSPECTIVE.md) and [how knowledge travels, lasts and ends](docs/KNOWLEDGE_DIFFUSION.md).
 
 Česky začněte posunutím panáčka nebo zadáním souřadnic v nastavení. Rok měňte na časové ose. V nabídce **Objevovat → Kudy putovaly zprávy** si můžete vybrat konkrétní historický kontakt. V režimu **Pouze doložené** může být místní mapa i prázdná. [Revize, snímky před a po a limity modelu](docs/audits/ATLAS_REVIEW.md).
 

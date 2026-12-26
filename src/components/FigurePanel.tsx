@@ -8,7 +8,7 @@ import { baseIdOf } from '../lib/coverage'
 import { areaOf, txt, type Settlement, type Pos } from '../lib/settlement'
 import { informationTier, isLocalId, type Evidence } from '../lib/local'
 import { formatYear } from '../lib/years'
-import { REGION_FACTOR, roundReach } from '../lib/reach'
+import { hearsayKm, roundReach } from '../lib/reach'
 
 /** "Who am I here and now": the local person the figure stands for, what that person probably knew, and how far that can be trusted.
  *  The facts come from three separate layers (who lived here, what is documented, what is estimated); this card keeps them apart. */
@@ -32,6 +32,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
   const list = (ids: string[], max = 6) => ids.slice(0, max).map(aname).join(', ') + (ids.length > max ? ` +${ids.length - max}` : '')
   const reports = result.reports.slice(0, 5)
   const others = result.candidates.filter((z) => z.id !== result.zone?.id)
+  const forebears = obs?.lineage?.people.filter((f) => f.link !== 'own') ?? []
   const sources = [...new Set([...(obs?.epoch?.refs ?? []), ...(obs?.horizon?.refs ?? []), ...(obs?.channels.flatMap(c=>c.refs) ?? [])])]
   const trans = loc.status === 'ok' ? loc.transition : undefined
   return (
@@ -63,6 +64,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
           {evidence === 'reconstruction' && <li data-tier="probable"><b>{obs.counts.probable}</b> <span>{t('fgTierProbable')}</span></li>}
           {evidence === 'reconstruction' && <li data-tier="hypothetical"><b>{obs.counts.hypothetical}</b> <span>{t('fgTierHypothetical')}</span></li>}
         </ul>
+        {obs.counts.remembered + obs.counts.recorded > 0 && <p className="note" data-testid="figure-retained">{t('fgRetained').replace('{m}', String(obs.counts.remembered)).replace('{r}', String(obs.counts.recorded))}</p>}
         <p className="note fig-rel" data-testid="figure-reliability" data-level={obs.reliability}>{t('fgReliability')}: <strong>{t(`fgRel_${obs.reliability}` as Key)}</strong></p>
         {obs.counts.documented > 0 && <p className="note" data-testid="figure-attested-note">{t('fgAttestedNote')}</p>}
         {evidence === 'attested' && obs.counts.documented === 0 && <p className="note" data-testid="figure-attested-empty">{t('fgAttestedEmpty')}</p>}
@@ -96,12 +98,13 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
         </div>}
         <details className="fig-details"><summary>{t('fgHowEstimated')}</summary>
           <p>{t('fgMethod')}</p>
-          <p className="note" data-testid="figure-reach">{obs.positionBased ? t('fgPositionBased') : t('fgNoPosition')}{obs.positionBased && evidence === 'reconstruction' ? ' ' + t('fgReach').replace('{near}', String(roundReach(obs.reachKm))).replace('{region}', String(roundReach(obs.reachKm * REGION_FACTOR))) : ''}</p>
+          <p className="note" data-testid="figure-reach">{obs.positionBased ? t('fgPositionBased') : t('fgNoPosition')}{obs.positionBased && evidence === 'reconstruction' ? ' ' + t('fgReach').replace('{near}', String(roundReach(obs.reachKm))).replace('{region}', String(roundReach(hearsayKm(obs.reachKm, obs.role)))) : ''}</p>
           <ul>
             <li><b>{t('fgRingHome')}:</b> {list(obs.homeAreas)}</li>
             {evidence === 'reconstruction' && obs.bands.near.filter((a) => !obs.homeAreas.includes(a)).length > 0 && obs.positionBased && <li><b>{t('fgRingNear')}:</b> {list(obs.bands.near.filter((a) => !obs.homeAreas.includes(a)))}</li>}
             {evidence === 'reconstruction' && (obs.positionBased ? obs.bands.region.length > 0 : obs.adjacentAreas.length > 0) && <li><b>{obs.positionBased ? t('fgRingWider') : t('fgRingAdjacent')}:</b> {list(obs.positionBased ? obs.bands.region : obs.adjacentAreas)}</li>}
             {evidence === 'reconstruction' && obs.networks.length > 0 && <li><b>{t('fgRingNetwork')}:</b> {obs.networks.map((n) => txt(n.name, lang)).join('; ')}</li>}
+            {forebears.length > 0 && <li data-testid="figure-lineage"><b>{t('fgLineage')}:</b> {forebears.map((f) => `${txt(f.zone.name, lang)} (${formatYear(f.from)} – ${formatYear(f.to)})`).join('; ')}</li>}
           </ul>
           <p className="note">{t('fgNotCitations')}</p>
           {obs.backgroundRefs.length > 0 && <details data-testid="figure-background"><summary>{t('reconBackground')} ({obs.backgroundRefs.length})</summary>

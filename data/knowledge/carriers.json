@@ -1,0 +1,734 @@
+[
+  { "id": "hecataeus", "kind": "text", "name": {"en": "Hecataeus, Description of the Earth", "cs": "Hekataios, Popis země"},
+    "places": ["iberia", "gaul-france", "italy", "balkans-greece", "pontic-steppe", "anatolia", "levant", "mesopotamia", "nile-egypt", "maghreb-libya", "arabia", "iran-plateau", "indus-punjab"], "contentRefs": ["kn-hecataeus", "kn-hecataeus-fragments"],
+    "copies": [
+      { "id": "greek", "community": "greek", "lang": "grc", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": -500, "how": "written", "text": {"en": "Around this time Hecataeus of Miletus describes the coasts of Europe and Asia and improves a map of the world.", "cs": "Kolem této doby popisuje Hekataios z Milétu pobřeží Evropy a Asie a zdokonaluje mapu světa."}, "refs": ["kn-hecataeus"]},
+          {"year": -430, "how": "read", "text": {"en": "Herodotus quotes him and argues with him.", "cs": "Hérodotos ho cituje a polemizuje s ním."}, "refs": ["kn-hecataeus-fragments"]},
+          {"year": 23, "how": "read", "text": {"en": "Strabo quotes some longer passages.", "cs": "Strabón cituje několik delších úryvků."}, "refs": ["kn-hecataeus-fragments"]},
+          {"year": 530, "how": "read", "text": {"en": "Around this time Stephanus of Byzantium takes about 300 place names from him.", "cs": "Kolem této doby z něj Stefanos z Byzantia přebírá asi 300 místních jmen."}, "refs": ["kn-hecataeus"]}
+        ]
+      }
+    ] },
+  { "id": "herodotus", "kind": "text", "name": {"en": "Herodotus, Histories", "cs": "Hérodotos, Dějiny"}, "sources": ["hdt"],
+    "copies": [
+      { "id": "greek", "community": "greek", "lang": "grc", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": -430, "how": "written", "text": {"en": "Herodotus completes his work.", "cs": "Hérodotos dokončuje své dílo."}},
+          {"year": 150, "how": "copied", "text": {"en": "Most papyri with the text were copied in the 1st and 2nd centuries.", "cs": "Většina papyrů s textem byla opsána v 1. a 2. století."}, "refs": ["kn-herodotus"]},
+          {"year": 850, "how": "read", "text": {"en": "Photius in Constantinople describes all nine books.", "cs": "Fótios v Konstantinopoli popisuje všech devět knih."}, "refs": ["kn-photius"]},
+          {"year": 1050, "how": "copied", "text": {"en": "Two complete Byzantine manuscripts, of the 10th and 11th centuries.", "cs": "Dva úplné byzantské rukopisy z 10. a 11. století."}, "refs": ["kn-herodotus"]},
+          {"year": 1318, "how": "copied", "text": {"en": "Demetrius Triclines copies the text.", "cs": "Text opisuje Démétrios Triklinios."}, "refs": ["kn-laonikos"]},
+          {"year": 1464, "how": "read", "text": {"en": "Laonikos Chalkokondyles, who owned that copy, ends a history modelled on Herodotus.", "cs": "Laonikos Chalkokondylés, majitel tohoto opisu, končí dějiny psané podle Hérodotova vzoru."}, "refs": ["kn-laonikos"]}
+        ]
+      },
+      { "id": "latin", "community": "latin", "lang": "la", "parent": "greek", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1474, "how": "translated", "text": {"en": "Lorenzo Valla’s Latin translation is printed in Venice.", "cs": "V Benátkách vychází latinský překlad Lorenza Vally."}, "refs": ["kn-herodotus-print"]},
+          {"year": 1498, "how": "printed", "text": {"en": "Fourth Venetian printing.", "cs": "Čtvrtý benátský tisk."}, "refs": ["kn-herodotus-print"]},
+          {"year": 2026, "how": "edition", "text": {"en": "The atlas itself cites a modern edition.", "cs": "Sám atlas cituje moderní vydání."}}
+        ]
+      }
+    ] },
+  { "id": "strabo", "kind": "text", "name": {"en": "Strabo, Geography", "cs": "Strabón, Geografie"}, "sources": ["strabo"],
+    "copies": [
+      { "id": "greek", "community": "greek", "lang": "grc", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 23, "how": "written", "text": {"en": "Strabo finishes the Geography near the end of his life.", "cs": "Strabón dokončuje Geografii ke konci života."}, "refs": ["kn-strabo"]},
+          {"year": 250, "how": "copied", "text": {"en": "Papyri of the 2nd and 3rd centuries.", "cs": "Papyry z 2. a 3. století."}, "refs": ["kn-strabo"]},
+          {"year": 450, "how": "copied", "text": {"en": "A 5th-century manuscript, later scraped off and written over.", "cs": "Rukopis z 5. století, později seškrábaný a přepsaný."}, "refs": ["kn-strabo"]},
+          {"year": 950, "how": "copied", "text": {"en": "Byzantine manuscripts of the 10th century.", "cs": "Byzantské rukopisy z 10. století."}, "refs": ["kn-strabo"]},
+          {"year": 1250, "how": "copied", "text": {"en": "A manuscript of the whole work, 13th century.", "cs": "Rukopis celého díla, 13. století."}, "refs": ["kn-strabo"]},
+          {"year": 1439, "how": "read", "text": {"en": "Plethon takes a copy with him to Florence.", "cs": "Pléthón si bere opis s sebou do Florencie."}, "refs": ["kn-plethon"]}
+        ]
+      },
+      { "id": "latin", "community": "latin", "lang": "la", "parent": "greek", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1469, "how": "translated", "text": {"en": "A Latin translation is printed in Rome.", "cs": "V Římě vychází latinský překlad."}, "refs": ["kn-strabo"]},
+          {"year": 1516, "how": "printed", "text": {"en": "The Greek text is printed in Venice.", "cs": "V Benátkách vychází řecký text."}, "refs": ["kn-strabo"]},
+          {"year": 1587, "how": "printed", "text": {"en": "Casaubon’s edition.", "cs": "Casaubonovo vydání."}, "refs": ["kn-strabo"]},
+          {"year": 1853, "how": "printed", "text": {"en": "Teubner edition.", "cs": "Vydání Teubner."}, "refs": ["kn-strabo"]},
+          {"year": 2026, "how": "edition", "text": {"en": "The atlas itself cites a modern edition.", "cs": "Sám atlas cituje moderní vydání."}}
+        ]
+      }
+    ] },
+  { "id": "pliny", "kind": "text", "name": {"en": "Pliny the Elder, Natural History", "cs": "Plinius Starší, Přírodní dějiny"}, "sources": ["pliny-nh"], "places": ["thule"], "contentRefs": ["kn-thule-pliny"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "la", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 77, "how": "written", "text": {"en": "Pliny dedicates the work to Titus.", "cs": "Plinius věnuje dílo Titovi."}, "refs": ["kn-pliny"]},
+          {"year": 620, "how": "read", "text": {"en": "Isidore of Seville draws on it.", "cs": "Čerpá z něj Isidor ze Sevilly."}, "refs": ["kn-pliny"]},
+          {"year": 731, "how": "read", "text": {"en": "Bede draws on it in England.", "cs": "V Anglii z něj čerpá Beda."}, "refs": ["kn-pliny"]},
+          {"year": 825, "how": "read", "text": {"en": "Dicuil measures the earth with its help.", "cs": "Dicuil podle něj měří zemi."}, "refs": ["kn-dicuil"]},
+          {"year": 1469, "how": "printed", "text": {"en": "First printed in Venice. Some 307 medieval manuscripts survive.", "cs": "První tisk v Benátkách. Dochovalo se asi 307 středověkých rukopisů."}, "refs": ["kn-pliny"]},
+          {"year": 1601, "how": "translated", "text": {"en": "English translation by Philemon Holland.", "cs": "Anglický překlad Philemona Hollanda."}, "refs": ["kn-pliny"]},
+          {"year": 1855, "how": "translated", "text": {"en": "English translation by Bostock and Riley.", "cs": "Anglický překlad Bostocka a Rileyho."}, "refs": ["kn-pliny"]},
+          {"year": 2026, "how": "edition", "text": {"en": "The atlas itself cites a modern edition.", "cs": "Sám atlas cituje moderní vydání."}}
+        ]
+      }
+    ] },
+  { "id": "periplus", "kind": "text", "name": {"en": "Periplus of the Erythraean Sea", "cs": "Periplus Erythrejského moře"}, "sources": ["periplus"],
+    "copies": [
+      { "id": "greek", "community": "greek", "lang": "grc", "roles": {"scholar": "hypothetical", "merchant": "hypothetical"},
+        "events": [
+          {"year": 60, "how": "written", "text": {"en": "A Greek-speaking merchant from Egypt describes the sea routes.", "cs": "Řecky mluvící obchodník z Egypta popisuje námořní cesty."}},
+          {"year": 950, "how": "copied", "text": {"en": "The only medieval manuscript, 10th century.", "cs": "Jediný středověký rukopis, 10. století."}, "refs": ["kn-periplus"]}
+        ]
+      },
+      { "id": "latin", "community": "latin", "lang": "grc", "parent": "greek", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1533, "how": "printed", "text": {"en": "First printed in Basel.", "cs": "První tisk v Basileji."}, "refs": ["kn-periplus"]},
+          {"year": 1833, "how": "printed", "text": {"en": "That faulty edition served for about three centuries.", "cs": "Chybné první vydání sloužilo asi tři století."}, "refs": ["kn-periplus"]}
+        ]
+      }
+    ] },
+  { "id": "ptolemy", "kind": "map", "name": {"en": "Ptolemy, Geography", "cs": "Ptolemaios, Geografie"}, "sources": ["ptolemy-geo"],
+    "copies": [
+      { "id": "greek", "community": "greek", "lang": "grc", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 150, "how": "written", "text": {"en": "Ptolemy lists coordinates of places from the Fortunate Isles to the Far East.", "cs": "Ptolemaios sepisuje souřadnice míst od Šťastných ostrovů po Dálný východ."}}
+        ],
+        "end": {"kind": "lost", "year": 1295, "text": {"en": "When Planudes looked for the work in 1295, it had been out of sight for many years.", "cs": "Když dílo roku 1295 hledal Planudes, bylo už mnoho let nezvěstné."}, "refs": ["kn-ptolemy-mss"]}
+      },
+      { "id": "arabic", "community": "arabic", "lang": "ar", "parent": "greek", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 833, "how": "translated", "text": {"en": "Al-Khwarazmi reworks its coordinates in Arabic.", "cs": "Al-Chwárizmí přepracovává jeho souřadnice do arabštiny."}, "refs": ["kn-tibbetts"]},
+          {"year": 956, "how": "read", "text": {"en": "Al-Masʿudi has seen a copy with maps.", "cs": "Al-Masʿúdí viděl exemplář s mapami."}, "refs": ["kn-ptolemy-prints"]},
+          {"year": 1037, "how": "copied", "text": {"en": "Dated copy of al-Khwarazmi’s version.", "cs": "Datovaný opis al-Chwárizmího verze."}, "refs": ["kn-ptolemy-prints"]},
+          {"year": 1154, "how": "read", "text": {"en": "Al-Idrisi names Ptolemy among his sources.", "cs": "Al-Idrísí uvádí Ptolemaia mezi svými prameny."}, "refs": ["kn-idrisi"]},
+          {"year": 1286, "how": "read", "text": {"en": "Ibn Saʿid, who died in this year, still used al-Khwarazmi’s version.", "cs": "Ibn Saʿíd, který toho roku zemřel, ještě používal al-Chwárizmího verzi."}, "refs": ["kn-idrisi"]}
+        ]
+      },
+      { "id": "byzantine", "community": "greek", "lang": "grc", "parent": "greek", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1295, "how": "copied", "text": {"en": "Planudes finds the text and has maps drawn.", "cs": "Planudes text objevuje a dává kreslit mapy."}, "refs": ["kn-ptolemy-mss"]},
+          {"year": 1400, "how": "copied", "text": {"en": "Byzantine copies reach Florence.", "cs": "Byzantské opisy se dostávají do Florencie."}, "refs": ["kn-ptolemy-latin"]},
+          {"year": 1465, "how": "read", "text": {"en": "George Amiroutzes uses it for Mehmed II, to draw a map of the world with Arabic names.", "cs": "Jiří Amirutzes podle ní kreslí Mehmedovi II. mapu světa s arabskými názvy."}, "refs": ["kn-amiroutzes"]}
+        ]
+      },
+      { "id": "ottoman", "community": "ottoman", "lang": "ar", "parent": "byzantine", "site": {"lon": 28.97, "lat": 41.01, "radiusKm": 40, "name": {"en": "the sultan’s court in Constantinople", "cs": "sultánův dvůr v Konstantinopoli"}}, "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1465, "how": "translated", "text": {"en": "After the map, Amiroutzes and his son are asked for a new Arabic translation.", "cs": "Po mapě dostávají Amirutzes a jeho syn za úkol nový arabský překlad."}, "refs": ["kn-amiroutzes"]}
+        ]
+      },
+      { "id": "latin", "community": "latin", "lang": "la", "parent": "byzantine", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1410, "how": "translated", "text": {"en": "Jacopo Angeli’s Latin translation circulates.", "cs": "Obíhá latinský překlad Jacopa Angeliho."}, "refs": ["kn-ptolemy-latin"]},
+          {"year": 1477, "how": "printed", "text": {"en": "Printed with maps in Bologna.", "cs": "Tisk s mapami v Boloni."}, "refs": ["kn-ptolemy-prints"]},
+          {"year": 1486, "how": "printed", "text": {"en": "Second printing in Ulm.", "cs": "Druhý tisk v Ulmu."}, "refs": ["kn-ptolemy-prints"]},
+          {"year": 2000, "how": "edition", "text": {"en": "Annotated translation by Berggren and Jones, cited by the atlas.", "cs": "Komentovaný překlad Berggrena a Jonese, který atlas cituje."}}
+        ]
+      }
+    ] },
+  { "id": "isidore", "kind": "text", "name": {"en": "Isidore of Seville, Etymologies", "cs": "Isidor ze Sevilly, Etymologie"}, "sources": ["isidore"], "places": ["thule"], "contentRefs": ["kn-thule-isidore"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "la", "reason": {"en": "A standard textbook throughout the Middle Ages.", "cs": "Po celý středověk základní učebnice."}, "roles": {"scholar": "probable", "official": "hypothetical"},
+        "events": [
+          {"year": 636, "how": "written", "text": {"en": "Isidore is still working on it when he dies.", "cs": "Isidor na něm pracuje až do smrti."}, "refs": ["kn-isidore"]},
+          {"year": 825, "how": "read", "text": {"en": "Dicuil uses it.", "cs": "Používá ho Dicuil."}, "refs": ["kn-dicuil"]},
+          {"year": 1472, "how": "printed", "text": {"en": "First printed in Augsburg. Almost 1,000 manuscripts survive.", "cs": "První tisk v Augsburgu. Dochovalo se téměř 1 000 rukopisů."}, "refs": ["kn-isidore"]},
+          {"year": 1530, "how": "printed", "text": {"en": "At least ten editions by this year.", "cs": "Do tohoto roku nejméně deset vydání."}, "refs": ["kn-isidore"]}
+        ]
+      }
+    ] },
+  { "id": "adomnan", "kind": "text", "name": {"en": "Adomnán, On the Holy Places", "cs": "Adomnán, O svatých místech"}, "sources": ["adomnan"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "la", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 698, "how": "copied", "text": {"en": "A copy is given to King Aldfrith of Northumbria.", "cs": "Opis dostává northumbrijský král Aldfrith."}, "refs": ["kn-adomnan"]},
+          {"year": 731, "how": "read", "text": {"en": "Bede quotes long passages.", "cs": "Beda z ní cituje dlouhé pasáže."}, "refs": ["kn-adomnan"]},
+          {"year": 1450, "how": "copied", "text": {"en": "Some twenty manuscripts from the 9th to the 15th century.", "cs": "Asi dvacet rukopisů z 9. až 15. století."}, "refs": ["kn-adomnan"]},
+          {"year": 1619, "how": "printed", "text": {"en": "First printed in Ingolstadt.", "cs": "První tisk v Ingolstadtu."}, "refs": ["kn-adomnan"]}
+        ]
+      }
+    ] },
+  { "id": "rubruck", "kind": "text", "name": {"en": "William of Rubruck, Journey to the Mongols", "cs": "Vilém z Rubrucku, Cesta k Mongolům"}, "sources": ["rubruck"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "la", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1255, "how": "written", "text": {"en": "Report for King Louis IX.", "cs": "Zpráva pro krále Ludvíka IX."}, "refs": ["kn-rubruck"]},
+          {"year": 1267, "how": "read", "text": {"en": "Roger Bacon uses it.", "cs": "Čerpá z ní Roger Bacon."}, "refs": ["kn-rubruck"]},
+          {"year": 1450, "how": "copied", "text": {"en": "Five manuscripts from the 13th to the 15th century.", "cs": "Pět rukopisů ze 13. až 15. století."}, "refs": ["kn-rubruck"]},
+          {"year": 1599, "how": "printed", "text": {"en": "Partly printed by Richard Hakluyt.", "cs": "Část otiskl Richard Hakluyt."}, "refs": ["kn-rubruck"]}
+        ]
+      }
+    ] },
+  { "id": "polo", "kind": "text", "name": {"en": "Marco Polo, Description of the World", "cs": "Marco Polo, Milion"}, "sources": ["polo"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "fr", "roles": {"scholar": "hypothetical", "merchant": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1298, "how": "written", "text": {"en": "Dictated in a Genoese prison.", "cs": "Nadiktováno v janovském vězení."}, "refs": ["kn-polo"]},
+          {"year": 1302, "how": "translated", "text": {"en": "Latin translation by Francesco Pipino.", "cs": "Latinský překlad Francesca Pipina."}, "refs": ["kn-polo"]},
+          {"year": 1375, "how": "read", "text": {"en": "Its names appear on the Catalan Atlas.", "cs": "Jména z něj uvádí Katalánský atlas."}, "refs": ["kn-polo"]},
+          {"year": 1450, "how": "read", "text": {"en": "Fra Mauro uses it for his world map.", "cs": "Fra Mauro podle něj kreslí mapu světa."}, "refs": ["kn-polo"]},
+          {"year": 1559, "how": "printed", "text": {"en": "Ramusio’s Italian collection.", "cs": "Ramusiova italská sbírka."}, "refs": ["kn-polo"]},
+          {"year": 1579, "how": "translated", "text": {"en": "English translation by John Frampton.", "cs": "Anglický překlad Johna Framptona."}, "refs": ["kn-polo"]},
+          {"year": 1818, "how": "translated", "text": {"en": "English translation by William Marsden.", "cs": "Anglický překlad Williama Marsdena."}, "refs": ["kn-polo"]},
+          {"year": 1871, "how": "translated", "text": {"en": "Henry Yule’s edition.", "cs": "Vydání Henryho Yulea."}, "refs": ["kn-polo"]},
+          {"year": 2016, "how": "translated", "text": {"en": "English translation by Sharon Kinoshita.", "cs": "Anglický překlad Sharon Kinoshitaové."}, "refs": ["kn-polo"]}
+        ]
+      }
+    ] },
+  { "id": "theban-inscriptions", "kind": "archive", "name": {"en": "Royal inscriptions at Thebes", "cs": "Královské nápisy v Thébách"}, "sources": ["thutmose-iii-annals", "ramesses-ii-kadesh-poem", "deir-el-bahri-punt-reliefs", "merneptah-great-karnak-inscription"],
+    "copies": [
+      { "id": "egyptian", "community": "egyptian", "lang": "egy", "site": {"lon": 32.65, "lat": 25.72, "radiusKm": 60, "name": {"en": "Thebes", "cs": "Théby"}}, "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": -1208, "how": "written", "text": {"en": "Annals, battle reports and the Punt voyage are carved in the temples.", "cs": "Do chrámů jsou vytesány letopisy, zprávy o bitvách i plavba do Puntu."}},
+          {"year": 19, "how": "read", "text": {"en": "An old priest reads them to Germanicus, with the lists of conquered lands.", "cs": "Starý kněz je čte Germanikovi i se seznamy dobytých zemí."}, "refs": ["kn-thebes"]}
+        ],
+        "end": {"kind": "unreadable", "year": 394, "text": {"en": "The last dated hieroglyphic inscription is from 394. After that no one could read them until the 1820s.", "cs": "Poslední datovaný hieroglyfický nápis je z roku 394. Potom je až do 20. let 19. století nikdo neuměl přečíst."}, "refs": ["kn-hieroglyphs", "kn-tudela"]}
+      },
+      { "id": "latin", "community": "latin", "lang": "fr", "parent": "egyptian", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1829, "how": "translated", "text": {"en": "Egyptologists can read the inscriptions again.", "cs": "Egyptologové nápisy znovu čtou."}, "refs": ["kn-hieroglyphs"]},
+          {"year": 2026, "how": "edition", "text": {"en": "The atlas itself cites a modern edition.", "cs": "Sám atlas cituje moderní vydání."}}
+        ]
+      }
+    ] },
+  { "id": "assyrian-inscriptions", "kind": "archive", "name": {"en": "Assyrian royal inscriptions", "cs": "Asyrské královské nápisy"}, "sources": ["shalmaneser-iii-inscriptions", "tiglath-pileser-i-inscriptions", "sargon-ii-inscriptions", "ashurnasirpal-ii-annals"],
+    "copies": [
+      { "id": "assyrian", "community": "assyrian", "lang": "akk", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": -709, "how": "written", "text": {"en": "Campaign reports of several kings.", "cs": "Zprávy o taženích několika králů."}}
+        ],
+        "end": {"kind": "unreadable", "year": 80, "text": {"en": "The last datable cuneiform tablets are from about 75–80. The script was read again only by 1857.", "cs": "Poslední datovatelné klínopisné tabulky jsou asi z let 75–80. Písmo bylo znovu rozluštěno až do roku 1857."}, "refs": ["kn-cuneiform"]}
+      },
+      { "id": "latin", "community": "latin", "lang": "en", "parent": "assyrian", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1857, "how": "translated", "text": {"en": "Cuneiform is deciphered.", "cs": "Klínové písmo je rozluštěno."}, "refs": ["kn-cuneiform"]},
+          {"year": 2026, "how": "edition", "text": {"en": "The atlas itself cites a modern edition.", "cs": "Sám atlas cituje moderní vydání."}}
+        ]
+      }
+    ] },
+  { "id": "ibn-khurradadhbih", "kind": "text", "name": {"en": "Ibn Khurradadhbih, Book of Roads and Kingdoms", "cs": "Ibn Churdázbih, Kniha cest a království"}, "sources": ["ibn-khurradadhbih"],
+    "copies": [
+      { "id": "arabic", "community": "arabic", "lang": "ar", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 885, "how": "written", "text": {"en": "Compiled by the head of the caliph’s postal service.", "cs": "Sestavuje ji představený chalífovy pošty."}},
+          {"year": 1154, "how": "read", "text": {"en": "Al-Idrisi names it among his sources.", "cs": "Al-Idrísí ji uvádí mezi svými prameny."}, "refs": ["kn-idrisi"]}
+        ]
+      }
+    ] },
+  { "id": "idrisi", "kind": "map", "name": {"en": "Al-Idrisi, The Book of Roger", "cs": "Al-Idrísí, Rogerova kniha"}, "sources": ["idrisi-nuzhat"],
+    "copies": [
+      { "id": "arabic", "community": "arabic", "lang": "ar", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1154, "how": "written", "text": {"en": "Completed for King Roger II of Sicily.", "cs": "Dokončeno pro sicilského krále Rogera II."}, "refs": ["kn-idrisi"]},
+          {"year": 1286, "how": "read", "text": {"en": "Ibn Saʿid (died 1286) relies on it.", "cs": "Opírá se o ni Ibn Saʿíd (zemřel 1286)."}, "refs": ["kn-idrisi"]},
+          {"year": 1406, "how": "read", "text": {"en": "Ibn Khaldun (died 1406) takes his geography from it.", "cs": "Zeměpis z ní přebírá Ibn Chaldún (zemřel 1406)."}, "refs": ["kn-idrisi"]},
+          {"year": 1551, "how": "copied", "text": {"en": "The al-Sharafi family copies its maps.", "cs": "Její mapy překresluje rodina aš-Šarafí."}, "refs": ["kn-idrisi"]}
+        ]
+      },
+      { "id": "latin", "community": "latin", "lang": "la", "parent": "arabic", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1592, "how": "printed", "text": {"en": "An Arabic extract is printed in Rome.", "cs": "V Římě vychází arabský výtah."}, "refs": ["kn-idrisi"]},
+          {"year": 1619, "how": "translated", "text": {"en": "Latin translation of the extract. Earlier influence in Western Europe was only indirect.", "cs": "Latinský překlad výtahu. Do té doby byl vliv v západní Evropě jen nepřímý."}, "refs": ["kn-idrisi"]}
+        ]
+      }
+    ] },
+  { "id": "ibn-battuta", "kind": "text", "name": {"en": "Ibn Battuta, Travels", "cs": "Ibn Battúta, Cesty"}, "sources": ["ibn-battuta-lee-1829", "ibn-battuta-gibb"],
+    "copies": [
+      { "id": "arabic", "community": "arabic", "lang": "ar", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1356, "how": "written", "text": {"en": "Dictated in Fez. One manuscript bears the date 1356.", "cs": "Nadiktováno ve Fezu. Jeden rukopis nese datum 1356."}, "refs": ["kn-battuta-text"]},
+          {"year": 1830, "how": "copied", "text": {"en": "Manuscripts are found in Algeria.", "cs": "V Alžírsku se nacházejí rukopisy."}, "refs": ["kn-battuta-text"]}
+        ]
+      },
+      { "id": "latin", "community": "latin", "lang": "de", "parent": "arabic", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1818, "how": "translated", "text": {"en": "First extracts in Europe.", "cs": "První výtah v Evropě."}, "refs": ["kn-battuta-text"]},
+          {"year": 1829, "how": "translated", "text": {"en": "Samuel Lee’s English translation, cited by the atlas.", "cs": "Anglický překlad Samuela Lee, který atlas cituje."}, "refs": ["kn-battuta-text"]}
+        ]
+      }
+    ] },
+  { "id": "shiji", "kind": "text", "name": {"en": "Sima Qian, Records of the Grand Historian", "cs": "S’-ma Čchien, Zápisky historika"}, "sources": ["shiji"],
+    "copies": [
+      { "id": "chinese", "community": "chinese", "lang": "zh", "reason": {"en": "Part of the histories every educated person was expected to study.", "cs": "Patří ke kronikám, které měl znát každý vzdělanec."}, "roles": {"scholar": "probable", "official": "hypothetical"},
+        "events": [
+          {"year": -91, "how": "written", "text": {"en": "Sima Qian completes the work.", "cs": "S’-ma Čchien dokončuje dílo."}, "refs": ["kn-shiji"]},
+          {"year": 600, "how": "copied", "text": {"en": "Two fragments survive from before the Tang.", "cs": "Z doby před dynastií Tchang se dochovaly dva zlomky."}, "refs": ["kn-shiji"]},
+          {"year": 750, "how": "copied", "text": {"en": "Parts of nine Tang manuscripts survive.", "cs": "Dochovaly se části devíti tchangských rukopisů."}, "refs": ["kn-shiji"]},
+          {"year": 1200, "how": "printed", "text": {"en": "Printed with commentaries under the Southern Song.", "cs": "Za Jižních Sungů vychází tiskem s komentáři."}, "refs": ["kn-shiji"]},
+          {"year": 1775, "how": "printed", "text": {"en": "In the canon of twenty-four histories.", "cs": "V kánonu čtyřiadvaceti kronik."}, "refs": ["kn-histories"]},
+          {"year": 1959, "how": "printed", "text": {"en": "Modern edition.", "cs": "Moderní vydání."}, "refs": ["kn-shiji"]},
+          {"year": 2026, "how": "edition", "text": {"en": "The atlas itself cites the work.", "cs": "Dílo cituje sám atlas."}}
+        ]
+      }
+    ] },
+  { "id": "hanshu", "kind": "text", "name": {"en": "Ban Gu, Book of Han", "cs": "Pan Ku, Kniha Chanů"}, "sources": ["hanshu"],
+    "copies": [
+      { "id": "chinese", "community": "chinese", "lang": "zh", "reason": {"en": "Part of the histories every educated person was expected to study.", "cs": "Patří ke kronikám, které měl znát každý vzdělanec."}, "roles": {"scholar": "probable", "official": "hypothetical"},
+        "events": [
+          {"year": 111, "how": "written", "text": {"en": "Completed by Ban Zhao.", "cs": "Dílo dokončuje Pan Čao."}, "refs": ["kn-hanshu"]},
+          {"year": 645, "how": "read", "text": {"en": "Commentary by Yan Shigu (581–645).", "cs": "Komentář Jen Š’-kua (581–645)."}, "refs": ["kn-hanshu"]},
+          {"year": 1775, "how": "printed", "text": {"en": "In the canon of twenty-four histories.", "cs": "V kánonu čtyřiadvaceti kronik."}, "refs": ["kn-histories"]},
+          {"year": 1900, "how": "printed", "text": {"en": "Wang Xianqian’s commentary.", "cs": "Komentář Wang Sien-čchiena."}, "refs": ["kn-hanshu"]},
+          {"year": 2026, "how": "edition", "text": {"en": "The atlas itself cites a modern edition.", "cs": "Sám atlas cituje moderní vydání."}}
+        ]
+      }
+    ] },
+  { "id": "hou-hanshu", "kind": "text", "name": {"en": "Fan Ye, Book of the Later Han", "cs": "Fan Jie, Kniha Pozdních Chanů"}, "sources": ["hou-hanshu"],
+    "copies": [
+      { "id": "chinese", "community": "chinese", "lang": "zh", "reason": {"en": "Part of the histories every educated person was expected to study.", "cs": "Patří ke kronikám, které měl znát každý vzdělanec."}, "roles": {"scholar": "probable", "official": "hypothetical"},
+        "events": [
+          {"year": 445, "how": "written", "text": {"en": "Compiled from older records.", "cs": "Sestaveno ze starších záznamů."}, "refs": ["kn-houhanshu"]},
+          {"year": 510, "how": "read", "text": {"en": "Commentary by Liu Zhao.", "cs": "Komentář Liou Čaa."}, "refs": ["kn-houhanshu"]},
+          {"year": 676, "how": "read", "text": {"en": "Commentary commissioned by the crown prince.", "cs": "Komentář z pověření korunního prince."}, "refs": ["kn-houhanshu"]},
+          {"year": 1775, "how": "printed", "text": {"en": "In the canon of twenty-four histories.", "cs": "V kánonu čtyřiadvaceti kronik."}, "refs": ["kn-histories"]},
+          {"year": 2026, "how": "edition", "text": {"en": "The atlas itself cites the work.", "cs": "Dílo cituje sám atlas."}}
+        ]
+      }
+    ] },
+  { "id": "faxian", "kind": "text", "name": {"en": "Faxian, Record of Buddhist Kingdoms", "cs": "Fa-sien, Zápisky o buddhistických zemích"}, "sources": ["faxian-foguoji"],
+    "copies": [
+      { "id": "chinese", "community": "chinese", "lang": "zh", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 416, "how": "written", "text": {"en": "Faxian describes his journey after his return.", "cs": "Fa-sien po návratu popisuje svou cestu."}, "refs": ["kn-faxian"]},
+          {"year": 527, "how": "read", "text": {"en": "Li Daoyuan quotes it.", "cs": "Cituje ho Li Tao-jüan."}, "refs": ["kn-faxian"]},
+          {"year": 600, "how": "read", "text": {"en": "Listed in the Sui library catalogue.", "cs": "Uvádí ho katalog suejské knihovny."}, "refs": ["kn-faxian"]},
+          {"year": 1782, "how": "read", "text": {"en": "Described in the Qing imperial catalogue.", "cs": "Popisuje ho čchingský císařský katalog."}, "refs": ["kn-faxian"]}
+        ]
+      },
+      { "id": "latin", "community": "latin", "lang": "en", "parent": "chinese", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1886, "how": "translated", "text": {"en": "James Legge’s English translation.", "cs": "Anglický překlad Jamese Legga."}, "refs": ["kn-faxian"]}
+        ]
+      }
+    ] },
+  { "id": "xuanzang", "kind": "text", "name": {"en": "Xuanzang, Records of the Western Regions", "cs": "Süan-cang, Zápisky o západních krajích"}, "sources": ["xuanzang-xiyuji"],
+    "copies": [
+      { "id": "chinese", "community": "chinese", "lang": "zh", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 646, "how": "written", "text": {"en": "Completed at the emperor’s request.", "cs": "Dokončeno na žádost císaře."}, "refs": ["kn-xuanzang"]},
+          {"year": 1781, "how": "copied", "text": {"en": "Included in the imperial library.", "cs": "Zařazeno do císařské knihovny."}, "refs": ["kn-xuanzang"]}
+        ]
+      },
+      { "id": "japanese", "community": "japanese", "lang": "zh", "parent": "chinese", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1102, "how": "copied", "text": {"en": "Dated copy kept in Kyoto.", "cs": "Datovaný opis uložený v Kjótu."}, "refs": ["kn-xuanzang-japan"]},
+          {"year": 1653, "how": "printed", "text": {"en": "Printed in Japan.", "cs": "Tisk v Japonsku."}, "refs": ["kn-hotan"]},
+          {"year": 1710, "how": "read", "text": {"en": "Hōtan’s printed map of the Buddhist world follows it.", "cs": "Vychází z něj Hótanova tištěná mapa buddhistického světa."}, "refs": ["kn-hotan"]},
+          {"year": 1815, "how": "printed", "text": {"en": "The map is reissued until about this year.", "cs": "Mapa vychází přibližně do tohoto roku."}, "refs": ["kn-hotan"]}
+        ]
+      },
+      { "id": "latin", "community": "latin", "lang": "fr", "parent": "chinese", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1857, "how": "translated", "text": {"en": "French translation by Stanislas Julien.", "cs": "Francouzský překlad Stanislase Juliena."}, "refs": ["kn-xuanzang"]}
+        ]
+      }
+    ] },
+  { "id": "lingwai-daida", "kind": "text", "name": {"en": "Zhou Qufei, Answers about the Lands beyond the Passes", "cs": "Čou Čchü-fej, Odpovědi o zemích za průsmyky"}, "sources": ["lingwai-daida"],
+    "copies": [
+      { "id": "chinese", "community": "chinese", "lang": "zh", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1178, "how": "written", "text": {"en": "Written by a former official from Guilin.", "cs": "Píše ho bývalý úředník z Kuej-linu."}, "refs": ["kn-lingwai"]},
+          {"year": 1225, "how": "read", "text": {"en": "Zhao Rugua takes over some of its entries.", "cs": "Některá hesla z něj přejímá Čao Žu-kua."}, "refs": ["kn-lingwai"]},
+          {"year": 1408, "how": "copied", "text": {"en": "Copied into the Yongle Encyclopedia, which alone preserved it.", "cs": "Opsáno do Encyklopedie Jung-le, jen díky ní se dochovalo."}, "refs": ["kn-lingwai"]}
+        ]
+      }
+    ] },
+  { "id": "zhufan-zhi", "kind": "text", "name": {"en": "Zhao Rugua, Records of Foreign Peoples", "cs": "Čao Žu-kua, Zápisky o cizích zemích"}, "sources": ["zhufan-zhi"],
+    "copies": [
+      { "id": "chinese", "community": "chinese", "lang": "zh", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1225, "how": "written", "text": {"en": "Written by the inspector of trade in Quanzhou.", "cs": "Píše je inspektor obchodu v Čchüan-čou."}, "refs": ["kn-zhufanzhi"]},
+          {"year": 1408, "how": "copied", "text": {"en": "Copied into the Yongle Encyclopedia.", "cs": "Opsáno do Encyklopedie Jung-le."}, "refs": ["kn-zhufanzhi"]},
+          {"year": 1781, "how": "printed", "text": {"en": "Recompiled from the encyclopedia.", "cs": "Znovu sestaveno z encyklopedie."}, "refs": ["kn-zhufanzhi"]}
+        ]
+      }
+    ] },
+  { "id": "zheng-he-charts", "kind": "map", "name": {"en": "Sailing charts of Zheng He’s fleets", "cs": "Plavební mapy Čeng Cheových flotil"}, "places": ["mainland-southeast-asia", "maritime-southeast-asia", "sri-lanka", "deccan-south-india", "iran-plateau", "arabia", "swahili-coast"],
+    "copies": [
+      { "id": "chinese", "community": "chinese", "lang": "zh", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1433, "how": "written", "text": {"en": "End of the last voyage.", "cs": "Konec poslední výpravy."}, "refs": ["kn-maokun"]},
+          {"year": 1621, "how": "printed", "text": {"en": "Mao Yuanyi prints the charts, as far as Hormuz and East Africa.", "cs": "Mao Jüan-i mapy tiskne, sahají až k Hormuzu a východní Africe."}, "refs": ["kn-maokun"]}
+        ]
+      }
+    ] },
+  { "id": "kangnido", "kind": "map", "name": {"en": "Kangnido, the Korean world map", "cs": "Kangnido, korejská mapa světa"}, "places": ["horizon-africa", "horizon-europe", "nile-egypt", "arabia", "iran-plateau"],
+    "copies": [
+      { "id": "korean", "community": "korean", "lang": "zh", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1402, "how": "written", "text": {"en": "Drawn at court from Chinese and Japanese maps.", "cs": "Nakreslena u dvora podle čínských a japonských map."}, "refs": ["kn-kangnido"]},
+          {"year": 1480, "how": "copied", "text": {"en": "Revised copy.", "cs": "Upravený opis."}, "refs": ["kn-kangnido"]},
+          {"year": 1560, "how": "copied", "text": {"en": "Revised copies of about 1560.", "cs": "Upravené opisy z doby kolem roku 1560."}, "refs": ["kn-kangnido"]}
+        ]
+      }
+    ] },
+  { "id": "jesuit-maps", "kind": "map", "name": {"en": "Jesuit maps and geographies of the world in Chinese", "cs": "Jezuitské mapy a zeměpisy světa v čínštině"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america"],
+    "copies": [
+      { "id": "chinese", "community": "chinese", "lang": "zh", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1602, "how": "printed", "text": {"en": "Matteo Ricci’s world map is printed in Beijing.", "cs": "V Pekingu vychází mapa světa Mattea Ricciho."}, "refs": ["kn-ricci"]},
+          {"year": 1623, "how": "printed", "text": {"en": "Giulio Aleni’s geography of the continents.", "cs": "Zeměpis světadílů od Giulia Aleniho."}, "refs": ["kn-zhifang"]},
+          {"year": 1674, "how": "printed", "text": {"en": "Ferdinand Verbiest’s world map.", "cs": "Mapa světa Ferdinanda Verbiesta."}, "refs": ["kn-ricci"]},
+          {"year": 1782, "how": "copied", "text": {"en": "The imperial library is completed with Aleni’s geography in it.", "cs": "Je dokončena císařská knihovna, do které byl zařazen i Aleniho zeměpis."}, "refs": ["kn-zhifang", "kn-siku"]}
+        ]
+      },
+      { "id": "korean", "community": "korean", "lang": "zh", "parent": "chinese", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1603, "how": "read", "text": {"en": "Envoys bring Ricci’s map to Seoul.", "cs": "Vyslanci přivážejí Ricciho mapu do Soulu."}, "refs": ["kn-ricci-korea"]},
+          {"year": 1708, "how": "copied", "text": {"en": "A copy is painted for the king.", "cs": "Pro krále je namalována kopie."}, "refs": ["kn-ricci-korea"]}
+        ]
+      },
+      { "id": "japanese", "community": "japanese", "lang": "ja", "parent": "chinese", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1604, "how": "copied", "text": {"en": "A coloured Japanese version of Ricci’s map.", "cs": "Barevná japonská verze Ricciho mapy."}, "refs": ["kn-ricci"]},
+          {"year": 1645, "how": "printed", "text": {"en": "First printed world map in Japan.", "cs": "První tištěná mapa světa v Japonsku."}, "refs": ["kn-japan-maps"]},
+          {"year": 1788, "how": "printed", "text": {"en": "Nagakubo’s popular map after Ricci.", "cs": "Nagakubova oblíbená mapa podle Ricciho."}, "refs": ["kn-japan-osher"]},
+          {"year": 1850, "how": "printed", "text": {"en": "It was still being printed about this year.", "cs": "Kolem tohoto roku se ještě tiskla."}, "refs": ["kn-japan-osher"]}
+        ]
+      }
+    ] },
+  { "id": "fukuzawa", "kind": "map", "name": {"en": "Fukuzawa Yukichi, Sekai Kunizukushi", "cs": "Fukuzawa Jukiči, Sekai kunizukuši"}, "places": ["horizon-africa"],
+    "copies": [
+      { "id": "japanese", "community": "japanese", "lang": "ja", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical"},
+        "events": [
+          {"year": 1869, "how": "printed", "text": {"en": "A geography in simple verse. Its volume on Africa has a map with few details inland.", "cs": "Zeměpis ve snadných verších. Svazek o Africe má mapu s málo podrobnostmi o vnitrozemí."}, "refs": ["mh-japan"]}
+        ]
+      }
+    ] },
+  { "id": "haiguo-tuzhi", "kind": "map", "name": {"en": "Wei Yuan, Illustrated Treatise on the Maritime Kingdoms", "cs": "Wej Jüan, Ilustrované pojednání o zámořských zemích"}, "places": ["horizon-europe", "horizon-africa", "horizon-north-america", "horizon-south-america"],
+    "copies": [
+      { "id": "chinese", "community": "chinese", "lang": "zh", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1861, "how": "read", "text": {"en": "At first it drew little notice. It became influential in the 1860s.", "cs": "Zpočátku si ho všiml málokdo. Vliv získal v 60. letech 19. století."}, "refs": ["kn-weiyuan"]}
+        ]
+      }
+    ] },
+  { "id": "ottoman-court-maps", "kind": "map", "name": {"en": "World maps at the Ottoman court", "cs": "Mapy světa na osmanském dvoře"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america"],
+    "copies": [
+      { "id": "ottoman", "community": "ottoman", "lang": "ota", "site": {"lon": 28.98, "lat": 41.01, "radiusKm": 40, "name": {"en": "Istanbul", "cs": "Istanbul"}}, "roles": {"official": "hypothetical", "scholar": "hypothetical"},
+        "events": [
+          {"year": 1517, "how": "read", "text": {"en": "Piri Reis presents his world map of 1513 to Selim I.", "cs": "Pírí Reis předává Selimu I. svou mapu světa z roku 1513."}, "refs": ["kn-ottoman-maps"]},
+          {"year": 1528, "how": "copied", "text": {"en": "He draws a second one. Its north-western corner survives.", "cs": "Kreslí druhou. Dochoval se její severozápadní roh."}, "refs": ["kn-ottoman-maps"]},
+          {"year": 1559, "how": "translated", "text": {"en": "A world map after Oronce Fine is prepared in Ottoman Turkish in Venice.", "cs": "V Benátkách vzniká mapa světa podle Oronce Finého v osmanské turečtině."}, "refs": ["kn-ottoman-maps"]},
+          {"year": 1567, "how": "copied", "text": {"en": "The atlas of Ali Macar Reis includes a copy of Gastaldi’s world map.", "cs": "Atlas Alího Macara Reise obsahuje kopii Gastaldiho mapy světa."}, "refs": ["kn-ottoman-maps"]}
+        ]
+      }
+    ] },
+  { "id": "hind-garbi", "kind": "text", "name": {"en": "History of the West Indies in Ottoman Turkish", "cs": "Osmanské dějiny Západní Indie"}, "places": ["horizon-north-america", "horizon-south-america"],
+    "copies": [
+      { "id": "ottoman", "community": "ottoman", "lang": "ota", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1580, "how": "translated", "text": {"en": "Compiled from Italian translations of Spanish books.", "cs": "Sestaveno z italských překladů španělských knih."}, "refs": ["kn-hind-garbi"]},
+          {"year": 1730, "how": "printed", "text": {"en": "One of the first books printed in Istanbul.", "cs": "Jedna z prvních knih vytištěných v Istanbulu."}, "refs": ["kn-hind-garbi"]}
+        ]
+      }
+    ] },
+  { "id": "cihannuma", "kind": "map", "name": {"en": "Kâtip Çelebi, Cihannüma", "cs": "Kâtip Çelebi, Cihannüma"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america"],
+    "copies": [
+      { "id": "ottoman", "community": "ottoman", "lang": "ota", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1732, "how": "printed", "text": {"en": "Printed in Istanbul with more than forty maps.", "cs": "Tisk v Istanbulu s více než čtyřiceti mapami."}, "refs": ["kn-cihannuma"]}
+        ]
+      }
+    ] },
+  { "id": "mercator-moscow", "kind": "map", "name": {"en": "Mercator’s Cosmography in Russian", "cs": "Mercatorova Kosmografie v ruštině"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america"],
+    "copies": [
+      { "id": "russian", "community": "russian", "lang": "ru", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1637, "how": "translated", "text": {"en": "Bogdan Lykov and Ivan Dorn translate it for the Ambassadorial Office.", "cs": "Pro Posolský prikaz ji překládají Bogdan Lykov a Ivan Dorn."}, "refs": ["kn-mercator-moscow"]}
+        ]
+      }
+    ] },
+  { "id": "russian-geographies", "kind": "text", "name": {"en": "Printed geographies in Russian", "cs": "Tištěné ruské zeměpisy"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america"],
+    "copies": [
+      { "id": "russian", "community": "russian-readers", "lang": "ru", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1710, "how": "printed", "text": {"en": "A short description of the whole earth is printed in Moscow and long serves as a textbook.", "cs": "V Moskvě vychází stručný popis celé země, který dlouho sloužil jako učebnice."}, "refs": ["kn-varenius-moscow"]},
+          {"year": 1719, "how": "printed", "text": {"en": "After Varenius in 1718, Hübner’s textbook appears in Russian too.", "cs": "Po Vareniovi z roku 1718 vychází rusky i Hübnerova učebnice."}, "refs": ["kn-varenius-moscow"]},
+          {"year": 1818, "how": "printed", "text": {"en": "Konstantin Arsenyev’s general geography appears, for a long time the only Russian textbook.", "cs": "Vychází všeobecný zeměpis Konstantina Arseňjeva, nadlouho jediná ruská učebnice."}, "refs": ["kn-arsenyev"]},
+          {"year": 1849, "how": "printed", "text": {"en": "Its twentieth edition.", "cs": "Její dvacáté vydání."}, "refs": ["kn-arsenyev"]}
+        ]
+      }
+    ] },
+  { "id": "arabic-atlas", "kind": "map", "name": {"en": "First world atlas printed in Arabic", "cs": "První tištěný atlas světa v arabštině"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america", "horizon-oceania"],
+    "copies": [
+      { "id": "arabic", "community": "arabic", "lang": "ar", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1833, "how": "printed", "text": {"en": "Printed in Malta for readers in the Ottoman Empire, to go with a geography by al-Tahtawi.", "cs": "Vytištěn na Maltě pro čtenáře v Osmanské říši jako doplněk al-Tahtáwího zeměpisu."}, "refs": ["kn-arabic-atlas"]},
+          {"year": 1835, "how": "printed", "text": {"en": "Second edition.", "cs": "Druhé vydání."}, "refs": ["kn-arabic-atlas"]}
+        ]
+      }
+    ] },
+  { "id": "mercator-ajmer", "kind": "map", "name": {"en": "Mercator’s atlas at the court of Jahangir", "cs": "Mercatorův atlas u dvora císaře Džahángíra"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america"],
+    "copies": [
+      { "id": "mughal", "community": "mughal", "lang": "la", "roles": {},
+        "events": [
+          {"year": 1616, "how": "read", "text": {"en": "Thomas Roe gives the emperor a volume of Mercator’s maps.", "cs": "Thomas Roe daruje císaři svazek Mercatorových map."}, "refs": ["kn-roe"]}
+        ],
+        "end": {"kind": "refused", "year": 1617, "text": {"en": "The atlas was sent back, reportedly because the emperor could not read it.", "cs": "Atlas byl vrácen, prý proto, že ho císař nemohl číst."}, "refs": ["kn-roe"]}
+      }
+    ] },
+  { "id": "printed-atlases", "kind": "map", "name": {"en": "Printed atlases", "cs": "Tištěné atlasy"}, "places": ["horizon-europe", "horizon-asia", "horizon-africa", "horizon-north-america", "horizon-south-america"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "la", "reason": {"en": "Printed atlases went through dozens of editions in several languages.", "cs": "Tištěné atlasy vyšly v desítkách vydání a v několika jazycích."}, "roles": {"scholar": "probable", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical"},
+        "events": [
+          {"year": 1570, "how": "printed", "text": {"en": "Ortelius publishes his atlas in Antwerp.", "cs": "Ortelius vydává svůj atlas v Antverpách."}, "refs": ["kn-ortelius"]},
+          {"year": 1612, "how": "printed", "text": {"en": "31 editions by this year.", "cs": "Do tohoto roku 31 vydání."}, "refs": ["kn-ortelius"]},
+          {"year": 1672, "how": "printed", "text": {"en": "Blaeu’s great atlas in five languages.", "cs": "Blaeuův velký atlas v pěti jazycích."}, "refs": ["kn-blaeu"]},
+          {"year": 1770, "how": "printed", "text": {"en": "Guthrie’s Geographical Grammar, reprinted many times.", "cs": "Guthrieho Zeměpisná gramatika, mnohokrát přetiskovaná."}, "refs": ["kn-guthrie"]},
+          {"year": 1821, "how": "printed", "text": {"en": "Gros’s world map.", "cs": "Grosova mapa světa."}, "refs": ["mh-gros"]},
+          {"year": 1884, "how": "read", "text": {"en": "Dated student maps, 1818–1884.", "cs": "Datované studentské mapy, 1818–1884."}, "refs": ["mh-students"]}
+        ]
+      },
+      { "id": "united-states", "community": "united-states", "lang": "en", "parent": "latin", "reason": {"en": "A staple of American schools.", "cs": "Základ výuky na amerických školách."}, "roles": {"scholar": "probable", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical"},
+        "events": [
+          {"year": 1784, "how": "printed", "text": {"en": "Jedidiah Morse’s first school geography.", "cs": "První školní zeměpis Jedidiaha Morse."}, "refs": ["kn-morse"]},
+          {"year": 1826, "how": "printed", "text": {"en": "New editions almost every year.", "cs": "Nová vydání téměř každý rok."}, "refs": ["kn-morse"]},
+          {"year": 1884, "how": "read", "text": {"en": "Dated student maps, 1818–1884.", "cs": "Datované studentské mapy, 1818–1884."}, "refs": ["mh-students"]}
+        ]
+      }
+    ] },
+  { "id": "printed-pacific", "kind": "map", "name": {"en": "Printed accounts of the Pacific voyages", "cs": "Tištěné zprávy o plavbách v Tichomoří"}, "places": ["horizon-oceania"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "en", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1773, "how": "printed", "text": {"en": "Hawkesworth’s account, one of the most popular travel books of the century.", "cs": "Hawkesworthova zpráva, jeden z nejčtenějších cestopisů století."}, "refs": ["kn-hawkesworth"]},
+          {"year": 1821, "how": "printed", "text": {"en": "Gros’s world map.", "cs": "Grosova mapa světa."}, "refs": ["mh-gros"]},
+          {"year": 1884, "how": "read", "text": {"en": "Dated student maps, 1818–1884.", "cs": "Datované studentské mapy, 1818–1884."}, "refs": ["mh-students"]}
+        ]
+      }
+    ] },
+  { "id": "cook-first", "kind": "text", "name": {"en": "Cook’s first voyage in print", "cs": "Cookova první plavba tiskem"}, "sources": ["cook-journal-1768"], "perspectives": ["james-cook"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "en", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical"},
+        "events": [
+          {"year": 1773, "how": "printed", "text": {"en": "Hawkesworth’s account is printed in London.", "cs": "V Londýně vychází Hawkesworthova zpráva."}, "refs": ["kn-hawkesworth"]},
+          {"year": 2026, "how": "edition", "text": {"en": "The atlas itself cites the work.", "cs": "Dílo cituje sám atlas."}}
+        ]
+      }
+    ] },
+  { "id": "cook-second", "kind": "text", "name": {"en": "Cook’s second voyage in print", "cs": "Cookova druhá plavba tiskem"}, "sources": ["cook-south-pole-1777"], "perspectives": ["james-cook"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "en", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical"},
+        "events": [
+          {"year": 1777, "how": "printed", "text": {"en": "Cook’s own account is printed in London.", "cs": "V Londýně vychází Cookova vlastní zpráva."}},
+          {"year": 2026, "how": "edition", "text": {"en": "The atlas itself cites the work.", "cs": "Dílo cituje sám atlas."}}
+        ]
+      }
+    ] },
+  { "id": "cook-third", "kind": "text", "name": {"en": "Cook’s third voyage in print", "cs": "Cookova třetí plavba tiskem"}, "sources": ["cook-pacific-1784"], "perspectives": ["james-cook"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "en", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical"},
+        "events": [
+          {"year": 1784, "how": "printed", "text": {"en": "The official account is printed in London.", "cs": "V Londýně vychází oficiální zpráva."}},
+          {"year": 2026, "how": "edition", "text": {"en": "The atlas itself cites the work.", "cs": "Dílo cituje sám atlas."}}
+        ]
+      }
+    ] },
+  { "id": "pigafetta", "kind": "text", "name": {"en": "Antonio Pigafetta, First Voyage around the World", "cs": "Antonio Pigafetta, První plavba kolem světa"}, "sources": ["pigafetta"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "it", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1525, "how": "written", "text": {"en": "Pigafetta finishes his report.", "cs": "Pigafetta dokončuje svou zprávu."}, "refs": ["kn-pigafetta"]},
+          {"year": 1559, "how": "printed", "text": {"en": "In Ramusio’s collection.", "cs": "V Ramusiově sbírce."}, "refs": ["kn-pigafetta"]},
+          {"year": 1800, "how": "printed", "text": {"en": "Carlo Amoretti publishes a manuscript found in Milan.", "cs": "Carlo Amoretti vydává rukopis nalezený v Miláně."}, "refs": ["kn-pigafetta"]},
+          {"year": 1894, "how": "printed", "text": {"en": "Critical edition.", "cs": "Kritické vydání."}, "refs": ["kn-pigafetta"]}
+        ]
+      }
+    ] },
+  { "id": "humboldt", "kind": "text", "name": {"en": "Alexander von Humboldt, Personal Narrative", "cs": "Alexander von Humboldt, Cesta do rovníkových krajin"}, "sources": ["humboldt-narrative"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "fr", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1814, "how": "translated", "text": {"en": "The first volumes of Helen Maria Williams’s English translation.", "cs": "První díly anglického překladu Helen Marie Williamsové."}, "refs": ["kn-humboldt"]},
+          {"year": 1829, "how": "translated", "text": {"en": "The last volumes of the translation.", "cs": "Poslední díly překladu."}, "refs": ["kn-humboldt"]}
+        ]
+      }
+    ] },
+  { "id": "florentine-codex", "kind": "text", "name": {"en": "Florentine Codex", "cs": "Florentský kodex"}, "sources": ["florentine-codex"],
+    "copies": [
+      { "id": "nahua", "community": "nahua", "lang": "nah/es", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1577, "how": "written", "text": {"en": "Nahua scholars and Bernardino de Sahagún complete it.", "cs": "Dokončují ho nahuaští učenci s Bernardinem de Sahagún."}, "refs": ["kn-florentine"]}
+        ],
+        "end": {"kind": "removed", "year": 1577, "text": {"en": "The authorities ordered the papers to be handed over. The codex left Mexico.", "cs": "Úřady nařídily papíry odevzdat. Kodex z Mexika odešel."}, "refs": ["kn-florentine"]}
+      },
+      { "id": "latin", "community": "latin", "lang": "es", "parent": "nahua", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1793, "how": "read", "text": {"en": "Scholars learn of the manuscript in Florence.", "cs": "Badatelé se o rukopisu ve Florencii dozvídají."}, "refs": ["kn-florentine"]}
+        ]
+      }
+    ] },
+  { "id": "codex-mendoza", "kind": "map", "name": {"en": "Codex Mendoza", "cs": "Codex Mendoza"}, "sources": ["codex-mendoza"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "es", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1553, "how": "read", "text": {"en": "André Thevet owns the manuscript in Paris.", "cs": "Rukopis vlastní v Paříži André Thevet."}, "refs": ["kn-mendoza"]},
+          {"year": 1625, "how": "printed", "text": {"en": "Samuel Purchas describes it in print in London.", "cs": "V Londýně ho tiskem popisuje Samuel Purchas."}, "refs": ["kn-mendoza"]},
+          {"year": 1659, "how": "read", "text": {"en": "Deposited in the Bodleian Library.", "cs": "Uložen v Bodleyově knihovně."}, "refs": ["kn-mendoza"]},
+          {"year": 1831, "how": "read", "text": {"en": "Rediscovered by Lord Kingsborough.", "cs": "Znovu ho objevuje lord Kingsborough."}, "refs": ["kn-mendoza"]}
+        ]
+      }
+    ] },
+  { "id": "garcilaso", "kind": "text", "name": {"en": "Inca Garcilaso de la Vega, Royal Commentaries", "cs": "Inca Garcilaso de la Vega, Královské komentáře"}, "sources": ["garcilaso-comentarios"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "es", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1609, "how": "printed", "text": {"en": "Printed in Lisbon.", "cs": "Tisk v Lisabonu."}, "refs": ["kn-garcilaso"]},
+          {"year": 1688, "how": "translated", "text": {"en": "English translation by Paul Rycaut.", "cs": "Anglický překlad Paula Rycauta."}, "refs": ["kn-garcilaso"]}
+        ]
+      },
+      { "id": "andean", "community": "andean", "lang": "es", "parent": "latin", "roles": {"scholar": "hypothetical", "official": "hypothetical"},
+        "events": [
+          {"year": 1609, "how": "read", "text": {"en": "The book describes the Inca realm for readers of Spanish.", "cs": "Kniha popisuje říši Inků čtenářům španělštiny."}, "refs": ["kn-garcilaso"]},
+          {"year": 1750, "how": "read", "text": {"en": "Banned in Peru in the later 18th century, it went on circulating in secret.", "cs": "V Peru zakázána v druhé polovině 18. století, dál kolovala tajně."}, "refs": ["kn-garcilaso"]}
+        ]
+      }
+    ] },
+  { "id": "cieza", "kind": "text", "name": {"en": "Pedro de Cieza de León, Chronicle of Peru", "cs": "Pedro de Cieza de León, Kronika Peru"}, "sources": ["cieza-travels"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "es", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1553, "how": "printed", "text": {"en": "Printed in Seville.", "cs": "Tisk v Seville."}}
+        ]
+      }
+    ] },
+  { "id": "vinland-sagas", "kind": "text", "name": {"en": "Sagas about Greenland and Vinland", "cs": "Ságy o Grónsku a Vinlandu"}, "sources": ["sagas-vinland"],
+    "copies": [
+      { "id": "icelandic", "community": "icelandic", "lang": "is", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1250, "how": "written", "text": {"en": "The sagas are written down in the 13th century.", "cs": "Ságy jsou sepsány ve 13. století."}, "refs": ["kn-erik-saga"]},
+          {"year": 1390, "how": "copied", "text": {"en": "The Saga of the Greenlanders is copied into Flateyjarbók.", "cs": "Sága o Gróňanech je opsána do Flateyjarbóku."}, "refs": ["kn-greenlanders-saga"]},
+          {"year": 1450, "how": "copied", "text": {"en": "The Saga of Erik the Red is copied into Skálholtsbók.", "cs": "Sága o Eriku Rudém je opsána do Skálholtsbóku."}, "refs": ["kn-erik-saga"]},
+          {"year": 1590, "how": "read", "text": {"en": "Sigurður Stefánsson draws Greenland, Markland and Vinland from them.", "cs": "Sigurður Stefánsson podle nich kreslí Grónsko, Markland a Vinland."}, "refs": ["kn-vinland-map"]},
+          {"year": 1705, "how": "read", "text": {"en": "The Icelander Thormodus Torfæus publishes a history of ancient Vinland.", "cs": "Islanďan Thormodus Torfæus vydává dějiny starého Vinlandu."}, "refs": ["kn-torfaeus"]},
+          {"year": 1837, "how": "printed", "text": {"en": "Carl Christian Rafn prints the texts in Icelandic, Danish and Latin.", "cs": "Carl Christian Rafn tiskne texty islandsky, dánsky a latinsky."}, "refs": ["kn-rafn"]},
+          {"year": 2026, "how": "edition", "text": {"en": "The saga of Erik the Red is online in modern Icelandic spelling.", "cs": "Sága o Eriku Rudém je na internetu v dnešním islandském pravopisu."}, "refs": ["kn-erik-saga"]}
+        ]
+      },
+      { "id": "latin", "community": "latin", "lang": "la", "parent": "icelandic", "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1705, "how": "translated", "text": {"en": "Thormodus Torfæus publishes his history of ancient Vinland in Latin.", "cs": "Thormodus Torfæus vydává latinsky dějiny starého Vinlandu."}, "refs": ["kn-torfaeus"]},
+          {"year": 1837, "how": "printed", "text": {"en": "Carl Christian Rafn prints the texts in Icelandic, Danish and Latin.", "cs": "Carl Christian Rafn tiskne texty islandsky, dánsky a latinsky."}, "refs": ["kn-rafn"]},
+          {"year": 1890, "how": "translated", "text": {"en": "English translation by Arthur Middleton Reeves.", "cs": "Anglický překlad Arthura Middletona Reevese."}, "refs": ["kn-erik-saga"]},
+          {"year": 2001, "how": "translated", "text": {"en": "English translation by Keneva Kunz.", "cs": "Anglický překlad Kenevy Kunzové."}, "refs": ["kn-erik-saga"]}
+        ]
+      }
+    ] },
+  { "id": "papal-greenland", "kind": "archive", "name": {"en": "Papal letters about Greenland", "cs": "Papežské listy o Grónsku"}, "places": ["greenland"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "la", "site": {"lon": 12.48, "lat": 41.9, "radiusKm": 40, "name": {"en": "Rome", "cs": "Řím"}}, "roles": {"official": "hypothetical", "scholar": "hypothetical"},
+        "events": [
+          {"year": 1448, "how": "written", "text": {"en": "Nicholas V writes about the Christians of Greenland.", "cs": "Mikuláš V. píše o křesťanech v Grónsku."}, "refs": ["kn-greenland"]},
+          {"year": 1493, "how": "written", "text": {"en": "A letter of Alexander VI: no ship has gone there for eighty years.", "cs": "List Alexandra VI.: už osmdesát let tam neplula žádná loď."}, "refs": ["kn-greenland"]}
+        ]
+      }
+    ] },
+  { "id": "marckalada", "kind": "text", "name": {"en": "Galvano Fiamma’s chronicle", "cs": "Kronika Galvana Fiammy"}, "places": ["northeast-north-america"],
+    "copies": [
+      { "id": "latin", "community": "latin", "lang": "la", "site": {"lon": 9.19, "lat": 45.46, "radiusKm": 40, "name": {"en": "Milan", "cs": "Milán"}}, "roles": {"scholar": "hypothetical"},
+        "events": [
+          {"year": 1345, "how": "written", "text": {"en": "A Milanese friar notes a land west of Greenland, heard of from sailors in Genoa.", "cs": "Milánský mnich zaznamenává zemi západně od Grónska, o níž slyšeli janovští námořníci."}, "refs": ["kn-marckalada"]}
+        ],
+        "end": {"kind": "isolated", "year": 1346, "text": {"en": "No later reader is known. The passage was noticed only recently.", "cs": "Žádný pozdější čtenář není znám. Místo si badatelé všimli teprve nedávno."}, "refs": ["kn-marckalada"]}
+      }
+    ] },
+  { "id": "sendai-archive", "kind": "archive", "name": {"en": "Papers of the Keichō embassy in Sendai", "cs": "Písemnosti poselstva Keičó v Sendai"}, "places": ["iberia", "italy", "central-mexico"],
+    "copies": [
+      { "id": "japanese", "community": "japanese", "lang": "ja", "site": {"lon": 140.87, "lat": 38.26, "radiusKm": 40, "name": {"en": "Sendai", "cs": "Sendai"}}, "roles": {"official": "hypothetical"},
+        "events": [
+          {"year": 1620, "how": "read", "text": {"en": "Hasekura Tsunenaga returns with letters and gifts.", "cs": "Hasekura Cunenaga se vrací s listy a dary."}, "refs": ["kn-keicho"]},
+          {"year": 1640, "how": "read", "text": {"en": "The domain confiscates the papers and keeps them in its storehouse.", "cs": "Knížectví písemnosti zabavuje a ukládá do skladu."}, "refs": ["kn-keicho"]},
+          {"year": 1724, "how": "read", "text": {"en": "A retainer of the domain describes the portrait and the certificate of Roman citizenship.", "cs": "Služebník knížectví popisuje portrét a listinu o římském občanství."}, "refs": ["kn-keicho"]},
+          {"year": 1774, "how": "read", "text": {"en": "Takano Norikane sees them in the domain’s storehouse.", "cs": "Takano Norikane si je prohlíží ve skladu knížectví."}, "refs": ["kn-keicho"]},
+          {"year": 1812, "how": "read", "text": {"en": "The scholar Ōtsuki Gentaku examines them with the domain’s permission.", "cs": "Učenec Ócuki Gentaku je zkoumá se svolením knížectví."}, "refs": ["kn-keicho"]},
+          {"year": 1876, "how": "read", "text": {"en": "Shown to the public.", "cs": "Vystaveny veřejnosti."}, "refs": ["kn-keicho"]}
+        ]
+      }
+    ] },
+  { "id": "maori-tradition", "kind": "oral", "name": {"en": "Māori accounts of the ancestral voyages", "cs": "Maorská vyprávění o plavbách předků"}, "places": ["eastern-polynesia"],
+    "copies": [
+      { "id": "maori", "community": "maori", "lang": "mi", "reason": {"en": "The tradition was still told 320 years after long voyages had faded.", "cs": "Tradice se vyprávěla ještě 320 let poté, co dálkové plavby ustaly."}, "roles": {"scholar": "probable", "official": "hypothetical", "commoner": "hypothetical", "traveller": "hypothetical", "merchant": "hypothetical"},
+        "events": [
+          {"year": 1250, "how": "told", "text": {"en": "The ancestors arrive from East Polynesia.", "cs": "Předkové připlouvají z východní Polynésie."}, "refs": ["kn-rolett"]},
+          {"year": 1770, "how": "told", "text": {"en": "People in the Bay of Islands tell Cook that their ancestors had been in a distant land to the north.", "cs": "Lidé v Zátoce ostrovů říkají Cookovi, že jejich předkové byli v daleké zemi na severu."}, "refs": ["kn-maori"]},
+          {"year": 2026, "how": "told", "text": {"en": "Songs, proverbs and farewells to the dead still name Hawaiki, the land of the ancestors.", "cs": "Písně, přísloví i rozloučení se zemřelými dodnes jmenují Hawaiki, zemi předků."}, "refs": ["kn-hawaiki"]}
+        ]
+      }
+    ] },
+  { "id": "macassan-tradition", "kind": "oral", "name": {"en": "Yolŋu songs about the Makassar sailors", "cs": "Písně Yolŋu o námořnících z Makassaru"}, "places": ["wallacea"],
+    "copies": [
+      { "id": "yolngu", "community": "yolngu", "lang": "yol", "site": {"lon": 136.0, "lat": -12.3, "radiusKm": 300, "name": {"en": "Arnhem Land coast", "cs": "pobřeží Arnhemské země"}}, "reason": {"en": "Songs, ceremonies and family stories passed the memory on.", "cs": "Paměť předávaly písně, obřady a rodinná vyprávění."}, "roles": {"scholar": "probable", "official": "hypothetical", "commoner": "hypothetical", "traveller": "hypothetical", "merchant": "hypothetical"},
+        "events": [
+          {"year": 1801, "how": "told", "text": {"en": "The sailors come every season for trepang.", "cs": "Námořníci připlouvají každou sezonu pro trepangy."}, "refs": ["kn-macassan"]},
+          {"year": 1906, "how": "told", "text": {"en": "The trade is prohibited.", "cs": "Obchod je zakázán."}, "refs": ["kn-macassan"]},
+          {"year": 1993, "how": "told", "text": {"en": "Song cycles, paintings and ceremonies still refer to the visitors.", "cs": "Návštěvníky stále připomínají písně, malby a obřady."}, "refs": ["kn-macassan"]}
+        ]
+      }
+    ] },
+  { "id": "mecca-prayer", "kind": "ritual", "name": {"en": "Prayer towards Mecca and the pilgrimage", "cs": "Modlitba směrem k Mekce a pouť"}, "places": ["mecca"],
+    "copies": [
+      { "id": "early", "community": "muslim", "lang": "ar", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical", "commoner": "hypothetical"},
+        "events": [
+          {"year": 640, "how": "told", "text": {"en": "Muslims pray facing the Kaaba in Mecca, wherever they are. In the lands they had conquered they were a minority at first.", "cs": "Muslimové se modlí tváří ke Kaabě v Mekce, ať jsou kdekoli. V dobytých zemích byli zpočátku menšinou."}, "refs": ["kn-qibla", "kn-islam-spread"]},
+          {"year": 1000, "how": "told", "text": {"en": "Ibn Surāqa explains to people of different regions by which stars and winds to find the direction of prayer.", "cs": "Ibn Suráka radí lidem v různých krajích, podle kterých hvězd a větrů najdou směr modlitby."}, "refs": ["kn-qibla"]},
+          {"year": 1350, "how": "told", "text": {"en": "Astronomers and jurists still write such instructions for whole regions.", "cs": "Astronomové a právníci takové návody pro celé kraje píšou stále."}, "refs": ["kn-qibla"]}
+        ]
+      },
+      { "id": "majority", "community": "muslim", "lang": "ar", "reason": {"en": "Whoever prays has to know in which direction Mecca lies. The practice needs neither reading nor travel.", "cs": "Kdo se modlí, musí vědět, kterým směrem Mekka leží. K tomu nemusí umět číst ani cestovat."}, "roles": {"scholar": "probable", "official": "probable", "merchant": "probable", "traveller": "probable", "commoner": "probable"},
+        "events": [
+          {"year": 1400, "how": "told", "text": {"en": "By now even cautious estimates count Muslims as the majority in Egypt and Syria.", "cs": "V této době tvoří muslimové většinu Egypta a Sýrie i podle opatrných odhadů."}, "refs": ["kn-islam-spread"]},
+          {"year": 1831, "how": "told", "text": {"en": "A British report puts the pilgrims of that year at 120,000.", "cs": "Britská zpráva odhaduje počet poutníků toho roku na 120 000."}, "refs": ["kn-malay-hajj"]},
+          {"year": 2012, "how": "told", "text": {"en": "In a survey a median of 17 percent of Muslims in the Middle East and North Africa say they have made the pilgrimage.", "cs": "V průzkumu uvádí pouť do Mekky mezi muslimy Blízkého východu a severní Afriky medián 17 % dotázaných."}, "refs": ["kn-pew-muslims"]}
+        ]
+      },
+      { "id": "mixed", "community": "muslim-mixed", "lang": "ar", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical", "commoner": "hypothetical"},
+        "events": [
+          {"year": 1000, "how": "told", "text": {"en": "A Friday mosque at Shanga on the Swahili coast could hold most of the town’s men. The dead were buried facing Mecca.", "cs": "Do páteční mešity v Šanze na svahilském pobřeží se vešla většina mužů města. Mrtvé tu pohřbívali tváří k Mekce."}, "refs": ["kn-swahili-islam"]},
+          {"year": 1324, "how": "told", "text": {"en": "Mansa Musa of Mali travels to Mecca with a large following. Pilgrims of lower rank had gone from West Africa before.", "cs": "Mansa Músa z Mali putuje do Mekky s početným doprovodem. Prostší poutníci ze západní Afriky tam chodili už dřív."}, "refs": ["kn-west-african-hajj"]},
+          {"year": 1576, "how": "told", "text": {"en": "The first imperial pilgrim caravan leaves Agra for the port of Surat.", "cs": "Z Ágry vyráží do přístavu Súrat první císařská karavana poutníků."}, "refs": ["kn-mughal-hajj"]},
+          {"year": 1831, "how": "told", "text": {"en": "A few hundred pilgrims a year travel from the Malay Archipelago in the first half of the 19th century.", "cs": "Z Malajského souostroví se v první polovině 19. století vydává na pouť několik set lidí ročně."}, "refs": ["kn-malay-hajj"]},
+          {"year": 2012, "how": "told", "text": {"en": "In a survey a median of 13 percent of Muslims in sub-Saharan Africa and 8 percent in Southeast Asia say they have made the pilgrimage.", "cs": "V průzkumu uvádí pouť do Mekky medián 13 % muslimů v subsaharské Africe a 8 % v jihovýchodní Asii."}, "refs": ["kn-pew-muslims"]}
+        ]
+      }
+    ] },
+  { "id": "jerusalem-liturgy", "kind": "ritual", "name": {"en": "Jerusalem in worship, stories and pilgrimage", "cs": "Jeruzalém v bohoslužbě, vyprávění a na poutích"}, "places": ["jerusalem"],
+    "copies": [
+      { "id": "early", "community": "christian", "lang": "la/grc", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical", "commoner": "hypothetical"},
+        "events": [
+          {"year": 333, "how": "told", "text": {"en": "A Christian from Bordeaux travels by way of Constantinople to Jerusalem and writes down the route.", "cs": "Křesťan z Bordeaux putuje přes Konstantinopol do Jeruzaléma a zapisuje trasu."}, "refs": ["kn-bordeaux-pilgrim"]},
+          {"year": 800, "how": "told", "text": {"en": "Carolingian liturgy and church building take Jerusalem and the Holy Sepulchre as their model.", "cs": "Karolinská bohoslužba a stavba kostelů se inspirují Jeruzalémem a Božím hrobem."}, "refs": ["kn-jerusalem-liturgy"]},
+          {"year": 1095, "how": "told", "text": {"en": "Preachers call for an expedition to Jerusalem.", "cs": "Kazatelé vyzývají k výpravě do Jeruzaléma."}, "refs": ["kn-first-crusade"]}
+        ]
+      },
+      { "id": "church", "community": "christian", "lang": "la/grc", "reason": {"en": "People who could not read heard of Jerusalem in church and saw it in images. That does not mean they knew where it lies.", "cs": "O Jeruzalému slyšeli v kostele a viděli ho na obrazech i lidé, kteří neuměli číst. Neznamená to, že věděli, kde leží."}, "roles": {"scholar": "probable", "official": "probable", "merchant": "probable", "traveller": "probable", "commoner": "probable"},
+        "events": [
+          {"year": 1096, "how": "told", "text": {"en": "Common people, women among them, set out for Jerusalem along with the nobles.", "cs": "Do Jeruzaléma se spolu se šlechtou vydávají i prostí lidé, včetně žen."}, "refs": ["kn-first-crusade"]},
+          {"year": 1200, "how": "told", "text": {"en": "King Lalibela has a “New Jerusalem” cut into the rock of the Ethiopian highlands. Pilgrims still go there today.", "cs": "Král Lalibela dává v etiopské vysočině vytesat do skály „Nový Jeruzalém“. Poutníci tam chodí dodnes."}, "refs": ["kn-lalibela"]},
+          {"year": 1525, "how": "told", "text": {"en": "A Bible is printed with a map of the Holy Land for the first time.", "cs": "Poprvé vychází Bible s mapou Svaté země."}, "refs": ["kn-bible-map"]},
+          {"year": 1880, "how": "told", "text": {"en": "Russian peasants, most of them illiterate, travel to Jerusalem in large numbers. They knew of it from services and icons.", "cs": "Do Jeruzaléma jezdí množství ruských rolníků, většinou negramotných. Znali ho z bohoslužeb a z ikon."}, "refs": ["kn-russian-pilgrims"]},
+          {"year": 2013, "how": "told", "text": {"en": "About a million Christian visitors to Israel call themselves pilgrims.", "cs": "Za poutníky se označuje asi milion křesťanských návštěvníků Izraele."}, "refs": ["kn-holy-land-visitors"]}
+        ]
+      },
+      { "id": "ottoman", "community": "christian-mixed", "lang": "grc/cu", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical", "commoner": "hypothetical"},
+        "events": [
+          {"year": 1454, "how": "told", "text": {"en": "Mehmed II has a new patriarch enthroned in Constantinople. The Orthodox Church stays in being under Ottoman rule.", "cs": "Mehmed II. dává v Konstantinopoli dosadit nového patriarchu. Pravoslavná církev působí i pod osmanskou vládou."}, "refs": ["kn-gennadios"]},
+          {"year": 1700, "how": "told", "text": {"en": "By about this time Serbian pilgrims bring home large painted canvases called “Jerusalem”.", "cs": "Přibližně od této doby si srbští poutníci vozí domů velká malovaná plátna zvaná „Jeruzalém“."}, "refs": ["kn-serbian-jerusalem"]},
+          {"year": 1794, "how": "told", "text": {"en": "One of these painted pictures of Jerusalem bears this date.", "cs": "Tento letopočet nese jeden z malovaných obrazů Jeruzaléma."}, "refs": ["kn-serbian-jerusalem"]}
+        ]
+      },
+      { "id": "night-journey", "community": "muslim", "lang": "ar/fa/tr", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical", "commoner": "hypothetical"},
+        "events": [
+          {"year": 1047, "how": "told", "text": {"en": "Nasir-i Khusraw writes that people of Syria who cannot go to Mecca go to Jerusalem instead, in some years as many as twenty thousand of them.", "cs": "Násir-i Chusrau píše, že lidé ze Sýrie, kteří se nemohou vydat do Mekky, putují do Jeruzaléma. Některé roky jich bývá až dvacet tisíc."}, "refs": ["kn-khusraw"]},
+          {"year": 1200, "how": "told", "text": {"en": "Persian poets such as Nizami retell the Prophet’s night journey to Jerusalem.", "cs": "Perští básníci jako Nizámí převyprávějí Prorokovu noční cestu do Jeruzaléma."}, "refs": ["kn-night-journey"]},
+          {"year": 1574, "how": "told", "text": {"en": "Since the reign of Selim II minarets in Anatolia are lit on holy nights, also on the night that recalls this journey.", "cs": "Od vlády Selima II. se v Anatolii o svatých nocích rozsvěcují minarety, i v noci, která tuto cestu připomíná."}, "refs": ["kn-kandil", "kn-miraj-ottoman"]},
+          {"year": 2026, "how": "told", "text": {"en": "People gather in mosques all over Turkey for the night of the journey.", "cs": "V noci připomínající cestu se lidé scházejí v mešitách po celém Turecku."}, "refs": ["kn-miraj-2026"]}
+        ]
+      },
+      { "id": "overseas", "community": "christian-overseas", "lang": "la/es/nah/pt/en", "roles": {"scholar": "hypothetical", "official": "hypothetical", "merchant": "hypothetical", "traveller": "hypothetical", "commoner": "hypothetical"},
+        "events": [
+          {"year": 1539, "how": "told", "text": {"en": "Hundreds of people of Tlaxcala perform a play about the conquest of Jerusalem on the town square.", "cs": "Stovky lidí z Tlaxcaly hrají na náměstí hru o dobytí Jeruzaléma."}, "refs": ["kn-tlaxcala-jerusalem"]},
+          {"year": 1874, "how": "told", "text": {"en": "At Chautauqua in New York, Sunday school teachers learn biblical geography on a large model of Palestine.", "cs": "V Chautauqua ve státě New York se učitelé nedělních škol učí biblický zeměpis na velkém modelu Palestiny."}, "refs": ["kn-palestine-park"]},
+          {"year": 1901, "how": "told", "text": {"en": "In the Australian census 96 percent of people are counted as Christians.", "cs": "Při sčítání lidu v Austrálii je za křesťany počítáno 96 % obyvatel."}, "refs": ["kn-australia-religion"]},
+          {"year": 1960, "how": "told", "text": {"en": "At least 90 percent of Latin Americans are still Catholic.", "cs": "Ke katolické církvi se stále hlásí nejméně 90 % obyvatel Latinské Ameriky."}, "refs": ["kn-pew-latin-america"]},
+          {"year": 2010, "how": "told", "text": {"en": "Christians make up 95 percent of the population in Mexico, 96 percent in Peru, 93 percent in the Philippines and 72 percent in Australia.", "cs": "Křesťané tvoří 95 % obyvatel Mexika, 96 % Peru, 93 % Filipín a 72 % Austrálie."}, "refs": ["kn-pew-christianity"]},
+          {"year": 2013, "how": "told", "text": {"en": "About a million Christian visitors to Israel call themselves pilgrims.", "cs": "Za poutníky se označuje asi milion křesťanských návštěvníků Izraele."}, "refs": ["kn-holy-land-visitors"]}
+        ]
+      }
+    ] }
+]

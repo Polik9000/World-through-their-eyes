@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Atlas, Citation, Claim, Feature, Perspective } from '../lib/types'
 import { isApproximate } from '../lib/styles'
 import { isAreaFeature } from '../lib/local'
@@ -70,6 +71,8 @@ interface Props {
   /** General survey works named for the figure's society (background reading for modelled estimates; never evidence for one). */
   background?: string[]
   modelGapHint?: Key
+  /** Why the place is missing from the figure's map. */
+  gap?: ReactNode
   t: T; theme: Theme; atlas: Atlas; index: Index; res: Resolution; year: number; perspectiveId: string
   featureId: string | null; txId: string | null
   /** A synthetic (local) perspective is not in the atlas: the app passes it, the documented perspectives it draws on, and the features incl. knowledge areas. */
@@ -158,6 +161,7 @@ export default function InfoPanel(p: Props) {
           <section className="noev" data-testid="estimate-gap">
             <h3>{t('estimateGap')}</h3>
             <p>{t(p.modelGapHint)}</p>
+            {p.gap}
           </section>
         ) : (
           <section className="noev">
@@ -165,6 +169,7 @@ export default function InfoPanel(p: Props) {
             <h3>{t('noEvidenceTitle')}</h3>
             <p>{t('noEvidenceBody')}</p>
             {first && <p className="note">{fill(t('ipFirstClaim'), { name: per.shortName, year: formatYear(claimStart(first)) })}</p>}
+            {p.gap}
           </section>
         )}
 

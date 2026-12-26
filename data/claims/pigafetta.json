@@ -26,19 +26,22 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
    "passageNote": "He says he came by sea to Malaga, then overland to Seville, and stayed three months waiting for the armada.",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "The year is that of the voyage (1519); the passage itself gives the year only for his earlier visit to the court."
+   "uncertainty": "The year is that of the voyage (1519); the passage itself gives the year only for his earlier visit to the court.",
+   "corrections": [
+    "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+   ]
   }
  },
  {
@@ -68,19 +71,22 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
    "passageNote": "He names Teneriphe in 28° latitude and gives the stay as three days and a half; he does not date it at this point (the chronology table gives late September 1519).",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage."
+   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage.",
+   "corrections": [
+    "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+   ]
   }
  },
  {
@@ -110,19 +116,22 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
    "passageNote": "He introduces it with 'It is to be known that among the other isles…' and does not claim to have visited that island.",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "Which island he means is not stated in the passage."
+   "uncertainty": "Which island he means is not stated in the passage.",
+   "corrections": [
+    "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+   ]
   },
   "interpretationNotes": "A traveller's marvel repeated as a report; the atlas records that he knew the tale, not that it is accurate."
  },
@@ -153,19 +162,22 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
    "passageNote": "He gives the country as Verzin, in 24½° south, and records trade for fowls, fruit and other food. He does not name Rio de Janeiro in his own text.",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "The identification of his 'Verzin' stay with Rio de Janeiro bay comes from the editors' chronology (Rio reached 13 December 1519), not from Pigafetta's wording."
+   "uncertainty": "The identification of his 'Verzin' stay with Rio de Janeiro bay comes from the editors' chronology (Rio reached 13 December 1519), not from Pigafetta's wording.",
+   "corrections": [
+    "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+   ]
   },
   "geometryId": null
  },
@@ -196,19 +208,22 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
    "passageNote": "He says they stayed in the port about five months and describes meeting giants there; the Patagonian 'devils' Setebos and Cheleule appear in the same section.",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "Pigafetta gives only the port name; its identification with Puerto San Julián follows the editors."
+   "uncertainty": "Pigafetta gives only the port name; its identification with Puerto San Julián follows the editors.",
+   "corrections": [
+    "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+   ]
   }
  },
  {
@@ -239,19 +254,22 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
    "passageNote": "He first reports how two scouting ships found the strait, then says 'we' entered it and found two mouths. The San Antonio then deserted, as the same section relates.",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage."
+   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage.",
+   "corrections": [
+    "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+   ]
   }
  },
  {
@@ -281,19 +299,22 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
    "passageNote": "He names Zubu, its king, and nearby Matan, and says 'before we lost our captain-general we had news of Maluco' there.",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage."
+   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage.",
+   "corrections": [
+    "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+   ]
   }
  },
  {
@@ -324,19 +345,22 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
    "passageNote": "The passage dates the arrival to Friday 8 November 1521, three hours before sunset, in a port of 'Tadore', which he identifies with Tidore.",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "The spelling is Pigafetta's 'Tadore'; the modern island is Tidore."
+   "uncertainty": "The spelling is Pigafetta's 'Tadore'; the modern island is Tidore.",
+   "corrections": [
+    "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+   ]
   }
  },
  {
@@ -366,19 +390,22 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
    "passageNote": "He says 'I went ashore alone' to the headman of the village Amaban, who offered buffaloes, pigs and goats in return for goods.",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "The village's modern location is not secure."
+   "uncertainty": "The village's modern location is not secure.",
+   "corrections": [
+    "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+   ]
   }
  },
  {
@@ -409,19 +436,22 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
    "passageNote": "He gives the latitude of the cape as 34°30′ south and says the ship stayed nine weeks off it with sails struck.",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage."
+   "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage.",
+   "corrections": [
+    "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+   ]
   }
  }
 ]

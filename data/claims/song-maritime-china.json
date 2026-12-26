@@ -6,15 +6,19 @@
   "knowledgeType": "reliable",
   "firstDocumentedYear": 1178,
   "confidence": "probable",
-  "evidenceType": "primary_source",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
+    "sourceId": "hirth-rockhill-intro",
+    "locator": "Introduction, p. 23 and n. 2"
+   },
+   {
     "sourceId": "lingwai-daida",
-    "locator": "Zhou Qufei as quoted in Hirth & Rockhill Intro p. 23 and n. 2"
+    "locator": "Indirect only, quoted by Hirth & Rockhill, p. 23 and n. 2"
    }
   ],
-  "description": "Zhou Qufei (quoted by Hirth & Rockhill) says San-fo-ts'i is an important thoroughfare on the foreigners' sea routes to China, through which Java-bound ships from the east and Ta-shi and Quilon ships from the west all pass, and that Java ships and Palembang ships take the same route into China.",
-  "howKnown": "Zhou Qufei's own enquiries among Canton traders (Lingwai daida 1178), as cited by Hirth & Rockhill.",
+  "description": "Zhou describes San-fo-ts’i as a port of call for ships coming to China from Java in the east and from Ta-shi and Ku-lin in the west.",
+  "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
   "coverage": "local",
   "dimensions": [
    "connectivity",
@@ -26,21 +30,25 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
-   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
-   "passageNote": "Intro p. 23: 'Palembang (San-fo-ts'i) is an important thoroughfare on the sea-routes of the Foreigners on their way to and from China.' and n. 2.",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+   "passageNote": "Zhou describes San-fo-ts’i as a port of call for ships coming to China from Java in the east and from Ta-shi and Ku-lin in the west.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "partial",
     "date": "partial",
-    "place": "not_supported",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Read only as quoted; Zhou's original and numbering were not consulted. The date is 1178, earlier than Zhao. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36)."
+   "uncertainty": "The editors render San-fo-ts’i as Palembang. Its precise extent is uncertain. The route is attributed to Zhou alone.",
+   "corrections": [
+    "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded.",
+    "Reversed the erroneous direction of the Java leg. The passage says vessels from Java, not bound for Java."
+   ]
   },
-  "attribution": "profession_accessible",
+  "attribution": "personally_documented",
   "subgroup": "Zhou Qufei (Lingwai daida, 1178), as quoted and translated by Hirth & Rockhill"
  },
  {
@@ -50,15 +58,19 @@
   "knowledgeType": "reliable",
   "firstDocumentedYear": 1178,
   "confidence": "probable",
-  "evidenceType": "primary_source",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
+    "sourceId": "hirth-rockhill-intro",
+    "locator": "Introduction p. 24, paragraph on traders coming from Ta-shi"
+   },
+   {
     "sourceId": "lingwai-daida",
-    "locator": "Zhou Qufei as quoted in Hirth & Rockhill Intro p. 24 and p. 89 n. 17"
+    "locator": "Indirect only, quoted in the introduction, p. 24"
    }
   ],
-  "description": "Zhou Qufei says traders from the Ta-shi countries sail south to Quilon in small vessels and there transfer to big ships to reach Palembang, while Chinese big ships going to the Arabs must tranship at Ku-lin to smaller boats; the Arabs need two years for the round voyage, other foreigners one.",
-  "howKnown": "Zhou's enquiries (Lingwai daida), quoted by Hirth & Rockhill.",
+  "description": "In the translated excerpt, traders from Ta-shi change from small to large ships at Ku-lin and continue east via San-fo-ts’i to China.",
+  "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
   "coverage": "local",
   "dimensions": [
    "connectivity",
@@ -71,21 +83,25 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
-   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
-   "passageNote": "Intro p. 24: 'Traders coming from the country of the Ta-shi, after travelling south to Quilon on small vessels, transfer to big ships...'",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+   "passageNote": "In the translated excerpt, traders from Ta-shi change from small to large ships at Ku-lin and continue east via San-fo-ts’i to China.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "partial",
     "date": "partial",
-    "place": "not_supported",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill suggest Arab dhows transhipped to junks at Quilon; the Chinese side of the claim is Zhou's statement, not an observation of Arab practice. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36)."
+   "uncertainty": "Hirth & Rockhill suggest Arab dhows transhipped to junks at Quilon; the Chinese side of the claim is Zhou's statement, not an observation of Arab practice. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+   "corrections": [
+    "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded.",
+    "Restricted the claim to the inbound transfer described on page 24."
+   ]
   },
-  "attribution": "profession_accessible",
+  "attribution": "personally_documented",
   "subgroup": "Zhou Qufei (Lingwai daida, 1178), as quoted and translated by Hirth & Rockhill"
  },
  {
@@ -95,15 +111,19 @@
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1178,
   "confidence": "probable",
-  "evidenceType": "primary_source",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
+    "sourceId": "hirth-rockhill-intro",
+    "locator": "Introduction, p. 23"
+   },
+   {
     "sourceId": "lingwai-daida",
-    "locator": "Zhou Qufei as quoted in Hirth & Rockhill Intro p. 23"
+    "locator": "Indirect only, quoted by Hirth & Rockhill, p. 23"
    }
   ],
   "description": "Zhou Qufei ranks the wealthy foreign lands as the Arabs (Ta-shi) first, Java (Sho-p'o) second and Palembang (San-fo-ts'i) third, with many others following.",
-  "howKnown": "Zhou's enquiries, quoted.",
+  "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
   "coverage": "local",
   "dimensions": [
    "politics",
@@ -115,9 +135,9 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
-   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
    "passageNote": "Intro p. 23: 'Of all the wealthy foreign lands which have great store of precious and varied goods, none surpass the realm of the Arabs (Ta-shi).'",
    "checks": {
     "locator": "confirmed",
@@ -127,9 +147,12 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "A ranking by commercial wealth, as seen from the Chinese ports; it reflects what reached Canton and Quanzhou. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36)."
+   "uncertainty": "A ranking by commercial wealth, as seen from the Chinese ports; it reflects what reached Canton and Quanzhou. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+   "corrections": [
+    "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded."
+   ]
   },
-  "attribution": "profession_accessible",
+  "attribution": "personally_documented",
   "subgroup": "Zhou Qufei (Lingwai daida, 1178), as quoted and translated by Hirth & Rockhill"
  },
  {
@@ -139,15 +162,19 @@
   "knowledgeType": "documented_unknown",
   "firstDocumentedYear": 1178,
   "confidence": "secure",
-  "evidenceType": "primary_source",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
+    "sourceId": "hirth-rockhill-intro",
+    "locator": "Introduction, p. 24"
+   },
+   {
     "sourceId": "lingwai-daida",
-    "locator": "Zhou Qufei as quoted in Hirth & Rockhill Intro p. 24"
+    "locator": "Indirect only, quoted by Hirth & Rockhill, p. 24"
    }
   ],
   "description": "Zhou Qufei says that as to Mo-k'ie and Wu-ssi-li it is not known how many myriads of li away they are.",
-  "howKnown": "Zhou's statement, quoted.",
+  "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
   "coverage": "local",
   "dimensions": [
    "distance",
@@ -159,9 +186,9 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
-   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
    "passageNote": "Intro p. 24: 'As to Mo-k'ie and Wu-ssi-li, it is not known how many myriads of li away they are.'",
    "checks": {
     "locator": "confirmed",
@@ -171,30 +198,36 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill think Mo-k'ie is the Maghrib and Wu-ssi-li perhaps Egypt or Mosul; the statement is an admission of ignorance by Zhou. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36)."
+   "uncertainty": "Hirth & Rockhill think Mo-k'ie is the Maghrib and Wu-ssi-li perhaps Egypt or Mosul; the statement is an admission of ignorance by Zhou. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+   "corrections": [
+    "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded."
+   ]
   },
-  "attribution": "profession_accessible",
+  "attribution": "personally_documented",
   "subgroup": "Zhou Qufei (Lingwai daida, 1178), as quoted and translated by Hirth & Rockhill"
  },
  {
   "id": "song-maritime-china-great-southern-ocean-documented-unknown-1178",
   "perspectiveId": "song-maritime-china",
   "featureId": "great-southern-ocean",
-  "knowledgeType": "documented_unknown",
+  "knowledgeType": "mentioned",
   "firstDocumentedYear": 1178,
   "confidence": "secure",
-  "evidenceType": "primary_source",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
+    "sourceId": "hirth-rockhill-intro",
+    "locator": "Introduction, p. 26"
+   },
+   {
     "sourceId": "lingwai-daida",
-    "locator": "Zhou Qufei as quoted in Hirth & Rockhill Intro p. 26"
+    "locator": "Indirect only, quoted by Hirth & Rockhill, p. 26"
    }
   ],
-  "description": "Zhou Qufei says that south of San-fo-ts'i lies the Great Southern Ocean-Sea with islands inhabited by a myriad peoples, 'beyond these to the south one cannot go'.",
-  "howKnown": "Zhou's statement, quoted.",
+  "description": "Zhou describes inhabited islands south of San-fo-ts’i and gives a limit to southward travel.",
+  "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
   "coverage": "local",
   "dimensions": [
-   "extent",
    "accessibility"
   ],
   "earliestPossibleYear": 1178,
@@ -203,10 +236,10 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
-   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
-   "passageNote": "Intro p. 26: 'To the south of San-fo-ts'i is the Great Southern Ocean-Sea...'",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+   "passageNote": "Zhou describes inhabited islands south of San-fo-ts’i and gives a limit to southward travel.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
@@ -215,9 +248,13 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "A limit of Song maritime knowledge: it states a boundary of the practical route, not exploration. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36)."
+   "uncertainty": "This is a reported travel limit. No explicit admission of ignorance is made here.",
+   "corrections": [
+    "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded.",
+    "A limit on passage does not assert ignorance of what lies beyond."
+   ]
   },
-  "attribution": "profession_accessible",
+  "attribution": "personally_documented",
   "subgroup": "Zhou Qufei (Lingwai daida, 1178), as quoted and translated by Hirth & Rockhill"
  },
  {
@@ -227,15 +264,19 @@
   "knowledgeType": "legendary",
   "firstDocumentedYear": 1178,
   "confidence": "secure",
-  "evidenceType": "primary_source",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
+    "sourceId": "hirth-rockhill-intro",
+    "locator": "Introduction, p. 26 and n. 2"
+   },
+   {
     "sourceId": "lingwai-daida",
-    "locator": "Zhou Qufei as quoted in Hirth & Rockhill Intro p. 26 and n. 2"
+    "locator": "Indirect only, quoted by Hirth & Rockhill, p. 26 and n. 2"
    }
   ],
   "description": "Zhou Qufei says that east of Java is the Great Eastern Ocean-Sea where the waters begin to go downward, with a kingdom of women, and still further east the wei-lu drains into a world from which men do not return.",
-  "howKnown": "Zhou's cosmology, quoted.",
+  "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
   "coverage": "local",
   "dimensions": [
    "cosmology"
@@ -246,9 +287,9 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
-   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
    "passageNote": "Intro p. 26: 'To the east of Java (Sho-p'o) is the Great Eastern Ocean-Sea, where (the surface of) the waters begins to go downward...'",
    "checks": {
     "locator": "confirmed",
@@ -258,9 +299,12 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Mythic ocean-drain; Hirth & Rockhill note an 'old notion of a hole in the Pacific'. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36)."
+   "uncertainty": "Mythic ocean-drain; Hirth & Rockhill note an 'old notion of a hole in the Pacific'. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+   "corrections": [
+    "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded."
+   ]
   },
-  "attribution": "profession_accessible",
+  "attribution": "personally_documented",
   "subgroup": "Zhou Qufei (Lingwai daida, 1178), as quoted and translated by Hirth & Rockhill"
  },
  {
@@ -270,15 +314,19 @@
   "knowledgeType": "documented_unknown",
   "firstDocumentedYear": 1178,
   "confidence": "secure",
-  "evidenceType": "primary_source",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
+    "sourceId": "hirth-rockhill-intro",
+    "locator": "Introduction, pp. 26-27"
+   },
+   {
     "sourceId": "lingwai-daida",
-    "locator": "Zhou Qufei as quoted in Hirth & Rockhill Intro pp. 26-27"
+    "locator": "Indirect only, quoted by Hirth & Rockhill, pp. 26-27"
    }
   ],
   "description": "Zhou Qufei says beyond the Arab lands lies the Western Sea of the Arabs and beyond it Mu-lan-p'i and a thousand other kingdoms, and 'in the extreme West is the place where the sun goes in and of which we do not know'.",
-  "howKnown": "Zhou's statement, quoted.",
+  "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
   "coverage": "local",
   "dimensions": [
    "extent",
@@ -290,9 +338,9 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
-   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
    "passageNote": "Intro pp. 26-27: '...and in the extreme West is the place where the sun goes in and of which we do not know.'",
    "checks": {
     "locator": "confirmed",
@@ -302,9 +350,12 @@
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Marks the western limit of the knowledge Zhou claims; it is an admission of ignorance, not a geographic discovery. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36)."
+   "uncertainty": "Marks the western limit of the knowledge Zhou claims; it is an admission of ignorance, not a geographic discovery. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+   "corrections": [
+    "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded."
+   ]
   },
-  "attribution": "profession_accessible",
+  "attribution": "personally_documented",
   "subgroup": "Zhou Qufei (Lingwai daida, 1178), as quoted and translated by Hirth & Rockhill"
  },
  {
@@ -313,16 +364,20 @@
   "featureId": "mirbat",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1178,
-  "confidence": "probable",
-  "evidenceType": "primary_source",
+  "confidence": "disputed",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
+    "sourceId": "hirth-rockhill-intro",
+    "locator": "Introduction, p. 25 and n. 3"
+   },
+   {
     "sourceId": "lingwai-daida",
-    "locator": "Zhou Qufei as quoted in Hirth & Rockhill Intro p. 25 and n. 3"
+    "locator": "Indirect only, quoted by Hirth & Rockhill, p. 25 and n. 3"
    }
   ],
   "description": "Zhou Qufei names Ma-li-pa as the commercial centre of the Ta-shi countries among the distant lands, and says it was reached from Lan-li in about sixty days with the north-east wind and was some eighty days by land from Mecca.",
-  "howKnown": "Zhou's enquiries, quoted.",
+  "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
   "coverage": "local",
   "dimensions": [
    "existence",
@@ -333,23 +388,27 @@
   "retrospective": false,
   "evidenceYear": 1178,
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
-   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
    "passageNote": "Intro p. 25: 'Among the distant ones Ma-li-pa is the commercial centre of the countries of the Ta-shi.' and n. 3.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "partial",
     "date": "partial",
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Hirth & Rockhill identify Ma-li-pa with Merbat on the Hadramaut coast (possibly including Aden) while admitting that the stated distances cannot settle it. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36)."
+   "uncertainty": "Hirth & Rockhill identify Ma-li-pa with Merbat on the Hadramaut coast (possibly including Aden) while admitting that the stated distances cannot settle it. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+   "corrections": [
+    "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded.",
+    "The editors propose Merbat and also discuss Aden. Verify the identification before assigning a single point."
+   ]
   },
-  "attribution": "profession_accessible",
+  "attribution": "personally_documented",
   "subgroup": "Zhou Qufei (Lingwai daida, 1178), as quoted and translated by Hirth & Rockhill"
  }
 ]

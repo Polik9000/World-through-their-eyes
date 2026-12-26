@@ -5,8 +5,8 @@
   "featureId": "alexandria",
   "knowledgeType": "visited",
   "firstDocumentedYear": 127,
-  "confidence": "secure",
-  "evidenceType": "primary_source",
+  "confidence": "probable",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
     "sourceId": "toomer-dsb-ptolemy",
@@ -17,29 +17,30 @@
     "locator": "IV.6, eclipses of Hadrian’s years 17, 19 and 20"
    }
   ],
-  "description": "Ptolemy’s dated observations run from 26 March 127 to 2 February 141. Alexandria is the only place he names for them, and he says he observed three eclipses there himself.",
+  "description": "Toomer dates the observations in the Almagest from 26 March 127 to 2 February 141. Alexandria is the only observing site he finds named.",
   "historicalName": "Alexandreia",
   "howKnown": null,
   "earliestPossibleYear": null,
   "coverage": "point",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
    "url": "https://mathshistory.st-andrews.ac.uk/DSB/Ptolemy.pdf",
    "edition": "G. J. Toomer, Ptolemy, Dictionary of Scientific Biography; eclipses checked in K. Manitius’s German Almagest, vol. 1, Internet Archive OCR.",
-   "passageNote": "Ptolemy’s dated observations run from 26 March 127 to 2 February 141. Alexandria is the only place he names for them, and he says he observed three eclipses there himself.",
+   "passageNote": "Toomer dates the observations in the Almagest from 26 March 127 to 2 February 141. Alexandria is the only observing site he finds named.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
-    "date": "confirmed",
-    "place": "confirmed",
+    "date": "partial",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The dates come from Toomer. Where Ptolemy was born and whether he travelled are unknown.",
+   "uncertainty": "The earliest observation does not by itself establish the observer’s location on that day.",
    "corrections": [
-    "Added the two limiting dates and the eclipse passage."
+    "Added the two limiting dates and the eclipse passage.",
+    "Distinguished the series of dated observations from the inference about their location."
    ]
   },
   "dimensions": [
@@ -708,17 +709,17 @@
     "locator": "2.3.1 and 2.3.4, the coasts of Albion"
    }
   ],
-  "description": "Ptolemy’s northern coast of Albion runs east from the Novantae at 21° to Cape Tarvedum at 31° 20′, while the latitude hardly changes. Scotland therefore lies on its side.",
+  "description": "Ptolemy’s northern coast of Albion runs from the Novantarum promontory at 21° E, 61°40′ N to Tarvedum at 31°20′ E, 60°15′ N in his grid. This turns the north of Britain eastward.",
   "historicalName": "Albion",
   "earliestPossibleYear": null,
-  "coverage": "full",
+  "coverage": "coastal",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
    "url": "https://topostext.org/work/209",
    "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
-   "passageNote": "Ptolemy’s northern coast of Albion runs east from the Novantae at 21° to Cape Tarvedum at 31° 20′, while the latitude hardly changes. Scotland therefore lies on its side.",
+   "passageNote": "Ptolemy’s northern coast of Albion runs from the Novantarum promontory at 21° E, 61°40′ N to Tarvedum at 31°20′ E, 60°15′ N in his grid. This turns the north of Britain eastward.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
@@ -729,7 +730,8 @@
    },
    "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions. The turn is read off the coordinates; Ptolemy does not comment on it.",
    "corrections": [
-    "Tied the distortion to two sets of coordinates."
+    "Tied the distortion to two sets of coordinates.",
+    "Report the two coordinates and the direction implied by their difference."
    ]
   },
   "howKnown": null,

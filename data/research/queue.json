@@ -4,9 +4,1010 @@
  "note": "Machine-generated. A claim leaves the queue only when a verification record at level passage_supports or higher is added (see docs/SOURCE_VERIFICATION_GUIDE.md).",
  "counts": {
   "total": 682,
-  "queued": 0,
+  "queued": 24,
   "readableViaAutomatedRoute": 0
  },
- "sourcesByQueuedClaims": {},
- "items": []
+ "sourcesByQueuedClaims": {
+  "polo": 4,
+  "ibn-hawqal": 4,
+  "levtzion-1968": 3,
+  "tuki-1793": 3,
+  "zhufan-zhi": 2,
+  "florentine-codex": 2,
+  "shiji": 2,
+  "hereford": 1,
+  "hoc3": 1,
+  "jacopo-angeli": 1,
+  "humboldt-narrative": 1,
+  "yule-polo-notes": 1,
+  "hou-hanshu": 1,
+  "hill-2009": 1,
+  "guibert-deeds": 1,
+  "gurevich-1985": 1,
+  "cook-journal-1768": 1,
+  "hirth-rockhill-intro": 1,
+  "lingwai-daida": 1,
+  "thorpe-1840": 1
+ },
+ "items": [
+  {
+   "claimId": "marco-polo-land-of-darkness-legendary-1291",
+   "perspectiveId": "marco-polo",
+   "featureId": "land-of-darkness",
+   "knowledgeType": "legendary",
+   "currentLevel": "locator_confirmed",
+   "priority": 52,
+   "readable_now": false,
+   "reasons": [
+    "interpretive classification (legendary) needs a close reading",
+    "retrospective testimony: date and holder need checking",
+    "individual perspective: personal knowledge claims need explicit support",
+    "locator already confirmed"
+   ],
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "verificationUrl": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "unchecked",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode.",
+   "latestCorrection": "The place check was never performed. Verify the geographical frame of the legend.",
+   "citations": [
+    {
+     "sourceId": "polo",
+     "locator": "Bk. IV ch. 21",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "zhao-rugua-madagascar-legendary-1225",
+   "perspectiveId": "zhao-rugua",
+   "featureId": "great-island-report",
+   "knowledgeType": "legendary",
+   "currentLevel": "locator_confirmed",
+   "priority": 45,
+   "readable_now": false,
+   "reasons": [
+    "interpretive classification (legendary) needs a close reading",
+    "marked disputed: competing interpretations must be recorded",
+    "individual perspective: personal knowledge claims need explicit support",
+    "locator already confirmed"
+   ],
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "verificationUrl": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The text names no island. Hirth & Rockhill read the p'ong as the roc, the island as Madagascar (?) and explain it by Aepyornis eggs and raffia/bamboo containers; those are the editors' speculations. The existing 'madagascar' feature is used only because the translators attach this lore to that island. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231.",
+   "latestCorrection": "Removed the point. Check the editors’ proposed identification against the text and its variants.",
+   "citations": [
+    {
+     "sourceId": "zhufan-zhi",
+     "locator": "Part I ch. 38.2, p. 149-150 and note 1 (Hirth & Rockhill)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://archive.org/details/chaujukuahiswork00chao",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "zhao-rugua-mecca-legendary-tomb-1225",
+   "perspectiveId": "zhao-rugua",
+   "featureId": "reported-tomb",
+   "knowledgeType": "legendary",
+   "currentLevel": "locator_confirmed",
+   "priority": 45,
+   "readable_now": false,
+   "reasons": [
+    "interpretive classification (legendary) needs a close reading",
+    "marked disputed: competing interpretations must be recorded",
+    "individual perspective: personal knowledge claims need explicit support",
+    "locator already confirmed"
+   ],
+   "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+   "verificationUrl": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "A wonder story attached to a real pilgrimage site; the tomb (Medina in the translators' gloss) is not named. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231.",
+   "latestCorrection": "Removed the point. Check the editors’ proposed identification against the text and its variants.",
+   "citations": [
+    {
+     "sourceId": "zhufan-zhi",
+     "locator": "Part I ch. 23, p. 125 (Hirth & Rockhill)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://archive.org/details/chaujukuahiswork00chao",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "latin-europe-earthly-paradise-legendary-1300",
+   "perspectiveId": "latin-europe",
+   "featureId": "earthly-paradise",
+   "knowledgeType": "legendary",
+   "currentLevel": "locator_confirmed",
+   "priority": 29,
+   "readable_now": false,
+   "reasons": [
+    "interpretive classification (legendary) needs a close reading",
+    "locator already confirmed"
+   ],
+   "edition": "Hereford Mappa Mundi exhibition, curatorial description of Eden. No reading of the whole Latin inscription.",
+   "verificationUrl": "https://themappamundi.co.uk/mappa-mundi/",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates.",
+   "latestCorrection": "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim.",
+   "citations": [
+    {
+     "sourceId": "hereford",
+     "locator": "Mappa Mundi Exploration, Eden, circular enclosure at top",
+     "sourceKind": "contemporary_map",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://themappamundi.co.uk/mappa-mundi/",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "latin-indian-closed",
+   "perspectiveId": "latin-europe",
+   "featureId": "indian-ocean",
+   "knowledgeType": "misconception",
+   "currentLevel": "locator_confirmed",
+   "priority": 29,
+   "readable_now": false,
+   "reasons": [
+    "interpretive classification (misconception) needs a close reading",
+    "locator already confirmed"
+   ],
+   "edition": "P. Gautier Dalché, The Reception of Ptolemy’s Geography, History of Cartography 3.1, chapter 9.",
+   "verificationUrl": "https://press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The dedication supplies an upper bound for the translation. Note 134 quotes both the translation and a gloss. Neither establishes the reception of this reading by a particular audience in 1410.",
+   "latestCorrection": "Find a dated witness that actually adopts this interpretation.",
+   "citations": [
+    {
+     "sourceId": "hoc3",
+     "locator": "Gautier Dalché, ch. 9, pp. 285, 291, 305 n. 134 (contrast later n. 296)",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    },
+    {
+     "sourceId": "jacopo-angeli",
+     "locator": "Geography 7.7 only as quoted in Gautier Dalché, n. 134",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Locate an edition in a library or with the publisher.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "humboldt-orinoco-casiquiare-bifurcation-indirect-report-prior-knowledge-1800",
+   "perspectiveId": "humboldt",
+   "featureId": "orinoco-casiquiare-bifurcation",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "locator_confirmed",
+   "priority": 27,
+   "readable_now": false,
+   "reasons": [
+    "retrospective testimony: date and holder need checking",
+    "individual perspective: personal knowledge claims need explicit support",
+    "locator already confirmed"
+   ],
+   "edition": "Thomasina Ross (tr.), Humboldt, Personal Narrative (George Bell & Sons, 1907), Project Gutenberg #6322 / #7014",
+   "verificationUrl": "https://www.gutenberg.org/cache/epub/7014/pg7014.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The text dates Father Roman's voyage to both 1744 and 1774 in nearby paragraphs; the discrepancy is in the source. The knowledge is relayed by Humboldt; those people's own accounts are not read.",
+   "latestCorrection": "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated.",
+   "citations": [
+    {
+     "sourceId": "humboldt-narrative",
+     "locator": "Vol. 2, Chapter 2.23 (paragraphs 'No one in these missions' and 'Since the year 1767')",
+     "sourceKind": "primary_text",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://www.gutenberg.org/cache/epub/6322/pg6322.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "marco-polo-hangzhou-visited-1280",
+   "perspectiveId": "marco-polo",
+   "featureId": "hangzhou",
+   "knowledgeType": "visited",
+   "currentLevel": "locator_confirmed",
+   "priority": 27,
+   "readable_now": false,
+   "reasons": [
+    "retrospective testimony: date and holder need checking",
+    "individual perspective: personal knowledge claims need explicit support",
+    "locator already confirmed"
+   ],
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "verificationUrl": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "unchecked",
+    "place": "confirmed",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode.",
+   "latestCorrection": "The previous check did not establish the start year. Treat it as provisional until independent dating is available.",
+   "citations": [
+    {
+     "sourceId": "polo",
+     "locator": "Bk. II ch. 76",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    },
+    {
+     "sourceId": "polo",
+     "locator": "Bk. II ch. 78",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "marco-polo-xiangyang-visited-1275",
+   "perspectiveId": "marco-polo",
+   "featureId": "xiangyang",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "locator_confirmed",
+   "priority": 20,
+   "readable_now": false,
+   "reasons": [
+    "marked disputed: competing interpretations must be recorded",
+    "individual perspective: personal knowledge claims need explicit support",
+    "locator already confirmed"
+   ],
+   "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+   "verificationUrl": "https://www.gutenberg.org/cache/epub/12410/pg12410-images.html",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "confirmed",
+    "classification": "partial"
+   },
+   "uncertainty": "Chronological contradiction in the source; some manuscripts omit Marco's name here (editor's note). The place is attested; Polo's role is disputed.",
+   "latestCorrection": "Yule’s note 5 contradicts personal participation. Date the report to the book and remove the asserted visit.",
+   "citations": [
+    {
+     "sourceId": "polo",
+     "locator": "Bk. II ch. 70",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    },
+    {
+     "sourceId": "yule-polo-notes",
+     "locator": "note 5 to Bk. II ch. 70",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://www.gutenberg.org/cache/epub/10636/pg10636.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "han-levant-indirect-97",
+   "perspectiveId": "han-china",
+   "featureId": "daqin-report",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "locator_confirmed",
+   "priority": 19,
+   "readable_now": false,
+   "reasons": [
+    "retrospective testimony: date and holder need checking",
+    "locator already confirmed"
+   ],
+   "edition": "Hou Hanshu 88, Anxi and Daqin, Chinese text on Wikisource.",
+   "verificationUrl": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B788",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The mission is dated to 97. The text does not attribute its general description of Daqin to Gan Ying.",
+   "latestCorrection": "Removed the Levant outline. Establish when and through whom the description reached the Han court.",
+   "citations": [
+    {
+     "sourceId": "hou-hanshu",
+     "locator": "Ch. 88, Anxi (Yongyuan 9) and the separate Daqin section",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://zh.wikisource.org/zh-hant/%E5%BE%8C%E6%BC%A2%E6%9B%B8%E9%9B%86%E8%A7%A3/%E5%8D%B7%E5%85%AB%E5%8D%81%E4%BA%94",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    },
+    {
+     "sourceId": "hill-2009",
+     "locator": "Notes on Daqin (background only, unchecked)",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Locate an edition in a library or with the publisher.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "medieval-peasants-jerusalem-mentioned-1100",
+   "perspectiveId": "medieval-peasants",
+   "featureId": "jerusalem",
+   "knowledgeType": "mentioned",
+   "currentLevel": "locator_confirmed",
+   "priority": 19,
+   "readable_now": false,
+   "reasons": [
+    "retrospective testimony: date and holder need checking",
+    "locator already confirmed"
+   ],
+   "edition": "Guibert of Nogent, The Deeds of God Through the Franks, tr. Robert Levine (1997), Book II and translator’s introduction.",
+   "verificationUrl": "https://www.gutenberg.org/cache/epub/4370/pg4370-images.html",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "This is a cleric’s comic anecdote about the departure, conventionally placed in 1096. Levine dates the text to 1106–1109. The families’ occupation is unspecified.",
+   "latestCorrection": "The identification of the children as peasants remains unproven.",
+   "citations": [
+    {
+     "sourceId": "guibert-deeds",
+     "locator": "Book II, after note 97, carts of poor families, and Levine’s introduction on Guibert’s portrayal of the poor",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://www.gutenberg.org/cache/epub/4370/pg4370-images.html",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    },
+    {
+     "sourceId": "gurevich-1985",
+     "locator": "pp. 74–75, later generalisation only",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://archive.org/download/aron-j.-gurevich-categories-of-medieval-culture-1985/Aron%20J.%20Gurevich%20-%20Categories%20of%20Medieval%20Culture%20%281985%29_djvu.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "pochteca-tlatelolco-reliable-1428",
+   "perspectiveId": "pochteca",
+   "featureId": "tlatelolco",
+   "knowledgeType": "reliable",
+   "currentLevel": "locator_confirmed",
+   "priority": 19,
+   "readable_now": false,
+   "reasons": [
+    "retrospective testimony: date and holder need checking",
+    "locator already confirmed"
+   ],
+   "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex: General History of the Things of New Spain, Book 9 -- The Merchants (School of American Research / University of Utah, Santa Fe 1959; reprint 1976), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
+   "verificationUrl": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%209_djvu.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "not_supported",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The chapter is a rhetorical history of the guild, tied to Tlatelolco rulers; dates are not given. 1428 is the perspective's start, not a documented date for these events.",
+   "latestCorrection": "The previous check did not establish the start year. Treat it as provisional until independent dating is available.",
+   "citations": [
+    {
+     "sourceId": "florentine-codex",
+     "locator": "Book 9, ch. 1 (Dibble & Anderson, Part X)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://archive.org/details/florentine-codex_202607",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "pochteca-tzinacantlan-visited-1486",
+   "perspectiveId": "pochteca",
+   "featureId": "tzinacantlan",
+   "knowledgeType": "visited",
+   "currentLevel": "locator_confirmed",
+   "priority": 19,
+   "readable_now": false,
+   "reasons": [
+    "retrospective testimony: date and holder need checking",
+    "locator already confirmed"
+   ],
+   "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex: General History of the Things of New Spain, Book 9 -- The Merchants (School of American Research / University of Utah, Santa Fe 1959; reprint 1976), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
+   "verificationUrl": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%209_djvu.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "not_supported",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The year 1486 is assigned (not stated) from the chapter context in Ahuitzotl's reign; the passage is undated and could refer to earlier decades. Identification of Tzinacantlan with Zinacantan is conventional.",
+   "latestCorrection": "The previous check did not establish the start year. Treat it as provisional until independent dating is available.",
+   "citations": [
+    {
+     "sourceId": "florentine-codex",
+     "locator": "Book 9, ch. 5 (Dibble & Anderson, Part X)",
+     "sourceKind": "primary_text",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://archive.org/details/florentine-codex_202607",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "society-islands-navigators-boscawen-keppel-islands-indirect-report-1769",
+   "perspectiveId": "society-islands-navigators",
+   "featureId": "boscawen-keppel-islands",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "locator_confirmed",
+   "priority": 19,
+   "readable_now": false,
+   "reasons": [
+    "retrospective testimony: date and holder need checking",
+    "locator already confirmed"
+   ],
+   "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+   "verificationUrl": "https://www.gutenberg.org/cache/epub/8106/pg8106-images.html",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Speed and days are Tupia's account; the 40 leagues a day is Cook's calculation from it.",
+   "latestCorrection": "Separate the journal writer’s calculation from Tupaia’s report. Check which islands the travel times concern.",
+   "citations": [
+    {
+     "sourceId": "cook-journal-1768",
+     "locator": "Section 'Of the Austral Group' (Aug 1769), paragraph beginning 'Since we have left Ulietea Tupia hath been very desirous'",
+     "sourceKind": "primary_text",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "abbasid-sahara-interior-reliable-977",
+   "perspectiveId": "abbasid",
+   "featureId": "sahara-interior",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "locator_confirmed",
+   "priority": 14,
+   "readable_now": false,
+   "reasons": [
+    "drawn as a schematic circle",
+    "locator already confirmed"
+   ],
+   "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+   "verificationUrl": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Levtzion’s abstract suggests a possible meeting with the creditor at Sijilmasa. It questions the crossing. It does not establish a meeting, a year for the debt or the figures in the translation.",
+   "latestCorrection": "Check the printed translation and its attribution. Only the abstract of Levtzion was available. The year 977 is a sample date for the account.",
+   "citations": [
+    {
+     "sourceId": "ibn-hawqal",
+     "locator": "Kramers–Wiet pp. 58 and 90, the abandoned Egypt–Ghana road and the Sijilmasa route",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    },
+    {
+     "sourceId": "levtzion-1968",
+     "locator": "Abstract",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/ibnhawqal-the-cheque-and-awdaghost/DAFE5A011369B5292392AC48CC7DDFEE",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "abbasid-west-africa-sudan-reliable-977",
+   "perspectiveId": "abbasid",
+   "featureId": "west-africa-sudan",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "locator_confirmed",
+   "priority": 14,
+   "readable_now": false,
+   "reasons": [
+    "drawn as a schematic circle",
+    "locator already confirmed"
+   ],
+   "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+   "verificationUrl": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Levtzion’s abstract suggests a possible meeting with the creditor at Sijilmasa. It questions the crossing. It does not establish a meeting, a year for the debt or the figures in the translation.",
+   "latestCorrection": "Check the printed translation and its attribution. Only the abstract of Levtzion was available. The year 977 is a sample date for the account.",
+   "citations": [
+    {
+     "sourceId": "ibn-hawqal",
+     "locator": "Kramers–Wiet pp. 58, 90–92, 97–98, Awdaghust, Ghana and Kugha",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    },
+    {
+     "sourceId": "levtzion-1968",
+     "locator": "Abstract",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/ibnhawqal-the-cheque-and-awdaghost/DAFE5A011369B5292392AC48CC7DDFEE",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "song-maritime-china-mirbat-indirect-report-1178",
+   "perspectiveId": "song-maritime-china",
+   "featureId": "mirbat",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "locator_confirmed",
+   "priority": 12,
+   "readable_now": false,
+   "reasons": [
+    "marked disputed: competing interpretations must be recorded",
+    "locator already confirmed"
+   ],
+   "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+   "verificationUrl": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Hirth & Rockhill identify Ma-li-pa with Merbat on the Hadramaut coast (possibly including Aden) while admitting that the stated distances cannot settle it. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+   "latestCorrection": "The editors propose Merbat and also discuss Aden. Verify the identification before assigning a single point.",
+   "citations": [
+    {
+     "sourceId": "hirth-rockhill-intro",
+     "locator": "Introduction, p. 25 and n. 3",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    },
+    {
+     "sourceId": "lingwai-daida",
+     "locator": "Indirect only, quoted by Hirth & Rockhill, p. 25 and n. 3",
+     "sourceKind": "primary_text",
+     "sourceVerification": "unreviewed",
+     "route": "library_or_publisher",
+     "note": "Locate an edition in a library or with the publisher.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "tuki-chart-north-island-1793",
+   "perspectiveId": "tuki-chart",
+   "featureId": "north-island",
+   "knowledgeType": "reliable",
+   "currentLevel": "locator_confirmed",
+   "priority": 12,
+   "readable_now": false,
+   "reasons": [
+    "individual perspective: personal knowledge claims need explicit support",
+    "locator already confirmed"
+   ],
+   "edition": "Alexander Turnbull Library MapColl-830ap/[1793]/Acc.29414, scope notes for the manuscript copy, cross-checked with Mark Derby’s Te Ara caption. Catalogue description, not a fresh reading of every label.",
+   "verificationUrl": "https://natlib.govt.nz/records/22780802",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances.",
+   "latestCorrection": "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim.",
+   "citations": [
+    {
+     "sourceId": "tuki-1793",
+     "locator": "MapColl-830ap/[1793]/Acc.29414, descriptive record, home area and iwi",
+     "sourceKind": "contemporary_map",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://natlib.govt.nz/records/22780802",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "tuki-chart-south-island-1793",
+   "perspectiveId": "tuki-chart",
+   "featureId": "south-island",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "locator_confirmed",
+   "priority": 12,
+   "readable_now": false,
+   "reasons": [
+    "individual perspective: personal knowledge claims need explicit support",
+    "locator already confirmed"
+   ],
+   "edition": "Alexander Turnbull Library MapColl-830ap/[1793]/Acc.29414, scope notes for the manuscript copy, cross-checked with Mark Derby’s Te Ara caption. Catalogue description, not a fresh reading of every label.",
+   "verificationUrl": "https://natlib.govt.nz/records/22780802",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances.",
+   "latestCorrection": "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim.",
+   "citations": [
+    {
+     "sourceId": "tuki-1793",
+     "locator": "MapColl-830ap/[1793]/Acc.29414, descriptive record, South Island report",
+     "sourceKind": "contemporary_map",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://natlib.govt.nz/records/22780802",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "tuki-chart-te-reinga-1793",
+   "perspectiveId": "tuki-chart",
+   "featureId": "te-reinga",
+   "knowledgeType": "mentioned",
+   "currentLevel": "locator_confirmed",
+   "priority": 12,
+   "readable_now": false,
+   "reasons": [
+    "individual perspective: personal knowledge claims need explicit support",
+    "locator already confirmed"
+   ],
+   "edition": "Alexander Turnbull Library MapColl-830ap/[1793]/Acc.29414, scope notes for the manuscript copy, cross-checked with Mark Derby’s Te Ara caption. Catalogue description, not a fresh reading of every label.",
+   "verificationUrl": "https://natlib.govt.nz/records/22780802",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances.",
+   "latestCorrection": "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim.",
+   "citations": [
+    {
+     "sourceId": "tuki-1793",
+     "locator": "MapColl-830ap/[1793]/Acc.29414, descriptive record, double dotted line",
+     "sourceKind": "contemporary_map",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://natlib.govt.nz/records/22780802",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "abbasid-awdaghust-951",
+   "perspectiveId": "abbasid",
+   "featureId": "awdaghust",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "locator_confirmed",
+   "priority": 4,
+   "readable_now": false,
+   "reasons": [
+    "locator already confirmed"
+   ],
+   "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+   "verificationUrl": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "Levtzion’s abstract suggests a possible meeting with the creditor at Sijilmasa. It questions the crossing. It does not establish a meeting, a year for the debt or the figures in the translation.",
+   "latestCorrection": "Check the printed translation and its attribution. Only the abstract of Levtzion was available. The year 977 is a sample date for the account.",
+   "citations": [
+    {
+     "sourceId": "ibn-hawqal",
+     "locator": "Kramers–Wiet pp. 58, 90 and 97–98, Awdaghust and the 42,000-dinar debt",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    },
+    {
+     "sourceId": "levtzion-1968",
+     "locator": "Abstract",
+     "sourceKind": "secondary_academic",
+     "sourceVerification": "source_located",
+     "route": "source_record",
+     "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/ibnhawqal-the-cheque-and-awdaghost/DAFE5A011369B5292392AC48CC7DDFEE",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "abbasid-sijilmasa-951",
+   "perspectiveId": "abbasid",
+   "featureId": "sigilmasa",
+   "knowledgeType": "mentioned",
+   "currentLevel": "locator_confirmed",
+   "priority": 4,
+   "readable_now": false,
+   "reasons": [
+    "locator already confirmed"
+   ],
+   "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+   "verificationUrl": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The year 977 dates the account approximately. Check 340 AH against the text before dating a visit. The author’s readership cannot be inferred from this report.",
+   "latestCorrection": "Check the first-person wording and year in the printed translation before asserting a visit.",
+   "citations": [
+    {
+     "sourceId": "ibn-hawqal",
+     "locator": "Kramers–Wiet pp. 89 and 97, reference to 340 AH to check",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "han-china-persia-visited--115",
+   "perspectiveId": "han-china",
+   "featureId": "anxi-parthia",
+   "knowledgeType": "visited",
+   "currentLevel": "locator_confirmed",
+   "priority": 4,
+   "readable_now": false,
+   "reasons": [
+    "locator already confirmed"
+   ],
+   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+   "verificationUrl": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "not_supported",
+    "place": "partial",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The passage does not date the embassy; 115 BCE is a conventional round figure. The point of arrival is the eastern frontier of Anxi.",
+   "latestCorrection": "The previous check did not establish the start year. Treat it as provisional until independent dating is available.",
+   "citations": [
+    {
+     "sourceId": "shiji",
+     "locator": "ch. 123, Hirth §79, §92",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98/%E5%8D%B7110",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "han-india-indirect-zq",
+   "perspectiveId": "han-china",
+   "featureId": "shendu",
+   "knowledgeType": "indirect_report",
+   "currentLevel": "locator_confirmed",
+   "priority": 4,
+   "readable_now": false,
+   "reasons": [
+    "locator already confirmed"
+   ],
+   "edition": "Shiji 123, Dayuan, Chinese text on Wikisource. Compare Hirth 1917 §§52–53.",
+   "verificationUrl": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "confirmed",
+    "date": "partial",
+    "place": "not_supported",
+    "classification": "confirmed"
+   },
+   "uncertainty": "The inference of a route via Sichuan is Zhang Qian's own and the passage does not show it existed.",
+   "latestCorrection": "Use the unlocated name Shendu. The extent of the country and the proposed direct route need separate evidence.",
+   "citations": [
+    {
+     "sourceId": "shiji",
+     "locator": "Ch. 123, report of bamboo and cloth in Daxia, Hirth §§52–53",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98/%E5%8D%B7110",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  },
+  {
+   "claimId": "medieval-peasants-rome-mentioned-1100",
+   "perspectiveId": "medieval-peasants",
+   "featureId": "rome",
+   "knowledgeType": "mentioned",
+   "currentLevel": "locator_confirmed",
+   "priority": 4,
+   "readable_now": false,
+   "reasons": [
+    "locator already confirmed"
+   ],
+   "edition": "B. Thorpe (ed. and tr.), Ancient Laws and Institutes of England (1840), Internet Archive OCR.",
+   "verificationUrl": "https://archive.org/stream/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
+   "checks": {
+    "locator": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "not_supported",
+    "date": "partial",
+    "place": "partial",
+    "classification": "partial"
+   },
+   "uncertainty": "The name of a levy is evidence of administrative language. Whether villagers associated it with the city is unknown. The year 1100 is a catalogue bound.",
+   "latestCorrection": "The rule prescribes collection by two thanes and a priest. It does not show what peasant households knew in 1100.",
+   "citations": [
+    {
+     "sourceId": "thorpe-1840",
+     "locator": "Law of the Northumbrian Priests, §§57–59, English text pp. 299–300",
+     "sourceKind": "primary_text",
+     "sourceVerification": "locator_checked",
+     "route": "source_record",
+     "url": "https://archive.org/stream/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
+     "note": "Check the edition and locator. A link may lead to a catalogue, abstract or OCR.",
+     "automatable": false
+    }
+   ]
+  }
+ ]
 }

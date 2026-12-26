@@ -1066,10 +1066,10 @@
  {
   "id": "zhao-rugua-mecca-legendary-tomb-1225",
   "perspectiveId": "zhao-rugua",
-  "featureId": "mecca",
+  "featureId": "reported-tomb",
   "knowledgeType": "legendary",
   "firstDocumentedYear": 1225,
-  "confidence": "secure",
+  "confidence": "disputed",
   "evidenceType": "primary_source",
   "citations": [
    {
@@ -1077,8 +1077,8 @@
     "locator": "Part I ch. 23, p. 125 (Hirth & Rockhill)"
    }
   ],
-  "description": "The same chapter says the tomb of the 'Buddha' lies farther off and shines so brilliantly day and night that no one can approach without losing his sight, and that dirt from it rubbed on the breast of a dying man restores him to life.",
-  "howKnown": "Zhou Qufei copied; Hirth & Rockhill compare a Medina tradition about the Prophet's tomb (Burton).",
+  "description": "The chapter on Ma-kia describes a distant tomb whose light supposedly blinded anyone who approached.",
+  "howKnown": "A story in Zhao’s compilation, translated by Hirth and Rockhill",
   "coverage": "partial",
   "dimensions": [
    "cosmology",
@@ -1087,21 +1087,25 @@
   "retrospective": false,
   "evidenceYear": 1225,
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
    "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
-   "passageNote": "Ch. 23: 'Farther off there is the tomb of the Buddha. Continually by day and night there is at this place such a brilliant refulgence...'",
+   "passageNote": "The chapter on Ma-kia describes a distant tomb whose light supposedly blinded anyone who approached.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "partial",
     "date": "partial",
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "A wonder story attached to a real pilgrimage site; the tomb (Medina in the translators' gloss) is not named. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
+   "uncertainty": "A wonder story attached to a real pilgrimage site; the tomb (Medina in the translators' gloss) is not named. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231.",
+   "corrections": [
+    "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated.",
+    "Removed the point. Check the editors’ proposed identification against the text and its variants."
+   ]
   },
   "interpretationNotes": "Legendary elements about the Prophet's tomb as relayed to Chinese compilers. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },
@@ -1674,7 +1678,7 @@
  {
   "id": "zhao-rugua-madagascar-legendary-1225",
   "perspectiveId": "zhao-rugua",
-  "featureId": "madagascar",
+  "featureId": "great-island-report",
   "knowledgeType": "legendary",
   "firstDocumentedYear": 1225,
   "confidence": "disputed",
@@ -1685,9 +1689,9 @@
     "locator": "Part I ch. 38.2, p. 149-150 and note 1 (Hirth & Rockhill)"
    }
   ],
-  "description": "The same section says great p'ong birds live on the large island, so big in flight that they shift the shadow on the sundial, and swallow a wild camel; a p'ong feather's hollow quill makes a water-butt.",
-  "howKnown": "Zhou Qufei copied.",
-  "coverage": "local",
+  "description": "The translation links a tale about a bird large enough to swallow a camel to a great island. The text gives no island name.",
+  "howKnown": "A story in Zhao’s compilation, translated by Hirth and Rockhill",
+  "coverage": "partial",
   "dimensions": [
    "cosmology",
    "environment"
@@ -1695,21 +1699,25 @@
   "retrospective": false,
   "evidenceYear": 1225,
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
    "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
-   "passageNote": "Ch. 38.2: 'There are usually (there, i.e., on the great island) great p'ong birds which so mask the sun in their flight...'",
+   "passageNote": "The translation links a tale about a bird large enough to swallow a camel to a great island. The text gives no island name.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "partial",
     "date": "partial",
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "The text names no island. Hirth & Rockhill read the p'ong as the roc, the island as Madagascar (?) and explain it by Aepyornis eggs and raffia/bamboo containers; those are the editors' speculations. The existing 'madagascar' feature is used only because the translators attach this lore to that island. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231."
+   "uncertainty": "The text names no island. Hirth & Rockhill read the p'ong as the roc, the island as Madagascar (?) and explain it by Aepyornis eggs and raffia/bamboo containers; those are the editors' speculations. The existing 'madagascar' feature is used only because the translators attach this lore to that island. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231.",
+   "corrections": [
+    "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated.",
+    "Removed the point. Check the editors’ proposed identification against the text and its variants."
+   ]
   },
   "interpretationNotes": "Legendary roc; connection with Madagascar is the editors' and disputed, so confidence is disputed. Dating (corrected again 2026-12-10, after reading Kolnin 2018 and Zaitsev & Kolnin 2021): the claim is dated 1225, the year of Zhao Rugua's own preface to the Zhufan zhi (4 Oct 1225). Zhao's epitaph gives their life as 1170-1231, so Hirth and Rockhill's 1911 inference of 1242-1258 (from one passage on the Abbasid caliphs) is not adopted. 1225 is the date the text says it was completed, not the date each reported fact was learned: entries rest on earlier writings (notably Zhou Qufei, 1178) and on reports gathered during Zhao's 1224-1227 posting in Fujian; the text survives only through later copies (Yongle dadian, 1403-1408; Qing editions), so a later insertion cannot be excluded or shown. The id suffix 1225 is kept for stability."
  },

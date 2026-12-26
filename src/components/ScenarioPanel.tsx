@@ -84,7 +84,7 @@ export default function ScenarioPanel({ t, atlas, land, scenario, scenarioB, onC
               <p className="note">{t('scIndividualNote')}</p>
               {!persB.available ? <p className="unavailable" role="status"><b>{t('scUnsupported')}</b> {persB.detail}</p> : (
                 <div className="persona-cat cat-individual"><h4>{t('peCat_individual')} <small>({persB.categories.find((c) => c.category === 'individual')!.items.length})</small></h4>
-                  <ul>{persB.categories.find((c) => c.category === 'individual')!.items.map((i) => <li key={i.featureId}>{i.name} <small>· {i.cls} · {i.citationCount} {t('peCitations')} · <span className={`vbadge v-${i.verification}`}>{i.verification === 'unreviewed' ? t('peUnreviewed') : i.verification === 'expert_reviewed' ? t('peExpert') : t('peAiChecked')}</span></small></li>)}</ul></div>)}
+                  <ul>{persB.categories.find((c) => c.category === 'individual')!.items.map((i) => <li key={i.featureId}>{i.name} <small>· {i.cls} · {i.citationCount} {t('peCitations')} · <span className={`vbadge v-${i.verification}`}>{t(`cver_${i.verification}` as Key)}</span></small></li>)}</ul></div>)}
             </section>)}
         </div>
         <p>

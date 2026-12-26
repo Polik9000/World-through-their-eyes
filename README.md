@@ -53,14 +53,14 @@ A text may document a vague rumour very well. The detail panel therefore separat
 
 ## Dataset at a glance
 
-Development branch snapshot, 21 December 2026. The public link follows the last deployment of the main branch.
+Development branch snapshot, 26 December 2026. The public link follows the last deployment of the main branch.
 
 | Content | Count |
 |---|---:|
 | Perspectives (including the aggregate perspective) | 53 |
 | Historical claims | 682 |
-| Geographical features | 396 |
-| Atlas sources | 172 |
+| Geographical features | 405 |
+| Atlas sources | 174 |
 | Settlement areas / dated information channels | 95 / 111 |
 | Local contact events / directions within those channels | 43 / 73 |
 | Contact / modern reference entries (separate bibliographies) | 54 / 16 |
@@ -71,18 +71,20 @@ Development branch snapshot, 21 December 2026. The public link follows the last 
 | Journeys / guided stories | 5 / 7 |
 | Researched role scenarios / knowledge chains | 5 / 3 |
 
-The current claim chronology extends approximately from 2480 BCE to 1803 CE. Coverage is uneven; selecting a year within the timeline does not imply that relevant claims exist for that year.
+The first documented years of claims range from **2480 BCE to 2008 CE**. The late records include an Amazon mail contract (1895), letters and a flight programme across the Bering Strait (1987–1988), and Yolŋu testimony recorded in 2008. These are isolated evidence dates. Coverage is uneven across the timeline.
 
 ### Evidence and verification
 
 | Claim verification level | Claims |
 |---|---:|
-| Passage checked with AI assistance | 682 |
-| Locator confirmed only | 0 |
+| Passage checked with AI assistance | 658 |
+| Locator confirmed only | 24 |
 | Unreviewed | 0 |
 | Expert reviewed | 0 |
 
-An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **0 claims still await passage-level verification** (0 unreviewed and 0 with only the locator confirmed). See the [research queue](data/research/queue.json).
+An AI-assisted passage check does not guarantee every aspect of a claim is established by its source. Dates, place identification, classification and scope can remain uncertain. The verification record describes the individual checks and limitations. **24 claims still await passage-level verification** (0 unreviewed and 24 with only the locator confirmed). See the [research queue](data/research/queue.json).
+
+Source records have separate checks. Of 174 sources, 77 have a locator checked, 41 have an edition located and 56 are unreviewed. Eight of those 56 occur alongside other sources in claim citations. The [historical integrity audit](docs/audits/HISTORICAL_INTEGRITY.md) explains the scope of the checks, limitations of indirect evidence and what reaches the local map.
 
 The dataset is Eurasia-centred, with more limited evidence for Africa, the Americas and the Pacific. Some geographical shapes are approximate modern outlines or schematic circles. Historical reproductions are currently loaded from external Wikimedia Commons URLs and may fail to load. The Czech dataset text is a translation overlay; consult the cited original editions for research.
 
@@ -98,6 +100,7 @@ npm run dev               # builds data and starts the development server
 npm run check             # data validation, unit tests and production build
 npm run e2e:install       # install Chromium once
 npm run e2e               # browser checks against the production build
+node scripts/research/expansion-activation.mjs --ids  # sample the local map after data:build
 npm run research:queue    # regenerate the passage-verification queue
 npm run research:report   # regenerate the verification report
 npm run research:observers # audit the regional estimates after a data build

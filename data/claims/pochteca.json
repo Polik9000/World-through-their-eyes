@@ -123,23 +123,26 @@
   "retrospective": true,
   "evidenceYear": 1560,
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-26",
    "url": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%209_djvu.txt",
    "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex: General History of the Things of New Spain, Book 9 -- The Merchants (School of American Research / University of Utah, Santa Fe 1959; reprint 1976), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
    "passageNote": "Book 9 ch. 5: they entered Tzinacantlan before it was conquered, disguised as natives with their hair and language, and secured quetzal feathers, wild animal skins and other goods.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "confirmed",
     "date": "not_supported",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The year 1486 is assigned (not stated) from the chapter context in Ahuitzotl's reign; the passage is undated and could refer to earlier decades. Identification of Tzinacantlan with Zinacantan is conventional."
+   "uncertainty": "The year 1486 is assigned (not stated) from the chapter context in Ahuitzotl's reign; the passage is undated and could refer to earlier decades. Identification of Tzinacantlan with Zinacantan is conventional.",
+   "corrections": [
+    "The previous check did not establish the start year. Treat it as provisional until independent dating is available."
+   ]
   },
-  "evidenceBasis": "scholarly_generalization",
+  "evidenceBasis": "plausible_estimate",
   "interpretationNotes": "The disguise story is the guild's self-presentation; intelligence-gathering by merchants is asserted by the informants and echoed in secondary literature, not independently confirmed.",
   "attribution": "profession_accessible",
   "subgroup": "long-distance merchants of Tlatelolco and Tenochtitlan (Sahagun's merchant informants)"
@@ -196,7 +199,7 @@
   "featureId": "tlatelolco",
   "knowledgeType": "reliable",
   "firstDocumentedYear": 1428,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
@@ -216,23 +219,26 @@
   "retrospective": true,
   "evidenceYear": 1560,
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-26",
    "url": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%209_djvu.txt",
    "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex: General History of the Things of New Spain, Book 9 -- The Merchants (School of American Research / University of Utah, Santa Fe 1959; reprint 1976), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
    "passageNote": "Book 9 ch. 1: the commerce began with the principal merchants Itzcoatzin and Tziuhtecatzin under Quaquauhpitzauac, selling parrot feathers; goods multiplied with later rulers; after Moquiuixtzin only military government remained at Tlatelolco.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "confirmed",
     "date": "not_supported",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The chapter is a rhetorical history of the guild, tied to Tlatelolco rulers; dates are not given. 1428 is the perspective's start, not a documented date for these events."
+   "uncertainty": "The chapter is a rhetorical history of the guild, tied to Tlatelolco rulers; dates are not given. 1428 is the perspective's start, not a documented date for these events.",
+   "corrections": [
+    "The previous check did not establish the start year. Treat it as provisional until independent dating is available."
+   ]
   },
-  "evidenceBasis": "scholarly_generalization",
+  "evidenceBasis": "plausible_estimate",
   "interpretationNotes": "A Tlatelolco view of its own past under Tenochtitlan's rule after 1473.",
   "attribution": "profession_accessible",
   "subgroup": "long-distance merchants of Tlatelolco and Tenochtitlan (Sahagun's merchant informants)"

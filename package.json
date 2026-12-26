@@ -20,6 +20,7 @@
     "research:pleiades": "node scripts/research/verify-pleiades.mjs",
     "research:apply": "node scripts/research/apply-verification.mjs",
     "knowledge:compare": "node scripts/knowledge/compare.mjs",
+    "knowledge:external": "node scripts/knowledge/external.mjs",
     "knowledge:sensitivity": "node scripts/knowledge/sensitivity.mjs",
     "e2e:install": "playwright install --with-deps chromium",
     "test:unit": "npm run data:build && vitest run",

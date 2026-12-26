@@ -87,7 +87,7 @@ describe('persona engine on the real atlas', () => {
   const atlas: Atlas = normalise(loadRaw())
   const real = buildIndex(atlas)
   it('shows peasants as mostly scholarly generalisation and estimate, never as direct evidence', () => {
-    const r = buildPersona(real, { perspectiveId: 'medieval-peasants', year: 1250, includeCommunity: false })
+    const r = buildPersona(real, { perspectiveId: 'medieval-peasants', year: 1361, includeCommunity: false })
     expect(r.available).toBe(true)
     expect(r.categories.find((c) => c.category === 'individual')!.items).toHaveLength(0)
     expect(r.categories.find((c) => c.category === 'scholarly')!.items.length).toBeGreaterThan(0)

@@ -272,7 +272,7 @@
    },
    {
     "title": "A compiler who never went, 1225",
-    "text": "Zhao Rugua gathered reports from sea merchants at the Chinese port of Quanzhou. Zhao's account of Madagascar comes through that chain of hearsay and includes the legend of a giant bird.",
+    "text": "Zhao Rugua records a story about a giant bird. The island has no name in the text. The translators suggest Madagascar with a question mark.",
     "claimIds": [
      "zhao-rugua-madagascar-legendary-1225"
     ],
@@ -280,7 +280,7 @@
      "perspectiveId": "zhao-rugua",
      "year": 1225,
      "mode": "known",
-     "featureId": "madagascar"
+     "featureId": "great-island-report"
     },
     "caution": "1225 is the date of Zhao Rugua's own preface (Kolnin 2018). It is the completion date of the text, not the date every fact was learned; Hirth and Rockhill's 1242–1258 is superseded."
    },

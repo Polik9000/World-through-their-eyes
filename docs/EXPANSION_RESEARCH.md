@@ -1,6 +1,6 @@
-# Expansion research (not implemented)
+# Early expansion proposals
 
-Everything here is **a plan, not data**. No claim in this file is in the dataset. Source availability notes come from `docs/RESEARCH_SOURCES.md`; anything not probed is marked *unverified*.
+This is a historical planning note. Its availability estimates and candidate statuses describe that planning stage. For subsequent work see the [expansion ledger](../data/research/expansion-ledger.csv) and [integrity audit](audits/HISTORICAL_INTEGRITY.md).
 
 ## Principle
 Add a perspective only when its key primary or standard secondary sources can be read and checked. Otherwise the atlas would gain unverified claims, which is the failure Phase 2 set out to avoid.

@@ -284,30 +284,35 @@
   "citations": [
    {
     "sourceId": "hdt",
-    "locator": "4.150–158 (foundation of Cyrene)"
+    "locator": "4.156–159, Platea, Aziris and the spring of Apollo"
    }
   ],
-  "description": "Cyrene (founded c. 631 BCE) gave the Greeks a permanent base on the African coast.",
+  "description": "Herodotus describes settlers from Thera moving from an island to the Libyan coast and eventually to the spring of Apollo at Cyrene.",
   "historicalName": "Libye / Kyrene",
-  "earliestPossibleYear": -631,
+  "earliestPossibleYear": null,
   "coverage": "coastal",
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=150",
-   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
-   "passageNote": "4.150–153: Theraeans, following a Delphic oracle, send colonists to Libya via the island of Platea and found a settlement; Cyrene's foundation story. 4.154–158 were not read. The date 'c. 631 BCE' is not given in the passages read.",
+   "checkedOn": "2026-12-26",
+   "url": "https://topostext.org/work/22#4.156",
+   "edition": "Herodotus, Histories, G. C. Macaulay (1890), ToposText, §§4.156–159.",
+   "passageNote": "Herodotus describes settlers from Thera moving from an island to the Libyan coast and eventually to the spring of Apollo at Cyrene.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
-    "perspective": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The foundation date comes from other traditions; this check did not consult them."
-  }
+   "uncertainty": "The account reports a settlement tradition. The display year dates the author approximately. Only a small part of the coast is described.",
+   "corrections": [
+    "Checked the continuation of the foundation narrative. Removed a calendar year absent from this passage."
+   ]
+  },
+  "attribution": "collective_tradition",
+  "subgroup": "Settlers from Thera in Herodotus"
  },
  {
   "id": "greek-black-sea-steppe-reliable--440",

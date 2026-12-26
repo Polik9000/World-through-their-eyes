@@ -1,6 +1,6 @@
 # Roadmap
 
-Development branch snapshot, **21 December 2026**. The public beta follows the last deployment of the main branch.
+Development branch snapshot, **26 December 2026**. The public beta follows the last deployment of the main branch.
 
 The atlas is deployed and suitable for exploratory use. Software readiness and historical verification are separate: no claim has received qualified human expert review. The beta is a starting point for feedback, not a declaration that all historical data are correct or complete.
 
@@ -26,7 +26,7 @@ The atlas is deployed and suitable for exploratory use. Software readiness and h
 
 ## Historical research and trust — ongoing highest content priority
 
-- Verify the claims awaiting passage-level checks in the risk-ranked [research queue](data/research/queue.json). The [current counts](README.md#evidence-and-verification) include claims with only a locator confirmed. Start with interpretive claims and claims labelled secure.
+- Follow up the [historical integrity audit](docs/audits/HISTORICAL_INTEGRITY.md). Verify the claims awaiting passage-level checks in the risk-ranked [research queue](data/research/queue.json). The [current counts](README.md#evidence-and-verification) include claims with only a locator confirmed. Start with interpretive claims and claims labelled secure.
 - Seek qualified human expert review of AI-assisted passage checks and other claims. Follow [the expert-review workflow](docs/EXPERT_REVIEW.md).
 - Locate the sources marked unreviewed in the [generated verification report](docs/audits/VERIFICATION_REPORT.md). Improve precise locators, chronology, identification and the treatment of conflicting interpretations.
 - Retain the distinction between absent evidence, documented ignorance, uncertainty, legends and misconceptions.
@@ -40,7 +40,7 @@ The atlas is deployed and suitable for exploratory use. Software readiness and h
 - Improve claim-specific geography for Egypt, Mesopotamia, Levant, India, Iberia, Italy, Britain, Ferghana, Tarim and Guanahani.
 - Extend coverage of Africa, the Americas, Pacific, southern hemisphere, Central Asia, South and Southeast Asia, including Maya, Taíno and Tasman perspectives when relevant sources have been read.
 - Add more individuals and social groups with explicit evidence categories.
-- Expand beyond the existing approximately 2480 BCE–1803 CE claim chronology only when evidence supports the expansion (including polar exploration, surveys, ocean-floor mapping, aerial and satellite knowledge).
+- Expand beyond the existing approximately 2480 BCE–2008 CE claim chronology only when evidence supports the expansion (including polar exploration, surveys, ocean-floor mapping, aerial and satellite knowledge).
 
 ## Future product work
 

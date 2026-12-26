@@ -382,9 +382,9 @@
   "coverage": "partial",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+   "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
    "passageNote": "Al-Idrisi lists the stages and miles of a six-day road from Mecca to Medina and describes Medina’s walls, palms and water supply.",
    "checks": {
@@ -397,7 +397,8 @@
    },
    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain.",
    "corrections": [
-    "Limited to the described road instead of the whole peninsula."
+    "Limited to the described road instead of the whole peninsula.",
+    "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II."
    ]
   },
   "dimensions": [
@@ -737,9 +738,9 @@
   "coverage": "partial",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+   "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
    "passageNote": "Serendib is a large, famous island, eighty parasanges each way, with the mountain where Adam came down and pearl fisheries on its coasts.",
    "checks": {
@@ -752,7 +753,8 @@
    },
    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The size is far too large.",
    "corrections": [
-    "Added the locator and the stated size."
+    "Added the locator and the stated size.",
+    "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II."
    ]
   },
   "dimensions": [
@@ -773,7 +775,7 @@
   "citations": [
    {
     "sourceId": "idrisi-nuzhat",
-    "locator": "Climate I, section 10, Jaubert I p. 94, the islands of Sila"
+    "locator": "Climate I, section 10, Jaubert I pp. 93–94, Sila and Ankouab"
    }
   ],
   "description": "The islands of Sila are many and close together. Visitors to their city are said to settle and never wish to leave, and gold is plentiful.",
@@ -781,9 +783,9 @@
   "earliestPossibleYear": null,
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+   "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
    "passageNote": "The islands of Sila are many and close together. Visitors to their city are said to settle and never wish to leave, and gold is plentiful.",
    "checks": {
@@ -796,7 +798,9 @@
    },
    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. Sila is often read as Silla in Korea, but the text describes islands and names no mainland.",
    "corrections": [
-    "Moved from an outline of Korea to an unplaced feature, as already done for the Book of Roads."
+    "Moved from an outline of Korea to an unplaced feature, as already done for the Book of Roads.",
+    "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+    "The description begins before the page break. Keep Sila unlocated."
    ]
   },
   "howKnown": null,
@@ -820,18 +824,18 @@
     "locator": "Climate I, section 2, Jaubert I pp. 16–18, Ghana and Wangara"
    }
   ],
-  "description": "Ghana consists of two towns on either side of a river and draws rich merchants. Wangara, eight days away, is an island flooded by the Nile where people gather gold.",
+  "description": "Al-Idrisi describes Ghana as two towns on opposite banks. He places Wangara eight days away and describes it as an island flooded by a river he calls the Nile.",
   "historicalName": "Ghana / Wangara",
   "howKnown": null,
   "earliestPossibleYear": null,
   "coverage": "partial",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+   "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
-   "passageNote": "Ghana consists of two towns on either side of a river and draws rich merchants. Wangara, eight days away, is an island flooded by the Nile where people gather gold.",
+   "passageNote": "Al-Idrisi describes Ghana as two towns on opposite banks. He places Wangara eight days away and describes it as an island flooded by a river he calls the Nile.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
@@ -842,7 +846,9 @@
    },
    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The river is a conflation of the Nile with West African rivers.",
    "corrections": [
-    "Changed from reliable to an indirect report because the account rests on informants and a mistaken river."
+    "Changed from reliable to an indirect report because the account rests on informants and a mistaken river.",
+    "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+    "Attribute the Nile geography to the compiler."
    ]
   },
   "dimensions": [
@@ -872,9 +878,9 @@
   "coverage": "partial",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+   "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
    "passageNote": "On the road from Sijilmasa to Ghana caravans go fourteen days without finding water and carry it on camels.",
    "checks": {
@@ -887,7 +893,8 @@
    },
    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain.",
    "corrections": [
-    "Named the route and the waterless stretch."
+    "Named the route and the waterless stretch.",
+    "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II."
    ]
   },
   "howKnown": null,
@@ -911,17 +918,17 @@
     "locator": "Climate I, section 7, Jaubert I pp. 56–59, the coast of the Zanj"
    }
   ],
-  "description": "Coastal towns of the Zanj follow one another at sailing distances, with iron mines and hunting. The Zanj have no seagoing ships, and vessels from Oman come to trade.",
+  "description": "Al-Idrisi describes trade with ships from Oman and elsewhere. He claims the Zanj lacked ships for such voyages. This is his account of the coast.",
   "historicalName": "Zanj",
   "earliestPossibleYear": null,
   "coverage": "coastal",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+   "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
-   "passageNote": "Coastal towns of the Zanj follow one another at sailing distances, with iron mines and hunting. The Zanj have no seagoing ships, and vessels from Oman come to trade.",
+   "passageNote": "Al-Idrisi describes trade with ships from Oman and elsewhere. He claims the Zanj lacked ships for such voyages. This is his account of the coast.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
@@ -932,7 +939,9 @@
    },
    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The statement that the Zanj had no ships is an outsider’s report.",
    "corrections": [
-    "Added the towns, trade and locator."
+    "Added the towns, trade and locator.",
+    "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+    "An outsider’s judgement cannot establish the capabilities of an entire coastal population."
    ]
   },
   "howKnown": null,
@@ -1088,7 +1097,7 @@
     "locator": "Climate II, section 5, Jaubert I pp. 140–141, Medina"
    }
   ],
-  "description": "Medina stands on a salty plain among date palms. It has earthen walls, little trade and water brought from the east by the caliph Umar.",
+  "description": "Al-Idrisi describes earthen defences and date palms on a saline plain. He says the inhabitants had no commerce and attributes a water diversion to Umar.",
   "coverage": "point",
   "dimensions": [
    "environment",
@@ -1097,11 +1106,11 @@
   "attribution": "personally_documented",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+   "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
-   "passageNote": "Medina stands on a salty plain among date palms. It has earthen walls, little trade and water brought from the east by the caliph Umar.",
+   "passageNote": "Al-Idrisi describes earthen defences and date palms on a saline plain. He says the inhabitants had no commerce and attributes a water diversion to Umar.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
@@ -1110,7 +1119,11 @@
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain."
+   "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain.",
+   "corrections": [
+    "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+    "Jaubert reports a categorical claim about trade. Attribute it to the account."
+   ]
   }
  },
  {
@@ -1135,9 +1148,9 @@
   "attribution": "personally_documented",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+   "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
    "passageNote": "Sijilmasa is named as the northern end of the desert road to Ghana, on which caravans carry their water.",
    "checks": {
@@ -1148,7 +1161,10 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain."
+   "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain.",
+   "corrections": [
+    "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II."
+   ]
   }
  },
  {
@@ -1174,9 +1190,9 @@
   "attribution": "personally_documented",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+   "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
    "passageNote": "Malindi is a large town at a river mouth, three days and nights by sea along the coast. Its people hunt, sell salted fish and mine iron.",
    "checks": {
@@ -1187,7 +1203,10 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The town may not have stood on the modern site."
+   "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The town may not have stood on the modern site.",
+   "corrections": [
+    "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II."
+   ]
   }
  },
  {
@@ -1204,7 +1223,7 @@
     "locator": "Climate I, section 7, Jaubert I pp. 56–57, Manisa or Monbasa"
    }
   ],
-  "description": "Two days beyond Malindi lies a small town where the king of the Zanj lives. Its people mine iron and hunt with red dogs.",
+  "description": "Two days along the coast from Melinde the account names Manisa, a small settlement associated with the ruler of the Zanj. Jaubert’s note gives Monbasa as a variant.",
   "coverage": "point",
   "dimensions": [
    "location",
@@ -1213,26 +1232,30 @@
   "attribution": "personally_documented",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+   "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
-   "passageNote": "Two days beyond Malindi lies a small town where the king of the Zanj lives. Its people mine iron and hunt with red dogs.",
+   "passageNote": "Two days along the coast from Melinde the account names Manisa, a small settlement associated with the ruler of the Zanj. Jaubert’s note gives Monbasa as a variant.",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. One manuscript reads Manisa; Jaubert corrects it to Mombasa from two others."
+   "uncertainty": "Pages 56–57 give Manisa in the text and Monbasa in a note citing two witnesses. Neither manuscript was independently inspected.",
+   "corrections": [
+    "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+    "Located the variant in Jaubert’s note. The identification is editorial."
+   ]
   }
  },
  {
   "id": "al-idrisi-sofala-1154",
   "perspectiveId": "al-idrisi",
-  "featureId": "sofala",
+  "featureId": "sofala-country",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1154,
   "confidence": "probable",
@@ -1243,8 +1266,8 @@
     "locator": "Climate I, sections 7–8, Jaubert I pp. 57 and 65–67, Sofala"
    }
   ],
-  "description": "Beyond the last town of the Zanj begins Sofala, the land of gold. Gold is found throughout the country.",
-  "coverage": "point",
+  "description": "Al-Idrisi describes Sofala beyond the towns of the Zanj as a land with several settlements and abundant gold.",
+  "coverage": "partial",
   "dimensions": [
    "existence",
    "environment"
@@ -1252,11 +1275,11 @@
   "attribution": "personally_documented",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+   "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
-   "passageNote": "Beyond the last town of the Zanj begins Sofala, the land of gold. Gold is found throughout the country.",
+   "passageNote": "Al-Idrisi describes Sofala beyond the towns of the Zanj as a land with several settlements and abundant gold.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
@@ -1265,7 +1288,11 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. Sofala is a country here, so the point marks only the later port."
+   "uncertainty": "The account gives no surveyable boundary. The location of one port would misrepresent its scope.",
+   "corrections": [
+    "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+    "Separated the country in the account from the later port."
+   ]
   }
  }
 ]

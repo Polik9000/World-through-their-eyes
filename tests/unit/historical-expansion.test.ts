@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { buildIndex } from '../../src/lib/resolve'
 import { locate, type Land, type Settlement, type Pos } from '../../src/lib/settlement'
 import { buildObserver, type Evidence } from '../../src/lib/local'
-import type { RoleId } from '../../src/lib/figure'
+import { figureAt, type RoleId } from '../../src/lib/figure'
 import type { Atlas } from '../../src/lib/types'
 
 const read = (file:string) => JSON.parse(readFileSync(file, 'utf8'))
@@ -63,31 +63,72 @@ describe('Local historical evidence', () => {
   })
 })
 
+describe('Evidence available to the figure', () => {
+  // Check real claim IDs including non-primary claims. A synthetic estimate for
+  // the same feature is not evidence that this historical record was delivered.
+  function visible(lon:number, lat:number, year:number, role:RoleId, mode:Evidence = 'reconstruction') {
+    const result = figureAt(ctx, land, {lon,lat}, year, role, mode, 'en', null, false)
+    expect(result.located.status).toBe('ok')
+    return [...result.observer!.resolution.features.values()].flatMap(f => f.claims.map(v => v.claim.id))
+  }
+  it('keeps the Siraf crew reports local to the sampled trade context', () => {
+    const crews = (year:number, role:RoleId, mode?:Evidence) =>
+      visible(52.35,27.69,year,role,mode).filter(id => id.startsWith('siraf-crews-'))
+    expect(crews(947,'merchant').sort()).toEqual([
+      'siraf-crews-berberi-sea-947','siraf-crews-killah-947','siraf-crews-qanbalu-947','siraf-crews-siraf-port-947',
+    ])
+    expect(crews(947,'merchant','attested')).toEqual([])
+    expect(crews(947,'commoner')).toEqual([])
+    for (const year of [946,948]) expect(crews(year,'merchant')).toEqual([])
+  })
+  it('limits the English manorial sample to its place and observation window', () => {
+    const id = 'medieval-peasants-britain-visited-1250'
+    expect(visible(0.41,51.8,1361,'commoner')).toContain(id)
+    expect(visible(0.41,51.8,1361,'commoner','attested')).not.toContain(id)
+    for (const year of [1250,1360,1362]) expect(visible(0.41,51.8,year,'commoner')).not.toContain(id)
+    expect(visible(2.35,48.86,1361,'commoner')).not.toContain(id)
+  })
+  it('keeps the maritime text separate from direct testimony and embassy travel', () => {
+    const trade = (year:number, mode?:Evidence) =>
+      visible(44.37,33.32,year,'merchant',mode).filter(id => /^abbasid-.+-851$/.test(id))
+    expect(trade(851)).toHaveLength(7)
+    expect(trade(851,'attested')).toEqual([])
+    expect(trade(852)).toEqual([])
+    expect(visible(44.37,33.32,922,'merchant').filter(id => /^abbasid-.+-92[12]$/.test(id))).toEqual([])
+    expect(visible(2.35,48.86,1520,'merchant').filter(id => /^latin-europe-.+-1520$/.test(id))).toEqual([])
+  })
+})
+
 describe('Research records', () => {
   it('reconciles the expansion batches with published records, including withdrawn claims', () => {
     const byId = new Map(atlas.claims.map(c=>[c.id,c]))
     const dir = 'data/verification/'
     const files: string[] = readdirSync(dir)
-    const seen = new Set<string>()
-    for (const f of files.filter(x=>x.startsWith('2026-12-21-') && x.endsWith('.json'))) {
-      const batch = read(dir+f)
-      for (const id of Object.keys(batch.claims)) {
-        const c = byId.get(id)!
-        expect(seen.has(id),id).toBe(false)
-        seen.add(id)
-        expect(c.verification,id).toEqual(batch.claims[id].verification)
-        expect(c.verification.checkedBy).toBe('ai_assistant')
-        expect(c.verification.level).toBe('passage_supports')
-        expect(c.verification.url).toMatch(/^https?:\/\//)
-        for (const k of ['locator','passageSupportsClaim','perspective','date','place','classification'] as const) {
-          expect(['partial','confirmed'],id).toContain(c.verification.checks?.[k])
+    // Earlier checks stay in the historical record. A subsequent correction may reopen a claim.
+    const latest = new Map<string, { verification: unknown, fields: Record<string, unknown> }>()
+    const expansionIds = new Set<string>()
+    for (const f of files.filter(x => x >= '2026-12-21-' && x.endsWith('.json')).sort()) {
+      const batch = read(dir + f)
+      for (const [id, rec] of Object.entries(batch.claims) as [string, { verification: unknown, set?: Record<string,unknown> }][]) {
+        if (f.startsWith('2026-12-21-') || f.startsWith('2026-12-23-')) {
+          expect(expansionIds.has(id),id).toBe(false)
+          expansionIds.add(id)
         }
-        expect(c.verification.uncertainty?.length).toBeGreaterThan(0)
-        expect(c.citations).toEqual(batch.claims[id].set.citations)
+        latest.set(id, { verification: rec.verification, fields: { ...latest.get(id)?.fields, ...rec.set } })
       }
       for (const id of Object.keys(batch.withdrawn ?? {})) expect(byId.has(id)).toBe(false)
     }
-    expect(seen.has('copan-court-tikal-731')).toBe(true)
+    expect(expansionIds.size).toBe(306)
+    for (const [id, record] of latest) {
+      const c = byId.get(id)!
+      expect(c.verification,id).toEqual(record.verification)
+      expect(c.verification.checkedBy).toBe('ai_assistant')
+      expect(c.verification.url).toMatch(/^https?:\/\//)
+      expect(c.verification.uncertainty?.length).toBeGreaterThan(0)
+      for (const [key, value] of Object.entries(record.fields)) {
+        expect(c[key as keyof typeof c], id + '.' + key).toEqual(value)
+      }
+    }
   })
   it('keeps blank cells separate from zero and preserves the chart group ordering', () => {
     const csv:string = readFileSync('data/research/modern-indicators.csv','utf8')

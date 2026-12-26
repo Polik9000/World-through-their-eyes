@@ -683,7 +683,7 @@ export default function App() {
           setSheet('info'); setSnap('half')
         }}/>}
         {panel==='roles'&&<><p>{t('p6ChooseARoleToExplore')}</p><div className="contents">{atlas.scenarioIndex?.map(r=><button key={r.id} data-testid={`role-${r.id}`} onClick={()=>{const years:Record<string,number>={'roman-reader-pliny':80,'red-sea-merchant-mariner':80,'florentine-factor-bardi':1340,'song-trade-inspector':1225,'mexica-pochteca':1500};setPanel(null);patch({scenario:'t~'+r.id+'~'+(years[r.id]??Math.round((r.validFrom+r.validTo)/2))+'~'+(r.id==='roman-reader-pliny'?'literate':'unspecified')+'~*~',scenarioB:null})}}>{r.title}<small>{displayYear(r.validFrom)} – {displayYear(r.validTo)}</small></button>)}
-          <button data-testid="open-persona" onClick={()=>{setPanel(null);patch({persona:'medieval-peasants,1250,0,'})}}>{t('p6EarlierPersonalEvidenceIndex')}</button></div></>}
+          <button data-testid="open-persona" onClick={()=>{setPanel(null);patch({persona:'medieval-peasants,1361,0,'})}}>{t('p6EarlierPersonalEvidenceIndex')}</button></div></>}
         {panel==='settings'&&<div className="contents">{!worldview && <SearchBox t={t} atlas={atlas} perspectiveId={s.perspectiveId} onPick={onSelect}/>}
           <Coordinates t={t} pos={s.figure} onPlace={point=>{
             goMode('known'); setProjection('world'); setGlobe(false); setCam(home); placeFigure(point)

@@ -15,8 +15,7 @@ Done from general knowledge of the field plus a partly interrupted web pass. Lic
 | Natural Earth 50m | modern reference geometry | Public domain | Stated on naturalearthdata.com terms of use; downloaded and used |
 | Pleiades | ancient place coordinates | CC BY 3.0 | Attribution shown in map footer; verify per record before bulk reuse |
 | Wikimedia Commons images | gallery | per-file; chosen files report public domain | Licence name read from Commons API; **confirm on each file page** |
-| kuitems-2022 | one reviewed source | n/a | Only source with verification above `unreviewed` |
-| All other bibliographic sources | citations | n/a | `unreviewed` |
+| Atlas bibliography | citations and passage checks | varies by edition, see [licensing](LICENSING.md) | [Current source and claim status](audits/VERIFICATION_REPORT.md) |
 
 ## Technology choices
 MapLibre GL JS (BSD) with a blank style avoids tile providers and keys. Vite/React/TS for a static build. Shapely only offline.

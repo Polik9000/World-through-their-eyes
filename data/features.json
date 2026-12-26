@@ -6275,5 +6275,91 @@
    "type": "unlocated"
   },
   "geometryNotes": "Usually read as the Nicobar Islands. The text gives only its place in the sailing order."
+ },
+ {
+  "id": "khanfu",
+  "modernName": "Khanfu (Guangzhou)",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     113.25,
+     23.12
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "GeoNames 1809858, Guangzhou (CC BY). Ferrand identifies Khanfu with Canton.",
+  "geometryMethod": "Modern city centre rounded for orientation. The historical anchorage is unknown."
+ },
+ {
+  "id": "kalah-bar-report",
+  "modernName": "Kalah-bar in the sailing account",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "disputed": true,
+  "geometryNotes": "The route gives travel times. The alternatives on the peninsula do not establish a single harbour."
+ },
+ {
+  "id": "sofala-country",
+  "modernName": "The land of Sofala in al-Idrisi",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "disputed": true,
+  "geometryNotes": "The text describes a country with several settlements. The later port is a separate record."
+ },
+ {
+  "id": "essex-court",
+  "modernName": "Pleshey, court of two Essex manors",
+  "kind": "settlement",
+  "geometry": {
+   "type": "inline",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     0.41,
+     51.8
+    ]
+   }
+  },
+  "geometryQuality": "point",
+  "geometrySource": "Raven, section 2. Approximate village centre rounded from British Place Names, Pleshey (TL664145).",
+  "geometryMethod": "The marker locates the court that recorded absences. It does not locate the destinations or trace paths."
+ },
+ {
+  "id": "daqin-report",
+  "modernName": "Daqin in the Hou Hanshu",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "disputed": true,
+  "geometryNotes": "The text reports a distant polity. Its name cannot define a Levantine polygon."
+ },
+ {
+  "id": "reported-tomb",
+  "modernName": "Luminous tomb in Zhao’s account",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "disputed": true,
+  "geometryNotes": "The report places it farther off. The city is unnamed."
+ },
+ {
+  "id": "great-island-report",
+  "modernName": "Island of the giant bird in Zhao’s account",
+  "kind": "region",
+  "geometry": {
+   "type": "unlocated"
+  },
+  "disputed": true,
+  "geometryNotes": "The identification with Madagascar is an editorial conjecture."
  }
 ]

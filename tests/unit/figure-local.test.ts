@@ -195,22 +195,35 @@ describe('comparison', () => {
   })
   // Some formerly shared regions now resolve to specific ports or unlocated accounts.
   it.each([
-    ['abbasid', 1000, 2],
-    ['rome', 150, 5],
-  ] as const)('draws differences in extent faint and dashed, never as plainly shared (Latin Europe 1400 vs %s %i)', (id, year, min) => {
+    ['abbasid', 1000, ['sri-lanka']],
+    ['rome', 150, ['britain', 'iberia', 'egypt', 'levant', 'italy']],
+  ] as const)('draws differences in extent faint and dashed, never as plainly shared (Latin Europe 1400 vs %s %i)', (id, year, expected) => {
     const a = resolveKnowledge(index, 'latin-europe', 1400), b = resolveKnowledge(index, id, year)
     const state = compareResolutions(a, b), { styles } = styleCompare(a, b, 'dark', cat)
     const ext = [...state].filter(([, e]) => e.relation === 'same_feature_different_extent')
-    expect(ext.length).toBeGreaterThanOrEqual(min)
+    expect(ext.map(([fid]) => fid)).toEqual(expect.arrayContaining([...expected]))
+    // The Gulf itinerary now locates Kulam itself, not the coast of India.
+    if (id === 'abbasid') expect(b.features.has('india')).toBe(false)
     for (const [id] of ext) {
       const sts = [...styles.values()].filter((x) => x.base === id); expect(sts.length, id).toBeGreaterThanOrEqual(1)
       if (sts.length === 1) { expect(sts[0].dashed, id).toBe(true); expect(sts[0].opacity, id).toBeLessThan(0.5) } // one shared drawn shape: faint and dashed
       else for (const x of sts) expect(x.opacity === 0.72, id).toBe(false) // two drawn shapes: each side on its own, nothing coloured as shared
     }
   })
-  it('Rome and Han 100 differ in extent for at least one shared name, and that is reported', () => {
-    const state = compareResolutions(resolveKnowledge(index, 'han-china', 100), resolveKnowledge(index, 'rome', 100))
-    expect([...state.values()].some((e) => e.relation === 'same_feature_different_extent')).toBe(true)
+  it('keeps Shendu and Daqin out of modern India and Levant shapes in the Han and Rome comparison', () => {
+    const han = resolveKnowledge(index, 'han-china', 100)
+    for (const id of ['india', 'levant']) expect(han.features.has(id)).toBe(false)
+    for (const id of ['shendu', 'daqin-report']) {
+      expect(han.features.has(id)).toBe(true)
+      expect(atlas.features.find(f => f.id === id)?.geometry.type).toBe('unlocated')
+    }
+    const { styles } = styleCompare(han, resolveKnowledge(index, 'rome', 100), 'dark', cat)
+    expect(overlayKinds(styles, 'dark')).toMatchObject({ separate: false, differ: false, both: false, extent: false })
+  })
+  it('retains the separate-extent and differing-class comparison with documented examples', () => {
+    const a = resolveKnowledge(index, 'latin-europe', 1154), b = resolveKnowledge(index, 'norse', 1154)
+    expect([...compareResolutions(a,b).values()].some(e => e.relation === 'same_feature_different_extent')).toBe(true)
+    expect(overlayKinds(styleCompare(a,b,'dark',cat).styles, 'dark')).toMatchObject({ separate: true, differ: true, both: false, extent: false })
   })
   const keyHtml = (lang: 'en' | 'cs', overlay: boolean, a: any, b: any, name = ['Han China', 'Rome'], yr = ['100 CE', '100 CE']) => {
     const cmp = compareResolutions(a, b), c = overlay ? styleCompare(a, b, 'dark', cat).styles : null

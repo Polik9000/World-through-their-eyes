@@ -18,7 +18,7 @@ export default function About({ t, atlas, onClose }: { t: T; atlas: Atlas; onClo
         <h3>{t('abReadTitle')}</h3>
         <ul>{POINTS.map((p) => <li key={p}><strong>{t(`${p}T` as Key)}</strong> {t(p)}</li>)}</ul>
         <h3>{t('abStatus')}: {t(`abStatus_${atlas.meta.datasetStatus}` as Key)}</h3>
-        <p>{t('draftBanner')} {msg('abCounts', c)} {msg('abReview', { checked: st.passageChecked, claims: st.claims, expert: st.expertReviewed })}</p>
+        <p>{t('draftBanner')} {msg('abCounts', c)} {msg('abReview', { checked: st.claimsByLevel.passage_supports ?? 0, claims: st.claims, expert: st.expertReviewed })}</p>
         <p>{t('abRepo').split(/(\{[ab]\})/).map((x, i) => x === '{a}' ? <code key={i}>docs/HISTORICAL_METHODOLOGY.md</code> : x === '{b}' ? <code key={i}>CONTRIBUTING.md</code> : x)}</p>
         <p className="note">{t('shortcuts')}</p>
       </div>

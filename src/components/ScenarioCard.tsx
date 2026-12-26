@@ -13,7 +13,7 @@ const sourceUrl = (s?: Source) => s?.access?.urls?.[0] ?? s?.url
 
 export function ItemView({ t, atlas, item }: { t: T; atlas: Atlas; item: ResolvedItem }) {
   const src = (id: string) => atlas.sources.find((s) => s.id === id)
-  const vk = item.verification === 'unreviewed' ? 'peUnreviewed' : item.verification === 'expert_reviewed' ? 'peExpert' : 'peAiChecked'
+  const vk = `cver_${item.verification}` as const
   const evidential = item.category !== 'uncertain_assumption' && item.category !== 'insufficient_evidence' && item.category !== 'user_hypothetical'
   return (
     <li className={`sc-item cat-${item.category}`} data-item={item.id} data-category={item.category}>
@@ -67,7 +67,7 @@ export default function ScenarioCard({ t, atlas, file, land, side, onChange, lab
         <div className="unavailable" role="status" data-testid={`${testId}-unavailable`}><p><b>{t('scUnsupported')}</b> {r.detail}</p>{tpl && <button onClick={() => onChange({...side,year:tpl.defaultYear ?? Math.max(tpl.evidenceFrom,tpl.validFrom)})}>{t('jumpTo')} {tpl.defaultYear ?? Math.max(tpl.evidenceFrom,tpl.validFrom)}</button>}</div>
       ) : (
         <>
-          <p className="note" data-testid={`${testId}-summary`}>{t('scSummary').replace('{n}', String(r.items.length)).replace('{y}', formatYear(side.year))} {t('scWeakest')}: <span className={`vbadge v-${r.verification}`}>{r.verification === 'unreviewed' ? t('peUnreviewed') : r.verification === 'expert_reviewed' ? t('peExpert') : t('peAiChecked')}</span></p>
+          <p className="note" data-testid={`${testId}-summary`}>{t('scSummary').replace('{n}', String(r.items.length)).replace('{y}', formatYear(side.year))} {t('scWeakest')}: <span className={`vbadge v-${r.verification}`}>{t(`cver_${r.verification}` as Key)}</span></p>
           {r.rejectedTravel.map((x) => <p key={x.featureId} className="note warn" role="status">{x.reason}</p>)}
           <ScenarioMap t={t} atlas={atlas} land={land} rows={r.features} selected={selected} onSelect={setSelected} label={`${t('scMapLabel')}: ${tpl!.title}, ${formatYear(side.year)}`} />
           {selected && <p className="note"><button className="linkish" onClick={() => setSelected(null)}>{t('scShowAll')}</button> {t('scFilteredTo')} {fname(selected)}.</p>}

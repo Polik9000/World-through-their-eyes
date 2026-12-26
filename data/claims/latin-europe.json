@@ -742,23 +742,24 @@
   "historicalName": "Paradisus",
   "interpretationNotes": null,
   "verification": {
-   "level": "passage_supports",
-   "checkedOn": "2026-12-21",
+   "level": "locator_confirmed",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
    "url": "https://themappamundi.co.uk/mappa-mundi/",
    "edition": "Hereford Mappa Mundi exhibition, curatorial description of Eden. No reading of the whole Latin inscription.",
    "passageNote": "The map places Eden on an island at its eastern extreme. Fire, water, walls and closed gates mark it as inaccessible.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "partial",
     "date": "partial",
     "place": "partial",
-    "classification": "confirmed"
+    "classification": "partial"
    },
    "uncertainty": "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates.",
    "corrections": [
-    "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates."
+    "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates.",
+    "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim."
    ]
   },
   "coverage": "point",
@@ -767,7 +768,8 @@
    "accessibility"
   ],
   "attribution": "collective_tradition",
-  "subgroup": "Hereford mapmakers and viewers"
+  "subgroup": "Hereford mapmakers and viewers",
+  "evidenceBasis": "scholarly_generalization"
  },
  {
   "id": "latin-europe-mongolia-visited-1246",
@@ -1207,10 +1209,10 @@
   "citations": [
    {
     "sourceId": "alvares",
-    "locator": "Opening chapters, arrival at Masawa, 7 April 1520; departure, 28 April 1526"
+    "locator": "Stanley, opening chapter on Maçua and Arquiquo, and concluding summary of the embassy (27 April 1520)"
    }
   ],
-  "description": "A Portuguese embassy landed opposite Masawa in April 1520 and travelled to the court of the Ethiopian king, whom they called Prester John. It sailed away in April 1526.",
+  "description": "Álvares describes the Portuguese embassy arriving on the Red Sea coast in April 1520 and going inland to the Ethiopian court.",
   "historicalName": "Ethiopia ('Prester John's land')",
   "howKnown": null,
   "earliestPossibleYear": null,
@@ -1219,11 +1221,11 @@
   ],
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+   "url": "https://archive.org/stream/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
    "edition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society, Internet Archive OCR.",
-   "passageNote": "A Portuguese embassy landed opposite Masawa in April 1520 and travelled to the court of the Ethiopian king, whom they called Prester John. It sailed away in April 1526.",
+   "passageNote": "Álvares describes the Portuguese embassy arriving on the Red Sea coast in April 1520 and going inland to the Ethiopian court.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
@@ -1234,7 +1236,9 @@
    },
    "uncertainty": "The narrative was printed in 1540. Its party saw one corridor and a moving court. Dates follow the Julian calendar.",
    "corrections": [
-    "Dropped the claim that this ended a search in Asia, which the passage does not say, and the start of 1493."
+    "Dropped the claim that this ended a search in Asia, which the passage does not say, and the start of 1493.",
+    "The 1540 narrative documents the party’s movements. It gives no evidence that other Europeans knew them in 1520.",
+    "Separated arrival from the later return voyage."
    ]
   },
   "coverage": "partial",
@@ -1242,10 +1246,10 @@
    "connectivity",
    "politics"
   ],
-  "subgroup": "The embassy of Rodrigo de Lima",
+  "subgroup": "Francisco Álvares with Rodrigo de Lima’s embassy",
   "retrospective": true,
   "evidenceYear": 1540,
-  "attribution": "profession_accessible"
+  "attribution": "personally_experienced"
  },
  {
   "id": "latin-westafrica-catalan",
@@ -1485,50 +1489,53 @@
   "featureId": "indian-ocean",
   "knowledgeType": "misconception",
   "firstDocumentedYear": 1410,
-  "confidence": "probable",
-  "evidenceType": "primary_source",
+  "confidence": "uncertain",
+  "evidenceType": "secondary_academic",
   "citations": [
    {
-    "sourceId": "jacopo-angeli",
-    "locator": "Geography 7.7 in Angeli’s Latin, quoted in Gautier Dalché n. 134"
+    "sourceId": "hoc3",
+    "locator": "Gautier Dalché, ch. 9, pp. 285, 291, 305 n. 134 (contrast later n. 296)"
    },
    {
-    "sourceId": "hoc3",
-    "locator": "Ch. 9, opening pages and nn. 134 and 296"
+    "sourceId": "jacopo-angeli",
+    "locator": "Geography 7.7 only as quoted in Gautier Dalché, n. 134"
    }
   ],
-  "description": "Angeli’s Latin says the ocean does not flow around the known land except in certain parts. Later readers took Ptolemy to enclose the Indian Ocean, and one corrected him from Portuguese voyages.",
+  "description": "Gautier Dalché quotes Angeli’s qualified statement about the ocean surrounding the known land. A landlocked Indian Ocean is one interpretation of the Ptolemaic model.",
   "historicalName": "Mare Indicum",
   "howKnown": null,
   "earliestPossibleYear": null,
   "interpretationNotes": "Ptolemy's closed ocean was not unanimously accepted in medieval Europe.",
-  "transmissionId": "portuguese-india-route",
+  "transmissionId": null,
   "verification": {
-   "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "level": "locator_confirmed",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+   "url": "https://press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
    "edition": "P. Gautier Dalché, The Reception of Ptolemy’s Geography, History of Cartography 3.1, chapter 9.",
-   "passageNote": "Angeli’s Latin says the ocean does not flow around the known land except in certain parts. Later readers took Ptolemy to enclose the Indian Ocean, and one corrected him from Portuguese voyages.",
+   "passageNote": "Gautier Dalché quotes Angeli’s qualified statement about the ocean surrounding the known land. A landlocked Indian Ocean is one interpretation of the Ptolemaic model.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
     "date": "partial",
     "place": "partial",
-    "classification": "confirmed"
+    "classification": "partial"
    },
-   "uncertainty": "Read through Gautier Dalché’s quotations, not in a manuscript. The translation was finished by about 1410. He shows that some early readers already doubted the enclosure.",
+   "uncertainty": "The dedication supplies an upper bound for the translation. Note 134 quotes both the translation and a gloss. Neither establishes the reception of this reading by a particular audience in 1410.",
    "corrections": [
-    "Reworded: the Latin text circulated the idea, but readers did not all accept it."
+    "Reworded: the Latin text circulated the idea, but readers did not all accept it.",
+    "The quotation does not establish a uniform belief about the Indian Ocean in 1410. Removed a later correction from the early record.",
+    "Find a dated witness that actually adopts this interpretation."
    ]
   },
   "dimensions": [
    "shape",
    "connectivity"
   ],
-  "subgroup": "Readers of the Latin Ptolemy",
-  "attribution": "profession_accessible"
+  "subgroup": "A possible reading of Angeli’s Latin Ptolemy",
+  "attribution": "profession_accessible",
+  "evidenceBasis": "plausible_estimate"
  },
  {
   "id": "latin-europe-indian-ocean-indirect_report-1459",
@@ -1541,29 +1548,29 @@
   "citations": [
    {
     "sourceId": "fra-mauro",
-    "locator": "Inscription at Cavo di Diab, summarised by Major"
+    "locator": "Cavo de Diab legend, opening Circa hi ani del Signor 1420, Italian transcription, Commons file description"
    },
    {
     "sourceId": "major-1868",
-    "locator": "Pp. 311–312"
+    "locator": "pp. 311–312, earlier indirect paraphrase"
    },
    {
     "sourceId": "hoc3",
-    "locator": "Ch. 9, on Fra Mauro, nn. 212–214"
+    "locator": "Ch. 9, Fra Mauro, nn. 212–214 (dating context)"
    }
   ],
-  "description": "An inscription on the map says that in 1420 a ship from the east passed the southern cape of Africa and turned back after two thousand miles of open sea.",
+  "description": "Fra Mauro records a story of a vessel driven beyond Cavo de Diab around 1420. Its crew reckoned the outward drift at about 2,000 miles before returning.",
   "historicalName": "Mare Indicum",
   "earliestPossibleYear": null,
-  "interpretationNotes": "A conflicting view that did not supersede the Ptolemaic belief for the broader community until Dias.",
-  "transmissionId": "portuguese-india-route",
+  "interpretationNotes": null,
+  "transmissionId": null,
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt",
-   "edition": "R. H. Major, The Life of Prince Henry of Portugal (1868), Internet Archive OCR; dating from History of Cartography 3.1, chapter 9.",
-   "passageNote": "An inscription on the map says that in 1420 a ship from the east passed the southern cape of Africa and turned back after two thousand miles of open sea.",
+   "url": "https://commons.wikimedia.org/wiki/File:FraMauro1420Ship.png",
+   "edition": "Fra Mauro, Cavo de Diab inscription, Italian transcription accompanying FraMauro1420Ship.png, compared with the earlier Major-based record.",
+   "passageNote": "Fra Mauro records a story of a vessel driven beyond Cavo de Diab around 1420. Its crew reckoned the outward drift at about 2,000 miles before returning.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
@@ -1572,9 +1579,10 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Major paraphrases the inscription; the map itself was not read. Gautier Dalché dates the map between 1448 and 1453. Whether the voyage happened is disputed.",
+   "uncertainty": "The date belongs to the story. The atlas dates the map using an upper bound. The cape’s identity and the voyage remain uncertain. The transcription was consulted, without a new reading of the original.",
    "corrections": [
-    "Reduced to what the inscription reports and corrected the citation."
+    "Reduced to what the inscription reports and corrected the citation.",
+    "Compared the transcription with the later paraphrase. Removed the identification with the southern tip of Africa and the later Portuguese transmission."
    ]
   },
   "howKnown": null,
@@ -2176,7 +2184,7 @@
   "earliestPossibleYear": null,
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-21",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
@@ -2191,7 +2199,8 @@
    },
    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
    "corrections": [
-    "Used the shipboard physician’s account and the observed year, separating the editorial identification."
+    "Used the shipboard physician’s account and the observed year, separating the editorial identification.",
+    "Chanca’s report attests the expedition. It cannot establish professional access across Latin Europe in the year of sailing."
    ]
   },
   "coverage": "coastal",
@@ -2199,8 +2208,8 @@
    "accessibility",
    "environment"
   ],
-  "attribution": "profession_accessible",
-  "subgroup": "Members of the expedition in this account",
+  "attribution": "personally_documented",
+  "subgroup": "Chanca, reporting on the second voyage",
   "retrospective": true,
   "evidenceYear": 1494
  },
@@ -2444,7 +2453,7 @@
   "citations": [
    {
     "sourceId": "cortes",
-    "locator": "Second letter (MacNutt vol. 1, pp. 237-262); date given on p. 'from the eighth of November, 1519'"
+    "locator": "Second letter, MacNutt vol. 1, description of Temixtitan and the paragraph dating the stay from 8 November 1519 to early May, before the arrival of ships on the coast"
    }
   ],
   "description": "Cortés entered the Aztec capital in November 1519.",
@@ -2455,19 +2464,22 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/lettersofcorts01cortuoft/lettersofcorts01cortuoft_djvu.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/lettersofcorts01cortuoft/lettersofcorts01cortuoft_djvu.txt",
    "edition": "Letters of Cortes: the five letters of relation to the Emperor Charles V, tr. and ed. F. A. MacNutt, 2 vols (New York/London: Putnam, 1908), vol. 1, via Internet Archive lettersofcorts01cortuoft",
    "passageNote": "Second letter, vol. 1 pp. 237-262: after six days in the city (arrived 8 Nov 1519) Cortes describes Temixtitan on its lake, its causeways, markets (60,000 people daily) and aqueducts; he states he spent from 8 November 1519 to early May in these affairs.",
    "checks": {
-    "locator": "partial",
+    "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "confirmed",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "Cortes' spelling in MacNutt's translation is 'Temixtitan'; the exact entry date (8 Nov) is stated in the same letter. 'Entered' is Cortes' own claim."
+   "uncertainty": "Cortes' spelling in MacNutt's translation is 'Temixtitan'; the exact entry date (8 Nov) is stated in the same letter. 'Entered' is Cortes' own claim.",
+   "corrections": [
+    "Replaced the incomplete page reference with a searchable passage in the second letter."
+   ]
   },
   "interpretationNotes": "Cortes' second letter is the Spanish conqueror's report, not Mexica knowledge. Verified in MacNutt 1908; the exact entry date of 8 November 1519 appears in the same letter."
  },
@@ -2490,14 +2502,14 @@
   "dimensions": [
    "connectivity"
   ],
-  "attribution": "profession_accessible",
-  "subgroup": "The second voyage as reported by Chanca",
+  "attribution": "personally_documented",
+  "subgroup": "Chanca, reporting on the second voyage",
   "knowledgeType": "visited",
   "evidenceYear": 1494,
   "retrospective": true,
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-21",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
@@ -2510,7 +2522,10 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Puerto Rico is an editorial identification. The dot locates the island, not a particular landing. No claim that Columbus personally went ashore."
+   "uncertainty": "Puerto Rico is an editorial identification. The dot locates the island, not a particular landing. No claim that Columbus personally went ashore.",
+   "corrections": [
+    "Chanca’s report attests the expedition. It cannot establish professional access across Latin Europe in the year of sailing."
+   ]
   }
  },
  {
@@ -2533,15 +2548,15 @@
    "location",
    "accessibility"
   ],
-  "subgroup": "The embassy of Rodrigo de Lima",
+  "subgroup": "Francisco Álvares with Rodrigo de Lima’s embassy",
   "retrospective": true,
   "evidenceYear": 1540,
-  "attribution": "profession_accessible",
+  "attribution": "personally_experienced",
   "verification": {
    "level": "passage_supports",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
-   "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+   "url": "https://archive.org/stream/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
    "edition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society, Internet Archive OCR.",
    "passageNote": "A Portuguese fleet reached the island of Masawa on 7 April 1520 and found it empty. Its people had carried their goods to the mainland, two crossbow shots away.",
    "checks": {
@@ -2552,7 +2567,10 @@
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "The narrative was printed in 1540. It gives the visitors’ view of why the islanders left."
+   "uncertainty": "The narrative was printed in 1540. It gives the visitors’ view of why the islanders left.",
+   "corrections": [
+    "The 1540 narrative documents the party’s movements. It gives no evidence that other Europeans knew them in 1520."
+   ]
   }
  }
 ]

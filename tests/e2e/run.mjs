@@ -154,11 +154,13 @@ try {
   await d.click('[data-testid="wm-show-modern"]'); check('viewer: show on modern map closes viewer and selects the feature', (await d.locator('[data-testid="wm-view"]').count()) === 0 && (await d.evaluate(() => location.hash)).includes('f=nile-sources'))
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(800)
   // Through Your Eyes persona
-  await d.goto(URL + '#pe=medieval-peasants,1250,0,britain'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })
+  await d.goto(URL + '#pe=medieval-peasants,1361,0,essex-court'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })
   check('persona: deep link opens with six evidence categories', (await d.locator('.persona-cat').count()) === 6)
   check('persona: peasants have no documented individual knowledge and say so', (await d.locator('.persona-cat.cat-individual.empty').count()) === 1)
   { const a = await axeNow(); check('axe (persona): no serious/critical violations', a.length === 0, a.join(', ')) }
   check('persona: home place is reported', (await d.locator('[data-testid="persona-home"]').innerText()).length > 10)
+  await d.goto(URL + '#pe=tuki-chart,1793,0,'); await d.reload(); await d.waitForSelector('.persona-cat .v-locator_confirmed')
+  check('persona: a catalogue locator does not earn a passage-support badge', (await d.locator('.persona-cat .v-locator_confirmed').first().innerText()).includes('support incomplete') && await d.locator('.persona-cat .v-passage_supports').count() === 0)
   await d.goto(URL + '#pe=medieval-peasants,-3000,0,'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]')
   check('persona: unsupported combination is marked unavailable', (await d.locator('[data-testid="persona-unavailable"]').count()) === 1)
   await d.click('[data-testid="persona-add-b"]'); check('persona: comparing an unavailable persona says it is not comparable, never an empty list', (await d.locator('[data-testid="persona-cmp-unavailable"]').count()) === 1 && (await d.locator('[data-testid="persona-cmp"]').count()) === 0 && (await d.locator('[data-testid="persona-card"]').count()) === 2)
@@ -295,7 +297,7 @@ try {
     check(`${p} ${y}: modelled (an empty map before the first claim gets its own explanation, not "not modelled")`, (await d.locator('.empty-state:not(.soft)').count()) === 0 && (await d.locator('.claim, [data-testid="info-panel"]').count()) >= 1)
   }
   // persona comparison with unavailable evidence
-  await d.goto(URL + '#pe=medieval-peasants,1250,0,&peb=medieval-peasants,100,0,'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })
+  await d.goto(URL + '#pe=medieval-peasants,1361,0,&peb=medieval-peasants,100,0,'); await d.reload(); await d.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })
   check('persona: comparing with an unavailable persona is explained, not an empty list', (await d.locator('[data-testid="persona-cmp-unavailable"]').count()) === 1 && (await d.locator('[data-testid="persona-cmp"]').count()) === 0)
   // ---- Phase 5: scenarios and knowledge chains ----
   await d.goto(URL + '#/'); await d.reload(); await d.waitForSelector('.maplibregl-canvas')
@@ -334,7 +336,7 @@ try {
   await mc.screenshot({ path: `${SHOTS}/mobile-chain.png` })
   await mc.goto(URL + '#sc=t~red-sea-merchant-mariner~70~unspecified~*~&scb=t~roman-reader-pliny~80~literate~*~'); await mc.reload(); await mc.waitForSelector('[data-testid="scenario-cmp"]', { timeout: 15000 })
   check('mobile: scenarios panel has no horizontal overflow (the modal itself, which clips)', await mc.evaluate(() => { const m = document.querySelector('.modal-body'); return m.scrollWidth <= m.clientWidth + 1 }))
-  await mc.goto(URL + '#pe=medieval-peasants,1250,0,'); await mc.reload(); await mc.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })
+  await mc.goto(URL + '#pe=medieval-peasants,1361,0,'); await mc.reload(); await mc.waitForSelector('[data-testid="persona-card"]', { timeout: 15000 })
   check('mobile: persona panel has no horizontal overflow (the modal itself, which clips)', await mc.evaluate(() => { const m = document.querySelector('.modal-body'); return m.scrollWidth <= m.clientWidth + 1 }))
   await mc.screenshot({ path: `${SHOTS}/mobile-scenarios.png` })
   // historical image failure and recovery
@@ -525,7 +527,9 @@ try {
   // Comparison: key for overlay and side by side, independent years
   await fo.evaluate(() => { location.hash = '#p=han-china&y=100&m=compare&b=rome&yb=100&lk=1&lay=overlay' }); await fo.waitForTimeout(900)
   const key = fo.locator('[data-testid="compare-key"]')
-  check('overlay key follows what is drawn for Han vs Rome 100 (separate extents, hatched differ; no plain shared or faint shape), names A and B and grey', await key.getAttribute('data-layout') === 'overlay' && (await key.innerText()).includes('Han China') && (await key.innerText()).includes('Rome') && (await key.locator('[data-key="grey"]').count()) === 1 && (await key.locator('[data-key="separate"]').count()) === 1 && (await key.locator('[data-key="differ"]').count()) === 1 && (await key.locator('[data-key="extent"]').count()) === 0 && (await key.locator('[data-key="both"]').count()) === 0)
+  check('Han and Rome 100: no overlap from conjectural modern identifications', await key.getAttribute('data-layout') === 'overlay' && (await key.innerText()).includes('Han China') && (await key.innerText()).includes('Rome') && (await key.locator('[data-key="grey"]').count()) === 1 && (await key.locator('[data-key="separate"], [data-key="differ"], [data-key="extent"], [data-key="both"]').count()) === 0)
+  await fo.evaluate(() => { location.hash = '#p=latin-europe&y=1154&m=compare&b=norse&yb=1154&lk=1&lay=overlay' }); await fo.waitForTimeout(900)
+  check('overlay key follows what is drawn for Latin Europe vs Norse 1154 (separate extents, hatched differ; no plain shared or faint shape), names A and B and grey', await key.getAttribute('data-layout') === 'overlay' && (await key.innerText()).includes('Latin Europe') && (await key.innerText()).includes('Norse') && (await key.locator('[data-key="grey"]').count()) === 1 && (await key.locator('[data-key="separate"]').count()) === 1 && (await key.locator('[data-key="differ"]').count()) === 1 && (await key.locator('[data-key="extent"]').count()) === 0 && (await key.locator('[data-key="both"]').count()) === 0)
   await fo.evaluate(() => { location.hash = '#p=han-china&y=100&m=compare&b=rome&yb=-50&lk=0&lay=side' }); await fo.waitForTimeout(900)
   check('side-by-side layout has its own key and independent years', await key.getAttribute('data-layout') === 'side' && (await key.locator('[data-pane="B"]').count()) === 1 && /lk=0/.test(await hashOf(fo)) && /yb=-50/.test(await hashOf(fo)))
   // Phone: the map renders after the draft banner is closed

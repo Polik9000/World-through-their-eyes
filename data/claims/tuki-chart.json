@@ -4,7 +4,7 @@
   "perspectiveId": "tuki-chart",
   "featureId": "north-island",
   "firstDocumentedYear": 1793,
-  "evidenceBasis": "direct_evidence",
+  "evidenceBasis": "scholarly_generalization",
   "evidenceType": "contemporary_map",
   "citations": [
    {
@@ -22,21 +22,24 @@
   "subgroup": "Tuki’s geographical representation",
   "knowledgeType": "reliable",
   "verification": {
-   "level": "passage_supports",
-   "checkedOn": "2026-12-21",
+   "level": "locator_confirmed",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
    "url": "https://natlib.govt.nz/records/22780802",
    "edition": "Alexander Turnbull Library MapColl-830ap/[1793]/Acc.29414, scope notes for the manuscript copy, cross-checked with Mark Derby’s Te Ara caption. Catalogue description, not a fresh reading of every label.",
    "passageNote": "Tuki gives his far northern homeland a prominent share of the North Island. The catalogue also notes population information for some iwi.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
     "date": "partial",
     "place": "partial",
-    "classification": "confirmed"
+    "classification": "partial"
    },
-   "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances."
+   "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances.",
+   "corrections": [
+    "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim."
+   ]
   }
  },
  {
@@ -44,7 +47,7 @@
   "perspectiveId": "tuki-chart",
   "featureId": "south-island",
   "firstDocumentedYear": 1793,
-  "evidenceBasis": "direct_evidence",
+  "evidenceBasis": "scholarly_generalization",
   "evidenceType": "contemporary_map",
   "citations": [
    {
@@ -62,21 +65,24 @@
   "subgroup": "Tuki’s geographical representation",
   "knowledgeType": "indirect_report",
   "verification": {
-   "level": "passage_supports",
-   "checkedOn": "2026-12-21",
+   "level": "locator_confirmed",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
    "url": "https://natlib.govt.nz/records/22780802",
    "edition": "Alexander Turnbull Library MapColl-830ap/[1793]/Acc.29414, scope notes for the manuscript copy, cross-checked with Mark Derby’s Te Ara caption. Catalogue description, not a fresh reading of every label.",
    "passageNote": "The South Island is drawn small. According to the catalogue Tuki knew of it through other people.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
     "date": "partial",
     "place": "partial",
-    "classification": "confirmed"
+    "classification": "partial"
    },
-   "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances."
+   "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances.",
+   "corrections": [
+    "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim."
+   ]
   }
  },
  {
@@ -84,7 +90,7 @@
   "perspectiveId": "tuki-chart",
   "featureId": "te-reinga",
   "firstDocumentedYear": 1793,
-  "evidenceBasis": "direct_evidence",
+  "evidenceBasis": "scholarly_generalization",
   "evidenceType": "contemporary_map",
   "citations": [
    {
@@ -102,21 +108,24 @@
   "subgroup": "Tuki’s geographical representation",
   "knowledgeType": "mentioned",
   "verification": {
-   "level": "passage_supports",
-   "checkedOn": "2026-12-21",
+   "level": "locator_confirmed",
+   "checkedOn": "2026-12-26",
    "checkedBy": "ai_assistant",
    "url": "https://natlib.govt.nz/records/22780802",
    "edition": "Alexander Turnbull Library MapColl-830ap/[1793]/Acc.29414, scope notes for the manuscript copy, cross-checked with Mark Derby’s Te Ara caption. Catalogue description, not a fresh reading of every label.",
    "passageNote": "The catalogue reads the dotted line ending at Te Rēinga as the path of wairua. This describes the significance of a place without turning the line into a sailing route.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
     "date": "partial",
     "place": "partial",
-    "classification": "confirmed"
+    "classification": "partial"
    },
-   "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances."
+   "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances.",
+   "corrections": [
+    "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim."
+   ]
   }
  }
 ]

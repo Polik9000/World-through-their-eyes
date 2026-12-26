@@ -30,7 +30,7 @@ function Card({ t, atlas, q, label, onChange }: { t: T; atlas: Atlas; q: Persona
             <div key={cat} className={`persona-cat cat-${cat}${c.available ? '' : ' empty'}`} data-cat={cat}>
               <h4><span className="pcat-mark" aria-hidden="true" />{t(`peCat_${cat}` as Key)} <small>({c.items.length})</small></h4>
               <p className="note">{t(`peCatHint_${cat}` as Key)}</p>
-              {c.available ? <ul>{c.items.map((i) => <li key={i.featureId}>{i.name} <small>· {i.cls} · {i.citationCount} {t('peCitations')} · <span className={`vbadge v-${i.verification}`}>{i.verification === 'unreviewed' ? t('peUnreviewed') : i.verification === 'expert_reviewed' ? t('peExpert') : t('peAiChecked')}</span></small></li>)}</ul> : <p className="unavailable">{t('peUnavailable')}: {t('peNoneInCat')}</p>}
+              {c.available ? <ul>{c.items.map((i) => <li key={i.featureId}>{i.name} <small>· {i.cls} · {i.citationCount} {t('peCitations')} · <span className={`vbadge v-${i.verification}`}>{t(`cver_${i.verification}` as Key)}</span></small></li>)}</ul> : <p className="unavailable">{t('peUnavailable')}: {t('peNoneInCat')}</p>}
             </div>) })}</div>
         </>
       )}
@@ -41,7 +41,7 @@ function Card({ t, atlas, q, label, onChange }: { t: T; atlas: Atlas; q: Persona
 export default function PersonaPanel({ t, atlas, persona, personaB, onChange, onClose, onScenarios }: { t: T; atlas: Atlas; persona: string; personaB: string | null; onChange: (a: string, b: string | null) => void; onClose: () => void; onScenarios?: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => { ref.current?.querySelector<HTMLElement>('button')?.focus() }, [])
-  const qa = decodePersona(persona) ?? { perspectiveId: 'medieval-peasants', year: 1250, includeCommunity: false, homeFeatureId: null }
+  const qa = decodePersona(persona) ?? { perspectiveId: 'medieval-peasants', year: 1361, includeCommunity: false, homeFeatureId: null }
   const qb = decodePersona(personaB)
   const index = useMemo(() => buildIndex(atlas), [atlas])
   const cmp = useMemo(() => (qb ? comparePersonas(buildPersona(index, qa), buildPersona(index, qb)) : null), [index, persona, personaB])

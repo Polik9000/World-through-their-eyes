@@ -74,7 +74,7 @@ export function validateAtlas(data) {
   // 4. Sources
   for (const s of data.sources || []) {
     if (s.dateFrom > s.dateTo) err(`source "${s.id}": dateFrom after dateTo`)
-    if (['locator_checked', 'expert_reviewed'].includes(s.verification) && !(s.url || s.access?.urls?.length)) err(`source "${s.id}": verification "${s.verification}" requires a url`)
+    if (['source_located', 'locator_checked', 'expert_reviewed'].includes(s.verification) && !(s.url || s.access?.urls?.length)) err(`source "${s.id}": verification "${s.verification}" requires a url`)
     if (s.verification === 'source_located' && !s.access?.checkedOn) err(`source "${s.id}": source_located requires access.checkedOn`)
   }
 
@@ -111,8 +111,21 @@ export function validateAtlas(data) {
     if (v.level !== 'unreviewed' && !v.checkedOn) err(`${w}: verification level "${v.level}" requires checkedOn`)
     if (['locator_confirmed', 'passage_supports', 'expert_reviewed'].includes(v.level) && !v.url) err(`${w}: verification level "${v.level}" requires the url of the edition that was consulted`)
     if (['locator_confirmed', 'passage_supports', 'expert_reviewed'].includes(v.level) && !v.checkedBy) err(`${w}: verification level "${v.level}" requires checkedBy`)
-    if (v.level === 'passage_supports' && !v.passageNote) err(`${w}: passage_supports requires passageNote`)
-    if (v.level === 'passage_supports' && v.checks && (v.checks.passageSupportsClaim !== 'confirmed')) err(`${w}: passage_supports requires checks.passageSupportsClaim = confirmed (use "partial" claims only with level locator_confirmed and a correction)`)
+    if (v.level === 'locator_confirmed' && v.checks?.locator !== 'confirmed') err(`${w}: locator_confirmed requires checks.locator = confirmed`)
+    if (v.level === 'passage_supports' && !v.passageNote?.trim()) err(`${w}: passage_supports requires passageNote`)
+    if (v.level === 'passage_supports') {
+      if (!v.edition?.trim()) err(`${w}: passage_supports requires the edition actually consulted`)
+      const checks = v.checks ?? {}
+      for (const key of ['locator', 'passageSupportsClaim']) {
+        if (checks[key] !== 'confirmed') err(`${w}: passage_supports requires checks.${key} = confirmed`)
+      }
+      for (const key of ['perspective', 'date', 'place', 'classification']) {
+        // A text can name a mythical or disputed place without supplying a modern location.
+        if (key === 'place' && checks.place === 'not_supported' && f?.geometry?.type === 'unlocated') continue
+        if (!['confirmed', 'partial'].includes(checks[key])) err(`${w}: passage_supports requires a supported ${key} check`)
+      }
+      if (Object.values(checks).some(x => x !== 'confirmed') && !v.uncertainty?.trim()) err(`${w}: explain incomplete checks in verification.uncertainty`)
+    }
     if (v.level === 'expert_reviewed' && (v.checkedBy !== 'qualified_expert' || !v.reviewer)) err(`${w}: expert_reviewed requires checkedBy "qualified_expert" and a named reviewer; AI checks may never be recorded as expert review`)
     if (c.reviewStatus === 'expert_reviewed' && v.level !== 'expert_reviewed') err(`${w}: reviewStatus expert_reviewed conflicts with verification.level "${v.level}"`)
     if (v.checkedBy === 'ai_assistant' && v.level === 'expert_reviewed') err(`${w}: AI-reviewed claims cannot be expert_reviewed`)
@@ -120,6 +133,9 @@ export function validateAtlas(data) {
     if (!cites.length && c.evidenceType !== 'insufficient_evidence') err(`${w}: every claim needs at least one citation`)
     const srcs = []
     for (const ct of cites) { const s = S.get(ct.sourceId); if (!s) err(`${w}: citation to unknown source "${ct.sourceId}"`); else srcs.push(s) }
+    if (v.level === 'passage_supports' && !srcs.some(s => ['source_located', 'locator_checked', 'expert_reviewed'].includes(s.verification))) {
+      err(`${w}: passage_supports needs a located witness, including the consulted intermediary for indirect citations`)
+    }
     if (srcs.length) {
       const need = KIND_FOR_EVIDENCE[c.evidenceType]
       if (need && !srcs.some((s) => need.includes(s.kind))) err(`${w}: evidenceType "${c.evidenceType}" requires a cited source of kind ${need.join('/')}`)

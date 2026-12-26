@@ -106,7 +106,7 @@
     "locator": "Section 'Of the Austral Group' (Aug 1769), paragraph beginning 'Since we have left Ulietea Tupia hath been very desirous'"
    }
   ],
-  "description": "Cook records Tupia's statement that the large canoes ('Pahies') sail much faster than the ship, taking 10 or 12 days to the western islands and 30 or more to return, and concludes they may easily sail 40 leagues a day or more.",
+  "description": "Tupaia reported ten or twelve days sailing west and at least thirty on the return. Cook inferred a speed of forty leagues per day or more and proposed the island names.",
   "howKnown": "Cook's journal, as told by Tupia",
   "coverage": "partial",
   "dimensions": [
@@ -117,24 +117,29 @@
   "retrospective": true,
   "evidenceYear": 1770,
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/8106/pg8106-images.html",
    "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
-   "passageNote": "Cook: 'They are 10 or 12 days in going thither, and 30 or more in coming Back, and that their Pahies ... sails much faster than this Ship. All this I believe to be true, and therefore they may with Ease sail 40 Leagues a day or more.'",
+   "passageNote": "Tupaia reported ten or twelve days sailing west and at least thirty on the return. Cook inferred a speed of forty leagues per day or more and proposed the island names.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "confirmed",
     "date": "partial",
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "Speed and days are Tupia's account; the 40 leagues a day is Cook's calculation from it."
+   "uncertainty": "Speed and days are Tupia's account; the 40 leagues a day is Cook's calculation from it.",
+   "corrections": [
+    "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated.",
+    "Separate the journal writer’s calculation from Tupaia’s report. Check which islands the travel times concern."
+   ]
   },
   "interpretationNotes": "Cook's own inference about speed; included because it shows what Cook understood, not as a measurement of any canoe. Reported by a European diarist about what an Indigenous informant said or did; Cook's spelling, identification and doubts are mixed in. The knowledge predates the record.",
-  "attribution": "profession_accessible",
-  "subgroup": "navigators and informants questioned by Cook"
+  "attribution": "personally_documented",
+  "subgroup": "Tupaia, as reported by Cook",
+  "evidenceBasis": "plausible_estimate"
  }
 ]

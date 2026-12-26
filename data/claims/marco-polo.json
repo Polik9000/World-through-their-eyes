@@ -796,7 +796,7 @@
   "featureId": "hangzhou",
   "knowledgeType": "visited",
   "firstDocumentedYear": 1280,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
@@ -819,21 +819,24 @@
   "retrospective": true,
   "evidenceYear": 1298,
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-26",
    "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
    "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
    "passageNote": "Bk. II ch. 76: the Queen's statement to Bayan was true, 'as the said Messer Marco Polo at a later date was able to witness with his own eyes'. Bk. II ch. 78 (revenue of Kinsay) narrated by Marco who was 'several times sent by the Great Kaan to inspect the amount of his customs' (second passage only partly re-read).",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "confirmed",
     "date": "unchecked",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode.",
+   "corrections": [
+    "The previous check did not establish the start year. Treat it as provisional until independent dating is available."
+   ]
   },
   "interpretationNotes": "The sentence about repeated customs inspections was seen in a keyword search of Bk. II ch. 78; its full context was not re-read."
  },
@@ -887,8 +890,8 @@
   "id": "marco-polo-xiangyang-visited-1275",
   "perspectiveId": "marco-polo",
   "featureId": "xiangyang",
-  "knowledgeType": "visited",
-  "firstDocumentedYear": 1275,
+  "knowledgeType": "indirect_report",
+  "firstDocumentedYear": 1298,
   "confidence": "disputed",
   "evidenceType": "primary_source",
   "citations": [
@@ -901,28 +904,28 @@
     "locator": "note 5 to Bk. II ch. 70"
    }
   ],
-  "description": "The book says Polo, his father and his uncle advised the Khan to use mangonels to take Saianfu (Xiangyang); the edition's editor shows this cannot be reconciled with the dated siege.",
+  "description": "Polo’s book tells of a proposal to use siege engines at Saianfu. Yule’s chronology places the fall of the city before the Polos could have reached the court.",
   "howKnown": "His own account in Book II, and the editor's chronological note",
   "coverage": "point",
   "dimensions": [
    "existence",
    "location"
   ],
-  "earliestPossibleYear": 1274,
-  "retrospective": true,
+  "earliestPossibleYear": null,
+  "retrospective": false,
   "evidenceYear": 1298,
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+   "checkedOn": "2026-12-26",
+   "url": "https://www.gutenberg.org/cache/epub/12410/pg12410-images.html",
    "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
-   "passageNote": "Bk. II ch. 70: Saianfu held out three years after the rest of Manzi; Messer Nicolo, Maffeo and Marco proposed mangonels and had three built. Yule's note 5 says the siege lasted from late 1268 until March 1273, so on the book's own narrative the Polos could not have reached Kublai before the end of 1274.",
+   "passageNote": "Polo’s book tells of a proposal to use siege engines at Saianfu. Yule’s chronology places the fall of the city before the Polos could have reached the court.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
-    "perspective": "confirmed",
-    "date": "not_supported",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
+    "date": "partial",
     "place": "confirmed",
     "classification": "partial"
    },
@@ -931,8 +934,12 @@
     "The Polos assisted at Saianfu as narrated, with a confused chronology",
     "Marco's name was inserted later; the father and uncle may have advised on an earlier visit (an editor's suggestion rejected by Yule)",
     "The passage reflects a later tradition and not Marco's own experience"
+   ],
+   "corrections": [
+    "Yule’s note 5 contradicts personal participation. Date the report to the book and remove the asserted visit."
    ]
-  }
+  },
+  "attribution": "personally_documented"
  },
  {
   "id": "marco-polo-quanzhou-reliable-1291",
@@ -1439,21 +1446,24 @@
   "retrospective": true,
   "evidenceYear": 1298,
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-26",
    "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
    "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
    "passageNote": "Bk. IV ch. 21: still further north is a region called Darkness, always like twilight; the people have no king; Tartars visit it riding foaled mares.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "confirmed",
     "date": "partial",
     "place": "unchecked",
     "classification": "confirmed"
    },
-   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode."
+   "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode.",
+   "corrections": [
+    "The place check was never performed. Verify the geographical frame of the legend."
+   ]
   },
   "interpretationNotes": "Legendary region; not located."
  }

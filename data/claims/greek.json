@@ -276,7 +276,7 @@
  {
   "id": "greek-libya-visited--440",
   "perspectiveId": "greek",
-  "featureId": "libya",
+  "featureId": "kyrene",
   "knowledgeType": "visited",
   "firstDocumentedYear": -440,
   "confidence": "secure",
@@ -284,30 +284,36 @@
   "citations": [
    {
     "sourceId": "hdt",
-    "locator": "4.150–158 (foundation of Cyrene)"
+    "locator": "4.156–159, Platea, Aziris and the spring of Apollo"
    }
   ],
-  "description": "Cyrene (founded c. 631 BCE) gave the Greeks a permanent base on the African coast.",
-  "historicalName": "Libye / Kyrene",
-  "earliestPossibleYear": -631,
-  "coverage": "coastal",
+  "description": "Herodotus describes settlers from Thera moving from an island to the Libyan coast and eventually to the spring of Apollo at Cyrene.",
+  "historicalName": "Kyrene",
+  "earliestPossibleYear": null,
+  "coverage": "point",
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126:book=4:chapter=150",
-   "edition": "Herodotus, The Histories, tr. A. D. Godley (Perseus Digital Library, CC BY-SA)",
-   "passageNote": "4.150–153: Theraeans, following a Delphic oracle, send colonists to Libya via the island of Platea and found a settlement; Cyrene's foundation story. 4.154–158 were not read. The date 'c. 631 BCE' is not given in the passages read.",
+   "checkedOn": "2026-12-26",
+   "url": "https://topostext.org/work/22#4.156",
+   "edition": "Herodotus, Histories, G. C. Macaulay (1890), ToposText, §§4.156–159.",
+   "passageNote": "Herodotus describes settlers from Thera moving from an island to the Libyan coast and eventually to the spring of Apollo at Cyrene.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
-    "perspective": "confirmed",
+    "perspective": "partial",
     "date": "partial",
-    "place": "confirmed",
+    "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The foundation date comes from other traditions; this check did not consult them."
-  }
+   "uncertainty": "The account reports a settlement tradition. The display year dates the author approximately. Only a small part of the coast is described.",
+   "corrections": [
+    "Checked the continuation of the foundation narrative. Removed a calendar year absent from this passage.",
+    "The cited passage identifies a settlement. Replaced the modern coastal strip with a point."
+   ]
+  },
+  "attribution": "collective_tradition",
+  "subgroup": "Settlers from Thera in Herodotus"
  },
  {
   "id": "greek-black-sea-steppe-reliable--440",
@@ -796,34 +802,41 @@
   "evidenceType": "primary_source",
   "citations": [
    {
-    "sourceId": "megasthenes",
-    "locator": "Fragment preserved in Strabo 15.1.36 (Hamilton-Falconer numbering)"
+    "sourceId": "strabo",
+    "locator": "2.1.9, envoys to Palimbothra, and 15.1.36, measurements of Palibothra"
    },
    {
-    "sourceId": "strabo",
-    "locator": "15.1.36 (Palibothra); 2.1.9 (Megasthenes as ambassador to Palimbothra)"
+    "sourceId": "megasthenes",
+    "locator": "Embassy as reported in Strabo 2.1.9. Lost work, attribution of measurements uncertain."
    }
   ],
-  "description": "Palibothra, a city at the confluence of the Ganges and another river in the country of the Prasii, 80 stadia long and 15 broad with a wooden wall. Megasthenes was sent as envoy to its king (Sandrocottus), and Strabo 15.1.36 gives the city's description; the report is transmitted via Strabo and is probably, but not explicitly, Megasthenes's.",
+  "description": "Strabo reports that Megasthenes was sent to Palimbothra. In a separate passage he describes Palibothra at a river confluence and gives its dimensions as eighty by fifteen stadia.",
   "historicalName": "Palibothra",
   "earliestPossibleYear": -303,
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
-   "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
-   "passageNote": "Strabo 15.1.36: Palibothra stands at the confluence of the Ganges and another river, in the territory of the Prasii, 80 stadia long and 15 broad, shaped like a parallelogram, with a timber wall pierced for arrows, a ditch for defence and sewage; the king takes the surname Palibothrus, and the king to whom Megasthenes was sent was called Sandrocottus. Supports a capital city described by the Megasthenes tradition.",
+   "checkedOn": "2026-12-26",
+   "url": "https://topostext.org/work/144#15.1.36",
+   "edition": "Strabo, Geography, ToposText, §§2.1.9 and 15.1.36, compared with Hamilton–Falconer in Perseus.",
+   "passageNote": "Strabo reports that Megasthenes was sent to Palimbothra. In a separate passage he describes Palibothra at a river confluence and gives its dimensions as eighty by fifteen stadia.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
-    "perspective": "confirmed",
+    "perspective": "partial",
     "date": "partial",
     "place": "confirmed",
     "classification": "confirmed"
    },
-   "uncertainty": "Strabo does not say in so many words that the city is the capital (it is implied by the king's surname) nor does he call the kingdom Mauryan; those are modern identifications. The description is transmitted, not Megasthenes's own text."
-  }
+   "uncertainty": "The embassy is attributed to Megasthenes. The measurements are in Strabo, who does not explicitly assign them to that envoy. The mission date is approximate. The evidence year is the lower bound used in the atlas for Strabo’s work.",
+   "corrections": [
+    "The earlier batch recorded only a locator. Checked the later witness and separated the embassy from the city description."
+   ]
+  },
+  "retrospective": true,
+  "evidenceYear": -10,
+  "attribution": "personally_documented",
+  "subgroup": "Strabo, reporting on Greek envoys"
  },
  {
   "id": "greek-sri-lanka-indirect_report--325",

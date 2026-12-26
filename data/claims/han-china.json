@@ -148,25 +148,25 @@
   "citations": [
    {
     "sourceId": "shiji",
-    "locator": "ch. 123, Hirth 1917 §7–§9, §17 (campaigns: later paragraphs)"
+    "locator": "Ch. 123, flight west and list of lands personally reached, Hirth §§7–9, 17 and chronological table for 128 and 126 BCE"
    },
    {
     "sourceId": "hulsewe-loewe",
-    "locator": "Introduction"
+    "locator": "Introduction (background only, unchecked)"
    }
   ],
-  "description": "Zhang Qian reached Dayuan (Ferghana) on his mission to the Yuezhi (138–126 BCE); Han armies campaigned there c. 104–102 BCE.",
+  "description": "Zhang Qian reached Dayuan on the way to the Yuezhi. The account distinguishes this visit from his reports about more distant lands.",
   "historicalName": "Dayuan",
-  "howKnown": "Zhang Qian's mission and later campaigns",
+  "howKnown": "Zhang Qian’s mission",
   "earliestPossibleYear": -128,
   "transmissionId": "zhang-qian-mission",
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
-   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
-   "passageNote": "Shiji 123 §7–§9 and §17: Zhang Qian reached Dayuan and lists it among countries he visited in person. The campaigns of c. 104–102 BCE named in the claim are in the later paragraphs of the same chapter (not read in detail here).",
+   "checkedOn": "2026-12-26",
+   "url": "https://archive.org/stream/jstor-592911/592911_djvu.txt",
+   "edition": "Shiji 123, Wikisource Chinese text (Dayuan) and F. Hirth, JAOS 37 (1917), translation and chronological table, Internet Archive OCR.",
+   "passageNote": "Zhang Qian reached Dayuan on the way to the Yuezhi. The account distinguishes this visit from his reports about more distant lands.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
@@ -175,9 +175,14 @@
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "Dates follow Hirth's table (138–126). The campaign dates were not checked in this pass; the claim's 'c. 104–102' is left as written but flagged."
+   "uncertainty": "Hirth’s chronological table assigns the passage through Dayuan to 128 BCE and the return to China to 126 BCE. The Ferghana circle is schematic.",
+   "corrections": [
+    "Removed later military campaigns from an entry dated to the envoy’s return. The name Dayuan appears in the list of places personally reached."
+   ]
   },
-  "interpretationNotes": "Presence is Zhang Qian's own, as an envoy of the Han court. The campaign dates in the description were not checked against the passage."
+  "interpretationNotes": "The account identifies the envoy as the traveller. Court access to the report need not imply travel by other people.",
+  "attribution": "personally_experienced",
+  "subgroup": "Zhang Qian, Han envoy"
  },
  {
   "id": "han-china-oxus-region-visited--126",
@@ -260,39 +265,45 @@
  {
   "id": "han-india-indirect-zq",
   "perspectiveId": "han-china",
-  "featureId": "india",
+  "featureId": "shendu",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": -126,
-  "confidence": "secure",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "shiji",
-    "locator": "ch. 123, Hirth §52–§53"
+    "locator": "Ch. 123, report of bamboo and cloth in Daxia, Hirth §§52–53"
    }
   ],
-  "description": "In Bactria Zhang Qian saw goods from Sichuan said to have come via Shendu (India) and learned of the country.",
+  "description": "Zhang Qian reports seeing bamboo staffs and cloth in Daxia. Local people told him their merchants bought such goods in Shendu.",
   "historicalName": "Shendu",
   "howKnown": "Reports in Bactria",
   "earliestPossibleYear": -128,
   "transmissionId": "zhang-qian-mission",
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
-   "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
-   "passageNote": "Shiji 123 §52–§53: bamboo and cloth from Sichuan seen in Daxia, said to come via Shendu.",
+   "checkedOn": "2026-12-26",
+   "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
+   "edition": "Shiji 123, Dayuan, Chinese text on Wikisource. Compare Hirth 1917 §§52–53.",
+   "passageNote": "Zhang Qian reports seeing bamboo staffs and cloth in Daxia. Local people told him their merchants bought such goods in Shendu.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "confirmed",
     "date": "partial",
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "The inference of a route via Sichuan is Zhang Qian's own and the passage does not show it existed."
-  }
+   "uncertainty": "The inference of a route via Sichuan is Zhang Qian's own and the passage does not show it existed.",
+   "corrections": [
+    "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated.",
+    "Use the unlocated name Shendu. The extent of the country and the proposed direct route need separate evidence."
+   ]
+  },
+  "evidenceBasis": "plausible_estimate",
+  "coverage": "partial"
  },
  {
   "id": "han-china-india-indirect_report-1",
@@ -385,7 +396,7 @@
   "featureId": "anxi-parthia",
   "knowledgeType": "visited",
   "firstDocumentedYear": -115,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
@@ -402,23 +413,27 @@
    "han-persia-indirect-zq"
   ],
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-26",
    "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
    "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
    "passageNote": "Shiji 123 §92: when a Han ambassador came to Anxi the king sent 20,000 horsemen to meet him at the eastern frontier, several thousand li from the capital; he passed dozens of walled cities; Anxi sent envoys back with ostrich eggs and jugglers.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "confirmed",
     "date": "not_supported",
     "place": "partial",
     "classification": "confirmed"
    },
-   "uncertainty": "The passage does not date the embassy; 115 BCE is a conventional round figure. The point of arrival is the eastern frontier of Anxi."
+   "uncertainty": "The passage does not date the embassy; 115 BCE is a conventional round figure. The point of arrival is the eastern frontier of Anxi.",
+   "corrections": [
+    "The previous check did not establish the start year. Treat it as provisional until independent dating is available."
+   ]
   },
-  "interpretationNotes": "Re-pointed in Phase 4 from the modern outline of Persia to the unlocated Anxi region; the passage dates the embassy only by context."
+  "interpretationNotes": "Re-pointed in Phase 4 from the modern outline of Persia to the unlocated Anxi region; the passage dates the embassy only by context.",
+  "evidenceBasis": "plausible_estimate"
  },
  {
   "id": "han-china-mesopotamia-visited-97",
@@ -468,51 +483,57 @@
  {
   "id": "han-levant-indirect-97",
   "perspectiveId": "han-china",
-  "featureId": "levant",
+  "featureId": "daqin-report",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 97,
-  "confidence": "probable",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
     "sourceId": "hou-hanshu",
-    "locator": "ch. 88, Hirth 1885 translation E [1]–[22]"
+    "locator": "Ch. 88, Anxi (Yongyuan 9) and the separate Daqin section"
    },
    {
     "sourceId": "hill-2009",
-    "locator": "Notes on Daqin"
+    "locator": "Notes on Daqin (background only, unchecked)"
    }
   ],
-  "description": "A large state 'west of the sea' with many walled towns and a ruler chosen for merit. Identified chiefly with the Roman Orient (Syria and Egypt).",
+  "description": "The Hou Hanshu describes Daqin west of the sea and lists numerous cities. It separately reports that Gan Ying turned back before crossing the water.",
   "historicalName": "Daqin (Lijian)",
-  "howKnown": "Reports from Parthia and Tiaozhi",
+  "howKnown": "A later dynastic history",
   "earliestPossibleYear": 97,
-  "interpretationNotes": "Daqin is a Chinese name for the Roman Orient, not a modern country. The description is Hou Hanshu's (compiled in the 5th century CE); the link to Gan Ying's 97 CE mission is Hirth's inference.",
+  "interpretationNotes": "A retrospective geographic description. Its connection to the mission remains uncertain.",
   "transmissionId": "gan-ying-mission",
   "retrospective": true,
   "evidenceYear": 430,
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chinaandromanor00hirtgoog/chinaandromanor00hirtgoog_djvu.txt",
-   "edition": "F. Hirth, China and the Roman Orient (Leipzig/Munich/Shanghai/Hong Kong, 1885), pp. 38–42 (translations D and E of Hou Hanshu ch. 88)",
-   "passageNote": "Hou Hanshu 88 (Hirth E [1]–[8], [19]–[21]): Daqin is also called Lijian and lies on the western part of the sea, with over four hundred cities; kings are not permanent but appointed for merit and deposed after calamities.",
+   "checkedOn": "2026-12-26",
+   "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B788",
+   "edition": "Hou Hanshu 88, Anxi and Daqin, Chinese text on Wikisource.",
+   "passageNote": "The Hou Hanshu describes Daqin west of the sea and lists numerous cities. It separately reports that Gan Ying turned back before crossing the water.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
-    "perspective": "confirmed",
+    "passageSupportsClaim": "partial",
+    "perspective": "partial",
     "date": "partial",
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "The chapter does not say these details come from Gan Ying; Hirth argues the information reached Han China through Parthia and Tiaozhi. The date 97 is the date of Gan Ying's mission, not of the description."
-  }
+   "uncertainty": "The mission is dated to 97. The text does not attribute its general description of Daqin to Gan Ying.",
+   "corrections": [
+    "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated.",
+    "Removed the Levant outline. Establish when and through whom the description reached the Han court."
+   ]
+  },
+  "evidenceBasis": "plausible_estimate",
+  "coverage": "partial"
  },
  {
   "id": "han-china-levant-indirect_report-166",
   "perspectiveId": "han-china",
-  "featureId": "levant",
+  "featureId": "daqin-report",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 166,
   "confidence": "probable",
@@ -520,10 +541,10 @@
   "citations": [
    {
     "sourceId": "hou-hanshu",
-    "locator": "ch. 88, Hirth 1885 translation E [33]"
+    "locator": "Ch. 88, Daqin, Yanxi 9 under Emperor Huan"
    }
   ],
-  "description": "An embassy claiming to come from the Daqin king 'Andun' (Marcus Aurelius Antoninus?) reached the Han court in 166 CE by the southern sea route.",
+  "description": "The Hou Hanshu reports envoys of Andun of Daqin arriving by way of Rinan in 166 with ivory, rhinoceros horn and tortoiseshell.",
   "historicalName": "Daqin",
   "howKnown": "Embassy via Rinan",
   "earliestPossibleYear": 166,
@@ -533,21 +554,25 @@
   "verification": {
    "level": "passage_supports",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
-   "url": "https://archive.org/download/chinaandromanor00hirtgoog/chinaandromanor00hirtgoog_djvu.txt",
-   "edition": "F. Hirth, China and the Roman Orient (Leipzig/Munich/Shanghai/Hong Kong, 1885), pp. 38–42 (translations D and E of Hou Hanshu ch. 88)",
-   "passageNote": "Hou Hanshu 88 (Hirth E [33]): in the ninth year of Yanxi (166 CE) the king of Daqin, Andun, sent an embassy from the frontier of Rinan with ivory, rhinoceros horn and tortoiseshell; the text adds that the absence of jewels throws doubt on the tradition.",
+   "checkedOn": "2026-12-26",
+   "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B788",
+   "edition": "Hou Hanshu 88, Daqin, Chinese text on Wikisource.",
+   "passageNote": "The Hou Hanshu reports envoys of Andun of Daqin arriving by way of Rinan in 166 with ivory, rhinoceros horn and tortoiseshell.",
    "checks": {
     "locator": "confirmed",
     "passageSupportsClaim": "confirmed",
     "perspective": "confirmed",
     "date": "partial",
-    "place": "partial",
+    "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "The identification of Andun with Marcus Aurelius Antoninus is Hirth's. The Chinese source itself voices doubt about the embassy's origin."
+   "uncertainty": "The author questions earlier reports in light of the gifts. Neither the status of the envoys nor their exact origin is independently established.",
+   "corrections": [
+    "Rinan is the arrival route in this report. Omitted the modern outline at the supposed origin."
+   ]
   },
-  "interpretationNotes": "Andun = Antoninus is Hirth's gloss. The source doubts the embassy's origin because no jewels were among the tribute."
+  "interpretationNotes": "The identification of Andun with a particular Roman emperor is an interpretation.",
+  "coverage": "partial"
  },
  {
   "id": "han-china-korea-visited--108",

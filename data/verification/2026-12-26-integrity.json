@@ -1,0 +1,2809 @@
+{
+ "batch": "2026-12-26-integrity",
+ "checkedOn": "2026-12-26",
+ "checkedBy": "ai_assistant",
+ "method": "Integrity review of claim scope, metadata and selected passages. The date is the review date. Retained checks, notes and locators may come from the earlier record. Corrections identify the reason for each change. See docs/audits/HISTORICAL_INTEGRITY.md for consulted passages and uninspected editions. Apply after the expansion and last-queue batches.",
+ "claims": {
+  "abbasid-india-visited-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/files/66430/66430-h/66430-h.htm",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Book I, Project Gutenberg 66430. Brackets give Arabic pagination.",
+    "passageNote": "From Muscat the voyage to Kulam on the Malabar coast took about a month in moderate winds. Ships could replenish water there.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Book I is anonymous. Its conventional date is 851. The itinerary concerns maritime trade. Its availability to other people in Iraq is an inference. Ferrand identifies Kulam with Quilon in India.",
+    "corrections": [
+     "Narrowed from both Indian coasts to the one port the passage names.",
+     "Limited the one-month leg to Muscat–Kulam and removed the outline of India."
+    ]
+   },
+   "set": {
+    "featureId": "quilon",
+    "knowledgeType": "reliable",
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I, pp. 39–40 [16–17], Muscat to Kulam"
+     }
+    ],
+    "description": "From Muscat the voyage to Kulam on the Malabar coast took about a month in moderate winds. Ships could replenish water there.",
+    "historicalName": "Kûlam du Malaya",
+    "coverage": "point",
+    "dimensions": [
+     "connectivity",
+     "distance"
+    ],
+    "evidenceBasis": "scholarly_generalization",
+    "persistence": "attested_period",
+    "lastAttestedYear": 851
+   }
+  },
+  "abbasid-golden-chersonese-visited-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/files/66430/66430-h/66430-h.htm",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Book I, Project Gutenberg 66430. Brackets give Arabic pagination.",
+    "passageNote": "The account puts Kalah-bar a month by sea from Kulam and Tiyuma another ten days away. It mentions wells at the former and fresh water at the latter.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Book I is anonymous. Its conventional date is 851. The itinerary concerns maritime trade. Its availability to other people in Iraq is an inference.",
+    "corrections": [
+     "Named the stages and distances; dropped the start of 750.",
+     "The disputed stop cannot justify a 650 km circle or a visit to the peninsula."
+    ]
+   },
+   "set": {
+    "featureId": "kalah-bar-report",
+    "knowledgeType": "indirect_report",
+    "confidence": "uncertain",
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I, pp. 41–42 [18–19], Kalâh-bâr to Tiyûma"
+     }
+    ],
+    "description": "The account puts Kalah-bar a month by sea from Kulam and Tiyuma another ten days away. It mentions wells at the former and fresh water at the latter.",
+    "historicalName": "Kalâh-bâr",
+    "coverage": "partial",
+    "evidenceBasis": "scholarly_generalization",
+    "persistence": "attested_period",
+    "lastAttestedYear": 851
+   }
+  },
+  "abbasid-china-visited-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/files/66430/66430-h/66430-h.htm",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Book I, Project Gutenberg 66430. Brackets give Arabic pagination.",
+    "passageNote": "After sailing through the Gates of China, ships entered fresh water and anchored at Khanfu.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Book I is anonymous. Its conventional date is 851. The itinerary concerns maritime trade. Its availability to other people in Iraq is an inference. The identification with Guangzhou is editorial.",
+    "corrections": [
+     "Limited to one port. The report of the sack belongs to the later continuation, not to 851.",
+     "Removed Abu Zayd’s later account of a sack from the 851 record and replaced the outline of China with a port."
+    ]
+   },
+   "set": {
+    "featureId": "khanfu",
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I, p. 43 [20–21], Gates of China and Ḫânfû"
+     }
+    ],
+    "description": "After sailing through the Gates of China, ships entered fresh water and anchored at Khanfu.",
+    "historicalName": "Ḫânfû",
+    "coverage": "point",
+    "evidenceBasis": "scholarly_generalization",
+    "persistence": "attested_period",
+    "lastAttestedYear": 851
+   }
+  },
+  "abbasid-volga-bulgaria-visited-922": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.libraryofarabicliterature.org/assets/Mackintosh-Smith-Montgomery-Two-Arabic-Travel-Books-Arabic-only.pdf#page=58",
+    "edition": "Aḥmad ibn Faḍlān, Kitāb, ed. James E. Montgomery, Two Arabic Travel Books, Arabic edition (Library of Arabic Literature). Printed page images.",
+    "passageNote": "Ibn Fadlan describes leaving Baghdad in Safar 309 AH and meeting the Volga Bulgar ruler on 12 Muharram 310 AH (922 CE), seventy days after leaving Jurjaniya.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The text uses the Islamic calendar. The location of the ruler’s camp is uncertain. The circle is schematic.",
+    "corrections": [
+     "Replaced the start of 921 with the date of arrival and limited the holder to the embassy.",
+     "The itinerary belongs to Ibn Fadlan with the embassy. It does not show that merchants in Baghdad had this knowledge.",
+     "Checked Montgomery’s Arabic edition on the printed page. The earlier French OCR could not be reopened."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-fadlan",
+      "locator": "Montgomery, §§4, 15, 39, pp. 57, 62 and 70"
+     }
+    ],
+    "description": "Ibn Fadlan describes leaving Baghdad in Safar 309 AH and meeting the Volga Bulgar ruler on 12 Muharram 310 AH (922 CE), seventy days after leaving Jurjaniya.",
+    "subgroup": "Ibn Fadlan, a member of the embassy",
+    "attribution": "personally_experienced",
+    "retrospective": false,
+    "evidenceYear": 922
+   }
+  },
+  "abbasid-west-africa-sudan-reliable-977": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+    "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+    "passageNote": "Ibn Hawqal gives travel times from Sijilmasa to Awdaghust and on to Ghana and Kugha, and describes merchants whose caravans traded with Bilad al-Sudan south of the desert.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Levtzion’s abstract suggests a possible meeting with the creditor at Sijilmasa. It questions the crossing. It does not establish a meeting, a year for the debt or the figures in the translation.",
+    "corrections": [
+     "Changed from reliable to an indirect report. The passage does not show that the author reached the Sudan.",
+     "Check the printed translation and its attribution. Only the abstract of Levtzion was available. The year 977 is a sample date for the account."
+    ]
+   },
+   "set": {
+    "confidence": "uncertain",
+    "persistence": "attested_period",
+    "lastAttestedYear": 977
+   }
+  },
+  "abbasid-sahara-interior-reliable-977": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+    "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+    "passageNote": "The old road from Egypt to Ghana had been given up because of sandstorms and bandits. Caravans went by Sijilmasa instead, two months from Awdaghust.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Levtzion’s abstract suggests a possible meeting with the creditor at Sijilmasa. It questions the crossing. It does not establish a meeting, a year for the debt or the figures in the translation.",
+    "corrections": [
+     "Changed from reliable to an indirect report and named the two routes.",
+     "Check the printed translation and its attribution. Only the abstract of Levtzion was available. The year 977 is a sample date for the account."
+    ]
+   },
+   "set": {
+    "confidence": "uncertain",
+    "persistence": "attested_period",
+    "lastAttestedYear": 977
+   }
+  },
+  "abbasid-nile-sources-mentioned-833": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf",
+    "edition": "G. R. Tibbetts, The History of Cartography, vol. 2, book 1, ch. 4, PDF p. 17.",
+    "passageNote": "Tibbetts identifies the Mountains of the Moon at the head of the Nile on the map associated with al-Khwarizmi. He traces the name to Ptolemy.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date is a conventional bound for the work. The mountains have no secure modern coordinates here.",
+    "corrections": [
+     "Added the entry numbers and separated the inherited name from observation.",
+     "Removed the count of streams and lake shape pending a check of the thesis. Tibbetts explicitly discusses the inherited names."
+    ]
+   },
+   "set": {
+    "evidenceType": "secondary_academic",
+    "citations": [
+     {
+      "sourceId": "tibbetts-1992-ch4",
+      "locator": "Ch. 4, discussion of plate 4, Nile and Sea of Azov maps (PDF p. 17)"
+     },
+     {
+      "sourceId": "khwarizmi",
+      "locator": "Nile map as described by Tibbetts, plate 4 discussion"
+     }
+    ],
+    "description": "Tibbetts identifies the Mountains of the Moon at the head of the Nile on the map associated with al-Khwarizmi. He traces the name to Ptolemy.",
+    "coverage": "partial"
+   }
+  },
+  "abbasid-siraf-port-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/files/66430/66430-h/66430-h.htm",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Book I, Project Gutenberg 66430. Brackets give Arabic pagination.",
+    "passageNote": "The account says that most ships in the China trade loaded at Siraf. Goods arrived from Basra, Oman and other ports.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Book I is anonymous. Its conventional date is 851. The itinerary concerns maritime trade. Its availability to other people in Iraq is an inference.",
+    "corrections": [
+     "Checked Ferrand’s text against the previous OCR-based summary."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I, [15], loading at Sîrâf"
+     }
+    ],
+    "description": "The account says that most ships in the China trade loaded at Siraf. Goods arrived from Basra, Oman and other ports.",
+    "evidenceBasis": "scholarly_generalization",
+    "persistence": "attested_period",
+    "lastAttestedYear": 851
+   }
+  },
+  "abbasid-muscat-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/files/66430/66430-h/66430-h.htm",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Book I, Project Gutenberg 66430. Brackets give Arabic pagination.",
+    "passageNote": "Ships took on water from a well at Muscat, about 200 parasanges from Siraf, before crossing to India.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Book I is anonymous. Its conventional date is 851. The itinerary concerns maritime trade. Its availability to other people in Iraq is an inference.",
+    "corrections": [
+     "Checked Ferrand’s text against the previous OCR-based summary."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I, pp. 39–40 [15–16], well at Masḳaṭ"
+     }
+    ],
+    "evidenceBasis": "scholarly_generalization",
+    "persistence": "attested_period",
+    "lastAttestedYear": 851
+   }
+  },
+  "abbasid-quilon-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/files/66430/66430-h/66430-h.htm",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Book I, Project Gutenberg 66430. Brackets give Arabic pagination.",
+    "passageNote": "In Ferrand’s translation Chinese ships paid a transit duty of 1,000 dirhams at Kulam. Other vessels paid one to ten dinars.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Book I is anonymous. Its conventional date is 851. The itinerary concerns maritime trade. Its availability to other people in Iraq is an inference. Ferrand identifies Kulam with Quilon in India.",
+    "corrections": [
+     "Separated the toll from the sailing time. The text refers to the Malabar coast in India."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I, p. 40 [17], transit dues at Kûlam"
+     }
+    ],
+    "description": "In Ferrand’s translation Chinese ships paid a transit duty of 1,000 dirhams at Kulam. Other vessels paid one to ten dinars.",
+    "evidenceBasis": "scholarly_generalization",
+    "persistence": "attested_period",
+    "lastAttestedYear": 851,
+    "historicalName": "Kûlam du Malaya"
+   }
+  },
+  "abbasid-langabalus-851": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/files/66430/66430-h/66430-h.htm",
+    "edition": "G. Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, Book I, Project Gutenberg 66430. Brackets give Arabic pagination.",
+    "passageNote": "Islanders came out to passing ships in dugouts. They traded produce for iron and communicated by signs. The passage records contact at sea.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Book I is anonymous. Its conventional date is 851. The itinerary concerns maritime trade. Its availability to other people in Iraq is an inference. The island group remains unlocated.",
+    "corrections": [
+     "Meeting canoes does not establish a landing."
+    ]
+   },
+   "set": {
+    "knowledgeType": "reliable",
+    "citations": [
+     {
+      "sourceId": "sulayman",
+      "locator": "Book I, pp. 40–41 [17–18], trade at Langabâlûs"
+     }
+    ],
+    "description": "Islanders came out to passing ships in dugouts. They traded produce for iron and communicated by signs. The passage records contact at sea.",
+    "evidenceBasis": "scholarly_generalization",
+    "persistence": "attested_period",
+    "lastAttestedYear": 851
+   }
+  },
+  "abbasid-bukhara-921": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.libraryofarabicliterature.org/assets/Mackintosh-Smith-Montgomery-Two-Arabic-Travel-Books-Arabic-only.pdf#page=59",
+    "edition": "Aḥmad ibn Faḍlān, Kitāb, ed. James E. Montgomery, Two Arabic Travel Books, Arabic edition (Library of Arabic Literature). Printed page images.",
+    "passageNote": "The embassy to the Volga stayed twenty-eight days in Bukhara and was received by the young Samanid emir Nasr. Fear of winter hurried it on.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year follows from the departure from Baghdad in June 921 and the winter that came after. The text gives no day for Bukhara.",
+    "corrections": [
+     "The itinerary belongs to Ibn Fadlan with the embassy. It does not show that merchants in Baghdad had this knowledge.",
+     "Checked Montgomery’s Arabic edition on the printed page. The earlier French OCR could not be reopened."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-fadlan",
+      "locator": "Montgomery, §§5–6 and 8, pp. 58–59"
+     }
+    ],
+    "subgroup": "Ibn Fadlan, a member of the embassy",
+    "attribution": "personally_experienced",
+    "retrospective": true,
+    "evidenceYear": 922
+   }
+  },
+  "abbasid-urgench-922": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.libraryofarabicliterature.org/assets/Mackintosh-Smith-Montgomery-Two-Arabic-Travel-Books-Arabic-only.pdf#page=61",
+    "edition": "Aḥmad ibn Faḍlān, Kitāb, ed. James E. Montgomery, Two Arabic Travel Books, Arabic edition (Library of Arabic Literature). Printed page images.",
+    "passageNote": "The embassy wintered at Jurjaniya. Ibn Fadlan describes frost splitting the ground and wood, buying camels and leaving on 2 Dhu al-Qada 309 AH (922 CE).",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year is converted from the Islamic calendar. The marker near Kunya-Urgench approximates medieval Jurjaniya.",
+    "corrections": [
+     "The itinerary belongs to Ibn Fadlan with the embassy. It does not show that merchants in Baghdad had this knowledge.",
+     "Checked Montgomery’s Arabic edition on the printed page. The earlier French OCR could not be reopened."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "ibn-fadlan",
+      "locator": "Montgomery, §§10–13 and 15, pp. 60–62"
+     }
+    ],
+    "description": "The embassy wintered at Jurjaniya. Ibn Fadlan describes frost splitting the ground and wood, buying camels and leaving on 2 Dhu al-Qada 309 AH (922 CE).",
+    "subgroup": "Ibn Fadlan, a member of the embassy",
+    "attribution": "personally_experienced",
+    "retrospective": false,
+    "evidenceYear": 922
+   }
+  },
+  "abbasid-sijilmasa-951": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+    "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+    "passageNote": "The translation associates Ibn Hawqal with Sijilmasa and describes its caravan trade. His precise itinerary needs checking.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The year 977 dates the account approximately. Check 340 AH against the text before dating a visit. The author’s readership cannot be inferred from this report.",
+    "corrections": [
+     "Check the first-person wording and year in the printed translation before asserting a visit."
+    ]
+   },
+   "set": {
+    "knowledgeType": "mentioned",
+    "firstDocumentedYear": 977,
+    "confidence": "uncertain",
+    "citations": [
+     {
+      "sourceId": "ibn-hawqal",
+      "locator": "Kramers–Wiet pp. 89 and 97, reference to 340 AH to check"
+     }
+    ],
+    "description": "The translation associates Ibn Hawqal with Sijilmasa and describes its caravan trade. His precise itinerary needs checking.",
+    "retrospective": false,
+    "persistence": "attested_period",
+    "lastAttestedYear": 977
+   }
+  },
+  "abbasid-awdaghust-951": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt",
+    "edition": "J. H. Kramers and G. Wiet (tr.), Configuration de la terre, vol. 1 (1964), Internet Archive OCR of the French text.",
+    "passageNote": "Ibn Hawqal reports a debt linking traders in Awdaghust and Sijilmasa. The report does not establish his presence at Awdaghust.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Levtzion’s abstract suggests a possible meeting with the creditor at Sijilmasa. It questions the crossing. It does not establish a meeting, a year for the debt or the figures in the translation.",
+    "corrections": [
+     "Check the printed translation and its attribution. Only the abstract of Levtzion was available. The year 977 is a sample date for the account."
+    ]
+   },
+   "set": {
+    "firstDocumentedYear": 977,
+    "confidence": "uncertain",
+    "description": "Ibn Hawqal reports a debt linking traders in Awdaghust and Sijilmasa. The report does not establish his presence at Awdaghust.",
+    "dimensions": [
+     "connectivity"
+    ],
+    "retrospective": false,
+    "persistence": "attested_period",
+    "lastAttestedYear": 977
+   }
+  },
+  "al-idrisi-arabia-reliable-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Al-Idrisi lists the stages and miles of a six-day road from Mecca to Medina and describes Medina’s walls, palms and water supply.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain.",
+    "corrections": [
+     "Limited to the described road instead of the whole peninsula.",
+     "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II."
+    ]
+   },
+   "set": {}
+  },
+  "al-idrisi-sri-lanka-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Serendib is a large, famous island, eighty parasanges each way, with the mountain where Adam came down and pearl fisheries on its coasts.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The size is far too large.",
+    "corrections": [
+     "Added the locator and the stated size.",
+     "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II."
+    ]
+   },
+   "set": {}
+  },
+  "al-idrisi-korea-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "The islands of Sila are many and close together. Visitors to their city are said to settle and never wish to leave, and gold is plentiful.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. Sila is often read as Silla in Korea, but the text describes islands and names no mainland.",
+    "corrections": [
+     "Moved from an outline of Korea to an unplaced feature, as already done for the Book of Roads.",
+     "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+     "The description begins before the page break. Keep Sila unlocated."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "idrisi-nuzhat",
+      "locator": "Climate I, section 10, Jaubert I pp. 93–94, Sila and Ankouab"
+     }
+    ]
+   }
+  },
+  "al-idrisi-west-africa-sudan-reliable-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Al-Idrisi describes Ghana as two towns on opposite banks. He places Wangara eight days away and describes it as an island flooded by a river he calls the Nile.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The river is a conflation of the Nile with West African rivers.",
+    "corrections": [
+     "Changed from reliable to an indirect report because the account rests on informants and a mistaken river.",
+     "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+     "Attribute the Nile geography to the compiler."
+    ]
+   },
+   "set": {
+    "description": "Al-Idrisi describes Ghana as two towns on opposite banks. He places Wangara eight days away and describes it as an island flooded by a river he calls the Nile."
+   }
+  },
+  "al-idrisi-sahara-interior-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "On the road from Sijilmasa to Ghana caravans go fourteen days without finding water and carry it on camels.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain.",
+    "corrections": [
+     "Named the route and the waterless stretch.",
+     "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II."
+    ]
+   },
+   "set": {}
+  },
+  "al-idrisi-east-africa-coast-indirect_report-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Al-Idrisi describes trade with ships from Oman and elsewhere. He claims the Zanj lacked ships for such voyages. This is his account of the coast.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The statement that the Zanj had no ships is an outsider’s report.",
+    "corrections": [
+     "Added the towns, trade and locator.",
+     "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+     "An outsider’s judgement cannot establish the capabilities of an entire coastal population."
+    ]
+   },
+   "set": {
+    "description": "Al-Idrisi describes trade with ships from Oman and elsewhere. He claims the Zanj lacked ships for such voyages. This is his account of the coast."
+   }
+  },
+  "al-idrisi-medina-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Al-Idrisi describes earthen defences and date palms on a saline plain. He says the inhabitants had no commerce and attributes a water diversion to Umar.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain.",
+    "corrections": [
+     "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+     "Jaubert reports a categorical claim about trade. Attribute it to the account."
+    ]
+   },
+   "set": {
+    "description": "Al-Idrisi describes earthen defences and date palms on a saline plain. He says the inhabitants had no commerce and attributes a water diversion to Umar."
+   }
+  },
+  "al-idrisi-sigilmasa-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Sijilmasa is named as the northern end of the desert road to Ghana, on which caravans carry their water.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain.",
+    "corrections": [
+     "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II."
+    ]
+   },
+   "set": {}
+  },
+  "al-idrisi-malindi-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Malindi is a large town at a river mouth, three days and nights by sea along the coast. Its people hunt, sell salted fish and mine iron.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Al-Idrisi compiled this in Sicily from books and informants. The passage does not claim that he went there. OCR spellings of names are uncertain. The town may not have stood on the modern site.",
+    "corrections": [
+     "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II."
+    ]
+   },
+   "set": {}
+  },
+  "al-idrisi-mombasa-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Two days along the coast from Melinde the account names Manisa, a small settlement associated with the ruler of the Zanj. Jaubert’s note gives Monbasa as a variant.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Pages 56–57 give Manisa in the text and Monbasa in a note citing two witnesses. Neither manuscript was independently inspected.",
+    "corrections": [
+     "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+     "Located the variant in Jaubert’s note. The identification is editorial."
+    ]
+   },
+   "set": {
+    "description": "Two days along the coast from Melinde the account names Manisa, a small settlement associated with the ruler of the Zanj. Jaubert’s note gives Monbasa as a variant."
+   }
+  },
+  "al-idrisi-sofala-1154": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "edition": "P. A. Jaubert (tr.), Géographie d’Édrisi, vol. 1, Internet Archive OCR.",
+    "passageNote": "Al-Idrisi describes Sofala beyond the towns of the Zanj as a land with several settlements and abundant gold.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The account gives no surveyable boundary. The location of one port would misrepresent its scope.",
+    "corrections": [
+     "Checked the route or entry in the context of Jaubert, volume I. The general source link previously led to volume II.",
+     "Separated the country in the account from the later port."
+    ]
+   },
+   "set": {
+    "featureId": "sofala-country",
+    "description": "Al-Idrisi describes Sofala beyond the towns of the Zanj as a land with several settlements and abundant gold.",
+    "coverage": "partial"
+   }
+  },
+  "greek-libya-visited--440": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://topostext.org/work/22#4.156",
+    "edition": "Herodotus, Histories, G. C. Macaulay (1890), ToposText, §§4.156–159.",
+    "passageNote": "Herodotus describes settlers from Thera moving from an island to the Libyan coast and eventually to the spring of Apollo at Cyrene.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The account reports a settlement tradition. The display year dates the author approximately. Only a small part of the coast is described.",
+    "corrections": [
+     "Checked the continuation of the foundation narrative. Removed a calendar year absent from this passage.",
+     "The cited passage identifies a settlement. Replaced the modern coastal strip with a point."
+    ]
+   },
+   "set": {
+    "featureId": "kyrene",
+    "citations": [
+     {
+      "sourceId": "hdt",
+      "locator": "4.156–159, Platea, Aziris and the spring of Apollo"
+     }
+    ],
+    "description": "Herodotus describes settlers from Thera moving from an island to the Libyan coast and eventually to the spring of Apollo at Cyrene.",
+    "historicalName": "Kyrene",
+    "earliestPossibleYear": null,
+    "coverage": "point",
+    "attribution": "collective_tradition",
+    "subgroup": "Settlers from Thera in Herodotus"
+   }
+  },
+  "greek-palibothra-reliable--300": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://topostext.org/work/144#15.1.36",
+    "edition": "Strabo, Geography, ToposText, §§2.1.9 and 15.1.36, compared with Hamilton–Falconer in Perseus.",
+    "passageNote": "Strabo reports that Megasthenes was sent to Palimbothra. In a separate passage he describes Palibothra at a river confluence and gives its dimensions as eighty by fifteen stadia.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The embassy is attributed to Megasthenes. The measurements are in Strabo, who does not explicitly assign them to that envoy. The mission date is approximate. The evidence year is the lower bound used in the atlas for Strabo’s work.",
+    "corrections": [
+     "The earlier batch recorded only a locator. Checked the later witness and separated the embassy from the city description."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "strabo",
+      "locator": "2.1.9, envoys to Palimbothra, and 15.1.36, measurements of Palibothra"
+     },
+     {
+      "sourceId": "megasthenes",
+      "locator": "Embassy as reported in Strabo 2.1.9. Lost work, attribution of measurements uncertain."
+     }
+    ],
+    "description": "Strabo reports that Megasthenes was sent to Palimbothra. In a separate passage he describes Palibothra at a river confluence and gives its dimensions as eighty by fifteen stadia.",
+    "retrospective": true,
+    "evidenceYear": -10,
+    "attribution": "personally_documented",
+    "subgroup": "Strabo, reporting on Greek envoys"
+   }
+  },
+  "han-china-ferghana-visited--126": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/jstor-592911/592911_djvu.txt",
+    "edition": "Shiji 123, Wikisource Chinese text (Dayuan) and F. Hirth, JAOS 37 (1917), translation and chronological table, Internet Archive OCR.",
+    "passageNote": "Zhang Qian reached Dayuan on the way to the Yuezhi. The account distinguishes this visit from his reports about more distant lands.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Hirth’s chronological table assigns the passage through Dayuan to 128 BCE and the return to China to 126 BCE. The Ferghana circle is schematic.",
+    "corrections": [
+     "Removed later military campaigns from an entry dated to the envoy’s return. The name Dayuan appears in the list of places personally reached."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "shiji",
+      "locator": "Ch. 123, flight west and list of lands personally reached, Hirth §§7–9, 17 and chronological table for 128 and 126 BCE"
+     },
+     {
+      "sourceId": "hulsewe-loewe",
+      "locator": "Introduction (background only, unchecked)"
+     }
+    ],
+    "description": "Zhang Qian reached Dayuan on the way to the Yuezhi. The account distinguishes this visit from his reports about more distant lands.",
+    "howKnown": "Zhang Qian’s mission",
+    "interpretationNotes": "The account identifies the envoy as the traveller. Court access to the report need not imply travel by other people.",
+    "attribution": "personally_experienced",
+    "subgroup": "Zhang Qian, Han envoy"
+   }
+  },
+  "han-india-indirect-zq": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
+    "edition": "Shiji 123, Dayuan, Chinese text on Wikisource. Compare Hirth 1917 §§52–53.",
+    "passageNote": "Zhang Qian reports seeing bamboo staffs and cloth in Daxia. Local people told him their merchants bought such goods in Shendu.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The inference of a route via Sichuan is Zhang Qian's own and the passage does not show it existed.",
+    "corrections": [
+     "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated.",
+     "Use the unlocated name Shendu. The extent of the country and the proposed direct route need separate evidence."
+    ]
+   },
+   "set": {
+    "featureId": "shendu",
+    "confidence": "uncertain",
+    "citations": [
+     {
+      "sourceId": "shiji",
+      "locator": "Ch. 123, report of bamboo and cloth in Daxia, Hirth §§52–53"
+     }
+    ],
+    "description": "Zhang Qian reports seeing bamboo staffs and cloth in Daxia. Local people told him their merchants bought such goods in Shendu.",
+    "evidenceBasis": "plausible_estimate",
+    "coverage": "partial"
+   }
+  },
+  "han-china-persia-visited--115": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/download/jstor-592911/592911_djvu.txt",
+    "edition": "F. Hirth, 'The Story of Chang K'ien, China's Pioneer in Western Asia: Text and Translation of Chapter 123 of Ssï-ma Ts'ien's Shï-ki', Journal of the American Oriental Society 37 (1917), 89–152 (JSTOR Early Journal Content, via Internet Archive jstor-592911)",
+    "passageNote": "Shiji 123 §92: when a Han ambassador came to Anxi the king sent 20,000 horsemen to meet him at the eastern frontier, several thousand li from the capital; he passed dozens of walled cities; Anxi sent envoys back with ostrich eggs and jugglers.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "not_supported",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The passage does not date the embassy; 115 BCE is a conventional round figure. The point of arrival is the eastern frontier of Anxi.",
+    "corrections": [
+     "The previous check did not establish the start year. Treat it as provisional until independent dating is available."
+    ]
+   },
+   "set": {
+    "confidence": "uncertain",
+    "evidenceBasis": "plausible_estimate"
+   }
+  },
+  "han-levant-indirect-97": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B788",
+    "edition": "Hou Hanshu 88, Anxi and Daqin, Chinese text on Wikisource.",
+    "passageNote": "The Hou Hanshu describes Daqin west of the sea and lists numerous cities. It separately reports that Gan Ying turned back before crossing the water.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The mission is dated to 97. The text does not attribute its general description of Daqin to Gan Ying.",
+    "corrections": [
+     "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated.",
+     "Removed the Levant outline. Establish when and through whom the description reached the Han court."
+    ]
+   },
+   "set": {
+    "featureId": "daqin-report",
+    "confidence": "uncertain",
+    "citations": [
+     {
+      "sourceId": "hou-hanshu",
+      "locator": "Ch. 88, Anxi (Yongyuan 9) and the separate Daqin section"
+     },
+     {
+      "sourceId": "hill-2009",
+      "locator": "Notes on Daqin (background only, unchecked)"
+     }
+    ],
+    "description": "The Hou Hanshu describes Daqin west of the sea and lists numerous cities. It separately reports that Gan Ying turned back before crossing the water.",
+    "howKnown": "A later dynastic history",
+    "interpretationNotes": "A retrospective geographic description. Its connection to the mission remains uncertain.",
+    "evidenceBasis": "plausible_estimate",
+    "coverage": "partial"
+   }
+  },
+  "han-china-levant-indirect_report-166": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B788",
+    "edition": "Hou Hanshu 88, Daqin, Chinese text on Wikisource.",
+    "passageNote": "The Hou Hanshu reports envoys of Andun of Daqin arriving by way of Rinan in 166 with ivory, rhinoceros horn and tortoiseshell.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The author questions earlier reports in light of the gifts. Neither the status of the envoys nor their exact origin is independently established.",
+    "corrections": [
+     "Rinan is the arrival route in this report. Omitted the modern outline at the supposed origin."
+    ]
+   },
+   "set": {
+    "featureId": "daqin-report",
+    "citations": [
+     {
+      "sourceId": "hou-hanshu",
+      "locator": "Ch. 88, Daqin, Yanxi 9 under Emperor Huan"
+     }
+    ],
+    "description": "The Hou Hanshu reports envoys of Andun of Daqin arriving by way of Rinan in 166 with ivory, rhinoceros horn and tortoiseshell.",
+    "interpretationNotes": "The identification of Andun with a particular Roman emperor is an interpretation.",
+    "coverage": "partial"
+   }
+  },
+  "humboldt-orinoco-casiquiare-bifurcation-indirect-report-prior-knowledge-1800": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/7014/pg7014.txt",
+    "edition": "Thomasina Ross (tr.), Humboldt, Personal Narrative (George Bell & Sons, 1907), Project Gutenberg #6322 / #7014",
+    "passageNote": "Humboldt: 'No one in these missions for half a century past had doubted the existence of communication between two great systems of rivers'; 'Since the year 1767, two or three canoes come annually'.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The text dates Father Roman's voyage to both 1744 and 1774 in nearby paragraphs; the discrepancy is in the source. The knowledge is relayed by Humboldt; those people's own accounts are not read.",
+    "corrections": [
+     "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated."
+    ]
+   },
+   "set": {
+    "confidence": "uncertain"
+   }
+  },
+  "latin-europe-earthly-paradise-legendary-1300": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://themappamundi.co.uk/mappa-mundi/",
+    "edition": "Hereford Mappa Mundi exhibition, curatorial description of Eden. No reading of the whole Latin inscription.",
+    "passageNote": "The map places Eden on an island at its eastern extreme. Fire, water, walls and closed gates mark it as inaccessible.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates.",
+    "corrections": [
+     "The dating is approximate. This is a pictorial tradition on a particular map, with no modern coordinates.",
+     "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim."
+    ]
+   },
+   "set": {
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "latin-europe-ethiopia-visited-1520": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+    "edition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society, Internet Archive OCR.",
+    "passageNote": "Álvares describes the Portuguese embassy arriving on the Red Sea coast in April 1520 and going inland to the Ethiopian court.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The narrative was printed in 1540. Its party saw one corridor and a moving court. Dates follow the Julian calendar.",
+    "corrections": [
+     "Dropped the claim that this ended a search in Asia, which the passage does not say, and the start of 1493.",
+     "The 1540 narrative documents the party’s movements. It gives no evidence that other Europeans knew them in 1520.",
+     "Separated arrival from the later return voyage."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "alvares",
+      "locator": "Stanley, opening chapter on Maçua and Arquiquo, and concluding summary of the embassy (27 April 1520)"
+     }
+    ],
+    "description": "Álvares describes the Portuguese embassy arriving on the Red Sea coast in April 1520 and going inland to the Ethiopian court.",
+    "subgroup": "Francisco Álvares with Rodrigo de Lima’s embassy",
+    "attribution": "personally_experienced"
+   }
+  },
+  "latin-indian-closed": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+    "edition": "P. Gautier Dalché, The Reception of Ptolemy’s Geography, History of Cartography 3.1, chapter 9.",
+    "passageNote": "Gautier Dalché quotes Angeli’s qualified statement about the ocean surrounding the known land. A landlocked Indian Ocean is one interpretation of the Ptolemaic model.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The dedication supplies an upper bound for the translation. Note 134 quotes both the translation and a gloss. Neither establishes the reception of this reading by a particular audience in 1410.",
+    "corrections": [
+     "Reworded: the Latin text circulated the idea, but readers did not all accept it.",
+     "The quotation does not establish a uniform belief about the Indian Ocean in 1410. Removed a later correction from the early record.",
+     "Find a dated witness that actually adopts this interpretation."
+    ]
+   },
+   "set": {
+    "confidence": "uncertain",
+    "evidenceType": "secondary_academic",
+    "citations": [
+     {
+      "sourceId": "hoc3",
+      "locator": "Gautier Dalché, ch. 9, pp. 285, 291, 305 n. 134 (contrast later n. 296)"
+     },
+     {
+      "sourceId": "jacopo-angeli",
+      "locator": "Geography 7.7 only as quoted in Gautier Dalché, n. 134"
+     }
+    ],
+    "description": "Gautier Dalché quotes Angeli’s qualified statement about the ocean surrounding the known land. A landlocked Indian Ocean is one interpretation of the Ptolemaic model.",
+    "transmissionId": null,
+    "subgroup": "A possible reading of Angeli’s Latin Ptolemy",
+    "evidenceBasis": "plausible_estimate"
+   }
+  },
+  "latin-europe-indian-ocean-indirect_report-1459": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://commons.wikimedia.org/wiki/File:FraMauro1420Ship.png",
+    "edition": "Fra Mauro, Cavo de Diab inscription, Italian transcription accompanying FraMauro1420Ship.png, compared with the earlier Major-based record.",
+    "passageNote": "Fra Mauro records a story of a vessel driven beyond Cavo de Diab around 1420. Its crew reckoned the outward drift at about 2,000 miles before returning.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The date belongs to the story. The atlas dates the map using an upper bound. The cape’s identity and the voyage remain uncertain. The transcription was consulted, without a new reading of the original.",
+    "corrections": [
+     "Reduced to what the inscription reports and corrected the citation.",
+     "Compared the transcription with the later paraphrase. Removed the identification with the southern tip of Africa and the later Portuguese transmission."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "fra-mauro",
+      "locator": "Cavo de Diab legend, opening Circa hi ani del Signor 1420, Italian transcription, Commons file description"
+     },
+     {
+      "sourceId": "major-1868",
+      "locator": "pp. 311–312, earlier indirect paraphrase"
+     },
+     {
+      "sourceId": "hoc3",
+      "locator": "Ch. 9, Fra Mauro, nn. 212–214 (dating context)"
+     }
+    ],
+    "description": "Fra Mauro records a story of a vessel driven beyond Cavo de Diab around 1420. Its crew reckoned the outward drift at about 2,000 miles before returning.",
+    "interpretationNotes": null,
+    "transmissionId": null
+   }
+  },
+  "latin-europe-lesser-antilles-visited-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+    "passageNote": "Chanca describes six islands in view and a search for a harbour along the first mountainous shore. The editor identifies Dominica.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Dates apply to the voyage or written report. No claim about how far news spread.",
+    "corrections": [
+     "Used the shipboard physician’s account and the observed year, separating the editorial identification.",
+     "Chanca’s report attests the expedition. It cannot establish professional access across Latin Europe in the year of sailing."
+    ]
+   },
+   "set": {
+    "attribution": "personally_documented",
+    "subgroup": "Chanca, reporting on the second voyage"
+   }
+  },
+  "latin-europe-tenochtitlan-visited-1519": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/lettersofcorts01cortuoft/lettersofcorts01cortuoft_djvu.txt",
+    "edition": "Letters of Cortes: the five letters of relation to the Emperor Charles V, tr. and ed. F. A. MacNutt, 2 vols (New York/London: Putnam, 1908), vol. 1, via Internet Archive lettersofcorts01cortuoft",
+    "passageNote": "Second letter, vol. 1 pp. 237-262: after six days in the city (arrived 8 Nov 1519) Cortes describes Temixtitan on its lake, its causeways, markets (60,000 people daily) and aqueducts; he states he spent from 8 November 1519 to early May in these affairs.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Cortes' spelling in MacNutt's translation is 'Temixtitan'; the exact entry date (8 Nov) is stated in the same letter. 'Entered' is Cortes' own claim.",
+    "corrections": [
+     "Replaced the incomplete page reference with a searchable passage in the second letter."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "cortes",
+      "locator": "Second letter, MacNutt vol. 1, description of Temixtitan and the paragraph dating the stay from 8 November 1519 to early May, before the arrival of ships on the coast"
+     }
+    ]
+   }
+  },
+  "latin-europe-borinquen-1493": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+    "edition": "E. G. Bourne, ed., voyages of Columbus and Cabot in The Northmen, Columbus and Cabot, 985–1503, Gutenberg 18571. Letter to the Seville council with editorial introduction.",
+    "passageNote": "Chanca records sailing along Burenquen for a day and staying for two. He distinguishes those who went ashore from the expedition as a whole.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Puerto Rico is an editorial identification. The dot locates the island, not a particular landing. No claim that Columbus personally went ashore.",
+    "corrections": [
+     "Chanca’s report attests the expedition. It cannot establish professional access across Latin Europe in the year of sailing."
+    ]
+   },
+   "set": {
+    "attribution": "personally_documented",
+    "subgroup": "Chanca, reporting on the second voyage"
+   }
+  },
+  "latin-europe-massawa-1520": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+    "edition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society, Internet Archive OCR.",
+    "passageNote": "A Portuguese fleet reached the island of Masawa on 7 April 1520 and found it empty. Its people had carried their goods to the mainland, two crossbow shots away.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The narrative was printed in 1540. It gives the visitors’ view of why the islanders left.",
+    "corrections": [
+     "The 1540 narrative documents the party’s movements. It gives no evidence that other Europeans knew them in 1520."
+    ]
+   },
+   "set": {
+    "subgroup": "Francisco Álvares with Rodrigo de Lima’s embassy",
+    "attribution": "personally_experienced"
+   }
+  },
+  "marco-polo-hangzhou-visited-1280": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+    "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+    "passageNote": "Bk. II ch. 76: the Queen's statement to Bayan was true, 'as the said Messer Marco Polo at a later date was able to witness with his own eyes'. Bk. II ch. 78 (revenue of Kinsay) narrated by Marco who was 'several times sent by the Great Kaan to inspect the amount of his customs' (second passage only partly re-read).",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "unchecked",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode.",
+    "corrections": [
+     "The previous check did not establish the start year. Treat it as provisional until independent dating is available."
+    ]
+   },
+   "set": {
+    "confidence": "uncertain"
+   }
+  },
+  "marco-polo-xiangyang-visited-1275": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/12410/pg12410-images.html",
+    "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+    "passageNote": "Polo’s book tells of a proposal to use siege engines at Saianfu. Yule’s chronology places the fall of the city before the Polos could have reached the court.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "partial"
+    },
+    "uncertainty": "Chronological contradiction in the source; some manuscripts omit Marco's name here (editor's note). The place is attested; Polo's role is disputed.",
+    "competingInterpretations": [
+     "The Polos assisted at Saianfu as narrated, with a confused chronology",
+     "Marco's name was inserted later; the father and uncle may have advised on an earlier visit (an editor's suggestion rejected by Yule)",
+     "The passage reflects a later tradition and not Marco's own experience"
+    ],
+    "corrections": [
+     "Yule’s note 5 contradicts personal participation. Date the report to the book and remove the asserted visit."
+    ]
+   },
+   "set": {
+    "knowledgeType": "indirect_report",
+    "firstDocumentedYear": 1298,
+    "description": "Polo’s book tells of a proposal to use siege engines at Saianfu. Yule’s chronology places the fall of the city before the Polos could have reached the court.",
+    "earliestPossibleYear": null,
+    "retrospective": false,
+    "attribution": "personally_documented"
+   }
+  },
+  "marco-polo-land-of-darkness-legendary-1291": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/12410/pg12410.txt",
+    "edition": "H. Yule (tr. and ed.), The Book of Ser Marco Polo, 3rd ed. rev. H. Cordier (1903), vol. 2 (Project Gutenberg #12410)",
+    "passageNote": "Bk. IV ch. 21: still further north is a region called Darkness, always like twilight; the people have no king; Tartars visit it riding foaled mares.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "unchecked",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year is an editorial or interpolated placement: Polo's text does not date this episode.",
+    "corrections": [
+     "The place check was never performed. Verify the geographical frame of the legend."
+    ]
+   },
+   "set": {}
+  },
+  "medieval-peasants-britain-visited-1250": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.cambridge.org/core/journals/continuity-and-change/article/servile-migration-and-seigniorial-reaction-in-england-the-serfs-of-great-waltham-and-high-easter-essex-c-13361361/FEE7266397005ACF06410A59D9CB33AD",
+    "edition": "M. Raven, Servile migration and seigniorial reaction in England, Continuity and Change 39 (2024), open access.",
+    "passageNote": "Of 52 court-roll observations for Great Waltham and High Easter in 1336–1361, 21 identify a specific place of residence. Almost half of those locations were within nine miles of the home manor and nearly three quarters within twenty.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The courts met at Pleshey. Their records disproportionately concern men. They give no representative survey of peasant travel or knowledge. The sample ends in 1361.",
+    "corrections": [
+     "Replaced a general textbook citation with counted court-roll evidence and moved the date from 1250 to 1336.",
+     "The count is of observations with specific locations. Use the end of the sample and restrict the marker to the court."
+    ]
+   },
+   "set": {
+    "featureId": "essex-court",
+    "knowledgeType": "mentioned",
+    "firstDocumentedYear": 1361,
+    "citations": [
+     {
+      "sourceId": "raven-2024",
+      "locator": "Sections 2–3, Pleshy Castle and the observations immediately preceding table 2, pp. 108–109"
+     }
+    ],
+    "description": "Of 52 court-roll observations for Great Waltham and High Easter in 1336–1361, 21 identify a specific place of residence. Almost half of those locations were within nine miles of the home manor and nearly three quarters within twenty.",
+    "historicalName": "Pleshy Castle",
+    "coverage": "point",
+    "interpretationNotes": null,
+    "persistence": "attested_period",
+    "lastAttestedYear": 1361
+   }
+  },
+  "medieval-peasants-jerusalem-mentioned-1100": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://www.gutenberg.org/cache/epub/4370/pg4370-images.html",
+    "edition": "Guibert of Nogent, The Deeds of God Through the Franks, tr. Robert Levine (1997), Book II and translator’s introduction.",
+    "passageNote": "Guibert depicts poor families setting off on the First Crusade. In his story the children ask whether each castle or town is Jerusalem.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "This is a cleric’s comic anecdote about the departure, conventionally placed in 1096. Levine dates the text to 1106–1109. The families’ occupation is unspecified.",
+    "corrections": [
+     "Replaced an inference about preaching with the passage actually found.",
+     "Guibert assigns the question to children. The chronicle does not identify a social class or document a general mental map.",
+     "The identification of the children as peasants remains unproven."
+    ]
+   },
+   "set": {
+    "firstDocumentedYear": 1096,
+    "evidenceType": "primary_source",
+    "citations": [
+     {
+      "sourceId": "guibert-deeds",
+      "locator": "Book II, after note 97, carts of poor families, and Levine’s introduction on Guibert’s portrayal of the poor"
+     },
+     {
+      "sourceId": "gurevich-1985",
+      "locator": "pp. 74–75, later generalisation only"
+     }
+    ],
+    "description": "Guibert depicts poor families setting off on the First Crusade. In his story the children ask whether each castle or town is Jerusalem.",
+    "evidenceBasis": "plausible_estimate",
+    "interpretationNotes": null,
+    "dimensions": [
+     "existence"
+    ],
+    "subgroup": "Children in Guibert’s story about poor pilgrims",
+    "evidenceYear": 1109,
+    "retrospective": true,
+    "persistence": "attested_period",
+    "lastAttestedYear": 1096
+   }
+  },
+  "medieval-peasants-rome-mentioned-1100": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://archive.org/stream/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
+    "edition": "B. Thorpe (ed. and tr.), Ancient Laws and Institutes of England (1840), Internet Archive OCR.",
+    "passageNote": "The Northumbrian rule requires payment of the Rome-penny by St Peter’s feast and appoints two thanes and a priest in each district to collect it.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "not_supported",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "The name of a levy is evidence of administrative language. Whether villagers associated it with the city is unknown. The year 1100 is a catalogue bound.",
+    "corrections": [
+     "Replaced an unsupported general citation with two laws naming the due.",
+     "The rule prescribes collection by two thanes and a priest. It does not show what peasant households knew in 1100."
+    ]
+   },
+   "set": {
+    "citations": [
+     {
+      "sourceId": "thorpe-1840",
+      "locator": "Law of the Northumbrian Priests, §§57–59, English text pp. 299–300"
+     }
+    ],
+    "description": "The Northumbrian rule requires payment of the Rome-penny by St Peter’s feast and appoints two thanes and a priest in each district to collect it.",
+    "evidenceBasis": "plausible_estimate",
+    "subgroup": "Possible audience among households liable for the levy",
+    "persistence": "attested_period",
+    "lastAttestedYear": 1100
+   }
+  },
+  "pigafetta-seville-visited-1519": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
+    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+    "passageNote": "He says he came by sea to Malaga, then overland to Seville, and stayed three months waiting for the armada.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year is that of the voyage (1519); the passage itself gives the year only for his earlier visit to the court.",
+    "corrections": [
+     "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+    ]
+   },
+   "set": {}
+  },
+  "pigafetta-canary-islands-visited-1519": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
+    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+    "passageNote": "He names Teneriphe in 28° latitude and gives the stay as three days and a half; he does not date it at this point (the chronology table gives late September 1519).",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage.",
+    "corrections": [
+     "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+    ]
+   },
+   "set": {}
+  },
+  "pigafetta-canary-islands-indirect-report-1519": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
+    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+    "passageNote": "He introduces it with 'It is to be known that among the other isles…' and does not claim to have visited that island.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Which island he means is not stated in the passage.",
+    "corrections": [
+     "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+    ]
+   },
+   "set": {}
+  },
+  "pigafetta-brazil-rio-bay-visited-1519": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
+    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+    "passageNote": "He gives the country as Verzin, in 24½° south, and records trade for fowls, fruit and other food. He does not name Rio de Janeiro in his own text.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The identification of his 'Verzin' stay with Rio de Janeiro bay comes from the editors' chronology (Rio reached 13 December 1519), not from Pigafetta's wording.",
+    "corrections": [
+     "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+    ]
+   },
+   "set": {}
+  },
+  "pigafetta-port-san-julian-visited-1520": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
+    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+    "passageNote": "He says they stayed in the port about five months and describes meeting giants there; the Patagonian 'devils' Setebos and Cheleule appear in the same section.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Pigafetta gives only the port name; its identification with Puerto San Julián follows the editors.",
+    "corrections": [
+     "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+    ]
+   },
+   "set": {}
+  },
+  "pigafetta-strait-of-magellan-visited-1520": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
+    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+    "passageNote": "He first reports how two scouting ships found the strait, then says 'we' entered it and found two mouths. The San Antonio then deserted, as the same section relates.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage.",
+    "corrections": [
+     "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+    ]
+   },
+   "set": {}
+  },
+  "pigafetta-cebu-visited-1521": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
+    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+    "passageNote": "He names Zubu, its king, and nearby Matan, and says 'before we lost our captain-general we had news of Maluco' there.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage.",
+    "corrections": [
+     "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+    ]
+   },
+   "set": {}
+  },
+  "pigafetta-tidore-visited-1521": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
+    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+    "passageNote": "The passage dates the arrival to Friday 8 November 1521, three hours before sunset, in a port of 'Tadore', which he identifies with Tidore.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The spelling is Pigafetta's 'Tadore'; the modern island is Tidore.",
+    "corrections": [
+     "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+    ]
+   },
+   "set": {}
+  },
+  "pigafetta-timor-visited-1522": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
+    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+    "passageNote": "He says 'I went ashore alone' to the headman of the village Amaban, who offered buffaloes, pigs and goats in return for goods.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The village's modern location is not secure.",
+    "corrections": [
+     "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+    ]
+   },
+   "set": {}
+  },
+  "pigafetta-cape-of-good-hope-visited-1522": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
+    "edition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan (Hakluyt Society, 1874), Project Gutenberg #74723",
+    "passageNote": "He gives the latitude of the cape as 34°30′ south and says the ship stayed nine weeks off it with sails struck.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "confirmed",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The translation has no chapter numbers, so the locator is the opening of the passage.",
+    "corrections": [
+     "Found the quoted paragraph anchor in Stanley’s continuous account, Gutenberg 74723. No page number inferred."
+    ]
+   },
+   "set": {}
+  },
+  "pochteca-tzinacantlan-visited-1486": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%209_djvu.txt",
+    "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex: General History of the Things of New Spain, Book 9 -- The Merchants (School of American Research / University of Utah, Santa Fe 1959; reprint 1976), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
+    "passageNote": "Book 9 ch. 5: they entered Tzinacantlan before it was conquered, disguised as natives with their hair and language, and secured quetzal feathers, wild animal skins and other goods.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "not_supported",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The year 1486 is assigned (not stated) from the chapter context in Ahuitzotl's reign; the passage is undated and could refer to earlier decades. Identification of Tzinacantlan with Zinacantan is conventional.",
+    "corrections": [
+     "The previous check did not establish the start year. Treat it as provisional until independent dating is available."
+    ]
+   },
+   "set": {
+    "evidenceBasis": "plausible_estimate"
+   }
+  },
+  "pochteca-tlatelolco-reliable-1428": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/download/florentine-codex_202607/florentine%20codex%20-%20general%20history%20of%20the%20things%20of%20new%20spain%209_djvu.txt",
+    "edition": "C. E. Dibble & A. J. O. Anderson (tr.), Florentine Codex: General History of the Things of New Spain, Book 9 -- The Merchants (School of American Research / University of Utah, Santa Fe 1959; reprint 1976), via Internet Archive florentine-codex_202607 (OCR text; copyrighted translation read, only short phrases quoted)",
+    "passageNote": "Book 9 ch. 1: the commerce began with the principal merchants Itzcoatzin and Tziuhtecatzin under Quaquauhpitzauac, selling parrot feathers; goods multiplied with later rulers; after Moquiuixtzin only military government remained at Tlatelolco.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "not_supported",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The chapter is a rhetorical history of the guild, tied to Tlatelolco rulers; dates are not given. 1428 is the perspective's start, not a documented date for these events.",
+    "corrections": [
+     "The previous check did not establish the start year. Treat it as provisional until independent dating is available."
+    ]
+   },
+   "set": {
+    "confidence": "uncertain",
+    "evidenceBasis": "plausible_estimate"
+   }
+  },
+  "ptolemy-alexandria-visited-127": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://mathshistory.st-andrews.ac.uk/DSB/Ptolemy.pdf",
+    "edition": "G. J. Toomer, Ptolemy, Dictionary of Scientific Biography; eclipses checked in K. Manitius’s German Almagest, vol. 1, Internet Archive OCR.",
+    "passageNote": "Toomer dates the observations in the Almagest from 26 March 127 to 2 February 141. Alexandria is the only observing site he finds named.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The earliest observation does not by itself establish the observer’s location on that day.",
+    "corrections": [
+     "Added the two limiting dates and the eclipse passage.",
+     "Distinguished the series of dated observations from the inference about their location."
+    ]
+   },
+   "set": {
+    "confidence": "probable",
+    "evidenceType": "secondary_academic",
+    "description": "Toomer dates the observations in the Almagest from 26 March 127 to 2 February 141. Alexandria is the only observing site he finds named."
+   }
+  },
+  "ptolemy-britain-misconception-150": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://topostext.org/work/209",
+    "edition": "ToposText 209, from Nobbe, Müller and an adaptation of Stevenson. The site warns that errors and inconsistencies abound.",
+    "passageNote": "Ptolemy’s northern coast of Albion runs from the Novantarum promontory at 21° E, 61°40′ N to Tarvedum at 31°20′ E, 60°15′ N in his grid. This turns the north of Britain eastward.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "confirmed",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The numbers come from later copies and differ between editions. The list shows cataloguing, not a visit or accurate positions. The turn is read off the coordinates; Ptolemy does not comment on it.",
+    "corrections": [
+     "Tied the distortion to two sets of coordinates.",
+     "Report the two coordinates and the direction implied by their difference."
+    ]
+   },
+   "set": {
+    "description": "Ptolemy’s northern coast of Albion runs from the Novantarum promontory at 21° E, 61°40′ N to Tarvedum at 31°20′ E, 60°15′ N in his grid. This turns the north of Britain eastward.",
+    "coverage": "coastal"
+   }
+  },
+  "rome-black-sea-steppe-reliable-20": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+    "edition": "Strabo, Geography, tr. H. C. Hamilton & W. Falconer (1854-57), Perseus TEI tlg0099.tlg001.perseus-eng4 (CC BY-SA). Bracketed/footnote glosses (e.g. Thule = Iceland) are the translators', not Strabo's.",
+    "passageNote": "Strabo describes sailing up the Borysthenes to Olbia. He calls the city a trading centre founded by Milesians.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "A Greek geographer writing under Roman rule describes one approach from the sea. This does not establish Roman knowledge of the inland steppe or the extent of the modern state. The year is approximate.",
+    "corrections": [
+     "The older locator-only entry was upgraded without a matching batch. Rechecked Olbia and removed the inference about the state’s sources.",
+     "The cited passage identifies a settlement. Replaced the modern coastal strip with a point."
+    ]
+   },
+   "set": {
+    "featureId": "olbia-pontica",
+    "citations": [
+     {
+      "sourceId": "strabo",
+      "locator": "7.3.17, approach to Olbia on the Borysthenes"
+     }
+    ],
+    "description": "Strabo describes sailing up the Borysthenes to Olbia. He calls the city a trading centre founded by Milesians.",
+    "historicalName": "Olbia",
+    "earliestPossibleYear": null,
+    "coverage": "point",
+    "attribution": "personally_documented",
+    "subgroup": "Strabo, a Greek geographer writing under Roman rule"
+   }
+  },
+  "society-islands-navigators-boscawen-keppel-islands-indirect-report-1769": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://www.gutenberg.org/cache/epub/8106/pg8106-images.html",
+    "edition": "W. J. L. Wharton (ed.), Captain Cook's Journal During His First Voyage Round the World (Elliot Stock, 1893), Project Gutenberg #8106",
+    "passageNote": "Tupaia reported ten or twelve days sailing west and at least thirty on the return. Cook inferred a speed of forty leagues per day or more and proposed the island names.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "confirmed",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Speed and days are Tupia's account; the 40 leagues a day is Cook's calculation from it.",
+    "corrections": [
+     "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated.",
+     "Separate the journal writer’s calculation from Tupaia’s report. Check which islands the travel times concern."
+    ]
+   },
+   "set": {
+    "description": "Tupaia reported ten or twelve days sailing west and at least thirty on the return. Cook inferred a speed of forty leagues per day or more and proposed the island names.",
+    "attribution": "personally_documented",
+    "subgroup": "Tupaia, as reported by Cook",
+    "evidenceBasis": "plausible_estimate"
+   }
+  },
+  "song-maritime-china-sanfotsi-palembang-reliable-1178": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+    "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+    "passageNote": "Zhou describes San-fo-ts’i as a port of call for ships coming to China from Java in the east and from Ta-shi and Ku-lin in the west.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The editors render San-fo-ts’i as Palembang. Its precise extent is uncertain. The route is attributed to Zhou alone.",
+    "corrections": [
+     "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded.",
+     "Reversed the erroneous direction of the Java leg. The passage says vessels from Java, not bound for Java."
+    ]
+   },
+   "set": {
+    "evidenceType": "secondary_academic",
+    "citations": [
+     {
+      "sourceId": "hirth-rockhill-intro",
+      "locator": "Introduction, p. 23 and n. 2"
+     },
+     {
+      "sourceId": "lingwai-daida",
+      "locator": "Indirect only, quoted by Hirth & Rockhill, p. 23 and n. 2"
+     }
+    ],
+    "description": "Zhou describes San-fo-ts’i as a port of call for ships coming to China from Java in the east and from Ta-shi and Ku-lin in the west.",
+    "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
+    "attribution": "personally_documented"
+   }
+  },
+  "song-maritime-china-quilon-reliable-1178": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+    "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+    "passageNote": "In the translated excerpt, traders from Ta-shi change from small to large ships at Ku-lin and continue east via San-fo-ts’i to China.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Hirth & Rockhill suggest Arab dhows transhipped to junks at Quilon; the Chinese side of the claim is Zhou's statement, not an observation of Arab practice. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+    "corrections": [
+     "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded.",
+     "Restricted the claim to the inbound transfer described on page 24."
+    ]
+   },
+   "set": {
+    "evidenceType": "secondary_academic",
+    "citations": [
+     {
+      "sourceId": "hirth-rockhill-intro",
+      "locator": "Introduction p. 24, paragraph on traders coming from Ta-shi"
+     },
+     {
+      "sourceId": "lingwai-daida",
+      "locator": "Indirect only, quoted in the introduction, p. 24"
+     }
+    ],
+    "description": "In the translated excerpt, traders from Ta-shi change from small to large ships at Ku-lin and continue east via San-fo-ts’i to China.",
+    "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
+    "attribution": "personally_documented"
+   }
+  },
+  "song-maritime-china-tashi-arab-lands-indirect-report-1178": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+    "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+    "passageNote": "Intro p. 23: 'Of all the wealthy foreign lands which have great store of precious and varied goods, none surpass the realm of the Arabs (Ta-shi).'",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "A ranking by commercial wealth, as seen from the Chinese ports; it reflects what reached Canton and Quanzhou. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+    "corrections": [
+     "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded."
+    ]
+   },
+   "set": {
+    "evidenceType": "secondary_academic",
+    "citations": [
+     {
+      "sourceId": "hirth-rockhill-intro",
+      "locator": "Introduction, p. 23"
+     },
+     {
+      "sourceId": "lingwai-daida",
+      "locator": "Indirect only, quoted by Hirth & Rockhill, p. 23"
+     }
+    ],
+    "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
+    "attribution": "personally_documented"
+   }
+  },
+  "song-maritime-china-mokiela-maghrib-documented-unknown-1178": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+    "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+    "passageNote": "Intro p. 24: 'As to Mo-k'ie and Wu-ssi-li, it is not known how many myriads of li away they are.'",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Hirth & Rockhill think Mo-k'ie is the Maghrib and Wu-ssi-li perhaps Egypt or Mosul; the statement is an admission of ignorance by Zhou. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+    "corrections": [
+     "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded."
+    ]
+   },
+   "set": {
+    "evidenceType": "secondary_academic",
+    "citations": [
+     {
+      "sourceId": "hirth-rockhill-intro",
+      "locator": "Introduction, p. 24"
+     },
+     {
+      "sourceId": "lingwai-daida",
+      "locator": "Indirect only, quoted by Hirth & Rockhill, p. 24"
+     }
+    ],
+    "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
+    "attribution": "personally_documented"
+   }
+  },
+  "song-maritime-china-great-southern-ocean-documented-unknown-1178": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+    "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+    "passageNote": "Zhou describes inhabited islands south of San-fo-ts’i and gives a limit to southward travel.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "This is a reported travel limit. No explicit admission of ignorance is made here.",
+    "corrections": [
+     "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded.",
+     "A limit on passage does not assert ignorance of what lies beyond."
+    ]
+   },
+   "set": {
+    "knowledgeType": "mentioned",
+    "evidenceType": "secondary_academic",
+    "citations": [
+     {
+      "sourceId": "hirth-rockhill-intro",
+      "locator": "Introduction, p. 26"
+     },
+     {
+      "sourceId": "lingwai-daida",
+      "locator": "Indirect only, quoted by Hirth & Rockhill, p. 26"
+     }
+    ],
+    "description": "Zhou describes inhabited islands south of San-fo-ts’i and gives a limit to southward travel.",
+    "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
+    "dimensions": [
+     "accessibility"
+    ],
+    "attribution": "personally_documented"
+   }
+  },
+  "song-maritime-china-weilu-eastern-abyss-legendary-1178": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+    "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+    "passageNote": "Intro p. 26: 'To the east of Java (Sho-p'o) is the Great Eastern Ocean-Sea, where (the surface of) the waters begins to go downward...'",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Mythic ocean-drain; Hirth & Rockhill note an 'old notion of a hole in the Pacific'. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+    "corrections": [
+     "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded."
+    ]
+   },
+   "set": {
+    "evidenceType": "secondary_academic",
+    "citations": [
+     {
+      "sourceId": "hirth-rockhill-intro",
+      "locator": "Introduction, p. 26 and n. 2"
+     },
+     {
+      "sourceId": "lingwai-daida",
+      "locator": "Indirect only, quoted by Hirth & Rockhill, p. 26 and n. 2"
+     }
+    ],
+    "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
+    "attribution": "personally_documented"
+   }
+  },
+  "song-maritime-china-western-sea-xihai-documented-unknown-1178": {
+   "verification": {
+    "level": "passage_supports",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+    "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+    "passageNote": "Intro pp. 26-27: '...and in the extreme West is the place where the sun goes in and of which we do not know.'",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "confirmed",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Marks the western limit of the knowledge Zhou claims; it is an admission of ignorance, not a geographic discovery. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+    "corrections": [
+     "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded."
+    ]
+   },
+   "set": {
+    "evidenceType": "secondary_academic",
+    "citations": [
+     {
+      "sourceId": "hirth-rockhill-intro",
+      "locator": "Introduction, pp. 26-27"
+     },
+     {
+      "sourceId": "lingwai-daida",
+      "locator": "Indirect only, quoted by Hirth & Rockhill, pp. 26-27"
+     }
+    ],
+    "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
+    "attribution": "personally_documented"
+   }
+  },
+  "song-maritime-china-mirbat-indirect-report-1178": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+    "edition": "Hirth & Rockhill (1911), introduction, quotations from Zhou Qufei and editorial notes, Internet Archive OCR.",
+    "passageNote": "Intro p. 25: 'Among the distant ones Ma-li-pa is the commercial centre of the countries of the Ta-shi.' and n. 3.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "Hirth & Rockhill identify Ma-li-pa with Merbat on the Hadramaut coast (possibly including Aden) while admitting that the stated distances cannot settle it. Year 1178 is the date of Zhou Qufei's Lingwai daida as given by Hirth & Rockhill (Intro p. 24, 36).",
+    "corrections": [
+     "The 1911 editors supply the translated excerpt. No independent reading of Zhou’s Chinese edition is recorded.",
+     "The editors propose Merbat and also discuss Aden. Verify the identification before assigning a single point."
+    ]
+   },
+   "set": {
+    "confidence": "disputed",
+    "evidenceType": "secondary_academic",
+    "citations": [
+     {
+      "sourceId": "hirth-rockhill-intro",
+      "locator": "Introduction, p. 25 and n. 3"
+     },
+     {
+      "sourceId": "lingwai-daida",
+      "locator": "Indirect only, quoted by Hirth & Rockhill, p. 25 and n. 3"
+     }
+    ],
+    "howKnown": "Zhou’s account as quoted in the 1911 introduction.",
+    "attribution": "personally_documented"
+   }
+  },
+  "tuki-chart-north-island-1793": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://natlib.govt.nz/records/22780802",
+    "edition": "Alexander Turnbull Library MapColl-830ap/[1793]/Acc.29414, scope notes for the manuscript copy, cross-checked with Mark Derby’s Te Ara caption. Catalogue description, not a fresh reading of every label.",
+    "passageNote": "Tuki gives his far northern homeland a prominent share of the North Island. The catalogue also notes population information for some iwi.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances.",
+    "corrections": [
+     "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim."
+    ]
+   },
+   "set": {
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "tuki-chart-south-island-1793": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://natlib.govt.nz/records/22780802",
+    "edition": "Alexander Turnbull Library MapColl-830ap/[1793]/Acc.29414, scope notes for the manuscript copy, cross-checked with Mark Derby’s Te Ara caption. Catalogue description, not a fresh reading of every label.",
+    "passageNote": "The South Island is drawn small. According to the catalogue Tuki knew of it through other people.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances.",
+    "corrections": [
+     "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim."
+    ]
+   },
+   "set": {
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "tuki-chart-te-reinga-1793": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedOn": "2026-12-26",
+    "checkedBy": "ai_assistant",
+    "url": "https://natlib.govt.nz/records/22780802",
+    "edition": "Alexander Turnbull Library MapColl-830ap/[1793]/Acc.29414, scope notes for the manuscript copy, cross-checked with Mark Derby’s Te Ara caption. Catalogue description, not a fresh reading of every label.",
+    "passageNote": "The catalogue reads the dotted line ending at Te Rēinga as the path of wairua. This describes the significance of a place without turning the line into a sailing route.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "partial",
+     "classification": "partial"
+    },
+    "uncertainty": "Date follows the National Library and Derby. The Northland caption at Te Ara uses the broader 1790s. Sizes and modern island markers cannot be used to calculate distances.",
+    "corrections": [
+     "The descriptive entry supports the summary. A check of the map itself is still needed for a direct cartographic claim."
+    ]
+   },
+   "set": {
+    "evidenceBasis": "scholarly_generalization"
+   }
+  },
+  "zhao-rugua-mecca-legendary-tomb-1225": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+    "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+    "passageNote": "The chapter on Ma-kia describes a distant tomb whose light supposedly blinded anyone who approached.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "A wonder story attached to a real pilgrimage site; the tomb (Medina in the translators' gloss) is not named. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231.",
+    "corrections": [
+     "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated.",
+     "Removed the point. Check the editors’ proposed identification against the text and its variants."
+    ]
+   },
+   "set": {
+    "featureId": "reported-tomb",
+    "confidence": "disputed",
+    "description": "The chapter on Ma-kia describes a distant tomb whose light supposedly blinded anyone who approached.",
+    "howKnown": "A story in Zhao’s compilation, translated by Hirth and Rockhill"
+   }
+  },
+  "zhao-rugua-madagascar-legendary-1225": {
+   "verification": {
+    "level": "locator_confirmed",
+    "checkedBy": "ai_assistant",
+    "checkedOn": "2026-12-26",
+    "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+    "edition": "F. Hirth & W. W. Rockhill (trs.), 'Chau Ju-kua: His Work on the Chinese and Arab Trade in the Twelfth and Thirteenth Centuries, entitled Chu-fan-chï' (St Petersburg: Imperial Academy of Sciences, 1911), Internet Archive chaujukuahiswork00chao (OCR text)",
+    "passageNote": "The translation links a tale about a bird large enough to swallow a camel to a great island. The text gives no island name.",
+    "checks": {
+     "locator": "confirmed",
+     "passageSupportsClaim": "partial",
+     "perspective": "partial",
+     "date": "partial",
+     "place": "not_supported",
+     "classification": "confirmed"
+    },
+    "uncertainty": "The text names no island. Hirth & Rockhill read the p'ong as the roc, the island as Madagascar (?) and explain it by Aepyornis eggs and raffia/bamboo containers; those are the editors' speculations. The existing 'madagascar' feature is used only because the translators attach this lore to that island. Claim year 1225 is the date of Zhao's preface, the completion date the author gives; it is not the acquisition date of the reported fact. Hirth and Rockhill's later 1242-1258 inference (Part I ch. 22 n.; Intro p. 35 n. 3) is not adopted because it conflicts with Zhao's preface date and with the epitaph's death date of 1231.",
+    "corrections": [
+     "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated.",
+     "Removed the point. Check the editors’ proposed identification against the text and its variants."
+    ]
+   },
+   "set": {
+    "featureId": "great-island-report",
+    "description": "The translation links a tale about a bird large enough to swallow a camel to a great island. The text gives no island name.",
+    "howKnown": "A story in Zhao’s compilation, translated by Hirth and Rockhill",
+    "coverage": "partial"
+   }
+  }
+ },
+ "sources": {
+  "hdt": {
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://topostext.org/work/22",
+     "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126",
+     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml",
+     "https://www.gutenberg.org/cache/epub/2707/pg2707.txt"
+    ],
+    "identifiers": {
+     "perseus": "Perseus:text:1999.01.0126",
+     "cts": "urn:cts:greekLit:tlg0016.tlg001.perseus-eng2"
+    }
+   }
+  },
+  "strabo": {
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "CC BY-SA (Perseus Digital Library TEI)",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://topostext.org/work/144",
+     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A2%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A1%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/2D%2A.html"
+    ],
+    "identifiers": {
+     "cts": "urn:cts:greekLit:tlg0099.tlg001.perseus-eng4"
+    }
+   }
+  },
+  "ptolemy-geo": {
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://topostext.org/work/209",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/home.html",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/5%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/3/1%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/5/1%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/3%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/7%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/gazetteer/Periods/Roman/_Texts/Ptolemy/2/10/limited.html",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/3/5%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/1%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/4%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/1%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/2/2%2A.html",
+     "https://sanipanhwar.com/reproducedby/mccrindles_ancient_india_as_described-surendarnath-1927.pdf",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/8%2A.html",
+     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/7%2A.html"
+    ]
+   }
+  },
+  "shiji": {
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "The Hirth 1917 translation is available through JSTOR Early Journal Content. Consult Wikisource separately for its transcription terms.",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
+     "https://archive.org/stream/jstor-592911/592911_djvu.txt",
+     "https://archive.org/details/jstor-592911",
+     "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98/%E5%8D%B7110",
+     "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98%E4%B8%89%E5%AE%B6%E8%A8%BB/%E5%8D%B7115",
+     "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7012"
+    ],
+    "identifiers": {
+     "internet_archive": "jstor-592911"
+    }
+   }
+  },
+  "hou-hanshu": {
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public domain (1885)",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B788",
+     "https://archive.org/details/chinaandromanor00hirtgoog",
+     "https://zh.wikisource.org/zh-hant/%E5%BE%8C%E6%BC%A2%E6%9B%B8%E9%9B%86%E8%A7%A3/%E5%8D%B7%E5%85%AB%E5%8D%81%E4%BA%94"
+    ],
+    "identifiers": {
+     "internet_archive": "chinaandromanor00hirtgoog"
+    }
+   }
+  },
+  "sulayman": {
+   "author": "Anonymous (Book I, traditionally linked to Sulayman) / Abu Zayd al-Sirafi (Book II)",
+   "suggestedEdition": "Gabriel Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, book I, Project Gutenberg 66430.",
+   "note": "Book I describes a route and reports from different speakers. Abu Zayd adds later material in Book II.",
+   "url": "https://www.gutenberg.org/files/66430/66430-h/66430-h.htm",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://www.gutenberg.org/files/66430/66430-h/66430-h.htm",
+     "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt"
+    ],
+    "license": "Reuse terms not verified. Citation and original summary only."
+   }
+  },
+  "ibn-fadlan": {
+   "suggestedEdition": "Aḥmad ibn Faḍlān, Kitāb, ed. James E. Montgomery, Two Arabic Travel Books, Arabic edition (Library of Arabic Literature). Printed page images.",
+   "url": "https://www.libraryofarabicliterature.org/assets/Mackintosh-Smith-Montgomery-Two-Arabic-Travel-Books-Arabic-only.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://www.libraryofarabicliterature.org/assets/Mackintosh-Smith-Montgomery-Two-Arabic-Travel-Books-Arabic-only.pdf",
+     "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt"
+    ],
+    "license": "Reuse terms not verified. Citation and original summary only."
+   },
+   "note": "The audit used the Arabic text, sections 4–8, 10–15 and 39. The earlier Canard OCR link is retained for comparison."
+  },
+  "ibn-hawqal": {
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt"
+    ],
+    "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
+   },
+   "note": "The linked OCR file is labelled English. Check the language, translator and pagination against the printed Kramers–Wiet edition before using its numbers."
+  },
+  "khwarizmi": {
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/razia_jafri/razia_jafri_djvu.txt"
+    ],
+    "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
+   }
+  },
+  "idrisi-nuzhat": {
+   "suggestedEdition": "P. A. Jaubert (tr.), Géographie d’Édrisi, I (1836) and II (1840). See the claim for the volume consulted.",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-21",
+    "urls": [
+     "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+     "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+     "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
+     "https://fr.wikisource.org/wiki/G%C3%A9ographie_%28%C3%89drisi%29/tome_2/climat_4/section_1"
+    ],
+    "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
+   }
+  },
+  "fra-mauro": {
+   "note": "A map detail and transcription of the Cavo de Diab legend. Major is a later interpreter. The position of the cape is disputed.",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_catalogue_only",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://commons.wikimedia.org/wiki/File:FraMauro1420Ship.png",
+     "https://mostre.museogalileo.it/framauro/en/interactive-exploration/the-parts-of-the-world/capo-diab.html"
+    ],
+    "license": "Reuse terms not verified. Citation and original summary only."
+   },
+   "url": "https://commons.wikimedia.org/wiki/File:FraMauro1420Ship.png"
+  },
+  "hoc3": {
+   "url": "https://press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+     "https://press.uchicago.edu/books/HOC/HOC_V3_Pt1/Volume3_Part1.html",
+     "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf"
+    ],
+    "license": "CC BY-NC-ND 4.0 for the publication. No text or images from it are distributed here."
+   }
+  },
+  "gurevich-1985": {
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/aron-j.-gurevich-categories-of-medieval-culture-1985/Aron%20J.%20Gurevich%20-%20Categories%20of%20Medieval%20Culture%20%281985%29_djvu.txt"
+    ],
+    "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
+   }
+  },
+  "alvares": {
+   "suggestedEdition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society (1881).",
+   "url": "https://archive.org/stream/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://archive.org/stream/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+     "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt"
+    ],
+    "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
+   }
+  },
+  "cortes": {
+   "verification": "locator_checked",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public domain (1908 translation)",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://archive.org/stream/lettersofcorts01cortuoft/lettersofcorts01cortuoft_djvu.txt",
+     "https://archive.org/details/lettersofcorts01cortuoft"
+    ],
+    "identifiers": {
+     "internet_archive": "lettersofcorts01cortuoft"
+    }
+   },
+   "url": "https://archive.org/stream/lettersofcorts01cortuoft/lettersofcorts01cortuoft_djvu.txt"
+  },
+  "hereford": {
+   "verification": "source_located",
+   "note": "The exhibition entry describes Eden. The check concerns the curator’s description, without an independent inspection of the map.",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_catalogue_only",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://themappamundi.co.uk/mappa-mundi/"
+    ],
+    "license": "Reuse terms not verified. Citation and original summary only."
+   }
+  },
+  "pigafetta": {
+   "verification": "locator_checked",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "license": "Public domain (1874 translation); Project Gutenberg",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
+     "https://www.gutenberg.org/cache/epub/74723/pg74723.txt"
+    ],
+    "identifiers": {
+     "gutenberg": "74723"
+    }
+   },
+   "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html"
+  },
+  "tuki-1793": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_catalogue_only",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://natlib.govt.nz/records/22780802",
+     "https://teara.govt.nz/en/zoomify/26785/tukis-1793-map-of-new-zealand"
+    ],
+    "license": "Reuse terms not verified. Citation and original summary only."
+   },
+   "note": "The holding institution describes copies of the chart. The scope notes were read, not the inscriptions on a manuscript."
+  },
+  "levtzion-1968": {
+   "verification": "source_located",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "paywalled",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://www.cambridge.org/core/journals/journal-of-african-history/article/ibnhawqal-the-cheque-and-awdaghost/DAFE5A011369B5292392AC48CC7DDFEE"
+    ],
+    "license": "Reuse terms not verified. Citation and original summary only."
+   },
+   "note": "Only the public abstract was read. It questions the crossing. It does not settle the account or date the debt."
+  },
+  "tibbetts-1992-ch4": {
+   "url": "https://press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf",
+     "https://press.uchicago.edu/books/HOC/HOC_V2_B1/Volume2_Book1.html",
+     "https://www.press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf"
+    ],
+    "license": "CC BY-NC-ND 4.0 for the publication. No text or images from it are distributed here."
+   }
+  },
+  "major-1868": {
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt"
+    ],
+    "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
+   }
+  },
+  "raven-2024": {
+   "author": "Matt Raven",
+   "url": "https://www.cambridge.org/core/journals/continuity-and-change/article/servile-migration-and-seigniorial-reaction-in-england-the-serfs-of-great-waltham-and-high-easter-essex-c-13361361/FEE7266397005ACF06410A59D9CB33AD",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://www.cambridge.org/core/journals/continuity-and-change/article/servile-migration-and-seigniorial-reaction-in-england-the-serfs-of-great-waltham-and-high-easter-essex-c-13361361/FEE7266397005ACF06410A59D9CB33AD",
+     "https://doi.org/10.1017/S0268416024000183"
+    ],
+    "license": "CC BY-NC-ND 4.0 for the publication. No text or images from it are distributed here.",
+    "identifiers": {
+     "doi": "10.1017/S0268416024000183"
+    }
+   },
+   "note": "Continuity and Change 39 (2024), pp. 101–125. Published online 12 March 2025. The article, including Table 2, has its own licence."
+  },
+  "thorpe-1840": {
+   "url": "https://archive.org/stream/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_scan",
+    "checkedOn": "2026-12-26",
+    "urls": [
+     "https://archive.org/stream/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
+     "https://archive.org/download/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt"
+    ],
+    "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
+   }
+  },
+  "toomer-dsb-ptolemy": {
+   "kind": "secondary_academic",
+   "access": {
+    "exists": "confirmed",
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-23",
+    "urls": [
+     "https://mathshistory.st-andrews.ac.uk/DSB/Ptolemy.pdf"
+    ],
+    "license": "Reuse terms not verified. Citation and original summary only."
+   }
+  },
+  "guibert-deeds": {
+   "id": "guibert-deeds",
+   "author": "Guibert of Nogent",
+   "title": "The Deeds of God Through the Franks, Book II (trans. Robert Levine, Project Gutenberg 4370)",
+   "kind": "primary_text",
+   "dateFrom": 1106,
+   "dateTo": 1109,
+   "access": {
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-26",
+    "exists": "confirmed",
+    "urls": [
+     "https://www.gutenberg.org/cache/epub/4370/pg4370-images.html"
+    ],
+    "license": "Translation © Robert Levine 1997. Link and independent summary only."
+   },
+   "verification": "locator_checked",
+   "url": "https://www.gutenberg.org/cache/epub/4370/pg4370-images.html",
+   "note": "Levine dates the composition to 1106–1109 and discusses the author’s caricature of poor pilgrims."
+  },
+  "hirth-rockhill-intro": {
+   "id": "hirth-rockhill-intro",
+   "author": "F. Hirth and W. W. Rockhill",
+   "title": "Chau Ju-kua, Introduction, pp. 22–27 (St Petersburg, 1911)",
+   "kind": "secondary_academic",
+   "dateFrom": 1911,
+   "dateTo": 1911,
+   "access": {
+    "accessible": "open_full_text",
+    "checkedOn": "2026-12-26",
+    "exists": "confirmed",
+    "urls": [
+     "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt"
+    ],
+    "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
+   },
+   "verification": "locator_checked",
+   "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+   "note": "The editors translate excerpts from Zhou Qufei and propose modern identifications in their notes. This is the introduction to their edition of a different author, Zhao Rugua."
+  }
+ }
+}

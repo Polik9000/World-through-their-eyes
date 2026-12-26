@@ -14,6 +14,7 @@
    "license": "CC BY-SA (Perseus Digital Library TEI)",
    "checkedOn": "2026-12-21",
    "urls": [
+    "https://topostext.org/work/22",
     "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126",
     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml",
     "https://www.gutenberg.org/cache/epub/2707/pg2707.txt"
@@ -85,6 +86,7 @@
    "license": "CC BY-SA (Perseus Digital Library TEI)",
    "checkedOn": "2026-12-21",
    "urls": [
+    "https://topostext.org/work/144",
     "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0099/tlg001/tlg0099.tlg001.perseus-eng4.xml",
     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A2%2A.html",
     "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/15A1%2A.html",
@@ -328,6 +330,7 @@
    "accessible": "open_full_text",
    "checkedOn": "2026-12-21",
    "urls": [
+    "https://topostext.org/work/209",
     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/home.html",
     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/4/5%2A.html",
     "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Periods/Roman/_Texts/Ptolemy/3/1%2A.html",
@@ -359,9 +362,11 @@
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
-   "license": "Public domain (1917 translation; JSTOR Early Journal Content)",
+   "license": "The Hirth 1917 translation is available through JSTOR Early Journal Content. Consult Wikisource separately for its transcription terms.",
    "checkedOn": "2026-12-21",
    "urls": [
+    "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
+    "https://archive.org/stream/jstor-592911/592911_djvu.txt",
     "https://archive.org/details/jstor-592911",
     "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98/%E5%8D%B7110",
     "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98%E4%B8%89%E5%AE%B6%E8%A8%BB/%E5%8D%B7115",
@@ -409,6 +414,7 @@
    "license": "Public domain (1885)",
    "checkedOn": "2026-12-21",
    "urls": [
+    "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B788",
     "https://archive.org/details/chinaandromanor00hirtgoog",
     "https://zh.wikisource.org/zh-hant/%E5%BE%8C%E6%BC%A2%E6%9B%B8%E9%9B%86%E8%A7%A3/%E5%8D%B7%E5%85%AB%E5%8D%81%E4%BA%94"
    ],
@@ -440,22 +446,24 @@
  },
  {
   "id": "sulayman",
-  "author": "Sulayman al-Tajir / Abu Zayd al-Sirafi",
+  "author": "Anonymous (Book I, traditionally linked to Sulayman) / Abu Zayd al-Sirafi (Book II)",
   "title": "Akhbar al-Sin wa'l-Hind (Accounts of China and India)",
   "kind": "primary_text",
   "dateFrom": 851,
   "dateTo": 916,
   "verification": "locator_checked",
-  "suggestedEdition": "J. Sauvaget (ed. & tr.), Paris 1948",
-  "note": "First part c. 851 (Sulayman), continuation c. 916 (Abu Zayd).",
-  "url": "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt",
+  "suggestedEdition": "Gabriel Ferrand (tr.), Voyage du marchand arabe Sulaymân en Inde et en Chine, book I, Project Gutenberg 66430.",
+  "note": "Book I describes a route and reports from different speakers. Abu Zayd adds later material in Book II.",
+  "url": "https://www.gutenberg.org/files/66430/66430-h/66430-h.htm",
   "access": {
    "exists": "confirmed",
-   "accessible": "open_scan",
-   "checkedOn": "2026-12-23",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-26",
    "urls": [
+    "https://www.gutenberg.org/files/66430/66430-h/66430-h.htm",
     "https://archive.org/download/voyagedumarchand00sirauoft/voyagedumarchand00sirauoft_djvu.txt"
-   ]
+   ],
+   "license": "Reuse terms not verified. Citation and original summary only."
   }
  },
  {
@@ -466,16 +474,19 @@
   "dateFrom": 922,
   "dateTo": 925,
   "verification": "locator_checked",
-  "suggestedEdition": "R. Frye / P. Lunde & C. Stone, Ibn Fadlan and the Land of Darkness (Penguin 2012)",
-  "url": "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt",
+  "suggestedEdition": "Aḥmad ibn Faḍlān, Kitāb, ed. James E. Montgomery, Two Arabic Travel Books, Arabic edition (Library of Arabic Literature). Printed page images.",
+  "url": "https://www.libraryofarabicliterature.org/assets/Mackintosh-Smith-Montgomery-Two-Arabic-Travel-Books-Arabic-only.pdf",
   "access": {
    "exists": "confirmed",
-   "accessible": "open_scan",
-   "checkedOn": "2026-12-23",
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-26",
    "urls": [
+    "https://www.libraryofarabicliterature.org/assets/Mackintosh-Smith-Montgomery-Two-Arabic-Travel-Books-Arabic-only.pdf",
     "https://archive.org/download/Fadlan-922/Ibn_Fadlan_djvu.txt"
-   ]
-  }
+   ],
+   "license": "Reuse terms not verified. Citation and original summary only."
+  },
+  "note": "The audit used the Arabic text, sections 4–8, 10–15 and 39. The earlier Canard OCR link is retained for comparison."
  },
  {
   "id": "masudi",
@@ -514,8 +525,10 @@
    "checkedOn": "2026-12-23",
    "urls": [
     "https://archive.org/download/configuration-de-la-terre-surat-al-ard-vol.-1/Configuration%20de%20la%20Terre%20Surat%20al-Ard%2C%20Vol.%201%2C%20Kramers%20and%20Weit%201964%2C%20english_djvu.txt"
-   ]
-  }
+   ],
+   "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
+  },
+  "note": "The linked OCR file is labelled English. Check the language, translator and pagination against the printed Kramers–Wiet edition before using its numbers."
  },
  {
   "id": "khwarizmi",
@@ -534,7 +547,8 @@
    "checkedOn": "2026-12-23",
    "urls": [
     "https://archive.org/download/razia_jafri/razia_jafri_djvu.txt"
-   ]
+   ],
+   "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
   }
  },
  {
@@ -545,17 +559,19 @@
   "dateFrom": 1154,
   "dateTo": 1154,
   "verification": "locator_checked",
-  "suggestedEdition": "Opus Geographicum, ed. A. Bombaci et al. (Naples/Rome 1970–84)",
+  "suggestedEdition": "P. A. Jaubert (tr.), Géographie d’Édrisi, I (1836) and II (1840). See the claim for the volume consulted.",
   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
   "access": {
    "exists": "confirmed",
    "accessible": "open_scan",
    "checkedOn": "2026-12-21",
    "urls": [
+    "https://archive.org/stream/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
+    "https://archive.org/download/gographiededrisi01idri/gographiededrisi01idri_djvu.txt",
     "https://upload.wikimedia.org/wikipedia/commons/2/2b/Edrisi_-_G%C3%A9ographie%2C_traduite_par_P._Am%C3%A9d%C3%A9e_Jaubert%2C_tome_second.pdf",
-    "https://fr.wikisource.org/wiki/G%C3%A9ographie_%28%C3%89drisi%29/tome_2/climat_4/section_1",
     "https://fr.wikisource.org/wiki/G%C3%A9ographie_%28%C3%89drisi%29/tome_2/climat_4/section_1"
-   ]
+   ],
+   "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
   }
  },
  {
@@ -800,15 +816,18 @@
   "dateTo": 1459,
   "verification": "source_located",
   "suggestedEdition": "Biblioteca Nazionale Marciana, Venice",
-  "note": "Contemporary map; legend records a ship passing south of Africa c. 1420.",
+  "note": "A map detail and transcription of the Cavo de Diab legend. Major is a later interpreter. The position of the cape is disputed.",
   "access": {
    "exists": "confirmed",
    "accessible": "open_catalogue_only",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "urls": [
-    "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt"
-   ]
-  }
+    "https://commons.wikimedia.org/wiki/File:FraMauro1420Ship.png",
+    "https://mostre.museogalileo.it/framauro/en/interactive-exploration/the-parts-of-the-world/capo-diab.html"
+   ],
+   "license": "Reuse terms not verified. Citation and original summary only."
+  },
+  "url": "https://commons.wikimedia.org/wiki/File:FraMauro1420Ship.png"
  },
  {
   "id": "jacopo-angeli",
@@ -949,14 +968,17 @@
   "dateTo": 2007,
   "verification": "locator_checked",
   "suggestedEdition": "University of Chicago Press (freely available online)",
-  "url": "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+  "url": "https://press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "urls": [
+    "https://press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf",
+    "https://press.uchicago.edu/books/HOC/HOC_V3_Pt1/Volume3_Part1.html",
     "https://www.press.uchicago.edu/books/HOC/HOC_V3_Pt1/HOC_VOLUME3_Part1_chapter9.pdf"
-   ]
+   ],
+   "license": "CC BY-NC-ND 4.0 for the publication. No text or images from it are distributed here."
   }
  },
  {
@@ -1059,7 +1081,8 @@
    "checkedOn": "2026-12-23",
    "urls": [
     "https://archive.org/download/aron-j.-gurevich-categories-of-medieval-culture-1985/Aron%20J.%20Gurevich%20-%20Categories%20of%20Medieval%20Culture%20%281985%29_djvu.txt"
-   ]
+   ],
+   "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
   }
  },
  {
@@ -1206,16 +1229,18 @@
   "dateFrom": 1521,
   "dateTo": 1540,
   "verification": "locator_checked",
-  "suggestedEdition": "C. F. Beckingham & G. W. B. Huntingford (eds.), The Prester John of the Indies (Hakluyt 1961)",
+  "suggestedEdition": "Lord Stanley of Alderley (tr.), Narrative of the Portuguese Embassy to Abyssinia, Hakluyt Society (1881).",
   "note": "Embassy to Ethiopia 1520–1526; printed 1540.",
-  "url": "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
+  "url": "https://archive.org/stream/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
   "access": {
    "exists": "confirmed",
    "accessible": "open_scan",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "urls": [
+    "https://archive.org/stream/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt",
     "https://archive.org/download/narrativeofportu00alvarich/narrativeofportu00alvarich_djvu.txt"
-   ]
+   ],
+   "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
   }
  },
  {
@@ -1264,21 +1289,23 @@
   "kind": "primary_text",
   "dateFrom": 1520,
   "dateTo": 1520,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Letters of Cortes: the five letters of relation to the Emperor Charles V, tr. and ed. F. A. MacNutt, 2 vols (New York/London: Putnam, 1908), vol. 1, via Internet Archive lettersofcorts01cortuoft; A. Pagden (tr.), Letters from Mexico (Yale 1986)",
   "note": "Second letter read in MacNutt's 1908 translation (vol. 1). Spanish conqueror's own report to the Emperor; describes Tenochtitlan from outside.",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public domain (1908 translation)",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-26",
    "urls": [
+    "https://archive.org/stream/lettersofcorts01cortuoft/lettersofcorts01cortuoft_djvu.txt",
     "https://archive.org/details/lettersofcorts01cortuoft"
    ],
    "identifiers": {
     "internet_archive": "lettersofcorts01cortuoft"
    }
-  }
+  },
+  "url": "https://archive.org/stream/lettersofcorts01cortuoft/lettersofcorts01cortuoft_djvu.txt"
  },
  {
   "id": "hereford",
@@ -1287,17 +1314,18 @@
   "kind": "contemporary_map",
   "dateFrom": 1285,
   "dateTo": 1300,
-  "verification": "locator_checked",
+  "verification": "source_located",
   "suggestedEdition": "Hereford Cathedral",
-  "note": "Contemporary map; east at the top, Earthly Paradise at the eastern edge.",
+  "note": "The exhibition entry describes Eden. The check concerns the curator’s description, without an independent inspection of the map.",
   "url": "https://themappamundi.co.uk/mappa-mundi/",
   "access": {
    "exists": "confirmed",
    "accessible": "open_catalogue_only",
-   "checkedOn": "2026-12-21",
+   "checkedOn": "2026-12-26",
    "urls": [
     "https://themappamundi.co.uk/mappa-mundi/"
-   ]
+   ],
+   "license": "Reuse terms not verified. Citation and original summary only."
   }
  },
  {
@@ -1350,21 +1378,23 @@
   "kind": "primary_text",
   "dateFrom": 1522,
   "dateTo": 1525,
-  "verification": "source_located",
+  "verification": "locator_checked",
   "suggestedEdition": "Lord Stanley of Alderley (tr.), The First Voyage Round the World by Magellan, Hakluyt Society 1874 (Project Gutenberg #74723); T. J. Cachey Jr. (ed.), The First Voyage Around the World, 2007",
   "note": "The English translation used here is divided into unnumbered sections, so claims are located by the opening words of the passage rather than by chapter. Pigafetta wrote from notes after returning in 1522; surviving manuscripts differ.",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
    "license": "Public domain (1874 translation); Project Gutenberg",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-26",
    "urls": [
+    "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html",
     "https://www.gutenberg.org/cache/epub/74723/pg74723.txt"
    ],
    "identifiers": {
     "gutenberg": "74723"
    }
-  }
+  },
+  "url": "https://www.gutenberg.org/cache/epub/74723/pg74723-images.html"
  },
  {
   "id": "garcilaso-comentarios",
@@ -2696,17 +2726,19 @@
   "kind": "contemporary_map",
   "dateFrom": 1793,
   "dateTo": 1793,
-  "verification": "locator_checked",
+  "verification": "source_located",
   "url": "https://natlib.govt.nz/records/22780802",
   "access": {
    "exists": "confirmed",
    "accessible": "open_catalogue_only",
-   "checkedOn": "2026-12-21",
+   "checkedOn": "2026-12-26",
    "urls": [
     "https://natlib.govt.nz/records/22780802",
     "https://teara.govt.nz/en/zoomify/26785/tukis-1793-map-of-new-zealand"
-   ]
-  }
+   ],
+   "license": "Reuse terms not verified. Citation and original summary only."
+  },
+  "note": "The holding institution describes copies of the chart. The scope notes were read, not the inscriptions on a manuscript."
  },
  {
   "id": "bennelong-smith",
@@ -2896,16 +2928,18 @@
   "kind": "secondary_academic",
   "dateFrom": 1968,
   "dateTo": 1968,
-  "verification": "locator_checked",
+  "verification": "source_located",
   "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/ibnhawqal-the-cheque-and-awdaghost/DAFE5A011369B5292392AC48CC7DDFEE",
   "access": {
    "exists": "confirmed",
    "accessible": "paywalled",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "urls": [
     "https://www.cambridge.org/core/journals/journal-of-african-history/article/ibnhawqal-the-cheque-and-awdaghost/DAFE5A011369B5292392AC48CC7DDFEE"
-   ]
-  }
+   ],
+   "license": "Reuse terms not verified. Citation and original summary only."
+  },
+  "note": "Only the public abstract was read. It questions the crossing. It does not settle the account or date the debt."
  },
  {
   "id": "tibbetts-1992-ch4",
@@ -2915,14 +2949,17 @@
   "dateFrom": 1992,
   "dateTo": 1992,
   "verification": "locator_checked",
-  "url": "https://www.press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf",
+  "url": "https://press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "urls": [
+    "https://press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf",
+    "https://press.uchicago.edu/books/HOC/HOC_V2_B1/Volume2_Book1.html",
     "https://www.press.uchicago.edu/books/HOC/HOC_V2_B1/HOC_VOLUME2_Book1_chapter4.pdf"
-   ]
+   ],
+   "license": "CC BY-NC-ND 4.0 for the publication. No text or images from it are distributed here."
   }
  },
  {
@@ -2940,26 +2977,33 @@
    "checkedOn": "2026-12-23",
    "urls": [
     "https://archive.org/download/lifeofprincehenr00majo/lifeofprincehenr00majo_djvu.txt"
-   ]
+   ],
+   "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
   }
  },
  {
   "id": "raven-2024",
-  "author": "M. Raven",
+  "author": "Matt Raven",
   "title": "Servile migration and seigniorial reaction in England: the serfs of Great Waltham and High Easter (Essex), c. 1336–1361",
   "kind": "secondary_academic",
   "dateFrom": 2024,
   "dateTo": 2024,
   "verification": "locator_checked",
-  "url": "https://doi.org/10.1017/S0268416024000183",
+  "url": "https://www.cambridge.org/core/journals/continuity-and-change/article/servile-migration-and-seigniorial-reaction-in-england-the-serfs-of-great-waltham-and-high-easter-essex-c-13361361/FEE7266397005ACF06410A59D9CB33AD",
   "access": {
    "exists": "confirmed",
    "accessible": "open_full_text",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "urls": [
+    "https://www.cambridge.org/core/journals/continuity-and-change/article/servile-migration-and-seigniorial-reaction-in-england-the-serfs-of-great-waltham-and-high-easter-essex-c-13361361/FEE7266397005ACF06410A59D9CB33AD",
     "https://doi.org/10.1017/S0268416024000183"
-   ]
-  }
+   ],
+   "license": "CC BY-NC-ND 4.0 for the publication. No text or images from it are distributed here.",
+   "identifiers": {
+    "doi": "10.1017/S0268416024000183"
+   }
+  },
+  "note": "Continuity and Change 39 (2024), pp. 101–125. Published online 12 March 2025. The article, including Table 2, has its own licence."
  },
  {
   "id": "thorpe-1840",
@@ -2969,21 +3013,23 @@
   "dateFrom": 960,
   "dateTo": 1100,
   "verification": "locator_checked",
-  "url": "https://archive.org/download/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
+  "url": "https://archive.org/stream/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
   "access": {
    "exists": "confirmed",
    "accessible": "open_scan",
-   "checkedOn": "2026-12-23",
+   "checkedOn": "2026-12-26",
    "urls": [
+    "https://archive.org/stream/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt",
     "https://archive.org/download/ancientlawsandi00commgoog/ancientlawsandi00commgoog_djvu.txt"
-   ]
+   ],
+   "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
   }
  },
  {
   "id": "toomer-dsb-ptolemy",
   "author": "G. J. Toomer",
   "title": "Ptolemy, Complete Dictionary of Scientific Biography",
-  "kind": "reference_work",
+  "kind": "secondary_academic",
   "dateFrom": 1975,
   "dateTo": 2008,
   "verification": "locator_checked",
@@ -2994,7 +3040,48 @@
    "checkedOn": "2026-12-23",
    "urls": [
     "https://mathshistory.st-andrews.ac.uk/DSB/Ptolemy.pdf"
-   ]
+   ],
+   "license": "Reuse terms not verified. Citation and original summary only."
   }
+ },
+ {
+  "id": "guibert-deeds",
+  "author": "Guibert of Nogent",
+  "title": "The Deeds of God Through the Franks, Book II (trans. Robert Levine, Project Gutenberg 4370)",
+  "kind": "primary_text",
+  "dateFrom": 1106,
+  "dateTo": 1109,
+  "access": {
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-26",
+   "exists": "confirmed",
+   "urls": [
+    "https://www.gutenberg.org/cache/epub/4370/pg4370-images.html"
+   ],
+   "license": "Translation © Robert Levine 1997. Link and independent summary only."
+  },
+  "verification": "locator_checked",
+  "url": "https://www.gutenberg.org/cache/epub/4370/pg4370-images.html",
+  "note": "Levine dates the composition to 1106–1109 and discusses the author’s caricature of poor pilgrims."
+ },
+ {
+  "id": "hirth-rockhill-intro",
+  "author": "F. Hirth and W. W. Rockhill",
+  "title": "Chau Ju-kua, Introduction, pp. 22–27 (St Petersburg, 1911)",
+  "kind": "secondary_academic",
+  "dateFrom": 1911,
+  "dateTo": 1911,
+  "access": {
+   "accessible": "open_full_text",
+   "checkedOn": "2026-12-26",
+   "exists": "confirmed",
+   "urls": [
+    "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt"
+   ],
+   "license": "Reuse terms for the digital copy are unverified. OCR was used for research only."
+  },
+  "verification": "locator_checked",
+  "url": "https://archive.org/stream/chaujukuahiswork00chao/chaujukuahiswork00chao_djvu.txt",
+  "note": "The editors translate excerpts from Zhou Qufei and propose modern identifications in their notes. This is the introduction to their edition of a different author, Zhao Rugua."
  }
 ]

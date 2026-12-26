@@ -95,7 +95,7 @@
   "featureId": "orinoco-casiquiare-bifurcation",
   "knowledgeType": "indirect_report",
   "firstDocumentedYear": 1800,
-  "confidence": "secure",
+  "confidence": "uncertain",
   "evidenceType": "primary_source",
   "citations": [
    {
@@ -115,21 +115,24 @@
   "retrospective": true,
   "evidenceYear": 1814,
   "verification": {
-   "level": "passage_supports",
+   "level": "locator_confirmed",
    "checkedBy": "ai_assistant",
-   "checkedOn": "2026-12-09",
+   "checkedOn": "2026-12-26",
    "url": "https://www.gutenberg.org/cache/epub/7014/pg7014.txt",
    "edition": "Thomasina Ross (tr.), Humboldt, Personal Narrative (George Bell & Sons, 1907), Project Gutenberg #6322 / #7014",
    "passageNote": "Humboldt: 'No one in these missions for half a century past had doubted the existence of communication between two great systems of rivers'; 'Since the year 1767, two or three canoes come annually'.",
    "checks": {
     "locator": "confirmed",
-    "passageSupportsClaim": "confirmed",
+    "passageSupportsClaim": "partial",
     "perspective": "confirmed",
     "date": "partial",
     "place": "not_supported",
     "classification": "confirmed"
    },
-   "uncertainty": "The text dates Father Roman's voyage to both 1744 and 1774 in nearby paragraphs; the discrepancy is in the source. The knowledge is relayed by Humboldt; those people's own accounts are not read."
+   "uncertainty": "The text dates Father Roman's voyage to both 1744 and 1774 in nearby paragraphs; the discrepancy is in the source. The knowledge is relayed by Humboldt; those people's own accounts are not read.",
+   "corrections": [
+    "The earlier check did not support the mapped identification. Confirm it separately or leave the name unlocated."
+   ]
   },
   "attribution": "personally_documented",
   "interpretationNotes": "Local missionary and Indigenous-guided knowledge, as reported by a visitor. Published narrative (Personal Narrative, French 1814-31); the publication date of each chapter was not checked and 1814 is the first publication."

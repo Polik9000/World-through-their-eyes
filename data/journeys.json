@@ -266,7 +266,7 @@
    {
     "id": "xiangyang",
     "featureId": "xiangyang",
-    "presence": "attested_present",
+    "presence": "reported",
     "onRoute": false,
     "claimIds": [
      "marco-polo-xiangyang-visited-1275"

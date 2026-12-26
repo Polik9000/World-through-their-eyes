@@ -9,10 +9,20 @@ A real source can still be cited incorrectly. Verifying that a book exists does 
 | `unreviewed` | Nothing checked. Citation written from general knowledge. | default |
 | `source_located` | The work exists and an edition or scan was found. | anyone |
 | `locator_confirmed` | The cited book/chapter/page exists in an accessible edition. | anyone who opened it |
-| `passage_supports` | The passage and its context were **read** and support the claim's perspective, date, place and classification. | AI assistant or human; `checkedBy` says which |
+| `passage_supports` | A located passage read in context supports the stated core claim. See the individual checks for its limits. | AI assistant or human; `checkedBy` says which |
 | `expert_reviewed` | A named, qualified human expert signed off. | `checkedBy: qualified_expert` + `reviewer` only |
 
 `passage_supports` is not expert review. It means someone read the passage; the UI says "AI check, not expert" when the checker was an assistant.
+
+## Sources, intermediaries and partial checks
+
+A source status describes an edition. `source_located` records a usable bibliographic witness, `locator_checked` a location checked in it. Neither grants passage support to other uses of the same book. An unreviewed original can appear alongside a checked intermediary. Cite both and name the witness actually consulted in `verification.edition`. Distinguish the words attributed to the author from later commentary. An edition key or a URL alone cannot establish that relationship.
+
+- An abstract supports a statement about the abstract. A catalogue can establish a shelfmark or a curator’s description. Neither alone warrants a claim about a manuscript inscription, a disputed itinerary or the argument of a whole article.
+- Record OCR as OCR. Check the surrounding section, translation and printed pagination. If an uncertain digit, a proper name or a marginal note changes the result, inspect the scan or another witness. Otherwise narrow or reopen the claim.
+- Require confirmed locator and passage support, an edition and at least one located source. Date, holder, place and classification may be partial only if the residual uncertainty is explicit and the claim has been narrowed. An unsupported modern location is allowed only when the feature is explicitly `unlocated` and the note explains why. Leave a disputed identification unmapped.
+- Use `locator_confirmed` when the passage or catalogue record has been located but core support is incomplete. Use a lower level if even the locator cannot be established. Correct the fields shown on the map too. Downgrading alone does not hide a record.
+- IDs are stable references. Read the current feature, class and dates from the fields, never by parsing a legacy ID. Apply batches in chronological order. A later check can supersede an earlier one. Its date may mark a reappraisal of retained evidence, so consult the batch method and correction history.
 
 ## Procedure for one claim
 
@@ -23,7 +33,7 @@ A real source can still be cited incorrectly. Verifying that a book exists does 
 5. **Correct the claim** if it overreaches (too broad, wrong date, wrong holder, wrong class) and list the change in `corrections`.
 6. **Record uncertainty and competing interpretations** explicitly.
 7. **Write `passageNote`** as your own paraphrase. Do not fabricate quotations; add `quote` to a citation only for text you copied from the edition.
-8. **Fill `url`, `edition`, `checkedOn`, `checkedBy`.** The validator refuses a level above `unreviewed` without them.
+8. **Fill `url`, `edition`, `checkedOn`, `checkedBy`.** Record the actual access route and distinguish the original edition from its digital copy.
 9. **Level rule:** `passage_supports` requires `checks.passageSupportsClaim: confirmed`. If only part of the claim is supported, either narrow the claim until it is fully supported, or record `locator_confirmed`.
 
 ## Batches

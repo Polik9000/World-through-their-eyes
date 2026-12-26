@@ -45,7 +45,7 @@ export default function CoveragePanel({ t, atlas, onClose }: { t: T; atlas: Atla
         <h3>{t('statsHeading')}</h3>
         <ul className="stats-list" data-testid="stats">
           <li>{msg('covCounts', { perspectives: st.perspectives, claims: st.claims, sources: st.sources, features: st.features, events: st.events, transmissions: st.transmissions, reconstructions: st.reconstructions })}</li>
-          <li>{msg('covChecks', { checked: st.passageChecked, expert: st.expertReviewed, unreviewed: st.claimsByLevel.unreviewed ?? 0 })}</li>
+          <li>{msg('covChecks', { checked: st.claimsByLevel.passage_supports ?? 0, expert: st.expertReviewed, pending: st.claims - st.passageChecked })}</li>
           <li>{Object.entries(st.claimsByKnowledgeType).map(([k, v]) => `${t(clsKey(k))}: ${v}`).join(' · ')}</li>
           <li>{Object.entries(st.featuresByGeometryQuality).map(([k, v]) => `${t(`gq_${k}` as Key)}: ${v}`).join(' · ')}</li>
         </ul>

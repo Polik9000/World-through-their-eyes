@@ -28,6 +28,13 @@ For the original dataset or documentation, credit "World Through Their Eyes cont
 | MapLibre GL (BSD-3-Clause), React (MIT) and other npm dependencies | Their own licences, see `package-lock.json`. |
 | Basemap tiles | None; the atlas draws from bundled geometry. |
 
+## Editions and reference points checked in the historical audit
+
+- The [Cambridge article on Essex](https://doi.org/10.1017/S0268416024000183) and Chicago’s *History of Cartography* [II.1](https://press.uchicago.edu/books/HOC/HOC_V2_B1/Volume2_Book1.html) and [III.1](https://press.uchicago.edu/books/HOC/HOC_V3_Pt1/Volume3_Part1.html) carry non-commercial, no-derivatives terms. Follow the notices for each volume and illustration. The atlas records citations, facts and independent summaries. It does not include copies of the tables, plates, scans or translations.
+- For the approximate modern reference point for Khānfū, credit [GeoNames, Guangzhou 1809858](https://www.geonames.org/1809858/), [CC BY](https://www.geonames.org/export/), rounded for the atlas. The [Pleshey entry](https://britishplacenames.uk/pleshey-essex-tl664145) helps locate the Essex court area. Both points are modern orientation aids. No historical boundary is derived from them.
+- Credit ToposText for the rounded site coordinates of [Cyrene](https://topostext.org/place/328219PCyr) and [Olbia Pontica](https://topostext.org/place/467319UOlb). Its [data page](https://topostext.org/TT-downloads) requests attribution. The atlas does not include the ToposText gazetteer or copies of its texts.
+- Bibliographic access, the right to redistribute a text or image and evidence for a claim require separate checks. A repository hosting scans may supply no licence for a modern translation. The [generated report](audits/VERIFICATION_REPORT.md) counts missing licence fields. Check the original edition, any embedded material and its credits before reuse.
+
 ## Historical Worldview and observer estimates
 
 The schematic plates are original SVG drawing code in `src/components/WorldviewPlates.tsx`. Their catalogue in `data/worldviews.ts` contains original descriptions, locators and external links. The beta does not bundle third-party scans. Modern comparison uses the existing Natural Earth mask and, where specified, Pleiades points with the attribution above.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import readme from '../../README.md?raw'
-import { counts } from '../../data/research/queue.json'
+import { counts, items } from '../../data/research/queue.json'
 // @ts-expect-error plain ESM script modules
 import { loadRaw, normalise } from '../../scripts/lib/data.mjs'
 // @ts-expect-error plain ESM script modules
@@ -16,7 +16,57 @@ describe('claim-level verification rules', () => {
   it('keeps the public count of outstanding passage checks in sync with the research queue', () => {
     const pending = prod().claims.filter((c: any) => !['passage_supports', 'expert_reviewed'].includes(c.verification.level))
     expect(counts.queued).toBe(pending.length)
+    expect(items.map(i => i.claimId).sort()).toEqual(pending.map((c: any) => c.id).sort())
     expect(readme).toContain(`${counts.queued} claims still await passage-level verification`)
+  })
+  it('derives the documented range and review counts from the live corpus', () => {
+    const { claims, sources, features } = prod()
+    const years = claims.map((c: any) => c.firstDocumentedYear)
+    expect(readme).toContain(`${-Math.min(...years)} BCE to ${Math.max(...years)} CE`)
+    expect(readme).toContain(`| Geographical features | ${features.length} |`)
+    expect(readme).toContain(`| Atlas sources | ${sources.length} |`)
+    expect(readme).toContain(`| Passage checked with AI assistance | ${claims.filter((c: any) => c.verification.level === 'passage_supports' && c.verification.checkedBy === 'ai_assistant').length} |`)
+    expect(readme).toContain(`${sources.filter((s: any) => s.verification === 'unreviewed').length} are unreviewed`)
+  })
+  it('requires a retrievable edition and an actual check at locator level too', () => {
+    const d = prod()
+    const source = d.sources.find((s: any) => s.id === 'tuki-1793')
+    delete source.url
+    source.access.urls = []
+    const claim = d.claims.find((c: any) => c.id === 'tuki-chart-north-island-1793')
+    claim.verification.checks.locator = 'partial'
+    const errors = errs(d).join('\n')
+    expect(errors).toContain('source_located" requires a url')
+    expect(errors).toContain('locator_confirmed requires checks.locator = confirmed')
+  })
+  it('requires an edition, a real locator check and an explicit result for every dimension', () => {
+    const d = prod()
+    const v = d.claims.find((c: any) => c.id === 'abbasid-muscat-851').verification
+    delete v.edition
+    delete v.checks
+    const errors = errs(d).join('\n')
+    expect(errors).toContain('requires the edition')
+    expect(errors).toContain('checks.locator = confirmed')
+    expect(errors).toContain('checks.passageSupportsClaim = confirmed')
+    for (const key of ['date', 'place', 'perspective', 'classification']) expect(errors).toContain(`supported ${key} check`)
+  })
+  it('rejects unsupported dates, plotted negative identifications and unexplained uncertainty', () => {
+    const d = prod()
+    const v = d.claims.find((c: any) => c.id === 'abbasid-muscat-851').verification
+    Object.assign(v.checks, { date: 'unchecked', place: 'not_supported', perspective: 'partial' })
+    v.uncertainty = ' '
+    const errors = errs(d).join('\n')
+    expect(errors).toContain('supported date check')
+    expect(errors).toContain('supported place check')
+    expect(errors).toContain('explain incomplete checks')
+  })
+  it('requires the actual intermediary when the original has no edition check', () => {
+    const d = prod()
+    const c = d.claims.find((c: any) => c.id === 'song-maritime-china-quilon-reliable-1178')
+    expect(c.sourceIds).toContain('hirth-rockhill-intro')
+    c.citations = c.citations.filter((ct: any) => ct.sourceId === 'lingwai-daida')
+    expect(c.citations).toHaveLength(1)
+    expect(errs(d).join('\n')).toContain('needs a located witness')
   })
   it('defaults a claim without a verification record to unreviewed', () => {
     const raw = loadRaw(); const { verification: _v, ...bare } = raw.claims.find((c: any) => !c.verification) ?? raw.claims[0]

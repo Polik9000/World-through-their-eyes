@@ -36,8 +36,8 @@ export async function openEngine(commit) {
   }
 }
 
-/** "no", "hypothetical", "probable" or "documented", whatever words an engine uses for its reasons. */
-export const strength = f => (!f ? 'no' : f.status === 'reconstructed' ? f.tier : 'documented')
+/** "no", "hypothetical", "probable" "inferred" or "documented", whatever words an engine uses for its reasons. */
+export const strength = f => (!f ? 'no' : f.status === 'reconstructed' ? f.tier : f.status)
 export const known = o => [...(o?.resolution.features ?? [])]
 /** Regions of the reconstruction beyond the ones where the person lives. */
 export const regionsKnown = o => known(o).flatMap(([id]) => (id.startsWith('area-') && !id.startsWith('area-horizon-') && !o.zone.areaIds.includes(id.slice(5)) ? [id.slice(5)] : []))

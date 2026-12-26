@@ -1,10 +1,11 @@
 // What stays known after the contact, the carrier or the society that supplied it has ended. Living memory only: people who took part, then those who
-// heard it from them. It fades on a fixed schedule taken from research on oral tradition and is never renewed by itself. Longer survival needs a text,
+// heard it from them. It fades on an editorial schedule inspired by research on oral tradition and is never renewed by itself. Longer survival needs a text,
 // a map, an archive or a tradition with its own keepers (records.ts).
 import { addYears, yearsBetween } from '../years'
 import type { Pos, Settlement } from '../settlement'
 import type { ReconTier, ResolvedFeature } from '../resolve'
 import type { RoleId } from '../roles'
+import { checkedPassage } from './records'
 import { haversineKm } from '../reach'
 import type { Forebear } from './lineage'
 import type { KnowledgeModel, Loss } from './model'
@@ -24,13 +25,17 @@ export interface Suppressed { loss: Loss; featureId: string; lastYear: number }
 /** A correction replaces what people believed, and a documented loss is a loss: neither may come back as a memory. */
 export function mayBeRemembered(f: ResolvedFeature, year: number): boolean {
   const c = f.primary.claim
+  // A role denied access to a claim cannot retell it just because the
+  // interface offered that role a hypothetical individual/societal lead.
+  if (c.recon?.ring === 'individual' || c.recon?.ring === 'society') return false
+  if (f.status !== 'reconstructed' && !checkedPassage(c)) return false
   return !(c.validUntilYear != null && c.validUntilYear < year && (c.endKind === 'corrected' || c.endKind === 'superseded' || c.endKind === 'knowledge_lost'))
 }
 
 /** How strong the memory of something is, `age` years after it was last known at first hand. Null when the model no longer assumes it. */
 export function memoryTier(model: KnowledgeModel, held: ResolvedFeature, age: number, weak: boolean): ReconTier | null {
   const { witnessYears, livingMemoryYears } = model.params
-  const firm = held.status !== 'reconstructed' || held.tier === 'probable'
+  const firm = held.status === 'documented' || held.tier === 'probable'
   if (age <= witnessYears) return firm && !weak ? 'probable' : 'hypothetical'
   // What was only a guess to begin with is not handed down to the next generation.
   return age <= livingMemoryYears && firm ? 'hypothetical' : null

@@ -14,8 +14,8 @@ import losses from '../../../data/knowledge/losses.json'
 import access from '../../../data/knowledge/modern-access.json'
 import sources from '../../../data/knowledge/sources.json'
 
-/** One leg of an exchange network: two areas whose people dealt with each other directly. Both directions are assumed. */
-export interface Leg { a: string; b: string; from?: number; to?: number; contact?: Contact; refs?: string[]; note?: Text }
+/** One leg of an exchange network: two areas whose people dealt with each other directly. Direction runs from the observer to the place they may know. */
+export interface Leg { direction: 'both' | 'a-knows-b' | 'b-knows-a'; a: string; b: string; from?: number; to?: number; contact?: Contact; refs?: string[]; note?: Text }
 export interface NetworkLegs {
   legs: Leg[]
   /** Only people of these areas may start from here: an endpoint elsewhere does not join by proximity. */

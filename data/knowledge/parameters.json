@@ -7,11 +7,11 @@
   "livingMemoryYears": {
     "value": 80, "low": 60, "high": 120, "unit": "years", "refs": ["kn-assmann", "kn-greenland", "kn-calicut-1499"],
     "name": { "en": "Living memory", "cs": "Živá paměť" },
-    "reason": { "en": "Assmann puts everyday memory at about 80 years, three interacting generations. Two dated cases fit: a papal letter of 1492/93 still recalled Greenland 80 years after the last ship, and people in Calicut in 1499 recalled foreign ships of some 80 years earlier, though no longer whose they were.", "cs": "Assmann klade běžnou paměť zhruba na 80 let, tedy tři souběžně žijící generace. Odpovídají tomu dva datované případy: papežský list z let 1492/93 si pamatoval Grónsko 80 let po poslední lodi a lidé v Kalikatu roku 1499 vzpomínali na cizí lodě staré asi 80 let, už ale nevěděli čí." }
+    "reason": { "en": "An editorial limit inspired by Assmann’s intergenerational horizon. The papal letter belongs to an institution and the Calicut account leaves the sailors unidentified. Neither measures the duration of local geographic knowledge.", "cs": "Redakční mez vychází z Assmannova pojetí mezigenerační paměti. Papežský list je institucionální pramen a zpráva z Kalikatu neurčuje původ námořníků. Ani jeden případ neměří délku místní geografické paměti." }
   },
   "recordYears": {
     "value": 100, "low": 50, "high": 200, "unit": "years", "refs": [],
-    "name": { "en": "Record after its last dated witness", "cs": "Záznam po posledním datovaném svědectví" },
+    "name": { "en": "Record since a dated trace", "cs": "Záznam od datovaného svědectví" },
     "reason": { "en": "A manuscript or book does not vanish in the year of its last known reader. The length is an editorial choice, not a survival rate.", "cs": "Rukopis ani kniha nezmizí v roce, kdy je naposledy doložen čtenář. Délku volí redakce, není to míra dochování." }
   },
   "relayLagYears": {

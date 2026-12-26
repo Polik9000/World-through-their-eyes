@@ -17,7 +17,7 @@ import { networkEnds, networkReach, networkStarts, reachedTier, type Reached } f
 import { neighboursOf, overSea, withinReach } from './knowledge/neighbours'
 import { lineage, type Forebear, type Lineage } from './knowledge/lineage'
 import { remember, type Retained, type Suppressed } from './knowledge/memory'
-import { endsAfter, held, heldFeatures, membershipsOf, recordChangeYears, recordEnds, type HeldFeature } from './knowledge/records'
+import { checkedPassage, endsAfter, held, heldFeatures, membershipsOf, recordChangeYears, recordEnds, type HeldFeature } from './knowledge/records'
 import type { Lang } from '../i18n'
 import { msg } from './messages'
 import { dataLocale } from './l10n'
@@ -324,7 +324,7 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
       // Decide access before ranking claims for the same place. A traveller's
       // account must neither suppress the group's record nor slip into it.
       const eligible = views.filter(v => {
-        if (evidence === 'attested' && (v.state !== 'active' || v.claim.evidenceBasis !== 'direct_evidence')) return false
+        if (evidence === 'attested' && (v.state !== 'active' || v.claim.evidenceBasis !== 'direct_evidence' || !checkedPassage(v.claim))) return false
         const c = v.claim, fid = c.featureId
         if (c.knowledgeType === 'documented_unknown') return false
         const acc = claimAccess(c, role, featureNear(ctx, fid, nearRings))
@@ -345,7 +345,7 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
       if (basis === 'plausible_estimate' || basis === 'unknown') {
         if (evidence === 'reconstruction') features.set(fid, synthFeature(synthClaim(zone, pid, fid, 'hypothetical', 'society', role, year, { contextClaim: f.primary.claim.id }), 'hypothetical', pid))
       } else {
-        const indirect = f.status === 'inferred' || basis === 'scholarly_generalization'
+        const indirect = !checkedPassage(f.primary.claim) || f.status === 'inferred' || basis === 'scholarly_generalization'
         features.set(fid, indirect ? { ...f, status: 'inferred' } : f)
         if (indirect) inferred++
         else documented++
@@ -374,7 +374,7 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
     for (const { n, list } of reached) for (const r of list.slice().sort((a, b) => a.legs - b.legs)) {
       const tier = reachedTier(r, nc, ne)
       if (!tier) continue
-      put(r.member.area, tier, r.legs > 1 || !r.core ? 'network_extended' : 'network', { networkId: n.id, contact: r.contact, path: r.path, recalledFrom: r.recalledFrom })
+      put(r.member.area, tier, r.legs > 1 || !r.core ? 'network_extended' : 'network', { networkId: n.id, contact: r.contact, path: r.path, legs: r.legs, legIndices: r.legIndices, recalledFrom: r.recalledFrom })
       networkContacts.push({ networkId: n.id, area: r.member.area, contact: r.contact, path: r.path })
     }
     // A communication link supports a hypothesis about a destination only.

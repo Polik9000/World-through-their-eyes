@@ -23,7 +23,7 @@ export const network = (id: string, core: (string | NetMember)[], from: number, 
   const list = (m: (string | NetMember)[]) => m.map(x => (typeof x === 'string' ? member(x) : x))
   return { id, name: both(id), kind: 'trade', from, to, core: list(core), extended: list(extended), refs: ['network-' + id] }
 }
-export const leg = (a: string, b: string, from?: number, to?: number, contact?: Contact): Leg => ({ a, b, from, to, contact })
+export const leg = (a: string, b: string, from?: number, to?: number, contact?: Contact): Leg => ({ a, b, from, to, contact, direction: 'both' })
 export const contact = (id: string, at: string, targets: string[], from: number, to: number, roles: Channel['roles'], o: Partial<Channel> = {}): Channel =>
   ({ id, name: both(id), areas: [at], targets, from, to, roles, refs: ['contact-' + id], ...o })
 export const event = (year: number, how: CarrierEvent['how'] = 'copied'): CarrierEvent => ({ year, how, text: both(`${how} ${year}`), refs: ['trace-' + year] })

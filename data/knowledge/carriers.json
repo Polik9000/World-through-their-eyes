@@ -210,15 +210,6 @@
         ]
       }
     ] },
-  { "id": "ibn-hawqal", "kind": "text", "name": {"en": "Ibn Hawqal, The Face of the Earth", "cs": "Ibn Hauqal, Obraz země"}, "sources": ["ibn-hawqal"],
-    "copies": [
-      { "id": "arabic", "community": "arabic", "lang": "ar", "roles": {"scholar": "hypothetical"},
-        "events": [
-          {"year": 977, "how": "written", "text": {"en": "A traveller’s geography with maps.", "cs": "Zeměpis s mapami od cestovatele."}},
-          {"year": 1154, "how": "read", "text": {"en": "Al-Idrisi names him among his sources.", "cs": "Al-Idrísí ho uvádí mezi svými prameny."}, "refs": ["kn-idrisi"]}
-        ]
-      }
-    ] },
   { "id": "idrisi", "kind": "map", "name": {"en": "Al-Idrisi, The Book of Roger", "cs": "Al-Idrísí, Rogerova kniha"}, "sources": ["idrisi-nuzhat"],
     "copies": [
       { "id": "arabic", "community": "arabic", "lang": "ar", "roles": {"scholar": "hypothetical"},

@@ -94,7 +94,7 @@ describe('Memory and records keep to their limits', () => {
       remembered++
       expect(m.age, label).toBe(age)
       expect(age, label).toBeGreaterThan(0)
-      expect(age, label).toBeLessThanOrEqual(m.held.status !== 'reconstructed' || m.held.tier === 'probable' ? livingMemoryYears : witnessYears)
+      expect(age, label).toBeLessThanOrEqual(m.held.status === 'documented' || m.held.tier === 'probable' ? livingMemoryYears : witnessYears)
       expect(m.state, label).toBe(age <= witnessYears ? 'witnesses' : 'handed_down')
       if (age > witnessYears) expect(m.tier, label).toBe('hypothetical')
       // Never stronger than what it recalls, and only from people who lived here then.
@@ -152,7 +152,7 @@ describe('Evidence and estimate stay apart', () => {
       const strict = observe(pos, year, role, 'attested')
       if (!strict) continue
       const label = `${spot} ${year} ${role}`, full = observe(pos, year, role)!
-      expect([...strict.resolution.features.values()].every(f => f.status !== 'reconstructed'), label).toBe(true)
+      expect([...strict.resolution.features.values()].every(f => f.status === 'documented' && f.primary.claim.evidenceBasis === 'direct_evidence' && ['passage_supports','expert_reviewed'].includes(f.primary.claim.verification.level)), label).toBe(true)
       expect([strict.lineage, strict.horizon, strict.remembered.size, strict.recorded.size, strict.suppressed.length, strict.counts.probable, strict.counts.hypothetical, strict.networkContacts.length], label).toEqual([null, null, 0, 0, 0, 0, 0, 0])
       for (const id of strict.resolution.features.keys()) expect(['documented', 'inferred'], `${label} ${id}`).toContain(full.resolution.features.get(id)?.status)
     }

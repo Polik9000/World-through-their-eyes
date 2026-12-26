@@ -5,7 +5,7 @@ import { addYears, yearsBetween } from '../years'
 import { candidatesAt, order, zoneContains, type Pos, type Settlement, type Zone } from '../settlement'
 import type { KnowledgeModel, LineageKind } from './model'
 
-export type LinkClass = 'own' | 'region' | 'nested' | 'part_of' | 'new_rule' | 'atlas_gap' | 'language_shift' | 'newcomers'
+export type LinkClass = 'own' | 'region' | 'nested' | 'uncertain' | 'part_of' | 'new_rule' | 'language_shift' | 'newcomers'
 export interface Forebear {
   zone: Zone
   /** Years in which these people lived here before the observed year. */
@@ -34,7 +34,7 @@ function links(model: KnowledgeModel) {
 }
 /** A curated link, or the predecessor named in the settlement data. */
 const linkOf = (model: KnowledgeModel, before: Zone, after: Zone): Link | undefined =>
-  links(model).get(`${before.id}>${after.id}`) ?? (after.successorOf === before.id ? { cls: 'new_rule', kind: 'successor', refs: [] } : undefined)
+  links(model).get(`${before.id}>${after.id}`) ?? (after.successorOf === before.id ? { cls: 'uncertain', kind: 'mixed', refs: [] } : undefined)
 
 const hereOf = (S: Settlement, zone: Zone, pos?: Pos) => (z: Zone) => (pos ? zoneContains(S, z, pos) : z.areaIds.some(a => zone.areaIds.includes(a)))
 /** Societies that lived at the place in a year, best first. Without a place the widest society speaks for the region, not a city within it. */
@@ -51,25 +51,27 @@ function since(S: Settlement, zone: Zone, year: number, here: (z: Zone) => boole
 }
 
 /** Is one of them a local sample of the other, like a city of its people? Merely sharing the place is not enough. */
-export const surrounds = (wide: Zone, sample: Zone) => !wide.generic && wide.id !== sample.id && wide.size > sample.size && sample.areaIds.every(a => wide.areaIds.includes(a))
+export const surrounds = (model: KnowledgeModel, wide: Zone, sample: Zone) =>
+  (linkOf(model, wide, sample)?.cls === 'part_of' || linkOf(model, sample, wide)?.cls === 'part_of') &&
+  !model.lineages.newcomers.includes(sample.id) && !wide.generic && wide.id !== sample.id && wide.size > sample.size && sample.areaIds.every(a => wide.areaIds.includes(a))
 
 /** Who lived here just before `from`, when `zone` begins to describe the people of this place. */
 function predecessor(S: Settlement, model: KnowledgeModel, zone: Zone, from: number, pos?: Pos): { zone: Zone; link: LinkClass; kind: LineageKind; refs: string[] } | { zone: Zone | null; stop: LineageStop['kind'] } {
   const before = addYears(from, -1), living = livingAt(S, zone, before, pos), here = hereOf(S, zone, pos)
   if (model.lineages.newcomers.includes(zone.id)) return { zone: living[0] ?? null, stop: living.length ? 'replaced' : 'unsettled' }
   // 1. A known link, also across a short gap between two periods.
-  const recent = S.zones.filter(z => z.to < before && yearsBetween(z.to, from) <= GAP_YEARS && linkOf(model, z, zone) && here(z)).sort((a, b) => b.to - a.to || a.id.localeCompare(b.id))
+  const recent = S.zones.filter(z => z.to < before && yearsBetween(z.to, from) <= GAP_YEARS && linkOf(model, z, zone) && here(z)
+    && !S.zones.some(other => !other.generic && other.id !== zone.id && other.to > z.to && other.from < from && here(other))).sort((a, b) => b.to - a.to || a.id.localeCompare(b.id))
   for (const z of [...living, ...recent]) {
     const l = linkOf(model, z, zone)
     if (l) return l.kind === 'replaced' ? { zone: z, stop: 'replaced' } : { zone: z, link: l.cls, kind: l.kind, refs: l.refs }
   }
   if (!living.length) return { zone: null, stop: 'unsettled' }
   // 2. A local sample inside a wider society that lived here before, during and after it. Merely sharing the place is not enough: Kyiv was no sample of the steppe.
-  const wider = living.find(z => z.to >= from && surrounds(z, zone))
+  const wider = living.find(z => z.to >= from && surrounds(model, z, zone))
   if (wider) return { zone: wider, link: 'nested', kind: 'same', refs: [] }
-  // 3. The regional model only says "people of this region". Where the atlas stops naming a society, its people are taken to have stayed. Where it begins to name one,
-  // nobody has decided whether they had been here before, so what they inherit is never more than possible.
-  if (zone.generic || living[0].generic) return { zone: living[0], link: 'region', kind: zone.generic ? 'same' : 'mixed', refs: [] }
+  // 3. The regional model only says "people of this region". A regional polygon alone cannot establish continuity in either direction.
+  if (zone.generic || living[0].generic) return { zone: living[0], link: 'region', kind: 'mixed', refs: [] }
   return { zone: living[0], stop: 'unknown' }
 }
 
@@ -89,15 +91,15 @@ export function lineage(S: Settlement, model: KnowledgeModel, zone: Zone, year: 
     current = p.zone
   }
   // Societies that ended here while the one above already lived in the same place: a city state inside its people, a kingdom inside the realm that absorbed it.
-  // Their people went on living here too, so what they knew is part of the memory.
+  // Overlap alone cannot establish continuity. Require an authored connection.
   for (const f of [...people]) for (const z of S.zones) {
     // The walk above may have met them already, up to the year in which the later society begins. If the atlas goes on naming them here until their own end,
     // their knowledge ended only then. If it names the later society from its first year on, they had become part of it by that time.
     const met = people.findIndex(q => q.zone.id === z.id)
     if (z.from < f.zone.from && order(z, f.zone) > 0) continue
-    if (z.generic || z.to >= year || z.to < limit || z.to < f.from || (met >= 0 && people[met].to >= z.to) || model.lineages.newcomers.includes(z.id)) continue
+    if (model.lineages.newcomers.includes(f.zone.id) || z.to > f.to || z.generic || z.to >= year || z.to < limit || z.to < f.from || (met >= 0 && people[met].to >= z.to) || model.lineages.newcomers.includes(z.id)) continue
     const l = linkOf(model, z, f.zone)
-    if (l ? l.kind === 'replaced' : z.from < f.from || z.to > f.to || !surrounds(f.zone, z)) continue
+    if (l ? l.kind === 'replaced' : z.from < f.from || !surrounds(model, f.zone, z)) continue
     if (pos ? !zoneContains(S, z, pos) : !z.areaIds.every(a => f.zone.areaIds.includes(a))) continue
     if (met >= 0) people.splice(met, 1)
     people.push({ zone: z, from: z.from, to: z.to, link: l?.cls ?? 'nested', weak: f.weak || l?.kind === 'mixed', refs: l?.refs ?? [] })

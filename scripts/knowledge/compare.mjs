@@ -4,7 +4,7 @@
 // usage: npm run data:build && npm run knowledge:compare -- [older commit] [newer commit]
 import { atlas, count, geometry, known, openEngine, percent, regionsKnown, ROLES, S, strength, table } from './engines.mjs'
 
-const [older = 'e780b7f', newer] = process.argv.slice(2)
+const [older = 'origin/main', newer] = process.argv.slice(2)
 const engines = [await openEngine(older), await openEngine(newer)], tests = newer ? await openEngine() : engines[1]
 const names = engines.map(e => e.name)
 const { SPOTS, PLACES, featureOf, regionsOf } = await tests.use('/tests/fixtures/atlas-world.ts')
@@ -22,7 +22,7 @@ function verdict(engine, [place, years, roles, targets, expected]) {
   }
   return wrong
 }
-console.log('\n## Historical cases')
+console.log('\n## Development cases (original targets, not independent validation)')
 const judged = CASES.map(([title, rows]) => [title, engines.map(e => rows.map(r => verdict(e, r)))])
 const passed = list => list.filter(w => !w.size).length, sum = pick => judged.reduce((n, [, both]) => n + pick(both), 0)
 table(['Group', 'Cases', ...names], [...judged.map(([title, both]) => [title, both[0].length, ...both.map(passed)]), ['**All**', ...[b => b[0].length, b => passed(b[0]), b => passed(b[1])].map(f => `**${sum(f)}**`)]])
@@ -36,13 +36,13 @@ const societies = new Map()
 for (const z of S.zones) for (const p of new Set([z.documentedPerspectiveId, ...Object.values(z.roleDocumented ?? {})])) if (p) societies.set(p, [...(societies.get(p) ?? []), z])
 const placed = new Set(geometry.features.map(f => String(f.id ?? f.properties?.id)))
 const questions = new Map()
-for (const c of atlas.claims) if (READERS[c.attribution] && placed.has(c.featureId)) for (const zone of societies.get(c.perspectiveId) ?? []) {
+for (const c of atlas.claims) if (c.evidenceBasis === 'direct_evidence' && ['passage_supports', 'expert_reviewed'].includes(c.verification.level) && READERS[c.attribution] && placed.has(c.featureId)) for (const zone of societies.get(c.perspectiveId) ?? []) {
   const regions = regionsOf(c.featureId)
   if (c.evidenceYear < zone.from || c.evidenceYear > zone.to || !regions.length || regions.some(r => zone.areaIds.includes(r))) continue
   const kind = POSITIVE.has(c.knowledgeType) ? 'known' : c.knowledgeType === 'documented_unknown' ? 'unknown' : null
   if (kind) questions.set([zone.id, c.evidenceYear, kind, regions.join()].join('|'), { zone, year: c.evidenceYear, kind, regions, perspective: c.perspectiveId, featureId: c.featureId, roles: READERS[c.attribution] })
 }
-const recorded = (perspective, year) => new Set(atlas.claims.filter(c => c.perspectiveId === perspective && POSITIVE.has(c.knowledgeType) && c.evidenceYear <= year && placed.has(c.featureId)).flatMap(c => regionsOf(c.featureId)))
+const recorded = (perspective, year) => new Set(atlas.claims.filter(c => c.perspectiveId === perspective && c.evidenceBasis === 'direct_evidence' && ['passage_supports', 'expert_reviewed'].includes(c.verification.level) && POSITIVE.has(c.knowledgeType) && c.evidenceYear <= year && placed.has(c.featureId)).flatMap(c => regionsOf(c.featureId)))
 const RANK = ['no', 'hypothetical', 'probable']
 const hidden = engines.map(engine => {
   const ctx = engine.context([]), out = { found: 0, probable: 0, denied: 0, shown: 0, confirmed: 0, asked: 0 }
@@ -55,36 +55,43 @@ const hidden = engines.map(engine => {
   }
   return out
 })
-console.log('\n## Hidden documents')
-console.log(`\nBoth engines without a single record of the atlas, asked about ${hidden[0].asked} regions of which a record of the same society and year exists.`)
+console.log('\n## Hidden claims, checked direct evidence (other authored data remain)')
+console.log(`\nBoth engines with the claim table hidden, asked about ${hidden[0].asked} regions of which a record of the same society and year exists.`)
 table(['', ...names], [
   ['documented regions the engine arrives at', ...hidden.map(h => `${h.found} (${percent(h.found, h.asked)})`)], ['of these "probable"', ...hidden.map(h => h.probable)],
   ['regions beyond home it shows in the same situations, on average', ...hidden.map(h => (h.shown / h.asked).toFixed(1))],
   ['of these confirmed by any record of the society up to that year', ...hidden.map(h => percent(h.confirmed, h.shown))],
+  ['negative questions available', ...hidden.map(() => questions.size - hidden[0].asked)],
   ['regions it shows although the record says that they were unknown', ...hidden.map(h => h.denied)]])
 
 // ── 3. Year by year in 34 places: what disappears, and how? ──
 const YEARLY = { Rome: 0, Athens: 0, Constantinople: 0, Cairo: 0, Baghdad: 0, Beijing: 0, Luoyang: 0, Hangzhou: 0, Samarkand: 0, London: 0, Paris: 0, Seville: 0, Iceland: 0, Greenland: 0, Moscow: 0, Kyiv: 0, Seoul: 0, Sendai: 0, Delhi: 0, Calicut: 0, Malacca: 0, Kilwa: 0, Timbuktu: 0, Kongo: 0, Cusco: 0, Tenochtitlan: 0, Hispaniola: 0, Cahokia: 0, Philadelphia: 0, Hawaii: 0, Tahiti: 0, Aotearoa: 0, 'Arnhem Land': 0, Sydney: 0 }
 const before = y => (y === 1 ? -1 : y - 1)
 const FADING = new Set(['memory', 'record'])
+const schedule = Object.keys(YEARLY).flatMap(place => ROLES.map(role => ({
+  place, role, years: new Set(engines.flatMap(e => e.changeYears(PLACES[place], role))),
+})))
 const gone = engines.map(engine => {
-  const out = { steps: 0, changed: 0, faded: 0, sudden: 0, probable: 0, regional: 0 }
-  for (const place of Object.keys(YEARLY)) for (const role of ROLES) for (const year of engine.changeYears(PLACES[place], role)) {
+  const out = { total: 0, allFirm: 0, steps: 0, changed: 0, faded: 0, sudden: 0, probable: 0, regional: 0 }
+  for (const { place, role, years } of schedule) for (const year of years) {
     const o = engine.observe(PLACES[place], year, role), p = engine.observe(PLACES[place], before(year), role)
     if (!o || !p) continue
     out.steps++
     const lost = known(p).filter(([id]) => !o.resolution.features.has(id))
     if (lost.length) out.changed++
     for (const [, f] of lost) {
+      out.total++
+      const firm = ['documented', 'probable'].includes(strength(f))
+      if (firm) out.allFirm++
       if (year === 1801) out.regional++
       else if (f.status === 'reconstructed' && f.tier === 'hypothetical' && FADING.has(f.primary.claim.recon.ring)) out.faded++
-      else { out.sudden++; if (strength(f) !== 'hypothetical') out.probable++ }
+      else { out.sudden++; if (firm) out.probable++ }
     }
   }
   return out
 })
-console.log(`\n## What disappears\n\nEvery year in which something changes, for five occupations in ${Object.keys(YEARLY).length} places.`)
-table(['', ...names], [['steps in time compared', 'steps'], ['steps in which something disappears', 'changed'], ['entries that end after a period of fading memory or an old record', 'faded'], ['entries that end from one year to the next', 'sudden'],
+console.log(`\n## What disappears\n\nUnion of the two sets of change years, for five occupations in ${Object.keys(YEARLY).length} places.`)
+table(['', ...names], [['steps in time compared', 'steps'], ['steps in which something disappears', 'changed'], ['ALL entries lost, including fading and 1801', 'total'], ['of ALL losses, documented or probable before', 'allFirm'], ['entries that end after a period of fading memory or an old record', 'faded'], ['other losses excluding fading and 1801', 'sudden'],
   ['of these documented or probable the year before', 'probable'], ['entries that end in 1801, where the atlas changes to regional models', 'regional']].map(([text, key]) => [text, ...gone.map(g => count(g[key]))]))
 
 // ── 4. How much people know ──

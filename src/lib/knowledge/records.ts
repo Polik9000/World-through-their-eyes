@@ -16,6 +16,7 @@ export type CustodyState = 'dated' | 'assumed'
 export interface Held { carrier: Carrier; copy: Copy; state: CustodyState; tier: ReconTier; since: number; last: number }
 export interface HeldFeature extends Held { featureId: string; claim?: Claim }
 
+export const checkedPassage = (c: Claim) => c.verification.level === 'passage_supports' || c.verification.level === 'expert_reviewed'
 const POSITIVE = new Set<Claim['knowledgeType']>(['visited', 'reliable', 'indirect_report', 'mentioned'])
 const contents = new WeakMap<Index, WeakMap<Carrier[], Map<string, Claim[]>>>()
 /** Places the atlas can show from the text itself: claims quoted directly from it. */
@@ -26,7 +27,7 @@ function contentOf(index: Index, model: KnowledgeModel): Map<string, Claim[]> {
   if (!m) {
     m = new Map()
     for (const c of model.carriers) if (c.sources?.length) m.set(c.id, index.atlas.claims
-      .filter(q => q.evidenceBasis === 'direct_evidence' && POSITIVE.has(q.knowledgeType) && q.citations.some(r => c.sources!.includes(r.sourceId)) && (!c.perspectives || c.perspectives.includes(q.perspectiveId)))
+      .filter(q => q.evidenceBasis === 'direct_evidence' && checkedPassage(q) && POSITIVE.has(q.knowledgeType) && q.citations.some(r => c.sources!.includes(r.sourceId)) && (!c.perspectives || c.perspectives.includes(q.perspectiveId)))
       .sort((a, b) => a.evidenceYear - b.evidenceYear || a.id.localeCompare(b.id)))
     byModel.set(model.carriers, m)
   }
@@ -36,7 +37,7 @@ function contentOf(index: Index, model: KnowledgeModel): Map<string, Claim[]> {
 /** The communities the people of a zone belong to, each with the year in which they joined. A small local sample belongs to the wider society that surrounds it. */
 export function membershipsOf(S: Settlement, model: KnowledgeModel, zone: Zone, year: number, areas: string[], pos?: Pos): Map<string, number> {
   const wider = pos && !zone.generic && !model.lineages.newcomers.includes(zone.id)
-    ? candidatesAt(S, pos, year).filter(z => surrounds(z, zone) && z.from < zone.from && z.to > zone.to) : []
+    ? candidatesAt(S, pos, year).filter(z => surrounds(model, z, zone) && z.from < zone.from && z.to > zone.to) : []
   const out = new Map<string, number>(), join = (id: string, from: number) => out.set(id, Math.min(from, out.get(id) ?? Infinity))
   for (const [id, c] of Object.entries(model.communities)) {
     if (zone.generic) { if (c.regional && zone.areaIds.some(a => c.regional!.includes(a))) join(id, c.regionalFrom ?? -Infinity); continue }
@@ -66,7 +67,12 @@ export function held(S: Settlement, model: KnowledgeModel, zone: Zone, year: num
   const mine = new Set(communitiesOf(S, model, zone, year, areas, pos)), out: Held[] = []
   if (mine.size) for (const carrier of model.carriers) for (const copy of carrier.copies) {
     const tier = mine.has(copy.community) && atSite(copy, pos) ? roleTier(copy, role, connected) : null, c = tier && custody(model, copy, year)
-    if (tier && c) out.push({ carrier, copy, ...c, tier: c.state === 'assumed' ? 'hypothetical' : tier })
+    if (tier && c) {
+      // A much later survival is evidence of the work, not of continuous access.
+      const trace = copy.events.filter(e => e.year <= year).at(-1)!
+      const weak = c.state === 'assumed' || yearsBetween(trace.year, year) > model.params.recordYears
+      out.push({ carrier, copy, ...c, tier: weak ? 'hypothetical' : tier })
+    }
   }
   return out
 }
@@ -98,6 +104,10 @@ export const recordEnds = (model: KnowledgeModel, memberships: Map<string, numbe
 export function recordChangeYears(model: KnowledgeModel, memberships: Map<string, number>, role: RoleId | undefined, connected: boolean, pos?: Pos): number[] {
   return usable(model, memberships, role, connected, pos).flatMap(c => {
     const last = lastYearOf(c)
-    return [Math.max(c.events[0].year, memberships.get(c.community)!), ...(c.end ? [c.end.year] : []), ...(!c.end || c.end.year > last ? [addYears(last, 1), addYears(last, model.params.recordYears + 1)] : [])]
+    const changes = c.events.flatMap((e, i) => {
+      const next = c.events[i + 1], fades = addYears(e.year, model.params.recordYears + 1)
+      return next && next.year > fades ? [fades, next.year] : []
+    })
+    return [Math.max(c.events[0].year, memberships.get(c.community)!), ...changes, ...(c.end ? [c.end.year] : []), ...(!c.end || c.end.year > last ? [addYears(last, 1), addYears(last, model.params.recordYears + 1)] : [])]
   })
 }

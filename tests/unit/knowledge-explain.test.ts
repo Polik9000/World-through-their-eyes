@@ -64,7 +64,7 @@ describe('Every estimate can explain itself', () => {
       for (const id of [...o.resolution.features.keys()].slice(0, 6)) {
         const spans = finish(stretchOf(lens, o.year, id)), first = spans[0], last = spans[spans.length - 1], at = (y: number) => lens.at(y)?.resolution.features.get(id)
         if (!spans.some(s => s.from <= o.year && o.year <= s.to)) wrong.push(`${label} ${id}: misses its own year`)
-        for (const s of spans) for (const y of [s.from, s.to]) if ((at(y)?.status === 'reconstructed' ? at(y)!.tier : at(y) && 'documented') !== s.tier) wrong.push(`${label} ${id} ${y}: not ${s.tier}`)
+        for (const s of spans) for (const y of [s.from, s.to]) if ((at(y)?.status === 'reconstructed' ? at(y)!.tier : at(y) && (at(y)!.status === 'documented' ? 'documented' : 'hypothetical')) !== s.tier) wrong.push(`${label} ${id} ${y}: not ${s.tier}`)
         if (first.from > S.range.from && at(addYears(first.from, -1))) wrong.push(`${label} ${id}: known before ${first.from}`)
         if (last.to < S.range.to) { ended++; if (at(addYears(last.to, 1))) wrong.push(`${label} ${id}: known after ${last.to}`) }
         wrong.push(...faults(finish(aroundOf(lens, o, id))).map(x => `${label} ${id}: ${x}`))
@@ -127,7 +127,7 @@ describe('Why it is not on the map', () => {
     ['Luoyang', 100, 'merchant', 'iran-plateau', ['gapFar', '→'], 'modelled'],
     ['Merida', 1000, 'merchant', 'greater-antilles', ['Yucatán Channel'], 'modelled'],
     ['Seoul', 1500, 'commoner', 'horizon-africa', ['lifeRoles', 'Scholar'], 'modelled'],
-    ['Kongo', 1600, 'commoner', 'horizon-asia', ['gapReaders'], 'documented'],
+    ['Kongo', 1600, 'commoner', 'horizon-asia', ['gapReaders'], 'modelled'],
     ['Delhi', 1900, 'commoner', 'horizon-africa', ['No usable schooling', 'does not imply ignorance'], 'missing'],
     ['Addis Ababa', 1950, 'commoner', 'horizon-asia', ['requires 20%'], 'modelled'],
     ['Sydney', 1850, 'commoner', 'horizon-africa', ['No usable schooling'], 'missing'],

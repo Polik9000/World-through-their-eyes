@@ -47,7 +47,7 @@ export function lensOf(ctx: LocalCtx, land: Land, o: Observer, pick?: string | n
   }
 }
 const modelOf = (ctx: LocalCtx) => ctx.model ?? MODEL
-const strengthOf = (f: ResolvedFeature | undefined): Strength | null => (!f ? null : f.status === 'reconstructed' ? f.tier ?? 'hypothetical' : 'documented')
+const strengthOf = (f: ResolvedFeature | undefined): Strength | null => (!f ? null : f.status === 'reconstructed' ? f.tier ?? 'hypothetical' : f.status === 'documented' ? 'documented' : 'hypothetical')
 const areaId = (featureId: string) => featureId.replace(/^area-/, '')
 const unique = <T>(list: (T | undefined)[]) => [...new Set(list)].filter((x): x is T => x !== undefined)
 
@@ -66,7 +66,7 @@ export function lifeOf(ctx: LocalCtx, o: Observer, featureId: string): Fact[] {
   const text = was?.record && heldAs(ctx, featureId, was.record, lastYear)
   if (text) facts.push(...recordFacts(ctx, lastYear, text, true))
   else if (was) facts.push(...sourceFacts(ctx, buildObserver(ctx, holder.zone, lastYear, o.role, o.evidence, 'en', o.pos), featureId, was))
-  else facts.push({ label: 'lifeOrigin', key: 'lifeFromRecord', support: 'documented', refs: [] })
+  else facts.push({ label: 'lifeOrigin', key: 'lifeFromRecord', support: kept.held.status === 'documented' ? 'documented' : 'modelled', refs: [] })
   if (holder.zone.id !== o.zone.id) {
     facts.push({ label: 'lifePath', key: 'lifeInherited', values: { name: holder.zone.name }, support: 'modelled', refs: holder.refs })
     const link = modelOf(ctx).lineages.classes[holder.link]
@@ -82,7 +82,7 @@ function sourceFacts(ctx: LocalCtx, o: Observer, featureId: string, b: ReconBasi
   switch (b.ring) {
     case 'home': return [origin('lifeHome')]
     case 'adjacent': return [origin(b.distanceKm != null && bandOf(b.distanceKm, o.reachKm) === 'near' ? 'lifeNear' : 'lifeNeighbours')]
-    case 'society': return [origin('lifeSociety', 'documented')]
+    case 'society': return [origin('lifeSociety')]
     case 'individual': return [origin('lifeIndividual', 'documented')]
     case 'origin':
       for (const h of model.lineages.homelands[b.zoneId] ?? []) if (h.areas.includes(area) && activeAt(h, o.year)) out.push({ label: 'lifeOrigin', text: h.text, support: 'documented', refs: h.refs })
@@ -91,18 +91,21 @@ function sourceFacts(ctx: LocalCtx, o: Observer, featureId: string, b: ReconBasi
       const taught = isHorizon(featureId) && o.horizon?.areas.find(a => a.id === area)
       if (taught) return [{ label: 'lifeOrigin', text: taught.reason, support: 'modelled', refs: taught.refs }]
       for (const c of o.channels) if (c.targets.includes(area) && informationTier(c, o.role, o.access))
-        out.push({ label: 'lifeOrigin', key: 'lifeContact', values: { name: c.name, from: c.from, to: c.to }, support: 'documented', refs: c.refs })
+        out.push({ label: 'lifeOrigin', key: 'lifeContact', values: { name: c.name, from: c.from, to: c.to }, support: 'modelled', refs: c.refs })
       return out
     }
     case 'network': case 'network_extended': {
       const network = ctx.S.networks.find(n => n.id === b.networkId), path = b.path ?? []
       if (!network) return out
-      out.push({ label: 'lifeOrigin', key: 'lifeNetwork', values: { name: network.name, from: network.from, to: network.to }, support: 'documented', refs: network.refs })
+      out.push({ label: 'lifeOrigin', key: 'lifeNetwork', values: { name: network.name, from: network.from, to: network.to }, support: 'modelled', refs: network.refs })
       // The report travelled from the place to the observer. Neighbours at the edge of a network met the first area on the way themselves.
-      if (path.length > 1) out.push({ label: 'lifePath', key: path.length > 2 ? 'lifeRelay' : 'lifeDirect', values: { path: { path: path.slice().reverse() } }, support: b.contact === 'attested' && path.length === 2 ? 'documented' : 'modelled', refs: [] })
-      for (const leg of model.legs[network.id]?.legs ?? []) if (path.some((a, i) => (a === leg.a && path[i + 1] === leg.b) || (a === leg.b && path[i + 1] === leg.a)))
-        if (leg.note) out.push({ label: 'lifePath', text: leg.note, support: leg.contact === 'hypothetical' ? 'modelled' : 'documented', refs: leg.refs ?? [] })
+      if (path.length > 1) out.push({ label: 'lifePath', key: b.legs === 2 ? 'lifeRelay' : 'lifeDirect', values: { path: { path: path.slice().reverse() } }, support: 'modelled', refs: [] })
+      // Parallel legs can have opposite directions, dates or entirely different evidence.
+      for (const i of b.legIndices ?? []) {
+        const leg = model.legs[network.id].legs[i]
+        if (leg.note) out.push({ label: 'lifePath', text: leg.note, support: 'modelled', refs: leg.refs ?? [] })
         else if (leg.refs) out[0].refs = unique([...out[0].refs, ...leg.refs])
+      }
       if (b.recalledFrom != null) out.push({ label: 'lifePath', key: 'lifeRecalled', values: { year: b.recalledFrom }, support: 'modelled', refs: [] })
     }
   }
@@ -122,7 +125,7 @@ function recordFacts(ctx: LocalCtx, year: number, { carrier, copy, state, tier, 
     { label: 'lifeOrigin', key: `carrier_${carrier.kind}`, values: { name: carrier.name }, support: 'documented', refs: carrier.contentRefs ?? [] },
     // Where a trace is the atlas citing the work, the work itself is the source.
     ...unique([past[0], past[past.length - 1], next]).map((e): Fact => ({ label: 'lifeTraces', key: 'lifeTrace', values: { year: e.year, text: e.text }, support: 'documented', refs: e.refs ?? carrier.sources ?? [] })),
-    ...(remembered ? [] : [state === 'dated' ? { label: 'lifeLasts', key: 'lifeBetweenTraces', support: 'documented', refs: [] } satisfies Fact
+    ...(remembered ? [] : [state === 'dated' ? { label: 'lifeLasts', key: 'lifeBetweenTraces', support: 'modelled', refs: [] } satisfies Fact
       : { label: 'lifeLasts', key: 'lifeAfterTraces', values: { year: last, until: addYears(last, model.params.recordYears) }, support: 'modelled', refs: [] } satisfies Fact]),
     { label: 'lifeReach', key: copy.site ? 'lifeKeptAt' : 'lifeReaders', values: { name: readers.name, ...(copy.site ? { site: copy.site.name } : {}) }, support: 'modelled', refs: readers.refs ?? [] },
     ...(tier === 'probable' && copy.reason ? [{ label: 'lifeReach', text: copy.reason, support: 'modelled', refs: [] } satisfies Fact] : []),
@@ -197,8 +200,12 @@ export function whyEnded(ctx: LocalCtx, before: Observer, after: Observer, featu
     if (stop.kind === 'replaced') return { label, key: 'gapReplaced', values: { year: stop.year }, support: 'modelled', refs: [] }
     if (stop.kind === 'unknown') return { label, key: 'gapUnknownPeople', values: { year: stop.year }, support: 'missing', refs: [] }
   }
+  if (!kept && isHorizon(featureId)) {
+    const gap = schoolGap(after.zone, after.year, after.role, after.access === 'connected', areaId(featureId), model)
+    if (gap) return { label, text: gap.reason, support: gap.support, refs: gap.refs }
+  }
   if (!kept) return { label, key: 'gapSource', values: { year: before.year }, support: 'missing', refs: [] }
-  const guess = kept.held.status === 'reconstructed' && kept.held.tier !== 'probable'
+  const guess = kept.held.status !== 'documented' && kept.held.tier !== 'probable'
   return { label, key: guess ? 'gapFadedGuess' : 'gapFaded', values: { year: kept.lastYear, n: `${guess ? P.witnessYears : P.livingMemoryYears}` }, support: 'modelled', refs: ['kn-assmann'] }
 }
 
@@ -240,13 +247,14 @@ export function* whyAbsent(lens: Lens, o: Observer, featureId: string): Search<F
     }
     // Somebody had written it down, but not for these people. If others here knew, that says enough.
     const mine = membershipsOf(S, model, o.zone, o.year, o.homeAreas, o.pos), wanted = isAreaFeature(featureId) ? areaFeatureId(area) : placeFeature(S, featureId)
-    const closed = model.carriers.flatMap(carrier => carrier.copies.filter(c => !mine.has(c.community) || !atSite(c, o.pos)).flatMap(copy => { const c = custody(model, copy, o.year); return c ? [{ carrier, copy, ...c, tier: 'hypothetical' as const }] : [] }))
+    const joined = (id: string) => (mine.get(id) ?? Infinity) <= o.year
+    const closed = model.carriers.flatMap(carrier => carrier.copies.filter(c => !joined(c.community) || !atSite(c, o.pos)).flatMap(copy => { const c = custody(model, copy, o.year); return c ? [{ carrier, copy, ...c, tier: 'hypothetical' as const }] : [] }))
     // A copy in the same community first, then the oldest one.
-    const near = (h: typeof closed[number]) => Number(!mine.has(h.copy.community))
+    const near = (h: typeof closed[number]) => Number(!joined(h.copy.community))
     const text = !others.length && !school && closed.sort((a, b) => near(a) - near(b) || a.since - b.since || a.copy.id.localeCompare(b.copy.id)).find(h => heldFeatures(ctx.index, S, model, [h]).has(wanted))
     if (text) {
       const { carrier: { name }, copy } = text, refs = unique(copy.events.flatMap(e => e.refs ?? []))
-      out.push({ label: 'lifeElsewhere', support: 'documented', refs, ...(copy.site && mine.has(copy.community) ? { key: 'gapSite', values: { name, site: copy.site.name } }
+      out.push({ label: 'lifeElsewhere', support: 'modelled', refs, ...(copy.site && joined(copy.community) ? { key: 'gapSite', values: { name, site: copy.site.name } }
         : { key: 'gapReaders', values: { name, community: model.communities[copy.community].name } }) })
     }
   }

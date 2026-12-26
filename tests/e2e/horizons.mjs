@@ -170,11 +170,13 @@ try {
     // Calicut met Chinese ships until 1433. Ordinary people could remember them for one generation. Then the place is gone, with the reason,
     // and scrubbing back restores it.
     await page.goto(server.resolvedUrls.local[0]+'#y=1433&fg=75.78,11.25&f=area-south-china')
-    for (const [y,reason,support] of [[1433,'lifeContact','documented'],[1463,'lifeWitnesses','modelled'],[1464,'gapFadedGuess','modelled'],[1463,'lifeWitnesses','modelled']]) {
+    for (const [y,reason,support] of [[1433,'lifeContact','modelled'],[1463,'lifeWitnesses','modelled'],[1464,'gapFadedGuess','modelled'],[1463,'lifeWitnesses','modelled']]) {
       await go(y)
       const line = get('knowledge-story').locator(`[data-fact=${reason}]`)
       await line.waitFor({state:'attached'})
       assert.equal(await line.getAttribute('data-support'),support)
+      assert.ok(await get('knowledge-story').evaluate(el => el.scrollWidth <= el.clientWidth + 1))
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       assert.equal(await get('estimate-gap').count(),y === 1464 ? 1 : 0)
       assert.equal(await page.locator('.world [data-geo=area-south-china]').count(),y === 1464 ? 0 : 1)
       if (y === 1464) assert.match(await line.textContent(),phone ? /Zdroj skončil v roce 1433.*jedinou generaci \(30 let\)/ : /source ended in 1433.*one generation \(30 years\)/)

@@ -32,18 +32,19 @@ function changes(other) {
   })
   return out
 }
-/** Cases of the tests that would come out differently. */
+// Compare the actual answers at the default parameters, not the old calibration labels.
+const queries = CASES.flatMap(([title, rows]) => rows.map(([place, years, roles, targets, expected, why]) => {
+  const wanted = typeof targets === 'string' ? targets.split(' ') : targets, denied = expected === 'no'
+  const signature = ctx => JSON.stringify(years.flatMap(year => [...roles].map(r => {
+    const o = engine.observe(PLACES[place], year, ROLE[r], { ctx })
+    return denied ? known(o).filter(([id]) => regionsOf(id).some(q => wanted.includes(q))).map(([id,f]) => [id, strength(f)]).sort()
+      : wanted.map(t => strength(o?.resolution.features.get(featureOf(t))))
+  })))
+  return { title, denied, text: `${place} ${years.join(', ')}: ${why}`, signature, original: signature(engine.ctx) }
+}))
 function broken(model) {
-  const ctx = { ...engine.ctx, model }, out = []
-  for (const [title, rows] of CASES) for (const [place, years, roles, targets, expected, why] of rows) {
-    const wanted = typeof targets === 'string' ? targets.split(' ') : targets, want = expected.split(' ')[0]
-    const bad = years.some(year => [...roles].some(r => {
-      const o = engine.observe(PLACES[place], year, ROLE[r], { ctx })
-      return want === 'no' ? known(o).some(([id]) => regionsOf(id).some(q => wanted.includes(q))) : wanted.some(t => strength(o?.resolution.features.get(featureOf(t))) !== want)
-    }))
-    if (bad) out.push({ title, denied: want === 'no', text: `${place} ${years.join(', ')}: ${why}` })
-  }
-  return out
+  const ctx = { ...engine.ctx, model }
+  return queries.filter(q => q.signature(ctx) !== q.original)
 }
 const show = v => (typeof v === 'object' ? Object.entries(v).map(([role, pair]) => `${role} ${pair.join('/')}`).join(', ') : v)
 const cell = n => `−${percent(n.gone, n.all)} +${percent(n.added, n.all)} ±${percent(n.tier, n.all)}`

@@ -1,5 +1,6 @@
 // How far a report may travel through a network of dealings. Everything here happens in an invented world (tests/fixtures/knowledge-world.ts).
 import { describe, expect, it } from 'vitest'
+import { lifeOf } from '../../src/lib/knowledge/explain'
 import { legsBetween, networkEnds, networkReach, networkStarts, reachedTier } from '../../src/lib/knowledge/graph'
 import { ROLE_REACH } from '../../src/lib/local'
 import { ROLES } from '../../src/lib/roles'
@@ -15,6 +16,35 @@ const reach = (w: ReturnType<typeof world>, start: string, year: number, edge: 0
   Object.fromEntries(networkReach(w.S, w.ctx.model!, w.S.networks.find(n => n.id === id)!, new Map([[start, edge]]), year).map(r => [r.member.area, r]))
 
 describe('A report travels through people, not through a network', () => {
+  it('cites only the dated legs actually used, even after the contact ends', () => {
+    const w = chain([{...leg('a','b',100,120), refs:['early']},{...leg('a','b',160,200), refs:['later']}])
+    for (const year of [119,130,165]) {
+      const facts = lifeOf(w.ctx, w.at('a', year, 'merchant'), 'area-b')
+      const refs = facts.flatMap(f => f.refs)
+      expect(refs.includes('early')).toBe(year < 160)
+      expect(refs.includes('later')).toBe(year >= 160)
+      expect(facts.find(f => f.key === 'lifeDirect')?.support).toBe('modelled')
+    }
+  })
+  it('directions constrain each step, the route explanation and the set of permitted origins', () => {
+    const legs = [{ ...leg('a','b'), direction: 'a-knows-b' as const }, { ...leg('c','b'), direction: 'b-knows-a' as const }]
+    const w = chain(legs)
+    expect(reach(w, 'a', 150).c?.path).toEqual(['a','b','c'])
+    expect(reach(w, 'c', 150)).toEqual({})
+    expect(legsBetween(w.S, w.ctx.model!, road, new Map([['b', 0]]), 150, 'a')).toBeNull()
+    const limited = world({ networks:[road], model: model({ legs:{ road:{ legs, origins:['a'] } } }) })
+    expect(reach(limited, 'b', 150)).toEqual({})
+    expect(reach(limited, 'a', 150, 1)).toEqual({})
+    expect(legsBetween(limited.S, limited.ctx.model!, road, new Map([['b', 0]]), 150, 'c')).toBeNull()
+  })
+  it('no contact in a settlement gap, no relay across one, adjacent phases remain continuous', () => {
+    const make = (from: number) => chain([leg('a','b'), leg('b','c',100,120)], {}, road,
+      { areas: [area('a',0),area('b',20,{ phases:[{from:100,to:120,economy:'states'},{from,to:180,economy:'farmers'}] }),area('c',40)] })
+    expect(reach(make(125), 'a', 123)).toEqual({})
+    expect(reach(make(125), 'a', 130).c).toBeUndefined()
+    expect(reach(make(121), 'a', 130).c?.recalledFrom).toBe(120)
+    expect(reach(make(125), 'a', 181)).toEqual({})
+  })
   it('A knows B and B knows C does not make A know D', () => {
     const w = chain(), from = reach(w, 'a', 150)
     expect(Object.keys(from)).toEqual(['b', 'c'])

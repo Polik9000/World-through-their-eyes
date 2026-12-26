@@ -49,7 +49,7 @@ describe('The end of a contact is not forgetting', () => {
     }
   })
   it('a partner in a network is remembered like any other contact, a relayed report only for a generation', () => {
-    const legs = [{ a: 'a', b: 'b' }, { a: 'b', b: 'c' }], w = world({ networks: [network('road', ['a', 'b', 'c'], 100, 200)], model: model({ legs: { road: { legs } } }) })
+    const legs = [{ direction: 'both' as const, a: 'a', b: 'b' }, { direction: 'both' as const, a: 'b', b: 'c' }], w = world({ networks: [network('road', ['a', 'b', 'c'], 100, 200)], model: model({ legs: { road: { legs } } }) })
     const at = (y: number, to: string) => estimate(w.at('a', y, 'merchant'), to)
     expect([200, 201, 230, 231, 280, 281].map(y => at(y, 'b'))).toEqual(['probable network', 'probable memory', 'probable memory', 'hypothetical memory', 'hypothetical memory', null])
     expect([200, 201, 230, 231].map(y => at(y, 'c'))).toEqual(['hypothetical network_extended', 'hypothetical memory', 'hypothetical memory', null])
@@ -58,7 +58,21 @@ describe('The end of a contact is not forgetting', () => {
 
 describe('A correction or a documented loss is not turned back by memory', () => {
   const people = zone('people-a', ['a'], 1, 1000, { documentedPerspectiveId: 'synthetic-people' }), perspectives = [persp({ id: 'synthetic-people', type: 'civilization', existsFrom: 1, existsTo: 1000 })]
-  const told = (o: Partial<Claim>) => world({ zones: [people], perspectives, claims: [claim({ id: 'synthetic-c', perspectiveId: 'synthetic-people', featureId: 'area-c', knowledgeType: 'mentioned', firstDocumentedYear: 100, attribution: 'community_accessible', ...o })] })
+  const told = (o: Partial<Claim>) => world({ zones: [people], perspectives, claims: [claim({ verification: { level: 'passage_supports' }, id: 'synthetic-c', perspectiveId: 'synthetic-people', featureId: 'area-c', knowledgeType: 'mentioned', firstDocumentedYear: 100, attribution: 'community_accessible', ...o })] })
+  it('a locator alone supplies neither documented knowledge nor a new memory, an inference stays weak', () => {
+    const end = { persistence: 'attested_period' as const, lastAttestedYear: 200 }
+    const w = told({ ...end, verification: { level:'locator_confirmed' } })
+    expect(buildObserver(w.ctx, w.S.zones[0], 200, 'commoner', 'attested', 'en').resolution.features.size).toBe(0)
+    expect(over(w, 'commoner', [200,201])).toEqual(['inferred',null])
+    expect(over(told({ ...end, evidenceBasis:'scholarly_generalization' }), 'commoner', [200,201,231])).toEqual(['inferred','hypothetical memory',null])
+  })
+  it('neither a personal itinerary nor a withheld professional record creates a collective memory', () => {
+    for (const attribution of ['personally_documented','personally_experienced','unsupported_assumption'] as const) {
+      const w = told({ attribution, persistence:'attested_period', lastAttestedYear:200 })
+      expect(w.at('a',200,'commoner').resolution.features.get('area-c')?.tier).toBe('hypothetical')
+      expect(w.at('a',201,'commoner').resolution.features.has('area-c')).toBe(false)
+    }
+  })
   it('a record whose attested period is over is remembered', () => {
     const w = told({ persistence: 'attested_period', lastAttestedYear: 200 })
     expect(over(w, 'commoner', [100, 200, 201, 230, 231, 280, 281])).toEqual(['documented', 'documented', 'probable memory', 'probable memory', 'hypothetical memory', 'hypothetical memory', null])
@@ -95,7 +109,13 @@ describe('Who inherits the memory when a society ends', () => {
   const after = (m: Partial<KnowledgeModel>, zones = [alpha, beta], years = [201, 230, 231, 280, 281]) => strength(world({ zones, channels: [SHIP], model: model(m) }), 'merchant', years)
   it('the same people under a new rule keep it', () => {
     expect(after({ lineages: lineages({ new_rule: ['alpha>beta'] }) })).toEqual(['probable', 'probable', 'hypothetical', 'hypothetical', null])
-    expect(after({}, [alpha, { ...beta, successorOf: 'alpha' }])).toEqual(['probable', 'probable', 'hypothetical', 'hypothetical', null])
+  })
+  it('a political successor alone does not establish a continuing community', () => {
+    expect(after({}, [alpha, { ...beta, successorOf: 'alpha' }])).toEqual(['hypothetical', 'hypothetical', 'hypothetical', 'hypothetical', null])
+  })
+  it('a short gap cannot skip an intervening named community', () => {
+    const bridge = zone('bridge', ['a'], 201, 210)
+    expect(after({ lineages: lineages({ new_rule: ['alpha>beta'] }) }, [alpha, bridge, { ...beta, from:211 }], [211])).toEqual([null])
   })
   it('where language or elite changed it is never more than possible', () => {
     expect(after({ lineages: lineages({ language_shift: ['alpha>beta'] }) })).toEqual(['hypothetical', 'hypothetical', 'hypothetical', 'hypothetical', null])
@@ -120,11 +140,11 @@ describe('Who inherits the memory when a society ends', () => {
     expect(after(link, [alpha, { ...beta, from: 250 }], [250])).toEqual(['hypothetical'])
     expect(after(link, [alpha, { ...beta, from: 262 }], [262])).toEqual([null])
   })
-  it('the regional model carries the memory of a society that ends, and hands on only a guess to one that begins', () => {
+  it('a regional proxy only suggests continuity, in either direction', () => {
     const region = zone('region', ['a'], -3000, 1800, { generic: true, precedence: 1 }), early = { ...alpha, to: 200 }
-    expect(strength(world({ zones: [region, early], channels: [SHIP] }), 'merchant', [201, 230, 231, 281])).toEqual(['probable', 'probable', 'hypothetical', null])
+    expect(strength(world({ zones: [region, early], channels: [SHIP] }), 'merchant', [201, 230, 231, 281])).toEqual(['hypothetical', 'hypothetical', 'hypothetical', null])
     const late = { ...beta, from: 220 }
-    expect(strength(world({ zones: [region, early, late], channels: [SHIP] }), 'merchant', [219, 220, 231, 281])).toEqual(['probable', 'hypothetical', 'hypothetical', null])
+    expect(strength(world({ zones: [region, early, late], channels: [SHIP] }), 'merchant', [219, 220, 231, 281])).toEqual(['hypothetical', 'hypothetical', 'hypothetical', null])
   })
   it('follows a chain of successors as far as the memory lasts, and keeps the weakest link', () => {
     const gamma = zone('gamma', ['a'], 230, 600), chain = [alpha, { ...beta, to: 229 }, gamma]
@@ -134,7 +154,11 @@ describe('Who inherits the memory when a society ends', () => {
   it('a city inside a wider people shares its memory, a city that merely lies in the same region does not', () => {
     const city = (id: string, polygon: number[][]) => zone(id, ['a'], 1, 200, { polygons: [polygon], bbox: [polygon[0][0], 0, polygon[2][0], 5], size: 1, precedence: 3 })
     const wide = zone('wide', ['a'], -100, 600), here = city('city', [[2, 0], [3, 0], [3, 5], [2, 5], [2, 0]])
-    const w = world({ zones: [here, wide], channels: [{ ...SHIP, areas: undefined, zones: ['city'] }] })
+    const options = { zones: [here, wide], channels: [{ ...SHIP, areas: undefined, zones: ['city'] }] }
+    const w = world({ ...options, model: model({ lineages: lineages({part_of:['city>wide']}) }) })
+    expect(strength(world(options), 'merchant', [200,201])).toEqual(['probable',null])
+    const readers = world({ ...options, model: model({ communities:{r:community(['wide'])}, carriers:[carrier('book',['c'],[copy('1','r',{scholar:'probable'},[50,200])])] }) })
+    expect(readers.at('a',150,'scholar').recorded.size).toBe(0)
     expect(strength(w, 'merchant', [200, 201, 281])).toEqual(['probable', 'probable', null])
     const elsewhere = city('elsewhere', [[0, 0], [1, 0], [1, 5], [0, 5], [0, 0]]), other = world({ zones: [elsewhere, wide], channels: [{ ...SHIP, areas: undefined, zones: ['elsewhere'] }] })
     expect(estimate(buildObserver(other.ctx, other.S.zones[1], 201, 'merchant', 'reconstruction', 'en', { lon: 2.5, lat: 2.5 }), 'c')).toBeNull()
@@ -158,10 +182,14 @@ describe('Who inherits the memory when a society ends', () => {
 describe('Records outlive the people, but not their readers', () => {
   const READER = { scholar: 'probable' as const, official: 'hypothetical' as const }, alpha = zone('alpha', ['a'], 1, 300), beta = zone('beta', ['a'], 301, 900, { successorOf: 'alpha' })
   const text = (copies: ReturnType<typeof copy>[], zones = [alpha, beta], communities: KnowledgeModel['communities'] = { readers: community(['alpha', 'beta']) }) => world({ zones, model: model({ carriers: [carrier('book', ['c'], copies)], communities }) })
-  it('begins with the first copy, is documented between two traces and only assumed for a limited time after the last', () => {
+  it('begins with the first copy, is modelled between two traces and only assumed for a limited time after the last', () => {
     const w = text([copy('first', 'readers', READER, [100, 250])])
     expect(over(w, 'scholar', [99, 100, 250, 251, 350, 351])).toEqual([null, 'probable record', 'probable record', 'hypothetical record', 'hypothetical record', null])
     expect(['dated', 'assumed']).toEqual([250, 251].map(y => w.at('a', y, 'scholar').recorded.get('area-c')!.state))
+  })
+  it('a later copy cannot justify probable access throughout a centuries-long interval', () => {
+    const w = text([copy('first','readers',READER,[100,500])])
+    expect(strength(w,'scholar',[200,201,499,500])).toEqual(['probable','hypothetical','hypothetical','probable'])
   })
   it('reaches the occupations that used it. Better access widens the circle, no access closes it', () => {
     const w = text([copy('first', 'readers', READER, [100, 250])])
@@ -173,9 +201,9 @@ describe('Records outlive the people, but not their readers', () => {
     const w = text([copy('first', 'readers', READER, [100, 280]), copy('second', 'others', READER, [350, 500], { parent: 'first' })], [alpha, beta], { readers: community(['alpha']), others: community(['beta']) })
     expect(strength(w, 'scholar', [300, 330, 331, 349, 350, 500])).toEqual(['hypothetical', null, null, null, 'probable', 'probable'])
   })
-  it('people who follow another tradition remember what could still be read on the last day', () => {
+  it('a long break between traces and an unconfirmed succession cannot give probable access', () => {
     const w = text([copy('first', 'readers', READER, [100, 800])], [alpha, beta], { readers: community(['alpha']) })
-    expect(over(w, 'scholar', [300, 301, 330, 331, 380, 381])).toEqual(['probable record', 'probable memory', 'probable memory', 'hypothetical memory', 'hypothetical memory', null])
+    expect(over(w, 'scholar', [300, 301, 330, 331, 380, 381])).toEqual(['hypothetical record', 'hypothetical memory', 'hypothetical memory', null, null, null])
     expect(over(w, 'official', [300, 301, 330, 331])).toEqual(['hypothetical record', 'hypothetical memory', 'hypothetical memory', null])
   })
   it('a copy that burns is remembered by its readers, a copy that was turned away had none', () => {
@@ -196,12 +224,13 @@ describe('Records outlive the people, but not their readers', () => {
   })
   it('a community can be joined later, or only in some regions', () => {
     const w = text([copy('first', 'readers', READER, [100, 800])], [alpha, beta], { readers: community([{ zone: 'alpha', from: 180 }, { zone: 'beta', areas: ['b'] }]) })
-    expect(strength(w, 'scholar', [179, 180, 300])).toEqual([null, 'probable', 'probable'])
+    expect(strength(w, 'scholar', [179, 180, 300])).toEqual([null, 'probable', 'hypothetical'])
     expect(strength(w, 'scholar', [401])).toEqual([null])
   })
   it('shows what the atlas quotes from the text, but nothing recorded after the copy was made', () => {
-    const quote = (id: string, featureId: string, year: number, o: Partial<Claim> = {}) => claim({ id, perspectiveId: 'synthetic-people', featureId, knowledgeType: 'mentioned', firstDocumentedYear: year, citations: [{ sourceId: 'synthetic-book', locator: 'x' }], ...o })
+    const quote = (id: string, featureId: string, year: number, o: Partial<Claim> = {}) => claim({ verification: { level: 'passage_supports' }, id, perspectiveId: 'synthetic-people', featureId, knowledgeType: 'mentioned', firstDocumentedYear: year, citations: [{ sourceId: 'synthetic-book', locator: 'x' }], ...o })
     const claims = [quote('q1', 'area-b', 90), quote('q2', 'area-c', 160), quote('q3', 'area-d', 90, { knowledgeType: 'documented_unknown' }), quote('q4', 'area-e', 90, { evidenceBasis: 'plausible_estimate' })]
+    claims.push(quote('q5', 'area-e', 90, {verification:{level:'locator_confirmed'}}))
     const book = carrier('book', [], [copy('old', 'readers', READER, [100, 400]), copy('new', 'others', READER, [170, 400])], { places: undefined, sources: ['synthetic-book'] })
     const w = world({ zones: [alpha, { ...alpha, id: 'neighbour' }], claims, perspectives: [persp({ id: 'synthetic-people', type: 'civilization', existsFrom: 1, existsTo: 50 })], model: model({ carriers: [book], communities: { readers: community(['alpha']), others: community(['neighbour']) } }) })
     const shown = (zoneId: string) => ['b', 'c', 'd', 'e'].filter(x => estimate(w.at('a', 200, 'scholar', 'baseline', zoneId), x))
@@ -221,7 +250,7 @@ describe('The timeline', () => {
       const channels = Array.from({ length: 3 }, (_, i) => { const from = 20 + pick(400); return contact('c' + i, 'a', ['bcde'[pick(4)]], from, from + pick(80), { [roles[pick(3)]]: pick(2) ? 'probable' : 'hypothetical' }) })
       const book = carrier('book', ['c', 'd'].slice(pick(2)), [copy('first', 'readers', { scholar: 'probable', merchant: 'hypothetical' }, [60 + pick(60), 180 + pick(200)], pick(2) ? { end: { kind: 'lost', year: 390 + pick(50), text: both('gone') } } : {})])
       const links = { [kinds[pick(3)]]: ['alpha>beta'], ...(pick(2) ? { language_shift: ['beta>gamma'] } : {}) }
-      const w = world({ zones, channels, networks: [network('road', ['a', 'b', 'c'], 50 + pick(50), 200 + pick(200))], model: model({ legs: { road: { legs: [{ a: 'a', b: 'b', from: 80 + pick(80), to: 170 + pick(80) }, { a: 'b', b: 'c', from: 80 + pick(80), to: 170 + pick(80) }] } },
+      const w = world({ zones, channels, networks: [network('road', ['a', 'b', 'c'], 50 + pick(50), 200 + pick(200))], model: model({ legs: { road: { legs: [{ direction: 'both' as const, a: 'a', b: 'b', from: 80 + pick(80), to: 170 + pick(80) }, { direction: 'both' as const, a: 'b', b: 'c', from: 80 + pick(80), to: 170 + pick(80) }] } },
         carriers: [book], communities: { readers: community(pick(2) ? ['alpha'] : ['alpha', 'beta']) }, lineages: lineages(links.language_shift?.length === 1 && links.language_shift[0] === 'alpha>beta' ? { language_shift: ['alpha>beta'] } : links),
         losses: pick(3) ? [] : [{ id: 'fire', kind: 'removed', name: both('fire'), areas: ['a'], targets: ['c'], from: 200 + pick(100), text: both('burnt'), refs: ['kn-fire'] }] }) })
       const role = roles[pick(3)], listed = new Map(zones.map(z => [z.id, new Set(observerChangeYears(w.ctx, w.S.zones.find(q => q.id === z.id)!, inside(w.S.areas[0]), role))]))

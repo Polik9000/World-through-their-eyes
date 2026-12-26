@@ -13,6 +13,8 @@ export interface Reached {
   legs: number
   /** The areas on the way, starting where the observer meets the network. */
   path: string[]
+  /** Indices of the particular dated legs used, excluding an approach from outside. */
+  legIndices?: number[]
   /** Weakest contact on the way, including the observer's own share in the network. */
   contact: Contact
   /** The intermediary's own dealings had already ended by the observed year: the report rests on their recollection. */
@@ -20,8 +22,8 @@ export interface Reached {
 }
 /** Inclusive, in astronomical years so that intervals can cross the BCE/CE boundary. */
 type Span = [number, number]
-interface Edge { to: string; span: Span; contact: Contact }
-interface Compiled { edges: Map<string, Edge[]>; members: Map<string, { member: NetMember; core: boolean; span: Span }> }
+interface Edge { to: string; span: Span; settledFrom: number; index: number; contact: Contact }
+interface Compiled { edges: Map<string, Edge[]>; members: Map<string, { member: NetMember; core: boolean; spans: Span[] }> }
 
 const RANK: Record<Contact, number> = { attested: 2, probable: 1, hypothetical: 0 }
 const weaker = (a: Contact, b: Contact): Contact => (RANK[a] <= RANK[b] ? a : b)
@@ -40,17 +42,27 @@ function compile(S: Settlement, model: KnowledgeModel, n: Network): Compiled {
   for (const [list, core] of [[n.core, true], [n.extended, false]] as const) for (const member of list) {
     const area = areaOf(S, member.area)
     if (!area || members.has(member.area)) continue
-    const settled = Math.min(...area.phases.map(p => p.from))
-    const active = [span(n.from, n.to), span(member.from, member.to), span(settled, undefined)].reduce<Span | null>((a, b) => a && meet(a, b), [-Infinity, Infinity])
-    if (active) members.set(member.area, { member, core, span: active })
+    const active = meet(span(n.from, n.to), span(member.from, member.to))
+    if (!active) continue
+    // Merge adjacent phases (a different economy is not a gap in settlement).
+    const spans: Span[] = []
+    for (const phase of [...area.phases].sort((a, b) => a.from - b.from)) {
+      const current = meet(active, span(phase.from, phase.to)), previous = spans.at(-1)
+      if (!current) continue
+      if (previous && current[0] <= previous[1] + 1) previous[1] = Math.max(previous[1], current[1])
+      else spans.push(current)
+    }
+    if (spans.length) members.set(member.area, { member, core, spans })
   }
   const edges: Compiled['edges'] = new Map([...members.keys()].map(id => [id, []]))
-  for (const leg of model.legs[n.id]?.legs ?? []) {
-    const a = members.get(leg.a), b = members.get(leg.b)
-    const active = a && b && [a.span, b.span].reduce<Span | null>((x, y) => x && meet(x, y), span(leg.from, leg.to))
-    if (!active) continue
-    edges.get(leg.a)!.push({ to: leg.b, span: active, contact: leg.contact ?? 'attested' })
-    edges.get(leg.b)!.push({ to: leg.a, span: active, contact: leg.contact ?? 'attested' })
+  for (const [index, leg] of (model.legs[n.id]?.legs ?? []).entries()) {
+    for (const a of members.get(leg.a)?.spans ?? []) for (const b of members.get(leg.b)?.spans ?? []) {
+      const overlap = meet(a, b), active = overlap && meet(overlap, span(leg.from, leg.to))
+      if (!active) continue
+      const edge = { span: active, contact: leg.contact ?? 'probable', index }
+      if (leg.direction === 'both' || leg.direction === 'a-knows-b') edges.get(leg.a)!.push({ ...edge, to: leg.b, settledFrom: b[0] })
+      if (leg.direction === 'both' || leg.direction === 'b-knows-a') edges.get(leg.b)!.push({ ...edge, to: leg.a, settledFrom: a[0] })
+    }
   }
   for (const list of edges.values()) list.sort((x, y) => x.to.localeCompare(y.to) || x.span[0] - y.span[0])
   const out = { edges, members }
@@ -81,7 +93,7 @@ export function networkReach(S: Settlement, model: KnowledgeModel, n: Network, s
     if (!old || score > old.score || (score === old.score && (r.legs < old.legs || (r.legs === old.legs && r.path.join() < old.path.join())))) best.set(r.member.area, { ...r, score })
   }
   /** `heard`: the years in which people at the end of `path` can have received what they now pass on. */
-  const walk = (at: string, heard: Span, legs: number, path: string[], contact: Contact, recalled: number | undefined) => {
+  const walk = (at: string, heard: Span, legs: number, path: string[], contact: Contact, recalled: number | undefined, usedLegs: number[] = []) => {
     if (legs >= maxLegs) return
     for (const e of edges.get(at) ?? []) {
       if (path.includes(e.to)) continue
@@ -89,17 +101,18 @@ export function networkReach(S: Settlement, model: KnowledgeModel, n: Network, s
       if (!when) continue
       const m = members.get(e.to)!, weakest = weaker(weaker(contact, e.contact), m.member.contact)
       const last = e.span[1] < now ? Math.min(recalled ?? Infinity, when[1]) : recalled
-      const next: Reached = { member: m.member, core: m.core, legs: legs + 1, path: [...path, e.to], contact: weakest, ...(last != null ? { recalledFrom: fromAstronomical(last) } : {}) }
+      const next: Reached = { member: m.member, core: m.core, legs: legs + 1, path: [...path, e.to], contact: weakest, legIndices: [...usedLegs, e.index], ...(last != null ? { recalledFrom: fromAstronomical(last) } : {}) }
       keep(next)
-      walk(e.to, [when[0] - witnessYears, when[1] - relayLagYears], next.legs, next.path, weakest, last)
+      walk(e.to, [Math.max(e.settledFrom, when[0] - witnessYears), when[1] - relayLagYears], next.legs, next.path, weakest, last, next.legIndices)
     }
   }
   for (const [area, used] of starts) {
     const own = members.get(area)
-    if (!own || now < own.span[0] || now > own.span[1]) continue
+    const during = own?.spans.find(s => s[0] <= now && now <= s[1]), origins = model.legs[n.id]?.origins
+    if (!own || !during || (origins && (used || !origins.includes(area)))) continue
     // Neighbours at the edge meet the people of the member area itself: that is their first leg.
     if (used) keep({ member: own.member, core: own.core, legs: 1, path: [area], contact: own.member.contact })
-    walk(area, used ? [now - witnessYears, now - relayLagYears] : [now, now], used, [area], own.member.contact, undefined)
+    walk(area, used ? [Math.max(during[0], now - witnessYears), now - relayLagYears] : [now, now], used, [area], own.member.contact, undefined)
   }
   return [...best.values()].map(({ score: _, ...r }) => r).sort((a, b) => a.member.area.localeCompare(b.member.area))
 }
@@ -108,7 +121,7 @@ export function networkReach(S: Settlement, model: KnowledgeModel, n: Network, s
 export function networkEnds(S: Settlement, model: KnowledgeModel, n: Network): number[] {
   const { edges, members } = compile(S, model, n)
   const ends = new Set<number>([toAstronomical(n.to)])
-  for (const m of members.values()) ends.add(m.span[1])
+  for (const m of members.values()) for (const s of m.spans) ends.add(s[1])
   for (const list of edges.values()) for (const e of list) { ends.add(e.span[1]); if (e.span[1] < toAstronomical(n.to)) ends.add(e.span[1] + model.params.witnessYears) }
   return [...ends].filter(Number.isFinite).map(fromAstronomical)
 }
@@ -116,7 +129,7 @@ export function networkEnds(S: Settlement, model: KnowledgeModel, n: Network): n
 export function networkStarts(S: Settlement, model: KnowledgeModel, n: Network): number[] {
   const { edges, members } = compile(S, model, n)
   const starts = new Set<number>([toAstronomical(n.from)])
-  for (const m of members.values()) starts.add(m.span[0])
+  for (const m of members.values()) for (const s of m.spans) starts.add(s[0])
   for (const list of edges.values()) for (const e of list) { starts.add(e.span[0]); starts.add(e.span[0] + model.params.relayLagYears) }
   return [...starts].filter(Number.isFinite).map(fromAstronomical)
 }
@@ -125,7 +138,8 @@ export function networkStarts(S: Settlement, model: KnowledgeModel, n: Network):
 export function legsBetween(S: Settlement, model: KnowledgeModel, n: Network, starts: Map<string, 0 | 1>, year: number, target: string): string[] | null {
   const { edges, members } = compile(S, model, n), now = toAstronomical(year)
   const active = (s: Span) => now >= s[0] && now <= s[1]
-  const queue: string[][] = [...starts.keys()].filter(a => { const m = members.get(a); return m && active(m.span) }).map(a => [a]), seen = new Set(queue.flat())
+  const origins = model.legs[n.id]?.origins
+  const queue: string[][] = [...starts.keys()].filter(a => { const m = members.get(a); return m?.spans.some(active) && (!origins || (!starts.get(a) && origins.includes(a))) }).map(a => [a]), seen = new Set(queue.flat())
   for (let path = queue.shift(); path; path = queue.shift()) {
     if (path[path.length - 1] === target) return path
     for (const e of edges.get(path[path.length - 1]) ?? []) if (active(e.span) && !seen.has(e.to)) { seen.add(e.to); queue.push([...path, e.to]) }

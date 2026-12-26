@@ -228,7 +228,30 @@ export const CASES: [title: string, rows: Row[]][] = [
 // compare engines against CASES above, including the superseded expectations.
 export const releaseCases: typeof CASES = CASES.map(([title, rows]) => [title, rows.flatMap((row): Row[] => {
   const [place, years, roles, targets, expected] = row
-  if (rows !== CASES.at(-1)![1]) return [row]
+  // The earlier labels stay in CASES for comparison. These replacements test
+  // explicit evidence constraints, not the historical truth of any estimate.
+  if (place === 'Adulis' && targets === 'nile-egypt') return [
+    [place, years, roles, targets, 'hypothetical network_extended', 'the Punt leg no longer spans four millennia. Only the weaker Indian Ocean path remains'],
+  ]
+  if (place === 'Tenochtitlan' && years[0] === 1530 && targets === 'maya-yucatan') return [
+    [place, years, roles, targets, 'hypothetical adjacent', 'a successor label alone cannot establish continued professional knowledge'],
+  ]
+  if (place === 'Paris' && roles === 's' && targets === 'khanbaliq hangzhou') return [
+    [place, years, roles, 'khanbaliq', expected, row[5]],
+    [place, years, roles, 'hangzhou', 'no', 'PR #25 reopened the passage for Hangzhou'],
+  ]
+  if (expected === 'probable record' && ((place === 'Rome' && targets === 'thule') ||
+      (place === 'Aotearoa' && targets === 'eastern-polynesia') || (place === 'Baghdad' && targets === 'mecca'))) {
+    return years.map((y): Row => {
+      const gap = place === 'Rome' || (place === 'Aotearoa' ? y === 1500 || y === 1900 : y === 1700)
+      return [place, [y], roles, targets, gap ? 'hypothetical record' : expected, gap ? 'over a century since a trace' : row[5]]
+    })
+  }
+  if (place === 'Baghdad' && years[0] === 1270) return [
+    [place, years, 'mo', targets, 'no', 'PR #25 limits the reports to 851. Ending the caliphate cannot renew them.'],
+    [place, years, 's', targets, 'hypothetical record', 'only a separate reading tradition may supply this estimate'],
+  ]
+  if (row[5] !== 'legacy calibration at a410e3c') return [row]
   return years.map((y): Row => {
     if (y < 1950) return [place,[y],roles,targets,'no','no statistical backdating before the open series']
     if (place === 'Timbuktu' && y === 1950) return [place,[y],roles,targets,'no','schooling below the threshold']

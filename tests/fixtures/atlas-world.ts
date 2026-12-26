@@ -53,7 +53,7 @@ function spotIn(a: Area): Pos {
 
 /** A region of the reconstruction, a continent (horizon-…) or a named place of the atlas. */
 export const featureOf = (target: string) => (target.startsWith('horizon-') || S.areas.some(a => a.id === target) ? 'area-' + target : target)
-export const strength = (f?: ResolvedFeature) => (!f ? 'no' : f.status !== 'reconstructed' ? 'documented' : `${f.tier} ${f.primary.claim.recon?.ring ?? ''}`.trim())
+export const strength = (f?: ResolvedFeature) => (!f ? 'no' : f.status !== 'reconstructed' ? f.status : `${f.tier} ${f.primary.claim.recon?.ring ?? ''}`.trim())
 /** The model's answer about one region or place: "documented", "probable network", "hypothetical memory", "no". */
 export const answer = (o: Observer | null, target: string) => (o ? strength(o.resolution.features.get(featureOf(target))) : 'nobody lives here')
 

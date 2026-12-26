@@ -2,7 +2,7 @@
   "classes": {
     "part_of": {"kind": "same", "text": {"en": "One was part of the other. The same people went on living here.", "cs": "Jedna byla součástí druhé. Žili tu dál titíž lidé."}},
     "new_rule": {"kind": "successor", "text": {"en": "Rule or period changed, most of the population stayed.", "cs": "Změnila se vláda nebo období, většina obyvatel zůstala."}},
-    "atlas_gap": {"kind": "successor", "text": {"en": "The atlas has a gap between two periods of the same society.", "cs": "Atlas má mezeru mezi dvěma obdobími téže společnosti."}},
+    "uncertain": {"kind": "mixed", "text": {"en": "The atlas links two periods here. Whether a community carried knowledge across them is uncertain.", "cs": "Atlas zde propojuje dvě období. Zda mezi nimi některá skupina předávala znalosti, je nejisté."}},
     "language_shift": {"kind": "mixed", "text": {"en": "Part of the population stayed, but language or elite changed. Memory may have broken, so the estimate is never more than possible.", "cs": "Část obyvatel zůstala, změnil se ale jazyk nebo elita. Paměť se mohla přetrhnout, odhad proto není víc než možný."}},
     "newcomers": {"kind": "replaced", "text": {"en": "The society formed from people who came from elsewhere. The model does not pass on the memory of those who lived here before.", "cs": "Společnost vytvořili lidé odjinud. Model jí nepřipisuje paměť těch, kdo tu žili předtím."}}
   },
@@ -50,12 +50,12 @@
       "amazigh>walata-caravan", "walata-caravan>amazigh", "maya>copan-plaza", "copan-plaza>maya"
     ],
     "new_rule": [
-      "babylonia>achaemenid-realm", "assyria-heartland>babylonia", "phoenicians>achaemenid-realm", "achaemenid-realm>sogdian-bactrian", "vedic-gangetic>maurya-gupta",
+      "british-american-colonies>early-united-states", "babylonia>achaemenid-realm", "assyria-heartland>babylonia", "phoenicians>achaemenid-realm", "achaemenid-realm>sogdian-bactrian", "vedic-gangetic>maurya-gupta",
       "maurya-gupta>tamil-south", "tamil-south>delhi-mughal", "greeks-under-rome>byzantine", "roman-provinces>byzantine", "germanic-peoples>medieval-latin-europe",
       "aksum>ethiopian-highlands", "srivijaya-melayu>malay-world", "majapahit-java>malay-world", "mali>songhai", "south-china-peoples>dai-viet",
       "new-france>st-lawrence-british", "kievan-rus>muscovy", "adena-hopewell>great-lakes-woodland", "plains-peoples>caddoan-peoples", "islamic-near-east>ottoman-balkans-anatolia"
     ],
-    "atlas_gap": [
+    "uncertain": [
       "china-divided-tang>south-china-peoples", "china-divided-tang>tibetan", "south-china-peoples>song-china", "tibetan>song-china"
     ],
     "language_shift": [

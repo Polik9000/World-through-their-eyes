@@ -58,10 +58,21 @@ export function validateKnowledge(raw, S, atlas) {
       const lw = `${w}, ${l.a}–${l.b}`
       if (l.a === l.b || !members.has(l.a) || !members.has(l.b)) err(lw, 'must join two different members of the network')
       if (l.contact && !CONTACTS.includes(l.contact)) err(lw, `unknown contact ${l.contact}`)
-      span(lw, l.from, l.to); refs(lw, l.refs); if (l.note) text(lw, l.note)
-      const key = [l.a, l.b].sort().join(), from = l.from ?? -Infinity, to = l.to ?? Infinity
-      if (seen.some((s) => s.key === key && s.from <= to && from <= s.to)) err(lw, 'is given twice for the same years')
-      seen.push({ key, from, to }); reached.add(l.a); reached.add(l.b)
+      span(lw, l.from, l.to); refs(lw, l.refs, l.contact === 'attested'); if (l.note) text(lw, l.note)
+      if (!['a-knows-b', 'b-knows-a', 'both'].includes(l.direction)) err(lw, 'needs an explicit direction')
+      const phases = id => S.areas.find(a => a.id === id)?.phases ?? []
+      const valid = phases(l.a).some(a => phases(l.b).some(b => {
+        const bounds = [l, n, a, b, ...[...n.core, ...n.extended].filter(m => [l.a, l.b].includes(m.area))]
+        return Math.max(...bounds.map(d => d.from ?? -Infinity)) <= Math.min(...bounds.map(d => d.to ?? Infinity))
+      }))
+      if (!valid) err(lw, 'no common active year for leg, network, members and settlement')
+      const from = l.from ?? -Infinity, to = l.to ?? Infinity
+      for (const [dir, key] of [['a-knows-b', l.a + '>' + l.b], ['b-knows-a', l.b + '>' + l.a]]) {
+        if (l.direction !== 'both' && l.direction !== dir) continue
+        if (seen.some((s) => s.key === key && s.from <= to && from <= s.to)) err(lw, 'is given twice for the same years')
+        seen.push({ key, from, to })
+      }
+      reached.add(l.a); reached.add(l.b)
     }
     for (const u of def.unlinked ?? []) { text(`${w}, ${u.area}`, u.reason); refs(`${w}, ${u.area}`, u.refs); if (!members.has(u.area) || reached.has(u.area)) err(`${w}, ${u.area}`, 'is listed as unlinked but is not, or is no member') }
     for (const m of members) if (!reached.has(m) && !(def.unlinked ?? []).some((u) => u.area === m)) err(`${w}, ${m}`, 'has no leg and no reason why')
@@ -135,7 +146,7 @@ export function validateKnowledge(raw, S, atlas) {
     for (const p of c.perspectives ?? []) if (!perspectives.has(p)) err(w, `unknown perspective ${p}`)
     for (const p of c.places ?? []) if (!areas.has(p) && !horizons.has(p) && !features.has(p)) err(w, `unknown place ${p}`)
     refs(w, c.contentRefs, !!c.places?.length && !!c.sources?.length)
-    const claims = c.sources?.length ? atlas.claims.filter((q) => q.evidenceBasis === 'direct_evidence' && POSITIVE.includes(q.knowledgeType) && q.citations.some((r) => c.sources.includes(r.sourceId)) && (!c.perspectives || c.perspectives.includes(q.perspectiveId))) : []
+    const claims = c.sources?.length ? atlas.claims.filter((q) => q.evidenceBasis === 'direct_evidence' && ['passage_supports', 'expert_reviewed'].includes(q.verification.level) && POSITIVE.includes(q.knowledgeType) && q.citations.some((r) => c.sources.includes(r.sourceId)) && (!c.perspectives || c.perspectives.includes(q.perspectiveId))) : []
     if (!c.places?.length && !claims.length) err(w, 'shows no place')
     const byId = new Map(c.copies.map((k) => [k.id, k]))
     if (byId.size !== c.copies.length) err(w, 'two copies share an id')
@@ -149,6 +160,14 @@ export function validateKnowledge(raw, S, atlas) {
       k.events.forEach((e, i) => { const ew = `${kw}, ${e.year}`; if (!isYear(e.year) || !EVENTS.includes(e.how) || (i && e.year <= years[i - 1])) err(ew, 'events need a valid year, a known kind and ascending order'); text(ew, e.text); refs(ew, e.refs, !c.sources?.length) })
       if (k.parent && !parent) err(kw, `unknown original ${k.parent}`)
       if (parent) {
+        const ancestors = new Set([k.id])
+        for (let source = parent; source; source = byId.get(source.parent)) {
+          if (ancestors.has(source.id)) { err(kw, 'cyclic chain of copies'); break }
+          ancestors.add(source.id)
+        }
+        // An original may be rediscovered, deciphered or physically moved.
+        // Require independent evidence for access after the original's window.
+        if (parent.end && parent.end.year <= years[0] && !k.events[0].refs?.length) err(kw, 'recovery after access ended needs its own reference')
         if (parent.events[0].year > years[0]) err(kw, 'is older than its original')
         // Coastlines can be copied without a word being understood. A text cannot.
         const shared = parent.lang.split('/').some((l) => k.lang.split('/').includes(l))

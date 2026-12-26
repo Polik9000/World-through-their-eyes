@@ -2,6 +2,7 @@
 // by how good the evidence is. It invents nothing; a combination the data cannot support is reported as unavailable.
 import { perspectiveExistsAt, resolveKnowledge, type Index, type ResolvedFeature } from './resolve'
 import { formatYear } from './years'
+import { msg } from './messages'
 
 /**
  * Evidence categories. Who the evidence is about matters: a source about a civilisation or community is documented COLLECTIVE
@@ -37,9 +38,9 @@ const empty = (query: PersonaQuery, reason: UnavailableReason, detail: string): 
 
 export function buildPersona(index: Index, q: PersonaQuery): PersonaResult {
   const p = index.perspectives.get(q.perspectiveId)
-  if (!p) return empty(q, 'unknown_perspective', `No perspective "${q.perspectiveId}" exists in the atlas.`)
-  if (p.type === 'aggregate') return empty(q, 'aggregate', `${p.name} combines other perspectives; nobody lived as it. Choose a community, group or individual.`)
-  if (!perspectiveExistsAt(p, q.year, index.atlas)) return empty(q, 'outside_period', `${p.name} is only modelled for ${formatYear(p.existsFrom)} – ${formatYear(p.existsTo)}; ${formatYear(q.year)} is unsupported.`)
+  if (!p) return empty(q, 'unknown_perspective', msg('pmUnknown', { id: q.perspectiveId }))
+  if (p.type === 'aggregate') return empty(q, 'aggregate', msg('pmAggregate', { name: p.name }))
+  if (!perspectiveExistsAt(p, q.year, index.atlas)) return empty(q, 'outside_period', msg('pmPeriod', { name: p.name, from: formatYear(p.existsFrom), to: formatYear(p.existsTo), year: formatYear(q.year) }))
   const res = resolveKnowledge(index, q.perspectiveId, q.year, { includeCommunity: q.includeCommunity && p.type === 'individual' })
   const name = (id: string) => index.atlas.features.find((f) => f.id === id)?.modernName ?? id
   const item = (rf: ResolvedFeature): PersonaItem => ({ featureId: rf.featureId, name: name(rf.featureId), cls: rf.cls, claimIds: rf.claims.map((c) => c.claim.id), citationCount: rf.claims.reduce((n, c) => n + c.claim.citations.length, 0), verification: weakest(rf) })
@@ -47,7 +48,7 @@ export function buildPersona(index: Index, q: PersonaQuery): PersonaResult {
   for (const rf of res.features.values()) groups.get(categoryOf(rf, p.type))!.push(item(rf))
   for (const g of groups.values()) g.sort((a, b) => a.name.localeCompare(b.name))
   const total = res.features.size
-  if (total === 0) return { ...empty(q, 'no_evidence', `The atlas holds no claims for ${p.name} at ${formatYear(q.year)}.`) }
+  if (total === 0) return { ...empty(q, 'no_evidence', msg('pmNoEvidence', { name: p.name, year: formatYear(q.year) })) }
   const hf = q.homeFeatureId ? res.features.get(q.homeFeatureId) : undefined
   return {
     query: q, available: true, total,

@@ -1,14 +1,15 @@
 import type { HistoricalGeometry } from '../lib/types'
+import type { T } from '../i18n'
 
 /**
  * A cosmological concept drawn in its OWN coordinate space (concentric layers in a 200×200 box). It has no latitude or
  * longitude and is never placed on the Earth map. Ring sizes carry no distance information.
  */
-export default function CosmologyDiagram({ d, title }: { d: NonNullable<HistoricalGeometry['diagram']>; title: string }) {
+export default function CosmologyDiagram({ t, d, title }: { t: T; d: NonNullable<HistoricalGeometry['diagram']>; title: string }) {
   const n = d.layers.length, step = 80 / n
   return (
     <figure className="cosmo" data-testid="cosmology-diagram">
-      <svg viewBox="0 0 200 200" role="img" aria-label={`${title}. Schematic diagram, not a map.`} width="180" height="180">
+      <svg viewBox="0 0 200 200" role="img" aria-label={`${title}. ${t('diagramAria')}`} width="180" height="180">
         {d.layers.map((l, i) => {
           const r = 96 - i * step
           return <circle key={l.label} cx="100" cy="100" r={r} fill={i === 0 ? 'none' : 'currentColor'} fillOpacity={i === 0 ? 0 : 0.08} stroke="currentColor" strokeWidth={i === 0 ? 5 : 1.5} strokeDasharray={i === 0 ? '4 3' : undefined} />
@@ -21,7 +22,7 @@ export default function CosmologyDiagram({ d, title }: { d: NonNullable<Historic
       </svg>
       <figcaption>
         <ul>{d.layers.map((l) => <li key={l.label}><b>{l.label}</b>{l.note ? <> — {l.note}</> : null}</li>)}</ul>
-        <small>Diagram only: not a map and not placed on the Earth.</small>
+        <small>{t('diagramNote')}</small>
       </figcaption>
     </figure>
   )

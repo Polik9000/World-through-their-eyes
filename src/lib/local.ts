@@ -19,6 +19,9 @@ import { lineage, type Forebear, type Lineage } from './knowledge/lineage'
 import { remember, type Retained, type Suppressed } from './knowledge/memory'
 import { endsAfter, held, heldFeatures, membershipsOf, recordChangeYears, recordEnds, type HeldFeature } from './knowledge/records'
 import type { Lang } from '../i18n'
+import { msg } from './messages'
+import { dataLocale } from './l10n'
+import { formatYear } from './years'
 
 export type Evidence = 'reconstruction' | 'attested'
 export const DEFAULT_EVIDENCE: Evidence = 'reconstruction'
@@ -153,7 +156,7 @@ function synthClaim(zone: Zone, pid: string, featureId: string, tier: ReconTier,
     earliestPossibleYear: null, latestPossibleYear: null, firstDocumentedYear: Math.max(zone.from, -3000), validUntilYear: null,
     confidence: 'uncertain', evidenceType: 'reasoned_inference', evidenceBasis: 'plausible_estimate', coverage: 'partial',
     citations: [], sourceIds: [],
-    historicalName: null, description: `Modelled estimate (${tier}), not a documented fact: ${ring.replace('_', ' ')} area of ${zone.name.en}, ${year}.`, howKnown: null,
+    historicalName: null, description: msg('localEstimate', { tier: msg(tier === 'probable' ? 'fgTierProbable' : 'fgTierHypothetical'), place: txt(zone.name, dataLocale()), year: formatYear(year) }), howKnown: null,
     geometryId: null, isReconstruction: true, interpretationNotes: zone.note ?? null, supersedes: [], transmissionId: null, reviewStatus: 'draft',
     evidenceYear: year, retrospective: false, lastAttestedYear: null, persistence: 'assumed_continuous', endKind: null,
     attribution: 'community_accessible', subgroup: null, dimensions: near ? ['existence', 'location'] : ['existence'], verification: { level: 'unreviewed' },

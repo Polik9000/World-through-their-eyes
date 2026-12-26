@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { Atlas } from '../lib/types'
 import { atlasStats, coverageGrid, timelineRanges } from '../lib/stats'
 import { formatYear } from '../lib/years'
+import { clsKey, msg } from '../lib/messages'
 import type { Key, T } from '../i18n'
 
 /** Where the dataset is strong and where evidence is missing. "Perspective did not exist" and "no claims in this dataset" are different states. */
@@ -43,10 +44,10 @@ export default function CoveragePanel({ t, atlas, onClose }: { t: T; atlas: Atla
         <p className="note">{t('coverageLegend')}</p>
         <h3>{t('statsHeading')}</h3>
         <ul className="stats-list" data-testid="stats">
-          <li><b>{st.perspectives}</b> perspectives · <b>{st.claims}</b> claims · <b>{st.sources}</b> sources · <b>{st.features}</b> places · <b>{st.events}</b> events · <b>{st.transmissions}</b> transmissions · <b>{st.reconstructions}</b> reconstructions</li>
-          <li><b>{st.passageChecked}</b> {t('allClaimsVerified').toLowerCase()} (AI check) · <b>{st.expertReviewed}</b> expert-reviewed · <b>{st.claimsByLevel.unreviewed ?? 0}</b> unreviewed</li>
-          <li>{Object.entries(st.claimsByKnowledgeType).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`).join(' · ')}</li>
-          <li>{Object.entries(st.featuresByGeometryQuality).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`).join(' · ')}</li>
+          <li>{msg('covCounts', { perspectives: st.perspectives, claims: st.claims, sources: st.sources, features: st.features, events: st.events, transmissions: st.transmissions, reconstructions: st.reconstructions })}</li>
+          <li>{msg('covChecks', { checked: st.passageChecked, expert: st.expertReviewed, unreviewed: st.claimsByLevel.unreviewed ?? 0 })}</li>
+          <li>{Object.entries(st.claimsByKnowledgeType).map(([k, v]) => `${t(clsKey(k))}: ${v}`).join(' · ')}</li>
+          <li>{Object.entries(st.featuresByGeometryQuality).map(([k, v]) => `${t(`gq_${k}` as Key)}: ${v}`).join(' · ')}</li>
         </ul>
         <p className="note">{t('statsNote')}</p>
       </div>

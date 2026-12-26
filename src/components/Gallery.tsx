@@ -47,14 +47,14 @@ export default function Gallery({ t, atlas, perspectiveId, onClose, onViewer }: 
             {maps.length === 0 && <li className="note">{t('p6GalNone')}</li>}
             {maps.map((m) => (
               <li key={m.id} className={pick.includes(m.id) ? 'on' : ''}>
-                <label className="pick"><input type="checkbox" checked={pick.includes(m.id)} onChange={() => toggle(m.id)} /> Compare</label>
+                <label className="pick"><input type="checkbox" checked={pick.includes(m.id)} onChange={() => toggle(m.id)} /> {t('galCompare')}</label>
                 <Detail m={m} t={t} />
                 {onViewer && atlas.worldMapIndex?.find(w=>w.mapId===m.id) && <button onClick={()=>onViewer(atlas.worldMapIndex!.find(w=>w.mapId===m.id)!.id)}>{t('wmTitle')} →</button>}
               </li>
             ))}
           </ul>
         )}
-        {chosen.length === 1 && <div className="compare-maps"><Detail m={chosen[0]} t={t} /><p className="note">Pick one more map to compare.</p></div>}
+        {chosen.length === 1 && <div className="compare-maps"><Detail m={chosen[0]} t={t} /><p className="note">{t('galPickMore')}</p></div>}
       </div>
     </div>
   )

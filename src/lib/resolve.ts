@@ -1,6 +1,7 @@
 import { extentOf } from './coverage'
 import type { Atlas, Attribution, Claim, Coverage, Dimension, KnowledgeClass, Perspective } from './types'
 import { formatYear } from './years'
+import { msg } from './messages'
 
 /**
  * Core model: given a perspective and a year, decide for every geographic feature what the evidence says people
@@ -121,9 +122,9 @@ function choose(views: ClaimView[], aggregate: boolean): { cls: KnowledgeClass; 
 export function resolveKnowledge(index: Index, perspectiveId: string, year: number, opts: ResolveOptions = {}): Resolution {
   const p = index.perspectives.get(perspectiveId)
   const features = new Map<string, ResolvedFeature>()
-  if (!p) return { perspectiveId, year, exists: false, reason: 'Unknown perspective', features }
+  if (!p) return { perspectiveId, year, exists: false, reason: msg('unknownPerspective'), features }
   if (!perspectiveExistsAt(p, year, index.atlas)) {
-    return { perspectiveId, year, exists: false, reason: `${p.name} is only modelled for ${formatYear(p.existsFrom)} – ${formatYear(p.existsTo)}`, features }
+    return { perspectiveId, year, exists: false, reason: msg('notModelledFor', { name: p.name, from: formatYear(p.existsFrom), to: formatYear(p.existsTo) }), features }
   }
   const includePossible = !!opts.includePossible
   const perFeature = new Map<string, ClaimView[]>()

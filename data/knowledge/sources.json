@@ -231,5 +231,22 @@
   "kn-relays": {"title": "US Department of State, September 1949 · Relay or Rebroadcast Services and jamming", "url": "https://2009-2017.state.gov/documents/organization/175499.pdf#page=12"},
   "kn-site-india": {"title": "UNESCO Archives AG 12, PHOTO0000003647 · India SITE, communal satellite reception from August 1975", "url": "https://atom.archives.unesco.org/downloads/ag-12-audiovisual-archives.pdf#page=113"},
   "kn-mitchell": {"title": "Library of Congress, Mitchell’s School Geography, Philadelphia 1850 · image 7, divisions of the world", "url": "https://www.loc.gov/resource/gdcmassbookdig.mitchellsschoolg00mitc/?st=gallery"},
-  "kn-internet": {"title": "ITU, World Telecommunication/ICT Indicators via World Bank WDI · IT.NET.USER.ZS, CC BY 4.0, rounded national estimates", "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"}
+  "kn-internet": {"title": "ITU, World Telecommunication/ICT Indicators via World Bank WDI · IT.NET.USER.ZS, CC BY 4.0, rounded national estimates", "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"},
+  "kn-pgp-32367": {"title": "Princeton Geniza Project 32367 · JRL Gaster heb. ms 1860/13a, probable eleventh or twelfth century", "url": "https://geniza.princeton.edu/en/documents/32367/"},
+  "kn-sinan": {"title": "National Museum of Korea, Sinan wreck · ship bound for Japan from Ningbo in 1323", "url": "https://www.museum.go.kr/ENG/contents/E0202030000.do?exhiSpThemId=4185&listType=list&menuId=past&schM=view"},
+  "kn-ningbo": {"title": "The Metropolitan Museum of Art, 44506 · Japanese merchants and pilgrims at Ningbo, Song and Yuan paintings", "url": "https://www.metmuseum.org/art/collection/search/44506?amp=&sortBy=Relevance"},
+  "kn-myra": {"title": "Acts 27.5–6, Perseus · change at Myra onto a ship bound for Italy", "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0031.tlg005.perseus-eng2%3A27/"},
+  "kn-kalambu": {"title": "Princeton Geniza Project, Kalambu · possible identification with Colombo, two letters concerning a journey from Aden", "url": "https://geniza.princeton.edu/en/places/colombo/"},
+  "kn-bilal": {"title": "Princeton Geniza Project, Bilāl b. Jarīr · project for a vessel bound for Ceylon", "url": "https://geniza.princeton.edu/en/people/bilal-b-jarir-al-awhadi/"},
+  "kn-talasiu": {"title": "Archaeology in Oceania, doi:10.1002/arco.5223 · geochemical sourcing of stone from Talasiu", "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/arco.5223"},
+  "kn-aksum-land": {"title": "The Metropolitan Museum of Art, Ethiopia’s Enduring Cultural Heritage · overland contacts with Meroë", "url": "https://www.metmuseum.org/essays/ethiopias-enduring-cultural-heritage"},
+  "kn-belon": {"title": "Strabo III.1 · crossing from Belon to Tingis and resettlement", "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/3A%2A.html"},
+  "kn-treaty": {"title": "Polybius III.22–24 · Roman and Carthaginian treaties, trading limits and inclusion of Tyre", "url": "https://penelope.uchicago.edu/thayer/e/roman/texts/polybius/3%2A.html"},
+  "kn-tikal": {"title": "Houston et al., Antiquity, A Teotihuacan complex at the Classic Maya city of Tikal · inscriptions and 378 episode", "url": "https://www.cambridge.org/core/journals/antiquity/article/teotihuacan-complex-at-the-classic-maya-city-of-tikal-guatemala/1ABD72745DB20D55493B1A47CF267E77"},
+  "kn-tikal-altar": {"title": "Antiquity, A Teotihuacan altar at Tikal · central Mexican ritual and elite interaction", "url": "https://www.cambridge.org/core/journals/antiquity/article/teotihuacan-altar-at-tikal-guatemala-central-mexican-ritual-and-elite-interaction-in-the-maya-lowlands/78F1EE665FD51C6B41457872CDA20A80"},
+  "kn-heracles": {"title": "Herodotus II.44 · Tyre, Thasos and the priests’ account", "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/2a%2A.html"},
+  "kn-pgp-3223": {"title": "Princeton Geniza Project 3223 · T-S 13J13.27, a Sicilian migrant at Tyre, mid-eleventh century", "url": "https://geniza.princeton.edu/en/documents/3223/"},
+  "kn-faxian-sea": {"title": "Faxian, A Record of Buddhistic Kingdoms, tr. Legge, ch. XL · voyage after Sri Lanka to Java-dvipa", "url": "https://www.gutenberg.org/cache/epub/2124/pg2124-images.html"},
+  "kn-pyrenees": {"title": "Polybius III.41–43 · reports of the Pyrenees crossing near the Rhône", "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3%2A.html"},
+  "kn-basra": {"title": "Encyclopaedia Iranica, Basra · Gulf transhipment at Basra and Obolla under the Abbasids", "url": "https://www.iranicaonline.org/articles/basra/?generate_pdf=1#page=4"}
 }

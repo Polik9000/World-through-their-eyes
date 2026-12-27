@@ -107,7 +107,8 @@ describe('Why it is on the map', () => {
     ['Moscow', 1650, 'scholar', 'horizon-north-america', ['carrier_map', '1637 CE', 'lifeTraces']],
     ['Philadelphia', 1700, 'commoner', 'british-isles', ['lifeOrigin', 'lifeSpanTier']],
     ['Luoyang', 200, 'merchant', 'central-asia-steppe', ['lifeNetwork', 'lifeRelay', 'loses one level of certainty']],
-    ['Kilwa', 1200, 'merchant', 'arabia', ['lifeNetwork', 'lifeDirect']],
+    ['Luoyang', 200, 'merchant', 'tarim-dzungaria', ['lifeNetwork', 'lifeDirect']],
+    ['Luoyang', 100, 'merchant', 'tarim-dzungaria', ['lifeContact']],
     ['London', 1950, 'commoner', 'horizon-asia', ['at least some schooling', 'lifeRoles']],
     ['Kabul', 2020, 'commoner', 'horizon-africa', ['schooling and literacy, separate indicators']],
   ])('%s %i %s → %s', (place, year, role, target, lines) => {
@@ -118,6 +119,13 @@ describe('Why it is on the map', () => {
 })
 
 describe('Why it is not on the map', () => {
+  it('distinguishes the Mecca tradition from a regional commercial connection at Kilwa', () => {
+    const o = observe(PLACES.Kilwa,1200,'merchant')!
+    expect(o.resolution.features.has('mecca')).toBe(true)
+    expect(o.resolution.features.has('area-arabia')).toBe(false)
+    const report = observe(PLACES.Kilwa,1331,'merchant')!.channels.find(c => c.id === 'kilwa-battuta')
+    expect(report?.targets).toEqual(['zambezi-southeast-africa'])
+  })
   it.each<Case>([
     ['Calicut', 1470, 'commoner', 'south-china', ['gapLast', '1463', 'gapFadedGuess'], 'modelled'],
     ['Kongo', 1730, 'official', 'iberia', ['gapLast', '1721', 'gapFaded', 'not a recorded act of forgetting'], 'modelled'],

@@ -27,7 +27,7 @@ export interface Channel extends InformationPeriod {
   site?: Pos & { radiusKm: number; name: Text }
   evidenceYear?: number
   /** A particular audience, never enlarged by the connected scenario. */
-  event?: 'diplomacy' | 'commemoration' | 'letter' | 'press' | 'cable' | 'broadcast' | 'transport' | 'digital'
+  event?: 'diplomacy' | 'encounter' | 'commemoration' | 'letter' | 'press' | 'cable' | 'broadcast' | 'transport' | 'digital'
   relay?: string
   context?: Text
   international?: boolean

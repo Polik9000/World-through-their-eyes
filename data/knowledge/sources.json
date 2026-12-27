@@ -162,5 +162,21 @@
   "kn-roman-governors": { "title": "Wikipedia, Roman province · rank and terms of the governors, the prefect of Egypt", "url": "https://en.wikipedia.org/wiki/Roman_province" },
   "kn-muhallabids": { "title": "Wikipedia, Muhallabids · governors of Ifriqiya for the Abbasids from 768 to 795", "url": "https://en.wikipedia.org/wiki/Muhallabids" },
   "kn-aghlabids": { "title": "Wikipedia, Aghlabid dynasty · appointed by the caliph in 800, yearly tribute, ended in 909", "url": "https://en.wikipedia.org/wiki/Aghlabid_dynasty" },
-  "kn-barid": { "title": "Wikipedia, Barid · the caliphs’ postal service and its reports from the provinces", "url": "https://en.wikipedia.org/wiki/Barid" }
+  "kn-barid": { "title": "Wikipedia, Barid · the caliphs’ postal service and its reports from the provinces", "url": "https://en.wikipedia.org/wiki/Barid" },
+  "kn-siam-fr": {"title": "Château de Versailles · Kosa Pan and Narai’s letter, 1 September 1686", "url": "https://en.chateauversailles.fr/discover/history/key-dates/reception-ambassador-siam-1686"},
+  "kn-persia-fr": {"title": "Château de Versailles · Mohammed Reza Beg, 19 February 1715", "url": "https://en.chateauversailles.fr/discover/history/key-dates/reception-ambassadors-persia-1715"},
+  "kn-fr-siam": {"title": "O. Suthiwartnarueput, From Extraterritoriality to Equality · Chaumont mission, audience and treaties at Louvo", "url": "https://image.mfa.go.th/mfa/0/4OJCTby7gE/From_Extraterritoraility_to_Equality_Owart_Suthiwartnarueput.pdf#page=28"},
+  "kn-dipl-morocco": {"title": "Office of the Historian, Morocco · Recognition, Marrakech 1786", "url": "https://history.state.gov/countries/morocco"},
+  "kn-dipl-thailand": {"title": "Office of the Historian, Thailand · Treaty and ratification exchange, Bangkok 1833 and 1836", "url": "https://history.state.gov/countries/thailand"},
+  "kn-dipl-japan": {"title": "Office of the Historian, Japan · Mutual recognition, Kanagawa 1854", "url": "https://history.state.gov/countries/japan"},
+  "kn-barclay": {"title": "UC eScholarship, qt9pf6v1wt · discussion of Barclay’s July 1786 report on the Sultan’s map and port questions", "url": "https://escholarship.org/content/qt9pf6v1wt/qt9pf6v1wt_noSplash_3a00642556f37310e751737785073a6b.pdf?t=prk17r#page=32"},
+  "kn-roberts": {"title": "US Statutes at Large 8, p. 454 · Roberts’s credentials in the 1833 preamble, translations and copies", "url": "https://www.govinfo.gov/content/pkg/STATUTE-8/pdf/STATUTE-8-Pg454.pdf"},
+  "kn-fillmore": {"title": "Columbia University, Asia for Educators · Fillmore to Japan, closing dateline, 13 November 1852", "url": "https://afe.easia.columbia.edu/ps/japan/fillmore_perry_letters.pdf#page=3"},
+  "kn-japan-centenary": {"title": "US Statutes at Large 74 · 1960 proclamation on the Japanese mission, May–June 1860", "url": "https://www.govinfo.gov/content/pkg/STATUTE-74/pdf/STATUTE-74-PgC61.pdf#page=3"},
+  "kn-hawaii-london": {"title": "National Library of Medicine, Native Voices · Kamehameha II and Kamāmalu in London, 1824", "url": "https://www.nlm.nih.gov/nativevoices/timeline/737.html"},
+  "kn-hawaii-memory": {"title": "University of Hawaiʻi at Mānoa, Native Hawaiian Student Services · Lā 1 i Europa, July 2019, places visited by the royal couple", "url": "https://manoa.hawaii.edu/nhss/2019/07/18/aloha-%CA%BBino-%CA%BBoukou-la-1-i-europa/"},
+  "kn-pgp-2554": {"title": "Princeton Geniza Project 2554 · Bodl. MS heb. d 66/81 · ships between Alexandria and Sicily, two possible dates", "url": "https://geniza.princeton.edu/en/documents/2554/"},
+  "kn-pgp-4738": {"title": "Princeton Geniza Project 4738 · T-S Misc.25.103 · items 1 and 3, lost letters and goods received", "url": "https://geniza.princeton.edu/en/documents/4738/"},
+  "kn-pgp-5926": {"title": "Princeton Geniza Project 5926 · T-S 20.122 · damage to goods from Egypt, date according to Gil", "url": "https://geniza.princeton.edu/en/documents/5926/"},
+  "kn-refugees": {"title": "Cambridge Genizah Research Unit · T-S 12.299, September 1212, news from Alexandria to Fustat", "url": "https://genizahfragments.lib.cam.ac.uk/2021/06/18/refugee-week-2021-french-refugees-flee-to-egypt/"}
 }

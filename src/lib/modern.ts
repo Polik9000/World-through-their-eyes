@@ -87,7 +87,7 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
   const connected = access === 'connected'
   const { possible, probable } = schoolReach(model, zone.areaIds[0], role, year, connected)
   const statistics = possible && schoolReason(model, zone, possible.row)
-  const active = channels.filter(c => c.from <= year && year <= c.to && (connected || !!c.roles[role]))
+  const active = channels.filter(c => c.from <= year && year <= c.to && ((connected && !c.event) || !!c.roles[role]))
   const areas: ModernHorizon['areas'] = []
   for (const target of definitions) {
     const polar = target.id === 'horizon-antarctica'
@@ -96,7 +96,7 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
     const current = statistics && (!polar || year >= from) ? statistics : null
     const firm = !!(current && probable && (!polar || year >= firmFrom))
     const publication = active.find(c => c.targets.includes(target.id) && c.site && c.context)
-    const channel = active.find(c => c.targets.some(id => regionByArea.get(id) === target))
+    const channel = active.find(c => !c.event && c.targets.some(id => regionByArea.get(id) === target))
     const report = publication ?? channel
     if (!current && !report) continue
     const basis = current && (firm || !report) ? current : {

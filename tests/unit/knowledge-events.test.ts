@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest'
+import { observe, answer } from '../fixtures/atlas-world'
+import { MODEL } from '../../src/lib/knowledge/model'
+import { informationTier } from '../../src/lib/local'
+import { addYears } from '../../src/lib/years'
+
+describe('Site and audience of primary reports', () => {
+  for (const c of MODEL.hubs.filter(c => c.event)) it(c.id!, () => {
+    const role = Object.keys(c.roles)[0] as keyof typeof c.roles
+    const here = observe(c.site!, c.from, role)!
+    expect(here?.channels).toContain(c)
+    for (const t of c.targets) expect(answer(here, t)).not.toBe('no')
+    expect(observe(c.site!, addYears(c.from,-1), role)?.channels).not.toContain(c)
+    expect(observe(c.site!, c.from, role, 'attested')?.channels).toEqual([])
+    expect(informationTier(c, role, 'restricted')).toBeNull()
+    if (!c.roles.commoner) expect(informationTier(c, 'commoner', 'connected')).toBeNull()
+  })
+  it('does not turn a treaty into a map or evidence for the entire country', () => {
+    const p = {lon:100.5,lat:13.75}
+    expect(answer(observe(p,1833,'official'),'mid-atlantic')).toBe('hypothetical information')
+    expect(answer(observe(p,1834,'official'),'mid-atlantic')).toBe('hypothetical memory')
+    expect(answer(observe(p,1836,'official'),'mid-atlantic')).toBe('hypothetical information')
+    expect(answer(observe(p,1836),'mid-atlantic')).toBe('no')
+    expect(answer(observe({lon:98.99,lat:18.8},1836,'official'),'mid-atlantic')).toBe('no')
+    expect(answer(observe(p,1836,'official'),'horizon-north-america')).toBe('no')
+  })
+})

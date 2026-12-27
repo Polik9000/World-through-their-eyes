@@ -36,7 +36,7 @@ export const isAreaFeature = (id: string) => id.startsWith('area-')
 export type AccessScenario = 'baseline' | 'restricted' | 'connected'
 export function informationTier(c: Settlement['channels'][number], role: RoleId, access: AccessScenario): ReconTier | null {
   if (access === 'restricted') return null
-  return c.roles[role] ?? (access === 'connected' ? 'hypothetical' : null)
+  return c.roles[role] ?? (!c.event && access === 'connected' ? 'hypothetical' : null)
 }
 export interface LocalCtx { access?: AccessScenario; index: Index; S: Settlement; geometry: GeoJSON.FeatureCollection
   /** Replaces the bundled knowledge model: isolated tests and the sensitivity analysis. */

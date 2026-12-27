@@ -57,6 +57,7 @@ export function validateKnowledge(raw, S, atlas) {
     for (const l of def.legs) {
       const lw = `${w}, ${l.a}–${l.b}`
       if (l.a === l.b || !members.has(l.a) || !members.has(l.b)) err(lw, 'must join two different members of the network')
+      if (l.scope && (!['route','material','report'].includes(l.scope) || !l.refs?.length)) err(lw, 'limited evidence needs a type and references')
       if (l.contact && !CONTACTS.includes(l.contact)) err(lw, `unknown contact ${l.contact}`)
       span(lw, l.from, l.to); refs(lw, l.refs, l.contact === 'attested'); if (l.note) text(lw, l.note)
       if (!['a-knows-b', 'b-knows-a', 'both'].includes(l.direction)) err(lw, 'needs an explicit direction')
@@ -115,6 +116,12 @@ export function validateKnowledge(raw, S, atlas) {
     if (!meet(a, b)) err(w, 'the two societies never lived in the same place')
   }
   for (const [pair, r] of Object.entries(L.refs ?? {})) { refs(`lineage ${pair}`, r, true); if (!linked.has(pair)) err(`lineage ${pair}`, 'has sources but is not linked') }
+  for (const [pair, limit] of Object.entries(L.limits ?? {})) {
+    const w = 'transfer ' + pair
+    if (!linked.has(pair) || !Array.isArray(limit.roles) || limit.roles.some(r=>!ROLES.includes(r))) err(w, 'invalid pair or role')
+    if (limit.roles?.length && !L.refs?.[pair]?.length) err(w, 'restricted transfer needs a source')
+    text(w, limit.reason)
+  }
   for (const [id, list] of Object.entries(L.homelands)) for (const o of list) {
     const z = zones.get(id), w = `homeland of ${id}`
     if (!z) { err(w, 'unknown society'); continue }

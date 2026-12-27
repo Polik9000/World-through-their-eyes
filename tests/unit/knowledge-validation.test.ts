@@ -28,7 +28,7 @@ describe('Knowledge data', () => {
     'a leg from a region to itself': [r => { leg(r).b = leg(r).a }, /must join two different members/],
     'the same leg twice in the same years': [r => { r.legs['silk-roads'].legs.push({ ...leg(r) }) }, /given twice for the same years/],
     'a leg that ends before it begins': [r => { Object.assign(leg(r), { from: 500, to: 400 }) }, /ends before it begins/],
-    'no attested leg without a source': [r => { leg(r).contact='attested' }, /needs a source/],
+    'no attested leg without a source': [r => { leg(r).contact='attested'; delete leg(r).refs }, /needs a source/],
     'no unsupported recovery': [r => { delete carrier(r,'ptolemy').copies.find((c:any)=>c.id === 'byzantine').events[0].refs }, /recovery after access ended/],
     'a source cannot copy itself': [r => { const copy=r.carriers[0].copies[0]; copy.parent=copy.id }, /cyclic chain of copies/],
     'no implicit reciprocal contact': [r => { delete leg(r).direction }, /explicit direction/],

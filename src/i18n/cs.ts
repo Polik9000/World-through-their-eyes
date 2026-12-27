@@ -581,6 +581,7 @@ export const cs: Partial<Record<Key, string>> = {
   lifeFromRecord: "Starší zpráva o této společnosti.",
   lifeNetwork: "Model vychází ze sítě „{name}“ v období {from} – {to}. Pramen o síti může popisovat jen některé její vazby.",
   lifeContact: "Model počítá s kontaktem prostřednictvím spojení „{name}“ v období {from} – {to}.",
+  lifeLimitedLeg: 'Pramen dokládá dílčí kontakt, trasu nebo pohyb zboží. Směr přenosu, trvání a okruh příjemců zůstávají odhadem.',
   lifeUncitedLeg: "Alespoň jednomu spojení na trase chybí vlastní pramen. Tato trasa dovoluje pouze hypotézu.",
   lifeWeakTransfer: "Návaznost těchto komunit je nejistá nebo pro ni chybí konkrétní pramen. Předání znalosti zůstává hypotézou.",
   lifeDirect: "Model předpokládá přímý kontakt na trase {path}.",

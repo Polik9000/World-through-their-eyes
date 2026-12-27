@@ -16,6 +16,13 @@ const reach = (w: ReturnType<typeof world>, start: string, year: number, edge: 0
   Object.fromEntries(networkReach(w.S, w.ctx.model!, w.S.networks.find(n => n.id === id)!, new Map([[start, edge]]), year).map(r => [r.member.area, r]))
 
 describe('A report travels through people, not through a network', () => {
+  it('does not turn a cited route or an imported object into probable awareness or a material relay', () => {
+    for (const scope of ['route','report','material'] as const) {
+      const w = chain([{...leg('a','b'),scope},leg('b','c')])
+      expect(estimate(w.at('a',150,'merchant'),'b')).toBe('hypothetical network')
+      if (scope === 'material') expect(reach(w,'a',150).c).toBeUndefined()
+    }
+  })
   it('cites only the dated legs actually used, even after the contact ends', () => {
     const w = chain([{...leg('a','b',100,120), refs:['early']},{...leg('a','b',160,200), refs:['later']}])
     for (const year of [119,130,165]) {

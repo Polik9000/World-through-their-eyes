@@ -17,6 +17,7 @@ export interface Reached {
   legIndices?: number[]
   /** A network-wide reference alone cannot establish a particular direct connection. */
   uncited?: boolean
+  limited?: boolean
   /** Weakest contact on the way, including the observer's own share in the network. */
   contact: Contact
   /** The intermediary's own dealings had already ended by the observed year: the report rests on their recollection. */
@@ -61,7 +62,7 @@ function compile(S: Settlement, model: KnowledgeModel, n: Network): Compiled {
     for (const a of members.get(leg.a)?.spans ?? []) for (const b of members.get(leg.b)?.spans ?? []) {
       const overlap = meet(a, b), active = overlap && meet(overlap, span(leg.from, leg.to))
       if (!active) continue
-      const edge = { span: active, contact: leg.contact ?? 'probable', index }
+      const edge = { span: active, contact: leg.scope === 'material' ? 'hypothetical' as const : leg.contact ?? 'probable', index }
       if (leg.direction === 'both' || leg.direction === 'a-knows-b') edges.get(leg.a)!.push({ ...edge, to: leg.b, settledFrom: b[0] })
       if (leg.direction === 'both' || leg.direction === 'b-knows-a') edges.get(leg.b)!.push({ ...edge, to: leg.a, settledFrom: a[0] })
     }
@@ -78,7 +79,7 @@ const strength = (base: ReconTier | null, contact: Contact, legs: number) =>
 // Apply this ceiling after the distance penalty. Missing bibliography for a pair
 // limits confidence. It does not erase the possibility of an indirect report.
 const pathStrength = (r: Reached, base: ReconTier | null) =>
-  Math.min(r.uncited ? 1 : 2, strength(base, r.contact, r.legs))
+  Math.min(r.uncited || r.limited ? 1 : 2, strength(base, r.contact, r.legs))
 export function reachedTier(r: Reached, core: ReconTier | null, extended: ReconTier | null): ReconTier | null {
   const s = pathStrength(r, r.core ? core : extended)
   return s >= 2 ? 'probable' : s === 1 ? 'hypothetical' : null
@@ -95,6 +96,7 @@ export function networkReach(S: Settlement, model: KnowledgeModel, n: Network, s
   const now = toAstronomical(year), best = new Map<string, Reached & { score: number }>()
   const keep = (r: Reached) => {
     if (r.legs > (r.legIndices?.length ?? 0) || r.legIndices?.some(i => !model.legs[n.id].legs[i].refs?.length)) r.uncited = true
+    if (r.legIndices?.some(i => model.legs[n.id].legs[i].scope)) r.limited = true
     const score = pathStrength(r, r.core ? 'probable' : 'hypothetical'), old = best.get(r.member.area)
     if (score < 1) return
     if (!old || score > old.score || (score === old.score && (r.legs < old.legs || (r.legs === old.legs && r.path.join() < old.path.join())))) best.set(r.member.area, { ...r, score })

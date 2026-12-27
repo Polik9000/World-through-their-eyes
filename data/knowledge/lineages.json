@@ -74,5 +74,47 @@
       "palaeo-inuit>thule-inuit", "greenland-norse>greenland-inuit", "khoe-san>nguni", "khoe-san>mapungubwe", "khoe-san>great-zimbabwe"
     ]
   },
-  "refs": {"palaeo-inuit>thule-inuit": ["kn-arctic-dna"], "amazigh>walata-caravan": ["kn-walata"], "walata-caravan>amazigh": ["kn-walata"]}
+  "refs": {
+    "palaeo-inuit>thule-inuit": ["kn-arctic-dna"],
+    "amazigh>walata-caravan": ["kn-walata"],
+    "walata-caravan>amazigh": ["kn-walata"],
+    "abbasid-iraq>islamic-near-east": ["kn-baghdad-books"],
+    "inca-cusco>andean-colonial": ["kn-quipu-custody"],
+    "triple-alliance-subjects>nahua-new-spain": ["kn-huexotzinco"],
+    "jomon>yayoi-kofun": ["kn-yayoi"],
+    "al-andalus>medieval-latin-europe": ["kn-toledo", "kn-nasrid"],
+    "malay-world>manila-bay": ["kn-manila-takeover", "kn-intramuros"],
+    "mali>songhai": ["kn-songhay", "kn-timbuktu"],
+    "gao-port>songhai": ["kn-songhay-trade"],
+    "songhai>amazigh": ["kn-timbuktu"],
+    "amazigh>songhai": ["kn-timbuktu"],
+    "mali>amazigh": ["kn-timbuktu"],
+    "amazigh>mali": ["kn-timbuktu"]
+  },
+  "limits": {
+    "abbasid-iraq>islamic-near-east": {"roles": ["scholar"], "reason": {"en": "After the sack in 1258 manuscript production resumed in Baghdad. Only readers might bridge the break. This does not identify a surviving administrative archive.", "cs": "Po vyplenění Bagdádu roku 1258 se obnovila výroba rukopisů. Návaznost připouštíme u čtenářů. Dochování konkrétního úředního archivu z toho neplyne."}},
+    "inca-cusco>andean-colonial": {"roles": ["official"], "reason": {"en": "Some Indigenous authorities continued to use khipus. The colonial office is an imperfect proxy for these custodians.", "cs": "Některé domorodé autority dál používaly kipu. Role úředníka je jen přibližnou náhradou za tyto správce."}},
+    "triple-alliance-subjects>nahua-new-spain": {"roles": ["official", "scholar"], "reason": {"en": "The 1531 codex indicates Nahua record keeping under colonial government. It does not show that the full tributary geography survived.", "cs": "Kodex z roku 1531 dokládá vedení záznamů u Nahuů pod koloniální správou. Nevíme, zda se dochovala znalost všech poplatných oblastí."}},
+    "jomon>yayoi-kofun": {"roles": [], "reason": {"en": "Ancestry is not evidence that a particular tradition was taught.", "cs": "Příbuznost sama nedokládá předání konkrétní tradice."}},
+    "al-andalus>medieval-latin-europe": {"roles": ["scholar"], "reason": {"en": "Translation at Toledo illustrates specialist access before 1492. It cannot demonstrate retention by every household after the fall of Granada.", "cs": "Překlady v Toledu ukazují přístup vzdělanců před rokem 1492. Nevypovídají o tom, co si po pádu Granady uchovaly domácnosti."}},
+    "malay-world>manila-bay": {"roles": ["merchant"], "reason": {"en": "A populated harbour preceded the Spanish capital. Continued commerce is more plausible than continuity of the court.", "cs": "Přístav byl osídlený už před vznikem španělského hlavního města. Pokračování obchodu je lépe představitelné než kontinuita dvora."}},
+    "mali>songhai": {"roles": ["merchant", "scholar"], "reason": {"en": "Change of rule on the Niger. Mobile traders and manuscript users may have maintained links across it.", "cs": "Při změně vlády na Nigeru mohli vztahy udržovat cestující kupci a uživatelé rukopisů."}},
+    "gao-port>songhai": {"roles": ["merchant"], "reason": {"en": "Gao remained a trade centre. A port does not transfer all its knowledge to the wider realm.", "cs": "Gao zůstalo obchodním centrem. Znalosti přístavu nelze přenést na celé království."}},
+    "songhai>amazigh": {"roles": ["merchant", "scholar"], "reason": {"en": "Saharan travel and books support contact between specialists. Shared territory does not demonstrate population succession.", "cs": "Cesty přes Saharu a knihy dokládají kontakty specialistů. Překryv území nedokládá nástupnictví obyvatel."}},
+    "amazigh>songhai": {"roles": ["merchant", "scholar"], "reason": {"en": "Saharan travel and books support contact between specialists. Shared territory does not demonstrate population succession.", "cs": "Cesty přes Saharu a knihy dokládají kontakty specialistů. Překryv území nedokládá nástupnictví obyvatel."}},
+    "mali>amazigh": {"roles": ["merchant", "scholar"], "reason": {"en": "Saharan travel and books support contact between specialists. Shared territory does not demonstrate population succession.", "cs": "Cesty přes Saharu a knihy dokládají kontakty specialistů. Překryv území nedokládá nástupnictví obyvatel."}},
+    "amazigh>mali": {"roles": ["merchant", "scholar"], "reason": {"en": "Saharan travel and books support contact between specialists. Shared territory does not demonstrate population succession.", "cs": "Cesty přes Saharu a knihy dokládají kontakty specialistů. Překryv území nedokládá nástupnictví obyvatel."}},
+    "christian-nubia>amazigh": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}},
+    "amazigh>christian-nubia": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}},
+    "kerma-kush>amazigh": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}},
+    "tibetan>song-china": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}},
+    "china-divided-tang>tibetan": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}},
+    "carthage>roman-italy": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}},
+    "bantu-farmers>swahili": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}},
+    "bantu-farmers>kongo": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}},
+    "delhi-mughal>calicut-port": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}},
+    "maya>nahua-new-spain": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}},
+    "plains-peoples>mississippian": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}},
+    "plains-peoples>caddoan-peoples": {"roles": [], "reason": {"en": "Overlapping regional outlines do not identify a transmitting group.", "cs": "Z překryvu regionálních obrysů nelze určit skupinu, která by zprávu předala."}}
+  }
 }

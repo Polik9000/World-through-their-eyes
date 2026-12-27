@@ -110,6 +110,14 @@ describe('Who inherits the memory when a society ends', () => {
   it('the same people under a new rule keep it', () => {
     expect(after({ lineages: lineages({ new_rule: ['alpha>beta'] }) })).toEqual(['probable', 'probable', 'hypothetical', 'hypothetical', null])
   })
+  it('limits passage to the selected audience even with a reference, including a second transition', () => {
+    const links = lineages({new_rule:['alpha>beta','beta>gamma']})
+    const chain = [alpha,{...beta,to:209},zone('gamma',['a'],210,600)]
+    for (const allowed of [true,false]) {
+      links.limits = { 'alpha>beta':{roles:allowed?['merchant']:['official'],reason:both('specific recipients')} }
+      expect(after({lineages:{...links}},chain,[201,211])).toEqual(allowed?['hypothetical','hypothetical']:[null,null])
+    }
+  })
   it('a link without evidence cannot justify a probable memory, even inside a chain', () => {
     for (const name of ['part_of', 'new_rule']) {
       const links = lineages({[name]: ['alpha>beta','beta>gamma']}, {refs:{'alpha>beta':['test']}})

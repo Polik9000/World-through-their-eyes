@@ -15,7 +15,10 @@ import access from '../../../data/knowledge/modern-access.json'
 import sources from '../../../data/knowledge/sources.json'
 
 /** One leg of an exchange network: two areas whose people dealt with each other directly. Direction runs from the observer to the place they may know. */
-export interface Leg { direction: 'both' | 'a-knows-b' | 'b-knows-a'; a: string; b: string; from?: number; to?: number; contact?: Contact; refs?: string[]; note?: Text }
+export interface Leg {
+  /** A particular report, an itinerary or goods give context, not a population-wide rating. */
+  scope?: 'report' | 'route' | 'material'
+  direction: 'both' | 'a-knows-b' | 'b-knows-a'; a: string; b: string; from?: number; to?: number; contact?: Contact; refs?: string[]; note?: Text }
 export interface NetworkLegs {
   legs: Leg[]
   /** Only people of these areas may start from here: an endpoint elsewhere does not join by proximity. */
@@ -33,6 +36,8 @@ export type LineageKind = 'same' | 'successor' | 'mixed' | 'replaced'
 export interface Homeland { areas: string[]; from: number; to: number; tier: ReconTier; /** Weaker for ordinary inhabitants where many of them had other origins. */ commoner?: ReconTier; text: Text; refs: string[] }
 export interface Lineages {
   classes: Record<string, { kind: LineageKind; text: Text }>; newcomers: string[]; homelands: Record<string, Homeland[]>
+  /** Only the named roles may bridge the break, always hypothetically. An empty list closes the link. */
+  limits?: Record<string, { roles: RoleId[]; reason: Text }>
   links: Record<string, string[]>; refs?: Record<string, string[]>
 }
 

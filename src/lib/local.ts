@@ -471,7 +471,7 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
   let ancestry: Lineage | null = null, remembered = new Map<string, Retained>(), recorded = new Map<string, HeldFeature>(), suppressed: Suppressed[] = [], horizon = now.horizon
   if (evidence === 'reconstruction') {
     // 4. Living memory of what these people, or the society they continue, knew within the last few generations.
-    ancestry = lineage(S, model, zone, year, model.params.livingMemoryYears, pos)
+    ancestry = lineage(S, model, zone, year, model.params.livingMemoryYears, pos, role)
     const ends = new Map<Forebear, number[]>()
     const memory = remember({ model, S, people: ancestry.people, year, role, areas: now.homeAreas, pos, wanted: (id, tier) => outranks(tier, features.get(id)),
       ends: (f, from, to) => { let all = ends.get(f); if (!all) ends.set(f, all = endsOf(ctx, f.zone, role, pos)); return [...new Set([...all, ...(f.link === 'own' ? [] : [f.to])])].filter(y => y >= from && y <= to) },
@@ -537,7 +537,7 @@ export function observerChangeYears(ctx: LocalCtx, zone: Zone, pos?: Pos, role?:
     for (const id of new Set(zone.areaIds.flatMap(a => [...neighboursOf(S, model).get(a) ?? []]))) for (const ph of areaOf(S, id)!.phases) ys.add(ph.from)
     // Whatever ends, for these people or for the ones they descend from, fades in two steps. Where the walk back stops, it starts again for those who lived here earlier.
     for (let y = nextYear(zone.to); y > zone.from;) {
-      const { people, stop } = lineage(S, model, zone, y, yearsBetween(zone.from, y) + livingMemoryYears, pos)
+      const { people, stop } = lineage(S, model, zone, y, yearsBetween(zone.from, y) + livingMemoryYears, pos, role)
       for (const f of people) for (const e of [...endsOf(ctx, f.zone, role, pos), f.to]) if (e <= f.to)
         for (const year of [nextYear(e), addYears(e, witnessYears + 1), addYears(e, livingMemoryYears + 1)]) ys.add(year)
       if (!stop || stop.year >= y) break

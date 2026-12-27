@@ -16,6 +16,11 @@ function check([place, years, roles, targets, expected]: Row) {
   for (const year of years) for (const r of roles) {
     const o = observe(PLACES[place], year, ROLE[r])
     if (!o) { wrong.push(`${year}: nobody lives here`); continue }
+    if (expected === 'no regional link') {
+      for (const t of list(targets)) expect(answer(o, t)).toBe('no')
+      expect(answer(o,'mecca')).toBe('hypothetical record')
+      continue
+    }
     if (expected === 'no') { const known = anythingAbout(o, list(targets)); if (known.length) wrong.push(`${year} ${ROLE[r]} knows ${known.join(', ')}`); continue }
     for (const t of list(targets)) { const got = answer(o, t); if (!got.startsWith(expected)) wrong.push(`${year} ${ROLE[r]} ${t}: ${got}`) }
   }

@@ -582,6 +582,7 @@ export const en = {
   lifeFromRecord: "An earlier account concerning this society.",
   lifeNetwork: "The model uses the {name} network during {from} – {to}. A reference about the network may cover only part of its connections.",
   lifeContact: "The model uses contact through {name} during {from} – {to}.",
+  lifeLimitedLeg: 'Evidence concerns a particular contact, route or movement of goods. Direction, duration and audience remain estimates.',
   lifeUncitedLeg: "At least one link on this route lacks its own source. The route can support only a hypothesis.",
   lifeWeakTransfer: "Continuity between these communities is uncertain or lacks a specific source. Transmission remains a hypothesis.",
   lifeDirect: "The model assumes direct contact along {path}.",

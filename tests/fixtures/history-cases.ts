@@ -228,6 +228,9 @@ export const CASES: [title: string, rows: Row[]][] = [
 // compare engines against CASES above, including the superseded expectations.
 export const releaseCases: typeof CASES = CASES.map(([title, rows]) => [title, rows.flatMap((row): Row[] => {
   const [place, years, roles, targets, expected] = row
+  if (place === 'Athens' && targets === 'gaul-france') return [[place, years, roles, targets, 'hypothetical network', 'Attic pottery is not evidence for the knowledge of all Athenian merchants']]
+  if (place === 'Tahiti' && years[0] === 900) return [[place, years, roles, targets, 'no', 'before the shorter settlement chronology used for this route']]
+  if (place === 'Calicut' && years[0] === 1300 && targets === 'south-china') return [[place, years, roles, targets, 'hypothetical network', 'before the local port witness of 1342']]
   // The earlier labels stay in CASES for comparison. These replacements test
   // explicit evidence constraints, not the historical truth of any estimate.
   // Keep the original questions. A network without pair-level support can
@@ -240,6 +243,7 @@ export const releaseCases: typeof CASES = CASES.map(([title, rows]) => [title, r
     return years.flatMap(y => (typeof targets === 'string' ? targets.split(' ') : targets).map((t): Row => {
       const local = near.includes(place + '/' + t) || (place === 'London' && y === -300)
       if (local) return [place,[y],roles,t,'probable adjacent','separate estimate from nearby land']
+      if (place === 'Kilwa' && t === 'arabia') return [place,[y],roles,t,'no regional link','Muza crews are not evidence of the reverse view from Kilwa, prayer still supplies Mecca']
       if (place === 'Luoyang') return [place,[y],roles,t,'hypothetical information','dated channel takes priority at equal strength']
       return [place,[y],roles,t,'hypothetical network','the route lacks specific evidence for a stronger claim']
     }))

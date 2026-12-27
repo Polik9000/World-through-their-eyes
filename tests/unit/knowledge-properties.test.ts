@@ -1,5 +1,5 @@
 // What must hold everywhere, not only in the cases somebody thought of (those are in knowledge-history.test.ts): one person in every region of the atlas,
-// at nine moments of history, in every occupation. The rules and their sources are in docs/KNOWLEDGE_DIFFUSION.md.
+// at ten moments of history, in every occupation. The rules and their sources are in docs/KNOWLEDGE_DIFFUSION.md.
 import { beforeAll, describe, expect, it } from 'vitest'
 import { figureAt, figureChangeYears } from '../../src/lib/figure'
 import { MODEL, PARAMETERS, paramsWith, type Params } from '../../src/lib/knowledge/model'
@@ -10,7 +10,7 @@ import { activeAt, type Channel, type Pos } from '../../src/lib/settlement'
 import { addYears, yearsBetween } from '../../src/lib/years'
 import { AFRICA, AMERICAS, anythingAbout, ASIA, atlas, ctx, EUROPE, featureOf, geometry, land, observe, OCEANIA, OLD_WORLD, S, SPOTS, strength } from '../fixtures/atlas-world'
 
-const YEARS = [-2500, -300, 800, 1200, 1491, 1700, 1850, 1950, 2026]
+const YEARS = [-2500, -300, 800, 1200, 1491, 1700, 1801, 1850, 1950, 2026]
 interface Seen { spot: string; year: number; role: RoleId; o: Observer }
 let seen: Seen[] = []
 beforeAll(() => { seen = [...SPOTS].flatMap(([spot, pos]) => YEARS.flatMap(year => ROLES.flatMap(role => { const o = observe(pos, year, role); return o ? [{ spot, year, role, o }] : [] }))) })

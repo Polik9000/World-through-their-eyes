@@ -1,8 +1,10 @@
 # How knowledge arises, travels, lasts and ends / Jak znalost vzniká, putuje, trvá a končí
 
-English first, [česky níže](#česky). The [independent audit](audits/PR24_INDEPENDENT_AUDIT.md) supersedes the [development report](audits/KNOWLEDGE_MODEL_REPORT.md).
+English first, [česky níže](#česky). See the [current evaluation](audits/PR24_HISTORICAL_REVISION.md), [prior independent audit](audits/PR24_INDEPENDENT_AUDIT.md) and [initial development report](audits/KNOWLEDGE_MODEL_REPORT.md).
 
 ## English
+
+**Opt in at the figure.** This chapter describes the experimental reconstruction (`kd=1` in the URL fragment). Without that flag the interface uses one current leg, no inherited or stored knowledge layer, and the regional calendar in `classicHorizon.ts`. Both versions share the corrected direct graph, labelled events, place and role filters, and the same strict documentary mode. The default therefore differs from the earlier main branch. Research scripts request the full model unless they set `LocalCtx.classic`. See [measurements and limitations](audits/PR24_HISTORICAL_REVISION.md).
 
 ### What the model answers
 
@@ -52,7 +54,7 @@ An exchange network is a graph. Its nodes are regions and its edges are **legs**
 
 A leg requires a direction. `a-knows-b` permits an observer at A to hear about B, `b-knows-a` permits the reverse, and `both` explicitly assumes reciprocity. An origin list also limits entry. Intersect the network, both memberships, the leg and each uninterrupted settlement phase. A gap prevents relaying an older report. Without individual dates, the whole intersection is used. Network references alone do not establish all pairs or their dates. The explanation follows the chosen legs, including older links used by an intermediary.
 
-For merchants, a probable network estimate requires a source for the specific direct leg. Otherwise the route supports at most a hypothesis, including entry by proximity. A separate estimate such as local proximity can be stronger. Officials and scholars may have heard of them. Being a traveller or an ordinary inhabitant gives no share in a network. Goods prove less than people: in spite of 150 years of search the first Mesoamerican object from a Mississippian site is [one obsidian scraper](https://cambridge.org/core/journals/american-antiquity/article/abs/mesoamerican-origin-for-an-obsidian-scraper-from-the-precolumbian-southeastern-united-states/37C219AA6EF9025FAC4B3C116BC3EB57), so the atlas abstains for a merchant in Cahokia asked about Mexico.
+For merchants, a probable network estimate requires a source for the specific direct leg. Otherwise the route supports at most a hypothesis, including entry by proximity. A separate estimate such as local proximity can be stronger. Officials and scholars may have heard of them. Being a traveller or an ordinary inhabitant gives no share in a network. The provenance ledger distinguishes a route, a report and movement of objects. All three are capped at hypothetical. A material link also loses the strength needed for a second leg. A pair reference can concern only one episode within the interval. Read the note for its period and direction. One example of an object that cannot establish a full route from Mexico to Cahokia is [one obsidian scraper](https://cambridge.org/core/journals/american-antiquity/article/abs/mesoamerican-origin-for-an-obsidian-scraper-from-the-precolumbian-southeastern-united-states/37C219AA6EF9025FAC4B3C116BC3EB57), so the atlas abstains for a merchant in Cahokia asked about Mexico.
 
 The mechanisms do not feed each other. What somebody has from a contact, from memory or from a book never opens a further leg.
 
@@ -62,9 +64,15 @@ Around the figure people know what lies within their [everyday reach](LOCAL_PERS
 
 ### Centres, offices and envoys
 
-`hubs.json` lists dated links that belong to a place or to a whole society: the harbours of Alexandria, Calicut and Malacca, the governors of the Roman provinces, the Amarna letters, Han envoys to the Western Regions, the king of Kongo and Lisbon. Each has a source, first and last year, regions it concerned and a strength for each occupation. An occupation that is not listed learns nothing from it, unless the reader switches on wider access to news, and then only as *possible*. The [contacts of the atlas](CONTACTS.md) work the same way.
+Each `event` has a site, a bounded window, sources and an explicit hypothetical audience. Enhanced access cannot add a role. A regional target does not create continental awareness. An event can name a continent explicitly. A story may show an event alongside a stronger local estimate. The event cannot certify that estimate.
+
+`audiences.json` binds existing claim IDs to one source, zone, site, role and year. The group behind the Brazilian decree qualifies for direct group evidence only on its own published terms. Context and named testimony stay hypothetical, never available in strict mode or for automatic retelling. Dates must respect both the evidence date and the first documented year. A positionless regional comparison cannot see the site. No group gains an entire social perspective by association.
+
+`hubs.json` lists dated links that belong to a place or to a whole society: the harbours of Alexandria, Calicut and Malacca, the governors of the Roman provinces, the Amarna letters, Han envoys to the Western Regions, the king of Kongo and Lisbon. Each has a source, first and last year, regions it concerned and a strength for each occupation. For general channels without an event tag an occupation that is not listed learns nothing from it, unless the reader switches on wider access to news, and then only as *possible*. The [contacts of the atlas](CONTACTS.md) work the same way.
 
 ### The end of a contact is not forgetting
+
+For 24 explicit transitions `lineages.limits` either blocks inheritance (empty role list) or requires a listed audience and caps the result at hypothetical. This applies to nested groups too. Every missing pair source weakens the chain. Archaeological affinity, a new government or continuing occupation alone cannot identify readers of an earlier document.
 
 When a contact, a trade leg, an office or a society ends, the model keeps what people knew:
 
@@ -125,15 +133,17 @@ Select a place that is only estimated. The panel says where the knowledge came f
 All texts need English and Czech. Every reference is an id from `sources.json`, from the bibliography of the atlas or from its sources. `npm run data:validate` checks ids, years, languages, unknown regions and societies, overlapping dates and missing sources.
 
 * **A text, map or tradition** goes to `carriers.json`: what it is, what it names (`sources` for works that claims already quote, `places` for others) and for each copy a community, occupations and dated events. Add an `end` only with a source.
-* **A centre, an office or an embassy** goes to `hubs.json`: societies or regions, first and last year, targets, a strength for each occupation, source and one or two sentences of context. A contact with a single dated event at a place belongs to [`contacts.json`](CONTACTS.md#adding-and-testing-a-direction).
+* **A centre, an office or an embassy** goes to `hubs.json`: societies or regions, first and last year, targets, a strength for each occupation, source and one or two sentences of context. Use a local `event` for a narrowly attributed report with fixed roles and a place. Contacts with a separate reader and directions belong to [`contacts.json`](CONTACTS.md#adding-and-testing-a-direction).
 * **A trade link** goes to `legs.json` under its network. Say from when and why. Both regions must be members of the network in `data/settlement/networks.json`.
 * **A new society** needs one line in `lineages.json` for the society that lived there before it.
 * **A documented loss** goes to `losses.json`.
 * Add a case that must hold and one that must not to `tests/fixtures/history-cases.ts`, with the reason.
 
-Use `npm test` for regression tests, `npm run knowledge:compare -- origin/main` for development cases and hidden claims, `npm run knowledge:sensitivity` for assumptions, and `npm run knowledge:external -- origin/main a410e3c` for the separately frozen historical probes. Fetch the comparison refs and run `npm run data:build` first.
+Use `npm test` for regression tests, `npm run knowledge:compare -- origin/main` for development cases and hidden claims, `npm run knowledge:sensitivity` for assumptions, and `npm run knowledge:external -- d7ff63e e247842` for the old probes now used in development. Run `node scripts/knowledge/score-sealed.mjs` to score the archived first evaluation of the new set. Fetch the comparison refs and run `npm run data:build` first.
 
 ## Česky
+
+**Zapnutí v detailu panáčka.** Tato kapitola popisuje experimentální rekonstrukci (`kd=1` ve fragmentu odkazu). Výchozí režim pracuje s jedním právě aktivním úsekem a regionálním kalendářem v `classicHorizon.ts`. Nezapočítává živou paměť ani dodatečnou vrstvu uchovaných záznamů. Zpřesněné přímé vazby, místní události, kontrolu rolí a režim Pouze doložené mají obě verze společné. Výchozí stav proto není totožný s dřívějším mainem. [Měření a meze](audits/PR24_HISTORICAL_REVISION.md).
 
 ### Na co model odpovídá
 
@@ -178,9 +188,17 @@ Kolem panáčka znají lidé to, co leží v jejich [běžném dosahu](LOCAL_PER
 
 ### Střediska, úřady a poslové
 
-`hubs.json` obsahuje datované vazby místa nebo celé společnosti: přístavy Alexandrie, Kalikat a Malakka, místodržící římských provincií, amarnské dopisy, posly Chanů do Západních krajů, konžského krále a Lisabon. Každá má pramen, první a poslední rok, oblasti, kterých se týkala, a stupeň pro každou roli. Role, která v seznamu není, z ní nic nemá. Jen při volbě rozšířeného přístupu ke zprávám k ní může patřit jako *možná*. Stejně fungují [kontakty atlasu](CONTACTS.md).
+Událost označená `event` má místo, období, prameny a vyjmenované příjemce. Podporuje nanejvýš hypotézu. Ani rozšířený přístup nepřidá další roli. Povědomí o světadílu musí mít vlastní cíl. Vedle události může atlas uvést silnější odhad z jiného důvodu.
+
+V `audiences.json` je každé tvrzení omezené identifikátorem, zdrojem, zónou, místem, rolí a rokem. Příslušným brazilským úřadům lze přiznat znalost zveřejněných zastávek. Kontext i konkrétní osobní svědectví zůstávají hypotézami mimo přísný režim a automatické předávání. Rozhoduje pozdější z dat prvního doložení a pramene. Regionální porovnání bez bodu místní podmínku nesplní.
+
+U síťových vazeb může pramen dokládat trasu, zprávu nebo přesun předmětu. Všechny tři případy dovolují nanejvýš hypotézu. Pouhý přesun předmětu neumožní druhý krok. Jedna citovaná událost často pokrývá jen část časového rozmezí. Směr a dobu je proto třeba číst s poznámkou u vazby.
+
+`hubs.json` obsahuje datované vazby místa nebo celé společnosti: přístavy Alexandrie, Kalikat a Malakka, místodržící římských provincií, amarnské dopisy, posly Chanů do Západních krajů, konžského krále a Lisabon. Každá má pramen, první a poslední rok, oblasti, kterých se týkala, a stupeň pro každou roli. U obecných vazeb bez označení `event` získá role mimo seznam nejvýše hypotézu, a to jen při rozšířeném přístupu ke zprávám. Stejně fungují [kontakty atlasu](CONTACTS.md).
 
 ### Konec kontaktu není zapomenutí
+
+U 24 přechodů mezi společnostmi `lineages.limits` předání buď zastavuje, nebo je připouští jen u vyjmenovaných rolí a nejvýše jako hypotézu. Omezení platí i pro skupiny uvnitř větší společnosti. Chybějící pramen k jedinému přechodu oslabuje celý řetězec. Příbuznost ani trvání osídlení neurčují, kdo uměl číst starší dokument.
 
 Když skončí kontakt, obchodní úsek, úřad nebo společnost, model si nechá to, co lidé věděli:
 
@@ -241,10 +259,10 @@ Vyberte místo, které je jen odhadem. Panel řekne, odkud znalost pochází, ku
 Všechny texty musí být anglicky i česky. Odkazy jsou identifikátory ze `sources.json`, z bibliografie atlasu nebo z jeho pramenů. `npm run data:validate` kontroluje identifikátory, roky, oba jazyky, neznámé oblasti a společnosti, překryvy dat a chybějící prameny.
 
 * **Text, mapa nebo tradice** patří do `carriers.json`: co to je, co zmiňuje (`sources` u děl, která už tvrzení citují, `places` u ostatních) a u každého opisu společenství, role a datované události. Konec (`end`) jen s pramenem.
-* **Středisko, úřad nebo poselstvo** patří do `hubs.json`: společnosti nebo oblasti, první a poslední rok, cíle, stupeň pro každou roli, pramen a jedna až dvě věty souvislostí. Kontakt s jedinou datovanou událostí na jednom místě patří do [`contacts.json`](CONTACTS.md#adding-and-testing-a-direction).
+* **Středisko, úřad nebo poselstvo** patří do `hubs.json`: společnosti nebo oblasti, první a poslední rok, cíle, stupeň pro každou roli, pramen a jedna až dvě věty souvislostí. U místní zprávy s pevně vymezenými příjemci použijte `event`. Kontakty s vlastním přehledem a směry patří do [`contacts.json`](CONTACTS.md#adding-and-testing-a-direction).
 * **Obchodní vazba** patří do `legs.json` ke své síti. Uveďte odkdy a proč. Obě oblasti musí být členy sítě v `data/settlement/networks.json`.
 * **Nová společnost** potřebuje v `lineages.json` řádek ke společnosti, která na místě žila před ní.
 * **Doložená ztráta** patří do `losses.json`.
 * Do `tests/fixtures/history-cases.ts` přidejte případ, který musí platit, a případ, který platit nesmí, s důvodem.
 
-Regrese spustí `npm test`, vývojové případy a skrytá tvrzení porovná `npm run knowledge:compare -- origin/main`, citlivost změří `npm run knowledge:sensitivity`. Oddělené historické sondy spustí `npm run knowledge:external -- origin/main a410e3c`. Nejprve načtěte porovnávané revize a spusťte `npm run data:build`.
+Regrese spustí `npm test`, vývojové případy a skrytá tvrzení porovná `npm run knowledge:compare -- origin/main`, citlivost změří `npm run knowledge:sensitivity`. Původní sondy už patří k vývojovým případům. Spustí je `npm run knowledge:external -- d7ff63e e247842`. První uložené výsledky nové sady vyhodnotí `node scripts/knowledge/score-sealed.mjs`. Nejprve načtěte porovnávané revize a spusťte `npm run data:build`.

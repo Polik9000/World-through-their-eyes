@@ -1,5 +1,9 @@
 # Continental awareness after 1800
 
+**Two settings.** The default uses the original [editorial windows](../data/settlement/modern-windows.json) with role, approximate distance, local exceptions and polar timing in [classicHorizon.ts](../src/lib/classicHorizon.ts). These are scenario dates. The statistical method below is exclusive to the optional beta. Both accept explicitly targeted local reports. [Six benchmark years and five roles](audits/knowledge-model/modern-grid.md) are measured separately for main, the audited branch, the new default and the new beta.
+
+From 2000 the beta can append ITU national internet use to the explanation of an education estimate. Select the most recent observation per country no later than the observer year, at most two years old, and show the dates, country count and range. This indicator covers the population, while the education indicators cover ages 15 and up. Do not mix their denominators. It has no effect on a tier or target and cannot fill a schooling gap. At 2026 no observation later than 2025 is available. The separate school estimate still uses the 2020 decade row.
+
 [Česky níže](#česky). [Data credits and reproducible extraction](LICENSING.md#regional-statistics-in-the-release-tree).
 
 A continent means possible awareness of its existence. Neither national figures nor a picture of the whole world establish geographical knowledge for a person, a route or an individual settlement. Estimates never enter Documented only.
@@ -12,6 +16,10 @@ A continent means possible awareness of its existence. Neither national figures 
 * The 95 areas are coarse geographical groupings. Country membership is a proxy, not a historical border. No subnational, language, school-curriculum or within-country distribution is inferred. Greenland has no usable national series here. The spectrum from weak access to near-universal schooling should not be read as measuring awareness of all continents simultaneously.
 
 ## Česky
+
+Výchozí zobrazení používá původní redakční kalendář s úpravou podle role, vzdálenosti a místních výjimek. Následující statistická metoda patří volitelné betě. V obou režimech mohou působit datované místní zprávy. [Srovnání šesti let a pěti rolí](audits/knowledge-model/modern-grid.md) rozlišuje čtyři verze.
+
+Od roku 2000 může beta ve vysvětlení školního odhadu doplnit podíl obyvatel používajících internet podle ITU. Pro každou zemi bere poslední tehdy známý údaj starý nejvýše dva roky a uvádí roky, počet zemí a rozsah. Podíl se vztahuje na celou populaci. Školní ukazatele se týkají věku 15+. Dostupnost internetu nezvyšuje jistotu ani nedoplňuje chybějící výuku. Pro rok 2026 jsou internetové údaje nejvýše z roku 2025 a školní řada zůstává u desetiletí začínajícího rokem 2020.
 
 Podbarvení světadílu vyjadřuje odhad, že o něm člověk mohl slyšet. Neříká, že znal konkrétní pobřeží, město nebo trasu. V režimu Pouze doložené se tato vrstva nezobrazuje.
 

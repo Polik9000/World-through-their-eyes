@@ -4,6 +4,8 @@ English first, česky níže. / Both versions describe the same model.
 
 ## English
 
+**Scope of the experiment.** The default reconstruction has one current network leg. Turn on *Knowledge diffusion · experimental beta* in the figure details for relays, memory, retained sources and statistical education ranges. The following descriptions of those mechanisms refer to that option. Both settings use [the same group and site checks](KNOWLEDGE_DIFFUSION.md) in documentary mode.
+
 ### The idea
 
 Place the figure anywhere in the world, pick a year, and the atlas shows the world as a **historically informed local inhabitant** of that place and time could have known it. It does not show the nearest famous traveller, and it never keeps the previous perspective when the place changes. The perspective is **derived** from place + year + role + evidence mode (`src/lib/figure.ts`); it is not stored and not patched by an effect, which is what caused the old bugs (see `docs/audits/LOCAL_PERSPECTIVE_REPORT.md`).
@@ -68,7 +70,7 @@ A traveller has the same mobility scale as a merchant. Travel alone gives no tra
 
 **Comparison.** Local observers share the role, access setting and evidence filter. A uses the figure’s coordinates when the figure drives the view. B has no coordinates. For a regional selection, B uses the society’s home areas and neighbours and skips channels with a site radius. Even two views of the same society in the same year can therefore differ. To test a particular location, place the figure there on A. Choosing a documentary perspective bypasses the local model on that side.
 
-With baseline access, an absent role means context only. Restricted access suppresses the information layer while preserving local distance, exchange and documentary evidence. Connected access adds missing links at most as hypotheses. These are deliberately contrasting scenarios. They cannot establish reception, personal experience, literacy or comprehension. Only a source claim can count as documented. A date on a channel bounds a scenario and need not be the first or last year of a real connection. The [report](audits/FIGURE_2026.md) gives examples, caveats and comparisons.
+With baseline access, an absent role means context only. Restricted access suppresses the information layer while preserving local distance, exchange and documentary evidence. Connected access can add hypotheses for general channels. The role list of a specific event or named audience stays closed. These are deliberately contrasting scenarios. They cannot establish reception, personal experience, literacy or comprehension. Only a source claim can count as documented. A date on a channel bounds a scenario and need not be the first or last year of a real connection. The [report](audits/FIGURE_2026.md) gives examples, caveats and comparisons.
 
 ### Modes and reliability
 
@@ -98,6 +100,8 @@ Edit the generators' output files under `data/settlement/` (`areas.json`, `zones
 
 ## Česky
 
+**Rozsah experimentu.** Ve výchozí rekonstrukci je přístupný jeden aktuální síťový úsek. V detailu panáčka lze zapnout *Přenos znalostí · experimentální beta*. Následující popis zprostředkování, paměti, uchovaných záznamů a statistik vzdělávání platí pro tuto volbu. V režimu Pouze doložené se v obou případech uplatní [stejná kontrola skupiny a místa](KNOWLEDGE_DIFFUSION.md#česky).
+
 ### Myšlenka
 
 Umístěte panáčka kamkoli na světě, zvolte rok a atlas ukáže svět tak, jak ho mohl znát **historicky informovaný místní obyvatel** toho místa a doby. Neukazuje nejbližšího slavného cestovatele a při změně místa si nikdy neponechá předchozí perspektivu. Perspektiva se **odvozuje** z místa + roku + role + režimu dokladů; neukládá se a nepřepisuje ji žádný efekt (příčinu starých chyb popisuje `docs/audits/LOCAL_PERSPECTIVE_REPORT.md`).
@@ -126,7 +130,7 @@ Rok 1800 zůstává posledním rokem původního modelu. Od roku 1801 má každ�
 
 Cestovatel má stejný dosah cest jako obchodník. Jeho účast v obchodní síti však vyžaduje další podklad. Ve Filadelfii v letech 1800 a 1806 podporují dopisy u cestovatele hypotézu o povědomí o Británii. Politické nástupnictví samo tuto jistotu nezvýší. Starší odkazy s `rl=merchant` zachovávají obchodníka. Samostatnou roli cestovatele určuje `rl=traveller`. Nastavení přístupu ke zprávám platí při porovnání pro obě místní perspektivy.
 
-Přístup k dopisům, mapám, tisku, výuce, vysílání a internetu se počítá zvlášť. Vazba platí pro zvolené společenství, oblast nebo mezinárodní příklad v určitém období. Zpráva z jednoho přístavu neotevírá všechny jeho další kontakty. Po konci vazby ji ještě [jednu až tři generace](KNOWLEDGE_DIFFUSION.md#konec-kontaktu-není-zapomenutí) drží živá paměť. Při volbě „Podle role“ rozhoduje tabulka u konkrétní vazby. „Bez přístupu“ vypne tuto vrstvu zpráv. Místní pohyb a výměnné sítě zůstanou. „Rozšířený přístup“ doplní další možnosti nejvýše jako hypotézy. Záznam o dostupnosti média nedokládá, kdo zprávu přijal nebo jí rozuměl. [Příklady, srovnání a limity](audits/FIGURE_2026.md).
+Přístup k dopisům, mapám, tisku, výuce, vysílání a internetu se počítá zvlášť. Vazba platí pro zvolené společenství, oblast nebo mezinárodní příklad v určitém období. Zpráva z jednoho přístavu neotevírá všechny jeho další kontakty. V betě může po konci vazby zprávu ještě [jednu až tři generace](KNOWLEDGE_DIFFUSION.md#konec-kontaktu-není-zapomenutí) držet živá paměť. Při volbě „Podle role“ rozhoduje tabulka u konkrétní vazby. „Bez přístupu“ vypne tuto vrstvu zpráv. Místní pohyb a výměnné sítě zůstanou. „Rozšířený přístup“ může doplnit hypotézy u obecných vazeb. U zvlášť vymezených událostí a skupin seznam rolí nerozšiřuje. Záznam o dostupnosti média nedokládá, kdo zprávu přijal nebo jí rozuměl. [Příklady, srovnání a limity](audits/FIGURE_2026.md).
 
 ### Režimy
 

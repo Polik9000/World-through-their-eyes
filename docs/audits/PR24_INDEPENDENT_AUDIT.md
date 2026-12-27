@@ -1,5 +1,7 @@
 # Nezávislý audit inferenčního enginu v PR #24
 
+> Historický stav do `e247842`. Původní verdikt a měření zůstávají níže. Následuje [revize s novou uzavřenou sadou, výsledky a rozhodnutím o betě](PR24_HISTORICAL_REVISION.md).
+
 27. prosince 2026 · [PR #24](https://github.com/Polik9000/World-through-their-eyes/pull/24) · [tabulky experimentů](knowledge-model/PR24_RESULTS.md) · [metodika](../KNOWLEDGE_DIFFUSION.md#česky)
 
 **Verdikt NO MERGE.** Opravený model lépe zachází s pořadím zpráv, s koncem silného odhadu a s nejistotou. V datech, která jeho autoři znali, obnoví při skrytí tvrzení o 24 regionálních případů víc než main. Na oddělených dokladech ovšem zůstává na 4 z 12 a ani jednou nezachytí cílový region u sedmi diplomatických kontaktů. Jedna ze čtyř shod navíc vzniká přes antický popis Galie. Pro vydání jako historicky přesnější náhrady dosavadní rekonstrukce zatím chybí podklad.

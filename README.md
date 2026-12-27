@@ -23,7 +23,7 @@ In the atlas, open **Discover → Start here** for a ready-made Rome and Han Chi
 
 - **Place or drag the figure.** Choose a role and year. Coordinates can also be entered from settings. On water, before settlement or where the model is missing, the pin stays in place. If there is a nearby modelled point you can move there and undo the move.
 - **Read the evidence.** Select a feature or use the index. The extent of knowledge, its evidential basis and the verification of the passage are separate. *Documented only* removes inferences and estimates from the local map.
-- **Trace a report.** Open *Discover → How news travelled*. Compare Seville in 1493 with northern Hispaniola in 1494. When a contact ends, the [knowledge model](docs/KNOWLEDGE_DIFFUSION.md) keeps the report in living memory, in books or in traditions for a limited time. Select the place, or a place that is missing, to read why it is there and what ended.
+- **Trace a report.** Open *Discover → How news travelled*. Compare Seville in 1493 with northern Hispaniola in 1494. The figure’s details offer **Knowledge diffusion · experimental beta**. With it enabled, try an official in Bangkok (100.5° E, 13.75° N) in 1833, 1834 and 1836. A treaty, a possible memory and an exchange of ratifications give three different explanations. Share the selection with `kd=1` in the URL fragment. [How to interpret this experiment](docs/KNOWLEDGE_DIFFUSION.md).
 - **Compare two perspectives.** Put them side by side or overlay them, link or separate the years and inspect evidence from either side. Only A can use the figure’s coordinates. A regional selection on B omits contacts that require proximity to a particular site.
 - **Follow a journey.** Play Marco Polo, Ibn Battuta, Faxian, Xuanzang or James Cook. Compare movement with the claims attributed to that traveller. The itinerary gives another way to reach crowded stops.
 - **Read a historical map.** Choose [Historical Worldview (Beta)](docs/WORLDVIEW.md) and compare our schematic reconstruction of a specific work with modern geography. The dates select individual maps. They cannot tell us how an entire society imagined the world over time.
@@ -31,11 +31,11 @@ In the atlas, open **Discover → Start here** for a ready-made Rome and Han Chi
 
 ### What changes after 1800?
 
-The [independent audit of the knowledge model](docs/audits/PR24_INDEPENDENT_AUDIT.md) separates development cases from external evidence. Statistics start in 1950. Earlier years rely on other evidence.
+The default view uses regional calendars. The optional beta uses national education data from 1950 and adds dated internet context from 2000. It can miss real connections. In a [locked comparison](docs/audits/PR24_HISTORICAL_REVISION.md) the beta reproduced the intended region, confidence band and type of transmission in **7 of 17** positive probes, unchanged from the audited branch. The [earlier audit](docs/audits/PR24_INDEPENDENT_AUDIT.md) records the starting point.
 
 Place the figure in Rome at 12.5° E, 41.9° N. Try 1900, 1950 and 2000. Cyan means that a source of general information could introduce the existence of a continent. Knowledge of specific places requires a separate explanation. Open the figure details and change access to news to test that assumption. Read about the [regional information model](docs/MODERN.md), [local perspective](docs/LOCAL_PERSPECTIVE.md) and [how knowledge travels, lasts and ends](docs/KNOWLEDGE_DIFFUSION.md).
 
-Český [nezávislý audit](docs/audits/PR24_INDEPENDENT_AUDIT.md) vysvětluje meze odhadů. Statistiky začínají rokem 1950. Začněte posunutím panáčka nebo zadáním souřadnic v nastavení. Rok měňte na časové ose. V nabídce **Objevovat → Kudy putovaly zprávy** si můžete vybrat konkrétní historický kontakt. V režimu **Pouze doložené** může být místní mapa i prázdná. [Revize, snímky před a po a limity modelu](docs/audits/ATLAS_REVIEW.md).
+V detailu panáčka lze zapnout **Přenos znalostí · experimentální beta**. Zkus úředníka v Bangkoku (100,5° v. d., 13,75° s. š.) v letech 1833, 1834 a 1836. V prvním a třetím roce je uvedená konkrétní událost. V prostředním roce beta připouští vzpomínku. Volba **Pouze doložené** oba druhy odhadu skryje. [Výsledky, historické meze a český návod](docs/audits/PR24_HISTORICAL_REVISION.md).
 
 ## How to read the map
 
@@ -55,7 +55,7 @@ A text may document a vague rumour very well. The detail panel therefore separat
 
 ## Dataset at a glance
 
-Development branch snapshot, 26 December 2026. The public link follows the last deployment of the main branch.
+Development branch snapshot, 27 December 2026. The public link follows the last deployment of the main branch.
 
 | Content | Count |
 |---|---:|
@@ -63,7 +63,11 @@ Development branch snapshot, 26 December 2026. The public link follows the last 
 | Historical claims | 682 |
 | Geographical features | 405 |
 | Atlas sources | 174 |
-| Settlement areas / dated information channels | 95 / 111 |
+| Settlement areas / settlement information channels | 95 / 111 |
+| Additional model channels / named audience rules | 66 / 9 |
+| Network legs with their own references / all | 81 / 200 |
+| Society links with their own references / all | 15 / 107 |
+| References in the separate knowledge bibliography | 250 |
 | Local contact events / directions within those channels | 43 / 73 |
 | Contact / modern reference entries (separate bibliographies) | 54 / 16 |
 | Historical Worldview schematics / annotated details | 5 / 15 |
@@ -123,6 +127,7 @@ Historical corrections and contributions are especially welcome. Edit JSON under
 
 The public atlas is a research beta. The development version shown here still requires real-device testing, screen-reader testing and scholarly review.
 
+- [PR #24 historical revision and independent probes](docs/audits/PR24_HISTORICAL_REVISION.md)
 - [Roadmap](ROADMAP.md)
 - [Phase 6 integration and review](docs/audits/PHASE_6_REPORT.md)
 - [Simulated-user usability audit](docs/audits/PERSONA_USABILITY_2026-12.md)

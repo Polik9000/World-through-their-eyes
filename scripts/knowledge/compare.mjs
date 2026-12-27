@@ -5,7 +5,15 @@
 import { atlas, count, geometry, known, openEngine, percent, regionsKnown, ROLES, S, strength, table } from './engines.mjs'
 
 const [older = 'origin/main', newer] = process.argv.slice(2)
-const engines = [await openEngine(older), await openEngine(newer)], tests = newer ? await openEngine() : engines[1]
+// Use 'default' as second argument to audit the UI with the opt-in switch off.
+const right=await openEngine(newer==='default'?undefined:newer)
+if (newer==='default') {
+  const base=right.context
+  right.context=claims=>({...base(claims),classic:true})
+  right.ctx=right.context(atlas.claims)
+  right.name='default'
+}
+const engines = [await openEngine(older),right], tests = newer && newer!=='default' ? await openEngine() : right
 const names = engines.map(e => e.name)
 const { SPOTS, PLACES, featureOf, regionsOf } = await tests.use('/tests/fixtures/atlas-world.ts')
 const { CASES, ROLE } = await tests.use('/tests/fixtures/history-cases.ts')
@@ -71,6 +79,7 @@ const FADING = new Set(['memory', 'record'])
 const schedule = Object.keys(YEARLY).flatMap(place => ROLES.map(role => ({
   place, role, years: new Set(engines.flatMap(e => e.changeYears(PLACES[place], role))),
 })))
+// Set WTTE_LOSSES=1 to audit every strong disappearance at the transition where it happens.
 const gone = engines.map(engine => {
   const out = { total: 0, allFirm: 0, steps: 0, changed: 0, faded: 0, sudden: 0, probable: 0, regional: 0 }
   for (const { place, role, years } of schedule) for (const year of years) {
@@ -79,10 +88,13 @@ const gone = engines.map(engine => {
     out.steps++
     const lost = known(p).filter(([id]) => !o.resolution.features.has(id))
     if (lost.length) out.changed++
-    for (const [, f] of lost) {
+    for (const [id, f] of lost) {
       out.total++
       const firm = ['documented', 'probable'].includes(strength(f))
-      if (firm) out.allFirm++
+      if (firm) {
+        out.allFirm++
+        if (process.env.WTTE_LOSSES === '1') console.error([engine.name,place,year,role,p.zone.id,o.zone.id,id,strength(f),f.primary.claim.recon?.ring ?? 'claim'].join(','))
+      }
       if (year === 1801) out.regional++
       else if (f.status === 'reconstructed' && f.tier === 'hypothetical' && FADING.has(f.primary.claim.recon.ring)) out.faded++
       else { out.sudden++; if (firm) out.probable++ }

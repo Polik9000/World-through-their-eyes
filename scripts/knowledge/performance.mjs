@@ -4,9 +4,12 @@ import { openEngine, ROLES, table } from './engines.mjs'
 
 const engines = []
 try {
-  engines.push(await openEngine(process.argv[2] ?? 'origin/main'))
-  engines.push(await openEngine())
-  const { SPOTS } = await engines[1].use('/tests/fixtures/atlas-world.ts')
+  const revisions=process.argv.slice(2)
+  for(const commit of revisions.length?revisions:['origin/main']) engines.push(await openEngine(commit))
+  const candidate=await openEngine()
+  engines.push(candidate)
+  if (revisions.length > 1) engines.push({...candidate, name:'default',ctx:{...candidate.ctx,classic:true},close:async()=>{}})
+  const { SPOTS } = await candidate.use('/tests/fixtures/atlas-world.ts')
   const years = [-2500, -1000, -300, 100, 600, 1000, 1300, 1491, 1550, 1700, 1790, 1850, 1900, 1950, 2000, 2026]
   const queries = ROLES.flatMap(role => [...SPOTS.values()].flatMap(pos => years.map(year => [pos, year, role])))
   function measure(engine) {
@@ -25,7 +28,9 @@ try {
   }
   const warm = engines.map(e => measure(e)[0]), rows = []
   for (let round = 1; round <= 4; round++) {
-    for (const i of round % 2 ? [0,1] : [1,0]) {
+    const order = engines.map((_,i)=>i)
+    if (round>2 && order.length>2) order.push(...order.splice(0,2))
+    for (const i of round % 2 ? order : order.reverse()) {
       const result = measure(engines[i])
       if (result[0] !== warm[i]) throw Error('Feature count changed between runs')
       rows.push([round, engines[i].name, ...result])

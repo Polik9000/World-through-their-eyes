@@ -12,11 +12,12 @@ import { hearsayKm, roundReach } from '../lib/reach'
 
 /** "Who am I here and now": the local person the figure stands for, what that person probably knew, and how far that can be trusted.
  *  The facts come from three separate layers (who lived here, what is documented, what is estimated); this card keeps them apart. */
-export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role, evidence, result, lang, mode, manual, onAuto, onPick, onFollow, onEvidence, onAccess, onNearest, onScenario, onRemove }: {
+export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role, evidence, result, lang, mode, manual, onAuto, onPick, onFollow, onEvidence, diffusion, onDiffusion, onAccess, onNearest, onScenario, onRemove }: {
   t: T; atlas: Atlas; settlement: Settlement; pos: FigurePos; yearLabel: string; role: RoleId; evidence: Evidence; result: FigureResult; lang: string; mode: string
   /** A hand-made choice: a local society (`local:<zone>`) or a documented perspective id; null = automatic. */
   manual: string | null
   onAuto: () => void; onPick: (zoneId: string) => void; onFollow: (id: string) => void; onEvidence: (e: Evidence) => void; onNearest: (p: Pos & { km: number }) => void
+  diffusion: boolean; onDiffusion: (active:boolean) => void
   onAccess?: (access: import('../lib/local').AccessScenario) => void
   onScenario: (id: string) => void; onRemove: () => void
 }) {
@@ -40,7 +41,12 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
       <header>{loc.status !== 'ok' && !manualDoc ? <span className="fig-no-perspective" role="status" data-testid="no-perspective">
         <strong title={txt(loc.reason,lang)}>{t(loc.status === 'ocean' ? 'fgOcean' : loc.status === 'uninhabited' ? 'fgUnsettled' : 'fgNoPerspTitle')}</strong>
         {result.nearest && <button className="fig-move" data-testid="figure-nearest" title={t('fgGoNearest').replace('{km}', String(result.nearest.km))} onClick={() => onNearest(result.nearest!)}>{t('fgNearestShort')} {result.nearest.km} km</button>}
-      </span> : <strong>{names.length ? t('fgAtPlace').replace('{name}', names[0]).replace('{year}', yearLabel) : t('fgAt').replace('{pos}', formatPos(pos)).replace('{year}', yearLabel)}</strong>}<span className="fig-actions"><button className="linkish fig-toggle" data-testid="figure-details-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? t('figCollapse') : t('figExpand')}</button><button className="linkish" onClick={onRemove} data-testid="figure-remove">{t('fgRemove')}</button></span></header>
+      </span> : <strong>{names.length ? t('fgAtPlace').replace('{name}', names[0]).replace('{year}', yearLabel) : t('fgAt').replace('{pos}', formatPos(pos)).replace('{year}', yearLabel)}</strong>}<span className="fig-actions"><button className="linkish fig-toggle" data-testid="figure-details-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{diffusion && evidence === 'reconstruction' && <b className="fig-beta" data-testid="diffusion-badge">β </b>}{open ? t('figCollapse') : t('figExpand')}</button><button className="linkish" onClick={onRemove} data-testid="figure-remove">{t('fgRemove')}</button></span></header>
+      {evidence === 'reconstruction' && !manualDoc && obs && <div className="fig-diffusion">
+        <label><input type="checkbox" data-testid="diffusion-mode" checked={diffusion}
+          aria-describedby="diffusion-info" onChange={e=>onDiffusion(e.target.checked)} /> {t('fgDiffusion')}</label>
+        <p id="diffusion-info" className="note">{t(diffusion ? 'fgDiffusionOn' : 'fgDiffusionOff')}</p>
+      </div>}
       <div className="fig-status" data-testid="figure-status" data-status={manualDoc ? 'manual-doc' : obs ? (manual ? 'manual' : 'local') : 'none'} data-view={observerView ? 'observer' : 'other'} role="status">
         {manualDoc ? <>
           <p><strong>{t('fgLockedAs').replace('{name}', pname(manualDoc))}</strong></p>

@@ -39,3 +39,16 @@ describe('Claims actually visible under the pin', () => {
     }
   })
 })
+
+it('switches in both directions at the same pin and never changes strict evidence', async () => {
+  const { ctx,land } = await import('../fixtures/atlas-world')
+  const { figureAt } = await import('../../src/lib/figure')
+  const view=(classic:boolean,year:number,strict=false) => figureAt({...ctx,classic},land,{lon:100.5,lat:13.75},year,'official',strict?'attested':'reconstruction','en',null,false).observer!
+  expect(answer(view(true,1833),'mid-atlantic')).toBe('hypothetical information')
+  expect(answer(view(true,1834),'mid-atlantic')).toBe('no')
+  expect(answer(view(false,1834),'mid-atlantic')).toBe('hypothetical memory')
+  expect(view(true,1834).lineage).toBeNull()
+  expect(view(true,1834,true).resolution.features).toEqual(view(false,1834,true).resolution.features)
+  expect(view(true,2026).horizon?.refs).toContain('mh-attainment')
+  expect(view(false,2026).horizon?.refs).toContain('kn-internet')
+})

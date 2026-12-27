@@ -190,7 +190,7 @@ export default function App() {
   // ---- who is looking: the perspective is DERIVED, never stored and patched by an effect ----------------------------------------------------------------
   // With a figure on the map (and no hand-made choice of a documented perspective) the perspective is the local person at that place, year and role.
   // Where no one lived (open sea, ice, not yet settled, beyond the model's range) there is NO perspective: the map says so and shows nothing of the previous one.
-  const localCtx = useMemo<LocalCtx | null>(() => (index && data ? { index, S: data.settlement, geometry: data.geometry, access: s.access } : null), [index, data, s.access])
+  const localCtx = useMemo<LocalCtx | null>(() => (index && data ? { index, S: data.settlement, geometry: data.geometry, access: s.access, classic: !s.diffusion } : null), [index, data, s.access, s.diffusion])
   const lock = s.figure ? s.figureLock : null
   const lockDoc = lock && !isLocalId(lock) ? lock : null
   const figureRes = useMemo(() => (localCtx && data && s.figure ? figureAt(localCtx, data.land, s.figure, s.year, s.role, s.evidence, lang, lock && isLocalId(lock) ? zoneIdOf(lock) : null, !playing) : null), [localCtx, data, s.figure, s.year, s.role, s.evidence, lang, lock, playing])
@@ -554,6 +554,7 @@ export default function App() {
           {figNotice && <div className="fig-notice" role="status" data-testid="figure-notice" data-kind={!observerView ? 'mode' : 'locked'}>{figNotice}</div>}
           {s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
             onFollow={(id) => goTo(id)} onPick={(zoneId) => patch({ figureLock: localIdOf(zoneId) })} onAuto={() => patch({ figureLock: null })} onEvidence={(e) => patch({ evidence: e })} onRemove={() => patch({ figure: null, figureLock: null })}
+            diffusion={!!s.diffusion} onDiffusion={diffusion => patch({diffusion})}
             onAccess={(access) => patch({access})} onNearest={moveToNearest}
             onScenario={(id) => patch({ scenario: 't~' + id + '~' + s.year + '~' + (id === 'roman-reader-pliny' ? 'literate' : 'unspecified') + '~*~', scenarioB: null })} />}
           <div className={`maps${compare && !overlay ? ' two' : ''}`}>

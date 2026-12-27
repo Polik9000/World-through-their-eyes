@@ -90,8 +90,8 @@ export function reachedTier(r: Reached, core: ReconTier | null, extended: ReconT
  * `starts` are the areas where the observer meets the network, with the legs already used: 0 for people of the area, 1 for neighbours who only trade at its edge.
  * The result is what a merchant's position allows. Other roles read less from it (reachedTier).
  */
-export function networkReach(S: Settlement, model: KnowledgeModel, n: Network, starts: Map<string, 0 | 1>, year: number): Reached[] {
-  const { witnessYears, relayLagYears, maxLegs } = model.params
+export function networkReach(S: Settlement, model: KnowledgeModel, n: Network, starts: Map<string, 0 | 1>, year: number, maxLegs = model.params.maxLegs): Reached[] {
+  const { witnessYears, relayLagYears } = model.params
   const { edges, members } = compile(S, model, n)
   const now = toAstronomical(year), best = new Map<string, Reached & { score: number }>()
   const keep = (r: Reached) => {

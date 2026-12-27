@@ -207,7 +207,7 @@ export function whyEnded(ctx: LocalCtx, before: Observer, after: Observer, featu
     if (stop.kind === 'replaced') return { label, key: 'gapReplaced', values: { year: stop.year }, support: 'modelled', refs: [] }
     if (stop.kind === 'unknown') return { label, key: 'gapUnknownPeople', values: { year: stop.year }, support: 'missing', refs: [] }
   }
-  if (!kept && isHorizon(featureId)) {
+  if (!ctx.classic && !kept && isHorizon(featureId)) {
     const gap = schoolGap(after.zone, after.year, after.role, after.access === 'connected', areaId(featureId), model)
     if (gap) return { label, text: gap.reason, support: gap.support, refs: gap.refs }
   }
@@ -240,7 +240,7 @@ export function* whyAbsent(lens: Lens, o: Observer, featureId: string): Search<F
   if (others.length) out.push({ label: 'lifeOthers', key: 'lifeRoles', values: { roles: { roles: others } }, support: 'modelled', refs: [] })
   if (before == null) {
     // Schools, books and radio showed whole continents, but not yet to enough people here.
-    const school = isHorizon(featureId) ? schoolGap(o.zone, o.year, o.role, o.access === 'connected', areaId(featureId), model) : null
+    const school = !ctx.classic && isHorizon(featureId) ? schoolGap(o.zone, o.year, o.role, o.access === 'connected', areaId(featureId), model) : null
     if (school) out.push({ label: 'lifePath', text: school.reason, support: school.support, refs: school.refs })
     // Only on the coarse map do they live next door.
     const sea = model.apart.find(p => p.areas.includes(areaId(featureId)) && p.areas.some(a => o.homeAreas.includes(a)))
@@ -250,12 +250,12 @@ export function* whyAbsent(lens: Lens, o: Observer, featureId: string): Search<F
     if (areaOf(S, area) && ROLE_REACH[o.role][2]) {
       const ways = S.networks.filter(n => activeAt(n, o.year)).flatMap(n => { const path = legsBetween(S, model, n, starts, o.year, area); return path && path.length > 1 ? [{ n, path }] : [] })
       const way = ways.sort((a, b) => a.path.length - b.path.length || a.n.id.localeCompare(b.n.id))[0]
-      if (way) out.push({ label: 'lifePath', key: way.path.length - 1 > model.params.maxLegs ? 'gapFar' : 'gapWeak', values: { name: way.n.name, path: { path: way.path.slice().reverse() } }, support: 'modelled', refs: ['kn-spiro'] })
+      if (way) out.push({ label: 'lifePath', key: way.path.length - 1 > (ctx.classic ? 1 : model.params.maxLegs) ? 'gapFar' : 'gapWeak', values: { name: way.n.name, path: { path: way.path.slice().reverse() } }, support: 'modelled', refs: ['kn-spiro'] })
     }
     // Somebody had written it down, but not for these people. If others here knew, that says enough.
     const mine = membershipsOf(S, model, o.zone, o.year, o.homeAreas, o.pos), wanted = isAreaFeature(featureId) ? areaFeatureId(area) : placeFeature(S, featureId)
     const joined = (id: string) => (mine.get(id) ?? Infinity) <= o.year
-    const closed = model.carriers.flatMap(carrier => carrier.copies.filter(c => !joined(c.community) || !atSite(c, o.pos)).flatMap(copy => { const c = custody(model, copy, o.year); return c ? [{ carrier, copy, ...c, tier: 'hypothetical' as const }] : [] }))
+    const closed = ctx.classic ? [] : model.carriers.flatMap(carrier => carrier.copies.filter(c => !joined(c.community) || !atSite(c, o.pos)).flatMap(copy => { const c = custody(model, copy, o.year); return c ? [{ carrier, copy, ...c, tier: 'hypothetical' as const }] : [] }))
     // A copy in the same community first, then the oldest one.
     const near = (h: typeof closed[number]) => Number(!joined(h.copy.community))
     const text = !others.length && !school && closed.sort((a, b) => near(a) - near(b) || a.since - b.since || a.copy.id.localeCompare(b.copy.id)).find(h => heldFeatures(ctx.index, S, model, [h]).has(wanted))

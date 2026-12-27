@@ -396,3 +396,6 @@
    stepping buttons and the accessible, expanded list of years. */
 .phase6 .tl-local-years {pointer-events:none}
 .tl-local-years i {position:absolute;width:1px;height:7px;top:2px;background:var(--muted);opacity:.85}
+.fig-diffusion label{display:flex;align-items:center;gap:.45rem;min-height:36px;font-weight:600;cursor:pointer}
+.fig-diffusion input{width:18px;height:18px;flex-shrink:0;accent-color:var(--accent)}
+.fig-beta{color:var(--accent);font-size:1.05em}

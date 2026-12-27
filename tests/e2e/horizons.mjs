@@ -170,6 +170,14 @@ try {
     // Calicut met Chinese ships until 1433. Ordinary people could remember them for one generation. Then the place is gone, with the reason,
     // and scrubbing back restores it.
     await page.goto(server.resolvedUrls.local[0]+'#y=1433&fg=75.78,11.25&f=area-south-china')
+    if (phone) await page.locator('.sheet-close').click()
+    if (!await get('diffusion-mode').isVisible()) await get('figure-details-toggle').click()
+    assert.equal(await get('diffusion-mode').isChecked(),false)
+    await get('diffusion-mode').check()
+    await page.waitForURL(/kd=1/)
+    await get('diffusion-badge').waitFor()
+    assert.match(await get('diffusion-mode').locator('..').textContent(),phone ? /experimentální beta/ : /experimental beta/)
+    await page.goto(server.resolvedUrls.local[0]+'#y=1433&fg=75.78,11.25&f=area-south-china&kd=1')
     for (const [y,reason,support] of [[1433,'lifeContact','modelled'],[1463,'lifeWitnesses','modelled'],[1464,'gapFadedGuess','modelled'],[1463,'lifeWitnesses','modelled']]) {
       await go(y)
       const line = get('knowledge-story').locator(`[data-fact=${reason}]`)

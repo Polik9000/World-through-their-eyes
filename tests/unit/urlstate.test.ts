@@ -56,3 +56,9 @@ describe('malformed journey links', () => {
     expect(decodeState('#j=x&jt=1275.5').journeyT).toBe(1275.5)
   })
 })
+
+it('requires explicit opt-in to diffusion, including shared links', () => {
+  expect(encodeState(DEFAULT_STATE)).not.toContain('kd=')
+  expect(decodeState('#kd=on').diffusion).toBeFalsy()
+  expect(decodeState(encodeState({...DEFAULT_STATE,diffusion:true})).diffusion).toBe(true)
+})

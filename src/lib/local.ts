@@ -10,6 +10,7 @@ import { activeAt, areaOf, areaSettledAt, candidatesAt, inAnyRing, memberActive,
 import { ROLE_REACH_FACTOR, REGION_FACTOR, VAST_FACTOR, bandOf, distanceToRingKm, extentKm, hearsayKm, reachKm, type Band } from './reach'
 import type { RoleId } from './roles'
 import { inContactRange, networkInRange } from './contacts'
+import * as classic from './classicHorizon'
 import { isHorizon, modernChangeYears, modernHorizon, type ModernHorizon } from './modern'
 import { addYears, yearsBetween } from './years'
 import { MODEL, type KnowledgeModel } from './knowledge/model'
@@ -38,7 +39,10 @@ export function informationTier(c: Settlement['channels'][number], role: RoleId,
   if (access === 'restricted') return null
   return c.roles[role] ?? (!c.event && access === 'connected' ? 'hypothetical' : null)
 }
-export interface LocalCtx { access?: AccessScenario; index: Index; S: Settlement; geometry: GeoJSON.FeatureCollection
+export interface LocalCtx {
+  /** The UI sets this for all links without kd=1. Research clients evaluate diffusion by default. */
+  classic?: boolean
+  access?: AccessScenario; index: Index; S: Settlement; geometry: GeoJSON.FeatureCollection
   /** Replaces the bundled knowledge model: isolated tests and the sensitivity analysis. */
   model?: KnowledgeModel }
 const modelOf = (ctx: LocalCtx) => ctx.model ?? MODEL
@@ -226,7 +230,7 @@ function firstHandAt(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, pos?
   const same = last && last.S === ctx.S && last.model === model && last.pos?.lon === pos?.lon && last.pos?.lat === pos?.lat && last.views.size < 500
   const views = same ? last.views : new Map<string, View>()
   if (!same) lastViews.set(ctx.index, { S: ctx.S, model, pos, views })
-  const key = `${zone.id}|${year}|${role}|${ctx.access ?? 'baseline'}`, hit = views.get(key)
+  const key = `${!!ctx.classic}|${zone.id}|${year}|${role}|${ctx.access ?? 'baseline'}`, hit = views.get(key)
   if (hit) return hit
   const view = firstHand(ctx, zone, year, role, 'reconstruction', pos)
   views.set(key, view)
@@ -303,14 +307,15 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
   const networks: Network[] = [], reached: { n: Network; list: Reached[] }[] = []
   if (!strict) for (const n of S.networks) if (activeAt(n, year)) {
     const entry = networkEntry(model, n, ownAreas(zone, homeAreas), a => positional && bands.near.includes(a))
-    const list = entry.size ? networkReach(S, model, n, entry, year) : []
+    const list = entry.size ? networkReach(S, model, n, entry, year, ctx.classic ? 1 : undefined) : []
     if (!list.length) continue
     const listed = new Set([...entry.keys(), ...list.map(r => r.member.area)])
     networks.push({ ...n, core: n.core.filter(m => listed.has(m.area)), extended: n.extended.filter(m => listed.has(m.area)) })
     reached.push({ n, list })
   }
   // Continental awareness is terminal. It never grants access to a network, a society or a record.
-  const horizon = evidence === 'reconstruction' ? modernHorizon(zone, year, role, access, channels, model) : null
+  const horizon = strict ? null : ctx.classic ? classic.modernHorizon(zone,year,role,access,channels)
+    : modernHorizon(zone,year,role,access,channels,model)
   const trade = role === 'merchant' ? tradeRegions(ctx, year, homeAreas, a => (positional ? dist.has(a) && bandOf(dist.get(a)!, R) === 'near' : homeAreas.includes(a))) : []
   const nearRings = [...new Set([...around, ...trade])].map((a) => areaOf(S, a)!.polygon)
   const features = new Map<string, ResolvedFeature>()
@@ -495,7 +500,7 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
   const now = evidence === 'attested' ? firstHand(ctx, zone, year, role, evidence, pos) : firstHandAt(ctx, zone, year, role, pos)
   const features = new Map(now.features)
   let ancestry: Lineage | null = null, remembered = new Map<string, Retained>(), recorded = new Map<string, HeldFeature>(), suppressed: Suppressed[] = [], horizon = now.horizon
-  if (evidence === 'reconstruction') {
+  if (evidence === 'reconstruction' && !ctx.classic) {
     // 4. Living memory of what these people, or the society they continue, knew within the last few generations.
     ancestry = lineage(S, model, zone, year, model.params.livingMemoryYears, pos, role)
     const ends = new Map<Forebear, number[]>()
@@ -560,21 +565,23 @@ export function observerChangeYears(ctx: LocalCtx, zone: Zone, pos?: Pos, role?:
   if (evidence === 'reconstruction') {
     const { witnessYears, livingMemoryYears } = model.params
     for (const e of S.epochs) ys.add(e.from)
-    for (const y of modernChangeYears(zone, role, access, model)) ys.add(y)
+    for (const y of ctx.classic ? classic.modernChangeYears(zone, role, access) : modernChangeYears(zone, role, access, model)) ys.add(y)
     if (access !== 'restricted') for (const c of allChannels(ctx)) if (inContactRange(c, pos) && concerns(c, zone) && (!role || informationTier(c, role, access))) ys.add(c.from)
     for (const n of networksNear(ctx, zone, pos, role)) for (const y of networkStarts(S, model, n)) ys.add(y)
     for (const id of new Set(zone.areaIds.flatMap(a => [...neighboursOf(S, model).get(a) ?? []]))) for (const ph of areaOf(S, id)!.phases) ys.add(ph.from)
     // Whatever ends, for these people or for the ones they descend from, fades in two steps. Where the walk back stops, it starts again for those who lived here earlier.
-    for (let y = nextYear(zone.to); y > zone.from;) {
+    if (ctx.classic) {
+      for (const e of endsOf(ctx,zone,role,pos)) ys.add(nextYear(e))
+    } else for (let y = nextYear(zone.to); y > zone.from;) {
       const { people, stop } = lineage(S, model, zone, y, yearsBetween(zone.from, y) + livingMemoryYears, pos, role)
       for (const f of people) for (const e of [...endsOf(ctx, f.zone, role, pos), f.to]) if (e <= f.to)
         for (const year of [nextYear(e), addYears(e, witnessYears + 1), addYears(e, livingMemoryYears + 1)]) ys.add(year)
       if (!stop || stop.year >= y) break
       y = stop.year
     }
-    if (access !== 'restricted') for (const y of recordChangeYears(model, readersAt(ctx, zone, pos), role, access === 'connected', pos)) ys.add(y)
+    if (!ctx.classic && access !== 'restricted') for (const y of recordChangeYears(model, readersAt(ctx, zone, pos), role, access === 'connected', pos)) ys.add(y)
     for (const h of homelandsOf(model, zone)) ys.add(h.from)
-    for (const l of model.losses) { ys.add(l.from); if (l.to != null) ys.add(nextYear(l.to)) }
+    if (!ctx.classic) for (const l of model.losses) { ys.add(l.from); if (l.to != null) ys.add(nextYear(l.to)) }
   }
   return [...ys].filter((y) => y >= zone.from && y <= zone.to && y !== 0).sort((a, b) => a - b)
 }

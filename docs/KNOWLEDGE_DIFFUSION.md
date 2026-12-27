@@ -1,6 +1,6 @@
 # How knowledge arises, travels, lasts and ends / Jak znalost vzniká, putuje, trvá a končí
 
-English first, [česky níže](#česky). Both versions describe the same model. The audit of the former model, the comparison and the sensitivity analysis are in the [report](audits/KNOWLEDGE_MODEL_REPORT.md).
+English first, [česky níže](#česky). The [independent audit](audits/PR24_INDEPENDENT_AUDIT.md) supersedes the [development report](audits/KNOWLEDGE_MODEL_REPORT.md).
 
 ## English
 
@@ -27,15 +27,15 @@ flowchart LR
   D -- only a guess --> G[no longer assumed]
   E --> G
   A --> F[text, map, archive or kept tradition]
-  F -- between dated traces --> H[documented survival]
+  F -- between dated traces --> H[inferred access]
   H -- after the last trace --> I[assumed for 100 years]
   I --> G
-  F -- dated destruction, ban or language change --> L[documented loss]
+  F -- dated destruction, ban or language change --> L[end of access]
 ```
 
 ### Three labels
 
-* **Documented.** A source gives the contact, the copy or the loss. A year that lies between two dated traces of the same text counts as documented survival of the text. Who read it is still an assumption.
+* **Documented.** A dated witness supports a particular event. Extending it across a period, inferring the readership or linking two places through a network is a model assumption.
 * **Model assumption.** The step follows from a rule of this page, for example living memory.
 * **Not enough evidence.** The atlas has no figure or no mechanism. A place that is missing from the map never means that people did not know it.
 
@@ -43,14 +43,16 @@ None of these estimates is a probability. The atlas has two strengths, *probable
 
 ### News travels along paths that are possible in time
 
-An exchange network is a graph. Its nodes are regions and its edges are **legs**: pairs of regions whose people dealt with each other directly, with their own dates. If A knew B and B knew C, A does not automatically know C. Research on temporal networks calls such paths *time-respecting* and shows that they are not transitive ([Holme and Saramäki, §IV](https://arxiv.org/pdf/1108.1780)). The search in `graph.ts` therefore asks for all of the following:
+An exchange network is a graph. Its nodes are regions and its edges are **legs**: pairs of regions for which direct contact is assumed. If A knew B and B knew C, A does not automatically know C. Research on temporal networks calls such paths *time-respecting* and shows that they are not transitive ([Holme and Saramäki, §IV](https://arxiv.org/pdf/1108.1780)). The search in `graph.ts` therefore asks for all of the following:
 
 1. The observer's own region belongs to the network in that year, or a merchant can reach the edge of a member region.
 2. The first leg is active in the observed year.
 3. An intermediary received the report before passing it on, at least one year and at most one generation earlier. Somebody who met the third party 60 years ago does not count.
 4. Every intermediary lowers the strength by one step, and so does a doubtful contact. After one intermediary a merchant's knowledge is *possible*, after two there is nothing left. Longer chains could not show anything even if they were allowed.
 
-Merchants know their direct partners. Officials and scholars may have heard of them. Being a traveller or an ordinary inhabitant gives no share in a network. Goods prove less than people: in spite of 150 years of search the first Mesoamerican object from a Mississippian site is [one obsidian scraper](https://cambridge.org/core/journals/american-antiquity/article/abs/mesoamerican-origin-for-an-obsidian-scraper-from-the-precolumbian-southeastern-united-states/37C219AA6EF9025FAC4B3C116BC3EB57), so a merchant in Cahokia no longer knows Mexico.
+A leg requires a direction. `a-knows-b` permits an observer at A to hear about B, `b-knows-a` permits the reverse, and `both` explicitly assumes reciprocity. An origin list also limits entry. Intersect the network, both memberships, the leg and each uninterrupted settlement phase. A gap prevents relaying an older report. Without individual dates, the whole intersection is used. Network references alone do not establish all pairs or their dates. The explanation follows the chosen legs, including older links used by an intermediary.
+
+For merchants, a probable network estimate requires a source for the specific direct leg. Otherwise the route supports at most a hypothesis, including entry by proximity. A separate estimate such as local proximity can be stronger. Officials and scholars may have heard of them. Being a traveller or an ordinary inhabitant gives no share in a network. Goods prove less than people: in spite of 150 years of search the first Mesoamerican object from a Mississippian site is [one obsidian scraper](https://cambridge.org/core/journals/american-antiquity/article/abs/mesoamerican-origin-for-an-obsidian-scraper-from-the-precolumbian-southeastern-united-states/37C219AA6EF9025FAC4B3C116BC3EB57), so the atlas abstains for a merchant in Cahokia asked about Mexico.
 
 The mechanisms do not feed each other. What somebody has from a contact, from memory or from a book never opens a further leg.
 
@@ -67,10 +69,10 @@ Around the figure people know what lies within their [everyday reach](LOCAL_PERS
 When a contact, a trade leg, an office or a society ends, the model keeps what people knew:
 
 * For **30 years** eyewitnesses can still tell. Firm knowledge stays *probable*, a guess stays *possible*.
-* Up to **80 years** their listeners can tell. Only firm knowledge is handed down, and only as *possible*. Jan Assmann puts everyday memory at [about 80 years or three generations](https://core.ac.uk/download/153401495.pdf). Two dated cases of the atlas fit: a papal letter of [1492/93](https://www.gutenberg.org/ebooks/18571) recalled Greenland 80 years after the last ship, and people in Calicut in [1499](https://www.gutenberg.org/ebooks/46440) recalled foreign ships of some 80 years earlier, though no longer whose they were.
+* Up to **80 years** only firm knowledge continues as a hypothesis. [Assmann, pp. 112–113](https://usosapps.uw.edu.pl/apps/f/sbd8Dtsp/Assmann_Communicative_and_cultural_memory_2008.pdf) discusses an intergenerational horizon. The atlas chooses exact thresholds. A [papal letter](https://www.gutenberg.org/ebooks/18571) concerns institutional knowledge. The [1499 letter from Sernigi](https://www.gutenberg.org/ebooks/46440) leaves the visitors to Calicut unidentified. Neither measures how long a particular population remembered a place.
 * After that the model stops assuming memory. The explanation says so and does not call it forgetting.
 
-A memory belongs to people, not to a point on the map. `lineages.json` says for each pair of societies in the same place whether the people stayed, whether only the rule changed, whether the language or elite changed (then memory is *possible* at most) or whether others came. Newcomers do not inherit the memory of those before them. They bring their own: settlers know their old homeland as long as people born there kept arriving, and one lifetime longer.
+Stronger inheritance across communities requires a specific source for every `part_of` or `new_rule` transition in `lineages.json`. Readership borrowed from a larger community remains hypothetical. A generic region, political succession alone or a mixed transition only permits a hypothesis. A declared link may bridge up to 60 years between atlas periods if no other named society intervenes. Co-location and relative area alone cannot transfer memories or reading communities. A newcomer or an unknown transition between named societies stops the chain. The model can separately represent a homeland. This says nothing about displacement of every previous inhabitant. Private accounts and leads withheld from the role cannot start a second chain of retelling.
 
 A corrected belief does not return as a memory, and neither does what a documented loss took away.
 
@@ -78,15 +80,15 @@ A corrected belief does not return as a memory, and neither does what a document
 
 A **carrier** is a named work or a practice: Herodotus, the Kangnido map, the archive of the Date family in Sendai, the songs of Māori keepers of tradition, the direction of prayer. It has one or more **copies**. Each copy belongs to one **community** that could use it, defined by language, office or congregation. A text crosses into another community only through a dated translation, print or reading. That is how the model treats language barriers: Zhao Rukuo's book on foreign lands was no use to a reader of Latin.
 
-A copy has dated traces (written, copied, read, printed). Between the first and the last trace its survival is documented. For 100 years after the last trace the model assumes that it could still be read, never as more than *possible*. Then it stops. A copy can end earlier for a documented reason: it was lost, removed or refused, nobody could read the script any more, or contact with its readers broke off.
+The model interpolates access between dated traces of a copy. More than 100 years since the preceding trace reduces the result to *possible* at most, until another trace. After the final trace access stays *possible* for up to 100 years and then expires without becoming a new memory. A dated closure can end access earlier. A later recovery, translation or transfer after a closure needs its own reference. The 100 years are an editorial assumption for very different media.
 
 Texts reach scholars, sometimes officials or merchants. Ordinary people share only what was sung, told or practised in public.
 
-What a carrier contains is limited to places for which the atlas has a claim quoting it, and to places listed with a passage. A text never shows anything that was recorded after the copy was made.
+The atlas takes positive direct claims from the cited work with passage support or expert review, dated no later than the copy. Separate lists of places in the model remain editorial and are not included in the audited claim count.
 
 ### After 1800
 
-There is no fixed lead of one occupation over another and no speed at which news of continents travels. The [regional model](MODERN.md) asks how many adults had been to school or could read in the region and decade, and how many radio receivers there were.
+The [regional model](MODERN.md) estimates an opportunity for broad awareness from 1950. It uses schooling and adult literacy within bounded decades. The estimate can fall or expire and does not create memories. Earlier years retain dated sources and contacts. Receiver counts are excluded. [Data credits and reproducibility](LICENSING.md#regional-statistics-in-the-release-tree).
 
 ### Parameters
 
@@ -95,18 +97,16 @@ All of them are assumptions. The ranges are used in the sensitivity analysis.
 | Parameter | Value | Range | Basis |
 |---|---:|---|---|
 | Living witnesses | 30 years | 20–40 | one generation |
-| Living memory | 80 years | 60–120 | Assmann, the cases of Greenland and Calicut |
-| Record after its last dated trace | 100 years | 50–200 | editorial choice, no survival rate |
+| Living memory | 80 years | 60–120 | editorial interpretation of Assmann |
+| Record since the preceding trace | 100 years | 50–200 | editorial choice, no survival rate |
 | Delay of a relayed report | 1 year | 0–20 | resolution of the model |
 | Legs of a trade network | 2 | 1–3 | direct partner or one intermediary |
-| Schooling before the first statistics | 30 years | 0–40 | adults of 1870 went to school from about 1811 |
-| Literacy counts from | 1820 | 1800–1870 | first dated school maps in the atlas |
-| Radio within reach | 20 per 100 people | 10–30 | about one receiver per household |
+| Radio (synthetic tests only) | 20 per 100 people | 10–30 | about one receiver per household |
 | Share of people with schooling at which an estimate is possible/probable | commoner 20/50%, merchant and traveller 10/35%, official and scholar 2/20% | see `parameters.json` | assumed position of the occupation in society |
 
 ### "Documented only"
 
-This mode does not use the model at all. It shows records that are attested for a group to which the person belongs, as before.
+For a local observer this mode requires an active direct claim for the group, with passage support or expert review. It excludes the graph, contacts, modern estimates, records derived by the model and memory. A locator alone cannot qualify. The historical claim catalogue keeps its own verification labels.
 
 ### What the atlas shows
 
@@ -114,11 +114,11 @@ Select a place that is only estimated. The panel says where the knowledge came f
 
 ### Limits
 
-* The reasons are documented one by one, the audience is assumed. No source says what an average merchant knew.
+* Individual events may be documented. The audience and continuity are usually assumptions. A source on a voyage cannot establish what an average merchant knew.
 * The legs of networks describe periods of centuries. Only a part of them has dates and references of its own.
 * Memory has the same length everywhere. Societies with schools of memory would deserve more, broken ones less. The atlas has no data to tell them apart, except for the named traditions.
 * The lists of texts, centres and losses are far from complete. A gap in them shows as missing knowledge.
-* No historian has reviewed the model. Open problems are listed in the [report](audits/KNOWLEDGE_MODEL_REPORT.md#otevřená-omezení).
+* No historian has reviewed the model. Open problems are listed in the [report](audits/PR24_INDEPENDENT_AUDIT.md).
 
 ### Adding data
 
@@ -131,7 +131,7 @@ All texts need English and Czech. Every reference is an id from `sources.json`, 
 * **A documented loss** goes to `losses.json`.
 * Add a case that must hold and one that must not to `tests/fixtures/history-cases.ts`, with the reason.
 
-`npm test` checks the rules on an invented world, the historical cases and general properties in all 95 regions. `npm run knowledge:compare` compares two versions of the engine and `npm run knowledge:sensitivity` varies the parameters.
+Use `npm test` for regression tests, `npm run knowledge:compare -- origin/main` for development cases and hidden claims, `npm run knowledge:sensitivity` for assumptions, and `npm run knowledge:external -- origin/main a410e3c` for the separately frozen historical probes. Fetch the comparison refs and run `npm run data:build` first.
 
 ## Česky
 
@@ -151,7 +151,7 @@ Dřív si atlas u odhadu kladl jedinou otázku: existuje v tomto roce modelovan�
 
 ### Tři označení
 
-* **Doloženo.** Kontakt, opis nebo ztrátu dokládá pramen. Leží-li rok mezi dvěma datovanými stopami téhož textu, je dochování textu doložené. Kdo ho četl, zůstává předpokladem.
+* **Doloženo.** Datovaný doklad se týká konkrétní události. Rozšíření na celé období, okruh čtenářů nebo propojení dvou míst přes síť je předpoklad modelu.
 * **Předpoklad modelu.** Krok plyne z pravidla na této stránce, například z živé paměti.
 * **Chybí podklady.** Atlas nemá údaj nebo nezná cestu přenosu. Místo, které na mapě není, nikdy neznamená, že ho lidé neznali.
 
@@ -159,14 +159,16 @@ Dřív si atlas u odhadu kladl jedinou otázku: existuje v tomto roce modelovan�
 
 ### Zprávy putují jen cestami, které jsou možné v čase
 
-Výměnná síť je graf. Uzly jsou oblasti, hrany jsou **úseky**: dvojice oblastí, jejichž lidé spolu jednali přímo, s vlastní dobou trvání. Když A znal B a B znal C, neznamená to, že A znal C. Výzkum sítí proměnlivých v čase ukazuje, že cesty respektující čas nejsou tranzitivní ([Holme a Saramäki, §IV](https://arxiv.org/pdf/1108.1780)). Hledání v `graph.ts` proto vyžaduje všechno z následujícího:
+Výměnná síť je graf. Uzly jsou oblasti, hrany jsou **úseky**: dvojice oblastí, u kterých předpokládáme přímý kontakt. Když A znal B a B znal C, neznamená to, že A znal C. Výzkum sítí proměnlivých v čase ukazuje, že cesty respektující čas nejsou tranzitivní ([Holme a Saramäki, §IV](https://arxiv.org/pdf/1108.1780)). Hledání v `graph.ts` proto vyžaduje všechno z následujícího:
 
 1. Oblast pozorovatele v daném roce patří do sítě, nebo obchodník dosáhne na okraj členské oblasti.
 2. První úsek je v pozorovaném roce aktivní.
 3. Prostředník zprávu dostal dřív, než ji předal, nejméně o rok a nejvýš o jednu generaci. Kdo se s třetí stranou setkal před 60 lety, se nepočítá.
 4. Každý prostředník snižuje jistotu o stupeň, sporný kontakt také. Po jednom prostředníkovi je znalost obchodníka *možná*, po dvou už nezbývá nic. Delší řetězy by neukázaly nic, ani kdyby byly povolené.
 
-Obchodníci znají své přímé partnery. Úředníci a učenci o nich mohli slyšet. Cestovatel ani běžný obyvatel podíl v síti nemá. Zboží dokazuje méně než lidé: po 150 letech hledání je první středoamerickou věcí z mississippského naleziště [jediné obsidiánové škrabadlo](https://cambridge.org/core/journals/american-antiquity/article/abs/mesoamerican-origin-for-an-obsidian-scraper-from-the-precolumbian-southeastern-united-states/37C219AA6EF9025FAC4B3C116BC3EB57). Obchodník v Cahokii proto už Mexiko nezná.
+Každý úsek má povinný směr. `a-knows-b` dovoluje pozorovateli v A dozvědět se o B, `b-knows-a` připouští opak a `both` výslovně předpokládá oba směry. Vstup může dále omezit seznam výchozích oblastí. Platí průnik období sítě, obou členství, úseku a souvislého osídlení. Mezera v osídlení přenos přeruší. Úsek bez vlastních dat pokrývá celý průnik. Pramen o síti sám nedokládá každou dvojici ani její dataci. Vysvětlení sleduje skutečně zvolenou cestu včetně starších vazeb prostředníka.
+
+Pravděpodobný síťový odhad u obchodníka vyžaduje vlastní pramen pro přímé spojení. Jinak dovolí trasa nejvýše hypotézu, a to i při vstupu do sítě ze sousedství. Jiný mechanismus, třeba místní blízkost, může dát silnější odhad. Úředníci a učenci o nich mohli slyšet. Cestovatel ani běžný obyvatel podíl v síti nemá. Zboží dokazuje méně než lidé: po 150 letech hledání je první středoamerickou věcí z mississippského naleziště [jediné obsidiánové škrabadlo](https://cambridge.org/core/journals/american-antiquity/article/abs/mesoamerican-origin-for-an-obsidian-scraper-from-the-precolumbian-southeastern-united-states/37C219AA6EF9025FAC4B3C116BC3EB57). U obchodníka v Cahokii proto atlas povědomí o Mexiku neodhaduje.
 
 Mechanismy se navzájem neživí. Co má někdo z kontaktu, z paměti nebo z knihy, neotevírá další úsek.
 
@@ -183,10 +185,10 @@ Kolem panáčka znají lidé to, co leží v jejich [běžném dosahu](LOCAL_PER
 Když skončí kontakt, obchodní úsek, úřad nebo společnost, model si nechá to, co lidé věděli:
 
 * **30 let** mohou vyprávět pamětníci. Pevná znalost zůstává *pravděpodobná*, domněnka *možná*.
-* Do **80 let** mohou vyprávět jejich posluchači. Předává se jen pevná znalost, a to jako *možná*. Jan Assmann klade běžnou paměť [zhruba na 80 let, tedy na tři generace](https://core.ac.uk/download/153401495.pdf). Odpovídají tomu dva datované případy atlasu: papežský list z let [1492/93](https://www.gutenberg.org/ebooks/18571) si pamatoval Grónsko 80 let po poslední lodi a lidé v Kalikatu vzpomínali roku [1499](https://www.gutenberg.org/ebooks/46440) na cizí lodě staré asi 80 let, už ale nevěděli čí.
+* Do **80 let** přetrvává jen pevná znalost, a to jako hypotéza. [Assmann, s. 112–113](https://usosapps.uw.edu.pl/apps/f/sbd8Dtsp/Assmann_Communicative_and_cultural_memory_2008.pdf) rozebírá mezigenerační horizont. Přesné hranice volí atlas. [Papežský list](https://www.gutenberg.org/ebooks/18571) vypovídá o instituci. [Sernigiho dopis z roku 1499](https://www.gutenberg.org/ebooks/46440) neurčuje původ návštěvníků Kalikatu. Ani jeden pramen neměří, jak dlouho si místní obyvatelé pamatovali konkrétní místo.
 * Potom už model paměť nepředpokládá. Vysvětlení to říká a nenazývá to zapomenutím.
 
-Paměť patří lidem, ne bodu na mapě. `lineages.json` u každé dvojice společností na stejném místě říká, zda lidé zůstali, zda se změnila jen vláda, zda se změnil jazyk nebo elita (pak je paměť nejvýš *možná*), nebo zda přišli jiní. Přistěhovalci paměť předchozích obyvatel nedědí. Přinášejí si vlastní: osadníci znají starý domov, dokud odtamtud přicházejí další lidé, a ještě jeden lidský život potom.
+Pravděpodobné předání mezi komunitami vyžaduje vlastní pramen pro každý přechod `part_of` či `new_rule` v `lineages.json`. Převzetí okruhu čtenářů z širší společnosti zůstává hypotézou. Obecná oblast, samotné politické nástupnictví nebo smíšený přechod dovolí nejvýše hypotézu. Zadaná vazba může překlenout mezeru mezi obdobími do 60 let, pokud do ní nevstupuje jiná pojmenovaná společnost. Samotný překryv a velikost území nestačí k převzetí paměti ani okruhu čtenářů. Přistěhovalci a neznámý přechod mezi pojmenovanými společnostmi řetězec zastaví. Původ přistěhovalců se modeluje zvlášť. Zastavení přenosu nedokládá vysídlení všech původních obyvatel. Osobní zpráva ani tvrzení mimo přístup dané role nezaloží další řetězec vyprávění.
 
 Opravený omyl se jako vzpomínka nevrací. Nevrací se ani to, co vzala doložená ztráta.
 
@@ -194,15 +196,15 @@ Opravený omyl se jako vzpomínka nevrací. Nevrací se ani to, co vzala dolože
 
 **Nositel** je pojmenované dílo nebo zvyk: Hérodotos, mapa Kangnido, archiv rodu Date v Sendai, písně maorských znalců tradice, směr modlitby. Má jeden nebo více **opisů**. Každý opis patří jednomu **společenství**, které ho umělo použít, vymezenému jazykem, úřadem nebo obcí věřících. Do jiného společenství text přejde jen datovaným překladem, tiskem nebo četbou. Tak model zachází s jazykovými bariérami: kniha Čao Žu-kua o cizích zemích nebyla čtenáři latiny k ničemu.
 
-Opis má datované stopy (napsán, opsán, čten, vytištěn). Mezi první a poslední stopou je jeho dochování doložené. Dalších 100 let model předpokládá, že se dal číst, ale jen jako *možné*. Potom přestane. Dřív skončí jen z doloženého důvodu: ztratil se, odstranili ho nebo odmítli, písmo už nikdo neuměl číst, nebo se přerušil styk s jeho čtenáři.
+Mezi datovanými stopami opisu model předpokládá dostupnost. Uplyne-li od předchozí stopy více než 100 let, připouští ji do další stopy nejvýše jako *možnou*. Po poslední stopě zůstane dostupnost možná nejvýš 100 let a poté skončí bez založení nové vzpomínky. Datované ukončení přístupu může nastat dříve. Pozdější znovuobjevení, překlad nebo přenos po přerušení vyžaduje vlastní odkaz. Sto let je redakční předpoklad použitý pro velmi různá média.
 
 Texty se dostávají k učencům, někdy k úředníkům nebo obchodníkům. Běžní lidé sdílejí jen to, co se zpívalo, vyprávělo nebo veřejně dělalo.
 
-Obsah nositele se omezuje na místa, ke kterým má atlas tvrzení s citací z něj, a na místa vypsaná s odkazem na pasáž. Text nikdy neukáže nic, co bylo zaznamenáno až po vzniku opisu.
+Z citovaného díla atlas přebírá kladná přímá tvrzení s oporou v pasáži nebo odbornou kontrolou, doložená nejpozději při vzniku opisu. Samostatné seznamy míst v modelu jsou redakční a nezapočítávají se do počtu kontrolovaných tvrzení.
 
 ### Po roce 1800
 
-Žádná role nemá pevný časový náskok a zprávy o světadílech nemají pevnou rychlost. [Regionální model](MODERN.md) se ptá, kolik dospělých v dané oblasti a desetiletí prošlo školou nebo umělo číst a kolik tu bylo rozhlasových přijímačů.
+[Regionální model](MODERN.md) od roku 1950 odhaduje možnost obecného povědomí podle vzdělání a gramotnosti dospělých pro jednotlivá desetiletí. Odhad může klesnout i skončit a nevytváří vzpomínky. Ve starších obdobích zůstávají datované prameny a kontakty. Počty rozhlasových přijímačů byly vyřazeny. [Licence a reprodukce](LICENSING.md#regional-statistics-in-the-release-tree).
 
 ### Parametry
 
@@ -211,18 +213,16 @@ Všechny jsou předpoklady. Rozpětí používá analýza citlivosti.
 | Parametr | Hodnota | Rozpětí | Opora |
 |---|---:|---|---|
 | Žijící pamětníci | 30 let | 20–40 | jedna generace |
-| Živá paměť | 80 let | 60–120 | Assmann, případy Grónska a Kalikatu |
-| Záznam po poslední datované stopě | 100 let | 50–200 | redakční volba, ne míra dochování |
+| Živá paměť | 80 let | 60–120 | redakční interpretace Assmanna |
+| Záznam od předchozí stopy | 100 let | 50–200 | redakční volba, ne míra dochování |
 | Zpoždění zprávy přes prostředníka | 1 rok | 0–20 | rozlišení modelu |
 | Úseky obchodní sítě | 2 | 1–3 | přímý partner, nebo jeden prostředník |
-| Školství před první statistikou | 30 let | 0–40 | dospělí z roku 1870 chodili do školy asi od roku 1811 |
-| Gramotnost se počítá od roku | 1820 | 1800–1870 | první datované školní mapy v atlasu |
-| Rozhlas na dosah | 20 na 100 obyvatel | 10–30 | asi jeden přijímač na domácnost |
+| Rozhlas (jen simulace) | 20 na 100 obyvatel | 10–30 | asi jeden přijímač na domácnost |
 | Podíl lidí se školou, od kterého je odhad možný/pravděpodobný | běžný obyvatel 20/50 %, obchodník a cestovatel 10/35 %, úředník a učenec 2/20 % | viz `parameters.json` | předpokládané postavení role ve společnosti |
 
 ### „Pouze doložené“
 
-Tento režim model vůbec nepoužívá. Ukazuje záznamy doložené pro skupinu, do které člověk patří, stejně jako dřív.
+U místní perspektivy režim vyžaduje aktivní přímé tvrzení pro danou skupinu s oporou v pasáži nebo odbornou kontrolou. Vypíná graf, kontakty, moderní odhady, prameny odvozené modelem a paměť. Samotné dohledání pasáže nestačí. Historický katalog tvrzení si ponechává vlastní označení úrovně kontroly.
 
 ### Co atlas ukáže
 
@@ -230,11 +230,11 @@ Vyberte místo, které je jen odhadem. Panel řekne, odkud znalost pochází, ku
 
 ### Omezení
 
-* Důvody jsou doložené jednotlivě, publikum je předpoklad. Žádný pramen neříká, co znal průměrný obchodník.
+* Pramen může doložit konkrétní událost. Okruh příjemců a kontinuita jsou většinou předpoklady. Zpráva o plavbě nedokládá znalost průměrného obchodníka.
 * Úseky sítí popisují staletí. Vlastní letopočty a odkazy má jen část z nich.
 * Paměť trvá všude stejně dlouho. Společnosti se školami paměti by si zasloužily víc, rozvrácené méně. Atlas nemá data, která by je rozlišila, kromě pojmenovaných tradic.
 * Seznamy textů, středisek a ztrát nejsou zdaleka úplné. Mezera v nich se projeví jako chybějící znalost.
-* Model neposuzoval žádný historik. Otevřené otázky shrnuje [zpráva](audits/KNOWLEDGE_MODEL_REPORT.md#otevřená-omezení).
+* Model neposuzoval žádný historik. Otevřené otázky shrnuje [zpráva](audits/PR24_INDEPENDENT_AUDIT.md).
 
 ### Jak přidat data
 
@@ -247,4 +247,4 @@ Všechny texty musí být anglicky i česky. Odkazy jsou identifikátory ze `sou
 * **Doložená ztráta** patří do `losses.json`.
 * Do `tests/fixtures/history-cases.ts` přidejte případ, který musí platit, a případ, který platit nesmí, s důvodem.
 
-`npm test` ověřuje pravidla na vymyšleném světě, historické případy a obecné vlastnosti ve všech 95 oblastech. `npm run knowledge:compare` porovná dvě verze enginu a `npm run knowledge:sensitivity` obměňuje parametry.
+Regrese spustí `npm test`, vývojové případy a skrytá tvrzení porovná `npm run knowledge:compare -- origin/main`, citlivost změří `npm run knowledge:sensitivity`. Oddělené historické sondy spustí `npm run knowledge:external -- origin/main a410e3c`. Nejprve načtěte porovnávané revize a spusťte `npm run data:build`.

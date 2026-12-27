@@ -31,9 +31,11 @@ In the atlas, open **Discover → Start here** for a ready-made Rome and Han Chi
 
 ### What changes after 1800?
 
+The [independent audit of the knowledge model](docs/audits/PR24_INDEPENDENT_AUDIT.md) separates development cases from external evidence. Statistics start in 1950. Earlier years rely on other evidence.
+
 Place the figure in Rome at 12.5° E, 41.9° N. Try 1900, 1950 and 2000. Cyan means that a source of general information could introduce the existence of a continent. Knowledge of specific places requires a separate explanation. Open the figure details and change access to news to test that assumption. Read about the [regional information model](docs/MODERN.md), [local perspective](docs/LOCAL_PERSPECTIVE.md) and [how knowledge travels, lasts and ends](docs/KNOWLEDGE_DIFFUSION.md).
 
-Česky začněte posunutím panáčka nebo zadáním souřadnic v nastavení. Rok měňte na časové ose. V nabídce **Objevovat → Kudy putovaly zprávy** si můžete vybrat konkrétní historický kontakt. V režimu **Pouze doložené** může být místní mapa i prázdná. [Revize, snímky před a po a limity modelu](docs/audits/ATLAS_REVIEW.md).
+Český [nezávislý audit](docs/audits/PR24_INDEPENDENT_AUDIT.md) vysvětluje meze odhadů. Statistiky začínají rokem 1950. Začněte posunutím panáčka nebo zadáním souřadnic v nastavení. Rok měňte na časové ose. V nabídce **Objevovat → Kudy putovaly zprávy** si můžete vybrat konkrétní historický kontakt. V režimu **Pouze doložené** může být místní mapa i prázdná. [Revize, snímky před a po a limity modelu](docs/audits/ATLAS_REVIEW.md).
 
 ## How to read the map
 

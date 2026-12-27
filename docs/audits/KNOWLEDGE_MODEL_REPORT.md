@@ -1,5 +1,8 @@
 # Model šíření, uchovávání a zapomínání znalostí: audit, srovnání, citlivost
 
+> **Archiv vývojového experimentu k a410e3c.** Původní výsledky a snímky předcházejí integraci #25 a výměně statistik. Pro rozhodnutí o vydání použijte [nezávislý audit PR #24](PR24_INDEPENDENT_AUDIT.md). The following development results and licensing notes are historical. See the new audit and [current data credits](../LICENSING.md).
+
+
 Prosinec 2026. Pravidla nového modelu popisuje [metodika](../KNOWLEDGE_DIFFUSION.md#česky). Tabulky lze kdykoli vytvořit znovu, viz [Jak výsledky zopakovat](#jak-výsledky-zopakovat).
 
 **In English.** The former engine (commit `e780b7f`) treated a contact as knowledge and its end as ignorance. In 34 places 3,106 entries vanished from one year to the next, 1,912 of them documented or probable. Merchants also knew every partner of their whole trade segment, so a merchant in London in 790 BCE "probably" knew Egypt. The new engine keeps what people knew in living memory and in dated texts, maps and traditions, and lets news travel only along paths that are possible in time. Of 190 historical cases the former engine meets 94 and the new one all of them. These cases were written along with the new model, so they show the difference and are no independent proof. An independent test with hidden documents first came out worse for the new engine (110 instead of 129 of 274 documented regions, although with fewer unconfirmed ones). The missing links were then looked up in sources and added. It now arrives at 171. The strongest assumption is how long a record counts after its last dated trace. No value within the tested ranges creates an anachronism in the cases. No historian has reviewed the model.

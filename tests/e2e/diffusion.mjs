@@ -6,7 +6,7 @@ const server=await preview({preview:{host:'127.0.0.1',port:4198}})
 const errors=[]
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--disable-webgl']})
 try {
-  for(const [width,height] of [[320,660],[390,844]]) {
+  for(const [width,height] of [[320,640],[320,660],[375,720],[390,844]]) {
     const page=await browser.newPage({viewport:{width,height},locale:'cs-CZ',hasTouch:true,isMobile:true,reducedMotion:'reduce'})
     page.on('pageerror',e=>errors.push(e.message))
     await page.addInitScript(()=>localStorage.setItem('wtte-lang','cs'))
@@ -16,6 +16,13 @@ try {
     const fits=async()=> {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
       assert.ok(await get('figure-panel').evaluate(e=>e.scrollWidth<=e.clientWidth+1))
+      const map=await page.locator('.world > svg').boundingBox()
+      assert.ok(map && map.height >= (height < 660 ? 100 : 120), 'Map squeezed by the open panel')
+      const toolbar=await page.locator('.map-tools').boundingBox()
+      assert.ok(toolbar && toolbar.y >= map.y + map.height - 1, 'Toolbar overlaps map')
+      assert.ok(await page.locator('.head-tools button').evaluateAll(buttons =>
+        buttons.length === 3 && buttons.every(b => b.getAttribute('aria-label') &&
+          b.getBoundingClientRect().right <= innerWidth && b.getBoundingClientRect().width >= 40)))
     }
     await page.goto(base)
     await get('figure-pawn').waitFor()
@@ -26,6 +33,12 @@ try {
     await page.waitForURL(/kd=1/)
     await target.first().waitFor({state:'attached'})
     await fits()
+    const info=page.locator('#diffusion-info')
+    await info.scrollIntoViewIfNeeded()
+    assert.ok(await info.evaluate(e=>{
+      const box=e.getBoundingClientRect(), panel=e.closest('.figure-panel').getBoundingClientRect()
+      return box.top>=panel.top-1 && box.bottom<=panel.bottom+1
+    }), 'Beta explanation must scroll into view')
     await page.reload()
     await get('diffusion-badge').waitFor()
     await get('figure-details-toggle').click()

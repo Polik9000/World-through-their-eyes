@@ -399,3 +399,16 @@
 .fig-diffusion label{display:flex;align-items:center;gap:.45rem;min-height:36px;font-weight:600;cursor:pointer}
 .fig-diffusion input{width:18px;height:18px;flex-shrink:0;accent-color:var(--accent)}
 .fig-beta{color:var(--accent);font-size:1.05em}
+
+/* Short portrait screens need space for both the figure controls and the map.
+   Use the three labelled icons on the title row while a figure is present. */
+@media (max-width:600px) and (max-height:760px) and (orientation:portrait) {
+  .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .chart-head { grid-template-columns:minmax(0,1fr) auto auto; gap:3px 4px }
+  .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .perspective-title button { font-size:16px }
+  .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .head-tools { grid-column:3; grid-row:1; gap:2px }
+  .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .head-tools .tool-label { display:none }
+  .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .head-tools .tool-btn { width:44px; min-height:44px; justify-content:center }
+  /* Reserve the 99px header, 100px footer, map navigation and about 120px of map. */
+  .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .figure-panel:not(.collapsed) { height:clamp(96px, 100% - 364px, 154px) }
+  .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .fig-diffusion .note { margin-block:3px }
+}

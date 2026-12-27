@@ -67,6 +67,14 @@ describe('Knowledge does not spread by itself', () => {
       expect(counts[counts.length - 1], `most, ${role} ${year}`).toBeLessThan(S.areas.length / 4)
     }
   })
+  it('requires a reference for each link in any probable network result', () => {
+    expect(breaking(f => {
+      if (f.status !== 'reconstructed' || f.tier !== 'probable' || !basis(f).ring.startsWith('network')) return true
+      const { networkId, legs, legIndices } = basis(f)
+      return !!networkId && !!legIndices?.length && legIndices.length === legs &&
+        legIndices.every(i => !!MODEL.legs[networkId].legs[i].refs?.length)
+    })).toEqual([])
+  })
   it('only people who took part in an exchange network hear through it', () => {
     expect(breaking((f, { role }) => f.status !== 'reconstructed' || !basis(f).ring.startsWith('network') || ['merchant', 'official', 'scholar'].includes(role))).toEqual([])
   })

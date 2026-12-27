@@ -70,6 +70,7 @@ export function lifeOf(ctx: LocalCtx, o: Observer, featureId: string): Fact[] {
   if (holder.zone.id !== o.zone.id) {
     facts.push({ label: 'lifePath', key: 'lifeInherited', values: { name: holder.zone.name }, support: 'modelled', refs: holder.refs })
     const link = modelOf(ctx).lineages.classes[holder.link]
+    if (holder.weak) facts.push({ label: 'lifePath', key: 'lifeWeakTransfer', support: 'modelled', refs: [] })
     if (link) facts.push({ label: 'lifePath', text: link.text, support: 'modelled', refs: holder.refs })
   }
   facts.push({ label: 'lifeLasts', key: state === 'witnesses' ? 'lifeWitnesses' : 'lifeHandedDown', values: { year: lastYear }, support: 'modelled', refs: ['kn-assmann'] })
@@ -106,6 +107,9 @@ function sourceFacts(ctx: LocalCtx, o: Observer, featureId: string, b: ReconBasi
         if (leg.note) out.push({ label: 'lifePath', text: leg.note, support: 'modelled', refs: leg.refs ?? [] })
         else if (leg.refs) out[0].refs = unique([...out[0].refs, ...leg.refs])
       }
+      const indices = b.legIndices ?? []
+      if ((b.legs ?? 0) > indices.length || indices.some(i => !model.legs[network.id].legs[i].refs?.length))
+        out.push({ label: 'lifePath', key: 'lifeUncitedLeg', support: 'missing', refs: [] })
       if (b.recalledFrom != null) out.push({ label: 'lifePath', key: 'lifeRecalled', values: { year: b.recalledFrom }, support: 'modelled', refs: [] })
     }
   }

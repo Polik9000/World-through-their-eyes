@@ -32,7 +32,7 @@
       {"a": "swahili-coast", "b": "arabia", "direction": "both"},
       {"a": "swahili-coast", "b": "ethiopia-horn", "direction": "both"},
       {"a": "swahili-coast", "b": "indus-punjab", "from": 1000, "contact": "hypothetical", "refs": ["kn-pires"], "note": {"en": "Merchants of Kilwa, Malindi and Mombasa are named in Gujarat in 1512–1515. Earlier centuries are inferred.", "cs": "Obchodníci z Kilwy, Malindi a Mombasy jsou v Gudžarátu doloženi v letech 1512–1515. Starší století jsou odhad."}, "direction": "both"},
-      {"a": "swahili-coast", "b": "zambezi-southeast-africa", "refs": ["kn-battuta"], "direction": "both"},
+      {"a": "swahili-coast", "b": "zambezi-southeast-africa", "refs": ["kn-battuta"], "direction": "a-knows-b", "from": 1331, "contact": "hypothetical", "note": {"en": "Ibn Battuta reports what a merchant told him about Sofala near the time of his visit to Kilwa. The audience and duration are uncertain.", "cs": "Ibn Battúta u popisu návštěvy Kilwy uvádí sdělení obchodníka o Sofale. Okruh příjemců ani trvání znalosti neznáme."}},
       {"a": "swahili-coast", "b": "madagascar", "direction": "both"},
       {"a": "swahili-coast", "b": "east-african-lakes", "from": 1700, "contact": "hypothetical", "note": {"en": "Caravans reached the lakes from the coast only late in this period.", "cs": "Karavany z pobřeží dorazily k jezerům až ke konci tohoto období."}, "direction": "both"},
       {"a": "arabia", "b": "indus-punjab", "direction": "both"},
@@ -43,7 +43,7 @@
       {"a": "arabia", "b": "mesopotamia", "direction": "both"},
       {"a": "mesopotamia", "b": "indus-punjab", "direction": "both"},
       {"a": "mesopotamia", "b": "deccan-south-india", "direction": "both"},
-      {"a": "mesopotamia", "b": "south-china", "from": 851, "to": 878, "refs": ["kn-guangzhou"], "note": {"en": "The Arabic account of 851 describes direct sailings between the Gulf and southern China. The killing of foreign merchants there in 878–879 is taken as their end.", "cs": "Přímé plavby mezi Perským zálivem a jižní Čínou popisuje arabská zpráva z roku 851. Za jejich konec bereme vyvraždění cizích obchodníků v letech 878–879."}, "direction": "a-knows-b"},
+      {"a": "mesopotamia", "b": "south-china", "from": 851, "to": 878, "refs": ["kn-guangzhou"], "note": {"en": "The account of 851 mentions Iraqi merchants in Khanfu and goods from Basra transshipped at Siraf. The model extends this to a possible report in Mesopotamia. The end date comes from a later account of disruption at Khanfu.", "cs": "Zpráva z roku 851 zmiňuje irácké kupce v Chánfú a překládku zboží z Basry v Síráfu. Model připouští přenos zprávy do Mezopotámie. Koncový rok odvozujeme z pozdější zprávy o přerušení obchodu v Chánfú."}, "direction": "a-knows-b", "contact": "hypothetical"},
       {"a": "nile-egypt", "b": "ethiopia-horn", "direction": "both"},
       {"a": "nile-egypt", "b": "deccan-south-india", "from": -30, "to": 550, "refs": ["kn-strabo-alexandria", "kn-periplus"], "direction": "a-knows-b"},
       {"a": "indus-punjab", "b": "ethiopia-horn", "from": 60, "contact": "probable", "refs": ["kn-periplus-text", "kn-pires"], "note": {"en": "Around 60 CE ships from Barygaza supplied the ports of the Horn of Africa. In 1512–1515 their merchants are named in Cambay. The time between is inferred.", "cs": "Kolem roku 60 n. l. zásobovaly přístavy Afrického rohu lodě z Barygazy. V letech 1512–1515 jsou tamní obchodníci doloženi v Kambáji. Doba mezi tím je odhad."}, "direction": "both"},
@@ -109,7 +109,7 @@
       {"a": "sahara", "b": "sahel-west", "direction": "both"},
       {"a": "nile-egypt", "b": "sahara", "direction": "both"},
       {"a": "iberia", "b": "maghreb-libya", "direction": "both"},
-      {"a": "maghreb-libya", "b": "sahel-west", "from": 750, "refs": ["kn-battuta"], "note": {"en": "Caravans crossed the desert with the same merchants on both sides, as Ibn Battuta saw in 1352–1353.", "cs": "Pouští procházely karavany týchž obchodníků, jak to viděl Ibn Battúta v letech 1352–1353."}, "direction": "both"},
+      {"a": "maghreb-libya", "b": "sahel-west", "from": 750, "refs": ["kn-battuta"], "note": {"en": "Ibn Battuta describes a caravan from Sijilmasa in 1352. The extension to other centuries from 750 onwards and the reverse flow are assumptions.", "cs": "Ibn Battúta popisuje karavanu ze Sidžilmásy v roce 1352. Rozšíření na další staletí od roku 750 a opačný směr přenosu jsou předpoklady."}, "direction": "both", "contact": "hypothetical"},
       {"a": "sahel-west", "b": "west-african-coast", "direction": "both"},
       {"a": "west-african-coast", "b": "central-african-forest", "direction": "both"}
     ]
@@ -252,7 +252,7 @@
       {"area": "east-african-lakes", "reason": {"en": "No dated link between the lakes and the gold trade was found.", "cs": "Datované spojení mezi jezerní oblastí a obchodem se zlatem jsme nenašli."}}
     ],
     "legs": [
-      {"a": "zambezi-southeast-africa", "b": "swahili-coast", "refs": ["kn-battuta"], "direction": "both"},
+      {"a": "zambezi-southeast-africa", "b": "swahili-coast", "refs": ["kn-zimbabwe-finds"], "direction": "both", "contact": "hypothetical", "note": {"en": "Coins from Kilwa at Great Zimbabwe indicate exchange. Both directions of information flow and the full interval are hypotheses.", "cs": "Mince z Kilwy nalezené ve Velkém Zimbabwe svědčí o směně. Oba směry přenosu zpráv i celý časový interval jsou hypotézy."}},
       {"a": "zambezi-southeast-africa", "b": "southern-africa", "direction": "both"},
       {"a": "zambezi-southeast-africa", "b": "angola-congo-south", "direction": "both"}
     ]

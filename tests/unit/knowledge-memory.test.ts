@@ -4,7 +4,7 @@ import type { RoleId } from '../../src/lib/roles'
 import type { Claim } from '../../src/lib/types'
 import { buildObserver, observerChangeYears } from '../../src/lib/local'
 import type { KnowledgeModel, Loss } from '../../src/lib/knowledge/model'
-import { area, both, carrier, community, contact, copy, estimate, inside, lineages, model, network, random, world, zone } from '../fixtures/knowledge-world'
+import { area, both, carrier, community, contact, copy, estimate, inside, leg, lineages, model, network, random, world, zone } from '../fixtures/knowledge-world'
 import { claim, persp } from '../fixtures/synthetic'
 
 const SHIP = contact('ship', 'a', ['c'], 100, 200, { merchant: 'probable', commoner: 'hypothetical' })
@@ -49,7 +49,7 @@ describe('The end of a contact is not forgetting', () => {
     }
   })
   it('a partner in a network is remembered like any other contact, a relayed report only for a generation', () => {
-    const legs = [{ direction: 'both' as const, a: 'a', b: 'b' }, { direction: 'both' as const, a: 'b', b: 'c' }], w = world({ networks: [network('road', ['a', 'b', 'c'], 100, 200)], model: model({ legs: { road: { legs } } }) })
+    const legs = [leg('a','b'), leg('b','c')], w = world({ networks: [network('road', ['a', 'b', 'c'], 100, 200)], model: model({ legs: { road: { legs } } }) })
     const at = (y: number, to: string) => estimate(w.at('a', y, 'merchant'), to)
     expect([200, 201, 230, 231, 280, 281].map(y => at(y, 'b'))).toEqual(['probable network', 'probable memory', 'probable memory', 'hypothetical memory', 'hypothetical memory', null])
     expect([200, 201, 230, 231].map(y => at(y, 'c'))).toEqual(['hypothetical network_extended', 'hypothetical memory', 'hypothetical memory', null])
@@ -110,6 +110,13 @@ describe('Who inherits the memory when a society ends', () => {
   it('the same people under a new rule keep it', () => {
     expect(after({ lineages: lineages({ new_rule: ['alpha>beta'] }) })).toEqual(['probable', 'probable', 'hypothetical', 'hypothetical', null])
   })
+  it('a link without evidence cannot justify a probable memory, even inside a chain', () => {
+    for (const name of ['part_of', 'new_rule']) {
+      const links = lineages({[name]: ['alpha>beta','beta>gamma']}, {refs:{'alpha>beta':['test']}})
+      expect(after({lineages:links},[alpha,{...beta,to:209},zone('gamma',['a'],210,600)],[209,210])).toEqual(['probable','hypothetical'])
+      expect(after({lineages:{...links,refs:{}}},[alpha,beta],[201])).toEqual(['hypothetical'])
+    }
+  })
   it('a political successor alone does not establish a continuing community', () => {
     expect(after({}, [alpha, { ...beta, successorOf: 'alpha' }])).toEqual(['hypothetical', 'hypothetical', 'hypothetical', 'hypothetical', null])
   })
@@ -159,6 +166,9 @@ describe('Who inherits the memory when a society ends', () => {
     expect(strength(world(options), 'merchant', [200,201])).toEqual(['probable',null])
     const readers = world({ ...options, model: model({ communities:{r:community(['wide'])}, carriers:[carrier('book',['c'],[copy('1','r',{scholar:'probable'},[50,200])])] }) })
     expect(readers.at('a',150,'scholar').recorded.size).toBe(0)
+    const nested = world({ ...options, model: model({ ...readers.ctx.model!, lineages:lineages({part_of:['city>wide']}) }) })
+    expect(estimate(nested.at('a',150,'scholar'),'c')).toBe('hypothetical record')
+    expect(estimate(nested.at('a',150,'scholar','baseline','wide'),'c')).toBe('probable record')
     expect(strength(w, 'merchant', [200, 201, 281])).toEqual(['probable', 'probable', null])
     const elsewhere = city('elsewhere', [[0, 0], [1, 0], [1, 5], [0, 5], [0, 0]]), other = world({ zones: [elsewhere, wide], channels: [{ ...SHIP, areas: undefined, zones: ['elsewhere'] }] })
     expect(estimate(buildObserver(other.ctx, other.S.zones[1], 201, 'merchant', 'reconstruction', 'en', { lon: 2.5, lat: 2.5 }), 'c')).toBeNull()

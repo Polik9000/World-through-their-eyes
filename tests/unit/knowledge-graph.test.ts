@@ -125,6 +125,18 @@ describe('A report cannot be passed on before it was received', () => {
 
 describe('Strength of a report', () => {
   const tiers = (w: ReturnType<typeof world>, to: string, year = 150) => ROLES.map(role => estimate(w.at('a', year, role), to)?.split(' ')[0] ?? null)
+  it('a network citation cannot establish a specific pair, its reverse or its later probable memory', () => {
+    const w = chain([{...leg('a','b',100,150), refs:[]}, leg('b','c')])
+    for (const [from,to] of [['a','b'],['b','a']]) {
+      const o = w.at(from, 150, 'merchant')
+      expect(estimate(o,to)).toBe('hypothetical network')
+      expect(lifeOf(w.ctx,o,'area-'+to).some(f=>f.key==='lifeUncitedLeg' && f.support==='missing')).toBe(true)
+      expect(estimate(w.at(from,151,'merchant'),to)).toBe('hypothetical memory')
+      expect(estimate(w.at(from,181,'merchant'),to)).toBeNull()
+    }
+    expect(estimate(w.at('a',150,'merchant'),'c')).toBe('hypothetical network_extended')
+    expect(reachedTier(reach(w,'a',150,1).a,'probable','hypothetical')).toBe('hypothetical')
+  })
   it('every occupation gets what its table allows, and one intermediary costs one step', () => {
     const w = chain(), byRole = Object.fromEntries(ROLES.map((r, i) => [r, [tiers(w, 'b')[i], tiers(w, 'c')[i]]]))
     expect(byRole).toEqual({ commoner: [null, null], merchant: ['probable', 'hypothetical'], traveller: [null, null], official: ['hypothetical', null], scholar: ['hypothetical', null] })

@@ -1,6 +1,6 @@
 // Reproduce the independent audit's coverage and provenance counts.
 // Optional first argument is the original diffusion commit, before schoolReach accepted a year.
-import { openEngine, table, ROLES, S } from './engines.mjs'
+import { atlas, openEngine, table, ROLES, S } from './engines.mjs'
 const engine = await openEngine()
 const old = process.argv[2] ? await openEngine(process.argv[2]) : null
 try {
@@ -21,6 +21,40 @@ try {
     copiesWithLongGaps: copies.filter(k => k.events.slice(1).some((e, i) => yearsBetween(k.events[i].year, e.year) > 100)).length,
     partialAreas: Object.values(model.access).filter(a => a.partial).length,
     rows: rows.length, missingCountries: rows.filter(r => r.missing).length, incompleteSchool: rows.filter(r => r.incompleteSchool).length,
+  })
+  // Review all claims at their evidence year wherever a named society
+  // is linked. Check every retained view, not just the selected claim.
+  const { buildObserver } = await engine.use('/src/lib/local.ts')
+  const sampled = new Set(), linked = new Set(), visible = new Set()
+  const reopened = new Set(atlas.claims.filter(c => c.verification.level === 'locator_confirmed').map(c => c.id))
+  for (const zone of S.zones) {
+    const perspectives = new Set([zone.documentedPerspectiveId, ...Object.values(zone.roleDocumented ?? {})])
+    for (const claim of atlas.claims) {
+      const y = claim.evidenceYear
+      if (!perspectives.has(claim.perspectiveId) || y < zone.from || y > zone.to) continue
+      linked.add(claim.id)
+      for (const role of ROLES) {
+        const key = [zone.id, y, role].join('|')
+        if (sampled.has(key)) continue
+        sampled.add(key)
+        const o = buildObserver(engine.ctx, zone, y, role, 'attested', 'en')
+        if (o.lineage || o.recorded.size || o.remembered.size || o.horizon || o.networkContacts.length || o.channels.length)
+          throw Error('A model layer entered the documented view at ' + key)
+        for (const f of o.resolution.features.values()) for (const v of f.claims) {
+          const c = v.claim
+          if (f.status !== 'documented' || v.state !== 'active' || c.evidenceBasis !== 'direct_evidence' ||
+              !['passage_supports','expert_reviewed'].includes(c.verification.level) || c.isReconstruction)
+            throw Error('Insufficient local evidence at ' + key + ' for ' + c.id)
+          visible.add(c.id)
+        }
+      }
+    }
+  }
+  console.log('Documented only, regional observers without a pin', {
+    atlasClaims: atlas.claims.length, linkedAtEvidenceYear: linked.size, observers: sampled.size,
+    distinctVisibleClaims: visible.size, reopened: reopened.size,
+    reopenedLinked: [...reopened].filter(id => linked.has(id)).length,
+    reopenedVisible: [...reopened].filter(id => visible.has(id)).length,
   })
   // Count chosen explanations. An uncited leg can still have general network references.
   const paths = { all:0, noLegRef:0, anyUnreferenced:0, probable:0, probableWithoutLegRef:0 }

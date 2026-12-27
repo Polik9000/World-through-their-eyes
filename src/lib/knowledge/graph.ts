@@ -15,6 +15,8 @@ export interface Reached {
   path: string[]
   /** Indices of the particular dated legs used, excluding an approach from outside. */
   legIndices?: number[]
+  /** A network-wide reference alone cannot establish a particular direct connection. */
+  uncited?: boolean
   /** Weakest contact on the way, including the observer's own share in the network. */
   contact: Contact
   /** The intermediary's own dealings had already ended by the observed year: the report rests on their recollection. */
@@ -73,8 +75,12 @@ function compile(S: Settlement, model: KnowledgeModel, n: Network): Compiled {
 /** 2 = probable, 1 = hypothetical, 0 or less = nothing. Direct partners keep the role's own strength, every intermediary costs one step. */
 const strength = (base: ReconTier | null, contact: Contact, legs: number) =>
   base ? Math.min(base === 'probable' ? 2 : 1, contact === 'hypothetical' ? 1 : 2) - (legs - 1) : 0
+// Apply this ceiling after the distance penalty. Missing bibliography for a pair
+// limits confidence. It does not erase the possibility of an indirect report.
+const pathStrength = (r: Reached, base: ReconTier | null) =>
+  Math.min(r.uncited ? 1 : 2, strength(base, r.contact, r.legs))
 export function reachedTier(r: Reached, core: ReconTier | null, extended: ReconTier | null): ReconTier | null {
-  const s = strength(r.core ? core : extended, r.contact, r.legs)
+  const s = pathStrength(r, r.core ? core : extended)
   return s >= 2 ? 'probable' : s === 1 ? 'hypothetical' : null
 }
 
@@ -88,7 +94,8 @@ export function networkReach(S: Settlement, model: KnowledgeModel, n: Network, s
   const { edges, members } = compile(S, model, n)
   const now = toAstronomical(year), best = new Map<string, Reached & { score: number }>()
   const keep = (r: Reached) => {
-    const score = strength(r.core ? 'probable' : 'hypothetical', r.contact, r.legs), old = best.get(r.member.area)
+    if (r.legs > (r.legIndices?.length ?? 0) || r.legIndices?.some(i => !model.legs[n.id].legs[i].refs?.length)) r.uncited = true
+    const score = pathStrength(r, r.core ? 'probable' : 'hypothetical'), old = best.get(r.member.area)
     if (score < 1) return
     if (!old || score > old.score || (score === old.score && (r.legs < old.legs || (r.legs === old.legs && r.path.join() < old.path.join())))) best.set(r.member.area, { ...r, score })
   }

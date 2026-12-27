@@ -11,7 +11,7 @@ export interface Forebear {
   /** Years in which these people lived here before the observed year. */
   from: number; to: number
   link: LinkClass
-  /** Somewhere on the way the population or its language changed: nothing inherited through here is more than a hypothesis. */
+  /** Mixed or unsourced continuity anywhere along the way limits inheritance to a hypothesis. */
   weak: boolean
   refs: string[]
 }
@@ -85,7 +85,7 @@ export function lineage(S: Settlement, model: KnowledgeModel, zone: Zone, year: 
     if (before < S.range.from) { stop = { kind: 'range', year: from, after: current, before: null }; break }
     const p = predecessor(S, model, current, from, pos)
     if ('stop' in p) { stop = { kind: p.stop, year: from, after: current, before: p.zone }; break }
-    weak ||= p.kind === 'mixed'
+    weak ||= p.kind === 'mixed' || !p.refs.length
     from = since(S, p.zone, before, here)
     people.push({ zone: p.zone, from, to: Math.min(p.zone.to, before), link: p.link, weak, refs: p.refs })
     current = p.zone
@@ -102,7 +102,7 @@ export function lineage(S: Settlement, model: KnowledgeModel, zone: Zone, year: 
     if (l ? l.kind === 'replaced' : z.from < f.from || !surrounds(model, f.zone, z)) continue
     if (pos ? !zoneContains(S, z, pos) : !z.areaIds.every(a => f.zone.areaIds.includes(a))) continue
     if (met >= 0) people.splice(met, 1)
-    people.push({ zone: z, from: z.from, to: z.to, link: l?.cls ?? 'nested', weak: f.weak || l?.kind === 'mixed', refs: l?.refs ?? [] })
+    people.push({ zone: z, from: z.from, to: z.to, link: l?.cls ?? 'nested', weak: f.weak || l?.kind === 'mixed' || !l?.refs.length, refs: l?.refs ?? [] })
   }
   return { people, stop }
 }

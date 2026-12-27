@@ -65,12 +65,14 @@ export const atSite = (copy: Copy, pos?: Pos) => !copy.site || (!!pos && haversi
 
 export function held(S: Settlement, model: KnowledgeModel, zone: Zone, year: number, role: RoleId, connected: boolean, areas: string[], pos?: Pos): Held[] {
   const mine = new Set(communitiesOf(S, model, zone, year, areas, pos)), out: Held[] = []
+  // Access borrowed from a larger society does not establish a local readership.
+  const direct = pos && mine.size ? new Set(communitiesOf(S, model, zone, year, areas)) : mine
   if (mine.size) for (const carrier of model.carriers) for (const copy of carrier.copies) {
     const tier = mine.has(copy.community) && atSite(copy, pos) ? roleTier(copy, role, connected) : null, c = tier && custody(model, copy, year)
     if (tier && c) {
       // A much later survival is evidence of the work, not of continuous access.
       const trace = copy.events.filter(e => e.year <= year).at(-1)!
-      const weak = c.state === 'assumed' || yearsBetween(trace.year, year) > model.params.recordYears
+      const weak = !direct.has(copy.community) || c.state === 'assumed' || yearsBetween(trace.year, year) > model.params.recordYears
       out.push({ carrier, copy, ...c, tier: weak ? 'hypothetical' : tier })
     }
   }

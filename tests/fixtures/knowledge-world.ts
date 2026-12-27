@@ -23,7 +23,7 @@ export const network = (id: string, core: (string | NetMember)[], from: number, 
   const list = (m: (string | NetMember)[]) => m.map(x => (typeof x === 'string' ? member(x) : x))
   return { id, name: both(id), kind: 'trade', from, to, core: list(core), extended: list(extended), refs: ['network-' + id] }
 }
-export const leg = (a: string, b: string, from?: number, to?: number, contact?: Contact): Leg => ({ a, b, from, to, contact, direction: 'both' })
+export const leg = (a: string, b: string, from?: number, to?: number, contact?: Contact): Leg => ({ a, b, from, to, contact, direction: 'both', refs: ['test-leg-' + a + '-' + b] })
 export const contact = (id: string, at: string, targets: string[], from: number, to: number, roles: Channel['roles'], o: Partial<Channel> = {}): Channel =>
   ({ id, name: both(id), areas: [at], targets, from, to, roles, refs: ['contact-' + id], ...o })
 export const event = (year: number, how: CarrierEvent['how'] = 'copied'): CarrierEvent => ({ year, how, text: both(`${how} ${year}`), refs: ['trace-' + year] })
@@ -32,7 +32,8 @@ export const carrier = (id: string, places: string[], copies: Copy[], o: Partial
 export const community = (members: Community['members'], o: Partial<Community> = {}): Community => ({ name: both('readers'), members, ...o })
 
 const CLASSES: Lineages['classes'] = { part_of: { kind: 'same', text: both('part of') }, new_rule: { kind: 'successor', text: both('new rule') }, language_shift: { kind: 'mixed', text: both('language shift') }, newcomers: { kind: 'replaced', text: both('newcomers') } }
-export const lineages = (links: Lineages['links'] = {}, o: Partial<Lineages> = {}): Lineages => ({ classes: CLASSES, newcomers: [], homelands: {}, links, ...o })
+export const lineages = (links: Lineages['links'] = {}, o: Partial<Lineages> = {}): Lineages => ({ classes: CLASSES, newcomers: [], homelands: {}, links,
+  refs: Object.fromEntries(Object.values(links).flat().map(pair => [pair, ['test-link-' + pair]])), ...o })
 export const model = (o: Partial<Omit<KnowledgeModel, 'params'>> & { params?: Partial<Params> } = {}): KnowledgeModel => ({ legs: {}, apart: [], hubs: [], lineages: lineages(), communities: {}, carriers: [], losses: [], access: {}, ...o,
   params: { ...paramsWith(), ...o.params } })
 

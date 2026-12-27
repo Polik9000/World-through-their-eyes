@@ -230,6 +230,23 @@ export const releaseCases: typeof CASES = CASES.map(([title, rows]) => [title, r
   const [place, years, roles, targets, expected] = row
   // The earlier labels stay in CASES for comparison. These replacements test
   // explicit evidence constraints, not the historical truth of any estimate.
+  // Keep the original questions. A network without pair-level support can
+  // explain a hypothesis. A separate local route can still be stronger.
+  if (title.startsWith('People who dealt') && roles === 'm' && expected.startsWith('probable') &&
+      ['London','Carthage','Luoyang','Constantinople','Timbuktu','Kilwa','Great Zimbabwe',
+        'Cahokia','Chaco Canyon','Tenochtitlan','Cusco','Merida'].includes(place)) {
+    const near = ['Carthage/italy', 'Carthage/balkans-greece', 'Kilwa/zambezi-southeast-africa',
+      'Merida/oaxaca-veracruz', 'Tenochtitlan/oaxaca-veracruz']
+    return years.flatMap(y => (typeof targets === 'string' ? targets.split(' ') : targets).map((t): Row => {
+      const local = near.includes(place + '/' + t) || (place === 'London' && y === -300)
+      if (local) return [place,[y],roles,t,'probable adjacent','separate estimate from nearby land']
+      if (place === 'Luoyang') return [place,[y],roles,t,'hypothetical information','dated channel takes priority at equal strength']
+      return [place,[y],roles,t,'hypothetical network','the route lacks specific evidence for a stronger claim']
+    }))
+  }
+  if (place === 'Philadelphia' && expected === 'probable memory' && targets === 'british-isles') return [
+    [place,years,roles,targets,'hypothetical information','the succession link does not establish probable local retention'],
+  ]
   if (place === 'Adulis' && targets === 'nile-egypt') return [
     [place, years, roles, targets, 'hypothetical network_extended', 'the Punt leg no longer spans four millennia. Only the weaker Indian Ocean path remains'],
   ]

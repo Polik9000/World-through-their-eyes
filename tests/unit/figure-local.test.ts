@@ -282,10 +282,10 @@ describe('Directed information channels', () => {
     const travel=at(plains,1791,'traveller').observer!
     expect(travel.reachKm).toBe(at(plains,1791,'merchant').observer!.reachKm)
     expect(travel.resolution.features.has(target)).toBe(false)
-    // The letters of 1800 carry less for a traveller than for a merchant. What travellers did have is the memory of emigrants from before the Revolution,
-    // and once it is gone only the letters are left.
+    // The letters can support a hypothesis for a traveller. Without separate
+    // evidence of continuity the succession itself cannot raise that tier.
     const link=(year:number)=>{ const f=at(east,year,'traveller').observer!.resolution.features.get(target); return [f?.tier,f?.primary.claim.recon?.ring] }
-    expect(link(1800)).toEqual(['probable','memory'])
+    expect(link(1800)).toEqual(['hypothetical','information'])
     expect(link(1806)).toEqual(['hypothetical','information'])
     expect(at(east,1800,'merchant').observer!.resolution.features.get(target)?.tier).toBe('probable')
     expect(decodeState(encodeState({...DEFAULT_STATE,figure:east,role:'traveller'})).role).toBe('traveller')

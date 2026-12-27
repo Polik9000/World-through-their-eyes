@@ -1,0 +1,945 @@
+{
+  "d7ff63e": {
+    "A1": {
+      "zone": "hittites",
+      "hits": [
+        {
+          "key": "area-nile-egypt",
+          "grade": "probable",
+          "ring": "adjacent"
+        }
+      ]
+    },
+    "A2": {
+      "zone": "assyria-heartland",
+      "hits": [
+        {
+          "key": "area-nile-egypt",
+          "grade": "probable",
+          "ring": "adjacent"
+        }
+      ]
+    },
+    "T4": {
+      "zone": "china-divided-tang",
+      "hits": []
+    },
+    "B1": {
+      "zone": "china-divided-tang",
+      "hits": [
+        {
+          "key": "area-ganges",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Xuanzang, Nālandā and the translation of Buddhist texts",
+              "from": 645,
+              "to": 664,
+              "context": "Xuanzang studied at Nālandā and brought manuscripts back to Chang’an in 645. These windows concern the monastic and translation circles around him. Local awareness of his origin is inferred.",
+              "refs": [
+                "contact-xuanzang",
+                "contact-nalanda"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "T5": {
+      "zone": "egypt-islamic",
+      "hits": [
+        {
+          "key": "area-arabia",
+          "grade": "probable",
+          "ring": "network",
+          "network": "indian-ocean"
+        }
+      ]
+    },
+    "T6": {
+      "zone": "arab-bedouin",
+      "hits": [
+        {
+          "key": "area-nile-egypt",
+          "grade": "probable",
+          "ring": "network",
+          "network": "mediterranean"
+        }
+      ]
+    },
+    "T7": {
+      "zone": "egypt-islamic",
+      "hits": [
+        {
+          "key": "area-sahel-west",
+          "grade": "probable",
+          "ring": "network",
+          "network": "trans-saharan",
+          "channels": [
+            {
+              "name": "Mansa Musa’s pilgrimage through Cairo and Gao",
+              "from": 1324,
+              "to": 1334,
+              "context": "The Mali ruler stopped in Cairo and passed through Gao on the return journey in 1324–25. The report at Gao is a possibility, not testimony from listeners.",
+              "refs": [
+                "contact-musa"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "P1": {
+      "zone": "medieval-latin-europe",
+      "hits": [
+        {
+          "key": "area-greater-antilles",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Hispaniola in early printed editions of Columbus’s letter",
+              "from": 1493,
+              "to": 1497,
+              "context": "Barcelona printed a Spanish edition in 1493. A Basel edition of 1494 names Hispaniola. A book in circulation does not identify its readers or guarantee an accurate picture.",
+              "refs": [
+                "contact-columbus-print"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "I1": {
+      "zone": "inca-cusco",
+      "hits": [
+        {
+          "key": "area-northern-andes",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Chaski messengers between Cusco and Quito",
+              "from": 1500,
+              "to": 1525,
+              "context": "Runners relayed spoken messages, khipu and goods through the Inka road system. This sample models administrative communication within a year, without assuming that each runner knew the full route.",
+              "refs": [
+                "contact-chaski"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "D8": {
+      "zone": "regional:mid-atlantic:1801",
+      "hits": []
+    },
+    "D9": {
+      "zone": "regional:central-andes:1801",
+      "hits": []
+    },
+    "D10": {
+      "zone": null,
+      "hits": []
+    },
+    "D11": {
+      "zone": "regional:ethiopia-horn:1801",
+      "hits": []
+    },
+    "C2": {
+      "zone": "regional:mid-atlantic:1801",
+      "hits": []
+    },
+    "C3": {
+      "zone": "regional:new-zealand:1801",
+      "hits": []
+    },
+    "S1": {
+      "zone": "regional:british-isles:1801",
+      "hits": [
+        {
+          "key": "area-horizon-oceania",
+          "grade": "probable",
+          "ring": "information",
+          "explanation": "The model allows time for maps and reports to reach the observer’s region. The tint describes the broad region, with no inference about individual places.",
+          "refs": [
+            "mh-kit",
+            "mh-education",
+            "mh-satellite",
+            "mh-web",
+            "mh-attainment"
+          ]
+        }
+      ]
+    },
+    "S2": {
+      "zone": "regional:southeast-australia:1801",
+      "hits": [
+        {
+          "key": "area-horizon-south-america",
+          "grade": "probable",
+          "ring": "information",
+          "explanation": "The model allows time for maps and reports to reach the observer’s region. The tint describes the broad region, with no inference about individual places.",
+          "refs": [
+            "mh-kit",
+            "mh-education",
+            "mh-satellite",
+            "mh-web",
+            "mh-attainment"
+          ]
+        }
+      ]
+    },
+    "X1": {
+      "zone": "medieval-latin-europe",
+      "hits": []
+    },
+    "X2": {
+      "zone": "regional:iberia:-1000",
+      "hits": []
+    },
+    "X3": {
+      "zone": "hawaiians",
+      "hits": []
+    },
+    "X4": {
+      "zone": "medieval-latin-europe",
+      "hits": []
+    },
+    "X5": {
+      "zone": null,
+      "hits": []
+    },
+    "R2": {
+      "zone": null,
+      "hits": []
+    },
+    "R3": {
+      "zone": "regional:ethiopia-horn:1801",
+      "hits": []
+    }
+  },
+  "e247842": {
+    "A1": {
+      "zone": "hittites",
+      "hits": [
+        {
+          "key": "area-nile-egypt",
+          "grade": "hypothetical",
+          "ring": "memory",
+          "retained": {
+            "lastYear": -1336,
+            "state": "handed_down",
+            "ring": "information",
+            "zoneId": "hittites"
+          }
+        }
+      ]
+    },
+    "A2": {
+      "zone": "assyria-heartland",
+      "hits": []
+    },
+    "T4": {
+      "zone": "china-divided-tang",
+      "hits": [
+        {
+          "key": "area-turan-afghanistan",
+          "grade": "hypothetical",
+          "ring": "network_extended",
+          "network": "silk-roads",
+          "path": [
+            "north-china",
+            "tarim-dzungaria",
+            "turan-afghanistan"
+          ]
+        }
+      ]
+    },
+    "B1": {
+      "zone": "china-divided-tang",
+      "hits": [
+        {
+          "key": "area-ganges",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Xuanzang, Nālandā and the translation of Buddhist texts",
+              "from": 645,
+              "to": 664,
+              "context": "Xuanzang studied at Nālandā and brought manuscripts back to Chang’an in 645. These windows concern the monastic and translation circles around him. Local awareness of his origin is inferred.",
+              "refs": [
+                "contact-xuanzang",
+                "contact-nalanda"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "T5": {
+      "zone": "egypt-islamic",
+      "hits": [
+        {
+          "key": "area-arabia",
+          "grade": "hypothetical",
+          "ring": "adjacent"
+        }
+      ]
+    },
+    "T6": {
+      "zone": "arab-bedouin",
+      "hits": [
+        {
+          "key": "area-nile-egypt",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Aden",
+              "from": 1331,
+              "to": 1515,
+              "context": "Ibn Battuta saw ships from Cambay, Quilon and Calicut here, and resident Indian and Egyptian merchants. Pires still describes the same trade in 1512–1515.",
+              "refs": [
+                "kn-battuta",
+                "kn-pires"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "T7": {
+      "zone": "egypt-islamic",
+      "hits": [
+        {
+          "key": "area-sahel-west",
+          "grade": "hypothetical",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Mansa Musa’s pilgrimage through Cairo and Gao",
+              "from": 1324,
+              "to": 1334,
+              "context": "The Mali ruler stopped in Cairo and passed through Gao on the return journey in 1324–25. The report at Gao is a possibility, not testimony from listeners.",
+              "refs": [
+                "contact-musa"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "P1": {
+      "zone": "medieval-latin-europe",
+      "hits": [
+        {
+          "key": "area-greater-antilles",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Hispaniola in early printed editions of Columbus’s letter",
+              "from": 1493,
+              "to": 1497,
+              "context": "Barcelona printed a Spanish edition in 1493. A Basel edition of 1494 names Hispaniola. A book in circulation does not identify its readers or guarantee an accurate picture.",
+              "refs": [
+                "contact-columbus-print"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "I1": {
+      "zone": "inca-cusco",
+      "hits": [
+        {
+          "key": "area-northern-andes",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Chaski messengers between Cusco and Quito",
+              "from": 1500,
+              "to": 1525,
+              "context": "Runners relayed spoken messages, khipu and goods through the Inka road system. This sample models administrative communication within a year, without assuming that each runner knew the full route.",
+              "refs": [
+                "contact-chaski"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "D8": {
+      "zone": "regional:mid-atlantic:1801",
+      "hits": []
+    },
+    "D9": {
+      "zone": "regional:central-andes:1801",
+      "hits": []
+    },
+    "D10": {
+      "zone": null,
+      "hits": []
+    },
+    "D11": {
+      "zone": "regional:ethiopia-horn:1801",
+      "hits": []
+    },
+    "C2": {
+      "zone": "regional:mid-atlantic:1801",
+      "hits": []
+    },
+    "C3": {
+      "zone": "regional:new-zealand:1801",
+      "hits": [
+        {
+          "key": "area-eastern-polynesia",
+          "grade": "hypothetical",
+          "ring": "record",
+          "carrier": "maori-tradition"
+        }
+      ]
+    },
+    "S1": {
+      "zone": "regional:british-isles:1801",
+      "hits": [
+        {
+          "key": "area-horizon-oceania",
+          "grade": "probable",
+          "ring": "information",
+          "explanation": "2010 · National estimates for ages 15+ (at least some schooling) · 99–100%. Access to a map is an assumption.",
+          "refs": [
+            "kn-schooling",
+            "mh-kit",
+            "mh-education",
+            "mh-satellite",
+            "mh-web"
+          ]
+        }
+      ]
+    },
+    "S2": {
+      "zone": "regional:southeast-australia:1801",
+      "hits": [
+        {
+          "key": "area-horizon-south-america",
+          "grade": "probable",
+          "ring": "information",
+          "explanation": "2010 · National estimates for ages 15+ (at least some schooling) · 98–99%. Access to a map is an assumption.",
+          "refs": [
+            "kn-schooling",
+            "mh-kit",
+            "mh-education",
+            "mh-satellite",
+            "mh-web"
+          ]
+        }
+      ]
+    },
+    "X1": {
+      "zone": "medieval-latin-europe",
+      "hits": []
+    },
+    "X2": {
+      "zone": "regional:iberia:-1000",
+      "hits": []
+    },
+    "X3": {
+      "zone": "hawaiians",
+      "hits": []
+    },
+    "X4": {
+      "zone": "medieval-latin-europe",
+      "hits": []
+    },
+    "X5": {
+      "zone": null,
+      "hits": []
+    },
+    "R2": {
+      "zone": null,
+      "hits": []
+    },
+    "R3": {
+      "zone": "regional:ethiopia-horn:1801",
+      "hits": []
+    }
+  },
+  "46a278f": {
+    "A1": {
+      "zone": "hittites",
+      "hits": [
+        {
+          "key": "area-nile-egypt",
+          "grade": "hypothetical",
+          "ring": "memory",
+          "retained": {
+            "lastYear": -1336,
+            "state": "handed_down",
+            "ring": "information",
+            "zoneId": "hittites"
+          }
+        }
+      ]
+    },
+    "A2": {
+      "zone": "assyria-heartland",
+      "hits": []
+    },
+    "T4": {
+      "zone": "china-divided-tang",
+      "hits": [
+        {
+          "key": "area-turan-afghanistan",
+          "grade": "hypothetical",
+          "ring": "network_extended",
+          "network": "silk-roads",
+          "path": [
+            "north-china",
+            "tarim-dzungaria",
+            "turan-afghanistan"
+          ]
+        }
+      ]
+    },
+    "B1": {
+      "zone": "china-divided-tang",
+      "hits": [
+        {
+          "key": "area-ganges",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Xuanzang, Nālandā and the translation of Buddhist texts",
+              "from": 645,
+              "to": 664,
+              "context": "Xuanzang studied at Nālandā and brought manuscripts back to Chang’an in 645. These windows concern the monastic and translation circles around him. Local awareness of his origin is inferred.",
+              "refs": [
+                "contact-xuanzang",
+                "contact-nalanda"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "T5": {
+      "zone": "egypt-islamic",
+      "hits": [
+        {
+          "key": "area-arabia",
+          "grade": "hypothetical",
+          "ring": "adjacent"
+        }
+      ]
+    },
+    "T6": {
+      "zone": "arab-bedouin",
+      "hits": [
+        {
+          "key": "area-nile-egypt",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Aden",
+              "from": 1331,
+              "to": 1515,
+              "context": "Ibn Battuta saw ships from Cambay, Quilon and Calicut here, and resident Indian and Egyptian merchants. Pires still describes the same trade in 1512–1515.",
+              "refs": [
+                "kn-battuta",
+                "kn-pires"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "T7": {
+      "zone": "egypt-islamic",
+      "hits": [
+        {
+          "key": "area-sahel-west",
+          "grade": "hypothetical",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Mansa Musa’s pilgrimage through Cairo and Gao",
+              "from": 1324,
+              "to": 1334,
+              "context": "The Mali ruler stopped in Cairo and passed through Gao on the return journey in 1324–25. The report at Gao is a possibility, not testimony from listeners.",
+              "refs": [
+                "contact-musa"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "P1": {
+      "zone": "medieval-latin-europe",
+      "hits": [
+        {
+          "key": "area-greater-antilles",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Hispaniola in early printed editions of Columbus’s letter",
+              "from": 1493,
+              "to": 1497,
+              "context": "Barcelona printed a Spanish edition in 1493. A Basel edition of 1494 names Hispaniola. A book in circulation does not identify its readers or guarantee an accurate picture.",
+              "refs": [
+                "contact-columbus-print"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "I1": {
+      "zone": "inca-cusco",
+      "hits": [
+        {
+          "key": "area-northern-andes",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Chaski messengers between Cusco and Quito",
+              "from": 1500,
+              "to": 1525,
+              "context": "Runners relayed spoken messages, khipu and goods through the Inka road system. This sample models administrative communication within a year, without assuming that each runner knew the full route.",
+              "refs": [
+                "contact-chaski"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "D8": {
+      "zone": "regional:mid-atlantic:1801",
+      "hits": []
+    },
+    "D9": {
+      "zone": "regional:central-andes:1801",
+      "hits": []
+    },
+    "D10": {
+      "zone": null,
+      "hits": []
+    },
+    "D11": {
+      "zone": "regional:ethiopia-horn:1801",
+      "hits": []
+    },
+    "C2": {
+      "zone": "regional:mid-atlantic:1801",
+      "hits": []
+    },
+    "C3": {
+      "zone": "regional:new-zealand:1801",
+      "hits": [
+        {
+          "key": "area-eastern-polynesia",
+          "grade": "hypothetical",
+          "ring": "record",
+          "carrier": "maori-tradition"
+        }
+      ]
+    },
+    "S1": {
+      "zone": "regional:british-isles:1801",
+      "hits": [
+        {
+          "key": "area-horizon-oceania",
+          "grade": "probable",
+          "ring": "information",
+          "explanation": "2010 · National estimates for ages 15+ (at least some schooling) · 99–100%. Internet use nationally (2018, 2/2 countries) 87–90.7% of the population. Local access and map use are unknown. Access to a map is an assumption.",
+          "refs": [
+            "kn-internet",
+            "kn-schooling",
+            "mh-kit",
+            "mh-education",
+            "mh-satellite",
+            "mh-web"
+          ]
+        }
+      ]
+    },
+    "S2": {
+      "zone": "regional:southeast-australia:1801",
+      "hits": [
+        {
+          "key": "area-horizon-south-america",
+          "grade": "probable",
+          "ring": "information",
+          "explanation": "2010 · National estimates for ages 15+ (at least some schooling) · 98–99%. Internet use nationally (2014, 1/1 countries) 84% of the population. Local access and map use are unknown. Access to a map is an assumption.",
+          "refs": [
+            "kn-internet",
+            "kn-schooling",
+            "mh-kit",
+            "mh-education",
+            "mh-satellite",
+            "mh-web"
+          ]
+        }
+      ]
+    },
+    "X1": {
+      "zone": "medieval-latin-europe",
+      "hits": []
+    },
+    "X2": {
+      "zone": "regional:iberia:-1000",
+      "hits": []
+    },
+    "X3": {
+      "zone": "hawaiians",
+      "hits": []
+    },
+    "X4": {
+      "zone": "medieval-latin-europe",
+      "hits": []
+    },
+    "X5": {
+      "zone": null,
+      "hits": []
+    },
+    "R2": {
+      "zone": null,
+      "hits": []
+    },
+    "R3": {
+      "zone": "regional:ethiopia-horn:1801",
+      "hits": []
+    }
+  },
+  "default": {
+    "A1": {
+      "zone": "hittites",
+      "hits": []
+    },
+    "A2": {
+      "zone": "assyria-heartland",
+      "hits": []
+    },
+    "T4": {
+      "zone": "china-divided-tang",
+      "hits": []
+    },
+    "B1": {
+      "zone": "china-divided-tang",
+      "hits": [
+        {
+          "key": "area-ganges",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Xuanzang, Nālandā and the translation of Buddhist texts",
+              "from": 645,
+              "to": 664,
+              "context": "Xuanzang studied at Nālandā and brought manuscripts back to Chang’an in 645. These windows concern the monastic and translation circles around him. Local awareness of his origin is inferred.",
+              "refs": [
+                "contact-xuanzang",
+                "contact-nalanda"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "T5": {
+      "zone": "egypt-islamic",
+      "hits": [
+        {
+          "key": "area-arabia",
+          "grade": "hypothetical",
+          "ring": "adjacent"
+        }
+      ]
+    },
+    "T6": {
+      "zone": "arab-bedouin",
+      "hits": [
+        {
+          "key": "area-nile-egypt",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Aden",
+              "from": 1331,
+              "to": 1515,
+              "context": "Ibn Battuta saw ships from Cambay, Quilon and Calicut here, and resident Indian and Egyptian merchants. Pires still describes the same trade in 1512–1515.",
+              "refs": [
+                "kn-battuta",
+                "kn-pires"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "T7": {
+      "zone": "egypt-islamic",
+      "hits": [
+        {
+          "key": "area-sahel-west",
+          "grade": "hypothetical",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Mansa Musa’s pilgrimage through Cairo and Gao",
+              "from": 1324,
+              "to": 1334,
+              "context": "The Mali ruler stopped in Cairo and passed through Gao on the return journey in 1324–25. The report at Gao is a possibility, not testimony from listeners.",
+              "refs": [
+                "contact-musa"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "P1": {
+      "zone": "medieval-latin-europe",
+      "hits": [
+        {
+          "key": "area-greater-antilles",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Hispaniola in early printed editions of Columbus’s letter",
+              "from": 1493,
+              "to": 1497,
+              "context": "Barcelona printed a Spanish edition in 1493. A Basel edition of 1494 names Hispaniola. A book in circulation does not identify its readers or guarantee an accurate picture.",
+              "refs": [
+                "contact-columbus-print"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "I1": {
+      "zone": "inca-cusco",
+      "hits": [
+        {
+          "key": "area-northern-andes",
+          "grade": "probable",
+          "ring": "information",
+          "channels": [
+            {
+              "name": "Chaski messengers between Cusco and Quito",
+              "from": 1500,
+              "to": 1525,
+              "context": "Runners relayed spoken messages, khipu and goods through the Inka road system. This sample models administrative communication within a year, without assuming that each runner knew the full route.",
+              "refs": [
+                "contact-chaski"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "D8": {
+      "zone": "regional:mid-atlantic:1801",
+      "hits": []
+    },
+    "D9": {
+      "zone": "regional:central-andes:1801",
+      "hits": []
+    },
+    "D10": {
+      "zone": null,
+      "hits": []
+    },
+    "D11": {
+      "zone": "regional:ethiopia-horn:1801",
+      "hits": []
+    },
+    "C2": {
+      "zone": "regional:mid-atlantic:1801",
+      "hits": []
+    },
+    "C3": {
+      "zone": "regional:new-zealand:1801",
+      "hits": []
+    },
+    "S1": {
+      "zone": "regional:british-isles:1801",
+      "hits": [
+        {
+          "key": "area-horizon-oceania",
+          "grade": "probable",
+          "ring": "information",
+          "explanation": "The model allows time for maps and reports to reach the observer’s region. The tint describes the broad region, with no inference about individual places.",
+          "refs": [
+            "mh-kit",
+            "mh-education",
+            "mh-satellite",
+            "mh-web",
+            "mh-attainment"
+          ]
+        }
+      ]
+    },
+    "S2": {
+      "zone": "regional:southeast-australia:1801",
+      "hits": [
+        {
+          "key": "area-horizon-south-america",
+          "grade": "probable",
+          "ring": "information",
+          "explanation": "The model allows time for maps and reports to reach the observer’s region. The tint describes the broad region, with no inference about individual places.",
+          "refs": [
+            "mh-kit",
+            "mh-education",
+            "mh-satellite",
+            "mh-web",
+            "mh-attainment"
+          ]
+        }
+      ]
+    },
+    "X1": {
+      "zone": "medieval-latin-europe",
+      "hits": []
+    },
+    "X2": {
+      "zone": "regional:iberia:-1000",
+      "hits": []
+    },
+    "X3": {
+      "zone": "hawaiians",
+      "hits": []
+    },
+    "X4": {
+      "zone": "medieval-latin-europe",
+      "hits": []
+    },
+    "X5": {
+      "zone": null,
+      "hits": []
+    },
+    "R2": {
+      "zone": null,
+      "hits": []
+    },
+    "R3": {
+      "zone": "regional:ethiopia-horn:1801",
+      "hits": []
+    }
+  }
+}

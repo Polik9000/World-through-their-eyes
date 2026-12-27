@@ -16,17 +16,21 @@ const labels = ['unseen','context','group-or-inference','strict']
 async function sample(e) {
   const best = new Map()
   let views=0
-  for(const [coords,p] of points) for(const y of years) for(const r of ROLES) {
-    for(const evidence of ['attested','reconstruction']) {
-      const o=e.observe(p,y,r,{evidence})
-      if(!o) break
-      views++
-      for(const f of o.resolution.features.values()) for(const v of f.claims) {
-        const c=v.claim, ref=c.recon?.contextClaim ?? c.id
-        if(!claims.has(ref) || !dates(claims.get(ref)).includes(y)) continue
-        const score=evidence==='attested'?3:c.recon?1:2
-        if(e===current && score===3 && (f.status!=='documented'||c.evidenceBasis!=='direct_evidence'|| !['passage_supports','expert_reviewed'].includes(c.verification.level)||v.state!=='active'||c.isReconstruction)) throw Error('strict '+ref)
-        if((best.get(ref)?.score??0)<score) best.set(ref,{score,spot:[coords,y,r].join('/')})
+  let checked=0
+  for(const [coords,p] of points) {
+    if (++checked%25===0) console.error(e.name,checked,points.size)
+    for(const y of years) for(const r of ROLES) {
+      for(const evidence of ['attested','reconstruction']) {
+        const o=e.observe(p,y,r,{evidence})
+        if(!o) break
+        views++
+        for(const f of o.resolution.features.values()) for(const v of f.claims) {
+          const c=v.claim, ref=c.recon?.contextClaim ?? c.id
+          if(!claims.has(ref) || !dates(claims.get(ref)).includes(y)) continue
+          const score=evidence==='attested'?3:c.recon?1:2
+          if(e===current && score===3 && (f.status!=='documented'||c.evidenceBasis!=='direct_evidence'|| !['passage_supports','expert_reviewed'].includes(c.verification.level)||v.state!=='active'||c.isReconstruction)) throw Error('strict '+ref)
+          if((best.get(ref)?.score??0)<score) best.set(ref,{score,spot:[coords,y,r].join('/')})
+        }
       }
     }
   }
@@ -34,12 +38,14 @@ async function sample(e) {
   console.error(e.name,{points:points.size,years:years.length,views},Object.fromEntries(labels.map((label,i)=>[label,byClaim.filter(c=>c.score===i).length])))
   return byClaim
 }
+// --candidate-only resumes the final leg when the two baseline totals are already saved.
+const candidateOnly = process.argv.includes('--candidate-only')
 const columns=[]
 try{
-  for(const ref of ['d7ff63e','e247842',undefined]) {
+  for(const ref of candidateOnly ? [undefined] : ['d7ff63e','e247842',undefined]) {
     const e=ref?await openEngine(ref):current
     try { columns.push(await sample(e)) } finally { if(ref)await e.close() }
   }
-  console.log('claim,perspective,verification,main,before,after,example_after_lon:lat/year/role')
-  atlas.claims.forEach((c,i)=>console.log([c.id,c.perspectiveId,c.verification.level,...columns.map(col=>labels[col[i].score]),columns[2][i].spot].join(',')))
+  console.log('claim,perspective,verification,'+(candidateOnly?'':'main,before,')+'after,example_after_lon:lat/year/role')
+  atlas.claims.forEach((c,i)=>console.log([c.id,c.perspectiveId,c.verification.level,...columns.map(col=>labels[col[i].score]),columns.at(-1)[i].spot].join(',')))
 } finally { await current.close() }

@@ -17,7 +17,7 @@ import { networkEnds, networkReach, networkStarts, reachedTier, type Reached } f
 import { neighboursOf, overSea, withinReach } from './knowledge/neighbours'
 import { lineage, type Forebear, type Lineage } from './knowledge/lineage'
 import { remember, type Retained, type Suppressed } from './knowledge/memory'
-import { checkedPassage, endsAfter, held, heldFeatures, membershipsOf, recordChangeYears, recordEnds, type HeldFeature } from './knowledge/records'
+import { atSite, checkedPassage, endsAfter, held, heldFeatures, membershipsOf, recordChangeYears, recordEnds, type HeldFeature } from './knowledge/records'
 import type { Lang } from '../i18n'
 import { msg } from './messages'
 import { dataLocale } from './l10n'
@@ -352,6 +352,32 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
       }
     }
   }
+  // Localised source groups. An office can attest its own publication. Everyone else is
+  // a possible audience, even when the underlying atlas entry has direct textual evidence.
+  for (const group of model.audiences ?? []) {
+    if (group.zone !== zone.id || group.year !== year || group.role !== role || !atSite(group, pos)) continue
+    const office = group.scope === 'office'
+    if (!office && (strict || access === 'restricted')) continue
+    const res = resolveKnowledge(index, group.perspective, year, {
+      filterViews: views => views.filter(({state,claim:c}) => state === 'active' && group.claims.includes(c.id) &&
+        checkedPassage(c) && c.citations.some(r => r.sourceId === group.source) &&
+        ['mentioned','visited','reliable','indirect_report'].includes(c.knowledgeType) &&
+        Math.max(c.firstDocumentedYear, c.evidenceYear ?? -Infinity) <= year &&
+        (!office || (role === 'official' && c.attribution === 'collective_tradition' && c.evidenceBasis === 'direct_evidence' && !!c.subgroup)))
+    })
+    for (const [fid,f] of res.features) {
+      if (features.has(fid)) continue
+      if (office && f.status === 'documented') {
+        features.set(fid, f)
+        documented++
+        if (!documentedFrom.includes(group.perspective)) documentedFrom.push(group.perspective)
+      } else if (!strict) {
+        const ring = group.scope === 'witness' ? 'individual' : 'society'
+        features.set(fid, synthFeature(synthClaim(zone,pid,fid,'hypothetical',ring,role,year,
+          { contextClaim: f.primary.claim.id, audienceId: group.id }), 'hypothetical',pid))
+      }
+    }
+  }
   for (const list of [individualIds, withheldIds]) {
     for (let i = list.length - 1; i >= 0; i--) if (features.has(list[i])) list.splice(i, 1)
   }
@@ -527,6 +553,9 @@ export function observerFromId(ctx: LocalCtx, id: string, year: number, role: Ro
 /** Years at which the picture for people of this zone changes (starts and ends of records, contacts and networks, and the years in which a memory or a record fades): timeline stepping. */
 export function observerChangeYears(ctx: LocalCtx, zone: Zone, pos?: Pos, role?: RoleId, evidence: Evidence = 'reconstruction'): number[] {
   const { S } = ctx, model = modelOf(ctx), ys = new Set<number>([zone.from, nextYear(zone.to)]), access = ctx.access ?? 'baseline'
+  for (const a of model.audiences ?? []) if (a.zone === zone.id && (!role || role === a.role) && atSite(a,pos) && (evidence !== 'attested' || a.scope === 'office')) {
+    ys.add(a.year); ys.add(nextYear(a.year))
+  }
   for (const pid of documentedPerspectives(zone, role)) for (const y of changeYears(ctx.index, pid)) ys.add(y)
   if (evidence === 'reconstruction') {
     const { witnessYears, livingMemoryYears } = model.params

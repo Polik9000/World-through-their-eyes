@@ -1,0 +1,607 @@
+// Layers 2 and 3 of the local-perspective model, combined for one observer: a person of a given society, at a given place, in a given year, with a role.
+//  - documented: claims the atlas holds for the society (or for the role's own perspective), kept only where a person of that role could have held them;
+//  - reconstructed (probable / hypothetical): a transparent model from settlement, neighbours, exchange networks and, once the source of the knowledge has
+//    ended, from living memory and written records (src/lib/knowledge, docs/KNOWLEDGE_DIFFUSION.md). Never a documented fact, never counted as coverage.
+// Everything is deterministic; there are no travellers here (individuals are never local) and no invented citations: the references of a reconstructed
+// entry are the general works named in data/settlement/zones.json, and the entry says that it is a model.
+import { resolveKnowledge, perspectiveExistsAt, changeYears } from './resolve';
+import { activeAt, areaOf, areaSettledAt, candidatesAt, inAnyRing, memberActive, txt, zoneOf } from './settlement';
+import { ROLE_REACH_FACTOR, REGION_FACTOR, VAST_FACTOR, bandOf, distanceToRingKm, extentKm, hearsayKm, reachKm } from './reach';
+import { inContactRange, networkInRange } from './contacts';
+import { isHorizon, modernChangeYears, modernHorizon } from './modern';
+import { addYears, yearsBetween } from './years';
+import { MODEL } from './knowledge/model';
+import { networkEnds, networkReach, networkStarts, reachedTier } from './knowledge/graph';
+import { neighboursOf, overSea, withinReach } from './knowledge/neighbours';
+import { lineage } from './knowledge/lineage';
+import { remember } from './knowledge/memory';
+import { atSite, checkedPassage, endsAfter, held, heldFeatures, membershipsOf, recordChangeYears, recordEnds } from './knowledge/records';
+import { msg } from './messages';
+import { dataLocale } from './l10n';
+import { formatYear } from './years';
+export const DEFAULT_EVIDENCE = 'reconstruction';
+export const isEvidence = (v) => v === 'reconstruction' || v === 'attested';
+export const LOCAL_PREFIX = 'local:';
+export const isLocalId = (id) => id.startsWith(LOCAL_PREFIX);
+export const localIdOf = (zoneId) => LOCAL_PREFIX + zoneId;
+export const zoneIdOf = (id) => id.slice(LOCAL_PREFIX.length);
+export const areaFeatureId = (areaId) => `area-${areaId}`;
+export const isAreaFeature = (id) => id.startsWith('area-');
+export function informationTier(c, role, access) {
+    if (access === 'restricted')
+        return null;
+    return c.roles[role] ?? (!c.event && access === 'connected' ? 'hypothetical' : null);
+}
+const modelOf = (ctx) => ctx.model ?? MODEL;
+export const ROLE_REACH = {
+    commoner: ['probable', 'hypothetical', null, null],
+    merchant: ['probable', 'hypothetical', 'probable', 'hypothetical'],
+    // Mobility alone implies neither membership nor a distant trading partner.
+    traveller: ['probable', 'hypothetical', null, null],
+    official: ['probable', 'hypothetical', 'hypothetical', null],
+    scholar: ['probable', 'hypothetical', 'hypothetical', null],
+};
+/** People whose work moved them about inside their own society: its nearer areas count as known, not as hearsay. */
+const MOVES_WITHIN_SOCIETY = new Set(['merchant', 'traveller', 'official']);
+const TIER_RANK = { probable: 0, hypothetical: 1 };
+// ---- where a documented feature lies (to decide whether an ordinary person could have known it) -------------------------------------------------
+const samples = new WeakMap();
+function samplePoints(fc) {
+    let m = samples.get(fc);
+    if (!m) {
+        m = new Map();
+        for (const f of fc.features) {
+            const id = String(f.id ?? f.properties?.id ?? '');
+            if (!id || !f.geometry || isAreaFeature(id))
+                continue;
+            const pts = [];
+            const walk = (c) => { if (Array.isArray(c) && typeof c[0] === 'number')
+                pts.push([c[0], c[1]]);
+            else if (Array.isArray(c))
+                c.forEach(walk); };
+            walk(f.geometry.coordinates);
+            m.set(id, pts.length > 14 ? pts.filter((_, i) => i % Math.ceil(pts.length / 14) === 0) : pts);
+        }
+        samples.set(fc, m);
+    }
+    return m;
+}
+/** A documented feature counts as "near" when a representative point of it lies in one of the given areas (coarse, deliberately generous to the person). */
+export function featureNear(ctx, featureId, rings) {
+    const pts = samplePoints(ctx.geometry).get(featureId.split('~')[0]);
+    return !!pts && pts.some(([x, y]) => inAnyRing(rings, { lon: x, lat: y }));
+}
+export function claimAccess(c, role, near) {
+    switch (c.attribution) {
+        case 'community_accessible': return 'group';
+        case 'profession_accessible': return (role !== 'commoner' && role !== 'traveller') || near ? 'group' : 'none';
+        case 'collective_tradition': return role === 'official' || role === 'scholar' || near ? 'group' : 'none';
+        case 'personally_experienced':
+        case 'personally_documented': return 'individual';
+        default: return 'none';
+    }
+}
+/** Convenience for callers that only need the yes/no of group-level access. */
+export const claimAccessible = (c, role, near) => claimAccess(c, role, near) === 'group';
+const BASIS = { information: ['communication'], origin: ['migration'], home: ['settlement', 'archaeology'], adjacent: ['contact', 'migration'], network: ['trade', 'transport'], network_extended: ['trade', 'communication'], society: ['documented_society'], individual: ['documented_individual'],
+    memory: ['living_memory'], record: ['written_or_told_record'] };
+/** Modelled estimates carry no first-attestation date and no citation: nothing in a source says this person knew this place. The date field is a placeholder; see attestationDate(). */
+function synthClaim(zone, pid, featureId, tier, ring, role, year, extra = {}, held) {
+    const near = ring === 'home' || ring === 'adjacent';
+    return {
+        id: `recon:${zone.id}:${featureId}:${role}`, perspectiveId: pid, featureId,
+        // A mistaken or legendary idea stays one when it is only remembered.
+        knowledgeType: held?.knowledgeType === 'misconception' || held?.knowledgeType === 'legendary' ? held.knowledgeType : near ? 'indirect_report' : 'mentioned',
+        earliestPossibleYear: null, latestPossibleYear: null, firstDocumentedYear: Math.max(zone.from, -3000), validUntilYear: null,
+        confidence: 'uncertain', evidenceType: 'reasoned_inference', evidenceBasis: 'plausible_estimate', coverage: 'partial',
+        citations: [], sourceIds: [],
+        historicalName: null, description: msg('localEstimate', { tier: msg(tier === 'probable' ? 'fgTierProbable' : 'fgTierHypothetical'), place: txt(zone.name, dataLocale()), year: formatYear(year) }), howKnown: null,
+        geometryId: null, isReconstruction: true, interpretationNotes: zone.note ?? null, supersedes: [], transmissionId: null, reviewStatus: 'draft',
+        evidenceYear: year, retrospective: false, lastAttestedYear: null, persistence: 'assumed_continuous', endKind: null,
+        attribution: 'community_accessible', subgroup: null, dimensions: near ? ['existence', 'location'] : ['existence'], verification: { level: 'unreviewed' },
+        recon: { tier, ring, zoneId: zone.id, role, basisKinds: BASIS[ring], ...extra },
+    };
+}
+function synthFeature(claim, tier, pid) {
+    const view = { claim, state: 'reconstructed', via: 'own', viaPerspectiveId: pid, attribution: claim.attribution, continuityAssumedSince: null };
+    return { featureId: claim.featureId, cls: claim.knowledgeType === 'indirect_report' ? 'indirect' : claim.knowledgeType, status: 'reconstructed', tier, via: 'own', primary: view, claims: [view], multiple: false, conflict: false, contributors: [pid], dimensions: claim.dimensions };
+}
+/** The date a claim was first attested; null for a modelled estimate, which has none (its date field is only a placeholder). */
+export const attestationDate = (c) => (c.isReconstruction ? null : c.firstDocumentedYear);
+export function perspectiveFor(zone, S, lang) {
+    const area = zone.generic ? areaOf(S, zone.areaIds[0]) : undefined;
+    const name = txt(zone.name, lang);
+    return { id: localIdOf(zone.id), type: 'community', name, shortName: area ? txt(area.name, lang) : name, existsFrom: zone.from, existsTo: zone.to,
+        existenceNote: zone.note ?? '', description: name };
+}
+const lowerTier = (t) => (t === 'probable' ? 'hypothetical' : t);
+/** Does an estimate of this strength say more than what is there already? Documented knowledge always stays. */
+const outranks = (tier, cur) => !cur || (cur.status === 'reconstructed' && TIER_RANK[tier] < TIER_RANK[cur.tier ?? 'hypothetical']);
+const lastDistances = new WeakMap();
+function distancesAt(S, pos) {
+    let last = lastDistances.get(S);
+    if (!last || last.lon !== pos.lon || last.lat !== pos.lat)
+        lastDistances.set(S, last = { lon: pos.lon, lat: pos.lat, outline: new Map(S.areas.map(a => [a.id, distanceToRingKm(pos, a.polygon, a.bbox)])), land: new Map() });
+    return last;
+}
+/** Distance to the rough outline of every area. It is 0 where the figure stands, and it is what documented records are filtered by. */
+const distancesFrom = (S, pos) => distancesAt(S, pos).outline;
+const shapes = new WeakMap();
+function landRings(fc, areaId) {
+    let m = shapes.get(fc);
+    if (!m)
+        shapes.set(fc, m = new Map(fc.features.flatMap(f => {
+            const id = String(f.id ?? f.properties?.id ?? ''), g = f.geometry;
+            if (!isAreaFeature(id) || (g?.type !== 'Polygon' && g?.type !== 'MultiPolygon'))
+                return [];
+            return [[id.slice('area-'.length), (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(p => p[0])]];
+        })));
+    return m.get(areaId) ?? [];
+}
+/** Distance to the land of an area as the map draws it. The rough outline also covers sea: that of New Guinea comes within sight of Arnhem Land. */
+function landKm(ctx, pos, areaId) {
+    const { outline, land } = distancesAt(ctx.S, pos), rough = outline.get(areaId);
+    if (!rough)
+        return 0;
+    let d = land.get(areaId);
+    if (d === undefined) {
+        const rings = landRings(ctx.geometry, areaId);
+        land.set(areaId, d = rings.length ? Math.min(...rings.map(r => distanceToRingKm(pos, r))) : rough);
+    }
+    return d;
+}
+const lastViews = new WeakMap();
+function firstHandAt(ctx, zone, year, role, pos) {
+    const model = modelOf(ctx), last = lastViews.get(ctx.index);
+    const same = last && last.S === ctx.S && last.model === model && last.pos?.lon === pos?.lon && last.pos?.lat === pos?.lat && last.views.size < 500;
+    const views = same ? last.views : new Map();
+    if (!same)
+        lastViews.set(ctx.index, { S: ctx.S, model, pos, views });
+    const key = `${zone.id}|${year}|${role}|${ctx.access ?? 'baseline'}`, hit = views.get(key);
+    if (hit)
+        return hit;
+    const view = firstHand(ctx, zone, year, role, 'reconstruction', pos);
+    views.set(key, view);
+    return view;
+}
+/** Channels of the settlement data and the communication centres of the knowledge model work alike: a place, a society, dates, roles and targets. */
+const allChannels = (ctx) => [...ctx.S.channels, ...modelOf(ctx).hubs];
+const concerns = (c, zone) => !!(c.international || c.zones?.includes(zone.id) || c.areas?.some(a => zone.areaIds.includes(a)));
+/** Where people of a place meet a network: in their own area, or, when no member area is their own, across the edge of one within easy reach. */
+function networkEntry(model, n, homeAreas, near) {
+    // Some networks have an origin: an endpoint overseas or a neighbouring colony does not join by being close to a member.
+    const origins = model.legs[n.id]?.origins, members = [...n.core, ...n.extended].map(m => m.area);
+    const own = members.filter(a => homeAreas.includes(a) && (!origins || origins.includes(a)));
+    if (own.length || origins || members.some(a => homeAreas.includes(a)))
+        return new Map(own.map(a => [a, 0]));
+    return new Map(members.filter(near).map(a => [a, 1]));
+}
+/** Core regions of the networks a merchant's home belongs to. Documented records about them concern the merchant (claimAccess), however far the estimate reaches. */
+// These eligibility rules predate diffusion. Editing a graph cannot grant access to a group record.
+const documentOrigin = { 'northern-plains-fur-trade': 'northern-plains', 'southern-plains-spanish-trade': 'southern-plains' };
+const tradeRegions = (ctx, year, homeAreas, near) => ctx.S.networks.filter(n => activeAt(n, year) && (!documentOrigin[n.id] || homeAreas.includes(documentOrigin[n.id]))).flatMap(n => {
+    const joins = (m) => memberActive(ctx.S, n, m, year) && near(m.area), { core, extended } = networkInRange(n, joins);
+    return [...core, ...extended].some(joins) ? core.filter(m => memberActive(ctx.S, n, m, year)).map(m => m.area) : [];
+});
+/** The coarse outlines overlap: Dover lies inside the rectangle drawn for Gaul. People belong to the areas of their own society when they stand in one. */
+const ownAreas = (zone, here) => { const own = here.filter(a => zone.areaIds.includes(a)); return own.length ? own : here; };
+function firstHand(ctx, zone, year, role, evidence, pos) {
+    const { index, S } = ctx, model = modelOf(ctx);
+    const pid = localIdOf(zone.id);
+    const epoch = S.epochs.find(e => activeAt(e, year));
+    const access = ctx.access ?? 'baseline';
+    const positional = !!pos;
+    const [h, adj, nc, ne] = ROLE_REACH[role], strict = evidence === 'attested';
+    // The regional model of the modern era has no way of life of its own. Its people travel at least as far as the last society the atlas describes here.
+    const former = epoch && (pos ? candidatesAt(S, pos, addYears(S.epochs[0].from, -1))[0]?.economy : areaOf(S, zone.areaIds[0])?.phases.filter(p => p.to < S.epochs[0].from).at(-1)?.economy);
+    const R = epoch ? Math.max(epoch.km * ROLE_REACH_FACTOR[role], former ? reachKm(former, role) : 0) : reachKm(zone.economy, role);
+    // 1. Where the person can reach. With a position: each settled area by its distance from the figure (0 = the figure stands in it); without: the society's own regions and their neighbours.
+    const dist = new Map(), away = new Map(), bands = { near: [], region: [] };
+    let homeAreas, adjacentAreas;
+    /** Regions near enough for a documented record about them to concern this person (claimAccess). Unlike the estimate it only looks at the distance. */
+    let around;
+    if (pos) {
+        const km = distancesFrom(S, pos);
+        for (const a of S.areas)
+            if (areaSettledAt(a, year)) {
+                const d = km.get(a.id);
+                if (d <= R * REGION_FACTOR)
+                    dist.set(a.id, d);
+            }
+        homeAreas = [...dist].filter(([, d]) => d === 0).map(([id]) => id).sort((x, y) => x.localeCompare(y));
+        if (!homeAreas.length)
+            homeAreas = zone.areaIds.filter((a) => areaSettledAt(areaOf(S, a), year)).slice(0, 1);
+        around = [...dist.keys()];
+        if (strict) {
+            adjacentAreas = [];
+        }
+        else {
+            const next = neighboursOf(S, model);
+            const hearsay = hearsayKm(R, role);
+            for (const [id, d] of dist)
+                if (d <= hearsay)
+                    away.set(id, landKm(ctx, pos, id));
+            const sorted = [...away].sort((x, y) => x[1] - y[1] || x[0].localeCompare(y[0]));
+            // Since 1801 anybody might go on board a ship, before that only people who lived from the sea.
+            bands.near = withinReach(S, model, homeAreas, sorted.filter(([, d]) => bandOf(d, R) === 'near').map(([id]) => id), !!epoch || zone.economy === 'maritime');
+            // Beyond their own reach people only heard of an area that somebody next door to them lived in, or that belonged to their own society. A distance is not a mechanism.
+            const within = [...new Set([...homeAreas, ...bands.near])];
+            const heard = (id) => within.includes(id) || (away.get(id) <= hearsay && ((!zone.generic && zone.areaIds.includes(id)) || (!overSea(S, model, homeAreas, id) && within.some(a => next.get(a)?.has(id)))));
+            adjacentAreas = sorted.filter(([id]) => !homeAreas.includes(id) && heard(id)).map(([id]) => id);
+            for (const [id] of sorted)
+                if (!bands.near.includes(id) && heard(id))
+                    bands.region.push(id);
+        }
+    }
+    else {
+        homeAreas = zone.areaIds.filter((a) => areaSettledAt(areaOf(S, a), year));
+        const beside = (of) => [...new Set(zone.areaIds.flatMap(a => [...of(a)]))].filter((a) => !zone.areaIds.includes(a) && areaSettledAt(areaOf(S, a), year));
+        adjacentAreas = strict ? [] : beside(a => neighboursOf(S, model).get(a) ?? []);
+        around = [...homeAreas, ...beside(a => areaOf(S, a)?.adjacent ?? [])];
+        bands.near = homeAreas;
+        bands.region = adjacentAreas;
+    }
+    // 2. Exchange networks: direct partners and, one step weaker, whoever a partner could tell about (src/lib/knowledge/graph.ts).
+    const channels = evidence === 'attested' ? [] : allChannels(ctx).filter(c => inContactRange(c, pos) && activeAt(c, year) && concerns(c, zone));
+    const networks = [], reached = [];
+    if (!strict)
+        for (const n of S.networks)
+            if (activeAt(n, year)) {
+                const entry = networkEntry(model, n, ownAreas(zone, homeAreas), a => positional && bands.near.includes(a));
+                const list = entry.size ? networkReach(S, model, n, entry, year) : [];
+                if (!list.length)
+                    continue;
+                const listed = new Set([...entry.keys(), ...list.map(r => r.member.area)]);
+                networks.push({ ...n, core: n.core.filter(m => listed.has(m.area)), extended: n.extended.filter(m => listed.has(m.area)) });
+                reached.push({ n, list });
+            }
+    // Continental awareness is terminal. It never grants access to a network, a society or a record.
+    const horizon = evidence === 'reconstruction' ? modernHorizon(zone, year, role, access, channels, model) : null;
+    const trade = role === 'merchant' ? tradeRegions(ctx, year, homeAreas, a => (positional ? dist.has(a) && bandOf(dist.get(a), R) === 'near' : homeAreas.includes(a))) : [];
+    const nearRings = [...new Set([...around, ...trade])].map((a) => areaOf(S, a).polygon);
+    const features = new Map();
+    const withheldIds = [], individualIds = [], documentedFrom = [];
+    let documented = 0, inferred = 0;
+    // 3. Documented knowledge: the role's own perspective (e.g. medieval peasants, pochteca) first, then the society's. Kept only as far as it is attested for a group the person belongs to.
+    for (const sid of documentedPerspectives(zone, role)) {
+        const p = index.perspectives.get(sid);
+        if (!p || p.type === 'individual' || !perspectiveExistsAt(p, year, index.atlas))
+            continue;
+        const res = resolveKnowledge(index, sid, year, { filterViews: (views) => {
+                // Decide access before ranking claims for the same place. A traveller's
+                // account must neither suppress the group's record nor slip into it.
+                const eligible = views.filter(v => {
+                    if (evidence === 'attested' && (v.state !== 'active' || v.claim.evidenceBasis !== 'direct_evidence' || !checkedPassage(v.claim)))
+                        return false;
+                    const c = v.claim, fid = c.featureId;
+                    if (c.knowledgeType === 'documented_unknown')
+                        return false;
+                    const acc = claimAccess(c, role, featureNear(ctx, fid, nearRings));
+                    if (acc === 'group')
+                        return true;
+                    const list = acc === 'individual' ? individualIds : withheldIds;
+                    if (!features.has(fid) && !list.includes(fid))
+                        list.push(fid);
+                    return false;
+                });
+                return eligible;
+            } });
+        if (!res.exists)
+            continue;
+        documentedFrom.push(sid);
+        for (const [fid, f] of res.features) {
+            if (features.has(fid) || (f.status !== 'documented' && (evidence === 'attested' || f.status !== 'inferred')))
+                continue;
+            const basis = f.primary.claim.evidenceBasis;
+            // A scholarly generalisation or an editorial estimate may be cited,
+            // but is not direct evidence that a local person possessed the knowledge.
+            if (basis === 'plausible_estimate' || basis === 'unknown') {
+                if (evidence === 'reconstruction')
+                    features.set(fid, synthFeature(synthClaim(zone, pid, fid, 'hypothetical', 'society', role, year, { contextClaim: f.primary.claim.id }), 'hypothetical', pid));
+            }
+            else {
+                const indirect = !checkedPassage(f.primary.claim) || f.status === 'inferred' || basis === 'scholarly_generalization';
+                features.set(fid, indirect ? { ...f, status: 'inferred' } : f);
+                if (indirect)
+                    inferred++;
+                else
+                    documented++;
+            }
+        }
+    }
+    // Localised source groups. An office can attest its own publication. Everyone else is
+    // a possible audience, even when the underlying atlas entry has direct textual evidence.
+    for (const group of model.audiences ?? []) {
+        if (group.zone !== zone.id || group.year !== year || group.role !== role || !atSite(group, pos))
+            continue;
+        const office = group.scope === 'office';
+        if (!office && (strict || access === 'restricted'))
+            continue;
+        const res = resolveKnowledge(index, group.perspective, year, {
+            filterViews: views => views.filter(({ state, claim: c }) => state === 'active' && group.claims.includes(c.id) &&
+                checkedPassage(c) && c.citations.some(r => r.sourceId === group.source) &&
+                ['mentioned', 'visited', 'reliable', 'indirect_report'].includes(c.knowledgeType) &&
+                Math.max(c.firstDocumentedYear, c.evidenceYear ?? -Infinity) <= year &&
+                (!office || (role === 'official' && c.attribution === 'collective_tradition' && c.evidenceBasis === 'direct_evidence' && !!c.subgroup)))
+        });
+        for (const [fid, f] of res.features) {
+            if (features.has(fid))
+                continue;
+            if (office && f.status === 'documented') {
+                features.set(fid, f);
+                documented++;
+                if (!documentedFrom.includes(group.perspective))
+                    documentedFrom.push(group.perspective);
+            }
+            else if (!strict) {
+                const ring = group.scope === 'witness' ? 'individual' : 'society';
+                features.set(fid, synthFeature(synthClaim(zone, pid, fid, 'hypothetical', ring, role, year, { contextClaim: f.primary.claim.id, audienceId: group.id }), 'hypothetical', pid));
+            }
+        }
+    }
+    for (const list of [individualIds, withheldIds]) {
+        for (let i = list.length - 1; i >= 0; i--)
+            if (features.has(list[i]))
+                list.splice(i, 1);
+    }
+    const networkContacts = [];
+    if (evidence === 'reconstruction') {
+        const put = (areaId, tier, ring, extra = {}) => {
+            const fid = areaFeatureId(areaId), cur = features.get(fid);
+            if (cur) {
+                if (cur.status !== 'reconstructed')
+                    return;
+                const diff = TIER_RANK[cur.tier ?? 'hypothetical'] - TIER_RANK[tier], was = cur.primary.claim.recon.ring;
+                // A dated contact explains a tie better than a generic network, one's own surroundings better than a report through a trading partner.
+                // A local estimate takes priority for the observer's own area.
+                if (diff < 0 || (diff === 0 && ring !== 'information' && ring !== 'home' && !(ring === 'adjacent' && was === 'network_extended' && bands.near.includes(areaId))))
+                    return;
+            }
+            features.set(fid, synthFeature(synthClaim(zone, pid, fid, tier, ring, role, year, extra), tier, pid));
+        };
+        // Where the people themselves, or their neighbours in the same society, had come from.
+        for (const o of homelandsOf(model, zone))
+            if (activeAt(o, year))
+                for (const a of o.areas)
+                    put(a, role === 'commoner' && o.commoner ? o.commoner : o.tier, 'origin');
+        // Direct partners first, so that a tie is explained by the shorter way.
+        for (const { n, list } of reached)
+            for (const r of list.slice().sort((a, b) => a.legs - b.legs)) {
+                const tier = reachedTier(r, nc, ne);
+                if (!tier)
+                    continue;
+                put(r.member.area, tier, r.legs > 1 || !r.core ? 'network_extended' : 'network', { networkId: n.id, contact: r.contact, path: r.path, legs: r.legs, legIndices: r.legIndices, recalledFrom: r.recalledFrom });
+                networkContacts.push({ networkId: n.id, area: r.member.area, contact: r.contact, path: r.path });
+            }
+        // A communication link supports a hypothesis about a destination only.
+        // Access to media is never sufficient to promote this to a record.
+        for (const c of channels) {
+            const tier = informationTier(c, role, access);
+            if (tier)
+                for (const a of c.targets)
+                    if (!isHorizon(a) && areaSettledAt(areaOf(S, a), year))
+                        put(a, tier, 'information');
+        }
+        for (const a of horizon?.areas ?? [])
+            put(a.id, a.tier, 'information');
+        // Areas around the person: close by = first-hand (a vast area counts one step lower: only part of it lies within reach), next door to that = hearsay.
+        // Inside their own society people on the move heard of its other areas without an intermediary.
+        const outer = (a) => (adj && MOVES_WITHIN_SOCIETY.has(role) && !zone.generic && zone.areaIds.includes(a) ? h : adj);
+        for (const a of adjacentAreas.slice().reverse()) {
+            const d = away.get(a);
+            if (positional) {
+                const band = bandOf(d ?? Infinity, R), base = band === 'near' ? h : outer(a);
+                if (!base)
+                    continue;
+                put(a, band === 'near' && extentKm(areaOf(S, a).bbox) > R * VAST_FACTOR ? lowerTier(base) : base, 'adjacent', { distanceKm: d != null ? Math.round(d) : undefined });
+            }
+            else if (adj)
+                put(a, adj, 'adjacent');
+        }
+        if (h)
+            for (const a of homeAreas)
+                put(a, positional && extentKm(areaOf(S, a).bbox) > R * VAST_FACTOR ? lowerTier(h) : h, 'home', { distanceKm: positional ? 0 : undefined });
+        // Documented knowledge of the society that this role is not assumed to hold, and what is recorded for one named person only, is offered as a hypothesis, labelled as such.
+        for (const [ids, ring] of [[withheldIds, 'society'], [individualIds, 'individual']])
+            for (const fid of ids)
+                if (!features.has(fid))
+                    features.set(fid, synthFeature(synthClaim(zone, pid, fid, 'hypothetical', ring, role, year), 'hypothetical', pid));
+    }
+    return { epoch, reachKm: R, channels, horizon, homeAreas, adjacentAreas, bands, networks, networkContacts, features, withheldIds, individualIds, documentedFrom, documented, inferred };
+}
+const homelandsOf = (model, zone) => model.lineages.homelands[zone.id] ?? [];
+const documentedPerspectives = (zone, role) => [...new Set([...(role ? [zone.roleDocumented?.[role]] : Object.values(zone.roleDocumented ?? {})), zone.documentedPerspectiveId])].filter((x) => !!x);
+// ---- what outlives its source ---------------------------------------------------------------------------------------------------------------------
+const nextYear = (y) => addYears(y, 1);
+/** Last years after which something can be missing from what a society knew: ends of claims, contacts, communication centres, trade legs, immigration, records and of the society itself. */
+function endsOf(ctx, zone, role, pos) {
+    const { S, index } = ctx, model = modelOf(ctx), access = ctx.access ?? 'baseline', ys = new Set([zone.to, ...homelandsOf(model, zone).map(h => h.to)]);
+    for (const pid of documentedPerspectives(zone, role)) {
+        const p = index.perspectives.get(pid);
+        if (!p)
+            continue;
+        ys.add(p.existsTo);
+        for (const c of index.claimsByPerspective.get(pid) ?? []) {
+            if (c.validUntilYear != null)
+                ys.add(c.validUntilYear);
+            if (c.persistence === 'attested_period' && c.lastAttestedYear != null)
+                ys.add(c.lastAttestedYear);
+        }
+    }
+    if (access !== 'restricted')
+        for (const c of allChannels(ctx))
+            if (inContactRange(c, pos) && concerns(c, zone) && (!role || informationTier(c, role, access)))
+                ys.add(c.to);
+    for (const n of networksNear(ctx, zone, pos, role))
+        for (const y of networkEnds(S, model, n))
+            ys.add(y);
+    if (access !== 'restricted')
+        for (const y of recordEnds(model, readersAt(ctx, zone, pos), role, access === 'connected', pos))
+            ys.add(y);
+    return [...ys];
+}
+/** What these people knew in a year: at first hand, and from records that were out of reach right afterwards, because the copy was gone or because people with
+ *  other languages and customs followed them. A record without a trace is not counted. The model lends it a limited time already (recordYears). */
+function lastKnown(ctx, f, year, role, pos) {
+    const { S, index } = ctx, model = modelOf(ctx), access = ctx.access ?? 'baseline', { features, homeAreas, horizon } = firstHandAt(ctx, f.zone, year, role, pos);
+    if (access === 'restricted')
+        return features;
+    // A statistical opportunity is not an event somebody can retell. An unrelated
+    // channel closing in the same year must never renew an old school estimate.
+    const prior = horizon ? new Map(features) : features;
+    for (const entry of horizon?.areas ?? []) {
+        const id = areaFeatureId(entry.id);
+        if (prior.get(id)?.primary.claim.recon?.ring !== 'information')
+            continue;
+        if (!entry.report)
+            prior.delete(id);
+        else if (entry.tier === 'probable')
+            prior.set(id, synthFeature(synthClaim(f.zone, localIdOf(f.zone.id), id, 'hypothetical', 'information', role, year), 'hypothetical', localIdOf(f.zone.id)));
+    }
+    const theirLast = f.link !== 'own' && year === f.to;
+    const closing = held(S, model, f.zone, year, role, access === 'connected', homeAreas, pos).filter(h => h.state === 'dated' && (theirLast || endsAfter(h.copy, year)));
+    if (!closing.length)
+        return prior;
+    const all = new Map(prior);
+    for (const [fid, r] of heldFeatures(index, S, model, closing))
+        if (outranks(r.tier, all.get(fid)))
+            all.set(fid, fromRecord(f.zone, r, role, year));
+    return all;
+}
+const fromRecord = (zone, r, role, year) => synthFeature(synthClaim(zone, localIdOf(zone.id), r.featureId, r.tier, 'record', role, year, { contextClaim: r.claim?.id, record: { carrierId: r.carrier.id, copyId: r.copy.id, state: r.state } }, r.claim), r.tier, localIdOf(zone.id));
+/** Areas in which the figure stands, whether settled in a given year or not. Without a position, the areas of the society. */
+const areasHere = (ctx, zone, pos) => {
+    const here = pos ? [...distancesFrom(ctx.S, pos)].filter(([, d]) => d === 0).map(([id]) => id) : [];
+    return here.length ? here : zone.areaIds;
+};
+/** Readers, listeners and congregations these people ever belonged to, with the year they joined. */
+const readersAt = (ctx, zone, pos) => membershipsOf(ctx.S, modelOf(ctx), zone, zone.from, areasHere(ctx, zone, pos), pos);
+/** Networks whose members lie where these people live or within their easy reach. */
+function networksNear(ctx, zone, pos, role) {
+    const km = pos && distancesFrom(ctx.S, pos), R = reachKm(zone.economy, role ?? 'merchant');
+    return ctx.S.networks.filter(n => networkEntry(modelOf(ctx), n, ownAreas(zone, areasHere(ctx, zone, pos)), a => !!km && km.get(a) <= R).size);
+}
+const RECORD_BEATS = new Set(['memory', 'society', 'individual']);
+export function buildObserver(ctx, zone, year, role, evidence, lang, pos) {
+    const { index, S } = ctx, model = modelOf(ctx);
+    const pid = localIdOf(zone.id), perspective = perspectiveFor(zone, S, lang), access = ctx.access ?? 'baseline';
+    const now = evidence === 'attested' ? firstHand(ctx, zone, year, role, evidence, pos) : firstHandAt(ctx, zone, year, role, pos);
+    const features = new Map(now.features);
+    let ancestry = null, remembered = new Map(), recorded = new Map(), suppressed = [], horizon = now.horizon;
+    if (evidence === 'reconstruction') {
+        // 4. Living memory of what these people, or the society they continue, knew within the last few generations.
+        ancestry = lineage(S, model, zone, year, model.params.livingMemoryYears, pos, role);
+        const ends = new Map();
+        const memory = remember({ model, S, people: ancestry.people, year, role, areas: now.homeAreas, pos, wanted: (id, tier) => outranks(tier, features.get(id)),
+            ends: (f, from, to) => { let all = ends.get(f); if (!all)
+                ends.set(f, all = endsOf(ctx, f.zone, role, pos)); return [...new Set([...all, ...(f.link === 'own' ? [] : [f.to])])].filter(y => y >= from && y <= to); },
+            view: (f, y) => lastKnown(ctx, f, y, role, pos) });
+        remembered = memory.kept;
+        suppressed = memory.suppressed;
+        for (const [fid, m] of remembered) {
+            const claim = m.held.primary.claim, basis = claim.recon;
+            features.set(fid, synthFeature(synthClaim(zone, pid, fid, m.tier, 'memory', role, year, { networkId: basis?.networkId, path: basis?.path, contextClaim: basis ? basis.contextClaim : claim.id,
+                memory: { lastYear: m.lastYear, state: m.state, ring: basis?.ring ?? 'documented', zoneId: m.holder.zone.id, networkId: basis?.networkId } }, claim), m.tier, pid));
+        }
+        // 5. Texts, maps, archives and traditions these people could read or were told. A record explains a tie better than fading memory or one traveller's own experience.
+        if (access !== 'restricted')
+            for (const [fid, r] of heldFeatures(index, S, model, held(S, model, zone, year, role, access === 'connected', now.homeAreas, pos))) {
+                const cur = features.get(fid);
+                if (!outranks(r.tier, cur) && !(cur?.tier === r.tier && RECORD_BEATS.has(cur.primary.claim.recon.ring)))
+                    continue;
+                recorded.set(fid, r);
+                remembered.delete(fid);
+                features.set(fid, fromRecord(zone, r, role, year));
+            }
+        horizon = widerHorizon(now.horizon, features, recorded, remembered);
+    }
+    let probable = 0, hypothetical = 0;
+    for (const f of features.values())
+        if (f.status === 'reconstructed')
+            (f.tier === 'probable' ? probable++ : hypothetical++);
+    const { withheldIds, individualIds, documentedFrom, networks } = now;
+    const reliability = zone.generic || zone.certainty === 'uncertain' ? 'low' : zone.certainty === 'core' && documentedFrom.length ? 'higher' : 'medium';
+    return { epoch: now.epoch, channels: now.channels, horizon, access, id: pid, zone, role, evidence, year, perspective, resolution: { perspectiveId: pid, year, exists: true, features }, homeAreas: now.homeAreas, adjacentAreas: now.adjacentAreas, networks, documentedFrom,
+        counts: { documented: now.documented, inferred: now.inferred, probable, hypothetical, withheld: withheldIds.length, individualOnly: individualIds.length, remembered: remembered.size, recorded: recorded.size }, withheldIds, individualIds, reliability,
+        positionBased: !!pos, pos, reachKm: now.reachKm, bands: now.bands, backgroundRefs: [...new Set([...zone.refs, ...(evidence === 'reconstruction' ? networks.flatMap((n) => n.refs) : [])])], networkContacts: now.networkContacts,
+        lineage: ancestry, remembered, recorded, suppressed };
+}
+/** Continents known from a map, an atlas or memory join those the schooling figures allow, each with its own reason. */
+function widerHorizon(modern, features, recorded, remembered) {
+    const areas = [...(modern?.areas ?? [])];
+    for (const [fid, f] of features) {
+        const id = fid.slice('area-'.length), r = recorded.get(fid), m = remembered.get(fid);
+        if (!isHorizon(fid) || (!r && !m))
+            continue;
+        const i = areas.findIndex(a => a.id === id), tier = f.tier ?? 'hypothetical';
+        const entry = r ? { id, tier, reason: { en: `A source within their reach showed the continent: ${r.carrier.name.en}.`, cs: `Světadíl ukazoval pramen, ke kterému měli přístup: ${r.carrier.name.cs}.` }, refs: [...new Set(r.copy.events.flatMap(e => e.refs ?? []))] }
+            : { id, tier, reason: { en: 'An earlier report that people here could still tell.', cs: 'Dřívější zpráva, o které tu lidé ještě mohli vyprávět.' }, refs: [] };
+        if (i < 0)
+            areas.push(entry);
+        else
+            areas[i] = entry;
+    }
+    if (!areas.length)
+        return null;
+    return { areas, summary: modern?.summary ?? { en: 'Maps and geography books could give readers an outline of whole continents. Shading indicates possible awareness of a continent only.', cs: 'Mapy a zeměpisné knihy mohly čtenářům přiblížit celé světadíly. Podbarvení vyjadřuje jen možné povědomí o světadílu.' },
+        refs: [...new Set(areas.flatMap(a => a.refs))] };
+}
+/** Observer for a stored local id such as `local:<zoneId>` (compare mode and shared links). Null when the zone does not exist or is not modelled in that year. */
+export function observerFromId(ctx, id, year, role, evidence, lang, pos) {
+    if (!isLocalId(id))
+        return null;
+    const zone = zoneOf(ctx.S, zoneIdOf(id));
+    return zone && activeAt(zone, year) ? buildObserver(ctx, zone, year, role, evidence, lang, pos) : null;
+}
+/** Years at which the picture for people of this zone changes (starts and ends of records, contacts and networks, and the years in which a memory or a record fades): timeline stepping. */
+export function observerChangeYears(ctx, zone, pos, role, evidence = 'reconstruction') {
+    const { S } = ctx, model = modelOf(ctx), ys = new Set([zone.from, nextYear(zone.to)]), access = ctx.access ?? 'baseline';
+    for (const a of model.audiences ?? [])
+        if (a.zone === zone.id && (!role || role === a.role) && atSite(a, pos) && (evidence !== 'attested' || a.scope === 'office')) {
+            ys.add(a.year);
+            ys.add(nextYear(a.year));
+        }
+    for (const pid of documentedPerspectives(zone, role))
+        for (const y of changeYears(ctx.index, pid))
+            ys.add(y);
+    if (evidence === 'reconstruction') {
+        const { witnessYears, livingMemoryYears } = model.params;
+        for (const e of S.epochs)
+            ys.add(e.from);
+        for (const y of modernChangeYears(zone, role, access, model))
+            ys.add(y);
+        if (access !== 'restricted')
+            for (const c of allChannels(ctx))
+                if (inContactRange(c, pos) && concerns(c, zone) && (!role || informationTier(c, role, access)))
+                    ys.add(c.from);
+        for (const n of networksNear(ctx, zone, pos, role))
+            for (const y of networkStarts(S, model, n))
+                ys.add(y);
+        for (const id of new Set(zone.areaIds.flatMap(a => [...neighboursOf(S, model).get(a) ?? []])))
+            for (const ph of areaOf(S, id).phases)
+                ys.add(ph.from);
+        // Whatever ends, for these people or for the ones they descend from, fades in two steps. Where the walk back stops, it starts again for those who lived here earlier.
+        for (let y = nextYear(zone.to); y > zone.from;) {
+            const { people, stop } = lineage(S, model, zone, y, yearsBetween(zone.from, y) + livingMemoryYears, pos, role);
+            for (const f of people)
+                for (const e of [...endsOf(ctx, f.zone, role, pos), f.to])
+                    if (e <= f.to)
+                        for (const year of [nextYear(e), addYears(e, witnessYears + 1), addYears(e, livingMemoryYears + 1)])
+                            ys.add(year);
+            if (!stop || stop.year >= y)
+                break;
+            y = stop.year;
+        }
+        if (access !== 'restricted')
+            for (const y of recordChangeYears(model, readersAt(ctx, zone, pos), role, access === 'connected', pos))
+                ys.add(y);
+        for (const h of homelandsOf(model, zone))
+            ys.add(h.from);
+        for (const l of model.losses) {
+            ys.add(l.from);
+            if (l.to != null)
+                ys.add(nextYear(l.to));
+        }
+    }
+    return [...ys].filter((y) => y >= zone.from && y <= zone.to && y !== 0).sort((a, b) => a - b);
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "mail-office",
+    "perspective": "amazon-mail",
+    "source": "brazil-2054",
+    "claims": [
+      "amazon-mail-belem-1895",
+      "amazon-mail-santarem-para-1895",
+      "amazon-mail-manaus-1895",
+      "amazon-mail-tabatinga-1895",
+      "amazon-mail-iquitos-1895",
+      "amazon-mail-baiao-1895",
+      "amazon-mail-macapa-1895",
+      "amazon-mail-labrea-1895",
+      "amazon-mail-humaita-1895",
+      "amazon-mail-santa-isabel-negro-1895",
+      "amazon-mail-ferreira-gomes-1895"
+    ],
+    "site": {
+      "name": {
+        "en": "Rio de Janeiro",
+        "cs": "Rio de Janeiro"
+      },
+      "lon": -43.18,
+      "lat": -22.9,
+      "radiusKm": 18
+    },
+    "zone": "regional:atlantic-brazil:1801",
+    "year": 1895,
+    "role": "official",
+    "scope": "office",
+    "reason": {
+      "en": "The route specification names the ports. Only its authors and responsible authorities are attested. Delivery is a different question.",
+      "cs": "Přístavy uvádí výnos. Doklad se týká autorů a příslušných úřadů. O doručení zásilek nerozhoduje."
+    }
+  },
+  {
+    "id": "nome-school",
+    "perspective": "bering-letters",
+    "source": "bering-packet",
+    "claims": [
+      "bering-letters-nome-1988"
+    ],
+    "site": {
+      "name": {
+        "en": "Nome",
+        "cs": "Nome"
+      },
+      "lon": -165.4,
+      "lat": 64.5,
+      "radiusKm": 18
+    },
+    "zone": "regional:arctic-na:1801",
+    "year": 1988,
+    "role": "commoner",
+    "scope": "context",
+    "reason": {
+      "en": "Schoolchildren signed from Nome. Only this local name is assigned to their group.",
+      "cs": "Školáci psali z Nome. Z jejich dopisu přebíráme jen toto místní jméno."
+    }
+  },
+  {
+    "id": "nome-organisers",
+    "perspective": "bering-letters",
+    "source": "bering-packet",
+    "claims": [
+      "bering-letters-provideniya-1988"
+    ],
+    "site": {
+      "name": {
+        "en": "Nome",
+        "cs": "Nome"
+      },
+      "lon": -165.4,
+      "lat": 64.5,
+      "radiusKm": 18
+    },
+    "zone": "regional:arctic-na:1801",
+    "year": 1988,
+    "role": "official",
+    "scope": "context",
+    "reason": {
+      "en": "The official represents programme organisers. Their destination is separate from the children’s message.",
+      "cs": "Úředník zde zastupuje organizátory programu. Cíl jejich cesty nevyvozujeme z dopisu dětí."
+    }
+  },
+  {
+    "id": "yolngu-account",
+    "perspective": "yolngu-testimony",
+    "source": "burarrwanga-2008",
+    "claims": [
+      "yolngu-testimony-arnhem-land-2008",
+      "yolngu-testimony-mangatharra-origin-2008"
+    ],
+    "site": {
+      "name": {
+        "en": "Yirrkala",
+        "cs": "Yirrkala"
+      },
+      "lon": 136.88,
+      "lat": -12.25,
+      "radiusKm": 18
+    },
+    "zone": "regional:northern-australia:1801",
+    "year": 2008,
+    "role": "commoner",
+    "scope": "witness",
+    "reason": {
+      "en": "A named elder recalled seasonal visitors. The point represents a regional context. Neither the venue nor general circulation of her account is established.",
+      "cs": "Pamětnice vzpomínala na sezónní návštěvy. Bod zastupuje oblast. Neznáme přesné místo výpovědi ani okruh lidí, kteří ji znali."
+    }
+  },
+  {
+    "id": "malindi-residents",
+    "perspective": "port-interpreters",
+    "source": "diaz-da-gama",
+    "claims": [
+      "port-interpreters-malindi-1498"
+    ],
+    "site": {
+      "name": {
+        "en": "Malindi",
+        "cs": "Malindi"
+      },
+      "lon": 40.1,
+      "lat": -3.22,
+      "radiusKm": 18
+    },
+    "zone": "swahili",
+    "year": 1498,
+    "role": "commoner",
+    "scope": "context",
+    "reason": {
+      "en": "A visiting crew reports local speech. This is a hypothesis for residents near the encounter.",
+      "cs": "O místních výrocích píše cizí posádka. Povědomí obyvatel v okolí setkání jen odhadujeme."
+    }
+  },
+  {
+    "id": "calicut-boats",
+    "perspective": "port-interpreters",
+    "source": "diaz-da-gama",
+    "claims": [
+      "port-interpreters-calicut-1498"
+    ],
+    "site": {
+      "name": {
+        "en": "Kozhikode",
+        "cs": "Kozhikode"
+      },
+      "lon": 75.78,
+      "lat": 11.25,
+      "radiusKm": 18
+    },
+    "zone": "calicut-port",
+    "year": 1498,
+    "role": "traveller",
+    "scope": "context",
+    "reason": {
+      "en": "Local boat crews pointed out the port. The role stands for boatmen.",
+      "cs": "Členové místních posádek označili přístav. Cestovatel zde zastupuje lodníky."
+    }
+  },
+  {
+    "id": "calicut-talk",
+    "perspective": "port-interpreters",
+    "source": "diaz-da-gama",
+    "claims": [
+      "port-interpreters-tunis-1498",
+      "port-interpreters-venice-1498"
+    ],
+    "site": {
+      "name": {
+        "en": "Kozhikode",
+        "cs": "Kozhikode"
+      },
+      "lon": 75.78,
+      "lat": 11.25,
+      "radiusKm": 18
+    },
+    "zone": "calicut-port",
+    "year": 1498,
+    "role": "merchant",
+    "scope": "context",
+    "reason": {
+      "en": "Two men from Tunis reportedly mentioned Venice. A merchant in earshot might learn a name. The narrative gives no itinerary between the two.",
+      "cs": "Dva muži z Tunisu prý zmínili Benátky. Kupec poblíž mohl zaslechnout jméno. Cestu mezi městy z toho neznáme."
+    }
+  },
+  {
+    "id": "farama-route",
+    "perspective": "radhanite-routes",
+    "source": "ibn-khurradadhbih",
+    "claims": [
+      "radhanite-routes-farama-885",
+      "radhanite-routes-qulzum-885",
+      "radhanite-routes-jeddah-885"
+    ],
+    "site": {
+      "name": {
+        "en": "Farama",
+        "cs": "Farama"
+      },
+      "lon": 32.5,
+      "lat": 31,
+      "radiusKm": 18
+    },
+    "zone": "egypt-islamic",
+    "year": 885,
+    "role": "merchant",
+    "scope": "context",
+    "reason": {
+      "en": "An administrator describes a route through Egypt. This is an approximate date for the report. Access by a merchant on that route is conjectural.",
+      "cs": "Úředník popisuje trasu přes Egypt. Rok přibližně datuje zprávu. Co věděl kupec na této trase, jen odhadujeme."
+    }
+  },
+  {
+    "id": "iraq-route",
+    "perspective": "radhanite-routes",
+    "source": "ibn-khurradadhbih",
+    "claims": [
+      "radhanite-routes-antioch-orontes-885",
+      "radhanite-routes-baghdad-885"
+    ],
+    "site": {
+      "name": {
+        "en": "Baghdad",
+        "cs": "Baghdad"
+      },
+      "lon": 44.37,
+      "lat": 33.32,
+      "radiusKm": 18
+    },
+    "zone": "abbasid-iraq",
+    "year": 885,
+    "role": "merchant",
+    "scope": "context",
+    "reason": {
+      "en": "A separate itinerary in the account goes through Antioch and Baghdad. No single merchant is known to have travelled all the routes.",
+      "cs": "Zpráva popisuje samostatnou trasu přes Antiochii a Bagdád. Nevíme o kupci, který by projel všechny popsané trasy."
+    }
+  }
+]

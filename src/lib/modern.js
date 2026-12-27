@@ -1,0 +1,114 @@
+import definitions from '../../data/settlement/modern-horizons.json';
+import { MODEL } from './knowledge/model';
+import { figuresAt, schoolReach } from './knowledge/schooling';
+import { MAX_YEAR } from './years';
+export const horizons = definitions.map(({ id, name }) => ({ id, name }));
+export const isHorizon = (id) => id.startsWith('horizon-') || id.startsWith('area-horizon-');
+const regionByArea = new Map(definitions.flatMap(r => r.areas.map(id => [id, r])));
+const text = (en, cs) => ({ en, cs });
+const unique = (refs) => [...new Set(refs)];
+function schoolReason(model, zone, row) {
+    const a = Math.floor(row.low), b = Math.ceil(row.high);
+    const share = a === b ? String(a) : a + '–' + b;
+    const when = row.asOf ? row.asOf + '–' + row.decade : String(row.decade);
+    const measure = row.basis === 'literacy' ? text('literacy', 'gramotnost')
+        : row.basis === 'mixed' ? text('schooling and literacy, separate indicators', 'školní vzdělání a gramotnost, dva samostatné ukazatele')
+            : text('at least some schooling', 'alespoň část školní docházky');
+    const gaps = [];
+    if (model.access[zone.areaIds[0]]?.partial)
+        gaps.push(text('National data only cover this area indirectly.', 'Celostátní údaje vypovídají o této oblasti jen nepřímo.'));
+    if (row.borrowed)
+        gaps.push(text('The values come from another country.', 'Hodnoty pocházejí z jiné země.'));
+    if (row.missing || row.incompleteSchool)
+        gaps.push(text('Coverage of the countries is incomplete.', 'Údaje nepokrývají všechny země v oblasti.'));
+    const refs = [...(row.basis !== 'literacy' ? ['kn-schooling'] : []), ...(row.basis ? ['kn-literacy'] : [])];
+    return { reason: text([when + ' · National estimates for ages 15+ (' + measure.en + ') · ' + share + '%.', ...gaps.map(g => g.en),
+            'Access to a map is an assumption.'].join(' '), [when + ' · Celostátní odhady pro věk 15+ (' + measure.cs + ') činí přibližně ' + share + ' %.', ...gaps.map(g => g.cs),
+            'Přístup k mapě model pouze předpokládá.'].join(' ')), refs };
+}
+const antarcticStart = (role, connected) => role === 'scholar' || connected ? 1850 : 1915;
+/** Explain the absence of a current estimate without turning a data gap into forgetting. */
+export function schoolGap(zone, year, role, connected, id, model = MODEL) {
+    if (!definitions.some(d => d.id === id) || year < 1801 || year > MAX_YEAR)
+        return null;
+    if (id === 'horizon-antarctica' && year < antarcticStart(role, connected))
+        return { support: 'modelled', refs: ['mh-antarctica'], reason: text('After the coastal surveys of 1840–41 the model allows readers of voyages from 1850 and others from 1915.', 'Po průzkumu pobřeží v letech 1840–41 model počítá se čtenáři cestopisů od roku 1850 a s ostatními od roku 1915.') };
+    const area = zone.areaIds[0], row = figuresAt(model, area, year);
+    if (!row)
+        return { support: 'missing', refs: ['kn-schooling', 'kn-literacy'], reason: text('No usable schooling or literacy figures here for this decade. This does not imply ignorance or forgetting.', 'Pro tuto oblast a desetiletí chybějí použitelné údaje o škole či gramotnosti. Z mezery nelze vyvodit neznalost ani zapomenutí.') };
+    if (schoolReach(model, area, role, year, connected).possible)
+        return null;
+    const had = schoolReason(model, zone, row);
+    const pair = model.params.schoolShare[connected ? 'scholar' : role];
+    const threshold = pair[model.access[area].partial && role === 'commoner' && !connected ? 1 : 0];
+    return { support: 'modelled', refs: had.refs, reason: text(had.reason.en + ' The model requires ' + threshold + '% for this role.', had.reason.cs + ' Model u této role vyžaduje ' + threshold + ' %.') };
+}
+function context(year) {
+    if (year >= 1998)
+        return {
+            summary: text('School maps, photographs and broadcasts can give a broad picture of the world even without internet access. Shading indicates possible awareness of a continent only.', 'Školní mapy, fotografie a vysílání mohly zprostředkovat představu o světě i bez internetu. Podbarvení vyjadřuje jen možné povědomí o světadílu.'),
+            refs: ['mh-kit', 'mh-education', 'mh-satellite', ...(year >= 2000 ? ['mh-web'] : []), ...(year >= 2026 ? ['mh-divide'] : [])],
+        };
+    if (year >= 1964)
+        return {
+            summary: text('School maps, radio and international television offered different ways to hear about a continent. Access to receivers varied.', 'O světadílech se dalo dozvědět ze školních map, rozhlasu i mezinárodních televizních přenosů. Přijímače nebyly dostupné všude.'),
+            refs: ['mh-school', 'mh-media', 'mh-satellite'],
+        };
+    if (year >= 1947)
+        return {
+            summary: text('Schooling and radio reports crossed borders. Enrolment and access to radio were still uneven.', 'Výuka a rozhlasové zprávy přenášely informace přes hranice. Přístup ke škole i rozhlasu se značně lišil.'),
+            refs: ['mh-school', 'mh-radio', ...(year >= 1950 ? ['mh-education'] : []), ...(year >= 1956 ? ['mh-media'] : [])],
+        };
+    return {
+        summary: text('Print, schooling and news from travellers could carry names of distant regions. Access depended on language and local networks.', 'Tisk, výuka a vyprávění cestovatelů mohly šířit názvy vzdálených oblastí. Záleželo na jazyce a místních vazbách.'),
+        refs: ['mh-school', ...(year >= 1821 ? ['mh-gros', 'mh-students'] : [])],
+    };
+}
+export function modernHorizon(zone, year, role, access, channels = [], model = MODEL) {
+    if (year < 1801 || year > MAX_YEAR || year < zone.from || year > zone.to || access === 'restricted')
+        return null;
+    const { summary, refs: contextRefs } = context(year);
+    const connected = access === 'connected';
+    const { possible, probable } = schoolReach(model, zone.areaIds[0], role, year, connected);
+    const statistics = possible && schoolReason(model, zone, possible.row);
+    const active = channels.filter(c => c.from <= year && year <= c.to && ((connected && !c.event) || !!c.roles[role]));
+    const areas = [];
+    for (const target of definitions) {
+        const polar = target.id === 'horizon-antarctica';
+        const from = antarcticStart(role, connected);
+        const firmFrom = connected || ['scholar', 'official', 'merchant'].includes(role) ? 1915 : 1972;
+        const current = statistics && (!polar || year >= from) ? statistics : null;
+        const firm = !!(current && probable && (!polar || year >= firmFrom));
+        const publication = active.find(c => c.targets.includes(target.id) && c.site && c.context);
+        const channel = active.find(c => !c.event && c.targets.some(id => regionByArea.get(id) === target));
+        const report = publication ?? channel;
+        if (!current && !report)
+            continue;
+        const basis = current && (firm || !report) ? current : {
+            reason: publication?.context ?? text('The report “' + report.name.en + '” might also have mentioned the wider region.', 'Zpráva „' + report.name.cs + '“ mohla zmínit i širší oblast.'),
+            refs: report.refs,
+        };
+        areas.push({ id: target.id, tier: firm ? 'probable' : 'hypothetical', report: !!report, reason: basis.reason,
+            refs: unique([...basis.refs, ...contextRefs, ...(polar ? ['mh-antarctica', ...(year >= 1972 ? ['mh-photo'] : [])] : [])]) });
+    }
+    return areas.length ? { areas, summary, refs: unique(areas.flatMap(a => a.refs)) } : null;
+}
+// A new observation, its expiry and the polar cut-offs can all change the result.
+export function modernChangeYears(zone, selected, access, model = MODEL) {
+    if (zone.to < 1801 || access === 'restricted')
+        return [];
+    const years = new Set([1947, 1956, 1964, 1972, 1998, 2000, 2026]);
+    const data = model.access[zone.areaIds[0]];
+    if (data?.from)
+        years.add(data.from);
+    for (const row of data?.series ?? []) {
+        years.add(row.decade);
+        years.add(row.decade + 10);
+        if (row.decade < 1920) {
+            if (!selected || selected === 'scholar' || access === 'connected')
+                years.add(1850);
+            years.add(1915);
+        }
+    }
+    return [...years].filter(y => y >= Math.max(1801, zone.from) && y <= zone.to && y <= MAX_YEAR).sort((a, b) => a - b);
+}

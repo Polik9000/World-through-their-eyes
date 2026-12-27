@@ -25,3 +25,17 @@ describe('Site and audience of primary reports', () => {
     expect(answer(observe(p,1836,'official'),'horizon-north-america')).toBe('no')
   })
 })
+
+describe('Claims actually visible under the pin', () => {
+  for (const a of MODEL.audiences!) it(a.id, () => {
+    const claims = (evidence:'attested'|'reconstruction',year = a.year,role = a.role) =>
+      [...observe(a.site,year,role,evidence)!.resolution.features.values()].map(({primary:{claim:c}}) => c.recon?.contextClaim ?? c.id)
+    for (const id of a.claims) {
+      expect(claims('reconstruction')).toContain(id)
+      expect(claims('attested').includes(id)).toBe(a.scope === 'office')
+      expect(claims('reconstruction',a.year-1)).not.toContain(id)
+      expect(claims('reconstruction',a.year+1)).not.toContain(id)
+      expect(claims('reconstruction',a.year,'scholar')).not.toContain(id)
+    }
+  })
+})

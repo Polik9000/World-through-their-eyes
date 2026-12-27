@@ -6,7 +6,7 @@ import path from 'node:path'
 import { compile, render } from '../knowledge/modern-access.mjs'
 import { ROOT } from './data.mjs'
 
-const FILES = { parameters: 'parameters', legs: 'legs', apart: 'apart', hubs: 'hubs', lineages: 'lineages', communities: 'communities', carriers: 'carriers', losses: 'losses', access: 'modern-access', countries: 'area-countries', sources: 'sources' }
+const FILES = { audiences: 'audiences', parameters: 'parameters', legs: 'legs', apart: 'apart', hubs: 'hubs', lineages: 'lineages', communities: 'communities', carriers: 'carriers', losses: 'losses', access: 'modern-access', countries: 'area-countries', sources: 'sources' }
 export function loadKnowledgeRaw(dataDir = path.join(ROOT, 'data')) {
   const read = (name) => fs.readFileSync(path.join(dataDir, 'knowledge', name), 'utf8')
   const modern = (name) => JSON.parse(fs.readFileSync(path.join(dataDir, 'settlement', `modern-${name}.json`), 'utf8'))
@@ -42,6 +42,22 @@ export function validateKnowledge(raw, S, atlas) {
 
   for (const [id, s] of Object.entries(raw.sources)) if (!/^kn-[a-z0-9-]+$/.test(id) || !s.title?.trim() || !/^https?:\/\//.test(s.url ?? '')) err(`source ${id}`, 'needs an id kn-…, a title and a link')
 
+  const groups = new Set()
+  for (const a of raw.audiences) {
+    const w = 'audience ' + a.id, z = zones.get(a.zone)
+    if (!slug(a.id) || groups.has(a.id) || !z || !isYear(a.year) || a.year < z.from || a.year > z.to || !ROLES.includes(a.role) ||
+      !['context','witness','office'].includes(a.scope) || !a.site || !a.claims?.length ||
+      !atlas.perspectives.some(p => p.id === a.perspective && p.type !== 'individual')) err(w,'invalid group')
+    groups.add(a.id); site(w,a.site); text(w,a.reason)
+    for (const id of a.claims) {
+      const c = atlas.claims.find(q => q.id === id)
+      if (!c || c.perspectiveId !== a.perspective || !c.citations.some(r => r.sourceId === a.source) ||
+        !['passage_supports','expert_reviewed'].includes(c.verification.level) || !POSITIVE.includes(c.knowledgeType) ||
+        Math.max(c.firstDocumentedYear,c.evidenceYear ?? -Infinity) > a.year ||
+        (a.scope === 'office' && (a.role !== 'official' || c.attribution !== 'collective_tradition' || c.evidenceBasis !== 'direct_evidence' || !c.subgroup)))
+        err(w,'ineligible claim ' + id)
+    }
+  }
   for (const [id, p] of Object.entries(raw.parameters)) {
     const w = `parameter ${id}`
     text(w, p.name); text(w, p.reason); refs(w, p.refs)

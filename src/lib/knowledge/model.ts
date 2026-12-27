@@ -4,6 +4,7 @@ import type { Contact, Channel, Pos, Settlement, Text } from '../settlement'
 import type { ReconTier } from '../resolve'
 import type { RoleId } from '../roles'
 import parameters from '../../../data/knowledge/parameters.json'
+import audiences from '../../../data/knowledge/audiences.json'
 import legs from '../../../data/knowledge/legs.json'
 import apart from '../../../data/knowledge/apart.json'
 import hubs from '../../../data/knowledge/hubs.json'
@@ -91,7 +92,12 @@ export interface Params {
   /** Share of people with some schooling at which a role's estimate becomes [hypothetical, probable]. */
   schoolShare: Record<RoleId, [number, number]>
 }
+export interface Audience {
+  id: string; perspective: string; source: string; claims: string[]; site: NonNullable<Copy['site']>
+  zone: string; year: number; role: RoleId; scope: 'office' | 'context' | 'witness'; reason: Text
+}
 export interface KnowledgeModel {
+  audiences?: Audience[]
   params: Params; legs: Record<string, NetworkLegs>; apart: Apart[]; hubs: Channel[]; lineages: Lineages
   communities: Record<string, Community>; carriers: Carrier[]; losses: Loss[]; access: Record<string, AreaAccess>
 }
@@ -104,7 +110,7 @@ export function paramsWith(name?: keyof Params, side: 'low' | 'high' = 'low'): P
 }
 
 export const MODEL: KnowledgeModel = {
-  params: paramsWith(), legs: legs as Record<string, NetworkLegs>, apart, hubs: hubs as unknown as Channel[], lineages: lineages as unknown as Lineages,
+  audiences: audiences as Audience[], params: paramsWith(), legs: legs as Record<string, NetworkLegs>, apart, hubs: hubs as unknown as Channel[], lineages: lineages as unknown as Lineages,
   communities: communities as Record<string, Community>, carriers: carriers as unknown as Carrier[], losses: losses as unknown as Loss[],
   access: access.areas as unknown as Record<string, AreaAccess>,
 }

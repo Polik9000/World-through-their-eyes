@@ -2,6 +2,7 @@ import type { Key, T, Lang } from '../i18n'
 import type { Atlas, Feature } from '../lib/types'
 import type { ResolvedFeature } from '../lib/resolve'
 import type { LocalCtx, Observer } from '../lib/local'
+import { MODEL } from '../lib/knowledge/model'
 import { informationTier } from '../lib/local'
 import { txt, type Land } from '../lib/settlement'
 import { formatYear } from '../lib/years'
@@ -29,9 +30,10 @@ function Estimate({ current, observer, ctx, land, names, pick, playing, lang, t,
   const broad = observer?.horizon?.areas.find(r => r.id === area)
   const channels = observer?.channels.filter(c => c.targets.includes(area) && informationTier(c, observer.role, observer.access)) ?? []
   const refs = [...(broad?.refs ?? []), ...channels.flatMap(c => c.refs)]
+  const audience = (ctx.model ?? MODEL).audiences?.find(a => a.id === basis.audienceId)
   const context = atlas.claims.find(c => c.id === basis.contextClaim)
   return <>
-    <p className="lead">{broad ? txt(broad.reason, lang) : t(('reconRing_'+basis.ring) as Key)}</p>
+    <p className="lead">{audience ? txt(audience.reason, lang) : broad ? txt(broad.reason, lang) : t(('reconRing_'+basis.ring) as Key)}</p>
     {broad && <p>{t('horizonLegend')}</p>}
     {basis.distanceKm != null && basis.distanceKm > 0 && <p>{t('reconDistance').replace('{km}', String(basis.distanceKm))}</p>}
     {channels.map((c,i) => <div key={c.id ?? i} className="contact-source" data-testid="evidence-channel">

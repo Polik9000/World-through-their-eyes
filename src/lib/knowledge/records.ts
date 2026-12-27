@@ -61,7 +61,7 @@ export function custody(model: KnowledgeModel, copy: Copy, year: number): { stat
   if (year <= last) return { state: 'dated', since, last }
   return yearsBetween(last, year) <= model.params.recordYears ? { state: 'assumed', since, last } : null
 }
-export const atSite = (copy: Copy, pos?: Pos) => !copy.site || (!!pos && haversineKm(copy.site, pos) <= copy.site.radiusKm)
+export const atSite = (copy: Pick<Copy, 'site'>, pos?: Pos) => !copy.site || (!!pos && haversineKm(copy.site, pos) <= copy.site.radiusKm)
 
 export function held(S: Settlement, model: KnowledgeModel, zone: Zone, year: number, role: RoleId, connected: boolean, areas: string[], pos?: Pos): Held[] {
   const mine = new Set(communitiesOf(S, model, zone, year, areas, pos)), out: Held[] = []

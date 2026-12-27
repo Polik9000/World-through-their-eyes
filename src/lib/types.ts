@@ -34,7 +34,7 @@ export interface Claim {
   recon?: ReconBasis
 }
 export type ReconRing = 'information' | 'origin' | 'home' | 'adjacent' | 'network' | 'network_extended' | 'society' | 'individual' | 'memory' | 'record'
-export interface ReconBasis { tier: 'probable' | 'hypothetical'; ring: ReconRing; zoneId: string; role: string; networkId?: string; contextClaim?: string; basisKinds: string[]
+export interface ReconBasis { tier: 'probable' | 'hypothetical'; ring: ReconRing; zoneId: string; role: string; networkId?: string; contextClaim?: string; audienceId?: string; basisKinds: string[]
   /** Distance from the figure to the nearest edge of the area (0 inside), when the estimate depends on where the figure stands. */
   distanceKm?: number
   /** Weakest contact on the way between the area and the observer's society: attested, probable or only a hypothetical possibility. */

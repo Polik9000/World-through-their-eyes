@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { figuresAt, schoolReach } from '../../src/lib/knowledge/schooling'
 import { MODEL, paramsWith, type AccessRow, type AreaAccess } from '../../src/lib/knowledge/model'
-import { modernChangeYears, modernHorizon } from '../../src/lib/modern'
+import { modernChangeYears, modernHorizon, onlineContext } from '../../src/lib/modern'
 import { ROLES, type RoleId } from '../../src/lib/roles'
 import { contact, estimate, model, world, zone } from '../fixtures/knowledge-world'
 
@@ -87,4 +87,13 @@ describe('Distributed observations',()=>{
       expect(lo>=mid && mid>=hi).toBe(true)
     }
   })
+})
+
+it('dates national context independently and never creates awareness from Internet access', () => {
+  expect(onlineContext(['USA'],1999)).toBeNull()
+  expect(onlineContext(['USA'],2000)?.en).toContain('2000')
+  expect(onlineContext(['USA','XXX'],2026)?.cs).toContain('1/2')
+  expect(onlineContext(['USA'],2028)).toBeNull()
+  const m = data([],{countries:['USA']})
+  expect(modernHorizon(here,2026,'commoner','baseline',[],m)).toBeNull()
 })

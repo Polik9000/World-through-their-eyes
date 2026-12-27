@@ -1,3 +1,4 @@
+import internet from '../../data/knowledge/internet.json'
 import definitions from '../../data/settlement/modern-horizons.json'
 import { MODEL, type AccessRow, type KnowledgeModel } from './knowledge/model'
 import { figuresAt, schoolReach } from './knowledge/schooling'
@@ -20,7 +21,25 @@ const regionByArea = new Map(definitions.flatMap(r => r.areas.map(id => [id, r] 
 const text = (en: string, cs: string) => ({en, cs})
 const unique = (refs: string[]) => [...new Set(refs)]
 
-function schoolReason(model: KnowledgeModel, zone: Zone, row: AccessRow) {
+// National context only. Never input to schoolReach or the geometry of the horizon.
+// Do not compare the all-ages internet share to an adult schooling threshold.
+export function onlineContext(codes: string[], year:number): Text | null {
+  if (year < 2000) return null
+  const series: Record<string,Record<number,number>> = internet.series
+  const dates = [year,year-1,year-2]
+  const observations = codes.flatMap(code => {
+    const y = dates.find(d => series[code]?.[d] != null)
+    return y == null ? [] : [{ year:y, v:series[code][y] }]
+  })
+  if (!observations.length) return null
+  const range = (ns:number[]) => [...new Set([Math.min(...ns),Math.max(...ns)])].join('–')
+  const when = range(observations.map(o=>o.year)), usage = range(observations.map(o=>o.v))
+  const n = observations.length + '/' + codes.length
+  return text(
+    'Internet use nationally ('+when+', '+n+' countries) '+usage+'% of the population. Local access and map use are unknown.',
+    'Využívání internetu v jednotlivých zemích ('+when+', údaje za '+n+' zemí) činilo '+usage.replaceAll('.',',')+' % populace. Místní dostupnost ani práci s mapou neznáme.')
+}
+function schoolReason(model: KnowledgeModel, zone: Zone, row: AccessRow, year:number) {
   const a = Math.floor(row.low), b = Math.ceil(row.high)
   const share = a === b ? String(a) : a + '–' + b
   const when = row.asOf ? row.asOf + '–' + row.decade : String(row.decade)
@@ -28,10 +47,12 @@ function schoolReason(model: KnowledgeModel, zone: Zone, row: AccessRow) {
     : row.basis === 'mixed' ? text('schooling and literacy, separate indicators','školní vzdělání a gramotnost, dva samostatné ukazatele')
     : text('at least some schooling','alespoň část školní docházky')
   const gaps: Text[] = []
+  const net = onlineContext(model.access[zone.areaIds[0]].countries,year)
+  if (net) gaps.push(net)
   if (model.access[zone.areaIds[0]]?.partial) gaps.push(text('National data only cover this area indirectly.', 'Celostátní údaje vypovídají o této oblasti jen nepřímo.'))
   if (row.borrowed) gaps.push(text('The values come from another country.', 'Hodnoty pocházejí z jiné země.'))
   if (row.missing || row.incompleteSchool) gaps.push(text('Coverage of the countries is incomplete.', 'Údaje nepokrývají všechny země v oblasti.'))
-  const refs = [...(row.basis !== 'literacy' ? ['kn-schooling'] : []), ...(row.basis ? ['kn-literacy'] : [])]
+  const refs = [...(net ? ['kn-internet'] : []), ...(row.basis !== 'literacy' ? ['kn-schooling'] : []), ...(row.basis ? ['kn-literacy'] : [])]
   return { reason: text(
     [when + ' · National estimates for ages 15+ (' + measure.en + ') · ' + share + '%.', ...gaps.map(g=>g.en),
       'Access to a map is an assumption.'].join(' '),
@@ -51,7 +72,7 @@ export function schoolGap(zone: Zone, year: number, role: RoleId, connected: boo
     'No usable schooling or literacy figures here for this decade. This does not imply ignorance or forgetting.',
     'Pro tuto oblast a desetiletí chybějí použitelné údaje o škole či gramotnosti. Z mezery nelze vyvodit neznalost ani zapomenutí.') }
   if (schoolReach(model, area, role, year, connected).possible) return null
-  const had = schoolReason(model, zone, row)
+  const had = schoolReason(model, zone, row, year)
   const pair = model.params.schoolShare[connected ? 'scholar' : role]
   const threshold = pair[model.access[area].partial && role === 'commoner' && !connected ? 1 : 0]
   return { support: 'modelled', refs: had.refs, reason: text(had.reason.en + ' The model requires ' + threshold + '% for this role.',
@@ -67,12 +88,12 @@ function context(year:number): { summary: Text; refs: string[] } {
   if (year >= 1964) return {
     summary: text('School maps, radio and international television offered different ways to hear about a continent. Access to receivers varied.',
       'O světadílech se dalo dozvědět ze školních map, rozhlasu i mezinárodních televizních přenosů. Přijímače nebyly dostupné všude.'),
-    refs: ['mh-school','mh-media','mh-satellite'],
+    refs: ['mh-school','mh-media','mh-satellite',...(year >= 1975 ? ['kn-site-india'] : [])],
   }
   if (year >= 1947) return {
     summary: text('Schooling and radio reports crossed borders. Enrolment and access to radio were still uneven.',
       'Výuka a rozhlasové zprávy přenášely informace přes hranice. Přístup ke škole i rozhlasu se značně lišil.'),
-    refs: ['mh-school','mh-radio', ...(year >= 1950 ? ['mh-education'] : []), ...(year >= 1956 ? ['mh-media'] : [])],
+    refs: ['mh-school','mh-radio', ...(year >= 1949 ? ['kn-relays'] : []), ...(year >= 1950 ? ['mh-education'] : []), ...(year >= 1956 ? ['mh-media'] : [])],
   }
   return {
     summary: text('Print, schooling and news from travellers could carry names of distant regions. Access depended on language and local networks.',
@@ -86,7 +107,7 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
   const { summary, refs: contextRefs } = context(year)
   const connected = access === 'connected'
   const { possible, probable } = schoolReach(model, zone.areaIds[0], role, year, connected)
-  const statistics = possible && schoolReason(model, zone, possible.row)
+  const statistics = possible && schoolReason(model, zone, possible.row, year)
   const active = channels.filter(c => c.from <= year && year <= c.to && ((connected && !c.event) || !!c.roles[role]))
   const areas: ModernHorizon['areas'] = []
   for (const target of definitions) {
@@ -113,7 +134,7 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
 // A new observation, its expiry and the polar cut-offs can all change the result.
 export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessScenario, model: KnowledgeModel = MODEL): number[] {
   if (zone.to < 1801 || access === 'restricted') return []
-  const years = new Set([1947,1956,1964,1972,1998,2000,2026])
+  const years = new Set([1947,1949,1950,1956,1964,1972,1975,1998,...Array.from({length:27},(_,i)=>2000+i)])
   const data = model.access[zone.areaIds[0]]
   if (data?.from) years.add(data.from)
   for (const row of data?.series ?? []) {

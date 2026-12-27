@@ -6,7 +6,7 @@ import path from 'node:path'
 import { compile, render } from '../knowledge/modern-access.mjs'
 import { ROOT } from './data.mjs'
 
-const FILES = { audiences: 'audiences', parameters: 'parameters', legs: 'legs', apart: 'apart', hubs: 'hubs', lineages: 'lineages', communities: 'communities', carriers: 'carriers', losses: 'losses', access: 'modern-access', countries: 'area-countries', sources: 'sources' }
+const FILES = { internet: 'internet', audiences: 'audiences', parameters: 'parameters', legs: 'legs', apart: 'apart', hubs: 'hubs', lineages: 'lineages', communities: 'communities', carriers: 'carriers', losses: 'losses', access: 'modern-access', countries: 'area-countries', sources: 'sources' }
 export function loadKnowledgeRaw(dataDir = path.join(ROOT, 'data')) {
   const read = (name) => fs.readFileSync(path.join(dataDir, 'knowledge', name), 'utf8')
   const modern = (name) => JSON.parse(fs.readFileSync(path.join(dataDir, 'settlement', `modern-${name}.json`), 'utf8'))
@@ -222,6 +222,13 @@ export function validateKnowledge(raw, S, atlas) {
     if (render(compile(raw.csv, raw.countries)) !== render(raw.access)) err('access', 'modern-access.json does not match its sources. Run node scripts/knowledge/modern-access.mjs')
   } catch (error) { err('access', error.message) }
 
+  refs('communications',['kn-internet','kn-relays','kn-site-india'],true)
+  const codes = new Set(Object.values(raw.countries).flatMap(a=>a.countries))
+  for (const iso of codes) if (!raw.internet.series[iso]) err('internet','missing country '+iso)
+  for (const [iso,rows] of Object.entries(raw.internet.series)) {
+    if (!codes.has(iso)) err('internet','unknown code '+iso)
+    for (const [year,v] of Object.entries(rows)) if (!/^20(0[0-9]|1[0-9]|2[0-5])$/.test(year) || !Number.isFinite(v) || v<0 || v>100) err('internet','invalid observation '+iso+' '+year)
+  }
   for (const id of Object.keys(raw.sources)) if (!usedRefs.has(id)) warnings.push(`knowledge source ${id} is not used`)
   return { errors, warnings }
 }

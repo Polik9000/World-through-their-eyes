@@ -24,10 +24,12 @@ In the atlas, open **Discover → Start here** for a ready-made Rome and Han Chi
 - **Place or drag the figure.** Choose a role and year. Coordinates can also be entered from settings. On water, before settlement or where the model is missing, the pin stays in place. If there is a nearby modelled point you can move there and undo the move.
 - **Read the evidence.** Select a feature or use the index. The extent of knowledge, its evidential basis and the verification of the passage are separate. *Documented only* removes inferences and estimates from the local map.
 - **Trace a report.** Open *Discover → How news travelled*. Compare Seville in 1493 with northern Hispaniola in 1494. The figure’s details offer **Knowledge diffusion · experimental beta**. With it enabled, try an official in Bangkok (100.5° E, 13.75° N) in 1833, 1834 and 1836. A treaty, a possible memory and an exchange of ratifications give three different explanations. Share the selection with `kd=1` in the URL fragment. [How to interpret this experiment](docs/KNOWLEDGE_DIFFUSION.md).
-- **Compare two perspectives.** Put them side by side or overlay them, link or separate the years and inspect evidence from either side. Only A can use the figure’s coordinates. A regional selection on B omits contacts that require proximity to a particular site.
+- **Compare two perspectives.** Use the figure buttons to place A and B. Select **A** or **B** to type coordinates, change the year, role, access, evidence and diffusion, or copy and swap observers. Link just the settings you want to share. Both figures use the local model. A regional selection without a figure omits site-specific contacts. You can also compare two source records. [Compare 2.0 examples and screenshots](docs/audits/COMPARE_2.md).
 - **Follow a journey.** Play Marco Polo, Ibn Battuta, Faxian, Xuanzang or James Cook. Compare movement with the claims attributed to that traveller. The itinerary gives another way to reach crowded stops.
 - **Turn two globes.** Choose [Historical Worldview 2.0 · Beta](docs/WORLDVIEW.md), select Behaim and try *Land or water?* Turn towards Cipangu and watch both crosshairs. Try the six intervals in Ptolemy’s text next. Each date selects one work. The atlas cannot infer a population’s beliefs from it.
 - **Choose a map view.** The Equal Earth overview, detailed MapLibre map and globe have different strengths. The overview and all ten illustrated works run without WebGL.
+
+**Porovnat** otevře dvě mapy. Ikonami panáčka vyber místo pro A a B. Klepnutím na písmeno otevřeš přesné souřadnice, roli i další volby. Zkus zkopírovat A do B, odpojit roky a změnit jen období. [Příklady a výsledky](docs/audits/COMPARE_2.md).
 
 V nabídce **Zobrazení mapy** vyber **Historická představa světa 2.0 · Beta**. U Behaimova glóbu zapni **Země, či voda?** a posuň jezdec o kousek doprava. Pak porovnej pohled přes oceán s tím, co o svém městě vyprávěli tvůrci Mendozova kodexu. [Český průvodce, výsledky a snímky](docs/audits/WORLDVIEW_2.md).
 
@@ -117,7 +119,7 @@ node tests/e2e/review-shots.mjs # capture the UI after a production build
 
 The [review](docs/audits/ATLAS_REVIEW.md) records the local test results. For automation on GitHub see [CI runs](https://github.com/Polik9000/World-through-their-eyes/actions) for the latest commit.
 
-Generated reference geometry is committed. To rebuild it, use Python 3, Shapely and the Natural Earth files obtained by `scripts/fetch_reference.sh`, then run `python3 scripts/build_geometry.py` followed by `python3 scripts/refine_islands.py` and `npm run data:build`. See [architecture](docs/ARCHITECTURE.md).
+Generated reference geometry is committed. To rebuild it, use Python 3, Shapely 2 and the Natural Earth files obtained by `scripts/fetch_reference.sh`, then run `python3 scripts/build_geometry.py` followed by `python3 scripts/refine_islands.py` and `npm run data:build`. See [architecture](docs/ARCHITECTURE.md).
 
 ## Feedback and contributions
 

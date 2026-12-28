@@ -81,7 +81,11 @@ export const inAnyRing = (rings: Ring[], p: Pos) => rings.some((r) => inRing(p.l
 /** A land mask is the land feature of the atlas (coarse Natural Earth land). */
 export type Land = GeoJSON.Feature
 const landCache = new WeakMap<object, { box: number[]; polys: number[][][] }[]>()
+// GeoJSON polygons are split at the antimeridian. Ray casting uses half-open
+// intervals, so evaluate both spellings of that meridian on the western edge.
+export const canonicalPoint = (p: Pos): Pos => p.lon === 180 ? { ...p, lon: -180 } : p
 export function isLand(land: Land, p: Pos): boolean {
+  p = canonicalPoint(p)
   let polys = landCache.get(land)
   if (!polys) {
     const g = land.geometry as GeoJSON.MultiPolygon | GeoJSON.Polygon
@@ -99,7 +103,11 @@ export function isLand(land: Land, p: Pos): boolean {
 const kmBetween = (a: Pos, b: Pos) => { const r = Math.PI / 180, dl = (b.lon - a.lon) * r, f1 = a.lat * r, f2 = b.lat * r; return 6371 * Math.acos(Math.max(-1, Math.min(1, Math.sin(f1) * Math.sin(f2) + Math.cos(f1) * Math.cos(f2) * Math.cos(dl)))) }
 /** The island mask a point falls in, if any (islands the coarse land outline lacks, or with a settlement date of their own). */
 export function isleAt(s: Settlement, p: Pos): Island | undefined {
-  for (const i of s.islands ?? []) if (inBox(i.bbox, p.lon, p.lat) && kmBetween(p, i) <= i.radiusKm) return i
+  p = canonicalPoint(p)
+  for (const i of s.islands ?? []) {
+    const lon = p.lon + 360 * Math.round((i.lon - p.lon) / 360)
+    if (inBox(i.bbox, lon, p.lat) && kmBetween(p, i) <= i.radiusKm) return i
+  }
   return undefined
 }
 /** Land of any kind: the coarse land outline or an island mask. Open sea inside an island region is not land. */
@@ -136,6 +144,7 @@ export const order = (a: Zone, b: Zone) => b.precedence - a.precedence || CERT[a
 const NEAR_TRANSITION = 30
 
 export function locate(s: Settlement, land: Land, p: Pos, year: number): Located {
+  p = canonicalPoint(p)
   if (!Number.isInteger(year) || year === 0 || year > s.range.to || year < s.range.from) {
     return { status: 'out_of_range', reason: { en: `The local-perspective model covers ${Math.abs(s.range.from)} BCE – ${s.range.to} CE; it does not extend to this year.`, cs: `Model místní perspektivy pokrývá období ${Math.abs(s.range.from)} př. n. l. – ${s.range.to} n. l.; na tento rok nesahá.` } }
   }
@@ -164,7 +173,7 @@ export function locate(s: Settlement, land: Land, p: Pos, year: number): Located
 }
 
 /** All zones that could apply at a place in a year, best first (used for "also here"). */
-export function candidatesAt(s: Settlement, p: Pos, year: number): Zone[] { return s.zones.filter((z) => activeAt(z, year) && zoneContains(s, z, p)).sort(order) }
+export function candidatesAt(s: Settlement, p: Pos, year: number): Zone[] { p = canonicalPoint(p); return s.zones.filter((z) => activeAt(z, year) && zoneContains(s, z, p)).sort(order) }
 
 const km = kmBetween
 const wrap = (lon: number) => lon < -180 ? lon + 360 : lon > 180 ? lon - 360 : lon
@@ -205,6 +214,7 @@ export function nearestHabitable(s: Settlement, land: Land, p: Pos, year: number
 /** Zone changes at a place over the whole model range: the "culture strip" of the timeline. */
 export interface StripSegment { from: number; to: number; zoneId: string | null; certainty: Certainty | null; generic: boolean }
 export function cultureStrip(s: Settlement, land: Land, p: Pos): StripSegment[] {
+  p = canonicalPoint(p)
   const cuts = new Set<number>([s.range.from])
   const island = isleAt(s, p)
   if (island?.settledFrom != null) cuts.add(island.settledFrom)

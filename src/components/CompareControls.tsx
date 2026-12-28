@@ -1,7 +1,9 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Key, Lang, T } from '../i18n'
 import type { Loaded } from '../lib/data'
-import { ROLES, type RoleId } from '../lib/figure'
+import { formatPos } from '../lib/figure'
+import { editViewer, viewer, type Side } from '../lib/comparison'
+import type { ResolvedViewer } from '../lib/resolveViewer'
 import { isLocalId, localIdOf, perspectiveFor, zoneIdOf } from '../lib/local'
 import { claimState, type CompareEntry, type Resolution } from '../lib/resolve'
 import { activeAt, locate, zoneOf } from '../lib/settlement'
@@ -20,12 +22,13 @@ const dated = (p: Perspective, year: number) => p.existsFrom <= year && year <= 
  * one perspective at different dates, or deliberately show an evidence gap. */
 export function comparisonView(s: AppState, data: Loaded, explicit: boolean): AppState {
   if (s.mode !== 'compare') return s
+  s = editViewer(s, 'A', {})
   const { settlement, atlas, land } = data
   const yearB = s.linkDates ? s.year : s.yearB
   const docs = atlas.perspectives.filter(p => p.type !== 'aggregate')
-  const doc = docs.find(p => p.id === s.compareB)
+  const doc = atlas.perspectives.find(p => p.id === s.compareB)
   const zone = isLocalId(s.compareB) && zoneOf(settlement, zoneIdOf(s.compareB))
-  if (explicit && (doc || zone)) return { ...s, yearB }
+  if ((explicit || s.observerB?.figure) && (doc || zone)) return { ...s, yearB }
   const loc = s.figure && !s.figureLock && locate(settlement, land, s.figure, s.year)
   const a = s.figureLock || (loc && loc.status === 'ok' ? localIdOf(loc.primary.id) : s.perspectiveId)
   const available = (p: Perspective) => dated(p, yearB) && atlas.claims.some(c =>
@@ -39,14 +42,15 @@ export function comparisonView(s: AppState, data: Loaded, explicit: boolean): Ap
   return { ...s, yearB, compareB: other ? localIdOf(other.id) : docs[0].id }
 }
 
-export function ComparePartner({ t, s, data, lang, b, patch, pause }: Pair & {
+export function ComparePartner({ t, s, data, lang, b, patch, pause, editSide }: Pair & {
+  editSide: (side: Side) => void
   data: Loaded; lang: Lang; b: Perspective; pause: () => void
 }) {
   const [editing, edit] = useState(false)
   const year = s.linkDates ? s.year : s.yearB
   const { atlas, settlement } = data
   const groups = useMemo(() => {
-    const docs = atlas.perspectives.filter(p => p.type !== 'aggregate')
+    const docs = atlas.perspectives
     const local = settlement.zones.map(z => ({ ...perspectiveFor(z, settlement, lang), generic: z.generic }))
     const collator = new Intl.Collator(lang)
     local.sort((a, b) => collator.compare(a.shortName, b.shortName))
@@ -57,8 +61,9 @@ export function ComparePartner({ t, s, data, lang, b, patch, pause }: Pair & {
   const option = (p: Perspective) => <option value={p.id} key={p.id}>{p.shortName}</option>
   const setB = (yearB: number) => patch({ linkDates: false, yearB })
   return <>
-    <label className="cmp-pick">
-      <b aria-hidden>B</b>
+    <div className="cmp-pick">
+      <button className="observer-tab" data-testid="edit-B" aria-haspopup="dialog" aria-label={'B · '+t('cmpObservers')} onClick={() => editSide('B')}>B</button>
+      {s.observerB?.figure ? <button title={b.name} data-testid="compare-b-point" onClick={() => editSide('B')}>{b.shortName} ⌄</button> :
       <select value={s.compareB} aria-label={t('perspectiveB')} title={b.name} data-testid="compare-b"
         aria-describedby={isLocalId(s.compareB) ? 'cmp-region' : undefined}
         onChange={e => { pause(); patch({ compareB: e.target.value }) }}>
@@ -66,8 +71,8 @@ export function ComparePartner({ t, s, data, lang, b, patch, pause }: Pair & {
         <optgroup label={t('cmpLocal')}>{active.filter(p => !p.generic).map(option)}</optgroup>
         <optgroup label={t('cmpRegional')}>{active.filter(p => p.generic).map(option)}</optgroup>
         <optgroup label={t('cmpOutOfTime')}>{otherPeriods.map(option)}</optgroup>
-      </select>
-    </label>
+      </select>}
+    </div>
     <button className="yearlink cmp-b-year" data-testid="compare-dates" aria-haspopup="dialog"
       title={t('cmpDates')} aria-label={`B · ${formatYear(year)} · ${s.linkDates ? t('linkDates') : t('cmpDates')}`}
       onClick={() => { pause(); edit(true) }}>
@@ -97,35 +102,37 @@ export function ComparePartner({ t, s, data, lang, b, patch, pause }: Pair & {
 
 /** Use the resolved observer, not the mere presence of a figure. A manual
  * documentary choice can leave the figure on the map without using it. */
-export function CompareScope({ t, pointA, regionalB, noPerspective }: {
-  t: T; pointA: boolean; regionalB: boolean; noPerspective: boolean
-}) {
-  if (!pointA && !regionalB) return null
-  const labels = <>
-    <span>A · {t(pointA ? 'cmpPoint' : noPerspective ? 'fgNoPerspShort' : 'cmpRecord')}</span>
-    <span>B · {t(regionalB ? 'cmpRegion' : 'cmpRecord')}</span>
-  </>
-  return regionalB ? <details className="cmp-scope" data-testid="compare-scope">
+export function CompareScope({ t, a, b }: { t: T; a: ResolvedViewer; b: ResolvedViewer }) {
+  const scope = (v: ResolvedViewer) => v.point ? v.obs ? 'cmpPoint' : 'fgNoPerspShort'
+    : isLocalId(v.res.perspectiveId) ? 'cmpRegion' : 'cmpRecord'
+  const A = scope(a), B = scope(b)
+  if (A === 'cmpRecord' && B === 'cmpRecord') return null
+  const exact = a.point && b.point
+  const label = (v: ResolvedViewer) => exact && v.obs?.pos ? formatPos(v.obs.pos).replaceAll('° ', '°') : t(scope(v))
+  const labels = <><span>A · {label(a)}</span><span>B · {label(b)}</span></>
+  return A === 'cmpRegion' || B === 'cmpRegion' ? <details className="cmp-scope" data-testid="compare-scope">
     <summary>{labels}</summary>
-    <p id="cmp-region">{t('cmpRegionHint')}</p>
+    <p id="cmp-region">{A === 'cmpRegion' && t('cmpRegionHintA')} {B === 'cmpRegion' && t('cmpRegionHint')}</p>
   </details> : <div className="cmp-scope" data-testid="compare-scope">{labels}</div>
 }
 
 /** Missing evidence is described in the frame, never over the other side's
  * map. Picking a repair date for B preserves A by unlinking the dates. */
-export function CompareGap({ t, side, res, perspective, jump, onYear }: {
+export function CompareGap({ t, side, res, perspective, jump, onYear, missing }: {
+  missing?: string
   t: T; side: 'A' | 'B'; res: Resolution; perspective: Perspective; jump?: number | null; onYear: (y: number) => void
 }) {
   if (res.exists && res.features.size) return null
   const y = jump ?? (!res.exists ? (res.year < perspective.existsFrom ? perspective.existsFrom : perspective.existsTo) : null)
   return <div className="cmp-gap" data-testid={'compare-gap-' + side} role="status">
-    <strong>{side}</strong> {res.exists ? t('yearEmptyTitle') : t('notExistTitle')}
+    <strong>{side}</strong> {missing ?? (res.exists ? t('yearEmptyTitle') : t('notExistTitle'))}
     {y != null && y !== res.year && <button className="linkish" onClick={() => onYear(y)}>{t('jumpTo')} {formatYear(y)}</button>}
   </div>
 }
 
 export function CompareDock({ t, s, patch, children, entries, names, onSelect, single, fog, globe, quiet, svg,
-  onQuiet, onFog, onGlobe, fit, cite, share, pause }: Pair & {
+  onQuiet, onFog, onGlobe, fit, cite, share, pause, index, editSide }: Pair & {
+  index: () => void; editSide: (side: Side) => void
   children: ReactNode; entries: Map<string, CompareEntry>; names: Map<string, string>; single: boolean
   onSelect: (id: string, side: 'A' | 'B') => void
   fog: boolean; globe: boolean; quiet: boolean; svg: boolean
@@ -155,25 +162,14 @@ export function CompareDock({ t, s, patch, children, entries, names, onSelect, s
       <header><h2>{t('cmpKeyTitle')}</h2><button aria-label={t('close')} onClick={() => legend.current?.close()}>×</button></header>
       {children}
     </dialog>
-    <CompareSummary t={t} entries={entries} names={names} single={single} regionalB={isLocalId(s.compareB)} onSelect={onSelect} pause={pause} />
+    <CompareSummary t={t} entries={entries} names={names} single={single} regionalA={!s.figure && isLocalId(s.perspectiveId)} regionalB={!s.observerB?.figure && isLocalId(s.compareB)} onSelect={onSelect} pause={pause} />
     <button className="cmp-fit" data-testid="compare-fit" onClick={fit}>{fitLabel}</button>
     <button data-testid="compare-tools" aria-haspopup="dialog" aria-label={t('cmpTools')} title={t('cmpTools')} onClick={() => { pause(); showTools(true) }}>•••</button>
     <button data-testid="focus-map" aria-pressed={quiet} aria-label={t('p6FocusMap')} title={t('p6FocusMap')} onClick={onQuiet}>{quiet ? '↙' : '⛶'}</button>
     {tools && <Folio title={t('cmpTools')} closeLabel={t('close')} onClose={() => showTools(false)}>
       <div className="contents cmp-options">
-        { (s.figure || isLocalId(s.compareB)) && <>
-          <label>{t('fgRole')} <select data-testid="role-select" value={s.role} onChange={e => patch({ role: e.target.value as RoleId })}>
-            {ROLES.map(r => <option key={r} value={r}>{t(`fgRole_${r}` as Key)}</option>)}
-          </select></label>
-          <label>{t('fgAccess')} <select value={s.access} onChange={e => patch({ access: e.target.value as AppState['access'] })}>
-            <option value="baseline">{t('fgBaseline')}</option>
-            <option value="restricted">{t('fgRestricted')}</option>
-            <option value="connected">{t('fgConnected')}</option>
-          </select></label>
-          <label><input type="checkbox" checked={s.evidence === 'attested'} onChange={e => patch({ evidence: e.target.checked ? 'attested' : 'reconstruction' })}/> {t('fgEvAttested')}</label>
-          <p className="note">{t('cmpLocalHint')}</p>
-          {isLocalId(s.compareB) && <p className="note">{t('cmpRegionHint')}</p>}
-        </>}
+        {(['A','B'] as const).map(side => <button key={side} onClick={action(() => editSide(side))}>{side} · {t('cmpObservers')}</button>)}
+        <button data-testid="open-index" onClick={action(index)}>{t('overview')}</button>
         <button onClick={action(fit)}>{fitLabel}</button>
         {!svg && <>
           <button data-testid="toggle-fog" aria-pressed={fog} onClick={action(onFog)}>{t('fog')}</button>
@@ -186,27 +182,29 @@ export function CompareDock({ t, s, patch, children, entries, names, onSelect, s
   </div>
 }
 
-export function CompareHeader({ t, s, patch, data, lang, a, b, pause, openA, time, layers, index,
+export function CompareHeader({ t, s, patch, data, lang, a, b, pause, openA, time, layers, editSide,
   placing, place, exit }: Pair & {
-  data: Loaded; lang: Lang; a: Perspective; b: Perspective; placing: boolean
+  data: Loaded; lang: Lang; a: Perspective; b: Perspective; placing: Side | null
   pause: () => void; openA: () => void; time: () => void; layers: () => void
-  index: () => void; place: () => void; exit: () => void
+  editSide: (side: Side) => void; place: (side: Side) => void; exit: () => void
 }) {
-  const figure = s.figure ? t('fgMove') : t('fgPlace')
+
   return <div className="cmp-header" role="group" aria-label={t('compare')}>
     <div className="cmp-pick">
-      <b aria-hidden>A</b>
-      <button title={a.name} data-testid="choose-perspective" aria-haspopup="dialog" onClick={openA}>{a.shortName} <span>⌄</span></button>
+      <button className="observer-tab" data-testid="edit-A" aria-haspopup="dialog" aria-label={'A · '+t('cmpObservers')} onClick={() => editSide('A')}>A</button>
+      <button title={a.name} data-testid="choose-perspective" aria-haspopup="dialog" onClick={s.figure || isLocalId(s.perspectiveId) ? () => editSide('A') : openA}>{a.shortName} <span>⌄</span></button>
     </div>
     <button className="yearlink cmp-a-year" data-testid="expand-time" onClick={time} aria-haspopup="dialog">{formatYear(s.year)}</button>
-    <ComparePartner {...{ t, s, patch, data, lang, b, pause }} />
-    <button className="cmp-place" data-testid="figure-place" aria-label={'A · ' + figure} aria-pressed={placing}
-      onClick={place} title={figure}>
-      <svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
-        <circle cx="10" cy="5" r="3.5"/><path d="M4 20v-4a6 6 0 0 1 12 0v4z"/>
-      </svg><span>{figure}</span>
-    </button>
-    <button className="cmp-index" data-testid="open-index" onClick={index} aria-label={t('overview')} title={t('overview')}>≣</button>
+    <ComparePartner {...{ t, s, patch, data, lang, b, pause, editSide }} />
+    {(['A','B'] as const).map(side => {
+      const label = side + ' · ' + t(viewer(s,side).figure ? 'fgMove' : 'fgPlace')
+      return <button key={side} className={side === 'A' ? 'cmp-place' : 'cmp-index'} data-testid={side === 'A' ? 'figure-place' : 'figure-place-b'}
+        aria-label={label} aria-pressed={placing === side} onClick={() => place(side)} title={label}>
+        <svg width="16" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+          <circle cx="10" cy="5" r="3.5"/><path d="M4 20v-4a6 6 0 0 1 12 0v4z"/>
+        </svg>{side}
+      </button>
+    })}
     <button className="cmp-layers" data-testid="open-layers" aria-label={t('p6MapLayers')} title={t('p6MapLayers')} onClick={layers} aria-haspopup="dialog">◫</button>
     <button className="cmp-exit" data-testid="compare-exit" aria-label={t('p6EndComparison')} title={t('p6EndComparison')} onClick={exit}>
       × <span>{t('p6EndComparison')}</span>

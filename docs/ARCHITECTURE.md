@@ -63,3 +63,22 @@ WebGL again.
 3. [Knowledge profiles](../src/lib/knowledgeProfile.ts) classify the subject and support of the same selected statement. The reader retains the verification and citations of that statement. Reconstructed features have no first attestation. [The observer matrix](../scripts/research/observer-matrix.mjs) uses the application resolver against generated data.
 4. The overview keeps the global land mask, broad awareness and local detail in separate drawing passes. MapLibre tiles the active geometry and retains a separate geographic index for uncoloured places. Paired views share a camera. The hash key `bf=1` selects the record on side B.
 5. [Historical Worldview 2.0](WORLDVIEW.md) loads the catalogue and its SVG renderer on demand. The atlas passes the existing figure result and selection to `Worldview`. A bounded catalogue lookup can suggest a document. Only the explicit visit and role controls change the observer. The ten-date work selector leaves the atlas year intact. `WorldviewMaps` owns camera state and renders an independent comparison for each work. `WorldviewPlates` draws the diagrams. `worldviewGeometry.ts` handles longitude intervals, the orthographic globes, ring widths and camera bounds. Historical drawing units never enter the resolver, settlement mask or route model.
+
+## Comparison state
+
+[comparison.ts](../src/lib/comparison.ts) adapts the primary atlas fields and the second lens to the same viewer type. Each edit, copy or swap is one state transition. Linking a field adopts the active editor's value, then works in both directions. The bottom timeline drives A and any linked year. The B date control can detach B. The side used for a selected record is independent of the open editor.
+
+[resolveViewer.ts](../src/lib/resolveViewer.ts) derives a separate local context per side. It passes exact positions to the same figure resolver as the single map. Region-only queries omit the position. The selected side supplies the explanation context, including classic versus experimental mode, access and local choice. The shared camera frames the union of features and pins.
+
+| Setting | A | B |
+|---|---|---|
+| Source or regional ID | `p` | `b` |
+| Year | `y` | `yb` |
+| Longitude, latitude | `fg` | `fgb` |
+| Manual choice | `fgp` | `fgpb` |
+| Role | `rl` | `rlb` |
+| Access | `access` | `accessb` |
+| Evidence | `ev` | `evb` |
+| Experimental diffusion | `kd` | `kdb` |
+
+The fragment keeps `lk` for linked dates, `lay` for layout, `f` for the selected feature and `bf` for its side. Optional `sync` names linked fields from the allowlist in comparison.ts. Legacy links lacking B settings inherit A's settings once, without inheriting A's coordinates. New links explicitly encode B defaults, including `kdb=0`. Language and theme remain device preferences. Bare visits restore only the primary view as before.

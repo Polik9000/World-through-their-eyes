@@ -6,7 +6,7 @@ import { geoContains, geoDistance, geoBounds } from 'd3-geo'
 import { forProjection } from '../components/World'
 import { CLASS_ORDER, perspectiveExistsAt, resolveKnowledge, type Index } from './resolve'
 import type { KnowledgeClass, ScenarioIndexEntry } from './types'
-import { candidatesAt, cultureStrip, locate, nearestHabitable, type Land, type Located, type Pos, type Zone } from './settlement'
+import { canonicalPoint, candidatesAt, cultureStrip, locate, nearestHabitable, type Land, type Located, type Pos, type Zone } from './settlement'
 import { buildObserver, observerChangeYears, type Evidence, type LocalCtx, type Observer } from './local'
 import { DEFAULT_ROLE, ROLES, isRole, type RoleId } from './roles'
 import type { Lang } from '../i18n'
@@ -79,6 +79,7 @@ function localFeatures(fc: GeoJSON.FeatureCollection, pos: FigurePos): string[] 
   return ids.slice()
 }
 export function figureAt(ctx: LocalCtx, land: Land, pos: FigurePos, year: number, role: RoleId, evidence: Evidence, lang: Lang | string, pick?: string | null, withReports = true): FigureResult {
+  pos = canonicalPoint(pos)
   const { index, S, geometry } = ctx
   const here = localFeatures(geometry, pos), set = new Set(here)
   const located = locate(S, land, pos, year)
@@ -104,6 +105,7 @@ export function figureAt(ctx: LocalCtx, land: Land, pos: FigurePos, year: number
 }
 /** Years at which the picture at a fixed place changes: a society begins or ends there, or its exchange networks and records do. Sorted, no year 0. */
 export function figureChangeYears(ctx: LocalCtx, land: Land, pos: FigurePos, role?: RoleId, evidence?: Evidence): number[] {
+  pos = canonicalPoint(pos)
   const ys = new Set<number>()
   for (const seg of cultureStrip(ctx.S, land, pos)) {
     ys.add(seg.from)

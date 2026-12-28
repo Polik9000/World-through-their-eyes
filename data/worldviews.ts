@@ -5,10 +5,12 @@
  */
 import type { Witness } from '../src/lib/worldview'
 
+import { med, purana, behaim, mendoza, cheonhado } from './worldviews2'
+
 const t = (en: string, cs: string) => ({ en, cs })
 export const witnesses: Witness[] = [
   {
-    id: 'babylon', orderYear: -550, date: t('6th c. BCE', '6. stol. př. n. l.'), name: t('Babylon', 'Babylón'),
+    id: 'babylon', method: 'scheme', orderYear: -550, date: t('6th c. BCE', '6. stol. př. n. l.'), name: t('Babylon', 'Babylón'),
     title: t('A sea around the world', 'Moře kolem světa'),
     context: t('A clay tablet from Abu Habba. The drawing and the broken text place cities and stories of distant beings in the same world.',
       'Hliněná tabulka z Abú Habby. Kresba a neúplný text spojují známá města s příběhy o bytostech ze vzdálených končin.'),
@@ -37,7 +39,7 @@ export const witnesses: Witness[] = [
         target: null,
       },
       {
-        label: t('Outer lands', 'Vnější kraje'), pin: [497, 133], evidence: 'interpretation', refs: [1],
+        label: t('Outer lands', 'Vnější kraje'), pin: [497, 133], drawing: 'speculation', evidence: 'interpretation', refs: [1],
         reading: t('Triangles mark outer regions. The tablet is broken. The museum suggests eight, so our drawing shows eight in dashed outlines.',
           'Trojúhelníky označují vnější kraje. Tabulka je poškozená. Muzeum předpokládá osm krajů, proto jsme jich osm vyznačili čárkovaně.'),
         comparison: t('No modern islands are assigned to these shapes.', 'Těmto tvarům nepřiřazujeme žádné dnešní ostrovy.'),
@@ -45,8 +47,10 @@ export const witnesses: Witness[] = [
       },
     ],
   },
+  med, purana,
   {
-    id: 'idrisi', orderYear: 1154, date: t('1154', '1154'), name: t('Al-Idrīsī · Sicily', 'Al-Idrísí · Sicílie'),
+    id: 'idrisi', method: 'scheme', orderYear: 1154, date: t('1154', '1154'), name: t('Al-Idrīsī · Sicily', 'Al-Idrísí · Sicílie'),
+    contextKey: { years: [1154, 1154], site: [13.36, 38.12], name: t('Palermo', 'Palermo'), author: 'al-idrisi' },
     title: t('What if south is up?', 'Co když je jih nahoře?'),
     context: t('Al-Idrīsī compiled his geography at Roger II’s court. Our guide is a later circular map in a Paris manuscript from the early 1300s.',
       'Al-Idrísí sestavil své dílo na dvoře Rogera II. Vycházíme z pozdější kruhové mapy v pařížském rukopisu z počátku 14. století.'),
@@ -87,7 +91,7 @@ export const witnesses: Witness[] = [
     ],
   },
   {
-    id: 'kangnido', orderYear: 1402, date: t('1402', '1402'), name: t('Kangnido · Korea', 'Kangnido · Korea'),
+    id: 'kangnido', method: 'scheme', orderYear: 1402, date: t('1402', '1402'), name: t('Kangnido · Korea', 'Kangnido · Korea'),
     title: t('How big is home?', 'Jak velký je domov?'),
     context: t('The Korean court combined Chinese maps with regional sources. The original is lost. We follow the later Ryūkoku silk copy, dated to the late 15th century.',
       'Korejský dvůr spojil čínské mapy s místními podklady. Originál se ztratil. Vycházíme z hedvábné kopie z konce 15. století uložené na univerzitě Rjúkoku.'),
@@ -128,7 +132,8 @@ export const witnesses: Witness[] = [
     ],
   },
   {
-    id: 'ptolemy', orderYear: 1482, date: t('1482', '1482'), name: t('Ptolemy · Ulm', 'Ptolemaios · Ulm'),
+    id: 'ptolemy', method: 'scheme', orderYear: 1482, date: t('1482', '1482'), name: t('Ptolemy · Ulm', 'Ptolemaios · Ulm'),
+    contextKey: { years: [1482, 1482], site: [9.99, 48.4], name: t('Ulm', 'Ulm') },
     title: t('An ocean with no exit', 'Oceán bez východu'),
     context: t('The Ulm workshop printed a world map based on Ptolemy’s ancient Geography. The woodcut also carries later additions.',
       'Ulmská dílna vytiskla mapu světa podle antické Ptolemaiovy Geografie. Na dřevořezu jsou také pozdější doplňky.'),
@@ -169,8 +174,10 @@ export const witnesses: Witness[] = [
       },
     ],
   },
+  behaim, mendoza,
   {
-    id: 'tupaia', orderYear: 1769, date: t('1769–70', '1769–70'), name: t('Tupaia · Pacific', 'Tupaia · Tichomoří'),
+    id: 'tupaia', method: 'scheme', orderYear: 1769, date: t('1769–70', '1769–70'), name: t('Tupaia · Pacific', 'Tupaia · Tichomoří'),
+    contextKey: { years: [1769, 1770], site: [-149.4, -17.7], name: t('Tahiti', 'Tahiti'), author: 'tupaia' },
     title: t('Where is north at sea?', 'Kde je na moři sever?'),
     context: t('Tupaia, a navigator from Ra‘iātea, worked with the crew of the Endeavour. This selection follows the British Library copy. The chart’s logic remains debated.',
       'Mořeplavec Tupaia z ostrova Raiatea pracoval s posádkou lodi Endeavour. Výběr vychází z kopie v Britské knihovně. O principu mapy se dál diskutuje.'),
@@ -187,7 +194,7 @@ export const witnesses: Witness[] = [
     ],
     details: [
       {
-        label: t('Avatea', 'Avatea'), pin: [464, 294], evidence: 'interpretation', refs: [1, 2],
+        label: t('Avatea', 'Avatea'), pin: [464, 294], drawing: 'speculation', evidence: 'interpretation', refs: [1, 2],
         reading: t('Eckstein and Schwarz propose measuring a bearing from a departure island towards the centre and then the destination. The dashed rays are our illustration of their reading.',
           'Podle Ecksteina a Schwarzové tvoří směr ke středu mapy a směr k cíli úhel v místě vyplutí. Výklad znázorňujeme přerušovanými čarami.'),
         comparison: t('Avatea, the noon sun, is a reference for direction in this reading. It has no matching island.',
@@ -203,7 +210,7 @@ export const witnesses: Witness[] = [
         target: { name: t('Tahiti', 'Tahiti'), location: [-149.4, -17.7] },
       },
       {
-        label: t('Oahourou', 'Oahourou'), pin: [96, 108], evidence: 'contested', refs: [1, 2, 3],
+        label: t('Oahourou', 'Oahourou'), pin: [96, 108], drawing: 'speculation', evidence: 'contested', refs: [1, 2, 3],
         reading: t('Eckstein and Schwarz read the island at the upper left as O‘ahu. Anderson, di Piazza and Pearthree challenge that identification.',
           'Eckstein a Schwarzová ztotožňují ostrov vlevo nahoře s Oahu. Anderson, di Piazza a Pearthree tento výklad zpochybňují.'),
         comparison: t('The question mark shows the proposed match in Hawai‘i. This chart alone cannot prove a voyage there.',
@@ -212,4 +219,5 @@ export const witnesses: Witness[] = [
       },
     ],
   },
+  cheonhado,
 ]

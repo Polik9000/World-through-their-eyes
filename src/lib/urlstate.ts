@@ -11,6 +11,7 @@ export interface AppState {
   compareB: string; yearB: number; linkDates: boolean; layout: 'side' | 'overlay'
   journeyId: string | null; journeyT: number | null; journeyView: JourneyView; journeySeg: string | null
   witness: string | null; modernView: boolean
+  pairedView?: boolean; detailIndex?: number; alternatePlate?: boolean; plateStep?: number
   worldMapId: string | null; worldMapAnn: string | null
   persona: string | null; personaB: string | null
   scenario: string | null; scenarioB: string | null
@@ -45,7 +46,11 @@ export function encodeState(s: AppState): string {
   }
   if (s.mode === 'worldview') {
     if (s.witness) p.set('wv', s.witness)
-    if (s.modernView) p.set('wvm', '1')
+    if (s.pairedView) p.set('wvm', '2')
+    else if (s.modernView) p.set('wvm', '1')
+    if (s.detailIndex) p.set('wvd', String(s.detailIndex + 1))
+    if (s.alternatePlate) p.set('wvx', '1')
+    if (s.plateStep != null) p.set('wvs', String(s.plateStep + 1))
   }
   if (s.worldMapId) { p.set('wm', s.worldMapId); if (s.worldMapAnn) p.set('wa', s.worldMapAnn) }
   if (s.persona) { p.set('pe', s.persona); if (s.personaB) p.set('peb', s.personaB) }
@@ -83,6 +88,10 @@ export function decodeState(hash: string): Partial<AppState> {
     const witness = p.get('wv')
     if (witness && /^[a-z0-9-]{1,60}$/.test(witness)) out.witness = witness
     out.modernView = p.get('wvm') === '1'
+    if (p.get('wvm') === '2') out.pairedView = true
+    if (/^[1-3]$/.test(p.get('wvd') ?? '')) out.detailIndex = Number(p.get('wvd')) - 1
+    if (p.get('wvx') === '1') out.alternatePlate = true
+    if (/^[1-7]$/.test(p.get('wvs') ?? '')) out.plateStep = Number(p.get('wvs')) - 1
   }
   if (p.get('wm')) out.worldMapId = p.get('wm'); if (p.get('wa')) out.worldMapAnn = p.get('wa')
   if (p.get('pe')) out.persona = p.get('pe'); if (p.get('peb')) out.personaB = p.get('peb')

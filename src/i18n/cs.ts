@@ -2,8 +2,8 @@ import type { Key } from './en'
 // Czech translation (complete for the interface; dataset text — claims, descriptions — stays in English, see docs/ARCHITECTURE.md).
 // Missing keys fall back to English, so new keys never break the UI. Run `npm test` — tests/unit/i18n.test.ts reports untranslated keys.
 export const cs: Partial<Record<Key, string>> = {
-  modeWorldview: "Historická představa světa · Beta",
-  modeWorldviewHint: "Porovnejte rekonstrukci konkrétní historické mapy s dnešní geografií. Každé datum patří jednomu dílu.",
+  modeWorldview: "Historická představa světa 2.0 · Beta",
+  modeWorldviewHint: "Otáčejte Behaimovým glóbem nebo zkuste Ptolemaiovy vzdálenosti. Deset předloh vedle dnešní mapy.",
   horizonLabel: "Obecné povědomí",
   horizonLegend: "Obecné povědomí o světadílu. Obrys slouží jen k orientaci.",
   prevModelYear: 'Předchozí změna místního modelu', nextModelYear: 'Další změna místního modelu',

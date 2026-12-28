@@ -13,6 +13,12 @@
 11. **Known weaknesses:** modern country shapes are poor stand-ins for ancient regions; modern observations are sparse and cannot be projected into earlier centuries, non-Western and oral traditions are under-represented.
 
 
+## Reading a historical conception of space
+
+[Historical Worldview 2.0](WORLDVIEW.md) attaches a reading to a particular map, surviving copy or passage. Each detail records the type of evidence and a separate description of how the atlas drew it. For example, an island can be plainly present on a globe while its position on our sketch remains an estimate. A disputed modern identification gets a question mark. A symbolic feature can have no modern pin.
+
+A date on the selector refers to a work. The dates of the event described, surviving copy and text can differ. The catalogue search uses a small radius for convenience. Neither proximity nor an estimated transmission route establishes access to a work. These readings sit outside the historical claim counts and verification grades. An omission in either the source or our selective illustration does not establish ignorance.
+
 ## Phase 2 additions
 - **Verification is per claim** and graded; AI checks never count as expert review (SOURCE_VERIFICATION_GUIDE.md).
 - **Geometry honesty:** shapes carry a quality grade; modern outlines and schematic circles are labelled and counted, approximate shapes are dashed.

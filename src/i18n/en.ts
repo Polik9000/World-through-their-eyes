@@ -1,8 +1,8 @@
 // English strings (default). Add a new language by copying this object into <lang>.ts, translating the values you can
 // (missing keys fall back to English) and registering it in index.ts. Dataset text is English-only for now; see docs/ARCHITECTURE.md.
 export const en = {
-  modeWorldview: "Historical Worldview · Beta",
-  modeWorldviewHint: "Compare a reconstruction of a specific historical map with modern geography. Each date identifies one work.",
+  modeWorldview: "Historical Worldview 2.0 · Beta",
+  modeWorldviewHint: "Turn Behaim’s globe or test Ptolemy’s intervals. Explore ten works alongside modern geography.",
   horizonLabel: "Broad awareness",
   horizonLegend: "Broad awareness of a continent. The outline only locates it.",
   prevModelYear: 'Previous local model change', nextModelYear: 'Next local model change',

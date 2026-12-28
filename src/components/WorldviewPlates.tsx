@@ -1,17 +1,18 @@
 import { useId } from 'react'
 import type { Lang } from '../i18n'
 import type { PlateId } from '../lib/worldview'
+import { rings } from '../lib/worldviewGeometry'
 
 // All paths use the plate's private page coordinates. These editorial diagrams
 // show selected relations. Never convert a vertex here into longitude/latitude.
-function Babylon({ cs }: { cs: boolean }) {
+function Babylon({ cs, variant }: Options) {
   return <>
     <circle className="wv-sea" cx="320" cy="310" r="217" />
     <circle className="wv-land" cx="320" cy="310" r="169" />
-    <g className="wv-conjecture">
+    {!variant && <g className="wv-conjecture">
       {Array.from({ length: 8 }, (_, i) =>
         <path key={i} transform={'rotate(' + i * 45 + ' 320 310)'} d="M259 102 L320 20 L381 102" />)}
-    </g>
+    </g>}
     <g className="wv-river">
       <path d="M250 166 L311 341 L300 422 L325 466 L358 423 L344 347 L285 154" />
       <path d="M277 357 Q237 327 197 370 L215 389 L262 377 L298 386 L339 365" />
@@ -26,8 +27,8 @@ function Babylon({ cs }: { cs: boolean }) {
   </>
 }
 
-function Idrisi({ cs }: { cs: boolean }) {
-  return <>
+function Idrisi({ cs, variant }: Options) {
+  return <g transform={variant ? "rotate(180 320 310)" : undefined}>
     <circle className="wv-sea" cx="320" cy="310" r="286"/>
     <path className="wv-land" d="M83 253 Q101 148 193 102 Q285 48 380 73 Q510 101 557 245 L553 281
       L528 310 L516 343 L493 348 L475 333 L453 339 L440 325 L410 326 L395 307 L367 299 L366 326
@@ -50,10 +51,10 @@ function Idrisi({ cs }: { cs: boolean }) {
       <path d="M102 302 L126 281 L140 284 L145 301 L127 309Z M176 253 L182 237 L200 259 L198 269Z M205 291 L212 271 L220 286 L214 300Z M247 281 L254 270 L259 280 L251 288Z"/>
       <path d="M414 341 L429 344 L422 351Z M473 357 L484 347 L487 357Z" />
     </g>
-    <text x="284" y="153">{cs ? 'Afrika' : 'Africa'}</text>
-    <text x="204" y="452">{cs ? 'Asie' : 'Asia'}</text>
-    <text x="383" y="478">{cs ? 'Evropa' : 'Europe'}</text>
-  </>
+    <text x="284" y="153" transform={variant ? "rotate(180 284 153)" : undefined}>{cs ? 'Afrika' : 'Africa'}</text>
+    <text x="204" y="452" transform={variant ? "rotate(180 204 452)" : undefined}>{cs ? 'Asie' : 'Asia'}</text>
+    <text x="383" y="478" transform={variant ? "rotate(180 383 478)" : undefined}>{cs ? 'Evropa' : 'Europe'}</text>
+  </g>
 }
 
 function Kangnido({ cs }: { cs: boolean }) {
@@ -141,7 +142,7 @@ function Ulm({ cs }: { cs: boolean }) {
   </>
 }
 
-function Tupaia() {
+function Tupaia({ variant }: Options) {
   // A small subset of relative island positions, with two editorial bearing rays.
   return <>
     <rect className="wv-sea" x="15" y="16" width="930" height="608" />
@@ -162,15 +163,104 @@ function Tupaia() {
         M743 572 L793 575 L803 586 L752 592Z M203 573 L270 546 L289 564 L205 597Z
         M81 406 L104 413 L99 465 L91 483 L76 458Z"/>
     </g>
-    <path className="wv-ray" d="M96 108 L766 579 L464 294" />
+    {!variant && <path className="wv-ray" d="M96 108 L766 579 L464 294" />}
     <text className="wv-water-label" x="485" y="244">Avatea</text>
     <text className="wv-water-label" x="622" y="376">Otaheite</text>
     <text className="wv-water-label" x="157" y="202">Oahourou</text>
   </>
 }
 
-const plates = { babylon: Babylon, idrisi: Idrisi, ptolemy: Ulm, kangnido: Kangnido, tupaia: Tupaia }
-export function HistoricalPlate({ id, lang }: { id: PlateId; lang: Lang }) {
+interface Options { cs: boolean; variant: boolean; step: number }
+
+function Mendoza({ variant }: Options) {
+  // A subset of the inner panel only (Mundy fig. 5.6).
+  const frame = 'M83 47 H597 V573 H83Z M83 47 L597 573 M83 573 L597 47'
+  return <>
+    <rect x="57" y="21" width="566" height="578" rx="4" className="wv-land" />
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={frame} stroke="#143f46" strokeWidth="30" />
+      <path d={frame} stroke="#367f8f" strokeWidth="24" />
+      <path d={frame} stroke="#aad6cb" strokeWidth="2" strokeDasharray="9 6" />
+    </g>
+    {!variant && <g stroke="#452913" strokeWidth="3" strokeLinejoin="round">
+      {[[249,111],[425,111],[164,230],[148,328],[224,328],[151,411],[521,221],[525,328],[266,503],[409,503]]
+        .map(([x,y],i) => <g key={i} transform={`translate(${x},${y})`}>
+          <circle r="19" fill="#faf2d3" /><circle r="10" fill={i === 4 ? '#38485a' : '#b6502f'} />
+        </g>)}
+      <path fill="#9d5035" d="M296 141 H380 L364 105 H311Z M304 144 H371 V167 H304Z"/>
+      <path d="M301 377 L320 362 L346 368 L363 355 L385 380 L366 389 L304 388Z" fill="#8e7862" />
+      <g fill="#64905f">
+        <ellipse cx="339" cy="331" rx="18" ry="37" />
+        <ellipse cx="367" cy="314" rx="15" ry="30" transform="rotate(32 367 314)" />
+        <ellipse cx="307" cy="307" rx="15" ry="28" transform="rotate(-33 307 307)" />
+      </g>
+      <path fill="#392f26" d="M339 293 L282 312 L268 297 L301 269 Q269 235 241 250 Q290 189 326 236
+        L344 258 Q384 220 395 263 L380 259 L368 288 L350 294 L350 306 L338 302Z"/>
+      <path fill="#d7a94b" d="M382 258 L407 264 L399 278 L396 268 L381 269Z"/>
+      <circle cx="375" cy="254" r="3" fill="#ffeaaa" stroke="none"/>
+      <path d="M264 238 Q306 214 328 266 M275 238 Q303 228 322 269 M301 275 L278 295 M309 279 L282 300"
+        stroke="#cd9b52" strokeWidth="2" fill="none" />
+      <circle cx="339" cy="425" r="28" fill="#a14a37"/><circle cx="339" cy="425" r="19" fill="#e2bb65"/>
+      <path d="M325 425 L339 411 L353 425 L339 439Z" fill="#28616c"/>
+    </g>}
+  </>
+}
+
+function Cheonhado({ variant }: Options) {
+  return <>
+    <circle className="wv-sea" cx="320" cy="320" r="301"/>
+    {!variant && <>
+      <circle className="wv-land" cx="320" cy="320" r="282"/>
+      <path d="M316 108 V70 L307 51 L316 61 L330 47 L322 68 L339 60 L322 77 V108
+        M60 338 L60 310 L47 298 L60 304 L68 285 L67 303 L80 293 L68 315 L67 338Z" fill="#975033" />
+      <circle className="wv-sea" cx="320" cy="320" r="222"/>
+      {Array.from({ length: 28 }, (_, i) =>
+        <rect key={i} x="311" y="51" width="18" height="33" fill="#a24c33" stroke="#573522" rx="2"
+          transform={`rotate(${(i+.5)*360/28} 320 320)`} />)}
+      {Array.from({ length: 20 }, (_, i) =>
+        <rect key={i} x="310" y="116" width="20" height="32" fill="#e7bf61" stroke="#58331b" rx="3"
+          transform={`rotate(${9+i*18} 320 320)`} />)}
+      <g className="wv-land">
+        <path d="M452 342 Q476 315 501 343 L505 365 L463 372 L443 361Z M456 402 L483 399 L489 422 L452 420Z
+          M355 122 Q375 108 385 124 L383 148 L342 145Z M429 182 L451 169 L461 199 L432 206Z" />
+      </g>
+    </>}
+    <path className="wv-land" d="M188 200 Q209 153 300 176 Q336 193 382 184 L416 219 Q436 243 401 274
+      Q378 288 390 260 L409 226 Q386 209 371 265 Q364 317 293 293 Q310 311 368 310
+      Q411 334 360 340 Q302 343 362 379 Q397 411 367 422 Q280 420 252 437 Q213 440 243 348
+      L254 279 Q213 344 220 405 Q195 453 175 417 Q151 306 188 200Z"/>
+    <path d="M272 306 Q315 368 337 421" fill="none" stroke="#b6553c" strokeWidth="9" />
+    <path d="M280 237 Q299 212 354 262" fill="none" stroke="#c2954f" strokeWidth="8" />
+    <g fill="#35645d">{[0,1,2,3].map(i => <rect key={i} x={218+i*30} y="187" width="20" height="35" rx="2" />)}</g>
+    <circle cx="344" cy="279" r="19" fill="#f3ce65" stroke="#a53b28" strokeWidth="8" />
+    <rect x="393" y="235" width="20" height="38" fill="#aa3b29" stroke="#f6ce65" strokeWidth="4" transform="rotate(35 403 254)" />
+    <rect x="434" y="259" width="21" height="40" fill="#f6ce65" stroke="#593823" strokeWidth="2" />
+  </>
+}
+
+function Purana({ variant, step }: Options) {
+  const bands = rings(variant)
+  return <>
+    <circle cx="320" cy="320" r="298" fill="none" stroke="var(--accent)" strokeWidth="3" strokeDasharray="2 7" />
+    {bands.slice().reverse().map(({ land, sea, inner }, n) => {
+      const i = bands.length - n - 1
+      return <g key={i} data-ring={i} stroke="#392e25" strokeWidth={variant && i < 3 ? 0 : 1}>
+        <circle cx="320" cy="320" r={sea} fill={step === i ? '#137d87' : '#224a5e'} />
+        <circle cx="320" cy="320" r={land} fill={step === i ? '#ffca67' : '#dfc598'} />
+        {land - inner > 12 && <circle cx="320" cy="320" r={(land + inner) / 2}
+          stroke="#875439" fill="none" strokeWidth="3" strokeDasharray="2 9" />}
+      </g>
+    })}
+    {!variant && <path d="M320 299 L328 313 L342 320 L328 327 L320 341 L313 327 L298 320 L313 313Z" fill="#a34025" />}
+    <circle cx="320" cy="320" r={variant ? 1 : 7} fill="#ffd47a" />
+  </>
+}
+
+const plates = { babylon: Babylon, idrisi: Idrisi, ptolemy: Ulm, kangnido: Kangnido, tupaia: Tupaia,
+  purana: Purana, mendoza: Mendoza, cheonhado: Cheonhado }
+export function HistoricalPlate({ id, lang, variant, step }: {
+  id: Exclude<PlateId, 'behaim' | 'med'>; lang: Lang; variant: boolean; step: number
+}) {
   const Plate = plates[id]
-  return <Plate cs={lang === 'cs'} />
+  return <Plate cs={lang === 'cs'} variant={variant} step={step} />
 }

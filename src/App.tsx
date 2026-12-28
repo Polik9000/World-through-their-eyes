@@ -124,7 +124,7 @@ export default function App() {
   useEffect(() => { document.documentElement.dataset.theme = theme; preferences.setItem('wtte-theme', theme) }, [theme])
   useEffect(() => { document.documentElement.lang = lang; preferences.setItem('wtte-lang', lang) }, [lang])
   // While a journey plays the URL is not rewritten every frame; it is updated when playback pauses.
-  const routeKey = (x: AppState) => JSON.stringify([x.perspectiveId,x.mode,x.featureId,x.comparisonSide,x.compareB,x.layout,x.journeyId,x.journeySeg,x.witness,x.modernView,x.worldMapId,x.worldMapAnn,x.persona,x.personaB,x.scenario,x.scenarioB,x.chain,x.chainStage,x.story,x.storyStep,x.role])
+  const routeKey = (x: AppState) => JSON.stringify([x.perspectiveId,x.mode,x.featureId,x.comparisonSide,x.compareB,x.layout,x.journeyId,x.journeySeg,x.witness,x.modernView,x.pairedView,x.worldMapId,x.worldMapAnn,x.persona,x.personaB,x.scenario,x.scenarioB,x.chain,x.chainStage,x.story,x.storyStep,x.role])
   const lastRoute = useRef('')
   useEffect(() => {
     const restore = () => {
@@ -529,8 +529,12 @@ export default function App() {
           </div>
           <div className="worldview-body">
             <Suspense fallback={<p role="status">{t('loading')}</p>}>
-              <Worldview data={data} lang={lang} witness={s.witness} modern={s.modernView}
-                onChange={(witness,modernView)=>patch({witness,modernView})} />
+              <Worldview data={data} lang={lang} state={s} onChange={patch}
+                author={figureDrives ? null : pidA} name={perspective.shortName} observer={figureRes?.observer ?? null}
+                onVisit={(figure,year)=>{
+                  setPlaying(false); setModernScale(false); setProjection('world'); setGlobe(false); setCam(home)
+                  patch({ mode:'known', figure, figureLock:null, year, ...(s.linkDates ? { yearB:year } : {}), featureId:null })
+                }} />
             </Suspense>
           </div>
           {toast && <div className="toast" role="status">{toast}</div>}

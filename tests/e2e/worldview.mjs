@@ -148,6 +148,17 @@ try {
       for (const id of ['behaim','med','mendoza']) { await choose(id); await fits() }
       await page.setViewportSize({width,height})
     } else {
+      // A low laptop with the default data notice used to reduce each strip
+      // to smaller than a single pin. Check both panes before dismissing it.
+      for (const [w,h] of [[901,621],[1024,720],[1280,720]]) {
+        await page.setViewportSize({width:w,height:h})
+        await fits()
+        for (const pane of ['map','reference']) {
+          const box = await get(pane).boundingBox()
+          assert.ok(box.height>=155 && box.width>=320,JSON.stringify({w,h,pane,box}))
+        }
+      }
+      await page.setViewportSize({width,height})
       await root.locator('.wv-time button').nth(3).click()
       assert.equal(await active(),'idrisi')
       await get('modern').click()

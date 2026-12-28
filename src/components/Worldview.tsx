@@ -236,7 +236,7 @@ export default function Worldview(props: Props) {
         <button type="button" disabled={!n} aria-label={cs ? 'Starší dílo' : 'Earlier work'}
           onClick={() => select(witnesses[n - 1].id)}>‹</button>
         <select data-testid="wv-select" aria-label={date} value={work.id} onChange={e => select(e.target.value as PlateId)}>
-          {witnesses.map(w => <option key={w.id} value={w.id}>{w.date[lang]} · {w.name[lang]}</option>)}
+          {witnesses.map(w => <option key={w.id} value={w.id}>{w.name[lang]} · {w.date[lang]}</option>)}
         </select>
         <button type="button" disabled={n === witnesses.length - 1} aria-label={cs ? 'Pozdější dílo' : 'Later work'}
           onClick={() => select(witnesses[n + 1].id)}>›</button>

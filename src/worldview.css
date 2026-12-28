@@ -9,11 +9,14 @@
   min-height: 0;
   min-width: 0;
   display: grid;
-  grid-template: "tools tools" auto "alert alert" auto "plate notes" minmax(0,1fr) "time notes" auto
+  grid-template: "tools tools" auto "alert alert" auto "plate notes" minmax(var(--plate-min, 470px),1fr) "time notes" auto
     / minmax(0, 1fr) clamp(340px, 29vw, 430px);
   overflow: auto;
   background: var(--bg);
 }
+/* Two horizontal strips need their own vertical space, including while
+   the data notice is open. The outer grid can scroll on a short laptop. */
+.wv[data-witness=med][data-layer=pair] { --plate-min: 660px; }
 .wv-header {
   grid-area: tools;
   display: flex;
@@ -33,7 +36,7 @@
 }
 .wv-picker, .wv-layers, .wv-choices button, .wv-caption { display: flex; align-items: center; }
 .wv-picker, .wv-layers { min-width: 0; gap: 3px; }
-.wv-picker select { min-width: 0; background: var(--panel2); color: var(--text); font-weight: 600; }
+.wv-picker select { text-overflow: ellipsis; min-width: 0; background: var(--panel2); color: var(--text); font-weight: 600; }
 .wv-picker button { min-width: 42px; font: 24px/1 var(--serif); }
 .wv-picker button:disabled { opacity: .4; cursor: default; }
 .wv-header select, .wv-header button, .wv-choices button { min-height: 42px; }
@@ -328,6 +331,9 @@
   .wv-figure .wv-caption b { font-size: 17px; }
   .wv-nav, .wv-instrument, .wv-credit { font-size: 12px; }
   .wv[data-witness=med] .wv-nav span { display: none; }
+}
+@media (max-width: 355px) {
+  .wv-picker select { padding-inline: 5px 0; font-size: 13px; }
 }
 @media (max-width: 415px) {
   .wv-choices button { flex-direction: column; text-align: center; }

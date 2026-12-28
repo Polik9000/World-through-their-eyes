@@ -1,13 +1,15 @@
+import { linkable, viewer, type Lens, type Link } from './comparison'
 import { isValidYear, MIN_YEAR, MAX_YEAR } from './years'
 import { encodePos, parsePos, type FigurePos } from './figure'
 import { DEFAULT_ROLE, isRole, type RoleId } from './roles'
-import { DEFAULT_EVIDENCE, isEvidence, type Evidence } from './local'
+import { DEFAULT_EVIDENCE, isEvidence, isLocalId, type Evidence } from './local'
 
 export type Mode = 'known' | 'recon' | 'actual' | 'transmission' | 'compare' | 'journey' | 'worldview'
 export type JourneyView = 'both' | 'location' | 'knowledge'
 export interface AppState {
   perspectiveId: string; year: number; mode: Mode; featureId: string | null; includeCommunity: boolean; includePossible: boolean
   comparisonSide: 'A' | 'B'
+  observerB?: Lens | null; links?: Link[]
   compareB: string; yearB: number; linkDates: boolean; layout: 'side' | 'overlay'
   journeyId: string | null; journeyT: number | null; journeyView: JourneyView; journeySeg: string | null
   witness: string | null; modernView: boolean
@@ -17,7 +19,7 @@ export interface AppState {
   scenario: string | null; scenarioB: string | null
   chain: string | null; chainStage: number
   story: string | null; storyStep: number
-  /** the figure placed on the map (null = none) and the shared role lens */
+  /** the figure placed on the map (null = none) and primary role lens */
   figure: FigurePos | null; role: RoleId
   /** The observer's perspective chosen by hand: while set, moving the timeline does not switch it (placing or moving the figure clears it). */
   figureLock: string | null
@@ -26,7 +28,7 @@ export interface AppState {
   evidence: Evidence
   access: import('./local').AccessScenario
 }
-export const DEFAULT_STATE: AppState = { perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, comparisonSide: 'A', compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null, witness: null, modernView: false, worldMapId: null, worldMapAnn: null, persona: null, personaB: null, scenario: null, scenarioB: null, chain: null, chainStage: 0, story: null, storyStep: 0, figure: null, figureLock: null, role: DEFAULT_ROLE, access: 'baseline', evidence: DEFAULT_EVIDENCE }
+export const DEFAULT_STATE: AppState = { observerB: null, links: [], diffusion: false, perspectiveId: 'latin-europe', year: 1491, mode: 'known', featureId: null, includeCommunity: false, includePossible: false, comparisonSide: 'A', compareB: 'han-china', yearB: 100, linkDates: true, layout: 'side', journeyId: null, journeyT: null, journeyView: 'both', journeySeg: null, witness: null, modernView: false, worldMapId: null, worldMapAnn: null, persona: null, personaB: null, scenario: null, scenarioB: null, chain: null, chainStage: 0, story: null, storyStep: 0, figure: null, figureLock: null, role: DEFAULT_ROLE, access: 'baseline', evidence: DEFAULT_EVIDENCE }
 
 const MODES: Mode[] = ['known', 'recon', 'actual', 'transmission', 'compare', 'journey', 'worldview']
 const JVIEWS: JourneyView[] = ['both', 'location', 'knowledge']
@@ -37,7 +39,20 @@ export function encodeState(s: AppState): string {
   if (s.includeCommunity) p.set('c', '1')
   if (s.includePossible) p.set('pos', '1')
   if (s.mode === 'compare' && s.featureId && s.comparisonSide === 'B') p.set('bf', '1')
-  if (s.mode === 'compare') { p.set('b', s.compareB); p.set('yb', String(s.yearB)); p.set('lk', s.linkDates ? '1' : '0'); p.set('lay', s.layout) }
+  if (s.mode === 'compare') {
+    const b = viewer(s, 'B')
+    p.set('b', s.compareB); p.set('yb', String(b.year)); p.set('lk', s.linkDates ? '1' : '0'); p.set('lay', s.layout)
+    if (b.figure) {
+      p.set('fgb', encodePos(b.figure))
+      if (b.figureLock) p.set('fgpb', b.figureLock)
+    }
+    // Explicit defaults distinguish independent B from legacy shared settings.
+    p.set('rlb', b.role)
+    p.set('accessb', b.access)
+    p.set('evb', b.evidence)
+    p.set('kdb', b.diffusion ? '1' : '0')
+    if (s.links?.length) p.set('sync', s.links.join(','))
+  }
   if (s.mode === 'journey' && s.journeyId) {
     p.set('j', s.journeyId)
     if (s.journeyT != null) p.set('jt', String(Math.round(s.journeyT * 100) / 100))
@@ -61,7 +76,7 @@ export function encodeState(s: AppState): string {
   if (s.access && s.access !== 'baseline') p.set('access',s.access)
   if (s.evidence !== DEFAULT_EVIDENCE) p.set('ev', s.evidence)
   if (s.figure) { p.set('fg', encodePos(s.figure)); if (s.role !== DEFAULT_ROLE) p.set('rl', s.role); if (s.figureLock) p.set('fgp', s.figureLock) }
-  else if (s.mode === 'compare' && s.compareB.startsWith('local:') && s.role !== DEFAULT_ROLE) p.set('rl', s.role)
+  else if (s.mode === 'compare' && s.role !== DEFAULT_ROLE) p.set('rl', s.role)
   return p.toString()
 }
 export function decodeState(hash: string): Partial<AppState> {
@@ -98,8 +113,17 @@ export function decodeState(hash: string): Partial<AppState> {
   if (p.get('ch') && /^[a-z0-9-]+$/.test(p.get('ch')!)) { out.chain = p.get('ch'); const n = parseInt(p.get('chs') ?? '0', 10); out.chainStage = Number.isInteger(n) && n >= 0 && n < 50 ? n : 0 }
   if (p.get('sc')) out.scenario = p.get('sc'); if (p.get('scb')) out.scenarioB = p.get('scb')
   if (p.get('st')) { out.story = p.get('st'); const n = parseInt(p.get('ss') ?? '0', 10); out.storyStep = Number.isInteger(n) && n >= 0 ? n : 0 }
-  const fg = parsePos(p.get('fg')); if (fg) { out.figure = fg; const rl = p.get('rl'); if (isRole(rl)) out.role = rl; const lk = p.get('fgp'); if (lk && /^[a-z0-9:_-]{1,90}$/i.test(lk)) out.figureLock = lk }
-  else if (out.mode === 'compare' && out.compareB?.startsWith('local:')) {
+  // Source locks are meaningful only with their matching documentary ID.
+  // Local locks are checked against the dated candidates after data load.
+  const validLock = (id: string | null, perspective: string) =>
+    id && /^[a-z0-9:~_-]{1,90}$/i.test(id) && (isLocalId(id) || id === perspective) ? id : null
+  const fg = parsePos(p.get('fg'))
+  if (fg) {
+    out.figure = fg
+    const lock = validLock(p.get('fgp'), out.perspectiveId ?? DEFAULT_STATE.perspectiveId)
+    if (lock) out.figureLock = lock
+  }
+  if (fg || out.mode === 'compare') {
     const role = p.get('rl')
     if (isRole(role)) out.role = role
   }
@@ -107,6 +131,19 @@ export function decodeState(hash: string): Partial<AppState> {
   const access = p.get('access')
   if (access === 'connected' || access === 'restricted') out.access = access
   const ev = p.get('ev'); if (isEvidence(ev)) out.evidence = ev
+  if (out.mode === 'compare') {
+    const figure = parsePos(p.get('fgb')), lock = p.get('fgpb')
+    const role = p.get('rlb'), accessB = p.get('accessb'), evidence = p.get('evb')
+    out.observerB = {
+      figure, figureLock: figure && validLock(lock, out.compareB ?? DEFAULT_STATE.compareB),
+      role: isRole(role) ? role : out.role ?? DEFAULT_ROLE,
+      access: accessB === 'restricted' || accessB === 'connected' || accessB === 'baseline' ? accessB : out.access ?? 'baseline',
+      evidence: isEvidence(evidence) ? evidence : out.evidence ?? DEFAULT_EVIDENCE,
+      diffusion: p.has('kdb') ? p.get('kdb') === '1' : !!out.diffusion,
+    }
+    const sync = p.get('sync')?.split(',')
+    out.links = linkable.filter(k => sync?.includes(k))
+  }
   return out
 }
 

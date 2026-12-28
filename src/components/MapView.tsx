@@ -1,3 +1,4 @@
+import type { FigureProps } from './World'
 import { msg } from '../lib/messages'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { isHorizon } from '../lib/modern'
@@ -26,7 +27,10 @@ interface Props {
   view?: MapViewState; onView?: (v: MapViewState) => void
   /** When comparing, one camera fits the union. The other pane follows through view. */
   fitIds?: string[]
+  fitPoints?: FigureProps['figure'][]
+  partner?: FigureProps
   fitToken: number; ariaLabel: string; testId?: string
+  side?: 'A' | 'B'
   figure?: { lon: number; lat: number } | null; placing?: boolean; onFigure?: (p: { lon: number; lat: number }) => void; figureLabel?: string
   /** Reach circle around the figure (km): the immediate surroundings of a reconstructed person. A scale, not a border. */
   reach?: { lon: number; lat: number; km: number } | null
@@ -64,22 +68,35 @@ export default function MapView(p: Props) {
   const histMarkers = useRef<maplibregl.Marker[]>([])
   const stopMarkers = useRef(new Map<string, maplibregl.Marker>())
   const travellerMarker = useRef<maplibregl.Marker | null>(null)
-  const figureMarker = useRef<maplibregl.Marker | null>(null)
+  const figureMarkers = useRef<(maplibregl.Marker | null)[]>([])
   const live = useRef(p); live.current = p
 
   // The figure ("panáček") is a draggable marker; its position is owned by the app state.
   useEffect(() => {
     const map = mapRef.current; if (!map || !ready) return
-    if (!p.figure) { figureMarker.current?.remove(); figureMarker.current = null; return }
-    if (!figureMarker.current) {
-      const el = document.createElement('div'); el.className = 'figure-marker'; el.dataset.testid = 'figure-pawn'; el.setAttribute('role', 'img')
-      el.innerHTML = '<svg viewBox="-12 -26 24 32" width="28" height="36" aria-hidden="true"><circle cx="0" cy="-17" r="5.5"/><path d="M0 -11 C-8 -11 -9 -2 -7 5 L7 5 C9 -2 8 -11 0 -11Z"/></svg>'
-      const m = new maplibregl.Marker({ element: el, anchor: 'bottom', draggable: true }).setLngLat([p.figure.lon, p.figure.lat]).addTo(map)
-      m.on('dragend', () => { const ll = m.getLngLat(); live.current.onFigure?.({ lon: ll.wrap().lng, lat: Math.max(-85, Math.min(85, ll.lat)) }) })
-      figureMarker.current = m
-    } else figureMarker.current.setLngLat([p.figure.lon, p.figure.lat])
-    figureMarker.current.getElement().setAttribute('aria-label', p.figureLabel ?? 'Figure')
-  }, [ready, p.figure?.lon, p.figure?.lat, p.figureLabel]) // eslint-disable-line react-hooks/exhaustive-deps
+    const pins = [p, p.partner]
+    pins.forEach((pin, i) => {
+      const current = figureMarkers.current[i]
+      if (!pin?.figure) { current?.remove(); figureMarkers.current[i] = null; return }
+      if (!current) {
+        const el = document.createElement('div')
+        el.className = 'figure-marker'
+        el.dataset.testid = 'figure-pawn'
+        el.setAttribute('role', 'img')
+        el.innerHTML = '<svg viewBox="-12 -26 24 32" width="28" height="36" aria-hidden="true"><circle cx="0" cy="-17" r="5.5"/><path d="M0 -11 C-8 -11 -9 -2 -7 5 L7 5 C9 -2 8 -11 0 -11Z"/></svg>'
+        const m = new maplibregl.Marker({ element: el, anchor: 'bottom', draggable: true }).setLngLat([pin.figure.lon, pin.figure.lat]).addTo(map)
+        m.on('dragend', () => {
+          const ll = m.getLngLat()
+          const target = i ? live.current.partner : live.current
+          target?.onFigure?.({ lon: ll.wrap().lng, lat: Math.max(-85, Math.min(85, ll.lat)) })
+        })
+        figureMarkers.current[i] = m
+      } else current.setLngLat([pin.figure.lon, pin.figure.lat])
+      const el = figureMarkers.current[i]!.getElement()
+      el.setAttribute('aria-label', pin.figureLabel ?? 'Figure')
+      el.dataset.side = pin.side ?? ''
+    })
+  }, [ready, p.figure, p.figureLabel, p.side, p.partner?.figure, p.partner?.figureLabel, p.partner?.side])
   useEffect(() => {
     const map = mapRef.current; if (!map || !ready) return
     const src = map.getSource('reach') as maplibregl.GeoJSONSource | undefined; if (!src) return
@@ -195,7 +212,7 @@ export default function MapView(p: Props) {
     host.__maps = [...(host.__maps ?? []), map]
     return () => {
       host.__maps = host.__maps?.filter(active => active !== map)
-      sourceKey.current = ''; map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarker.current = null; applied.current.clear() }
+      sourceKey.current = ''; map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarkers.current = []; applied.current.clear() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -292,13 +309,19 @@ export default function MapView(p: Props) {
     }
     declutter()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.labels, ready, p.selectedId, p.journey?.showRoute])
+  }, [p.labels, ready, p.selectedId, p.journey?.showRoute, p.figure, p.partner?.figure])
 
   function declutter() {
     const map = mapRef.current; if (!map) return
     const placed: [number, number, number, number][] = []
     const route = live.current.journey
     const width = map.getContainer().clientWidth
+    const compare = !!live.current.side
+    if (compare) for (const pin of [live.current.figure, live.current.partner?.figure]) {
+      if (!pin) continue
+      const {x,y} = map.project([pin.lon,pin.lat])
+      placed.push([x-15,y-40,x+37,y+5])
+    }
     if (route?.showRoute) for (const stop of route.j.stops) {
       const {x,y} = map.project(stop.coordinates)
       placed.push([x-10,y-10,x+10,y+10])
@@ -314,7 +337,7 @@ export default function MapView(p: Props) {
       const w = (el.textContent?.length ?? 4) * 6.6 + 10, h = 16
       const r: [number, number, number, number] = [pt.x - w / 2, pt.y - h / 2, pt.x + w / 2, pt.y + h / 2]
       const clash = placed.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])
-      const keep = route?.showRoute
+      const keep = route?.showRoute || compare
         ? r[0] >= 0 && r[2] <= width && !clash
         : id === live.current.selectedId || !clash
       el.style.visibility = keep ? 'visible' : 'hidden'
@@ -426,6 +449,9 @@ export default function MapView(p: Props) {
     fitted.current = p.fitToken
     const bb: [number, number, number, number] = [180, 90, -180, -90]
     for (const id of live.current.fitIds ?? live.current.styles.keys()) { const m = meta.get(id); if (m) { bb[0] = Math.min(bb[0], m.bbox[0]); bb[1] = Math.min(bb[1], m.bbox[1]); bb[2] = Math.max(bb[2], m.bbox[2]); bb[3] = Math.max(bb[3], m.bbox[3]) } }
+    for (const point of live.current.fitPoints ?? []) {
+      if (point) bboxOf([point.lon,point.lat],bb)
+    }
     if (bb[0] > bb[2]) return
     const padding = Math.min(48, Math.floor(Math.min(map.getContainer().clientHeight, map.getContainer().clientWidth) / 7))
     map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding, maxZoom: 4.5, duration: reduced() || live.current.fitIds ? 0 : 700 })

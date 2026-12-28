@@ -228,3 +228,43 @@ label.cmp-pick b { color:var(--ok) }
   .phase6.is-compare .clock {padding-block:2px}
   .is-compare .maps.two {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
 }
+
+.is-compare .cmp-pick .observer-tab {
+  width:38px;flex:none;text-align:center;padding:0;
+  font:600 16px var(--sans);color:var(--accent);border-color:currentColor
+}
+.is-compare .cmp-pick .observer-tab[data-testid=edit-B] {color:var(--ok)}
+.is-compare .cmp-header .cmp-index[aria-pressed=true],
+.is-compare .cmp-pick .observer-tab:hover {background:var(--accent);color:var(--accent-ink)}
+.is-compare .cmp-header .cmp-index,.is-compare .cmp-header .cmp-place {font:600 13px var(--sans);gap:3px}
+.observer-editor,.viewer-fields {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.observer-editor h3,.observer-editor p {margin:0}
+.observer-editor .viewer-actions {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.observer-editor button {min-height:38px;font-size:14px}
+.observer-editor .viewer-actions>button {flex:auto}
+.observer-editor label {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.observer-editor select {flex:1 1 50%;min-width:0;max-width:100%;min-height:38px}
+.observer-editor input[type=checkbox] {width:20px;height:20px;accent-color:var(--accent)}
+.observer-editor small {color:var(--muted);line-height:1.45}
+.observer-editor summary {cursor:pointer;color:var(--accent);padding-block:6px}
+.observer-editor details {border-block:1px solid var(--line);padding-block:4px}
+.observer-editor details label {margin:6px 0}
+.observer-editor .yearfield {margin:0}
+.is-compare.quiet .cmp-scope {display:none}
+@container(max-width:460px){
+  .is-compare .cmp-pick {gap:3px}
+  .is-compare .cmp-pick .observer-tab {width:34px;min-width:34px}
+}
+.figure-marker[data-side=B] svg,.figure-pawn[data-side=B] :is(circle[cy],path) {fill:var(--ok)}
+.figure-marker[data-side]:not([data-side=""])::after {
+  content:attr(data-side);position:absolute;top:-3px;left:22px;font:600 11px var(--sans);
+  color:var(--text);background:var(--panel);border-radius:3px;padding:1px 3px
+}
+.observer-editor .viewer-footer {
+  position:sticky;bottom:-1px;z-index:1;background:var(--panel);border-top:1px solid var(--line);padding:8px 0
+}
+.observer-editor :is(input,summary,button,select) {scroll-margin-bottom:62px}
+@media (max-width:460px){
+  .observer-editor .viewer-footer button {font-size:13px;padding:4px 6px}
+  .observer-editor .viewer-fields>label:has(select) {display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+}

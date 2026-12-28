@@ -26,8 +26,10 @@ In the atlas, open **Discover → Start here** for a ready-made Rome and Han Chi
 - **Trace a report.** Open *Discover → How news travelled*. Compare Seville in 1493 with northern Hispaniola in 1494. The figure’s details offer **Knowledge diffusion · experimental beta**. With it enabled, try an official in Bangkok (100.5° E, 13.75° N) in 1833, 1834 and 1836. A treaty, a possible memory and an exchange of ratifications give three different explanations. Share the selection with `kd=1` in the URL fragment. [How to interpret this experiment](docs/KNOWLEDGE_DIFFUSION.md).
 - **Compare two perspectives.** Put them side by side or overlay them, link or separate the years and inspect evidence from either side. Only A can use the figure’s coordinates. A regional selection on B omits contacts that require proximity to a particular site.
 - **Follow a journey.** Play Marco Polo, Ibn Battuta, Faxian, Xuanzang or James Cook. Compare movement with the claims attributed to that traveller. The itinerary gives another way to reach crowded stops.
-- **Read a historical map.** Choose [Historical Worldview (Beta)](docs/WORLDVIEW.md) and compare our schematic reconstruction of a specific work with modern geography. The dates select individual maps. They cannot tell us how an entire society imagined the world over time.
-- **Choose a map view.** The Equal Earth overview, detailed MapLibre map and globe have different strengths. The overview and the five illustrated works run without WebGL.
+- **Turn two globes.** Choose [Historical Worldview 2.0 · Beta](docs/WORLDVIEW.md), select Behaim and try *Land or water?* Turn towards Cipangu and watch both crosshairs. Try the six intervals in Ptolemy’s text next. Each date selects one work. The atlas cannot infer a population’s beliefs from it.
+- **Choose a map view.** The Equal Earth overview, detailed MapLibre map and globe have different strengths. The overview and all ten illustrated works run without WebGL.
+
+V nabídce **Zobrazení mapy** vyber **Historická představa světa 2.0 · Beta**. U Behaimova glóbu zapni **Země, či voda?** a posuň jezdec o kousek doprava. Pak porovnej pohled přes oceán s tím, co o svém městě vyprávěli tvůrci Mendozova kodexu. [Český průvodce, výsledky a snímky](docs/audits/WORLDVIEW_2.md).
 
 ### What changes after 1800?
 
@@ -47,7 +49,7 @@ V detailu panáčka lze zapnout **Přenos znalostí · experimentální beta**. 
 | Transmission | Evidence and uncertainty about how information moved. |
 | Compare | Two perspectives or periods, side by side or overlaid. |
 | Journey | Attested, inferred or reported places and schematic connectors. |
-| Historical Worldview (Beta) | Five works, fifteen details, original schematics and an independent modern comparison. |
+| Historical Worldview 2.0 · Beta | Ten works, thirty details, paired globes, a longitude experiment and interactive diagrams. |
 
 **Grey does not mean ignorance.** It means the selected dataset has no relevant evidence for that place and perspective at that time. The coloured areas show different kinds of evidence, not territory controlled by a civilization or a precise boundary of what everyone knew. Approximate, coastal and local geometries are distinguished where the evidence allows.
 
@@ -55,7 +57,7 @@ A text may document a vague rumour very well. The detail panel therefore separat
 
 ## Dataset at a glance
 
-Development branch snapshot, 27 December 2026. The public link follows the last deployment of the main branch.
+Development branch snapshot, 28 December 2026. The public link follows the last deployment of the main branch.
 
 | Content | Count |
 |---|---:|
@@ -70,7 +72,7 @@ Development branch snapshot, 27 December 2026. The public link follows the last 
 | References in the separate knowledge bibliography | 250 |
 | Local contact events / directions within those channels | 43 / 73 |
 | Contact / modern reference entries (separate bibliographies) | 54 / 16 |
-| Historical Worldview schematics / annotated details | 5 / 15 |
+| Historical Worldview works / annotated details | 10 / 30 |
 | Historical events | 33 |
 | Transmission records | 14 |
 | Historical map gallery entries / annotated viewer maps | 8 / 5 |

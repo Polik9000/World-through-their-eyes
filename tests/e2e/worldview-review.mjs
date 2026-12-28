@@ -45,6 +45,43 @@ try {
     await page.close()
   }
   console.log('PASS',checked,'paired layouts with the default notice')
+  // Check real visits in both directions. The observer may have zero
+  // entries or different counts, but changing roles must preserve the art.
+  const visitor = await browser.newPage({viewport:{width:1366,height:800}})
+  await visitor.addInitScript(()=>localStorage.setItem('wtte-lang','cs'))
+  const get = id=>visitor.getByTestId(id)
+  const sites = [['med',150],['idrisi',1154],['ptolemy',1482],['behaim',1492],['mendoza',1541],['tupaia',1769]]
+  for (const [id,year] of sites) {
+    await visitor.goto(server.resolvedUrls.local[0]+'#m=worldview&wv='+id+'&y=100&kd=1&p=rome')
+    await get('wv-context').locator('summary').click()
+    await get('wv-visit').click()
+    await visitor.waitForURL(new RegExp('y='+year+'&m=known'))
+    await get('figure-pawn').waitFor()
+    if (await get('figure-details-toggle').getAttribute('aria-expanded') === 'false') await get('figure-details-toggle').click()
+    await get('figure-who').waitFor()
+    assert.equal(await get('figure-status').getAttribute('data-status'),'local')
+    const link = new URL(visitor.url())
+    const params = new URLSearchParams(link.hash.slice(1))
+    assert.ok(params.has('fg'))
+    assert.equal(params.get('kd'),'1')
+    params.set('m','worldview')
+    link.hash = params.toString()
+    await visitor.goto(link.toString())
+    await get('worldview').waitFor()
+    assert.equal(await get('wv-context').getAttribute('data-match'),id)
+    assert.equal(await get('worldview').getAttribute('data-witness'),id)
+    await get('wv-context').locator('summary').click()
+    await get('wv-counts').waitFor()
+    const before = await get('wv-map').innerHTML()
+    for (const role of ['commoner','merchant','traveller','official','scholar']) {
+      await get('wv-role').selectOption(role)
+      assert.equal(await get('wv-role').inputValue(),role)
+      assert.equal(await get('wv-map').innerHTML(),before,id+' geometry changed for '+role)
+    }
+  }
+  await visitor.close()
+  console.log('PASS six visits and five roles at each site')
+
   const page = await browser.newPage({viewport:{width:1440,height:900}})
   await page.goto(href+'&fg=11.08,49.45&y=1492&p=latin-europe')
   await page.getByTestId('wv-coast-now').waitFor()

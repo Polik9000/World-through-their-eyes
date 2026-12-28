@@ -6,7 +6,7 @@ Decision recorded 2026-12-10: the repository owner approved CC BY 4.0 for the pr
 |---|---|---|
 | Software: `src/`, `scripts/`, `tests/`, `.github/`, build configuration | MIT | `LICENSE` |
 | Original historical dataset: the project's own structure, paraphrases, classifications, notes, scenario and chain texts, verification records (`data/**` apart from the exclusions below, and the `public/data/**` files built from it) | **CC BY 4.0** | `LICENSE-CC-BY-4.0.txt` |
-| Original documentation: `README.md`, `CONTRIBUTING.md`, `ROADMAP.md`, `docs/**` (including audits), the screenshots in `docs/screenshots/`, `docs/audits/atlas-review/` and `docs/audits/knowledge-model/` as captures of the project's own interface | **CC BY 4.0** | `LICENSE-CC-BY-4.0.txt` |
+| Original documentation: `README.md`, `CONTRIBUTING.md`, `ROADMAP.md`, `docs/**` (including audits), the screenshots in `docs/screenshots/`, `docs/audits/atlas-review/`, `docs/audits/knowledge-model/` and `docs/audits/worldview-2/` as captures of the project's own interface | **CC BY 4.0** | `LICENSE-CC-BY-4.0.txt` |
 | Third-party material | its own licence, see below | n/a |
 
 CC BY 4.0 is the licence of the project's own contribution only. It does not relicense, and must not be read as relicensing, any third-party material. Where a third party's licence, attribution rule or redistribution restriction applies, it still applies, including to a file that mixes project and third-party content.
@@ -61,7 +61,11 @@ We found no clear redistribution grant for the [original Barro–Lee schooling s
 
 ## Historical Worldview and observer estimates
 
-The schematic plates are original SVG drawing code in `src/components/WorldviewPlates.tsx`. Their catalogue in `data/worldviews.ts` contains original descriptions, locators and external links. The beta does not bundle third-party scans. Modern comparison uses the existing Natural Earth mask and, where specified, Pleiades points with the attribution above.
+The [Worldview 2.0 source register](WORLDVIEW.md) distinguishes collection records, reproductions, translations and interpretations. World Through Their Eyes contributors provide the following original material.
+
+- MIT covers drawing and projection code in `src/components/Worldview*.tsx` and `src/lib/worldview*.ts` together with the CSS and tests.
+- CC BY 4.0 covers our catalogue in `data/worldviews.ts` and `data/worldviews2.ts`, the hand-composed angular sketch in `data/behaim.ts`, the documentation and our interface captures under `docs/audits/worldview-2/`. The project supplies paraphrases, short place labels, numeric observations and schematic illustrations. Historical sources retain their respective rights. We link to scans, the Taylor translation, modern reconstructions and scholarly figures. No scans, digitised facsimile textures, translated passages or image tiles from these resources ship with this mode.
+- Both the modern view and the stretched Mediterranean use the atlas’s public-domain Natural Earth land layer. Babylon uses [Pleiades 893951](https://pleiades.stoa.org/places/893951) under CC BY 3.0 with the attribution above. Tenochtitlan uses the existing manual atlas point. Other comparison markers, the seven longitude controls and the catalogue search locations are rough editorial references. They are unsuitable for navigation.
 
 The contact and modern bibliographies link the cited editions. The summaries and proposed timing windows are editorial work. The build reproduces the coarse land masks from the existing geometry and computes its own access scenarios. The statistics used by the app are credited above. No schoolbook plates or museum reproductions are shipped.
 

@@ -8,7 +8,7 @@ import type { AppState } from '../lib/urlstate'
 import { formatPos, ROLES, type FigurePos, type RoleId } from '../lib/figure'
 import { formatYear } from '../lib/years'
 import { pickWitness, relatedWork, SEARCH_KM, type PlateId, type Witness } from '../lib/worldview'
-import { lands, seas, stations } from '../lib/worldviewGeometry'
+import { lands, legDetail, seas, stations } from '../lib/worldviewGeometry'
 import { MapPane } from './WorldviewMaps'
 import '../worldview.css'
 
@@ -22,13 +22,13 @@ interface Props {
   onChange: (p: Partial<AppState>) => void
   onVisit: (pos: FigurePos, year: number) => void
 }
-type Selection = { work: Witness; select: (id: PlateId, index?: number) => void }
+type Selection = { work: Witness; select: (id: PlateId, index?: number, openWork?: boolean) => void }
 type Layer = 'historical' | 'modern' | 'pair'
 
-function Context({ state, name, lang, observer, onChange, onVisit, match, work, select }: Props & Selection & { match?: Witness }) {
+function Context({ state, author:propsAuthor, name, lang, observer, onChange, onVisit, match, work, select }: Props & Selection & { match?: Witness }) {
   const cs = lang === 'cs', t = makeT(lang), key = work.contextKey
   const visitor = state.figure
-  const from = visitor ? (observer?.zone.name[lang] ?? formatPos(visitor)) : name
+  const from = visitor && !propsAuthor ? (observer?.zone.name[lang] ?? formatPos(visitor)) : name
   const same = match?.id === work.id
   return <details className="wv-context" data-testid="wv-context" data-match={match?.id ?? 'none'}>
     <summary>
@@ -37,6 +37,7 @@ function Context({ state, name, lang, observer, onChange, onVisit, match, work, 
         : match ? (cs ? 'K atlasu se váže jiná předloha.' : 'Another work relates to the atlas.')
           : (cs ? 'Pro tuto volbu chybí předloha. Ukazujeme příklad.' : 'No matching work. Showing an example.')}</small>
     </summary>
+    {visitor && propsAuthor && <p>{cs ? 'Počty níže patří panáčkovi i při ručně zvolené perspektivě.' : 'Counts below refer to the figure even when a perspective is pinned.'}</p>}
     {visitor && <label>{t('fgRole')}
       <select value={state.role} onChange={e => onChange({ role: e.target.value as RoleId })} data-testid="wv-role">
         {ROLES.map(r => <option key={r} value={r}>{t(`fgRole_${r}`)}</option>)}
@@ -49,7 +50,7 @@ function Context({ state, name, lang, observer, onChange, onVisit, match, work, 
     <p>{cs
       ? `Hledáme dílo podle roku a autora nebo místa (do ${SEARCH_KM} km od bodu v katalogu). Shoda nedokládá, že panáček dílo viděl. Role ani odhad šíření znalostí neurčují tvar mapy.`
       : `Search uses a date and a named author or location (within ${SEARCH_KM} km of a catalogue point). A match cannot establish who saw a work. Role and estimated transmission never set its geometry.`}</p>
-    {match && !same && <button type="button" onClick={() => select(match.id)}>{match.name[lang]} · {match.date[lang]} →</button>}
+    {match && !same && <button type="button" onClick={() => select(match.id, 0, true)}>{match.name[lang]} · {match.date[lang]} →</button>}
     {key && <button type="button" data-testid="wv-visit"
       onClick={() => onVisit({ lon:key.site[0], lat:key.site[1] }, work.orderYear)}>
       {cs ? 'Přesunout panáčka do atlasu' : 'Move figure to atlas'} · {key.name[lang]}, {formatYear(work.orderYear)} →</button>}
@@ -82,14 +83,23 @@ const meridian = (n: number) => ((Math.round(n) + 540) % 360 + 360) % 360 - 180
 
 function Study(props: Props & Selection & { layer: Layer; match?: Witness }) {
   const { data, lang, state, layer, onChange, work, select } = props
-  const [turn, setTurn] = useState(initialMeridian)
-  const cs = lang === 'cs', english = !cs
+  const cs = lang === 'cs'
   const sources = useId()
+  const bibliography = useRef<HTMLDetailsElement>(null)
+  const openSources = () => {
+    const list = bibliography.current
+    if (!list) return
+    list.open = true
+    list.querySelector('summary')?.focus({preventScroll:true})
+    list.scrollIntoView({block:'nearest'})
+  }
   const index = state.detailIndex ?? 0
   const detail = work.details[index], id = work.id
+  const probe = id === 'behaim' && !!state.alternatePlate && layer === 'pair'
+  const [turn, setTurn] = useState(probe ? -104 : [initialMeridian,-154,-58][index])
   const globe = id === 'behaim', med = id === 'med', purana = id === 'purana'
   const step = med ? Math.min(5, state.plateStep ?? [0,2,5][index]) : purana ? state.plateStep ?? 5 : 0
-  const variant = !!state.alternatePlate && !!alternates[id]
+  const variant = probe || (!!state.alternatePlate && !!alternates[id])
   const pair = layer === 'pair', original = layer !== 'modern'
   const next = pairs[id]
   const label = {
@@ -105,27 +115,31 @@ function Study(props: Props & Selection & { layer: Layer; match?: Witness }) {
     scheme: cs ? 'Schéma díla' : 'Work schematic',
     experiment: cs ? 'Experiment s dnešním pobřežím' : 'Modern coast experiment',
     text: cs ? 'Rekonstrukce z textu' : 'Reconstruction from a text',
-  }[detail.drawing ?? work.method]
-  const guide = {
+  }[purana && variant ? 'speculation' : detail.drawing ?? work.method]
+  const guides: Partial<Record<PlateId, string>> = {
     babylon: cs ? 'Osm čárkovaných cípů je domyšlených.' : 'Eight dashed wedges are conjectural.',
     tupaia: cs ? 'Čárkované směry jsou sporným výkladem.' : 'Dashed bearings are a contested reading.',
-    purana: variant ? (cs ? 'Pokus s šířkami 1, 2, 4 … 64.' : 'Test widths 1, 2, 4 … 64.') : (cs ? 'Pro přehled kreslíme stejné šířky.' : 'Widths equalised for legibility.'),
+    purana: variant ? (cs ? 'Domyšlené šířky 1, 2, 4 … 64.' : 'Conjectural widths 1, 2, 4 … 64.') : (cs ? 'Pro přehled kreslíme stejné šířky.' : 'Widths equalised for legibility.'),
     med: cs ? 'Délky v textu, šířky dnešní.' : 'Textual longitudes, modern latitudes.',
     behaim: cs ? 'Schematické břehy a rozestupy.' : 'Approximate coasts and spacing.',
-  }[id as 'babylon'|'tupaia'|'purana'|'med'|'behaim']
+  }
+  const guide = guides[id]
   const changeDetail = (i: number) => {
-    if (globe) setTurn([-67,-154,-58][i])
-    onChange({ detailIndex:i, ...(med ? {plateStep:undefined} : {}),
+    if (globe) setTurn([initialMeridian,-154,-58][i])
+    onChange({ detailIndex:i, ...(globe ? {alternatePlate:false} : {}), ...(med ? {plateStep:undefined} : {}),
       ...((id === 'mendoza' && i !== 1 || (id === 'babylon' || id === 'cheonhado') && i === 2) ? {alternatePlate:false} : {}) })
   }
   const both = { work, data, lang, index, pair, turn, variant, step, onSelect:changeDetail,
-    onTurn:(n: number) => setTurn(meridian(n)), onReset:() => setTurn(initialMeridian) }
+    onTurn:(n: number) => setTurn(meridian(n)), onReset:() => setTurn(probe ? -104 : initialMeridian) }
   const viewportKey = [index, variant, step].join('-')
   const prompt = cs ? 'Co hledat' : 'What to find'
   const modernLabel = detail.target?.name[lang] ?? (cs ? 'Bez přímého protějšku' : 'No direct match')
   const fmt = (n: number) => Intl.NumberFormat(cs ? 'cs' : 'en', { maximumFractionDigits:2 }).format(n) + '°'
   return <>
     <div className="wv-canvas">
+      {props.match?.id !== work.id && <div className="wv-gap" role="note">{cs
+        ? 'Pro zvolenou perspektivu a rok nemáme doklad o této představě. Prohlížíš si vybrané dílo.'
+        : 'No evidence links this view to the selected perspective and year. You are exploring a separate work.'}</div>}
       <div className="wv-maps" data-pair={pair} data-wide={med}>
         {original && <MapPane key={'old'+viewportKey} {...both} modern={false} />}
         {layer !== 'historical' && <MapPane key={'now'+viewportKey} {...both} modern />}
@@ -137,12 +151,16 @@ function Study(props: Props & Selection & { layer: Layer; match?: Witness }) {
             <input data-testid="wv-turn" type="range" min={-180} max={179} value={turn} onChange={e => both.onTurn(+e.target.value)}/>
           </label>
           <button type="button" aria-label={cs ? 'Otočit k východu' : 'Turn east'} onClick={() => both.onTurn(turn + 30)}>→</button>
+          <button type="button" aria-pressed={probe} data-testid="wv-probe" onClick={()=>{
+            setTurn(probe ? initialMeridian : -104)
+            onChange({witness:id, pairedView:true, modernView:false, detailIndex:0, alternatePlate:!probe})
+          }}>{probe ? (cs ? 'Zpět k bodům' : 'Back to pins') : (cs ? 'Země, či voda?' : 'Land or water?')}</button>
         </>}
         {med && <><select data-testid="wv-interval" aria-label={cs ? 'Úsek' : 'Interval'} value={step}
-          onChange={e => onChange({plateStep:+e.target.value})}>
+          onChange={e => onChange({plateStep:+e.target.value,detailIndex:legDetail(+e.target.value)})}>
           {stations.slice(1).map((s, i) => <option key={s.name} value={i}>{stations[i].name} – {s.name}</option>)}
         </select>
-          <output>{cs ? 'Text' : 'Text'} {fmt(stations[step + 1].delta)} · {cs ? 'dnes' : 'today'} ≈ {fmt(stations[step+1].lon - stations[step].lon)}</output>
+          <output>Text {fmt(stations[step + 1].delta)} · {cs ? 'dnes' : 'today'} ≈ {fmt(stations[step+1].lon - stations[step].lon)}</output>
         </>}
         {original && purana && <select data-testid="wv-ring" aria-label={cs ? 'Země a moře' : 'Land and sea'}
           value={step} onChange={e=>onChange({plateStep:+e.target.value,detailIndex:1})}>
@@ -151,6 +169,9 @@ function Study(props: Props & Selection & { layer: Layer; match?: Witness }) {
         {original && alternates[id] && <button type="button" data-testid="wv-alternate" aria-pressed={variant}
           onClick={() => onChange({alternatePlate:!variant})}>{variant ? '✓ ' : ''}{alternates[id]![cs ? 1 : 0]}</button>}
       </div>}
+      {probe && <div className="wv-probe" role="status">{cs
+        ? 'Pokus na obou kresbách. Posuň jezdec o kousek doprava a sleduj mířidla. Shoda souřadnic je domyšlená.'
+        : 'An experiment on both drawings. Nudge the slider right and watch the crosshairs. Alignment is conjectural.'}</div>}
       <div className="wv-credit">
         {original && <span>{work.method === 'experiment' ? (cs ? 'Výpočetní pokus' : 'Calculated experiment') : (cs ? 'Bez měřítka' : 'Not to scale')}
           {guide && (!(id === 'babylon' || id === 'tupaia') || !variant) && ' · '+guide}</span>}
@@ -168,12 +189,14 @@ function Study(props: Props & Selection & { layer: Layer; match?: Witness }) {
       </div>
       <div className="wv-reading" data-testid="wv-reading" aria-live="polite" aria-atomic="true">
         {original && <><strong>{label} · {drawing}</strong>
-          <p>{detail.reading[lang]} <sup aria-describedby={sources}>[{detail.refs.join(', ')}]</sup></p></>}
+          <p>{detail.reading[lang]} <button type="button" className="wv-cite"
+            aria-label={(cs ? 'Zobrazit prameny ' : 'Show sources ') + detail.refs.join(', ')}
+            aria-controls={sources} onClick={openSources}>[{detail.refs.join(', ')}]</button></p></>}
         {layer !== 'historical' && <><strong>{cs ? 'Dnes' : 'Today'} · {modernLabel}{detail.target?.disputed ? ' ?' : ''}</strong>
           <p>{detail.comparison[lang]}</p></>}
       </div>
       <Context {...props}/>
-      <details id={sources} data-testid="wv-sources" className="wv-sources">
+      <details ref={bibliography} id={sources} data-testid="wv-sources" className="wv-sources">
         <summary>{cs ? 'Prameny a výklad' : 'Sources and reading'} ({work.sources.length})</summary>
         <ol>
           {work.sources.map(s => <li key={s.url}>
@@ -182,10 +205,10 @@ function Study(props: Props & Selection & { layer: Layer; match?: Witness }) {
           </li>)}
         </ol>
       </details>
-      <p className="wv-limit">{english
+      <p className="wv-limit">{!cs
         ? 'Each date selects a work. It cannot tell us what an entire society believed. An omission does not prove ignorance.'
         : 'Každé datum vybírá jedno dílo. Neznáme z něj představu celé společnosti. Vynechání místa nedokládá jeho neznalost.'}</p>
-      {next && <button className="wv-next" type="button" data-testid="wv-related" onClick={() => select(next[0], next[1])}>
+      {next && <button className="wv-next" type="button" data-testid="wv-related" onClick={() => select(next[0], next[1], true)}>
         {next[cs ? 3 : 2]} → <small>{pickWitness(witnesses, next[0]).name[lang]}</small></button>}
     </aside>
   </>
@@ -199,8 +222,8 @@ export default function Worldview(props: Props) {
   const n = witnesses.indexOf(work)
   const root = useRef<HTMLElement>(null)
   const layer: Layer = state.pairedView ? 'pair' : state.modernView ? 'modern' : 'historical'
-  const select = (witness: PlateId, detailIndex = 0) => {
-    onChange({witness, detailIndex, alternatePlate:false, plateStep:undefined})
+  const select = (witness: PlateId, detailIndex = 0, openWork = false) => {
+    onChange({witness, detailIndex, alternatePlate:false, plateStep:undefined, ...(openWork ? {modernView:false} : {})})
     if (root.current) root.current.scrollTop = 0
   }
   const date = cs ? 'Období a předloha' : 'Period and work'
@@ -220,7 +243,7 @@ export default function Worldview(props: Props) {
       </div>
       <div className="wv-layers" role="group" aria-label={cs ? 'Porovnat s dneškem' : 'Compare with today'}>
         {layers.map(([l, label]) => <button key={l} type="button" data-testid={'wv-'+l} aria-pressed={layer === l}
-          onClick={() => onChange({ witness:work.id, modernView:l === 'modern', pairedView:l === 'pair' })}>{label}</button>)}
+          onClick={() => onChange({ witness:work.id, ...(work.id === 'behaim' && l !== 'pair' ? {alternatePlate:false} : {}), modernView:l === 'modern', pairedView:l === 'pair' })}>{label}</button>)}
       </div>
     </div>
     {state.witness && state.witness !== work.id && <p className="wv-invalid" role="status">{cs ? 'Tuto předlohu nemáme. Ukazujeme Behaimův glóbus.' : 'Unknown work. Showing the Behaim globe.'}</p>}

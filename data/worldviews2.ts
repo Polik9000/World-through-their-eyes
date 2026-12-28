@@ -11,7 +11,7 @@ export const med: Witness = {
   name: t('Ptolemy · Mediterranean', 'Ptolemaios · Středomoří'),
   contextKey: { years: [150, 150], site: [29.9, 31.2], name: t('Alexandria', 'Alexandrie'), author: 'ptolemy' },
   title: t('How long is the Mediterranean?', 'Jak dlouhé je Středozemní moře?'),
-  context: t('Ptolemy gives six eastward intervals. We stretch the modern coast between their endpoints, keeping latitude fixed. No ancient shoreline survives in this calculation.',
+  context: t('Ptolemy gives six eastward intervals. We stretch the modern coast between their endpoints, keeping latitude fixed. This cannot recover the ancient shoreline.',
     'Ptolemaios uvádí šest rozestupů směrem na východ. Mezi jejich konci natahujeme dnešní pobřeží při stejné zeměpisné šířce. Starověký tvar pobřeží tak nezískáme.'),
   orientation: t('North up · longitude experiment', 'Sever nahoře · pokus s délkou'), size: [960, 450],
   description: t('A strip from Gibraltar to the Gulf of İskenderun. Six bands stretch by different amounts. The ruler measures longitude.',
@@ -24,13 +24,13 @@ export const med: Witness = {
   ],
   details: [
     { label: t('Strait', 'Průliv'), pin: [92, 238], evidence: 'text', refs: [1, 2, 3],
-      reading: t('Start at Calpe. The first interval alone gives 25° of longitude to Caralis on Sardinia. Compare the width of the highlighted strip.',
-        'Začni u Kalpé. Už k městu Caralis na Sardinii počítá text 25° zeměpisné délky. Porovnej šířku zvýrazněného pásu.'),
+      reading: t('Start at Calpe. The first interval alone gives 25° of longitude to Caralis on Sardinia. Compare the first strip.',
+        'Začni u Kalpé. Už k městu Caralis na Sardinii počítá text 25° zeměpisné délky. Porovnej šířku prvního pásu.'),
       comparison: t('Gibraltar stays fixed. To Cagliari the difference in longitude is about 14.5°. This is an angular span, not a sailing distance.',
         'Gibraltar zůstává na místě. K městu Cagliari je rozdíl délek asi 14,5°. Jde o úhel, který přímo neudává délku plavby.'),
       target: { name: t('Gibraltar', 'Gibraltar'), location: [-5.35, 36.14] } },
     { label: t('Sicily', 'Sicílie'), pin: [458, 212], evidence: 'text', refs: [1],
-      reading: t('Between Lilybaeum and Pachynus the text allows 3°. Sicily barely stretches compared with the sea west of Sardinia.',
+      reading: t('Between Lilybaeum and Pachynus the text allows 3°. Our sketch stretches Sicily much less than the sea west of Sardinia.',
         'Mezi mysy Lilybaion a Pachynos uvádí text 3°. Oproti moři západně od Sardinie se Sicílie natáhne jen málo.'),
       comparison: t('The two capes are roughly 2.7° apart in longitude. A single scale factor would distort this part too much.',
         'Rozdíl délek obou mysů je přibližně 2,7°. Jediný koeficient pro celé moře by tuto část příliš natáhl.'),
@@ -110,7 +110,7 @@ export const behaim: Witness = {
       target: { name: t('Japan', 'Japonsko'), location: [138, 36] } },
     { label: t('St Brendan', 'Sv. Brendan'), pin: [414, 384], evidence: 'depiction', refs: [2],
       reading: t('The island of St Brendan appears near the equator. Its presence on the globe is evidence for a story in maps, not a landfall.',
-        'Poblíž rovníku leží ostrov svatého Brendana. Dokládá, že se příběh dostal na mapu. O skutečném přistání nic neříká.'),
+        'Poblíž rovníku je zakreslen ostrov svatého Brendana. Dokládá, že se příběh dostal na mapu. O skutečném přistání nic neříká.'),
       comparison: t('We give this legendary island no modern position.', 'Legendárnímu ostrovu nepřiřazujeme dnešní souřadnice.'), target: null },
   ],
 }
@@ -161,7 +161,7 @@ export const cheonhado: Witness = {
   sources: [
     { title: 'Ryan Moore · A 17th-Century Korean View of the World', locator: 'Library of Congress · 2021 · image caption (c. 1874) and paragraphs 2–5',
       url: 'https://blogs.loc.gov/loc/2021/12/maps-a-17th-century-korean-view-of-the-world/' },
-    { title: 'Tae Chosŏn chido · Library of Congress', locator: 'Geography and Map Division · G7900M .T235 1874 · atlas',
+    { title: 'Tae Chosŏn chido · Library of Congress', locator: 'Geography and Map Division · G2330 .T235 1874 · g7900m.gct00331',
       url: 'https://www.loc.gov/resource/g7900m.gct00331/' },
   ],
   details: [

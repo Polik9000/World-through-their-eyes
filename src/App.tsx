@@ -433,7 +433,10 @@ export default function App() {
       return
     }
     setPlaying(false); setPlacing(false); setTxSel(null); setDetailHidden(false); setSheet('none')
-    patch({ mode: m, comparisonSide: 'A', featureId: null })
+    patch({ mode: m, comparisonSide: 'A', featureId: null,
+      // Re-evaluate the current figure or named author on a new visit.
+      ...(m === 'worldview' && s.mode !== m ? { witness:null, detailIndex:0, plateStep:undefined,
+        alternatePlate:false, modernView:false, pairedView:false } : {}) })
     setFit(n => n + 1)
   }
   const jt = s.journeyT ?? journey?.startYear ?? 0

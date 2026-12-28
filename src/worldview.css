@@ -154,7 +154,17 @@
 .wv-choices button[aria-pressed=true] { background: var(--panel2); }
 .wv-reading { margin-top: 10px; }
 .wv-reading p { font: 18px/1.4 var(--serif); }
-.wv-reading sup { color: var(--muted); font: 12px var(--sans); }
+.phase6 .wv-reading .wv-cite {
+  min-height: 28px;
+  min-width: 32px;
+  padding: 1px 3px;
+  font: 13px var(--sans);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: transparent;
+  border: 0;
+}
 .wv-sources { border-block: 1px solid var(--line); font-size: 14px; }
 .wv-sources summary { cursor: pointer; color: var(--accent); padding-block: 12px; }
 .wv-sources ol { margin: 0; padding-left: 22px; }
@@ -321,4 +331,26 @@
 }
 @media (max-width: 415px) {
   .wv-choices button { flex-direction: column; text-align: center; }
+}
+.wv[data-witness=med] .wv-plate .wv-delta text { font-size: 32px; }
+.wv[data-witness=behaim] .wv-water-label { font-style: italic; }
+@media (max-width: 695px) {
+  .wv[data-witness=med] .wv-plate text:not(.wv-reference-label),
+  .wv[data-witness=med] .wv-plate .wv-reference-label { font-size: 29px; }
+  .wv[data-witness=behaim] .wv-plate text:not(.wv-reference-label),
+  .wv[data-witness=behaim] .wv-plate .wv-reference-label { font-size: 29px; }
+}
+.wv-caption .wv-sample { font-weight: 650; color: var(--text); border-left: 9px solid #5b9eb6; padding-left: 7px; }
+.wv-caption .wv-sample[data-land=true] { border-color: var(--accent); }
+.wv-probe { margin: 5px 12px 0; text-align: center; font-size: 13px; }
+@media (max-width: 470px) {
+  .wv-instrument label { min-width: 130px; }
+  .wv-instrument button { padding-inline: 5px; }
+}
+.wv-gap {
+  color: var(--muted);
+  padding: 5px 12px;
+  background: var(--panel2);
+  font-size: 12px;
+  text-align: center;
 }

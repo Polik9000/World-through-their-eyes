@@ -1,5 +1,6 @@
-import { geoDistance, geoOrthographic, geoProjection } from 'd3-geo'
-import { historicalPins } from '../../data/behaim'
+import { geoContains, geoDistance, geoOrthographic, geoProjection } from 'd3-geo'
+import { erdapfel, historicalPins } from '../../data/behaim'
+import { isLand, type Land } from './settlement'
 import type { Point } from './worldview'
 
 // Text of I.12 in McCrindle p. 21, not the slightly different table in n. 17.
@@ -51,6 +52,16 @@ export function globePins(meridian: number) {
   return historicalPins.map(p => spherePoint(meridian, p))
 }
 
+// A teaching device in two *different* drawing spaces. It cannot return
+// distances, voyages or historical coordinates for real places.
+export const probeLatitude = 25
+export function sampleGlobes(land: Land, turn: number) {
+  return {
+    sketch: geoContains(erdapfel, [turn, probeLatitude]),
+    today: isLand(land, {lon:turn, lat:probeLatitude}),
+  }
+}
+
 // Taylor, Viṣṇu Purāṇa 2.2.5–7 and 2.4. The indexing is attested. A radial
 // interpretation of width, treating the first radius as one unit, is our choice.
 export const lands = ['Jambū', 'Plakṣa', 'Śālmala', 'Kuśa', 'Krauñca', 'Śāka', 'Puṣkara']
@@ -83,4 +94,22 @@ export function focusPin(k: number, pin: Point | null, [w, h]: Point) {
 }
 export function screenPoint(p: Point, size: Point, c: Camera): Point {
   return [(.5 + (p[0] / size[0] - c.x) * c.k) * 100, (.5 + (p[1] / size[1] - c.y) * c.k) * 100]
+}
+/** Temporary, lower-detail preview for motion only. Thin successive points
+ * on the display copy, keeping the date line separate. Restore the complete
+ * Natural Earth geometry at rest. Never use this for locating the observer. */
+export function rotatingPreview(g: GeoJSON.Geometry): GeoJSON.Geometry {
+  if (g.type !== 'MultiPolygon') return g
+  const coordinates: GeoJSON.Position[][][] = []
+  for (const [ring] of g.coordinates) {
+    if (!ring?.length) continue
+    const points = [ring[0]]
+    for (let i=1; i<ring.length-1; i++) {
+      const [x,y] = points.at(-1)!
+      const next = ring[i]
+      if (Math.abs(x-next[0]) + Math.abs(y-next[1]) >= 1.3) points.push(next)
+    }
+    if (points.length >= 3) coordinates.push([[...points, points[0]]])
+  }
+  return { type:'MultiPolygon', coordinates }
 }

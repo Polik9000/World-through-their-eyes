@@ -1,4 +1,5 @@
 import { dataUrl } from './dataUrl'
+import { withKnowledgeSources } from './knowledge/model'
 import { localized } from './l10n'
 import type { Settlement } from './settlement'
 import type { KnowledgeChainFile, Atlas, Journey, ScenarioFile, Story, WorldMap } from './types'
@@ -14,7 +15,7 @@ export async function loadAll(): Promise<Loaded> {
   if (!Array.isArray(settlement?.epochs) || !Array.isArray(settlement?.channels)) {
     throw new Error('Incompatible settlement data')
   }
-  return { atlas, geometry, land, borders, settlement }
+  return { atlas, geometry, land, borders, settlement: withKnowledgeSources(settlement) }
 }
 
 /** Story steps are loaded only when a story is opened. */

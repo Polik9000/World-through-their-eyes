@@ -1,0 +1,289 @@
+{
+  "silk-roads": {
+    "legs": [
+      {"a": "south-china", "b": "north-china", "direction": "both", "refs": ["kn-canal"], "scope": "route", "note": {"en": "The Sui joined canal sections in the seventh century. Earlier local canals do not establish end-to-end traffic.", "cs": "Za Suejů se v 7. století propojily úseky kanálu. Starší místní kanály nedokládají provoz po celé trase."}},
+      {"a": "north-china", "b": "tarim-dzungaria", "direction": "both", "refs": ["kn-tianshan"], "scope": "route", "note": {"en": "The Tianshan corridor linked Chinese capitals and Central Asia through successive oases. Several changes of carrier are possible.", "cs": "Koridor přes Ťan-šan spojoval čínská hlavní města se střední Asií přes řadu oáz. Zprávu si mohlo předat více lidí."}},
+      {"a": "north-china", "b": "mongolian-plateau", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "tarim-dzungaria", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "central-asia-steppe", "direction": "both"},
+      {"a": "tarim-dzungaria", "b": "central-asia-steppe", "direction": "both", "refs": ["kn-tianshan"], "scope": "route", "note": {"en": "The Tianshan corridor linked Chinese capitals and Central Asia through successive oases. Several changes of carrier are possible.", "cs": "Koridor přes Ťan-šan spojoval čínská hlavní města se střední Asií přes řadu oáz. Zprávu si mohlo předat více lidí."}},
+      {"a": "tarim-dzungaria", "b": "turan-afghanistan", "direction": "both", "refs": ["kn-bactra"], "scope": "route", "note": {"en": "From Bactra towards Kashgar under the Kushans. A route with intermediate stops, other periods uncertain.", "cs": "Za Kušánů vedla z Baktry cesta do Kashgar. Měla mezilehlé zastávky. Ostatní období jsou nejistá."}},
+      {"a": "tarim-dzungaria", "b": "indus-punjab", "direction": "both"},
+      {"a": "central-asia-steppe", "b": "turan-afghanistan", "direction": "both", "refs": ["kn-bactra"], "scope": "route", "note": {"en": "From Bactra towards Termez and territories further north under the Kushans. A route with intermediate stops, other periods uncertain.", "cs": "Za Kušánů vedla z Baktry cesta do Termez and territories further north. Měla mezilehlé zastávky. Ostatní období jsou nejistá."}},
+      {"a": "turan-afghanistan", "b": "iran-plateau", "direction": "both", "refs": ["kn-stations"], "scope": "route", "note": {"en": "Parthian itinerary, Margiana to Aria and Sistan. The sequence of stages is evidence for a route. Access by local merchants remains uncertain.", "cs": "Parthský itinerář vede z Margiány do Arie a Sístánu. Sled zastávek dokládá trasu. Přístup místních kupců zůstává nejistý."}},
+      {"a": "turan-afghanistan", "b": "indus-punjab", "direction": "both", "refs": ["kn-bactra"], "scope": "route", "note": {"en": "From Bactra towards India via Begram under the Kushans. A route with intermediate stops, other periods uncertain.", "cs": "Za Kušánů vedla z Baktry cesta do India via Begram. Měla mezilehlé zastávky. Ostatní období jsou nejistá."}},
+      {"a": "iran-plateau", "b": "indus-punjab", "direction": "both"},
+      {"a": "iran-plateau", "b": "mesopotamia", "direction": "both", "refs": ["kn-stations"], "scope": "route", "note": {"en": "Parthian itinerary, Seleucia on the Tigris to Ecbatana. The sequence of stages is evidence for a route. Access by local merchants remains uncertain.", "cs": "Parthský itinerář vede ze Seleukie na Tigridu do Ekbatany. Sled zastávek dokládá trasu. Přístup místních kupců zůstává nejistý."}},
+      {"a": "iran-plateau", "b": "caucasus", "direction": "both"},
+      {"a": "mesopotamia", "b": "levant", "direction": "both", "refs": ["kn-stations"], "scope": "route", "note": {"en": "Parthian itinerary, Antioch via Zeugma along the Euphrates. The sequence of stages is evidence for a route. Access by local merchants remains uncertain.", "cs": "Parthský itinerář vede z Antiochie přes Zeugma podél Eufratu. Sled zastávek dokládá trasu. Přístup místních kupců zůstává nejistý."}},
+      {"a": "mesopotamia", "b": "anatolia", "direction": "both"},
+      {"a": "mesopotamia", "b": "arabia", "direction": "both"},
+      {"a": "levant", "b": "arabia", "direction": "both"},
+      {"a": "levant", "b": "anatolia", "direction": "both"},
+      {"a": "levant", "b": "balkans-greece", "direction": "both"},
+      {"a": "levant", "b": "italy", "direction": "both"},
+      {"a": "anatolia", "b": "caucasus", "direction": "both"},
+      {"a": "anatolia", "b": "balkans-greece", "direction": "both"},
+      {"a": "balkans-greece", "b": "italy", "direction": "both"}
+    ]
+  },
+  "indian-ocean": {
+    "legs": [
+      {"a": "swahili-coast", "b": "arabia", "direction": "b-knows-a", "from": 50, "refs": ["kn-erythraean", "kn-kilwa-ports"], "scope": "report", "note": {"en": "Periplus §16 attributes coastal knowledge to crews sailing from Muza to Rhapta. The precise port is disputed. Later finds at Kilwa do not establish the reverse.", "cs": "Periplus v §16 připisuje znalost pobřeží posádkám z Múzy plujícím k Rhaptě. Polohu přístavu neznáme přesně. Pozdější nálezy v Kilwě nedokládají opačný směr."}},
+      {"a": "swahili-coast", "b": "ethiopia-horn", "direction": "both"},
+      {"a": "swahili-coast", "b": "indus-punjab", "from": 1000, "contact": "hypothetical", "refs": ["kn-pires"], "note": {"en": "Merchants of Kilwa, Malindi and Mombasa are named in Gujarat in 1512–1515. Earlier centuries are inferred.", "cs": "Obchodníci z Kilwy, Malindi a Mombasy jsou v Gudžarátu doloženi v letech 1512–1515. Starší století jsou odhad."}, "direction": "both"},
+      {"a": "swahili-coast", "b": "zambezi-southeast-africa", "refs": ["kn-battuta"], "direction": "a-knows-b", "from": 1331, "contact": "hypothetical", "note": {"en": "Ibn Battuta reports what a merchant told him about Sofala near the time of his visit to Kilwa. The audience and duration are uncertain.", "cs": "Ibn Battúta u popisu návštěvy Kilwy uvádí sdělení obchodníka o Sofale. Okruh příjemců ani trvání znalosti neznáme."}},
+      {"a": "swahili-coast", "b": "madagascar", "direction": "both"},
+      {"a": "swahili-coast", "b": "east-african-lakes", "from": 1700, "contact": "hypothetical", "note": {"en": "Caravans reached the lakes from the coast only late in this period.", "cs": "Karavany z pobřeží dorazily k jezerům až ke konci tohoto období."}, "direction": "both"},
+      {"a": "arabia", "b": "indus-punjab", "direction": "both", "refs": ["kn-erythraean", "kn-barbosa-text"], "scope": "report", "note": {"en": "Periplus §21 describes ships of Muza sailing to Barygaza. Around 1516 Barbosa lists voyages from Diu to Aden. The two directions have different witnesses.", "cs": "Periplus v §21 popisuje lodě z Múzy plující do Barygazy. Kolem roku 1516 uvádí Barbosa plavby z Díu do Adenu. Každý směr má jiný doklad."}},
+      {"a": "arabia", "b": "deccan-south-india", "direction": "both", "refs": ["kn-pgp-4738", "kn-battuta", "kn-barbosa-text"], "scope": "report", "note": {"en": "Aden, 1147. Khalaf knew where to send a letter and reported goods from India. Ibn Battuta names ships coming from Malabar. These are separate moments.", "cs": "Aden roku 1147. Chalaf věděl, kam poslat dopis, a uvádí zboží z Indie. Ibn Battúta popisuje lodě z Malabáru. Jde o časově oddělené stopy."}},
+      {"a": "arabia", "b": "sri-lanka", "direction": "a-knows-b", "refs": ["kn-kalambu", "kn-bilal"], "scope": "report", "note": {"en": "Aden merchants planned a voyage to Ceylon. The identification of Kalambu with Colombo in other correspondence is uncertain. The reverse audience is unconfirmed.", "cs": "Kupci v Adenu plánovali plavbu na Cejlon. Není jisté, zda Kalambu z jiné korespondence znamená Kolombo. Příjemce na opačné straně neznáme."}},
+      {"a": "arabia", "b": "ethiopia-horn", "direction": "a-knows-b", "refs": ["kn-erythraean"], "scope": "report", "note": {"en": "Periplus §21 places Arab shipowners on routes to the opposite shore. Their crews are a narrower group than the merchants of Arabia.", "cs": "Periplus v §21 zmiňuje arabské rejdaře na trasách k protějšímu pobřeží. Jejich posádky jsou užší skupinou než kupci celé Arábie."}},
+      {"a": "arabia", "b": "nile-egypt", "direction": "both", "refs": ["kn-radanite", "kn-erythraean"], "scope": "route", "note": {"en": "A ninth-century administrator lists Qulzum and Jeddah in one itinerary. Periplus §21 measures the earlier sailing from Berenice to Muza.", "cs": "Správce v 9. století uvádí na jedné trase Kulzum a Džiddu. Periplus v §21 popisuje starší plavbu z Bereniky do Múzy."}},
+      {"a": "arabia", "b": "mesopotamia", "direction": "both"},
+      {"a": "mesopotamia", "b": "indus-punjab", "direction": "both", "refs": ["kn-basra", "kn-radanite"], "scope": "route", "note": {"en": "The Gulf route through Obolla involved changes of vessel. The account lists Sind and India but does not identify a single crew covering the entire route.", "cs": "Na trase přes Ubullu v Perském zálivu se překládalo zboží. Zpráva jmenuje Sind a Indii. Nevíme o jediné posádce, která by projela celou cestu."}},
+      {"a": "mesopotamia", "b": "deccan-south-india", "direction": "both", "refs": ["kn-basra", "kn-radanite"], "scope": "route", "note": {"en": "The Gulf route through Obolla involved changes of vessel. The account lists Sind and India but does not identify a single crew covering the entire route.", "cs": "Na trase přes Ubullu v Perském zálivu se překládalo zboží. Zpráva jmenuje Sind a Indii. Nevíme o jediné posádce, která by projela celou cestu."}},
+      {"a": "mesopotamia", "b": "south-china", "from": 851, "to": 878, "refs": ["kn-guangzhou"], "note": {"en": "The account of 851 mentions Iraqi merchants in Khanfu and goods from Basra transshipped at Siraf. The model extends this to a possible report in Mesopotamia. The end date comes from a later account of disruption at Khanfu.", "cs": "Zpráva z roku 851 zmiňuje irácké kupce v Chánfú a překládku zboží z Basry v Síráfu. Model připouští přenos zprávy do Mezopotámie. Koncový rok odvozujeme z pozdější zprávy o přerušení obchodu v Chánfú."}, "direction": "a-knows-b", "contact": "hypothetical"},
+      {"a": "nile-egypt", "b": "ethiopia-horn", "direction": "a-knows-b", "refs": ["kn-erythraean"], "scope": "report", "note": {"en": "Periplus §§4–6 describes the route south to Adulis, with directions for sailors. A pilot’s perspective does not apply to the entire Nile valley.", "cs": "Periplus v §§4–6 popisuje cestu na jih k Adúlis a pokyny pro plavce. Pohled lodivoda nelze přenést na celé údolí Nilu."}},
+      {"a": "nile-egypt", "b": "deccan-south-india", "from": -30, "to": 550, "refs": ["kn-strabo-alexandria", "kn-periplus"], "direction": "a-knows-b", "scope": "route"},
+      {"a": "indus-punjab", "b": "ethiopia-horn", "from": 60, "contact": "probable", "refs": ["kn-periplus-text", "kn-pires"], "note": {"en": "Around 60 CE ships from Barygaza supplied the ports of the Horn of Africa. In 1512–1515 their merchants are named in Cambay. The time between is inferred.", "cs": "Kolem roku 60 n. l. zásobovaly přístavy Afrického rohu lodě z Barygazy. V letech 1512–1515 jsou tamní obchodníci doloženi v Kambáji. Doba mezi tím je odhad."}, "direction": "both", "scope": "route"},
+      {"a": "nile-egypt", "b": "indus-punjab", "from": -30, "to": 550, "refs": ["kn-strabo-alexandria", "kn-periplus"], "direction": "a-knows-b", "scope": "route"},
+      {"a": "deccan-south-india", "b": "indus-punjab", "direction": "both", "refs": ["kn-barbosa-text", "kn-erythraean"], "scope": "route", "note": {"en": "Barbosa’s list of pepper destinations includes Cambay. Periplus §§49 and 53–56 lists ports and merchandise separately. Neither fixes a single itinerary across centuries.", "cs": "Mezi odbytišti pepře uvádí Barbosa Kambáj. Periplus v §§49 a 53–56 popisuje zvlášť přístavy a zboží. Trasy se mohly v čase měnit."}},
+      {"a": "deccan-south-india", "b": "sri-lanka", "direction": "both"},
+      {"a": "deccan-south-india", "b": "ganges", "direction": "both"},
+      {"a": "deccan-south-india", "b": "mainland-southeast-asia", "direction": "both", "refs": ["kn-takua"], "scope": "route", "note": {"en": "A maritime inscription at Kedah and the merchant settlement at Takua Pa suggest movement from South India. The wider regions are proxies.", "cs": "Nápis u Kedahu a kupecká osada v Takua Pa naznačují pohyb z jižní Indie. Obě oblasti jsou přibližné."}},
+      {"a": "deccan-south-india", "b": "maritime-southeast-asia", "direction": "both", "refs": ["kn-barus", "kn-melaka-routes"], "scope": "route", "note": {"en": "A Tamil inscription at Barus in 1088 concerns merchant dues. It identifies an organised group in Sumatra, without giving a continuous sea route.", "cs": "Tamilský nápis z Barusu z roku 1088 se týká kupeckých poplatků. Dokládá organizovanou skupinu na Sumatře. Souvislou námořní trasu nepopisuje."}},
+      {"a": "deccan-south-india", "b": "south-china", "from": 1100, "to": 1433, "refs": ["kn-calicut", "kn-calicut-1499", "kn-maokun", "kn-battuta"], "note": {"en": "Chinese ships at Calicut and later Ming voyages identify participants, not all merchants of both regions from 1100. The closing year follows the last fleet.", "cs": "Čínské lodě v Kalikatu a pozdější mingské plavby dokládají konkrétní účastníky. Rozšíření na kupce obou oblastí už od roku 1100 je nejisté. Konec odvozujeme od poslední flotily."}, "direction": "both", "scope": "report"},
+      {"a": "sri-lanka", "b": "ganges", "direction": "both"},
+      {"a": "sri-lanka", "b": "maritime-southeast-asia", "direction": "both", "refs": ["kn-faxian-sea"], "scope": "report", "note": {"en": "Faxian describes reaching Java-dvipa on a merchant ship after Sri Lanka. Only an island region is intended. The landing place is uncertain.", "cs": "Fa-sien po pobytu na Srí Lance popisuje plavbu obchodní lodí na Jáva-dvípu. Vyznačujeme jen ostrovní oblast. Přesné místo přistání neznáme."}},
+      {"a": "ganges", "b": "mainland-southeast-asia", "direction": "both"},
+      {"a": "mainland-southeast-asia", "b": "maritime-southeast-asia", "direction": "both", "refs": ["kn-barbosa-text"], "scope": "report", "note": {"en": "Barbosa describes shipping between ports of Pegu and Malacca around 1516. It is unsafe to project this testimony to the whole interval.", "cs": "Barbosa popisuje plavby mezi přístavy Pegu a Malakkou kolem roku 1516. Pro celý interval jde o odhad."}},
+      {"a": "mainland-southeast-asia", "b": "south-china", "direction": "both"},
+      {"a": "maritime-southeast-asia", "b": "south-china", "direction": "both", "refs": ["kn-melaka-routes"], "scope": "route", "note": {"en": "Melaka linked Chinese and Malay trading communities. Its history does not date the start of the entire maritime corridor.", "cs": "Malakka propojovala čínské a malajské obchodní komunity. Její dějiny neurčují počátek celé námořní trasy."}},
+      {"a": "maritime-southeast-asia", "b": "philippines", "direction": "both"},
+      {"a": "maritime-southeast-asia", "b": "wallacea", "direction": "both"},
+      {"a": "philippines", "b": "wallacea", "direction": "both"},
+      {"a": "philippines", "b": "south-china", "from": 980, "direction": "both", "refs": ["kn-intramuros"], "scope": "route", "note": {"en": "Chinese traders at Manila under Spanish rule are a late trace. The earlier start of the model and the reverse direction remain assumptions.", "cs": "Čínští kupci ve španělské Manile představují pozdní stopu. Dřívější počátek i opačný směr zůstávají předpoklady."}}
+    ]
+  },
+  "mediterranean": {
+    "legs": [
+      {"a": "iberia", "b": "maghreb-libya", "direction": "both", "refs": ["kn-belon"], "scope": "route", "note": {"en": "Strabo describes a usual crossing between Belon and Tingis and a forced resettlement. Neither establishes wider knowledge inland.", "cs": "Strabón uvádí obvyklé přeplutí mezi Belonem a Tingidou i nucené přesídlení. Rozsah znalostí ve vnitrozemí neznáme."}},
+      {"a": "iberia", "b": "italy", "direction": "both", "refs": ["kn-ostia"], "scope": "route", "note": {"en": "Strabo describes cargo ships from southern Iberia at two Italian ports around the turn of the era. This cannot date earlier connections.", "cs": "Strabón kolem přelomu letopočtu popisuje nákladní lodě z jižní Ibérie ve dvou italských přístavech. Starší kontakty tím nedatuje."}},
+      {"a": "iberia", "b": "gaul-france", "direction": "both", "refs": ["kn-pyrenees"], "scope": "report", "note": {"en": "Polybius records military reports of a Pyrenean crossing reaching the Rhône in 218 BCE. This supports contact, with no merchant audience identified.", "cs": "Polybius líčí, jak k Rhôně dorazila vojenská zpráva o přechodu Pyrenejí roku 218 př. n. l. Příjemce mezi kupci neznáme."}},
+      {"a": "gaul-france", "b": "italy", "direction": "both"},
+      {"a": "gaul-france", "b": "central-europe", "direction": "both"},
+      {"a": "gaul-france", "b": "british-isles", "from": -325, "note": {"en": "From the voyage of Pytheas of Massalia. Earlier tin trade does not show that people knew where the tin came from.", "cs": "Od plavby Pýthea z Massalie. Starší obchod s cínem nedokládá, že lidé věděli, odkud cín pochází."}, "direction": "both"},
+      {"a": "italy", "b": "maghreb-libya", "direction": "both", "refs": ["kn-treaty"], "scope": "report", "note": {"en": "Polybius records limits on Roman trade and navigation agreed with Carthage. An agreed limit does not document individual voyages.", "cs": "Polybius popisuje smluvní omezení římského obchodu a plavby s Kartágem. Dohodnutá hranice nedokládá jednotlivé plavby."}},
+      {"a": "italy", "b": "balkans-greece", "direction": "both"},
+      {"a": "italy", "b": "levant", "direction": "both", "refs": ["kn-pgp-3223"], "scope": "report", "note": {"en": "An immigrant at Tyre related events in Sicily in the eleventh century. His testimony cannot establish regular transmission in either direction.", "cs": "Přistěhovalec v Týru popisoval v 11. století události na Sicílii. Pravidelné předávání v obou směrech z jeho dopisu neplyne."}},
+      {"a": "italy", "b": "anatolia", "direction": "both", "refs": ["kn-myra"], "scope": "report", "note": {"en": "Acts describes a transfer at Myra in Lycia onto a ship bound for Italy. Evidence for an itinerary in one account.", "cs": "Skutky popisují přestup v lýkijské Myře na loď mířící do Itálie. Jde o itinerář z jednoho vyprávění."}},
+      {"a": "italy", "b": "nile-egypt", "from": -250, "direction": "both", "refs": ["kn-dicaearchia", "kn-pgp-2554", "kn-pgp-5926"], "scope": "report", "note": {"en": "Strabo compares merchant ships in Alexandria and Puteoli. Geniza letters later concern Sicily. Their audiences differ.", "cs": "Strabón porovnává obchodní lodě v Alexandrii a Puteolách. Pozdější dopisy z genízy se týkají Sicílie a jiného okruhu lidí."}},
+      {"a": "italy", "b": "central-europe", "direction": "both"},
+      {"a": "italy", "b": "british-isles", "from": 1275, "refs": ["kn-wool"], "note": {"en": "Italian merchants in the English wool trade.", "cs": "Italští obchodníci v anglickém obchodu s vlnou."}, "direction": "both", "scope": "route"},
+      {"a": "balkans-greece", "b": "anatolia", "direction": "both"},
+      {"a": "balkans-greece", "b": "levant", "direction": "both", "refs": ["kn-heracles"], "scope": "report", "note": {"en": "Herodotus compares what he heard at Tyre with Thasos. A specific inquiry in a Greek text cannot establish a typical crossing for merchants.", "cs": "Hérodotos porovnává zprávy z Týru s Thasem. Konkrétní pátrání v řeckém textu nestačí k určení obvyklých cest kupců."}},
+      {"a": "balkans-greece", "b": "central-europe", "direction": "both"},
+      {"a": "balkans-greece", "b": "pontic-steppe", "from": -650, "direction": "both"},
+      {"a": "balkans-greece", "b": "nile-egypt", "from": -630, "direction": "both", "refs": ["kn-naucratis"], "scope": "report", "note": {"en": "Herodotus links Aegina with sanctuaries at Naucratis under Amasis. One trading settlement does not represent every harbour.", "cs": "Hérodotos spojuje obyvatele Aigíny se svatyněmi v Naukratidě za Ahmose II. Jedna kupecká osada nezastupuje všechny přístavy."}},
+      {"a": "balkans-greece", "b": "maghreb-libya", "from": -631, "direction": "both", "refs": ["kn-cyrene"], "scope": "report", "note": {"en": "Herodotus recounts voyages between Thera and the Libyan coast leading to Cyrene, including a search for a guide. This concerns particular settlers.", "cs": "Hérodotos popisuje plavby z Théry k libyjskému pobřeží před založením Kyrény i hledání průvodce. Jde o konkrétní osadníky."}},
+      {"a": "anatolia", "b": "levant", "direction": "both"},
+      {"a": "anatolia", "b": "nile-egypt", "direction": "both", "refs": ["kn-naucratis"], "scope": "report", "note": {"en": "Herodotus links Phocaea and Miletus with sanctuaries at Naucratis under Amasis. One trading settlement does not represent every harbour.", "cs": "Hérodotos spojuje obyvatele Fókaie a Milétu se svatyněmi v Naukratidě za Ahmose II. Jedna kupecká osada nezastupuje všechny přístavy."}},
+      {"a": "anatolia", "b": "caucasus", "direction": "both"},
+      {"a": "anatolia", "b": "pontic-steppe", "from": -650, "direction": "both"},
+      {"a": "levant", "b": "nile-egypt", "direction": "both"},
+      {"a": "levant", "b": "maghreb-libya", "direction": "both", "refs": ["kn-treaty"], "scope": "report", "note": {"en": "Carthage included Tyre in treaty provisions. This supports an institutional association. Commercial awareness and direction are assumptions.", "cs": "Kartágo zahrnulo do smluvních ujednání Týros. Jde o institucionální spojení. Znalosti kupců i směr jejich šíření odhadujeme."}},
+      {"a": "levant", "b": "iberia", "to": -600, "refs": ["kn-aubet"], "note": {"en": "Phoenician colonies in southern Spain, whose trade was at its height in the 7th century BCE. The end around 600 BCE is an assumption of the atlas.", "cs": "Fénické osady na jihu Španělska, jejichž obchod vrcholil v 7. století př. n. l. Konec kolem roku 600 př. n. l. je předpoklad atlasu."}, "direction": "both"},
+      {"a": "balkans-greece", "b": "gaul-france", "from": -600, "refs": ["kn-massalia", "kn-massalia-strabo", "kn-lequin"], "note": {"en": "Phocaea was in Asia Minor. Cups from Attica in the Lequin wreck indicate circulation of goods. They cannot establish general Athenian knowledge of Gaul.", "cs": "Fókaia ležela v Malé Asii. Attické číše ve vraku Lequin dokládají oběh zboží. Obecnou znalost Galie v Athénách z nich nevyvodíme."}, "direction": "both", "scope": "material"},
+      {"a": "anatolia", "b": "gaul-france", "from": -600, "to": -545, "refs": ["kn-massalia", "kn-massalia-strabo"], "note": {"en": "Strabo reports a Phocaean origin for Massalia. The endpoints delimit a model of founding contacts, not a series of documented visits.", "cs": "Strabón spojuje založení Massalie s Fókajci. Časové meze vymezují model zakladatelských kontaktů. Řadu konkrétních návštěv neznáme."}, "direction": "both", "scope": "route"},
+      {"a": "levant", "b": "mesopotamia", "direction": "both"},
+      {"a": "british-isles", "b": "levant", "from": 1592, "refs": ["kn-levant-company"], "direction": "both", "scope": "route"},
+      {"a": "british-isles", "b": "anatolia", "from": 1592, "refs": ["kn-levant-company"], "direction": "both", "scope": "route"},
+      {"a": "nile-egypt", "b": "maghreb-libya", "direction": "both", "refs": ["kn-pgp-32367"], "scope": "report", "note": {"en": "A merchant named Alexandria and Libyan Tripoli as alternatives for procurement. This places them in one commercial horizon. The writer’s own location is uncertain.", "cs": "Kupec navrhoval nákup v Alexandrii nebo libyjském Tripolisu. Obě města patřila do jeho obchodního obzoru. Místo sepsání neznáme."}},
+      {"a": "maghreb-libya", "b": "sahara", "direction": "both", "refs": ["kn-gold-salt", "kn-battuta"], "scope": "route", "note": {"en": "Caravans financed in Sijilmasa and a traveller on the road to Taghaza in 1352. The exchange is better supported than its full model interval.", "cs": "Karavany financované ze Sidžilmásy a cestovatel na cestě do Tagházy roku 1352. Rozsah období je nejistý."}}
+    ]
+  },
+  "trans-saharan": {
+    "legs": [
+      {"a": "maghreb-libya", "b": "sahara", "direction": "both", "refs": ["kn-gold-salt", "kn-battuta"], "scope": "route", "note": {"en": "Caravans financed in Sijilmasa and a traveller on the road to Taghaza in 1352. The exchange is better supported than its full model interval.", "cs": "Karavany financované ze Sidžilmásy a cestovatel na cestě do Tagházy roku 1352. Rozsah období je nejistý."}},
+      {"a": "sahara", "b": "sahel-west", "direction": "both", "refs": ["kn-jenne", "kn-battuta"], "scope": "route", "note": {"en": "A caravan reached Walata via Taghaza in 1352. Saharan manuscripts and salt reached Jenne. Each stage could have different carriers.", "cs": "Roku 1352 dorazila karavana přes Tagházu do Waláty. Do Djenné se ze Sahary dostávaly rukopisy a sůl. Na každém úseku se mohli vystřídat jiní lidé."}},
+      {"a": "nile-egypt", "b": "sahara", "direction": "both", "refs": ["kn-kharga"], "scope": "route", "note": {"en": "The Kharga corridor linked the Nile and Darfur. Finds are particularly informative for late antiquity. A stop on the route does not establish knowledge of both ends.", "cs": "Koridor přes Chárgu spojoval Nil s Dárfúrem. Nálezy vypovídají hlavně o pozdní antice. Zastávka na trase nedokládá znalost obou konců."}},
+      {"a": "iberia", "b": "maghreb-libya", "direction": "both"},
+      {"a": "maghreb-libya", "b": "sahel-west", "from": 750, "refs": ["kn-battuta", "kn-timbuktu"], "note": {"en": "Travel north from Timbuktu and Ibn Battuta’s southbound journey in 1352 are separate witnesses. A single continuous flow from 750 is conjectural.", "cs": "Cesty z Timbuktu na sever a Ibn Battútova cesta na jih v roce 1352 mají odlišné doklady. Nepřetržité spojení od roku 750 je domněnka."}, "direction": "both", "contact": "hypothetical", "scope": "report"},
+      {"a": "sahel-west", "b": "west-african-coast", "direction": "both"},
+      {"a": "west-african-coast", "b": "central-african-forest", "direction": "both"}
+    ]
+  },
+  "nile-red-sea": {
+    "unlinked": [
+      {"area": "east-african-lakes", "reason": {"en": "No dated link between the lakes and the Red Sea trade was found.", "cs": "Datované spojení mezi jezerní oblastí a obchodem v Rudém moři jsme nenašli."}}
+    ],
+    "legs": [
+      {"a": "nile-egypt", "b": "nubia-sudan", "direction": "both", "refs": ["kn-nubia"], "scope": "route", "note": {"en": "Egyptian administration in Nubia under the New Kingdom is one specific interval. Political and linguistic changes prevent assuming the same audience across millennia.", "cs": "Egyptská správa Núbie za Nové říše představuje jedno konkrétní období. Politické i jazykové změny brání zobecnění na tisíciletí."}},
+      {"a": "nile-egypt", "b": "levant", "direction": "both"},
+      {"a": "nile-egypt", "b": "sahara", "direction": "both", "refs": ["kn-kharga"], "scope": "route", "note": {"en": "The Kharga corridor linked the Nile and Darfur. Finds are particularly informative for late antiquity. A stop on the route does not establish knowledge of both ends.", "cs": "Koridor přes Chárgu spojoval Nil s Dárfúrem. Nálezy vypovídají hlavně o pozdní antice. Zastávka na trase nedokládá znalost obou konců."}},
+      {"a": "nile-egypt", "b": "arabia", "from": -1000, "direction": "both"},
+      {"a": "nile-egypt", "b": "ethiopia-horn", "from": -2500, "refs": ["kn-punt"], "note": {"en": "An approximate window for Egyptian expeditions. The location of Punt and continuity between expeditions are uncertain.", "cs": "Přibližné období egyptských výprav. Poloha Puntu i souvislost mezi výpravami jsou nejisté."}, "to": -1100, "contact": "hypothetical", "direction": "a-knows-b"},
+      {"a": "nubia-sudan", "b": "ethiopia-horn", "direction": "both", "refs": ["kn-aksum-land"], "scope": "route", "note": {"en": "Aksum had overland contacts with Meroë. This concerns the Aksumite period, with no basis here for extending it to the whole history of the Nile.", "cs": "Aksúm udržoval pozemní styky s Meroí. Tato stopa se týká období Aksúmu. Pro celé dějiny Nilu nestačí."}},
+      {"a": "nubia-sudan", "b": "sahara", "direction": "both", "refs": ["kn-kharga"], "scope": "route", "note": {"en": "The Kharga corridor linked the Nile and Darfur. Finds are particularly informative for late antiquity. A stop on the route does not establish knowledge of both ends.", "cs": "Koridor přes Chárgu spojoval Nil s Dárfúrem. Nálezy vypovídají hlavně o pozdní antice. Zastávka na trase nedokládá znalost obou konců."}},
+      {"a": "ethiopia-horn", "b": "arabia", "direction": "both"}
+    ]
+  },
+  "mesoamerican-exchange": {
+    "unlinked": [
+      {"area": "mississippi-valley", "refs": ["kn-spiro"], "reason": {"en": "One obsidian scraper is the only proven Mesoamerican object from a Mississippian site. An object that passed through many hands does not show that people knew Mexico.", "cs": "Jedinou prokázanou středoamerickou věcí z mississippského naleziště je obsidiánové škrabadlo. Předmět, který prošel mnoha rukama, nedokládá, že lidé znali Mexiko."}},
+      {"area": "greater-antilles", "reason": {"en": "No dated evidence of regular contact was found.", "cs": "Datovaný doklad pravidelného kontaktu jsme nenašli."}}
+    ],
+    "legs": [
+      {"a": "central-mexico", "b": "oaxaca-veracruz", "direction": "both"},
+      {"a": "central-mexico", "b": "maya-yucatan", "direction": "both", "refs": ["kn-tikal", "kn-tikal-altar"], "scope": "material", "note": {"en": "Inscriptions and ritual architecture at Tikal support contact with Teotihuacan in the Classic period. Neither a continuous market nor detailed knowledge among traders follows.", "cs": "Nápisy a obřadní stavby v Tikalu podporují spojení s Teotihuacánem v klasickém období. O stálém trhu či znalostech kupců nevypovídají."}},
+      {"a": "central-mexico", "b": "northwest-mexico", "direction": "both"},
+      {"a": "oaxaca-veracruz", "b": "maya-yucatan", "direction": "both"},
+      {"a": "maya-yucatan", "b": "central-america", "direction": "both"},
+      {"a": "northwest-mexico", "b": "southwest", "from": 900, "direction": "both", "refs": ["kn-chaco-south"], "scope": "material", "note": {"en": "Imports at Chaco support exchange. Their route, handlers and possible visits by traders from Mexico are disputed.", "cs": "Dovoz do Chaca dokládá směnu. Trasa, prostředníci i přítomnost kupců z Mexika jsou předmětem diskuse."}}
+    ]
+  },
+  "andean-exchange": {
+    "legs": [
+      {"a": "central-andes", "b": "northern-andes", "direction": "both", "refs": ["kn-and-road"], "scope": "route", "note": {"en": "The Inka road system supports travel. Familiarity of specialist messengers cannot be generalised to merchants or to earlier societies.", "cs": "Síť inckých cest dokládá možnost cestování. Znalosti poslů nelze připsat všem kupcům ani starším společnostem."}},
+      {"a": "central-andes", "b": "chile-south-andes", "direction": "both", "refs": ["kn-and-road"], "scope": "route", "note": {"en": "The Inka road system supports travel. Familiarity of specialist messengers cannot be generalised to merchants or to earlier societies.", "cs": "Síť inckých cest dokládá možnost cestování. Znalosti poslů nelze připsat všem kupcům ani starším společnostem."}},
+      {"a": "central-andes", "b": "amazon", "direction": "both"},
+      {"a": "northern-andes", "b": "caribbean-south-coast", "direction": "both"},
+      {"a": "northern-andes", "b": "amazon", "direction": "both"},
+      {"a": "chile-south-andes", "b": "chaco-pampas", "direction": "both"}
+    ]
+  },
+  "mississippian-exchange": {
+    "legs": [
+      {"a": "mississippi-valley", "b": "southeast-woodlands", "direction": "both"},
+      {"a": "mississippi-valley", "b": "great-lakes", "direction": "both"},
+      {"a": "mississippi-valley", "b": "southern-plains", "direction": "both"},
+      {"a": "mississippi-valley", "b": "northern-plains", "direction": "both"},
+      {"a": "southeast-woodlands", "b": "mid-atlantic", "direction": "both"},
+      {"a": "southeast-woodlands", "b": "southern-plains", "direction": "both"},
+      {"a": "great-lakes", "b": "northeast-woodlands", "direction": "both"},
+      {"a": "great-lakes", "b": "northern-plains", "direction": "both"},
+      {"a": "northeast-woodlands", "b": "mid-atlantic", "direction": "both"}
+    ]
+  },
+  "southwest-exchange": {
+    "legs": [
+      {"a": "southwest", "b": "northwest-mexico", "direction": "both", "refs": ["kn-chaco-south"], "scope": "material", "note": {"en": "Imports at Chaco support exchange. Their route, handlers and possible visits by traders from Mexico are disputed.", "cs": "Dovoz do Chaca dokládá směnu. Trasa, prostředníci i přítomnost kupců z Mexika jsou předmětem diskuse."}},
+      {"a": "southwest", "b": "california-great-basin", "direction": "both"},
+      {"a": "southwest", "b": "southern-plains", "direction": "both"},
+      {"a": "northwest-mexico", "b": "central-mexico", "direction": "both"},
+      {"a": "california-great-basin", "b": "pacific-northwest", "direction": "both"}
+    ]
+  },
+  "north-european-exchange": {
+    "legs": [
+      {"a": "scandinavia", "b": "central-europe", "direction": "both", "refs": ["kn-hedeby"], "scope": "route", "note": {"en": "Hedeby mediated exchange between Danish and Frankish territory. This Viking-age hub does not establish Bronze Age traffic.", "cs": "Hedeby zprostředkovávalo směnu mezi dánským a franským územím. Přístav z doby Vikingů nedokládá provoz v době bronzové."}},
+      {"a": "scandinavia", "b": "british-isles", "from": 790, "direction": "both"},
+      {"a": "scandinavia", "b": "east-european-forest", "from": 750, "direction": "both"},
+      {"a": "scandinavia", "b": "iceland-faroe", "from": 870, "direction": "both"},
+      {"a": "scandinavia", "b": "northern-russia", "from": 870, "direction": "both"},
+      {"a": "iceland-faroe", "b": "british-isles", "direction": "both"},
+      {"a": "british-isles", "b": "gaul-france", "direction": "both"},
+      {"a": "british-isles", "b": "central-europe", "direction": "both"},
+      {"a": "gaul-france", "b": "central-europe", "direction": "both"},
+      {"a": "central-europe", "b": "east-european-forest", "direction": "both"},
+      {"a": "central-europe", "b": "italy", "from": -600, "direction": "both"},
+      {"a": "east-european-forest", "b": "northern-russia", "direction": "both"},
+      {"a": "east-european-forest", "b": "pontic-steppe", "direction": "both"}
+    ]
+  },
+  "pacific-voyaging": {
+    "legs": [
+      {"a": "new-guinea", "b": "melanesia", "direction": "both"},
+      {"a": "melanesia", "b": "western-polynesia", "direction": "both", "refs": ["kn-talasiu"], "scope": "material", "note": {"en": "Stone at Talasiu in Tonga indicates links with Fiji. The number of exchanges and what people could name are unknown.", "cs": "Kámen z Talasiu na Tonze ukazuje spojení s Fidži. Počet prostředníků ani znalost místních jmen neznáme."}},
+      {"a": "melanesia", "b": "micronesia", "direction": "both"},
+      {"a": "western-polynesia", "b": "eastern-polynesia", "from": 1025, "to": 1450, "refs": ["kn-rolett", "kn-east-dates", "kn-adzes"], "direction": "both", "scope": "material", "note": {"en": "A short chronology puts initial settlement of the Society Islands around 1025–1120. Samoan stone on Mangaia indicates movement of material. Neither dates regular return travel.", "cs": "Kratší chronologie klade počátky osídlení Společenských ostrovů asi do let 1025–1120. Samojský kámen na ostrově Mangaia dokládá pohyb materiálu. Pravidelné zpáteční cesty z něj nevyčteme."}},
+      {"a": "western-polynesia", "b": "eastern-polynesia", "from": 1451, "to": 1800, "contact": "hypothetical", "refs": ["kn-rolett"], "note": {"en": "Long voyages declined after about 1450.", "cs": "Dálkové plavby po roce 1450 upadaly."}, "direction": "both"},
+      {"a": "eastern-polynesia", "b": "hawaii", "from": 1190, "to": 1450, "refs": ["kn-rolett", "kn-east-dates"], "direction": "both", "scope": "route", "note": {"en": "Settlement chronologies suggest a founding voyage. Its date is approximate. Continuing contact and the reverse direction are hypotheses.", "cs": "Chronologie osídlení naznačuje zakladatelskou plavbu. Datování je přibližné. Další kontakt i opačný směr jsou hypotézy."}},
+      {"a": "eastern-polynesia", "b": "new-zealand", "from": 1250, "to": 1450, "refs": ["kn-rolett", "kn-east-dates"], "direction": "both", "scope": "route", "note": {"en": "Settlement chronologies suggest a founding voyage. Its date is approximate. Continuing contact and the reverse direction are hypotheses.", "cs": "Chronologie osídlení naznačuje zakladatelskou plavbu. Datování je přibližné. Další kontakt i opačný směr jsou hypotézy."}}
+    ]
+  },
+  "steppe-corridor": {
+    "legs": [
+      {"a": "mongolian-plateau", "b": "manchuria-amur", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "north-china", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "tarim-dzungaria", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "siberia-west", "direction": "both"},
+      {"a": "mongolian-plateau", "b": "central-asia-steppe", "direction": "both"},
+      {"a": "central-asia-steppe", "b": "tarim-dzungaria", "direction": "both"},
+      {"a": "central-asia-steppe", "b": "siberia-west", "direction": "both"},
+      {"a": "central-asia-steppe", "b": "pontic-steppe", "direction": "both"},
+      {"a": "pontic-steppe", "b": "caucasus", "direction": "both"},
+      {"a": "pontic-steppe", "b": "east-european-forest", "direction": "both"}
+    ]
+  },
+  "east-asian-maritime": {
+    "legs": [
+      {"a": "korea", "b": "japan", "direction": "both", "refs": ["kn-baekje"], "scope": "report", "note": {"en": "A Baekje mission took Buddhist texts to Japan in the sixth century. Courtiers and monks are identifiable, ordinary readership is not.", "cs": "V 6. století přineslo poselstvo z Pekče do Japonska buddhistické texty. Známe dvorské a mnišské prostředí. Běžné čtenářství doloženo není."}},
+      {"a": "korea", "b": "north-china", "direction": "both", "refs": ["kn-silla"], "scope": "route", "note": {"en": "Silla had political and trading ties to Tang China. Northern China is a proxy for the imperial centre.", "cs": "Silla měla politické a obchodní styky s Čínou za Tchangů. Severní Čína zde zastupuje císařské centrum."}},
+      {"a": "korea", "b": "manchuria-amur", "direction": "both"},
+      {"a": "korea", "b": "south-china", "from": 1000, "direction": "both"},
+      {"a": "japan", "b": "north-china", "direction": "both", "refs": ["kn-envoys-tang"], "scope": "report", "note": {"en": "Japan sent envoys to the Tang, including in 702. This supports a channel among officials, with traders and other eras uncertain.", "cs": "Japonsko vysílalo k Tchangům poselstva mimo jiné roku 702. Doklad se týká úředníků. Kupci i jiná období jsou nejisté."}},
+      {"a": "japan", "b": "south-china", "from": 600, "direction": "both", "refs": ["kn-ningbo", "kn-sinan"], "scope": "route", "note": {"en": "Merchants and pilgrims from Japan visited Ningbo. A vessel from Ningbo bound for Japan sank off Korea in 1323. Neither trace dates the full exchange window.", "cs": "Do Ning-po přijížděli japonští kupci i poutníci. Roku 1323 ztroskotala loď z Ning-po do Japonska u Koreje. Tyto stopy nepokrývají celé období."}},
+      {"a": "japan", "b": "mainland-southeast-asia", "from": 1604, "to": 1635, "refs": ["kn-red-seal"], "direction": "both"},
+      {"a": "japan", "b": "philippines", "from": 1604, "to": 1635, "refs": ["kn-red-seal"], "direction": "a-knows-b"},
+      {"a": "north-china", "b": "south-china", "direction": "both"},
+      {"a": "north-china", "b": "manchuria-amur", "direction": "both"},
+      {"a": "south-china", "b": "mainland-southeast-asia", "direction": "both"},
+      {"a": "south-china", "b": "maritime-southeast-asia", "direction": "both", "refs": ["kn-melaka-routes"], "scope": "route", "note": {"en": "Melaka linked Chinese and Malay trading communities. Its history does not date the start of the entire maritime corridor.", "cs": "Malakka propojovala čínské a malajské obchodní komunity. Její dějiny neurčují počátek celé námořní trasy."}},
+      {"a": "south-china", "b": "philippines", "from": 980, "direction": "both", "refs": ["kn-intramuros"], "scope": "route", "note": {"en": "Chinese traders at Manila under Spanish rule are a late trace. The earlier start of the model and the reverse direction remain assumptions.", "cs": "Čínští kupci ve španělské Manile představují pozdní stopu. Dřívější počátek i opačný směr zůstávají předpoklady."}},
+      {"a": "mainland-southeast-asia", "b": "maritime-southeast-asia", "direction": "both"}
+    ]
+  },
+  "caribbean-sea-lanes": {
+    "unlinked": [
+      {"area": "maya-yucatan", "reason": {"en": "No dated evidence of regular contact was found.", "cs": "Datovaný doklad pravidelného kontaktu jsme nenašli."}}
+    ],
+    "legs": [
+      {"a": "greater-antilles", "b": "lesser-antilles", "direction": "both"},
+      {"a": "lesser-antilles", "b": "caribbean-south-coast", "direction": "both"},
+      {"a": "lesser-antilles", "b": "guianas-orinoco", "direction": "both"},
+      {"a": "caribbean-south-coast", "b": "guianas-orinoco", "direction": "both"},
+      {"a": "caribbean-south-coast", "b": "central-america", "direction": "both"}
+    ]
+  },
+  "zambezi-gold-ivory": {
+    "unlinked": [
+      {"area": "east-african-lakes", "reason": {"en": "No dated link between the lakes and the gold trade was found.", "cs": "Datované spojení mezi jezerní oblastí a obchodem se zlatem jsme nenašli."}}
+    ],
+    "legs": [
+      {"a": "zambezi-southeast-africa", "b": "swahili-coast", "refs": ["kn-zimbabwe-finds"], "direction": "both", "contact": "hypothetical", "note": {"en": "Coins from Kilwa at Great Zimbabwe indicate exchange. Both directions of information flow and the full interval are hypotheses.", "cs": "Mince z Kilwy nalezené ve Velkém Zimbabwe svědčí o směně. Oba směry přenosu zpráv i celý časový interval jsou hypotézy."}},
+      {"a": "zambezi-southeast-africa", "b": "southern-africa", "direction": "both"},
+      {"a": "zambezi-southeast-africa", "b": "angola-congo-south", "direction": "both"}
+    ]
+  },
+  "amazon-orinoco-rivers": {
+    "legs": [
+      {"a": "amazon", "b": "guianas-orinoco", "direction": "both"},
+      {"a": "amazon", "b": "central-andes", "direction": "both"},
+      {"a": "amazon", "b": "atlantic-brazil", "direction": "both"},
+      {"a": "amazon", "b": "brazilian-interior", "direction": "both"},
+      {"a": "guianas-orinoco", "b": "caribbean-south-coast", "direction": "both"}
+    ]
+  },
+  "northern-plains-fur-trade": {
+    "origins": ["northern-plains"],
+    "legs": [
+      {"a": "northern-plains", "b": "great-lakes", "direction": "both"},
+      {"a": "northern-plains", "b": "subarctic-canada", "direction": "both"},
+      {"a": "northern-plains", "b": "northeast-woodlands", "direction": "both"},
+      {"a": "northern-plains", "b": "british-isles", "direction": "both"},
+      {"a": "northern-plains", "b": "gaul-france", "direction": "both"},
+      {"a": "great-lakes", "b": "northeast-woodlands", "direction": "both"},
+      {"a": "great-lakes", "b": "subarctic-canada", "direction": "both"}
+    ]
+  },
+  "southern-plains-spanish-trade": {
+    "origins": ["southern-plains"],
+    "legs": [
+      {"a": "southern-plains", "b": "southwest", "direction": "both"},
+      {"a": "southern-plains", "b": "iberia", "direction": "both"},
+      {"a": "southwest", "b": "northwest-mexico", "direction": "both"}
+    ]
+  }
+}

@@ -57,9 +57,13 @@ describe('Local historical evidence', () => {
     const id = 'kozenn-school:olomouc'
     const site = S.channels.find(c=>c.id === id)!.site!
     const has = (y:number,r:RoleId) => at(site,y,r).horizon?.areas.some(a=>a.refs.includes('contact-kozenn')) ?? false
-    expect(has(1860,'scholar')).toBe(false)
-    expect(has(1861,'scholar')).toBe(true)
+    expect(has(1860,'official')).toBe(false)
+    expect(has(1861,'official')).toBe(true)
     expect(has(1861,'commoner')).toBe(false)
+    // A scholar in Olomouc was within reach of the atlas too, but older printed atlases already say more about the same continents.
+    const scholar = at(site,1861,'scholar')
+    expect(scholar.channels.some(c=>c.id === id)).toBe(true)
+    expect(scholar.recorded.get('area-horizon-africa')?.carrier.id).toBe('printed-atlases')
   })
 })
 

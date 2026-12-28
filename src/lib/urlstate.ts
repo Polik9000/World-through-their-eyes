@@ -21,6 +21,7 @@ export interface AppState {
   /** The observer's perspective chosen by hand: while set, moving the timeline does not switch it (placing or moving the figure clears it). */
   figureLock: string | null
   /** `reconstruction` (default): documented + modelled estimates, clearly distinguished. `attested`: only documented knowledge (strict research mode). */
+  diffusion?: boolean
   evidence: Evidence
   access: import('./local').AccessScenario
 }
@@ -51,6 +52,7 @@ export function encodeState(s: AppState): string {
   if (s.scenario) { p.set('sc', s.scenario); if (s.scenarioB) p.set('scb', s.scenarioB) }
   if (s.chain) { p.set('ch', s.chain); if (s.chainStage > 0) p.set('chs', String(s.chainStage)) }
   if (s.story) { p.set('st', s.story); if (s.storyStep) p.set('ss', String(s.storyStep)) }
+  if (s.diffusion) p.set('kd','1')
   if (s.access && s.access !== 'baseline') p.set('access',s.access)
   if (s.evidence !== DEFAULT_EVIDENCE) p.set('ev', s.evidence)
   if (s.figure) { p.set('fg', encodePos(s.figure)); if (s.role !== DEFAULT_ROLE) p.set('rl', s.role); if (s.figureLock) p.set('fgp', s.figureLock) }
@@ -92,6 +94,7 @@ export function decodeState(hash: string): Partial<AppState> {
     const role = p.get('rl')
     if (isRole(role)) out.role = role
   }
+  if (p.get('kd') === '1') out.diffusion = true
   const access = p.get('access')
   if (access === 'connected' || access === 'restricted') out.access = access
   const ev = p.get('ev'); if (isEvidence(ev)) out.evidence = ev

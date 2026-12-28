@@ -2,8 +2,8 @@
 // it is an order-of-magnitude scale for the way of life and the role, NOT a historical boundary, and never a probability.
 //   R (km) = scale of the way of life  x  multiplier of the role
 //   within R of the figure         -> the immediate surroundings (a person of that role knows them first-hand)
-//   between R and 3R               -> the wider home region and neighbours (known by hearsay, trade and kinship)
-//   beyond 3R                      -> distant: requires an exchange network or a dated information channel
+//   up to two everyday reaches on  -> hearsay: areas next door to those within R, or belonging to the same society (hearsayKm)
+//   beyond that                    -> distant: requires an exchange network, a dated information channel, living memory or a record
 import type { Economy, Pos, Ring } from './settlement'
 import type { RoleId } from './roles'
 
@@ -12,6 +12,9 @@ export const ECONOMY_REACH_KM: Record<Economy, number> = { foragers: 120, farmer
 /** A trader or messenger moves further than a villager; an official travels on administrative roads; a scholar's reach is mostly through texts and correspondents. */
 export const ROLE_REACH_FACTOR: Record<RoleId, number> = { commoner: 1, scholar: 1.5, official: 2, merchant: 3, traveller: 3 }
 export const REGION_FACTOR = 3
+/** How far hearsay from next door goes. The people a traveller meets move no further than other people do, so a mobile role adds to R what an ordinary inhabitant adds,
+ *  not three times its own reach: 3R for an ordinary inhabitant, R plus two everyday reaches for everybody else. */
+export const hearsayKm = (R: number, role: RoleId) => R + ((REGION_FACTOR - 1) * R) / ROLE_REACH_FACTOR[role]
 /** An area much larger than the reach is not "known" as a whole: its estimate is lowered one step (the figure's surroundings are shown by the reach circle instead). */
 export const VAST_FACTOR = 4
 
@@ -41,10 +44,10 @@ export function distanceToRingKm(p: Pos, ring: Ring, bbox?: number[]): number {
   const kx = 111.2 * Math.max(0.05, Math.cos(p.lat * RAD)), ky = 111.2
   let best = Infinity
   for (let i = 0; i + 1 < ring.length; i++) {
-    // wrap the longitudes of the edge next to the point (areas never cross the antimeridian, but a point 179°E sees an edge at -179°)
-    let x1 = ring[i][0] - p.lon, x2 = ring[i + 1][0] - p.lon
-    if (x1 > 180) x1 -= 360; else if (x1 < -180) x1 += 360
-    if (x2 > 180) x2 -= 360; else if (x2 < -180) x2 += 360
+    // Areas never cross the antimeridian, but a point at 179°E sees an edge at 179°W next to it. Both ends of an edge move together:
+    // turned one by one, a long edge of Arctic Canada would run right through Scandinavia.
+    const turn = -360 * Math.round((ring[i][0] + ring[i + 1][0] - 2 * p.lon) / 720)
+    const x1 = ring[i][0] - p.lon + turn, x2 = ring[i + 1][0] - p.lon + turn
     const ax = x1 * kx, ay = (ring[i][1] - p.lat) * ky, bx = x2 * kx, by = (ring[i + 1][1] - p.lat) * ky
     const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy
     const t = L ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L)) : 0

@@ -1,0 +1,12 @@
+[
+  { "id": "calicut-foreign-ships", "kind": "distorted", "name": {"en": "Foreign ships in Calicut", "cs": "Cizí lodě v Kalikatu"},
+    "site": {"lon": 75.78, "lat": 11.25, "radiusKm": 40, "name": {"en": "Calicut", "cs": "Kalikat"}},
+    "targets": ["south-china"], "from": 1499,
+    "text": {"en": "In 1499 people in Calicut still recalled great foreign ships of some 80 years earlier, but could no longer say what people they were.", "cs": "Roku 1499 si lidé v Kalikatu ještě pamatovali velké cizí lodě z doby asi před 80 lety, ale už nedokázali říct, co to bylo za lidi."},
+    "refs": ["kn-calicut-1499"] },
+  { "id": "sendai-embassy", "kind": "removed", "name": {"en": "Papers of the Keichō embassy", "cs": "Písemnosti poselstva Keičó"},
+    "site": {"lon": 140.88, "lat": 38.26, "radiusKm": 40, "name": {"en": "Sendai", "cs": "Sendai"}},
+    "targets": ["iberia", "italy", "central-mexico"], "roles": ["commoner", "merchant", "traveller", "scholar"], "from": 1640, "to": 1875,
+    "text": {"en": "In 1640 the domain confiscated what Hasekura’s family had kept from the embassy, and owning it was prohibited. Officials could still reach the storehouse. The model stops the memory of everyone else here.", "cs": "Roku 1640 knížectví zabavilo, co si Hasekurova rodina z poselstva uchovala, a držet takové věci bylo zakázáno. Ke skladu měli přístup už jen úředníci. U všech ostatních zde model paměť ukončuje."},
+    "refs": ["kn-keicho"] }
+]

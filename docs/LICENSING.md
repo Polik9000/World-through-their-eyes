@@ -6,7 +6,7 @@ Decision recorded 2026-12-10: the repository owner approved CC BY 4.0 for the pr
 |---|---|---|
 | Software: `src/`, `scripts/`, `tests/`, `.github/`, build configuration | MIT | `LICENSE` |
 | Original historical dataset: the project's own structure, paraphrases, classifications, notes, scenario and chain texts, verification records (`data/**` apart from the exclusions below, and the `public/data/**` files built from it) | **CC BY 4.0** | `LICENSE-CC-BY-4.0.txt` |
-| Original documentation: `README.md`, `CONTRIBUTING.md`, `ROADMAP.md`, `docs/**` (including audits), the screenshots in `docs/screenshots/` and `docs/audits/atlas-review/` as captures of the project's own interface | **CC BY 4.0** | `LICENSE-CC-BY-4.0.txt` |
+| Original documentation: `README.md`, `CONTRIBUTING.md`, `ROADMAP.md`, `docs/**` (including audits), the screenshots in `docs/screenshots/`, `docs/audits/atlas-review/` and `docs/audits/knowledge-model/` as captures of the project's own interface | **CC BY 4.0** | `LICENSE-CC-BY-4.0.txt` |
 | Third-party material | its own licence, see below | n/a |
 
 CC BY 4.0 is the licence of the project's own contribution only. It does not relicense, and must not be read as relicensing, any third-party material. Where a third party's licence, attribution rule or redistribution restriction applies, it still applies, including to a file that mixes project and third-party content.
@@ -26,7 +26,31 @@ For the original dataset or documentation, credit "World Through Their Eyes cont
 | Cited books, translations and articles (Hirth and Rockhill, McCrindle, Yule, Kolnin, Zaitsev and Kolnin, and others) | Only cited and paraphrased. Their copyright and licences (for example CC BY 4.0 for the Kolnin and Zaitsev papers) are the authors' and publishers'. |
 | Wikimedia Commons images (gallery and map viewer) | Hot-linked, not redistributed. Each file keeps its own licence and author, recorded in `data/maps.json`; check the file page before reuse. |
 | MapLibre GL (BSD-3-Clause), React (MIT) and other npm dependencies | Their own licences, see `package-lock.json`. |
+| National internet-use observations, `data/knowledge/internet.json` | ITU via WDI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep the separate attribution below. |
+| National education and literacy figures, regional ranges | Adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep the source credits and changes below. |
 | Basemap tiles | None; the atlas draws from bundled geometry. |
+
+## Regional statistics in the release tree
+
+Both input series downloaded 2026-12-26 and used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribution applies to `data/knowledge/access-open.csv`, `modern-access.json` and the data bundled in the app. No endorsement is implied.
+
+* Adapted from K.C., S. et al. (2024), [Wittgenstein Centre, Human Capital v3.2](https://dataexplorer.wittgensteincentre.org/wcde-v3/), processed by [Our World in Data](https://ourworldindata.org/grapher/world-population-level-education). [Chart metadata](https://ourworldindata.org/grapher/world-population-level-education.metadata.json). All six origin records had CC BY 4.0 and nonRedistributable false. Inspect the origins of [1167053](https://api.ourworldindata.org/v1/indicators/1167053.metadata.json), [1167058](https://api.ourworldindata.org/v1/indicators/1167058.metadata.json), [1167049](https://api.ourworldindata.org/v1/indicators/1167049.metadata.json), [1167056](https://api.ourworldindata.org/v1/indicators/1167056.metadata.json), [1167050](https://api.ourworldindata.org/v1/indicators/1167050.metadata.json) and [1167052](https://api.ourworldindata.org/v1/indicators/1167052.metadata.json). We divide the sum of the five groups with some schooling by the six adult groups together. We exclude under-15s and years after the 2020 base year. Earlier figures are reconstructions.
+* Adapted from UNESCO Institute for Statistics (UIS), via World Bank, [World Development Indicators SE.ADT.LITR.ZS](https://data.worldbank.org/indicator/SE.ADT.LITR.ZS), adult literacy 15+, explicitly licensed CC BY 4.0 on that distribution. We select the latest observation in the ten years ending at each decade boundary and keep its year. No direct UIS download is bundled.
+* Changes to both series include selection by ISO code, rounding percentages to four decimal places and reporting the extremes of the applicable national indicators. See [modern method](MODERN.md). Numerical country values are not estimates for individual localities.
+
+For reproducibility use the committed extract and run `node scripts/knowledge/modern-access.mjs --check`. To review an update, save [the CSV](https://ourworldindata.org/grapher/world-population-level-education.csv) as `wic.csv` and [the WDI response](https://api.worldbank.org/v2/country/all/indicator/SE.ADT.LITR.ZS?format=json&per_page=30000) as `wblit.json` outside the repository. Check the licences again and run `node scripts/knowledge/modern-access.mjs extract DIR`. The inputs can be revised upstream. SHA-256 at retrieval was `bb5c873ac8487372c4543081f3d35e8e6c0aa778ef5cb02efce1acc2717677f4` and `beb5bd5bd311c0364f0d63d2b1c110252df28c99d895c9dd9cf856a419d65855` respectively.
+
+### Internet context and cited documents, 27 December 2026
+
+Adapted from **International Telecommunication Union (ITU), World Telecommunication/ICT Indicators Database** via World Bank, [World Development Indicators IT.NET.USER.ZS](https://data.worldbank.org/indicator/IT.NET.USER.ZS). That distribution specifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). WDI release 2026-12-16, retrieved 2026-12-27. No endorsement is implied. The bundled adaptation selects 143 country or territory codes from the existing area map, keeps 3,445 non-null annual observations for 2000–2025, and rounds percentages to one decimal place. The interface displays ranges and sample years. The figures never determine geographical knowledge.
+
+To reproduce, save the [API response](https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&per_page=30000) outside the repository. Run `node scripts/knowledge/internet.mjs response.json > candidate.json` and compare against `data/knowledge/internet.json`. SHA-256 at retrieval was `f1eb38b9623c75f2e7e152e1b42425840436b6e6b3ce4935246d2632c69682a8` for the upstream JSON and `efb168b81b1dc358714d90c9945f0d3c668119a7a08b628c55f78a1016e7aeb6` for the extract. WDI revises past values.
+
+The additions in `sources.json`, `legs.json`, `hubs.json`, `lineages.json` and `audiences.json` contain our own readings, coarse editorial locations and bibliographic pointers. The comparison files contain atlas output, our scoring and links. No scans, newspaper images, photographs, translations, TV material or proprietary media series are redistributed. See the [Library of Congress newspaper rights statement](https://www.loc.gov/collections/chronicling-america/about-this-collection/rights-and-access/) and the [Mitchell catalogue entry](https://www.loc.gov/item/05025256/). Other online articles and catalogues, including Papers Past, the Princeton Geniza Project, museum records and UNESCO photographs, remain external. Any new redistribution of their content needs its own rights review.
+
+### Removed sources
+
+We found no clear redistribution grant for the [original Barro–Lee schooling series](https://barrolee.github.io/BarroLeeDataSet/OUPProj.html), [CHAT receiver counts](https://www.nber.org/research/data/cross-country-historical-adoption-technology) or [1971 Soviet compilation](https://istmat.org/node/68928). This is an evidence gap, not a finding of infringement. [OWID 810782](https://api.ourworldindata.org/v1/indicators/810782.metadata.json) lists a copyright notice. Its 2020 figures were projections. The [old literacy composite](https://api.ourworldindata.org/v1/indicators/1271900.metadata.json) includes several licences and describes UIS differently from the [current UIS terms](https://databrowser.uis.unesco.org/terms-and-conditions). The old extract also mixed in Soviet ages 9–49. We replaced the whole extract and rebuilt all ranges. No receiver counts, Soviet tables or automatic downloads of the old sources are used. Previously published commits still contain the former files. Do not distribute those historical snapshots as a cleared release.
 
 ## Editions and reference points checked in the historical audit
 
@@ -39,7 +63,7 @@ For the original dataset or documentation, credit "World Through Their Eyes cont
 
 The schematic plates are original SVG drawing code in `src/components/WorldviewPlates.tsx`. Their catalogue in `data/worldviews.ts` contains original descriptions, locators and external links. The beta does not bundle third-party scans. Modern comparison uses the existing Natural Earth mask and, where specified, Pleiades points with the attribution above.
 
-The contact and modern bibliographies link the cited editions. The summaries and proposed timing windows are editorial work. The build reproduces the coarse land masks from the existing geometry and computes its own access scenarios. It ships no OECD tables, schoolbook plates or museum reproductions.
+The contact and modern bibliographies link the cited editions. The summaries and proposed timing windows are editorial work. The build reproduces the coarse land masks from the existing geometry and computes its own access scenarios. The statistics used by the app are credited above. No schoolbook plates or museum reproductions are shipped.
 
 ## Contributions
 

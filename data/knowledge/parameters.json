@@ -1,0 +1,40 @@
+{
+  "witnessYears": {
+    "value": 30, "low": 20, "high": 40, "unit": "years", "refs": ["kn-assmann"],
+    "name": { "en": "Living witnesses", "cs": "Žijící pamětníci" },
+    "reason": { "en": "About one generation. People who took part in the contact can still tell others, so the estimate keeps its strength.", "cs": "Zhruba jedna generace. Lidé, kteří kontakt zažili, o něm mohou ještě vyprávět, proto odhad neslábne." }
+  },
+  "livingMemoryYears": {
+    "value": 80, "low": 60, "high": 120, "unit": "years", "refs": ["kn-assmann", "kn-greenland", "kn-calicut-1499"],
+    "name": { "en": "Living memory", "cs": "Živá paměť" },
+    "reason": { "en": "An editorial limit inspired by Assmann’s intergenerational horizon. The papal letter belongs to an institution and the Calicut account leaves the sailors unidentified. Neither measures the duration of local geographic knowledge.", "cs": "Redakční mez vychází z Assmannova pojetí mezigenerační paměti. Papežský list je institucionální pramen a zpráva z Kalikatu neurčuje původ námořníků. Ani jeden případ neměří délku místní geografické paměti." }
+  },
+  "recordYears": {
+    "value": 100, "low": 50, "high": 200, "unit": "years", "refs": [],
+    "name": { "en": "Record since a dated trace", "cs": "Záznam od datovaného svědectví" },
+    "reason": { "en": "A manuscript or book does not vanish in the year of its last known reader. The length is an editorial choice, not a survival rate.", "cs": "Rukopis ani kniha nezmizí v roce, kdy je naposledy doložen čtenář. Délku volí redakce, není to míra dochování." }
+  },
+  "relayLagYears": {
+    "value": 1, "low": 0, "high": 20, "unit": "years", "refs": ["kn-temporal"],
+    "name": { "en": "Delay of a relayed report", "cs": "Zpoždění zprávy přes prostředníka" },
+    "reason": { "en": "A report passed on by an intermediary cannot arrive in the season it set out. One year is the resolution of the model.", "cs": "Zpráva předaná prostředníkem nemůže dorazit v téže sezoně, kdy vyšla. Jeden rok je rozlišení modelu." }
+  },
+  "maxLegs": {
+    "value": 2, "low": 1, "high": 3, "unit": "legs", "refs": ["kn-temporal", "kn-spiro"],
+    "name": { "en": "Legs of a trade network", "cs": "Úseky obchodní sítě" },
+    "reason": { "en": "A direct partner, or one intermediary at most. Goods travelled further than knowledge of where they came from: despite 150 years of search, a single obsidian scraper is the first proven Mesoamerican object from a Mississippian site.", "cs": "Přímý partner, nebo nejvýš jeden prostředník. Zboží docestovalo dál než znalost jeho původu: po 150 letech hledání je první prokázanou středoamerickou věcí z mississippského naleziště jediné obsidiánové škrabadlo." }
+  },
+  "radioPerHundred": {
+    "value": 20, "low": 10, "high": 30, "unit": "receivers per 100 people", "refs": [],
+    "name": { "en": "Radio (synthetic scenarios only)", "cs": "Rozhlas (pouze simulace)" },
+    "reason": { "en": "One receiver for five people is about one per household. Radio alone supports a hypothesis; together with schooling it supports a stronger estimate.", "cs": "Jeden přijímač na pět lidí odpovídá zhruba jednomu na domácnost. Samotný rozhlas podporuje hypotézu, spolu se školou silnější odhad." }
+  },
+  "schoolShare": {
+    "unit": "% of people aged 15+ with some schooling or literacy", "refs": ["kn-schooling", "kn-literacy"],
+    "name": { "en": "Share of people with schooling", "cs": "Podíl lidí se školním vzděláním" },
+    "reason": { "en": "An estimate is probable when the schooled share reaches down to the assumed position of the role in society: half for an ordinary person, the upper third for merchants and travellers, the upper fifth for officials and scholars. It is hypothetical when a noticeable minority of the group had been to school. The positions are assumptions and are varied in the sensitivity analysis.", "cs": "Odhad je pravděpodobný, když vzdělaný podíl obyvatel sahá až k předpokládanému postavení dané role: polovina u běžného člověka, horní třetina u obchodníků a cestovatelů, horní pětina u úředníků a učenců. Hypotetický je, když školou prošla znatelná menšina skupiny. Postavení rolí jsou předpoklady a analýza citlivosti je obměňuje." },
+    "value": { "commoner": [20, 50], "traveller": [10, 35], "merchant": [10, 35], "official": [2, 20], "scholar": [2, 20] },
+    "low": { "commoner": [10, 35], "traveller": [5, 25], "merchant": [5, 25], "official": [1, 10], "scholar": [1, 10] },
+    "high": { "commoner": [35, 65], "traveller": [20, 50], "merchant": [20, 50], "official": [5, 35], "scholar": [5, 35] }
+  }
+}

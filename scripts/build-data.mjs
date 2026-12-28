@@ -6,14 +6,17 @@ import { loadRaw, normalise, ROOT } from './lib/data.mjs'
 import { validateAtlas, validateSettlement } from './lib/checks.mjs'
 import { horizonFeatures } from './lib/modern.mjs'
 import { areaFeatures, buildSettlement, loadSettlementRaw } from './lib/settlement.mjs'
+import { loadKnowledgeRaw, validateKnowledge } from './lib/knowledge.mjs'
 
 const data = normalise(loadRaw())
 const settlement = buildSettlement(loadSettlementRaw())
 const land = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'land.json'), 'utf8'))
 const horizons = horizonFeatures(settlement, land)
 const setCheck = validateSettlement(settlement, data)
+// The knowledge model is bundled with the app instead of being written to public/data. It is checked here so that a broken file stops the build.
+const knowledge = validateKnowledge(loadKnowledgeRaw(), settlement, data)
 const { errors, warnings } = validateAtlas(data)
-errors.push(...setCheck.errors); warnings.push(...setCheck.warnings)
+errors.push(...setCheck.errors, ...knowledge.errors); warnings.push(...setCheck.warnings, ...knowledge.warnings)
 warnings.forEach((w) => console.warn('warning:', w))
 if (errors.length) { errors.forEach((e) => console.error('ERROR:  ', e)); console.error(`\nData build failed: ${errors.length} error(s).`); process.exit(1) }
 // Settlement layer: culture zones, areas and networks. Area shapes (clipped to land) are drawn first, beneath the documented features.

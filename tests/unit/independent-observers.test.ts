@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { answer, atlas, ctx, geometry, land, PLACES, S } from '../fixtures/atlas-world'
 import { copyViewer, editViewer, swapViewers, viewer, type Side } from '../../src/lib/comparison'
 import { resolveViewer } from '../../src/lib/resolveViewer'
-import { DEFAULT_STATE, decodeState, encodeState, type AppState } from '../../src/lib/urlstate'
+import { openView } from '../../src/lib/preferences'
+import { encodeState, type AppState } from '../../src/lib/urlstate'
 import { cultureStrip, isLand, locate } from '../../src/lib/settlement'
 import { comparisonView } from '../../src/components/CompareControls'
 
 const data = { atlas, geometry, land, settlement: S, borders: geometry }
-const open = (hash: string) => comparisonView({ ...DEFAULT_STATE, ...decodeState(hash) }, data, true)
+const open = (hash: string) => comparisonView(openView(hash, id => ctx.index.perspectives.has(id)), data, true)
 const resolve = (s: AppState, side: Side) => resolveViewer(viewer(s,side), data, ctx.index, 'en', {}, false)
 const pair = open('#m=compare&p=rome&y=1834&fg=100.5,13.75&rl=official&b=han-china&fgb=100.5,13.75&kdb=1&rlb=official')
 

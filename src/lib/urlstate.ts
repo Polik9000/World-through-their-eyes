@@ -2,7 +2,7 @@ import { linkable, viewer, type Lens, type Link } from './comparison'
 import { isValidYear, MIN_YEAR, MAX_YEAR } from './years'
 import { encodePos, parsePos, type FigurePos } from './figure'
 import { DEFAULT_ROLE, isRole, type RoleId } from './roles'
-import { DEFAULT_EVIDENCE, isEvidence, isLocalId, type Evidence } from './local'
+import { DEFAULT_EVIDENCE, isEvidence, type Evidence } from './local'
 
 export type Mode = 'known' | 'recon' | 'actual' | 'transmission' | 'compare' | 'journey' | 'worldview'
 export type JourneyView = 'both' | 'location' | 'knowledge'
@@ -113,14 +113,11 @@ export function decodeState(hash: string): Partial<AppState> {
   if (p.get('ch') && /^[a-z0-9-]+$/.test(p.get('ch')!)) { out.chain = p.get('ch'); const n = parseInt(p.get('chs') ?? '0', 10); out.chainStage = Number.isInteger(n) && n >= 0 && n < 50 ? n : 0 }
   if (p.get('sc')) out.scenario = p.get('sc'); if (p.get('scb')) out.scenarioB = p.get('scb')
   if (p.get('st')) { out.story = p.get('st'); const n = parseInt(p.get('ss') ?? '0', 10); out.storyStep = Number.isInteger(n) && n >= 0 ? n : 0 }
-  // Source locks are meaningful only with their matching documentary ID.
-  // Local locks are checked against the dated candidates after data load.
-  const validLock = (id: string | null, perspective: string) =>
-    id && /^[a-z0-9:~_-]{1,90}$/i.test(id) && (isLocalId(id) || id === perspective) ? id : null
+  const validLock = (id: string | null) => id && /^[a-z0-9:~_-]{1,90}$/i.test(id) ? id : null
   const fg = parsePos(p.get('fg'))
   if (fg) {
     out.figure = fg
-    const lock = validLock(p.get('fgp'), out.perspectiveId ?? DEFAULT_STATE.perspectiveId)
+    const lock = validLock(p.get('fgp'))
     if (lock) out.figureLock = lock
   }
   if (fg || out.mode === 'compare') {
@@ -135,7 +132,7 @@ export function decodeState(hash: string): Partial<AppState> {
     const figure = parsePos(p.get('fgb')), lock = p.get('fgpb')
     const role = p.get('rlb'), accessB = p.get('accessb'), evidence = p.get('evb')
     out.observerB = {
-      figure, figureLock: figure && validLock(lock, out.compareB ?? DEFAULT_STATE.compareB),
+      figure, figureLock: figure && validLock(lock),
       role: isRole(role) ? role : out.role ?? DEFAULT_ROLE,
       access: accessB === 'restricted' || accessB === 'connected' || accessB === 'baseline' ? accessB : out.access ?? 'baseline',
       evidence: isEvidence(evidence) ? evidence : out.evidence ?? DEFAULT_EVIDENCE,

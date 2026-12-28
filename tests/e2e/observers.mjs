@@ -49,7 +49,18 @@ try {
         await page.goto(url+'#m=compare&p=rome&y=100&fg=12.5,41.9&rl=merchant&b=han-china&fgb=112.45,34.62&rlb=official')
         await ready()
         await checkFit()
+        if (svg) await page.locator('.toast').waitFor({state:'hidden'})
         await snap('pair')
+        if (!phone) {
+          const pin = await pins.nth(1).boundingBox()
+          const x = pin.x + pin.width/2, y = pin.y + pin.height/2
+          await page.mouse.move(x,y)
+          await page.mouse.down()
+          await page.mouse.move(x-32,y+12,{steps:6})
+          await page.mouse.up()
+          await page.waitForURL(u=>new URLSearchParams(u.hash.slice(1)).get('fgb')!=='112.45,34.62')
+          assert.equal(params().get('fg'),'12.5,41.9')
+        }
         await get('edit-B').click()
         await get('observer-editor').waitFor()
         await snap('edit')
@@ -124,6 +135,10 @@ try {
           await get('compare-gap-B').waitFor()
           assert.equal(params().get('fgb'),'126.58,37.47')
         }
+        await page.goto(url+'#p=greek&y=100&m=known&fg=12.5,41.9&fgp=rome')
+        await get('figure-status').waitFor({state:'attached'})
+        await page.waitForURL(u=>!new URLSearchParams(u.hash.slice(1)).has('fgp'))
+        assert.equal(await get('figure-status').getAttribute('data-status'),'local')
         await page.close()
         console.log('PASS independent observers',lang,theme,svg?'SVG':'WebGL')
       }

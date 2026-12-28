@@ -1,4 +1,5 @@
 import { DEFAULT_STATE, decodeState, encodeState, type AppState } from './urlstate'
+import { isLocalId } from './local'
 import { isValidYear, MIN_YEAR, MAX_YEAR } from './years'
 
 // Storage can throw even on access, e.g. when site data is disabled.
@@ -24,7 +25,15 @@ export function savedView(s: AppState, known: (id: string) => boolean): string |
 }
 
 export function openView(hash: string, known: (id: string) => boolean): AppState {
-  if (!bare(hash)) return { ...DEFAULT_STATE, ...decodeState(hash) }
+  if (!bare(hash)) {
+    const s = { ...DEFAULT_STATE, ...decodeState(hash) }
+    // Preserve the codec's round trip, but discard stale documentary locks
+    // before navigation. Local locks need the dated candidates from figureAt.
+    const stale = (lock: string | null, id: string) => lock && !isLocalId(lock) && lock !== id
+    if (stale(s.figureLock, s.perspectiveId)) s.figureLock = null
+    if (s.observerB && stale(s.observerB.figureLock, s.compareB)) s.observerB.figureLock = null
+    return s
+  }
   const raw = preferences.getItem(VIEW_KEY)
   if (!raw || raw.length > 1024) return firstView
   const view = primaryView({ ...DEFAULT_STATE, ...decodeState(raw) })

@@ -54,6 +54,8 @@ export function positions({ work, data, modern, variant, step, turn }: MapProps)
       if (i === 2) return [320 - .6 * b[6].land, 320 - .8 * b[6].land]
     }
     if (!variant) return d.pin
+    if (work.id === 'tripartite') return [640-d.pin[1],d.pin[0]]
+    if (work.id === 'bamum') return [640-d.pin[0],640-d.pin[1]]
     if (work.id === 'idrisi') return [640 - d.pin[0], 620 - d.pin[1]]
     if ((work.id === 'babylon' || work.id === 'cheonhado') && i === 2) return null
     if (work.id === 'mendoza' && i !== 1) return null
@@ -204,6 +206,12 @@ export function MapPane(props: Props) {
   const x = w * (view.x - .5 / view.k), y = h * (view.y - .5 / view.k)
   const here = modern ? (cs ? 'Dnes' : 'Today') : work.date[lang]
   const alt = modern ? detail.comparison[lang] : variant ? ({
+    tripartite: cs ? 'Sever nahoře, Asie vpravo.' : 'North up, Asia to the right.',
+    bamum: cs ? 'Sever nahoře, východ slunce vpravo.' : 'North up, sunrise on the right.',
+    strabo: cs ? 'Osy bez pláště.' : 'Axes without the cloak.',
+    yuji: cs ? 'Řeky bez sítě.' : 'Rivers without the grid.',
+    mattang: cs ? 'Zvýrazněná dvojice prutů.' : 'One pair of sticks highlighted.',
+    catawba: cs ? 'Značky obcí bez spojů.' : 'Settlement signs without links.',
     babylon: cs ? 'Vodní prstenec bez domyšlených cípů.' : 'Water ring without proposed wedges.',
     idrisi: cs ? 'Schéma otočené severem vzhůru. Afrika je dole.' : 'Diagram rotated north up. Africa is at the bottom.',
     tupaia: cs ? 'Ostrovy bez domyšlených směrů.' : 'Island positions without the proposed bearings.',
@@ -214,7 +222,8 @@ export function MapPane(props: Props) {
   const target = detail.target
   const caption = modern
     ? (med ? (cs ? 'Dnešní délky' : 'Modern longitudes') : globe ? (cs ? 'Dnešní glóbus' : 'Modern globe') : 'Equal Earth')
-    : (work.id === 'idrisi' && variant ? (cs ? 'Otočeno o 180°' : 'Turned 180°') : work.orientation[lang])
+    : (work.id === 'tripartite' && variant ? (cs ? 'Otočeno o 90°' : 'Turned 90°')
+        : (work.id === 'idrisi' || work.id === 'bamum') && variant ? (cs ? 'Otočeno o 180°' : 'Turned 180°') : work.orientation[lang])
   const samples = useMemo(() => probe && sampleGlobes(data.land, turn), [data.land, probe, turn])
   const landHere = samples && (modern ? samples.today : samples.sketch)
   const offscreen = globe && !selected && (!modern || !!target)

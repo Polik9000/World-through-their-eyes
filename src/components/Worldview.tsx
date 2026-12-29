@@ -58,6 +58,12 @@ function Context({ state, author:propsAuthor, name, lang, observer, onChange, on
 }
 
 const pairs: Partial<Record<PlateId, [PlateId, number, string, string]>> = {
+  strabo: ['med', 0, 'Another Mediterranean axis', 'Jiná osa Středomoří'],
+  tripartite: ['behaim', 0, 'See a later globe', 'Prozkoumej pozdější glóbus'],
+  yuji: ['kangnido', 1, 'Which places stand out?', 'Která místa vynikají?'],
+  catawba: ['bamum', 0, 'Another centre of power', 'Jiné centrum moci'],
+  bamum: ['catawba', 0, 'Another diplomatic map', 'Jiná diplomatická mapa'],
+  mattang: ['tupaia', 0, 'Islands with names', 'Ostrovy se jmény'],
   idrisi: ['ptolemy', 0, 'Where did the outlet go?', 'Kam se ztratil průchod?'],
   ptolemy: ['idrisi', 1, 'Find an open ocean', 'Najdi otevřený oceán'],
   kangnido: ['cheonhado', 1, 'Korea in a later atlas', 'Korea v pozdějším atlasu'],
@@ -71,6 +77,12 @@ const pairs: Partial<Record<PlateId, [PlateId, number, string, string]>> = {
 }
 
 const alternates: Partial<Record<PlateId, [string,string]>> = {
+  strabo: ['Hide the cloak', 'Skrýt plášť'],
+  tripartite: ['Turn north up', 'Otočit severem nahoru'],
+  yuji: ['Hide the grid', 'Skrýt síť'],
+  catawba: ['Hide links', 'Skrýt spoje'],
+  bamum: ['Turn north up', 'Otočit severem nahoru'],
+  mattang: ['Highlight one pair', 'Zvýraznit jednu dvojici'],
   idrisi: ['Turn north up', 'Otočit severem nahoru'],
   tupaia: ['Hide proposed bearings', 'Skrýt hypotetické směry'],
   purana: ['Double widths', 'Zdvojnásobit šířky'],

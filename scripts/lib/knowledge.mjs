@@ -10,7 +10,10 @@ const FILES = { statBands: 'stat-bands', statShapes: 'stat-shapes', statSeries: 
 export function loadKnowledgeRaw(dataDir = path.join(ROOT, 'data')) {
   const read = (name) => fs.readFileSync(path.join(dataDir, 'knowledge', name), 'utf8')
   const modern = (name) => JSON.parse(fs.readFileSync(path.join(dataDir, 'settlement', `modern-${name}.json`), 'utf8'))
-  return { ...Object.fromEntries(Object.entries(FILES).map(([key, name]) => [key, JSON.parse(read(name + '.json'))])), csv: read('access-open.csv'), horizons: modern('horizons').map((h) => h.id), modernSources: modern('sources') }
+  const continuity = JSON.parse(read('continuity.json'))
+  const raw = { ...Object.fromEntries(Object.entries(FILES).map(([key, name]) => [key, JSON.parse(read(name + '.json'))])), csv: read('access-open.csv'), horizons: modern('horizons').map((h) => h.id), modernSources: modern('sources') }
+  for (const id of Object.keys(continuity.sources)) if (id in raw.sources) throw Error('Duplicate continuity source ' + id)
+  return { ...raw, origins: continuity.origins, hubs: [...raw.hubs, ...continuity.hubs], sources: { ...raw.sources, ...continuity.sources } }
 }
 
 const ROLES = ['commoner', 'merchant', 'traveller', 'official', 'scholar'], TIERS = ['probable', 'hypothetical'], CONTACTS = ['attested', 'probable', 'hypothetical']
@@ -148,6 +151,18 @@ export function validateKnowledge(raw, S, atlas) {
   }
 
   const L = raw.lineages, linked = new Set()
+  const successors = new Set()
+  for (const o of raw.origins) {
+    const key = o.before + '>' + o.after, w = 'origin transfer ' + key
+    const a = zones.get(o.before), b = zones.get(o.after)
+    if (!a || !b || a.to + (a.to === -1 ? 2 : 1) !== b.from || !L.links.new_rule.includes(key) || successors.has(o.after))
+      err(w, 'needs one consecutive, linked change of government')
+    successors.add(o.after)
+    if (!o.roles.length || o.roles.some(r => !ROLES.includes(r))) err(w, 'needs named roles')
+    if (!o.targets.length || o.targets.some(t => !L.homelands[o.before]?.some(h => h.areas.includes(t) && h.to >= a?.to)))
+      err(w, 'needs a homeland still in use at transition')
+    refs(w, o.refs, true); text(w, o.reason)
+  }
   for (const [cls, c] of Object.entries(L.classes)) { text(`lineage class ${cls}`, c.text); if (!KINDS.includes(c.kind)) err(`lineage class ${cls}`, `unknown kind ${c.kind}`) }
   for (const id of L.newcomers) if (!zones.has(id)) err(`newcomers`, `unknown society ${id}`)
   for (const [cls, pairs] of Object.entries(L.links)) for (const pair of pairs) {

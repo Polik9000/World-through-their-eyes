@@ -1,6 +1,7 @@
 import { atPoint, nationalBands } from "./knowledge/spatial"
 import { benchmarks, exposureYears, nameExposure, schoolProxy } from './knowledge/earlySchool'
-import { windowFor, modernChangeYears as windowYears } from './classicHorizon'
+import { neighbourhood, STEP } from './knowledge/neighbourhood'
+import { pointWindow, modernChangeYears as windowYears } from './classicHorizon'
 import internet from '../../data/knowledge/internet.json'
 import definitions from '../../data/settlement/modern-horizons.json'
 import { MODEL, type AccessRow, type KnowledgeModel } from './knowledge/model'
@@ -8,7 +9,7 @@ import { figuresAt, schoolReach } from './knowledge/schooling'
 import type { AccessScenario } from './local'
 import type { ReconTier } from './resolve'
 import type { RoleId } from './roles'
-import type { Channel, Text, Zone, Pos } from './settlement'
+import type { Channel, Text, Zone, Pos, Settlement } from './settlement'
 import { MAX_YEAR } from './years'
 
 export interface ModernHorizon {
@@ -64,19 +65,73 @@ function schoolReason(model: KnowledgeModel, zone: Zone, row: AccessRow, year:nu
 }
 
 const antarcticStart = (role: RoleId, connected: boolean) => role === 'scholar' || connected ? 1850 : 1915
+// A terminal opportunity to hear a name. Early and late indicators are
+// tested separately. Never interpolate different educational measurements.
+function opportunity(model:KnowledgeModel, area:string, role:RoleId, year:number, connected:boolean) {
+  return !!(year<1950
+    ? schoolProxy(model,area,role,year,connected) ?? nameExposure(model,area,role,year,connected)
+    : schoolReach(model,area,role,year,connected).possible)
+}
+type Limit = 'time' | 'boundary' | 'confidence'
+// Several nearby names may already circulate at the first qualifying
+// observation. For the other names test up to four previous model years.
+// These are scenario delays, not four independent annual observations.
+const delay = (rank:number) => Math.max(0,rank-2)
+function opportunityAge(model:KnowledgeModel, area:string, role:RoleId, year:number, connected:boolean) {
+  let age=-1
+  while(age<delay(definitions.length-1) && opportunity(model,area,role,year-age-1,connected)) age++
+  return age
+}
+// A favourable proxy inside a coarse polygon need not cover its periphery.
+// Require agreement at progressively wider scales for more distant names.
+// A neighbour may only withhold a school estimate or lower its confidence.
+function uncertainty(original:KnowledgeModel, model:KnowledgeModel, zone:Zone, year:number,
+  role:RoleId, connected:boolean, pos?:Pos, S?:Settlement) {
+  const limits=new Map<string,Limit>()
+  if(original.access!==MODEL.access) return limits
+  const field=neighbourhood(zone,pos,S)
+  if(!field) return limits
+  const age=opportunityAge(model,zone.areaIds[0],role,year,connected)
+  const checks=field.probes.map(p=>{
+    const alt=p.zone.areaIds[0], local=atPoint(original,alt,p.pos)
+    return {km:p.km,age:opportunityAge(local,alt,role,year,connected),
+      firm:schoolReach(local,alt,role,year,connected).probable && schoolReach(original,alt,role,year,connected).probable}
+  })
+  for(const [id,rank] of field.order) {
+    const radius=(rank+1)*STEP
+    if(delay(rank)>age) limits.set(id,'time')
+    else if(checks.some(p=>p.km<=radius && p.age<delay(rank))) limits.set(id,'boundary')
+    else if(checks.some(p=>p.km<=radius && !p.firm)) limits.set(id,'confidence')
+  }
+  return limits
+}
+const limitReason = {
+  confidence: text('The stronger estimate depends on which regional or national series is used. We keep this as a possibility.',
+    'Silnější odhad závisí na výběru oblasti či celostátní řady. Povědomí proto připouštíme jen jako možnost.'),
+  time: text('The educational indicator has only recently met the threshold. The model introduces more distant names over several years. The actual date is unknown.',
+    'Ukazatel vzdělání dosáhl prahu teprve nedávno. Vzdálenější názvy model přidává postupně během několika let. Skutečné datum neznáme.'),
+  boundary: text('Nearby statistical or regional estimates disagree or lack data. A national average is too uncertain here to assign this name.',
+    'V okolí se statistické nebo regionální odhady rozcházejí či chybějí. Celostátní průměr zde pro odhad znalosti tohoto názvu nestačí.'),
+}
+
 /** Explain the absence of a current estimate without turning a data gap into forgetting. */
-export function schoolGap(zone: Zone, year: number, role: RoleId, connected: boolean, id: string, model: KnowledgeModel = MODEL, pos?: Pos): { reason: Text; support: 'modelled' | 'missing'; refs: string[] } | null {
+export function schoolGap(zone: Zone, year: number, role: RoleId, connected: boolean, id: string, model: KnowledgeModel = MODEL, pos?: Pos, S?: Settlement): { reason: Text; support: 'modelled' | 'missing'; refs: string[] } | null {
   if (!definitions.some(d => d.id === id) || year < 1801 || year > MAX_YEAR) return null
   if (id === 'horizon-antarctica' && year < antarcticStart(role, connected)) return { support: 'modelled', refs: ['mh-antarctica'], reason: text(
     'After the coastal surveys of 1840–41 the model allows readers of voyages from 1850 and others from 1915.',
     'Po průzkumu pobřeží v letech 1840–41 model počítá se čtenáři cestopisů od roku 1850 a s ostatními od roku 1915.') }
+  const original=model
   model = atPoint(model,zone.areaIds[0],pos)
   const area = zone.areaIds[0], row = figuresAt(model, area, year)
   const target = definitions.find(d=>d.id===id)!
   const channel = schoolProxy(model,area,role,year,connected) ?? nameExposure(model,area,role,year,connected)
   if ((channel && id !== 'horizon-antarctica') || (row && schoolReach(model,area,role,year,connected).possible)) {
-    const start = regionByArea.has(area) ? windowFor(zone,target,role,connected).possible : -Infinity
-    if (year >= start) return null
+    const start = regionByArea.has(area) ? pointWindow(zone,target,role,connected,pos,S).possible : -Infinity
+    if (year >= start) {
+      const limit=uncertainty(original,model,zone,year,role,connected,pos,S).get(id)
+      if (!limit || limit==='confidence') return null
+      return {support:'modelled',refs:[...(channel?.refs ?? schoolReason(model,zone,row!,year).refs),'kn-stat-map'],reason:limitReason[limit]}
+    }
     return {support:'modelled',refs:channel?.refs ?? schoolReason(model,zone,row!,year).refs,reason:text(
       'The regional scenario allows this destination from '+start+'. Earlier awareness is uncertain.',
       'Regionální scénář zahrnuje tento cíl od roku '+start+'. Dřívější povědomí je nejisté.')}
@@ -120,7 +175,7 @@ function context(year:number): { summary: Text; refs: string[] } {
   }
 }
 
-export function modernHorizon(zone:Zone, year:number, role:RoleId, access:AccessScenario, channels: Channel[] = [], model: KnowledgeModel = MODEL, pos?: Pos): ModernHorizon | null {
+export function modernHorizon(zone:Zone, year:number, role:RoleId, access:AccessScenario, channels: Channel[] = [], model: KnowledgeModel = MODEL, pos?: Pos, S?: Settlement): ModernHorizon | null {
   if (year < 1801 || year > MAX_YEAR || year < zone.from || year > zone.to || access === 'restricted') return null
   const { summary, refs: contextRefs } = context(year)
   const connected = access === 'connected'
@@ -132,17 +187,19 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
   const statistics = possible && schoolReason(model, zone, possible.row, year)
   const proxy = !statistics && (schoolProxy(model, zone.areaIds[0], role, year, connected)
     ?? nameExposure(model, zone.areaIds[0], role, year, connected))
+  const limits = statistics || proxy ? uncertainty(original,model,zone,year,role,connected,pos,S) : null
   const active = channels.filter(c => c.from <= year && year <= c.to && ((connected && !c.event) || !!c.roles[role]))
   const areas: ModernHorizon['areas'] = []
   for (const target of definitions) {
     const polar = target.id === 'horizon-antarctica'
     const from = antarcticStart(role, connected)
     const firmFrom = connected || ['scholar','official','merchant'].includes(role) ? 1915 : 1972
-    const timing = windowFor(zone,target,role,connected)
+    const timing = pointWindow(zone,target,role,connected,pos,S)
     const dated = regionByArea.has(zone.areaIds[0])
-    const eligible = !dated || year >= timing.possible
+    const limit=limits?.get(target.id)
+    const eligible = (!dated || year >= timing.possible) && (!limit || limit==='confidence')
     const current = statistics && eligible && (!polar || year >= from) ? statistics : null
-    const firm = !!(current && probable && ceiling && (!dated || year >= timing.probable) && (!polar || year >= firmFrom))
+    const firm = !!(current && probable && ceiling && !limit && (!dated || year >= timing.probable) && (!polar || year >= firmFrom))
     const publication = active.find(c => c.targets.includes(target.id) && c.site && c.context)
     const channel = active.find(c => !c.event && c.targets.some(id => regionByArea.get(id) === target))
     const report = publication ?? channel
@@ -158,7 +215,9 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
         'Zpráva „' + report!.name.cs + '“ mohla zmínit i širší oblast.'),
       refs: report!.refs,
     }
-    const reason = current && basis === current && !firm && probable && dated && year < timing.probable
+    const reason = basis===current && probable && limit==='confidence'
+      ? text(basis.reason.en+' '+limitReason.confidence.en,basis.reason.cs+' '+limitReason.confidence.cs)
+      : current && basis === current && !firm && probable && dated && year < timing.probable
       ? text(basis.reason.en+' Regional timing still limits this to a hypothesis.',
           basis.reason.cs+' Podle regionálního scénáře zatím připouštíme jen hypotézu.')
       : basis.reason
@@ -169,7 +228,7 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
 }
 
 // A new observation, its expiry and the polar cut-offs can all change the result.
-export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessScenario, model: KnowledgeModel = MODEL, pos?: Pos): number[] {
+export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessScenario, model: KnowledgeModel = MODEL, pos?: Pos, S?: Settlement): number[] {
   if (zone.to < 1801 || access === 'restricted') return []
   model = atPoint(model,zone.areaIds[0],pos)
   const years = new Set([1947,1949,1950,1956,1964,1972,1975,1998,...Array.from({length:27},(_,i)=>2000+i)])
@@ -182,7 +241,7 @@ export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessSce
   for (const y of exposureYears(area,data?.statCode)) {
     if (!selected || !access || nameExposure(model,area,role,y,connected) || nameExposure(model,area,role,y-1,connected)) years.add(y)
   }
-  for (const y of windowYears(zone,selected,access)) {
+  for (const y of windowYears(zone,selected,access,pos,S)) {
     if (y >= 1950 || old || nameExposure(model,area,role,y,connected)) years.add(y)
   }
   for (const row of data?.series ?? []) {
@@ -191,6 +250,23 @@ export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessSce
     if (row.decade < 1920) {
       if (!selected || selected === 'scholar' || access === 'connected') years.add(1850)
       years.add(1915)
+    }
+  }
+  // Point-specific support can change in a neighbouring series, including
+  // when the local series is unchanged. Record the staggered activation years.
+  const field=neighbourhood(zone,pos,S)
+  if (field) {
+    const inputs=[{area,model},...field.probes.map(p=>({area:p.zone.areaIds[0],model:atPoint(MODEL,p.zone.areaIds[0],p.pos)}))]
+    for(const input of inputs){
+      const series=input.model.access[input.area]
+      const dates=[series?.from ?? 1870,...benchmarks,...exposureYears(input.area,series?.statCode),
+        ...Array.from({length:8},(_,i)=>1950+i*10)]
+      const supported=(y:number)=>opportunity(input.model,input.area,role,y,connected)
+      for(const y of dates) {
+        years.add(y)
+        if(!selected || !access || (supported(y) && !supported(y-1)))
+          for(let i=1;i<=delay(definitions.length-1);i++) years.add(y+i)
+      }
     }
   }
   return [...years].filter(y => y >= Math.max(1801, zone.from) && y <= zone.to && y <= MAX_YEAR).sort((a,b)=>a-b)

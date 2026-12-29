@@ -11,9 +11,9 @@ import { camera, distances, eastOfCalpe, focusPin, globePins, lands, medProjecti
 import { DEFAULT_STATE, decodeState, encodeState } from '../../src/lib/urlstate'
 
 describe('The work is a separate source, never a set of observer claims', () => {
-  it('orders ten named works and covers thirty bilingual questions', () => {
-    expect(new Set(witnesses.map(w => w.id)).size).toBe(10)
-    expect(witnesses.map(w => w.orderYear)).toEqual([-550,150,400,1154,1402,1482,1492,1541,1769,1874])
+  it('orders sixteen works and traditions covering forty-eight bilingual questions', () => {
+    expect(new Set(witnesses.map(w => w.id)).size).toBe(16)
+    expect(witnesses.map(w => w.orderYear)).toEqual([-550,20,150,400,900,1136,1154,1402,1482,1492,1541,1721,1769,1874,1916,1958])
     for (const w of witnesses) {
       expect(w.details).toHaveLength(3)
       expect(w.sources.every(s => s.title && s.locator && s.url.startsWith('https://'))).toBe(true)
@@ -44,10 +44,10 @@ describe('The work is a separate source, never a set of observer claims', () => 
     expect(relatedWork(witnesses,{figure:{lon:-99.13,lat:19.43},year:1325,author:null})).toBeUndefined()
     expect(relatedWork(witnesses,{figure:{lon:-99.13,lat:19.43},year:1542,author:null})?.id).toBe('mendoza')
   })
-  it('matches only six local keys and three dated author perspectives in the atlas', () => {
+  it('matches only nine local keys and three dated author perspectives in the atlas', () => {
     const catalogue = JSON.parse(readFileSync('public/data/atlas.json', 'utf8'))
     const sites = witnesses.filter(w=>w.contextKey)
-    expect(sites).toHaveLength(6)
+    expect(sites).toHaveLength(9)
     expect(sites.filter(w=>w.contextKey?.author)).toHaveLength(3)
     for (const w of sites) {
       const {years:[from,to], site:[lon,lat], author} = w.contextKey!

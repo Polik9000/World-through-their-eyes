@@ -1,0 +1,10 @@
+{
+  "sources": {
+    "kn-quebec-heritage": {"title":"Canadian Museum of History · Virtual Museum of New France, Heritage, opening paragraphs", "url":"https://www.historymuseum.ca/virtual-museum-of-new-france/heritage/"}
+  },
+  "origins": [
+    {"before":"new-france","after":"st-lawrence-british","roles":["commoner","merchant","traveller","scholar"],"targets":["gaul-france"],"refs":["kn-quebec-heritage","kn-new-france"],
+      "reason":{"en":"The change to British rule disrupted Atlantic networks. Some local families of French origin may still have spoken of France. The model makes no assumption that the old trade or administration continued.","cs":"Přechod pod britskou správu narušil zámořské vazby. Některé místní rodiny francouzského původu mohly o Francii dál mluvit. Trvání dřívějšího obchodu ani správy nepředpokládáme."}}
+  ],
+  "hubs": []
+}

@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url)
 const server = await preview({ preview: { host:'127.0.0.1', port:4199 } })
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH, args:['--disable-webgl']})
 const errors = []
-const works = ['babylon','med','purana','idrisi','kangnido','ptolemy','behaim','mendoza','tupaia','cheonhado']
+const works = ['babylon','strabo','med','purana','tripartite','yuji','idrisi','kangnido','ptolemy','behaim','mendoza','catawba','tupaia','cheonhado','bamum','mattang']
 try {
   for (const [width,height,lang] of [[1440,900,'en'],[360,800,'cs']]) {
     const phone = width < 600
@@ -159,7 +159,7 @@ try {
         }
       }
       await page.setViewportSize({width,height})
-      await root.locator('.wv-time button').nth(3).click()
+      await root.locator('.wv-time button').nth(works.indexOf('idrisi')).click()
       assert.equal(await active(),'idrisi')
       await get('modern').click()
       await get('related').click()
@@ -184,7 +184,7 @@ try {
     await page.waitForURL(/y=1541&m=known/)
     await page.getByTestId('figure-pawn').waitFor()
     await page.close()
-    console.log('PASS Worldview',width,lang,'10 works, shared rotation, controls, context, links, layout and axe')
+    console.log('PASS Worldview',width,lang,'16 works, shared rotation, controls, context, links, layout and axe')
   }
   assert.deepEqual(errors,[])
 } finally { await browser.close(); await server.close() }

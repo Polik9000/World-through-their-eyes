@@ -25,7 +25,7 @@ const unique = (refs: string[]) => [...new Set(refs)]
 // The date is a scenario threshold, never an attestation. The distance is
 // between coarse reference points. No household, border or journey is inferred.
 // Contexts, limitations and the full parameters are recorded in docs/MODERN.md.
-function windowFor(zone: Zone, target: Region, role: RoleId, connected: boolean) {
+export function windowFor(zone: Zone, target: Region, role: RoleId, connected: boolean) {
   const [west,south,east,north] = zone.bbox
   const local = intersects(zone, target.areas)
   const distance = haversineKm({lon:(west+east)/2,lat:(south+north)/2}, {lon:target.label[0],lat:target.label[1]})

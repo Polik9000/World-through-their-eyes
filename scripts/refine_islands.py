@@ -48,6 +48,10 @@ for anchor, tolerance in [(Point(47, -19), .006), (Point(-97, 39), .035), (Point
 # The same 10m source worldwide would quintuple the basemap and displace
 # previously audited sites (including Mombasa and Nome).
 windows = [
+    (72, 18, 73.5, 20),   # Mumbai and the Konkan coast
+    (-74.6, 40.3, -73.3, 41.1), # New York Harbor and Long Island Sound
+    (-59, -35.5, -56, -34), # Rio de la Plata
+    (-158.4, 21.1, -157.5, 21.8), # Oahu
     (124, 35, 128, 39),    # Yellow Sea / Han estuary
     (49, 25, 55, 30),      # northern Gulf
     (11, 44, 14, 46),      # northern Adriatic

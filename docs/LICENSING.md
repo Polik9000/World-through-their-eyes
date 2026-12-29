@@ -76,3 +76,9 @@ Contributions are accepted under the same terms as the part they change: MIT for
 ## Not legal advice
 
 This describes the project's intent. It is not legal advice, and no lawyer has reviewed it.
+
+### Historical Coverage 2.0
+
+* The four additional coastal windows use the existing public-domain Natural Earth 1:10m land revision. The checksum, window bounds, clipping and rounding are in [refine_islands.py](../scripts/refine_islands.py). The shared land file drives rendering, clipping and hit testing.
+* [Early schooling](../src/lib/knowledge/earlySchool.ts) contains editorial threshold dates derived from selected facts in OECD, *How Was Life? Global Well-being since 1820* (2014), ch. 5, table 5.5, p. 96, credited there to Clio-Infra ([OECD edition](https://www.oecd.org/content/dam/oecd/en/publications/reports/2014/10/how-was-life_g1g43e0f/9789264214262-en.pdf#page=98)). No table, chart or national data series is redistributed. OECD content retains its own terms.
+* [Source records](../data/knowledge/sources.json) from kn-early-school through kn-hawaii-recent identify the works and locators for the [coverage audit](audits/HISTORICAL_COVERAGE_V2.md). The atlas supplies original bilingual summaries, geographic approximations and hypotheses under its existing CC BY 4.0 data licence. Third-party articles, maps, translations, photographs and scans are linked only and retain their original rights. The additional audience links reuse existing citations to Cadamosto and Brazilian decree 2054. The audit scripts use the project's MIT licence.

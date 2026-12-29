@@ -6,7 +6,7 @@ import path from 'node:path'
 import { compile, render } from '../knowledge/modern-access.mjs'
 import { ROOT } from './data.mjs'
 
-const FILES = { internet: 'internet', audiences: 'audiences', parameters: 'parameters', legs: 'legs', apart: 'apart', hubs: 'hubs', lineages: 'lineages', communities: 'communities', carriers: 'carriers', losses: 'losses', access: 'modern-access', countries: 'area-countries', sources: 'sources' }
+const FILES = { exposure: 'global-school', internet: 'internet', audiences: 'audiences', parameters: 'parameters', legs: 'legs', apart: 'apart', hubs: 'hubs', lineages: 'lineages', communities: 'communities', carriers: 'carriers', losses: 'losses', access: 'modern-access', countries: 'area-countries', sources: 'sources' }
 export function loadKnowledgeRaw(dataDir = path.join(ROOT, 'data')) {
   const read = (name) => fs.readFileSync(path.join(dataDir, 'knowledge', name), 'utf8')
   const modern = (name) => JSON.parse(fs.readFileSync(path.join(dataDir, 'settlement', `modern-${name}.json`), 'utf8'))
@@ -105,6 +105,20 @@ export function validateKnowledge(raw, S, atlas) {
   }
 
   const hubIds = new Set(S.channels.map((c) => c.id).filter(Boolean))
+  for (const [area,steps] of Object.entries(raw.exposure)) {
+    const meta = raw.countries[area]
+    let last = 1870
+    if (!meta || meta.partial || !Array.isArray(steps) || !steps.length) {
+      err(area,'invalid early exposure area')
+      continue
+    }
+    for (const step of steps) {
+      const [y,band] = Array.isArray(step) ? step : []
+      if (!Number.isInteger(y) || y%5 || y<=last || y>1945 || y<(meta.from??1870) ||
+          ![0,1,2,3].includes(band) || step.length!==2) err(area,'invalid early exposure step')
+      last=y
+    }
+  }
   for (const h of raw.hubs) {
     const w = `centre ${h.id}`
     if (!slug(h.id) || hubIds.has(h.id)) err(w, 'missing or duplicate id')
@@ -222,7 +236,7 @@ export function validateKnowledge(raw, S, atlas) {
     if (render(compile(raw.csv, raw.countries)) !== render(raw.access)) err('access', 'modern-access.json does not match its sources. Run node scripts/knowledge/modern-access.mjs')
   } catch (error) { err('access', error.message) }
 
-  refs('communications',['kn-early-school','kn-internet','kn-relays','kn-site-india'],true)
+  refs('communications',['kn-early-school','kn-global-school','kn-kozenn','kn-internet','kn-relays','kn-site-india'],true)
   const codes = new Set(Object.values(raw.countries).flatMap(a=>a.countries))
   for (const iso of codes) if (!raw.internet.series[iso]) err('internet','missing country '+iso)
   for (const [iso,rows] of Object.entries(raw.internet.series)) {

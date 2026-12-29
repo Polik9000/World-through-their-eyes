@@ -1,0 +1,202 @@
+{
+  "pacific-northwest": [
+    [1875,3]
+  ],
+  "california-great-basin": [
+    [1875,3]
+  ],
+  "northern-plains": [
+    [1890,3]
+  ],
+  "southern-plains": [
+    [1890,3]
+  ],
+  "southwest": [
+    [1910,3]
+  ],
+  "great-lakes": [
+    [1875,3]
+  ],
+  "northeast-woodlands": [
+    [1875,3]
+  ],
+  "mid-atlantic": [
+    [1875,3]
+  ],
+  "mississippi-valley": [
+    [1875,3]
+  ],
+  "southeast-woodlands": [
+    [1875,3]
+  ],
+  "northwest-mexico": [
+    [1885,1],
+    [1910,2],
+    [1945,3]
+  ],
+  "central-mexico": [
+    [1885,1],
+    [1910,2],
+    [1945,3]
+  ],
+  "oaxaca-veracruz": [
+    [1885,1],
+    [1910,2],
+    [1945,3]
+  ],
+  "maya-yucatan": [
+    [1900,1],
+    [1915,2]
+  ],
+  "central-america": [
+    [1905,1],
+    [1915,2]
+  ],
+  "greater-antilles": [
+    [1940,1]
+  ],
+  "lesser-antilles": [
+    [1875,1],
+    [1895,2],
+    [1920,3]
+  ],
+  "caribbean-south-coast": [
+    [1910,1],
+    [1940,2]
+  ],
+  "northern-andes": [
+    [1900,1],
+    [1910,2],
+    [1940,3]
+  ],
+  "central-andes": [
+    [1925,1],
+    [1935,2]
+  ],
+  "guianas-orinoco": [
+    [1910,1],
+    [1940,2]
+  ],
+  "atlantic-brazil": [
+    [1905,1],
+    [1925,2]
+  ],
+  "brazilian-interior": [
+    [1905,1],
+    [1925,2]
+  ],
+  "chaco-pampas": [
+    [1905,1],
+    [1915,2],
+    [1930,3]
+  ],
+  "chile-south-andes": [
+    [1880,1],
+    [1905,2],
+    [1915,3]
+  ],
+  "patagonia": [
+    [1885,1],
+    [1910,2],
+    [1920,3]
+  ],
+  "iberia": [
+    [1890,1],
+    [1920,2]
+  ],
+  "gaul-france": [
+    [1875,1],
+    [1885,2],
+    [1900,3]
+  ],
+  "british-isles": [
+    [1875,1],
+    [1890,2],
+    [1915,3]
+  ],
+  "scandinavia": [
+    [1905,2],
+    [1925,3]
+  ],
+  "iceland-faroe": [
+    [1875,1],
+    [1885,2],
+    [1915,3]
+  ],
+  "italy": [
+    [1890,1],
+    [1905,2],
+    [1930,3]
+  ],
+  "central-europe": [
+    [1875,2],
+    [1905,3]
+  ],
+  "balkans-greece": [
+    [1930,1],
+    [1945,2]
+  ],
+  "northern-russia": [
+    [1910,1],
+    [1925,2],
+    [1940,3]
+  ],
+  "east-african-lakes": [
+    [1935,1]
+  ],
+  "southern-africa": [
+    [1940,1]
+  ],
+  "anatolia": [
+    [1935,1]
+  ],
+  "levant": [
+    [1935,1]
+  ],
+  "indus-punjab": [
+    [1925,1]
+  ],
+  "ganges": [
+    [1930,1]
+  ],
+  "deccan-south-india": [
+    [1925,1]
+  ],
+  "sri-lanka": [
+    [1910,1],
+    [1920,2],
+    [1930,3]
+  ],
+  "manchuria-amur": [
+    [1945,2]
+  ],
+  "north-china": [
+    [1945,2]
+  ],
+  "south-china": [
+    [1945,2]
+  ],
+  "japan": [
+    [1875,1],
+    [1895,2],
+    [1910,3]
+  ],
+  "maritime-southeast-asia": [
+    [1930,1]
+  ],
+  "philippines": [
+    [1920,1],
+    [1930,2]
+  ],
+  "southeast-australia": [
+    [1875,2],
+    [1885,3]
+  ],
+  "southwest-australia": [
+    [1875,2],
+    [1885,3]
+  ],
+  "new-zealand": [
+    [1875,3]
+  ]
+}

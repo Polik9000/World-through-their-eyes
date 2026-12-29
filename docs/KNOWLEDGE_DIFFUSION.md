@@ -1,5 +1,9 @@
 # How knowledge arises, travels, lasts and ends / Jak znalost vzniká, putuje, trvá a končí
 
+[Globalization 2.0](GLOBALIZATION.md) adds indirect name exposure from paired 1870–1945 schooling estimates. Both possible and probable regional dates also constrain the statistics from 1950 onwards. The older eight-country scenario still takes priority when available. [Measurements and limitations](audits/GLOBAL_RESULTS.md) include increased discontinuities at regional borders.
+
+[Globalizace 2.0](GLOBALIZATION.md) přidává možnost nepřímého šíření názvů podle dvojic odhadů vzdělání z let 1870–1945. Od roku 1950 omezují statistické odhady oba regionální termíny. Původní scénář pro osm zemí má nadále přednost, pokud je dostupný. [Měření](audits/GLOBAL_RESULTS.md) ukazuje i větší rozdíly na hranicích oblastí.
+
 English first, [česky níže](#česky). See the [current evaluation](audits/PR24_HISTORICAL_REVISION.md), [prior independent audit](audits/PR24_INDEPENDENT_AUDIT.md) and [initial development report](audits/KNOWLEDGE_MODEL_REPORT.md).
 
 ## English

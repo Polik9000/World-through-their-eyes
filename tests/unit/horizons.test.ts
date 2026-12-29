@@ -137,7 +137,7 @@ describe('Modern mass information is separate from settlement and certified know
     const zones = S.zones.filter(z=>z.from===1801)
     expect(zones.every(z=>z.areaIds.length===1)).toBe(true)
     const n = (year:number)=>zones.filter(z=>modernHorizon(z,year,'commoner','baseline')).length
-    expect([n(1900),n(1920),n(1940)]).toEqual([9,9,10])
+    expect([n(1900),n(1920),n(1940)]).toEqual([11,18,24])
     expect(n(1950)).toBeLessThan(n(1970))
     expect(n(1970)).toBeLessThan(n(2000))
     expect(covered({lon:31.24,lat:30.04},1950)).toBe(0)

@@ -35,7 +35,9 @@ V nabídce **Zobrazení mapy** vyber **Historická představa světa 2.0 · Beta
 
 ### What changes after 1800?
 
-The default view uses regional calendars. The optional beta uses [limited school-map scenarios from 1870](docs/audits/HISTORICAL_COVERAGE_V2.md), decade estimates from 1950 and dated internet context from 2000. It can miss real connections. In a [locked comparison](docs/audits/PR24_HISTORICAL_REVISION.md) the beta reproduced the intended region, confidence band and type of transmission in **7 of 17** positive probes, unchanged from the audited branch. The [earlier audit](docs/audits/PR24_INDEPENDENT_AUDIT.md) records the starting point.
+The default view uses regional calendars. The optional beta uses [school and indirect exposure scenarios from 1870](docs/GLOBALIZATION.md), decade estimates from 1950 and dated internet context from 2000. It can miss real connections. In a [locked comparison](docs/audits/PR24_HISTORICAL_REVISION.md) the beta reproduced the intended region, confidence band and type of transmission in **7 of 17** positive probes, unchanged from the audited branch. The [earlier audit](docs/audits/PR24_INDEPENDENT_AUDIT.md) records the starting point.
+
+**Globalization 2.0** · [Grafy a kontrolní sada](docs/audits/GLOBAL_RESULTS.md). V detailu panáčka rozbalte „Jak podrobná mohla být znalost?“. Zkuste Prahu v letech 1949 a 1950 s přenosem znalostí. Časový skok se zmenšil, rozdíly těsně u hranic modelových regionů se zvětšily. [Metoda, zdroje a omezení](docs/GLOBALIZATION.md).
 
 Place the figure in Rome at 12.5° E, 41.9° N. Try 1900, 1950 and 2000. Cyan means that a source of general information could introduce the existence of a continent. Knowledge of specific places requires a separate explanation. Open the figure details and change access to news to test that assumption. Read about the [regional information model](docs/MODERN.md), [local perspective](docs/LOCAL_PERSPECTIVE.md) and [how knowledge travels, lasts and ends](docs/KNOWLEDGE_DIFFUSION.md).
 

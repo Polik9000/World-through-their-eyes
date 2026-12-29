@@ -274,6 +274,9 @@ export const releaseCases: typeof CASES = CASES.map(([title, rows]) => [title, r
   ]
   if (row[5] !== 'legacy calibration at a410e3c') return [row]
   return years.map((y): Row => {
+    if ((y === 1950 && ['London','Rome','Kyoto'].includes(place)) || (place === 'Cusco' && y === 1970))
+      return [place,[y],roles,targets,'hypothetical information','schooling alone precedes the stronger regional window']
+    if (place === 'Rome' && y === 1930) return [place,[y],roles,targets,'hypothetical information','Lee & Lee name exposure, independently of WIC']
     if (y < 1950) return [place,[y],roles,targets,'no','no statistical backdating before the open series']
     if (place === 'Timbuktu' && y === 1950) return [place,[y],roles,targets,'no','schooling below the threshold']
     if (place === 'Addis Ababa' && y === 1980) return [place,[y],roles,targets,'hypothetical information','WIC now covers this decade']

@@ -283,5 +283,14 @@
   "kn-tasman-west": {"title": "Australian Department of Foreign Affairs and Trade, New Zealand country brief · people-to-people links", "url": "https://www.dfat.gov.au/geo/new-zealand/new-zealand-country-brief"},
   "kn-hawaii-air": {"title": "Hawaiʻi State Data Book 1976, section 7 · origins in 1975", "url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db1976/DB1976_final.pdf#page=102"},
   "kn-hawaii-series": {"title": "Hawaiʻi DBEDT, Quarterly Statistical and Economic Report 2022 Q4, table D-7 · arrivals from Japan", "url": "https://files.hawaii.gov/dbedt/economic/data_reports/qser/qser-2022q4.pdf#page=87"},
-  "kn-hawaii-recent": {"title": "Hawaiʻi Tourism Authority, January 2026 board meeting · arrival markets, Japan", "url": "https://hta.hawaii.gov/wp-content/uploads/2026/07/handout-08-monthly-highlights-for-board-meeting-january-29-2026.pdf#page=4"}
+  "kn-hawaii-recent": {"title": "Hawaiʻi Tourism Authority, January 2026 board meeting · arrival markets, Japan", "url": "https://hta.hawaii.gov/wp-content/uploads/2026/07/handout-08-monthly-highlights-for-board-meeting-january-29-2026.pdf#page=4"},
+  "kn-global-school": {"title": "Lee & Lee (2016), Human Capital in the Long Run, via OWID 809139 · estimated schooling ages 15–64, 1870–1945", "url": "https://ourworldindata.org/grapher/mean-years-of-schooling-long-run"},
+  "kn-kozenn": {"title": "Austria-Forum · Kozenn Schulatlas, Wien und Olmüz, 1861, catalogue", "url": "https://austria-forum.org/web-books/en/kozennschulatla00de1861iicm"},
+  "kn-cape-rule": {"title": "South African History Online · Political changes from 1750 to 1820, first occupation and India route", "url": "https://sahistory.org.za/article/political-changes-1750-1820"},
+  "kn-edo-reports": {"title": "National Diet Library · Dutch Factory on Deshima, Dutch News Reports and restricted readership", "url": "https://www.ndl.go.jp/nichiran/e/s1/s1_2.html"},
+  "kn-zoy": {"title": "Ghana Broadcasting Corporation · GBC, still a strategic State asset, opening paragraphs", "url": "https://www.gbcghanaonline.com/news/gbc-anniversary-2/2023/4/"},
+  "kn-nelson-wire": {"title": "Te Ara · New Zealand cable, Botany Bay, opening traffic and news", "url": "https://teara.govt.nz/en/artwork/22004/new-zealand-cable-botany-bay"},
+  "kn-pashto": {"title": "Prasar Bharati · Akashwani, External Services, October 1939", "url": "https://prasarbharati.gov.in/akashwani/"},
+  "kn-deshima": {"title": "National Diet Library · Dejima, Dutch trade from 1641", "url": "https://www.ndl.go.jp/en/landmarks/sights/dejima"},
+  "kn-moscow-entry": {"title": "Presidential Library · intercepted letter of a French officer, Moscow, 20 September 1812, archival description", "url": "https://www.prlib.ru/item/357197"}
 }

@@ -3,6 +3,7 @@
 export const en = {
   modeWorldview: "Historical Worldview 2.0 · Beta",
   modeWorldviewHint: "Turn Behaim’s globe or test Ptolemy’s intervals. Explore ten works alongside modern geography.",
+  depthRegion: "Estimates use broad regions. Crossing a boundary can change the data available even between nearby places. A blank continent may mean missing evidence.",
   depthTitle: "How much could they know?",
   depthMap: "Approximate position available on a specific map",
   depthPlaces: "Individual places and regions mentioned or known",

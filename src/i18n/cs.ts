@@ -4,6 +4,7 @@ import type { Key } from './en'
 export const cs: Partial<Record<Key, string>> = {
   modeWorldview: "Historická představa světa 2.0 · Beta",
   modeWorldviewHint: "Otáčejte Behaimovým glóbem nebo zkuste Ptolemaiovy vzdálenosti. Deset předloh vedle dnešní mapy.",
+  depthRegion: "Odhad vychází z širokých oblastí. Při překročení hranice se mohou změnit dostupná data i mezi blízkými místy. Nevybarvený světadíl může znamenat mezeru v podkladech.",
   depthTitle: "Jak podrobná mohla být znalost?",
   depthMap: "Přibližná poloha dostupná na konkrétní mapě",
   depthPlaces: "Zmíněná či známá místa a oblasti",

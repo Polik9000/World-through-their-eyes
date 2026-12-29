@@ -1,5 +1,9 @@
 # Continental awareness after 1800
 
+[Globalization 2.0](GLOBALIZATION.md) adds indirect name exposure from paired 1870–1945 schooling estimates. Both possible and probable regional dates also constrain the statistics from 1950 onwards. The older eight-country scenario still takes priority when available. [Measurements and limitations](audits/GLOBAL_RESULTS.md) include increased discontinuities at regional borders.
+
+[Globalizace 2.0](GLOBALIZATION.md) přidává možnost nepřímého šíření názvů podle dvojic odhadů vzdělání z let 1870–1945. Od roku 1950 omezují statistické odhady oba regionální termíny. Původní scénář pro osm zemí má nadále přednost, pokud je dostupný. [Měření](audits/GLOBAL_RESULTS.md) ukazuje i větší rozdíly na hranicích oblastí.
+
 **Two settings.** The default uses the original [editorial windows](../data/settlement/modern-windows.json) with role, approximate distance, local exceptions and polar timing in [classicHorizon.ts](../src/lib/classicHorizon.ts). These are scenario dates. The statistical method below is exclusive to the optional beta. Both accept explicitly targeted local reports. [Six benchmark years and five roles](audits/knowledge-model/modern-grid.md) are measured separately for main, the audited branch, the new default and the new beta.
 
 From 2000 the beta can append ITU national internet use to the explanation of an education estimate. Select the most recent observation per country no later than the observer year, at most two years old, and show the dates, country count and range. This indicator covers the population, while the education indicators cover ages 15 and up. Do not mix their denominators. It has no effect on a tier or target and cannot fill a schooling gap. At 2026 no observation later than 2025 is available. The separate school estimate still uses the 2020 decade row.

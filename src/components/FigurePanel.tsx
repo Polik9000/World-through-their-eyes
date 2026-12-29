@@ -80,6 +80,9 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
         {obs.counts.withheld > 0 && <p className="note" data-testid="figure-withheld">{t('fgWithheld').replace('{n}', String(obs.counts.withheld))}</p>}
         {depth && <details data-testid="geographic-depth">
           <summary>{t('depthTitle')}</summary>
+          {diffusion && obs.year >= 1870 && <p className="note" data-testid="depth-region">
+            <b>{list(obs.zone.areaIds)}</b> · {t('depthRegion')}
+          </p>}
           <p>{t('scopeAwareness')} · {list(depth.names,7) || '—'}</p>
           <p>{t('depthMap')} · {list(depth.maps,7) || '—'}</p>
           <p>{t('depthPlaces')} · {depth.places.length}</p>

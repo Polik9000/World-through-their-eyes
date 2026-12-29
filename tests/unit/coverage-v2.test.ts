@@ -45,3 +45,19 @@ it('keeps new group records hypothetical, local and role-specific', () => {
     }
   }
 })
+
+it('separates reports from missing national statistics in Greenland', () => {
+  const pos={lon:-45.5,lat:60.98}
+  const zone=ctx.S.zones.find(z=>z.id==='regional:greenland-coast:1801')!
+  expect(modernHorizon(zone,2026,'commoner','baseline')).toBeNull()
+  for (const classic of [true,false]) for (const year of [1975,2000,2026]) {
+    const at = (strict:boolean) => figureAt({...ctx,classic},land,pos,year,'commoner',strict?'attested':'reconstruction','en',null,false).observer!
+    expect(at(false).resolution.features.get('area-scandinavia')?.tier).toBe('hypothetical')
+    expect(at(true).resolution.features.has('area-scandinavia')).toBe(false)
+    if (!classic) {
+      const area=at(false).horizon?.areas.find(a=>a.id==='horizon-europe')
+      expect(area?.tier).toBe('hypothetical')
+      expect(area?.refs).toContain(year===1975?'kn-greenland-pupils':'kn-greenland-government')
+    }
+  }
+})

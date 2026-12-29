@@ -292,5 +292,9 @@
   "kn-nelson-wire": {"title": "Te Ara · New Zealand cable, Botany Bay, opening traffic and news", "url": "https://teara.govt.nz/en/artwork/22004/new-zealand-cable-botany-bay"},
   "kn-pashto": {"title": "Prasar Bharati · Akashwani, External Services, October 1939", "url": "https://prasarbharati.gov.in/akashwani/"},
   "kn-deshima": {"title": "National Diet Library · Dejima, Dutch trade from 1641", "url": "https://www.ndl.go.jp/en/landmarks/sights/dejima"},
-  "kn-moscow-entry": {"title": "Presidential Library · intercepted letter of a French officer, Moscow, 20 September 1812, archival description", "url": "https://www.prlib.ru/item/357197"}
+  "kn-moscow-entry": {"title": "Presidential Library · intercepted letter of a French officer, Moscow, 20 September 1812, archival description", "url": "https://www.prlib.ru/item/357197"},
+  "kn-cairo-dispatch": {"title": "Library of Congress · Latest Foreign Intelligence, The Surrender of Cairo, 7 October 1801, p. 4, Vienna dispatch", "url": "https://tile.loc.gov/storage-services/service/sgp/sgpbatches/batch_dlc_forest_ver01/data/sn83045242/print/1801100701/0004.pdf"},
+  "kn-lima-letter": {"title": "Archivo General de Indias · PARES 4081849, Carta nº 29, Lima, 23 August 1801, catalogue", "url": "https://pares.mcu.es/ParesBusquedas20/catalogo/description/4081849"},
+  "kn-forks": {"title": "Parks Canada · The Forks and Immigration, 1870–1920, immigration sheds and recruitment", "url": "https://parks.canada.ca/lhn-nhs/mb/forks/culture/histoire-history/immigration"},
+  "kn-stat-map": {"title": "Natural Earth v5.1.2 · Admin 0 countries, 1:110m, statistical lookup only", "url": "https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson"}
 }

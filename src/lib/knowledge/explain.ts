@@ -208,7 +208,7 @@ export function whyEnded(ctx: LocalCtx, before: Observer, after: Observer, featu
     if (stop.kind === 'unknown') return { label, key: 'gapUnknownPeople', values: { year: stop.year }, support: 'missing', refs: [] }
   }
   if (!ctx.classic && !kept && isHorizon(featureId)) {
-    const gap = schoolGap(after.zone, after.year, after.role, after.access === 'connected', areaId(featureId), model)
+    const gap = schoolGap(after.zone, after.year, after.role, after.access === 'connected', areaId(featureId), model, after.pos)
     if (gap) return { label, text: gap.reason, support: gap.support, refs: gap.refs }
   }
   if (!kept) return { label, key: 'gapSource', values: { year: before.year }, support: 'missing', refs: [] }
@@ -240,7 +240,7 @@ export function* whyAbsent(lens: Lens, o: Observer, featureId: string): Search<F
   if (others.length) out.push({ label: 'lifeOthers', key: 'lifeRoles', values: { roles: { roles: others } }, support: 'modelled', refs: [] })
   if (before == null) {
     // Schools, books and radio showed whole continents, but not yet to enough people here.
-    const school = !ctx.classic && isHorizon(featureId) ? schoolGap(o.zone, o.year, o.role, o.access === 'connected', areaId(featureId), model) : null
+    const school = !ctx.classic && isHorizon(featureId) ? schoolGap(o.zone, o.year, o.role, o.access === 'connected', areaId(featureId), model, o.pos) : null
     if (school) out.push({ label: 'lifePath', text: school.reason, support: school.support, refs: school.refs })
     // Only on the coarse map do they live next door.
     const sea = model.apart.find(p => p.areas.includes(areaId(featureId)) && p.areas.some(a => o.homeAreas.includes(a)))

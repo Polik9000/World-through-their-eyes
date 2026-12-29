@@ -6,7 +6,7 @@ import path from 'node:path'
 import { compile, render } from '../knowledge/modern-access.mjs'
 import { ROOT } from './data.mjs'
 
-const FILES = { exposure: 'global-school', internet: 'internet', audiences: 'audiences', parameters: 'parameters', legs: 'legs', apart: 'apart', hubs: 'hubs', lineages: 'lineages', communities: 'communities', carriers: 'carriers', losses: 'losses', access: 'modern-access', countries: 'area-countries', sources: 'sources' }
+const FILES = { statBands: 'stat-bands', statShapes: 'stat-shapes', statSeries: 'stat-series', exposure: 'global-school', internet: 'internet', audiences: 'audiences', parameters: 'parameters', legs: 'legs', apart: 'apart', hubs: 'hubs', lineages: 'lineages', communities: 'communities', carriers: 'carriers', losses: 'losses', access: 'modern-access', countries: 'area-countries', sources: 'sources' }
 export function loadKnowledgeRaw(dataDir = path.join(ROOT, 'data')) {
   const read = (name) => fs.readFileSync(path.join(dataDir, 'knowledge', name), 'utf8')
   const modern = (name) => JSON.parse(fs.readFileSync(path.join(dataDir, 'settlement', `modern-${name}.json`), 'utf8'))
@@ -118,6 +118,21 @@ export function validateKnowledge(raw, S, atlas) {
           ![0,1,2,3].includes(band) || step.length!==2) err(area,'invalid early exposure step')
       last=y
     }
+  }
+  for (const [code,polygons] of Object.entries(raw.statShapes)) {
+    if (!/^[A-Z]{3}$/.test(code) || !polygons.length || polygons.some(part=>!part.length || part.some(ring=>
+      ring.length<4 || String(ring[0])!==String(ring.at(-1)) ||
+      ring.some(([x,y])=>!Number.isFinite(x) || !Number.isFinite(y) || Math.abs(x)>180 || Math.abs(y)>90))))
+      err(code,'invalid statistical footprint')
+  }
+  for (const [code,steps] of Object.entries(raw.statBands)) {
+    if (!raw.statShapes[code] || steps.some(([year,value],i)=> !Number.isInteger(year) || year%5 || year<1875 || year>1945 ||
+      ![-1,0,1,2,3].includes(value) || (i && year<=steps[i-1][0]))) err(code,'invalid national exposure schedule')
+  }
+  for (const [code,rows] of Object.entries(raw.statSeries)) {
+    if (!/^[A-Z]{3}$/.test(code) || rows.some(({decade,low,high},i)=> !Number.isInteger(decade) || decade%10 || decade<1950 ||
+      decade>2020 || (i && decade<=rows[i-1].decade) || !Number.isFinite(low) || !Number.isFinite(high) ||
+      low<0 || high>100 || low>high)) err(code,'invalid national access series')
   }
   for (const h of raw.hubs) {
     const w = `centre ${h.id}`
@@ -236,7 +251,7 @@ export function validateKnowledge(raw, S, atlas) {
     if (render(compile(raw.csv, raw.countries)) !== render(raw.access)) err('access', 'modern-access.json does not match its sources. Run node scripts/knowledge/modern-access.mjs')
   } catch (error) { err('access', error.message) }
 
-  refs('communications',['kn-early-school','kn-global-school','kn-kozenn','kn-internet','kn-relays','kn-site-india'],true)
+  refs('communications',['kn-stat-map','kn-early-school','kn-global-school','kn-kozenn','kn-internet','kn-relays','kn-site-india'],true)
   const codes = new Set(Object.values(raw.countries).flatMap(a=>a.countries))
   for (const iso of codes) if (!raw.internet.series[iso]) err('internet','missing country '+iso)
   for (const [iso,rows] of Object.entries(raw.internet.series)) {

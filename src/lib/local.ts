@@ -315,7 +315,7 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
   }
   // Continental awareness is terminal. It never grants access to a network, a society or a record.
   const horizon = strict ? null : ctx.classic ? classic.modernHorizon(zone,year,role,access,channels)
-    : modernHorizon(zone,year,role,access,channels,model)
+    : modernHorizon(zone,year,role,access,channels,model,pos)
   const trade = role === 'merchant' ? tradeRegions(ctx, year, homeAreas, a => (positional ? dist.has(a) && bandOf(dist.get(a)!, R) === 'near' : homeAreas.includes(a))) : []
   const nearRings = [...new Set([...around, ...trade])].map((a) => areaOf(S, a)!.polygon)
   const features = new Map<string, ResolvedFeature>()
@@ -565,7 +565,7 @@ export function observerChangeYears(ctx: LocalCtx, zone: Zone, pos?: Pos, role?:
   if (evidence === 'reconstruction') {
     const { witnessYears, livingMemoryYears } = model.params
     for (const e of S.epochs) ys.add(e.from)
-    for (const y of ctx.classic ? classic.modernChangeYears(zone, role, access) : modernChangeYears(zone, role, access, model)) ys.add(y)
+    for (const y of ctx.classic ? classic.modernChangeYears(zone, role, access) : modernChangeYears(zone, role, access, model, pos)) ys.add(y)
     if (access !== 'restricted') for (const c of allChannels(ctx)) if (inContactRange(c, pos) && concerns(c, zone) && (!role || informationTier(c, role, access))) ys.add(c.from)
     for (const n of networksNear(ctx, zone, pos, role)) for (const y of networkStarts(S, model, n)) ys.add(y)
     for (const id of new Set(zone.areaIds.flatMap(a => [...neighboursOf(S, model).get(a) ?? []]))) for (const ph of areaOf(S, id)!.phases) ys.add(ph.from)

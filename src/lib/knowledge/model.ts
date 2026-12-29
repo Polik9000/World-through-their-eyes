@@ -84,7 +84,7 @@ export interface AccessRow {
   basis?: 'literacy' | 'mixed'; incompleteSchool?: boolean
   asOf?: number; missing?: number; borrowed?: boolean
 }
-export interface AreaAccess { countries: string[]; partial?: boolean; from?: number; series: AccessRow[] }
+export interface AreaAccess { statCode?: string; countries: string[]; partial?: boolean; from?: number; series: AccessRow[] }
 
 export interface Params {
   witnessYears: number; livingMemoryYears: number; recordYears: number; relayLagYears: number; maxLegs: number

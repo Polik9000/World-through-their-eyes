@@ -136,7 +136,7 @@ describe('Why it is not on the map', () => {
     ['Merida', 1000, 'merchant', 'greater-antilles', ['Yucatán Channel'], 'modelled'],
     ['Seoul', 1500, 'commoner', 'horizon-africa', ['lifeRoles', 'Scholar'], 'modelled'],
     ['Kongo', 1600, 'commoner', 'horizon-asia', ['gapReaders'], 'modelled'],
-    ['Delhi', 1900, 'commoner', 'horizon-africa', ['No usable schooling', 'does not imply ignorance'], 'missing'],
+    ['Delhi', 1900, 'commoner', 'horizon-africa', ['IND', 'below the threshold', 'Local knowledge remains uncertain'], 'modelled'],
     ['Addis Ababa', 1950, 'commoner', 'horizon-asia', ['requires 20%'], 'modelled'],
     ['Sydney', 1850, 'commoner', 'horizon-africa', ['No usable schooling'], 'missing'],
     ['London', 1810, 'commoner', 'horizon-asia', ['No usable schooling'], 'missing'],

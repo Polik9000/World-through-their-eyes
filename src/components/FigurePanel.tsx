@@ -1,3 +1,4 @@
+import { spatialNote } from "../lib/knowledge/spatial"
 import { useState } from 'react'
 import type { Atlas } from '../lib/types'
 import type { FigurePos, FigureResult, RoleId } from '../lib/figure'
@@ -57,6 +58,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
           <p className="fig-who" data-testid="figure-who"><strong>{t('fgYouAre').replace('{role}', t(`fgRoleIn_${role}` as Key)).replace('{society}', obs.perspective.name)}</strong>
             {' '}<span className={`fig-badge ${manual ? 'manual' : 'auto'}`} data-testid={manual ? 'figure-manual-badge' : 'figure-auto-badge'}>{manual ? t('fgManual') : t('fgAutoBadge')}</span></p>
           <p className="note">{t('fgWhereWhen').replace('{place}', names[0] ?? formatPos(pos)).replace('{year}', yearLabel)}{obs.zone.generic ? ' ' + t('fgGenericNote') : ''}</p>
+          {obs.pos && obs.year>=1801 && evidence==="reconstruction" && obs.access!=="restricted" && <p className="note" data-testid="spatial-note">{txt(spatialNote(obs.zone.areaIds[0],obs.year,obs.pos,diffusion),lang)}</p>}
           {trans && <p className="note" data-testid="figure-transition">{(trans.kind === 'to' ? t('fgTransTo') : t('fgTransFrom')).replace('{name}', txt(trans.zone.name, lang))}</p>}
           {manual && <p className="note"><button className="linkish" data-testid="figure-auto" onClick={onAuto}>{t('fgAuto')}</button></p>}
         </> : <>

@@ -25,5 +25,5 @@ export default defineConfig({
     },
   }],
   // MapLibre is ~1 MB of the bundle; its own chunk is cached across app releases and the app shell stays small.
-  build: { chunkSizeWarningLimit: 1100, rollupOptions: { output: { manualChunks: { maplibre: ['maplibre-gl'] } } } },
+  build: { chunkSizeWarningLimit: 1100, rollupOptions: { output: { manualChunks: { 'statistical-inputs': ['./data/knowledge/stat-shapes.json', './data/knowledge/stat-series.json', './data/knowledge/stat-bands.json'], maplibre: ['maplibre-gl'] } } } },
 })

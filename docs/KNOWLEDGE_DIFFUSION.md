@@ -96,7 +96,7 @@ The atlas takes positive direct claims from the cited work with passage support 
 
 ### After 1800
 
-The [regional model](MODERN.md) estimates an opportunity for broad awareness from 1950. It uses schooling and adult literacy within bounded decades. The estimate can fall or expire and does not create memories. Earlier years retain dated sources and contacts. Receiver counts are excluded. [Data credits and reproducibility](LICENSING.md#regional-statistics-in-the-release-tree).
+The [regional model](MODERN.md) estimates an opportunity for broad awareness from 1950. It uses schooling and adult literacy within bounded decades. The estimate can fall or expire and does not create memories. From 1870 to 1949, [selected benchmarks](audits/HISTORICAL_COVERAGE_V2.md) can provide a hypothetical nonpolar horizon without creating a memory. Dated sources and contacts remain separate. Receiver counts are excluded. [Data credits and reproducibility](LICENSING.md#regional-statistics-in-the-release-tree).
 
 ### Parameters
 
@@ -222,7 +222,7 @@ Z citovaného díla atlas přebírá kladná přímá tvrzení s oporou v pasá�
 
 ### Po roce 1800
 
-[Regionální model](MODERN.md) od roku 1950 odhaduje možnost obecného povědomí podle vzdělání a gramotnosti dospělých pro jednotlivá desetiletí. Odhad může klesnout i skončit a nevytváří vzpomínky. Ve starších obdobích zůstávají datované prameny a kontakty. Počty rozhlasových přijímačů byly vyřazeny. [Licence a reprodukce](LICENSING.md#regional-statistics-in-the-release-tree).
+[Regionální model](MODERN.md) od roku 1950 odhaduje možnost obecného povědomí podle vzdělání a gramotnosti dospělých pro jednotlivá desetiletí. Odhad může klesnout i skončit a nevytváří vzpomínky. Pro léta 1870–1949 existuje [omezený scénář školních map](audits/HISTORICAL_COVERAGE_V2.md). Poskytuje pouze hypotézu mimo Antarktidu a nevytváří vzpomínku. Datované prameny a kontakty zůstávají oddělené. Počty rozhlasových přijímačů byly vyřazeny. [Licence a reprodukce](LICENSING.md#regional-statistics-in-the-release-tree).
 
 ### Parametry
 

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Atlas } from '../lib/types'
 import type { FigurePos, FigureResult, RoleId } from '../lib/figure'
+import { geographicDepth } from '../lib/knowledgeProfile'
 import { horizons } from '../lib/modern'
 import { formatPos } from '../lib/figure'
 import type { Key, T } from '../i18n'
@@ -32,6 +33,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
   const aname = (id: string) => { const a = areaOf(settlement, id) ?? horizons.find(h=>h.id===id); return a ? txt(a.name, lang) : id }
   const list = (ids: string[], max = 6) => ids.slice(0, max).map(aname).join(', ') + (ids.length > max ? ` +${ids.length - max}` : '')
   const reports = result.reports.slice(0, 5)
+  const depth = obs && obs.year >= 1800 && evidence === 'reconstruction' ? geographicDepth(obs) : null
   const others = result.candidates.filter((z) => z.id !== result.zone?.id)
   const forebears = obs?.lineage?.people.filter((f) => f.link !== 'own') ?? []
   const sources = [...new Set([...(obs?.epoch?.refs ?? []), ...(obs?.horizon?.refs ?? []), ...(obs?.channels.flatMap(c=>c.refs) ?? [])])]
@@ -76,6 +78,20 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
         {evidence === 'attested' && obs.counts.documented === 0 && <p className="note" data-testid="figure-attested-empty">{t('fgAttestedEmpty')}</p>}
         {obs.counts.individualOnly > 0 && <p className="note" data-testid="figure-individual-only">{t('fgIndividualNote').replace('{n}', String(obs.counts.individualOnly))}</p>}
         {obs.counts.withheld > 0 && <p className="note" data-testid="figure-withheld">{t('fgWithheld').replace('{n}', String(obs.counts.withheld))}</p>}
+        {depth && <details data-testid="geographic-depth">
+          <summary>{t('depthTitle')}</summary>
+          <p>{t('scopeAwareness')} · {list(depth.names,7) || '—'}</p>
+          <p>{t('depthMap')} · {list(depth.maps,7) || '—'}</p>
+          <p>{t('depthPlaces')} · {depth.places.length}</p>
+          <p>{t('depthDetail')} · {depth.details.length}</p>
+          <p className="note">{t('depthLimit')}</p>
+          {obs.horizon?.areas.map(a=><details key={a.id}>
+            <summary>{aname(a.id)} · {t(a.tier==='probable'?'fgTierProbable':'fgTierHypothetical')}</summary>
+            <p>{txt(a.reason,lang)}</p>
+          </details>)}
+        </details>}
+        {depth && obs.year <= 1801 && <p className="note">{t('depthTransition')}</p>}
+        {depth && diffusion && obs.year >= 1945 && obs.year < 1960 && <p className="note">{t('depthBreak')}</p>}
         {evidence === 'reconstruction' && (obs.epoch || obs.channels.length > 0) && <div data-testid="information">
           {obs.epoch && <p>{txt(obs.epoch.name,lang)}</p>}
           <p className="note">{t('fgInfoLimit')}</p>

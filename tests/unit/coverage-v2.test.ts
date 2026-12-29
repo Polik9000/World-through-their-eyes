@@ -20,7 +20,9 @@ it('resolves coastal land in both modes and leaves adjacent open water alone', (
 it('does not turn averages into attendance, an event, polar knowledge or a later estimate', () => {
   const zone = ctx.S.zones.find(z=>z.id==='regional:japan:1801')!
   const read = (year:number) => modernHorizon(zone,year,'commoner','baseline')
-  expect(read(1939)).toBeNull()
+  expect(read(1909)).toBeNull()
+  expect(read(1939)?.refs).toContain('kn-global-school')
+  expect(read(1939)?.refs).not.toContain('kn-early-school')
   expect(read(1940)?.areas).toHaveLength(6)
   expect(read(1949)?.areas.every(a=>a.tier==='hypothetical' && !a.report && a.refs.includes('kn-early-school'))).toBe(true)
   expect(read(1950)?.refs).not.toContain('kn-early-school')

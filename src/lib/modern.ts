@@ -1,4 +1,4 @@
-import { benchmarks, schoolProxy } from './knowledge/earlySchool'
+import { benchmarks, exposureYears, nameExposure, schoolProxy } from './knowledge/earlySchool'
 import { windowFor, modernChangeYears as windowYears } from './classicHorizon'
 import internet from '../../data/knowledge/internet.json'
 import definitions from '../../data/settlement/modern-horizons.json'
@@ -70,10 +70,18 @@ export function schoolGap(zone: Zone, year: number, role: RoleId, connected: boo
     'After the coastal surveys of 1840–41 the model allows readers of voyages from 1850 and others from 1915.',
     'Po průzkumu pobřeží v letech 1840–41 model počítá se čtenáři cestopisů od roku 1850 a s ostatními od roku 1915.') }
   const area = zone.areaIds[0], row = figuresAt(model, area, year)
+  const target = definitions.find(d=>d.id===id)!
+  const channel = schoolProxy(model,area,role,year,connected) ?? nameExposure(model,area,role,year,connected)
+  if ((channel && id !== 'horizon-antarctica') || (row && schoolReach(model,area,role,year,connected).possible)) {
+    const start = regionByArea.has(area) ? windowFor(zone,target,role,connected).possible : -Infinity
+    if (year >= start) return null
+    return {support:'modelled',refs:channel?.refs ?? schoolReason(model,zone,row!,year).refs,reason:text(
+      'The regional scenario allows this destination from '+start+'. Earlier awareness is uncertain.',
+      'Regionální scénář zahrnuje tento cíl od roku '+start+'. Dřívější povědomí je nejisté.')}
+  }
   if (!row) return { support: 'missing', refs: ['kn-schooling','kn-literacy'], reason: text(
     'No usable schooling or literacy figures here for this decade. This does not imply ignorance or forgetting.',
     'Pro tuto oblast a desetiletí chybějí použitelné údaje o škole či gramotnosti. Z mezery nelze vyvodit neznalost ani zapomenutí.') }
-  if (schoolReach(model, area, role, year, connected).possible) return null
   const had = schoolReason(model, zone, row, year)
   const pair = model.params.schoolShare[connected ? 'scholar' : role]
   const threshold = pair[model.access[area].partial && role === 'commoner' && !connected ? 1 : 0]
@@ -110,22 +118,26 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
   const connected = access === 'connected'
   const { possible, probable } = schoolReach(model, zone.areaIds[0], role, year, connected)
   const statistics = possible && schoolReason(model, zone, possible.row, year)
-  const proxy = !statistics && schoolProxy(model, zone.areaIds[0], role, year, connected)
+  const proxy = !statistics && (schoolProxy(model, zone.areaIds[0], role, year, connected)
+    ?? nameExposure(model, zone.areaIds[0], role, year, connected))
   const active = channels.filter(c => c.from <= year && year <= c.to && ((connected && !c.event) || !!c.roles[role]))
   const areas: ModernHorizon['areas'] = []
   for (const target of definitions) {
     const polar = target.id === 'horizon-antarctica'
     const from = antarcticStart(role, connected)
     const firmFrom = connected || ['scholar','official','merchant'].includes(role) ? 1915 : 1972
-    const current = statistics && (!polar || year >= from) ? statistics : null
-    const firm = !!(current && probable && (!polar || year >= firmFrom))
+    const timing = windowFor(zone,target,role,connected)
+    const dated = regionByArea.has(zone.areaIds[0])
+    const eligible = !dated || year >= timing.possible
+    const current = statistics && eligible && (!polar || year >= from) ? statistics : null
+    const firm = !!(current && probable && (!dated || year >= timing.probable) && (!polar || year >= firmFrom))
     const publication = active.find(c => c.targets.includes(target.id) && c.site && c.context)
     const channel = active.find(c => !c.event && c.targets.some(id => regionByArea.get(id) === target))
     const report = publication ?? channel
     // Keep the existing regional and distance delays. A local publication
     // outranks this proxy, which cannot create a report or polar knowledge.
     if (!current && !report) {
-      if (proxy && !polar && year >= windowFor(zone,target,role,connected).possible)
+      if (proxy && !polar && eligible)
         areas.push({id:target.id,tier:'hypothetical',reason:proxy.reason,refs:[...proxy.refs,...contextRefs]})
       continue
     }
@@ -134,7 +146,11 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
         'Zpráva „' + report!.name.cs + '“ mohla zmínit i širší oblast.'),
       refs: report!.refs,
     }
-    areas.push({ id:target.id, tier:firm ? 'probable' : 'hypothetical', report:!!report, reason:basis.reason,
+    const reason = current && basis === current && !firm && probable && dated && year < timing.probable
+      ? text(basis.reason.en+' Regional timing still limits this to a hypothesis.',
+          basis.reason.cs+' Podle regionálního scénáře zatím připouštíme jen hypotézu.')
+      : basis.reason
+    areas.push({ id:target.id, tier:firm ? 'probable' : 'hypothetical', report:!!report, reason,
       refs:unique([...basis.refs, ...contextRefs, ...(polar ? ['mh-antarctica', ...(year>=1972 ? ['mh-photo'] : [])] : [])]) })
   }
   return areas.length ? {areas, summary, refs:unique(areas.flatMap(a=>a.refs))} : null
@@ -146,8 +162,15 @@ export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessSce
   const years = new Set([1947,1949,1950,1956,1964,1972,1975,1998,...Array.from({length:27},(_,i)=>2000+i)])
   const data = model.access[zone.areaIds[0]]
   if (data?.from) years.add(data.from)
-  if (zone.from < 1950 && schoolProxy(model, zone.areaIds[0], selected ?? 'scholar', 1949, access !== 'baseline')) {
-    for (const y of [...benchmarks,...windowYears(zone,selected,access)]) if (y < 1950) years.add(y)
+  const area = zone.areaIds[0], connected = access !== 'baseline'
+  const role = selected ?? 'scholar'
+  const old = schoolProxy(model, area, role, 1949, connected)
+  if (old) for (const y of benchmarks) years.add(y)
+  for (const y of exposureYears(area)) {
+    if (!selected || !access || nameExposure(model,area,role,y,connected) || nameExposure(model,area,role,y-1,connected)) years.add(y)
+  }
+  for (const y of windowYears(zone,selected,access)) {
+    if (y >= 1950 || old || nameExposure(model,area,role,y,connected)) years.add(y)
   }
   for (const row of data?.series ?? []) {
     years.add(row.decade)

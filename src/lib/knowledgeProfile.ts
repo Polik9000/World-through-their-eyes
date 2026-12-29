@@ -32,3 +32,21 @@ function supportOf(f: ResolvedFeature): Support {
 export function knowledgeProfile(f?: ResolvedFeature): { scope: Scope; support: Support } {
   return f ? { scope: scopeOf(f), support: supportOf(f) } : { scope: 'None', support: 'None' }
 }
+
+/** Independent indicators. A map can offer a rough position even if
+ * the only defensible claim about reception is awareness. */
+export function geographicDepth(o: import('./local').Observer) {
+  const names:string[] = [], maps:string[] = [], places:string[] = [], details:string[] = []
+  for (const [id,f] of o.resolution.features) {
+    const {scope} = knowledgeProfile(f)
+    if (['Unknown','None','Mistaken','Rumour'].includes(scope)) continue
+    if (id.startsWith('area-horizon-')) {
+      names.push(id.slice(5))
+      if (o.recorded.get(id)?.carrier.kind === 'map') maps.push(id.slice(5))
+    } else {
+      places.push(id)
+      if (scope === 'Survey' || scope === 'Contact') details.push(id)
+    }
+  }
+  return {names,maps,places,details}
+}

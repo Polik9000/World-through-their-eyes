@@ -4,6 +4,13 @@ import type { Key } from './en'
 export const cs: Partial<Record<Key, string>> = {
   modeWorldview: "Historická představa světa 2.0 · Beta",
   modeWorldviewHint: "Otáčejte Behaimovým glóbem nebo zkuste Ptolemaiovy vzdálenosti. Deset předloh vedle dnešní mapy.",
+  depthTitle: "Jak podrobná mohla být znalost?",
+  depthMap: "Přibližná poloha dostupná na konkrétní mapě",
+  depthPlaces: "Zmíněná či známá místa a oblasti",
+  depthDetail: "Z toho návštěvy nebo zmapovaný tvar a rozsah",
+  depthLimit: "Počty zahrnují odhady. Mapa mohla napovědět polohu, ale nevíme, kdo ji četl. Chybějící údaje nechávají otázku otevřenou.",
+  depthTransition: "V roce 1801 atlas přechází u mnoha společností na širší regiony. Místo se může stát součástí domácí oblasti nebo ztratit informační vazbu, aniž by na něj lidé zapomněli.",
+  depthBreak: "Od roku 1950 model používá nové statistiky vzdělání dospělých. Změnu barvy může způsobit dostupnost dat. Starší odhady pokrývají jen vybrané regiony a role.",
   horizonLabel: "Obecné povědomí",
   horizonLegend: "Obecné povědomí o světadílu. Obrys slouží jen k orientaci.",
   prevModelYear: 'Předchozí změna místního modelu', nextModelYear: 'Další změna místního modelu',

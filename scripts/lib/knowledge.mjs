@@ -222,7 +222,7 @@ export function validateKnowledge(raw, S, atlas) {
     if (render(compile(raw.csv, raw.countries)) !== render(raw.access)) err('access', 'modern-access.json does not match its sources. Run node scripts/knowledge/modern-access.mjs')
   } catch (error) { err('access', error.message) }
 
-  refs('communications',['kn-internet','kn-relays','kn-site-india'],true)
+  refs('communications',['kn-early-school','kn-internet','kn-relays','kn-site-india'],true)
   const codes = new Set(Object.values(raw.countries).flatMap(a=>a.countries))
   for (const iso of codes) if (!raw.internet.series[iso]) err('internet','missing country '+iso)
   for (const [iso,rows] of Object.entries(raw.internet.series)) {

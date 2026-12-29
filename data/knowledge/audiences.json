@@ -238,5 +238,7 @@
       "en": "A separate itinerary in the account goes through Antioch and Baghdad. No single merchant is known to have travelled all the routes.",
       "cs": "Zpráva popisuje samostatnou trasu přes Antiochii a Bagdád. Nevíme o kupci, který by projel všechny popsané trasy."
     }
-  }
+  },
+  {"id": "manaus-wharf", "perspective": "amazon-mail", "source": "brazil-2054", "claims": ["amazon-mail-belem-1895", "amazon-mail-santarem-para-1895", "amazon-mail-tabatinga-1895", "amazon-mail-iquitos-1895"], "site": {"name": {"en": "Manaus", "cs": "Manaus"}, "lon": -60, "lat": -3.1, "radiusKm": 10}, "zone": "regional:amazon:1801", "year": 1895, "role": "merchant", "scope": "context", "reason": {"en": "The decree lists calls on the two lines meeting at Manaus. A trader arranging freight might know those names. Scheduled service does not establish a voyage.", "cs": "Výnos uvádí zastávky dvou linek v Manausu. Obchodník zajišťující přepravu mohl znát jejich názvy. Z jízdního řádu nelze doložit konkrétní plavbu."}},
+  {"id": "timbuktu-gold", "perspective": "salt-caravans", "source": "cadamosto", "claims": ["salt-caravans-tunis-1455", "salt-caravans-oran-1455"], "site": {"name": {"en": "Timbuktu", "cs": "Timbuktu"}, "lon": -3, "lat": 16.77, "radiusKm": 10}, "zone": "amazigh", "year": 1455, "role": "merchant", "scope": "context", "reason": {"en": "Cadamosto routes gold through Timbuktu towards Tunis via Toet and Oran via Hoden. A trader might hear the names of the distant markets. No complete itinerary follows.", "cs": "Cadamosto popisuje tok zlata přes Timbuktu do Tunisu přes Toet a do Oranu přes Hoden. Obchodník mohl slyšet jména vzdálených trhů. Znalost celé trasy z toho neplyne."}}
 ]

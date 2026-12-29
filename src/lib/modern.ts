@@ -1,3 +1,5 @@
+import { benchmarks, schoolProxy } from './knowledge/earlySchool'
+import { windowFor, modernChangeYears as windowYears } from './classicHorizon'
 import internet from '../../data/knowledge/internet.json'
 import definitions from '../../data/settlement/modern-horizons.json'
 import { MODEL, type AccessRow, type KnowledgeModel } from './knowledge/model'
@@ -108,6 +110,7 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
   const connected = access === 'connected'
   const { possible, probable } = schoolReach(model, zone.areaIds[0], role, year, connected)
   const statistics = possible && schoolReason(model, zone, possible.row, year)
+  const proxy = !statistics && schoolProxy(model, zone.areaIds[0], role, year, connected)
   const active = channels.filter(c => c.from <= year && year <= c.to && ((connected && !c.event) || !!c.roles[role]))
   const areas: ModernHorizon['areas'] = []
   for (const target of definitions) {
@@ -119,7 +122,13 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
     const publication = active.find(c => c.targets.includes(target.id) && c.site && c.context)
     const channel = active.find(c => !c.event && c.targets.some(id => regionByArea.get(id) === target))
     const report = publication ?? channel
-    if (!current && !report) continue
+    // Keep the existing regional and distance delays. A local publication
+    // outranks this proxy, which cannot create a report or polar knowledge.
+    if (!current && !report) {
+      if (proxy && !polar && year >= windowFor(zone,target,role,connected).possible)
+        areas.push({id:target.id,tier:'hypothetical',reason:proxy.reason,refs:[...proxy.refs,...contextRefs]})
+      continue
+    }
     const basis = current && (firm || !report) ? current : {
       reason: publication?.context ?? text('The report “' + report!.name.en + '” might also have mentioned the wider region.',
         'Zpráva „' + report!.name.cs + '“ mohla zmínit i širší oblast.'),
@@ -137,6 +146,9 @@ export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessSce
   const years = new Set([1947,1949,1950,1956,1964,1972,1975,1998,...Array.from({length:27},(_,i)=>2000+i)])
   const data = model.access[zone.areaIds[0]]
   if (data?.from) years.add(data.from)
+  if (zone.from < 1950 && schoolProxy(model, zone.areaIds[0], selected ?? 'scholar', 1949, access !== 'baseline')) {
+    for (const y of [...benchmarks,...windowYears(zone,selected,access)]) if (y < 1950) years.add(y)
+  }
   for (const row of data?.series ?? []) {
     years.add(row.decade)
     years.add(row.decade + 10)

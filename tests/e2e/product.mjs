@@ -45,6 +45,13 @@ try {
       await legend.click()
       assert.equal(await page.locator('.legend-body').count(),0)
     }
+    if(phone) {
+      await get('open-layers').tap()
+      await get('focus-map').tap()
+      assert.ok((await page.locator('.maps').boundingBox()).height >= height-1, 'Focus mode fills the viewport')
+      await page.locator('.exit-focus').tap()
+      await get('open-layers').waitFor()
+    }
     const marks = page.locator('.territory > path:first-of-type')
     assert.ok(await marks.count()>0)
     assert.equal(await page.locator('.territory path[stroke-dasharray]').count(),0)

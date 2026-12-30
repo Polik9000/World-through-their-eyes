@@ -265,7 +265,7 @@
   .edition .time-access {min-width:34px}
 }
 @media(max-height:520px) and (orientation:landscape) {
-  .edition:not(.is-compare) .mast {height:44px;display:flex}
+  .edition:not(.is-compare):not(.quiet) .mast {height:44px;display:flex}
   .edition .mast .wordmark span,.edition .banner,.edition .mast .utility .mast-share {display:none}
   .edition .mast nav {flex:1}
   .edition[data-view=known]:not(.quiet) .stage {

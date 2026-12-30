@@ -10,6 +10,10 @@ export type WorldCamera={x:number;y:number;k:number}
 export const home:WorldCamera={x:550,y:267.5,k:1}
 const projection=geoEqualEarth().fitExtent([[24,14],[1076,520]],{type:'Sphere'})
 const path=geoPath(projection)
+export function portraitCamera(lon:number,lat:number):WorldCamera {
+ const [x,y]=projection([lon,lat])!
+ return {x,y:y+4,k:window.matchMedia("(max-width: 899px)").matches?4.6:2.55}
+}
 const scaleAt=(lat:number)=>Math.abs(projection([1,lat])![0]-projection([0,lat])![0])
 const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v))
 const viewportScale=(s:Size)=>Math.min(s.width/1100,s.height/535)||1
@@ -71,7 +75,7 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  for(const [id,s] of [...rows].sort(([a],[b])=>rank(b)-rank(a)||a.localeCompare(b))){
    const name=labels.get(id);if(!name)continue;const [ax,ay]=shapes.get(id)!.xy,x=(ax-cam.x)*scale+size.width/2,y=(ay-cam.y)*scale+size.height/2
    if(x<0||y<0||x>size.width||y>size.height)continue
-   const text=name+(uncertain.has(s.base)?' ?':''),w=text.length*7.5+10
+   const text=name+(uncertain.has(s.base)?' ?':''),w=text.length*(size.width<500?7.4:8.6)+12
    const broad=isHorizon(id)
    if(broad && size.width<510 && cam.k<1.6 && s.base!==selected)continue
    const positions = broad ? [[-w/2,4],[-w/2,20],[-w/2,-13]] : [[10,-9],[10,21],[-w-10,-9],[-w-10,21]]
@@ -80,9 +84,9 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
      if(markers.some(marker=>{
        if(!marker)return false
        const fx=(marker[0]-cam.x)*scale+size.width/2, fy=(marker[1]-cam.y)*scale+size.height/2
-       return left<fx+25 && left+w>fx-15 && top>fy-27 && top<fy+22
+       return left<fx+25 && left+w>fx-15 && top>fy-44 && top<fy+22
      }))continue
-     if(left<4||left+w>size.width-4||top<20||top>size.height-(size.width<600?20:65)||boxes.some(b=>left<b.x+b.w&&left+w>b.x&&Math.abs(top-b.y)<19))continue
+     if((top<66 && (left<275 || left+w>size.width-148))||left<4||left+w>size.width-4||top<20||top>size.height-(size.width<600?20:65)||boxes.some(b=>left<b.x+b.w&&left+w>b.x&&Math.abs(top-b.y)<22))continue
      boxes.push({x:left,y:top,w});callouts.push({id,text,x:cam.x+(left-size.width/2)/scale,y:cam.y+(top-size.height/2)/scale,ax,ay});break
    }
    if(callouts.length>=Math.min(32,Math.ceil(size.width/285)+Math.ceil(cam.k*1.6)))break
@@ -110,7 +114,7 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  <path d={path({type:'Sphere'})??''} fill="var(--ocean)" stroke="var(--map-line)"/><path d={land??''} fill="var(--land)" stroke="var(--coast)" strokeWidth=".65" vectorEffect="non-scaling-stroke"/><path d={grid??''} fill="none" stroke="var(--map-line)" opacity=".55" strokeWidth=".7" vectorEffect="non-scaling-stroke"/>
  {rows.map(([id,s])=>{const g=shapes.get(id)!,point=g.type==='Point',hot=selected===s.base;return <g className="territory" key={id} data-geo={id} tabIndex={0} role="button" aria-label={labels.get(id)||s.base} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!placing)onSelect(s.base)}}} onClick={()=>{if(!moved.current&&!placing)onSelect(s.base)}}><title>{labels.get(id)||s.base}</title>{point?<><circle cx={g.xy[0]} cy={g.xy[1]} r={20/scale} fill="transparent"/><circle cx={g.xy[0]} cy={g.xy[1]} r={(hot?5:3.6)/scale} stroke="var(--text)" strokeWidth={1/scale} fill={s.color}/></>:<><path d={g.d} fill={g.type.includes('Line')?'none':s.color} fillOpacity={s.unresolved?0:s.opacity*.83} stroke={hot?'var(--text)':s.line} strokeWidth={hot?2:1.1} strokeDasharray={s.dashed?'3 2':undefined} vectorEffect="non-scaling-stroke"/>{s.pattern&&!s.unresolved&&!g.type.includes('Line')&&<path d={g.d} opacity=".7" fill={`url(#${uid+s.pattern})`}/>}</>}</g>})}
  {reachD&&<path data-testid="reach-circle" d={reachD} fill="var(--text)" fillOpacity=".05" stroke="var(--text)" strokeOpacity=".75" strokeDasharray="2 4" strokeWidth="1.6" vectorEffect="non-scaling-stroke" pointerEvents="none"/>}
- {callouts.map(l=><g key={l.id} className="map-callout" data-label={l.id} pointerEvents="none">{!isHorizon(l.id)&&<path d={`M${l.ax} ${l.ay}L${l.x} ${l.y}`} stroke="var(--muted)" strokeWidth={.65/scale}/>}<text x={l.x} y={l.y} fontSize={13/scale}>{l.text}</text></g>)}
+ {callouts.map(l=><g key={l.id} className="map-callout" data-label={l.id} pointerEvents="none">{!isHorizon(l.id)&&<path d={`M${l.ax} ${l.ay}L${l.x} ${l.y}`} stroke="var(--muted)" strokeWidth={.65/scale}/>}<text x={l.x} y={l.y} fontSize={(size.width<500?14:16)/scale}>{l.text}</text></g>)}
  {pins.map(pin=>{
    if(!pin?.figure)return null
    const {figure,onFigure,figureLabel,side}=pin
@@ -142,8 +146,8 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
      fig.current=null
      if(f.drop)onFigure?.(f.drop)
    }} onClick={e=>e.stopPropagation()}>
-   <circle r="15" fill="transparent"/><circle cx="0" cy="-17" r="5.5" fill="var(--accent)" stroke="var(--bg,#000)" strokeWidth="1.5"/><path d="M0 -11 C-8 -11 -9 -2 -7 5 L7 5 C9 -2 8 -11 0 -11Z" fill="var(--accent)" stroke="var(--bg,#000)" strokeWidth="1.5"/><circle r="2.2" fill="var(--bg,#000)"/>
-   {side && <text x="10" y="-13" fontSize="12" fontWeight="bold" fill="var(--text)" stroke="var(--bg)" strokeWidth="3" paintOrder="stroke">{side}</text>}
+   <circle cy="-18" r="21" fill="transparent"/><path d="M0 0C-3-5-15-13-15-23A15 15 0 1 1 15-23C15-13 3-5 0 0Z" fill="var(--pin)" stroke="#fff" stroke-width="2"/><circle cy="-27" r="4" fill="white" stroke="none"/><path d="M-7-16a7 6 0 0 1 14 0Z" fill="white" stroke="none"/>
+   {side && <text x="16" y="-17" fontSize="12" fontWeight="bold" fill="var(--text)" stroke="var(--bg)" strokeWidth="3" paintOrder="stroke">{side}</text>}
    </g>
  })}
  </svg><div className="world-nav"><button onClick={()=>zoom(1.6)} aria-label={t('p6ZoomIn')}>＋</button><button onClick={()=>zoom(1/1.6)} aria-label={t('p6ZoomOut')}>−</button><button onClick={()=>onCam(home)} aria-label={t('p6WholeWorld')}>◎</button><button onClick={fitEvidence} disabled={!rows.length}>{t('p6FitEvidence')}</button></div><small style={{position:'absolute',right:8,bottom:3,fontSize:10}}>{t('p6ReferenceGeometryNaturalEarthPleiades')}</small></div>

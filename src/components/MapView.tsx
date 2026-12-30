@@ -83,7 +83,7 @@ export default function MapView(p: Props) {
         el.className = 'figure-marker'
         el.dataset.testid = 'figure-pawn'
         el.setAttribute('role', 'img')
-        el.innerHTML = '<svg viewBox="-12 -26 24 32" width="28" height="36" aria-hidden="true"><circle cx="0" cy="-17" r="5.5"/><path d="M0 -11 C-8 -11 -9 -2 -7 5 L7 5 C9 -2 8 -11 0 -11Z"/></svg>'
+        el.innerHTML = '<svg viewBox="-21 -42 42 43" width="42" height="43" aria-hidden="true"><path d="M0 0C-3-5-15-13-15-23A15 15 0 1 1 15-23C15-13 3-5 0 0Z" fill="var(--pin)" stroke="#fff" stroke-width="2"/><circle cy="-27" r="4" fill="white" stroke="none"/><path d="M-7-16a7 6 0 0 1 14 0Z" fill="white" stroke="none"/></svg>'
         const m = new maplibregl.Marker({ element: el, anchor: 'bottom', draggable: true }).setLngLat([pin.figure.lon, pin.figure.lat]).addTo(map)
         m.on('dragend', () => {
           const ll = m.getLngLat()

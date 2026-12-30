@@ -27,7 +27,7 @@ export function ObserverExamples({lang,visit}: {lang:Lang;visit:(e:Example)=>voi
       {examples.map((e,i)=><option key={i} value={i}>{e.year} · {e[lang]}</option>)}
     </select>
     <button className="primary" data-testid="start-observer" onClick={()=>visit(examples[picked])}>
-      {lang==='cs'?'Na mapu':'View map'} →
+      {lang==='cs'?'Na mapu':'View map'}
     </button>
   </div>
 }

@@ -409,7 +409,7 @@
   .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .head-tools .tool-label { display:none }
   .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .head-tools .tool-btn { width:44px; min-height:44px; justify-content:center }
   /* Reserve the 99px header, 100px footer, map navigation and about 120px of map. */
-  .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .figure-panel:not(.collapsed) { height:clamp(96px, 100% - 364px, 154px) }
+  .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) > .figure-panel:not(.collapsed) { height:clamp(96px, 100% - 364px, 154px) }
   .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .fig-diffusion .note { margin-block:3px }
 }
 
@@ -431,26 +431,6 @@
 .fig-continents [data-tier=none] {color:var(--muted);border-style:dashed}
 .fig-continents button:not([data-tier=none]) span {color:var(--ok)}
 .fig-report {display:block;text-align:left;width:100%;margin-top:8px;border-left:3px solid var(--accent);padding:8px;background:var(--panel2);color:var(--text)}
-@media (min-width:1060px) and (min-height:620px) {
-  /* Use the spare width alongside the oval map instead of taking away its height. */
-  .phase6 .stage[data-observer=true]:has(>.figure-panel:not(.collapsed)) {
-    display:grid;grid-template-columns:clamp(340px,27vw,400px) minmax(0,1fr);
-    grid-template-rows:auto minmax(0,1fr) auto;
-  }
-  .stage[data-observer=true]:has(>.figure-panel:not(.collapsed))>.chart-head,
-  .stage[data-observer=true]:has(>.figure-panel:not(.collapsed))>.map-key {grid-column:1/-1}
-  .phase6 .stage[data-observer=true]>.figure-panel:not(.collapsed) {
-    max-height:none;height:auto;min-width:0;min-height:0;border-width:1px 1px 0 0;
-    padding:0 16px 24px;font-size:14px;overflow-wrap:anywhere;scroll-padding-top:52px
-  }
-  .stage[data-observer=true]>.figure-panel:not(.collapsed) header {
-    position:sticky;top:0;z-index:1;background:var(--panel);border-bottom:1px solid var(--line)
-  }
-  .stage[data-observer=true]:has(>.figure-panel:not(.collapsed))>.legend {left:calc(clamp(340px,27vw,400px) + 10px)}
-  .stage[data-observer=true]>.figure-panel .fig-evidence button {min-height:38px}
-  .stage[data-observer=true]>.figure-panel .fig-diffusion p {margin-top:3px}
-  .stage[data-observer=true]>.figure-panel summary {padding-block:6px;cursor:pointer}
-}
 @media (max-width:600px) {
   .phase6 .figure-panel header {grid-template-columns:minmax(0,1fr) auto}
   .phase6 .figure-panel.collapsed {padding-inline:8px}

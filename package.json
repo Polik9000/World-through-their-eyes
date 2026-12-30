@@ -27,6 +27,8 @@
     "check": "npm run data:validate && npm run test:unit && npm run build"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
     "d3-geo": "3.1.1",
     "maplibre-gl": "^5.0.0",
     "react": "^18.3.1",

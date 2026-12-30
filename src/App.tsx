@@ -1,7 +1,8 @@
-import { ObserverExamples, type Example } from './components/ObserverExamples'
+import { AtlasPanel, Icon } from './components/AtlasPanel'
+import { examples, ObserverExamples, type Example } from './components/ObserverExamples'
 import ContactReader from './components/ContactReader'
 import Coordinates from './components/Coordinates'
-import World, { home, detailCamera, overviewCamera, type WorldCamera } from './components/World'
+import World, { home, portraitCamera, detailCamera, overviewCamera, type WorldCamera } from './components/World'
 import { Folio } from './components/Folio'
 import { CLASS_KEYS, PALETTE } from './lib/palette'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -65,7 +66,7 @@ export default function App() {
   const [dataRaw, setData] = useState<Loaded | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [s, setS] = useState<AppState>(() => bare(location.hash) ? firstView : { ...DEFAULT_STATE, ...decodeState(location.hash) })
-  const [theme, setTheme] = useState<Theme>(() => preferences.getItem('wtte-theme') === 'light' ? 'light' : 'dark')
+  const [theme, setTheme] = useState<Theme>(() => preferences.getItem('wtte-theme') === 'dark' ? 'dark' : 'light')
   const [lang, setLang] = useState<Lang>(() => preferences.getItem('wtte-lang') === 'cs' || (!preferences.getItem('wtte-lang') && navigator.language.toLowerCase().startsWith('cs')) ? 'cs' : 'en')
   // Czech text for the whole dataset: the dictionary is fetched once; until it arrives the English text shows.
   const [csDict, setCsDict] = useState<Dict | null>(null)
@@ -114,7 +115,15 @@ export default function App() {
     let cancelled = false
     loadAll().then(loaded => {
       if (cancelled) return
-      const opened = openView(location.hash, id => loaded.atlas.perspectives.some(p => p.id === id)), found = existingView(opened, loaded)
+      const opened = openView(location.hash, id => loaded.atlas.perspectives.some(p => p.id === id))
+      const found = existingView(opened, loaded)
+      if (intro && bare(location.hash) && !preferences.getItem(VIEW_KEY)) {
+        const {lon,lat,year,role} = examples[3]
+        setS({...DEFAULT_STATE, perspectiveId:'rome', year, yearB:year, role, figure:{lon,lat}})
+        setCam(portraitCamera(lon,lat))
+        setData(loaded)
+        return
+      }
       if (found !== opened) setToast(makeT(lang)('linkUnknown'))
       setS(comparisonView(found, loaded, !!decodeState(location.hash).compareB))
       setData(loaded)
@@ -211,6 +220,7 @@ export default function App() {
   const noPerspective = figureDrives && !figureRes?.observer
   // Placing or moving the figure hands control back to the observer: any manual choice is cleared, and the other side is preserved unless explicitly linked.
   const placeFigure = useCallback((p: FigurePos, side: Side = 'A') => {
+    setIntro(false); preferences.setItem('wtte-intro','1')
     setPlacing(false); setPlaying(false); setPanel(null); setTxSel(null); setSheet('none')
     setS(o => o.mode === 'compare'
       ? editViewer({ ...o, featureId: null, comparisonSide: side }, side, { figure: p, figureLock: null })
@@ -411,8 +421,9 @@ export default function App() {
   const hist = s.mode === 'recon' ? atlas.historicalGeometry.filter((h) => memberIds.includes(h.perspectiveId) && s.year >= h.validFrom && s.year <= h.validTo) : []
   const tx: TxView[] = s.mode === 'transmission' ? atlas.transmissions.filter((x) => x.perspectiveIds.some((id) => memberIds.includes(id))).map((x) => ({ t: x, year: s.year })) : []
   const onSelect = (id: string | null, side: 'A' | 'B' = 'A') => {
+    if(id) dismissIntro()
     const bOnly = overlay && id && !resA.features.has(id) && resB?.features.has(id)
-    setPanel(null); setQuiet(false); setDetailHidden(false); setTxSel(null); patch({ featureId: id, comparisonSide: bOnly ? 'B' : side }); if (id) { setSheet('info'); setSnap(narrow() ? 'peek' : 'half') } }
+    setPanel(null); setQuiet(false); setDetailHidden(false); setTxSel(null); patch({ featureId: id, comparisonSide: bOnly ? 'B' : side }); if (id) { setSheet('info'); setSnap('half') } }
   const onSelectTx = (id: string) => { setTxSel(id); setSheet('info') }
   const changeMode = (m: Mode) => {
     if (m === 'compare') {
@@ -504,7 +515,7 @@ export default function App() {
   const panelTitle = {contacts:t('contactTitle'),persp:t('perspectives'),discover:t('p6Discover'),layers:t('p6MapLayers'),settings:t('p6AtlasTools'),time:t('p6TimeEvidence'),roles:t('p6ThroughYourEyes'),help:t('p6ReadingTheAtlas')}
   const startObserver = ({lon,lat,year,role}: Example) => {
     dismissIntro(); setPanel(null); setSheet('none'); setQuiet(false); setDetailHidden(false)
-    setCam(home); setPlaying(false); setProjection('world'); setGlobe(false)
+    setCam(year<1800 ? portraitCamera(lon,lat) : home); setPlaying(false); setProjection('world'); setGlobe(false)
     setModernScale(year>=1800); setTxSel(null); setPlacing(false); setEditor(null)
     setS({ ...DEFAULT_STATE, mode:'known', perspectiveId:'rome', year, yearB:year, role, figure:{lon,lat} })
   }
@@ -523,27 +534,49 @@ export default function App() {
     const text = t('citeText').replace('{what}', what).replace('{url}', location.href).replace('{date}', date)
     try { await navigator.clipboard.writeText(text); setToast(t('citeCopied')) } catch { setToast(text) }
   }
+  const pinDetails = <>
+          {!compare && figNotice && <div className="fig-notice" role="status" data-testid="figure-notice" data-kind={!observerView ? 'mode' : 'locked'}>{figNotice}</div>}
+          {!compare && s.figure && figureRes && !quiet && <FigurePanel onInspect={id=>{setPlaying(false); onSelect(id); setSnap('half')}} t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
+            onFollow={(id) => goTo(id)} onPick={(zoneId) => patch({ figureLock: localIdOf(zoneId) })} onAuto={() => patch({ figureLock: null })} onEvidence={(e) => patch({ evidence: e })} onRemove={() => patch({ figure: null, figureLock: null })}
+            diffusion={!!s.diffusion} onDiffusion={diffusion => patch({diffusion})}
+            onAccess={(access) => patch({access})} onNearest={moveToNearest}
+            onScenario={(id) => patch({ scenario: 't~' + id + '~' + s.year + '~' + (id === 'roman-reader-pliny' ? 'literate' : 'unspecified') + '~*~', scenarioB: null })} />}
+  </>
+  const togglePlacement = () => {
+    dismissIntro()
+    setPlaying(false)
+    closeInfo()
+    setPlacing(v=>!v)
+  }
   return (
-    <div className={`app phase6 no-sidebar${showInfo?' with-detail':''}${quiet?' quiet':''}${compare?' is-compare':''}${s.mode==='journey'?' is-journey':''}`} data-theme={theme}>
+    <div className={`app phase6 edition no-sidebar${showInfo?' with-detail':''}${quiet?' quiet':''}${compare?' is-compare':''}${s.mode==='journey'?' is-journey':''}`} data-view={s.mode} data-theme={theme}>
       <a className="skip" href="#main-map" onClick={e=>{e.preventDefault();document.getElementById('main-map')?.focus()}}>{t('p6SkipToMap')}</a>
       <header className="mast">
-        <h1 className="wordmark"><span aria-hidden="true">✧</span> World Through Their Eyes</h1>
+        <h1 className="wordmark"><img src="./eye.svg" width="44" height="34" alt=""/><span>World Through Their Eyes</span></h1>
         <nav aria-label={t('p6MainNavigation')}>
-          <button onClick={()=>{setPanel(null);dismissIntro();changeMode('known')}}>Atlas</button>
-          <button data-testid="open-discover" onClick={()=>open('discover')}>{panelTitle.discover}</button>
+          <div className="head-tools">
+            <button aria-label="Atlas" aria-current={s.mode==='known'?'page':undefined} onClick={()=>goMode('known')}><Icon name="atlas"/>Atlas</button>
+            <button aria-label={t('modeWorldview')} data-testid="figure-worldview" aria-current={worldview?'page':undefined}
+              onClick={()=>goMode('worldview')}><Icon name="sphere"/>{t('atlasVision')}</button>
+            <button aria-label={t('compare')} data-testid="nav-compare" aria-current={compare?'page':undefined}
+              onClick={()=>goMode('compare')}><Icon name="compare"/>{t('compare')}</button>
+          </div>
+          <button data-testid="open-discover" onClick={()=>open('discover')}><Icon name="compass"/>{t('atlasDiscover')}</button>
         </nav>
         <div className="utility">
+          <button className="mast-share" aria-label={t('share')} title={t('share')} onClick={()=>void share()}><Icon name="share"/></button>
           <div className="lang-switch" role="group" aria-label={t('langSwitch')}>{LANGS.map((l) => <button key={l.id} aria-pressed={lang === l.id} lang={l.id} onClick={() => setLang(l.id)} title={l.label}>{l.id.toUpperCase()}</button>)}</div>
-          <button className="icon-btn" data-testid="open-intro" aria-label={t('introOpenHelp')} title={t('introOpenHelp')} onClick={() => { setPlaying(false); setPanel(null); preferences.removeItem('wtte-intro'); setIntro(true) }}>?</button>
+          <button className="icon-btn" data-testid="open-intro" aria-label={t('introOpenHelp')} title={t('introOpenHelp')} onClick={()=>open('help')}>?</button>
           <button className="icon-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`${t('theme')}: ${theme === 'dark' ? t('light') : t('dark')}`} title={t('theme')}>{theme === 'dark' ? '☼' : '☾'}</button>
-          <button className="icon-btn" aria-label={panelTitle.settings} data-testid="open-settings" onClick={()=>open('settings')}>☰</button>
+          <button className="icon-btn" aria-label={panelTitle.settings} data-testid="open-settings" onClick={()=>open('settings')}><Icon name="menu"/></button>
         </div>
       </header>
-      {bannerOpen && <div className="banner" role="note"><span className="banner-long">{t('draftBanner')}</span><span className="banner-short" title={t('draftBanner')}>{t('bannerShort')}</span><button className="banner-x" aria-label={t('bannerClose')} onClick={() => { preferences.setItem('wtte-banner', 'closed'); setBannerOpen(false) }}>×</button></div>}
+      {bannerOpen && <div className="banner" role="note"><span title={t('draftBanner')}>{t('atlasDraft')}</span><button className="banner-x" aria-label={t('bannerClose')} onClick={() => { preferences.setItem('wtte-banner', 'closed'); setBannerOpen(false) }}>×</button></div>}
       <main className="main">
         {worldview ? <section className="worldview-stage" id="main-map" tabIndex={-1}>
           <div className="worldview-tools">
-            <button type="button" onClick={()=>goMode('known')} data-testid="wv-return">← {t('modeKnown')}</button>
+            <button type="button" onClick={()=>goMode('known')} data-testid="wv-return"><Icon name="atlas"/> {t('atlasGeography')}</button>
+            <span className="return-context">{perspective.shortName} · {displayYear(s.year)}{s.figure && ' · '+t(`fgRole_${s.role}`)}</span>
             <button type="button" onClick={()=>open('layers')} data-testid="open-layers">{t('p6MapLayers')} ▾</button>
             <button type="button" onClick={()=>void share()}>{t('share')}</button>
           </div>
@@ -564,6 +597,13 @@ export default function App() {
           {compare ? <CompareHeader t={t} s={s} patch={patch} data={data} lang={lang} a={perspective} b={perspB}
             pause={() => setPlaying(false)} openA={() => open('persp')} time={() => open('time')} layers={() => open('layers')}
             editSide={editSide} placing={placing ? placeSide : null} place={beginPlacement} exit={() => goMode('known')} />
+          : s.mode==='known' ? !quiet && <AtlasPanel t={t} lang={lang} intro={intro} dismiss={dismissIntro} start={startObserver}
+              perspective={perspective.shortName} change={()=>open('persp')} role={s.role}
+              setRole={role=>{dismissIntro(); patch({role})}} placing={placing} place={togglePlacement} pin={s.figure}
+              res={resA} names={names} attested={s.evidence==='attested'} index={()=>{dismissIntro();info()}}
+              inspect={id=>{dismissIntro();setPlaying(false);onSelect(id);setSnap('half')}}>
+              {pinDetails}
+            </AtlasPanel>
           : <div className="chart-head">
             <div className="figure-bar" data-has={!!s.figure} role="group" aria-label={t('fgFigure')}>
               <label><small>{t('fgRole')}</small><select data-testid="role-select" value={s.role} title={t('fgRoleHint')} onChange={(e) => patch({ role: e.target.value as RoleId })}>{ROLES.map((r) => <option key={r} value={r}>{t(`fgRole_${r}` as Key)}</option>)}</select></label>
@@ -571,8 +611,7 @@ export default function App() {
             </div>
             <div className="perspective-title"><small>{t('p6HistoricalPerspective')}</small><button data-testid="choose-perspective" onClick={()=>open('persp')}>{perspective.shortName} <span>⌄</span></button></div>
             <button className="yearlink" data-testid="expand-time" onClick={()=>s.mode==='journey'?info():open('time')}>{displayYear(s.year)}</button>
-            <div className="head-tools"><button className="icon-btn tool-btn" data-testid="open-layers" onClick={()=>open('layers')} aria-label={t(MODES.find(m=>m.id===s.mode)!.key)} title={t(MODES.find(m=>m.id===s.mode)!.key)}><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2zM7 3v12M13 5v12"/></svg><span className="tool-label">{t(MODES.find(m=>m.id===s.mode)!.key)}</span></button>
-            <button className="icon-btn tool-btn" aria-pressed={compare} onClick={()=>goMode(compare?'known':'compare')} aria-label={compare?t('p6EndComparison'):t('compare')} title={compare?t('p6EndComparison'):t('compare')}>⇄<span className="tool-label">{compare?t('p6EndComparison'):t('compare')}</span></button>
+            <div className="mode-actions"><button className="icon-btn tool-btn" data-testid="open-layers" onClick={()=>open('layers')} aria-label={t(MODES.find(m=>m.id===s.mode)!.key)} title={t(MODES.find(m=>m.id===s.mode)!.key)}><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2zM7 3v12M13 5v12"/></svg><span className="tool-label">{t(MODES.find(m=>m.id===s.mode)!.key)}</span></button>
             <button className="icon-btn tool-btn" data-testid="open-index" onClick={info} aria-label={s.featureId?t('p6Record'):t('overview')} title={s.featureId?t('p6Record'):t('overview')}>≣<span className="tool-label">{s.featureId?t('p6Record'):t('overview')}</span></button></div>
           </div>}
           {sideB && <CompareScope t={t} a={sideA} b={sideB} />}
@@ -580,12 +619,7 @@ export default function App() {
             update={fn => { setS(fn); setSheet('none') }}
             onCoordinates={pos => { placeFigure(pos, editor); setEditor(null); setCam(home); setFit(n => n + 1) }}
             select={setEditor} close={() => setEditor(null)} place={() => beginPlacement(editor)} share={share} />}
-          {!compare && figNotice && <div className="fig-notice" role="status" data-testid="figure-notice" data-kind={!observerView ? 'mode' : 'locked'}>{figNotice}</div>}
-          {!compare && s.figure && figureRes && !quiet && <FigurePanel onWorldview={()=>goMode('worldview')} onInspect={id=>{setPlaying(false); onSelect(id); setSnap('half')}} t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
-            onFollow={(id) => goTo(id)} onPick={(zoneId) => patch({ figureLock: localIdOf(zoneId) })} onAuto={() => patch({ figureLock: null })} onEvidence={(e) => patch({ evidence: e })} onRemove={() => patch({ figure: null, figureLock: null })}
-            diffusion={!!s.diffusion} onDiffusion={diffusion => patch({diffusion})}
-            onAccess={(access) => patch({access})} onNearest={moveToNearest}
-            onScenario={(id) => patch({ scenario: 't~' + id + '~' + s.year + '~' + (id === 'roman-reader-pliny' ? 'literate' : 'unspecified') + '~*~', scenarioB: null })} />}
+          {s.mode!=='known' && pinDetails}
           <div className={`maps${compare && !overlay ? ' two' : ''}`}>
             <div className="pane">
               {compare && !overlay && <div className="pane-title">{caption('A', sideA)}</div>}
@@ -624,6 +658,8 @@ export default function App() {
             fit={() => world ? setCam(home) : setFit(n => n + 1)} cite={cite} share={share} pause={() => setPlaying(false)}>
             <CompareKey t={t} theme={theme} overlay={!!overlay} nameA={perspective.shortName} nameB={perspB.shortName} yearA={displayYear(s.year)} yearB={displayYear(yearB)} entries={cmp} resA={resA} resB={resB} stylesA={stylesA} stylesB={stylesB} />
           </CompareDock>}
+          {s.mode==='known' && !quiet && <button className="compact-index" aria-label={t('atlasPlaces')} onClick={()=>{dismissIntro();info()}}><Icon name="list"/>{resA.features.size}</button>}
+          {s.mode==='known' && !quiet && <button className="view-menu" data-testid="open-layers" onClick={()=>open('layers')}><Icon name="stack"/>{t('atlasLayers')}</button>}
           {!compare && <div className="map-tools">
             {!world&&<button onClick={() => setFit((n) => n + 1)}>{s.mode==='journey'?t('fitRoute'):t('fitKnown')}</button>}
             {s.mode==='known'&&<button data-testid="projection-world" aria-pressed={world} onClick={()=>chooseProjection('world')}>{t('p6OverviewMap')}</button>}
@@ -647,7 +683,7 @@ export default function App() {
           {toast && <div className="toast" role="status">{toast}</div>}
           {undoMove && <div className="toast toast-undo" role="status" data-testid="move-toast">{undoMove.msg} <button className="linkish" data-testid="move-undo" onClick={() => { setS((o) => ({ ...o, figure: undoMove.from, figureLock: null })); setUndoMove(null) }}>{t('fgUndo')}</button></div>}
           {placing && <div className="figure-hint" role="status" data-testid="figure-hint">{compare && placeSide + ' · '}{t('fgPlacing')}</div>}
-          <div className="map-key"><div className="keyline">{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key&&f.status!=='reconstructed')).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}{s.mode==='known'&&!!sideA.obs?.horizon?.areas.length&&<span data-testid="keyline-horizon"><i style={{background:PALETTE[theme].horizon}}/>{t('horizonLabel')}</span>}{s.mode==='known'&&[...resA.features.values()].some(f=>f.status==='reconstructed'&&!isHorizon(f.featureId))&&<span data-testid="keyline-estimate"><i style={{background:PALETTE[theme].recon,opacity:.6,outline:'1px dashed '+PALETTE[theme].recon}}/>{t('legendRecon').replace(/:.*/,'')}</span>}</div><div className="mapnote"><span>{s.mode==='known'?t('p6GreyLandNoRelevantEvidence'):modeHint}</span><button onClick={info}>{s.mode==='journey'?t('itinerary'):<>{t('p6Index')} ({resA.features.size})</>} →</button></div></div>
+          <div className="map-key"><div className="keyline">{s.mode==='known'&&<span><i style={{background:'var(--land)'}}/>{t('atlasGrey')}</span>}{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key&&f.status!=='reconstructed')).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}{s.mode==='known'&&!!sideA.obs?.horizon?.areas.length&&<span data-testid="keyline-horizon"><i style={{background:PALETTE[theme].horizon}}/>{t('horizonLabel')}</span>}{s.mode==='known'&&[...resA.features.values()].some(f=>f.status==='reconstructed'&&!isHorizon(f.featureId))&&<span data-testid="keyline-estimate"><i style={{background:PALETTE[theme].recon,opacity:.6,outline:'1px dashed '+PALETTE[theme].recon}}/>{t('legendRecon').replace(/:.*/,'')}</span>}</div>{s.mode!=='known'&&<div className="mapnote"><span>{modeHint}</span><button onClick={info}>{s.mode==='journey'?t('itinerary'):<>{t('p6Index')} ({resA.features.size})</>} →</button></div>}</div>
         </section>
 
         {showInfo&&<aside className={`infopanel dossier snap-${snap}${s.mode === 'journey' || sheet === 'info' || (selected && !detailHidden) ? ' open' : ''}`} aria-label={t('p6HistoricalEvidence')}>
@@ -678,38 +714,29 @@ export default function App() {
       </main>
 
       {!worldview&&s.mode!=='journey'&&<footer className="tl-wrap clock" ref={tlRef}>
-        <button className="clock-label" onClick={()=>open('time')}>{t('p6Timeline')} ⌃</button>
+        {s.mode==='known' && <button className="time-access" data-testid="expand-time" aria-label={t('atlasEra')} title={t('atlasEra')} onClick={()=>open('time')}><Icon name="clock"/><span>{t('atlasEra')}</span></button>}
         <Timeline t={t} localYears={localYears} year={s.year} onYear={setYear} perspective={perspective} events={relevantEvents.list} relevant={relevantEvents.rel} playing={playing} onPlay={setPlaying} speed={speed} onSpeed={setSpeed} onPrev={() => stepEvent(-1)} onNext={() => stepEvent(1)} hideSpeed onTyped={typedYear} modern={modernScale && figureDrives && s.year>=1800} strip={strip} />
       </footer>}
-      {intro && !panel && !s.story && !s.persona && !s.scenario && !s.chain && !s.worldMapId && !storyMenu && (
-<>
-        <div className="welcome-scrim" onClick={dismissIntro} aria-hidden="true" />
-        <aside className="question welcome" role="region" aria-label={t('introTitle')} data-testid="intro">
-          <button className="q-close" aria-label={t('close')} data-testid="intro-skip" onClick={dismissIntro}>×</button>
-          <h2>{t('introHeading')}</h2>
-          <p>{t('introLead')}</p>
-          <ol><li>{t('introStep1')}</li><li>{t('introStep2')}</li><li>{t('introStep3')}</li></ol>
-          <div className="welcome-actions"><ObserverExamples lang={lang} visit={startObserver} /><button className="textlink" onClick={dismissIntro}>{t('introExplore')}</button></div>
-        </aside></>)}
       {panel&&<Folio title={panelTitle[panel]} closeLabel={t('close')} onClose={()=>setPanel(null)}>
         {panel==='persp'&&<PerspectivePanel t={t} atlas={atlas} year={s.year} selected={lockDoc ?? s.perspectiveId} onSelect={id=>goTo(id)} includeCommunity={s.includeCommunity} includePossible={s.includePossible} onCommunity={v=>patch({includeCommunity:v})} onPossible={v=>patch({includePossible:v})}/>}
         {panel==='layers'&&<div className="modes" role="group" aria-label={panelTitle.layers}>{MODES.map(m=><button key={m.id} data-mode={m.id} className={s.mode===m.id?'on':''} aria-pressed={s.mode===m.id} onClick={()=>goMode(m.id)}>{t(m.key)}<small>{t(m.hint)}</small></button>)}</div>}
-        {panel==='discover'&&<><div className="editorial"><small>{t('p6HistoricalQuestion')}</small><h3>{t('p6HowFarNorthDidThe')}</h3><button onClick={askThule}>{t('p6ExploreThule')} →</button></div>
-          <section className="first-visit" data-testid="first-visit" aria-labelledby="fv-title"><h3 id="fv-title">{t('fvTitle')}</h3><p>{t('fvLead')}</p><ObserverExamples lang={lang} visit={startObserver} />
+        {panel==='discover'&&<><div className="library-links"><h3>{t('atlasJourneys')}</h3>
+          <button onClick={()=>open('persp')}>{t('perspectives')}</button>
+          <button data-testid="open-stories" onClick={()=>{setPanel(null);setStoryMenu(true)}}>{t('stButton')}</button>
+          <button onClick={()=>goMode('journey')}>{t('modeJourney')}</button>
+          <button data-testid="open-contacts" onClick={()=>open('contacts')}>{t('contactTitle')}</button>
+          <button data-testid="open-scenarios" onClick={()=>open('roles')}>{panelTitle.roles}</button>
+          <h3>{t('atlasCollection')}</h3>
+          <button data-testid="open-worldview"   onClick={()=>goMode('worldview')}>{t('modeWorldview')}</button>
+          <button data-testid="open-gallery" onClick={()=>{setPanel(null);setGallery(true)}}>{t('gallery')}</button>
+          <button data-testid="open-wm" onClick={()=>{setPanel(null);patch({worldMapId:atlas.worldMapIndex?.[0]?.id??null,worldMapAnn:null})}}>{t('wmButton')}</button>
+          <button data-testid="open-chains" onClick={()=>{setPanel(null);patch({chain:atlas.chainIndex?.[0]?.id??'tupaia-to-endeavour',chainStage:0})}}>{t('kcButton')}</button>
+          <button onClick={()=>goMode('transmission')}>{t('modeTransmission')}</button>
+</div><section className="first-visit" data-testid="first-visit" aria-labelledby="fv-title"><h3 id="fv-title">{t('fvTitle')}</h3><p>{t('fvLead')}</p><ObserverExamples lang={lang} visit={startObserver} />
             <div className="fv-actions"><button data-testid="fv-compare" onClick={askRomeChina}>{t('fvCompare')} →</button><button data-testid="fv-journey" onClick={askPolo}>{t('fvJourney')} →</button></div>
             <p className="note">{t('fvEvidence')}</p><p className="note">{t('fvStatus')}</p></section>
-          <div className="contents">
-          <button onClick={()=>open('persp')}>{t('perspectives')} ↗</button>
-          <button data-testid="open-stories" onClick={()=>{setPanel(null);setStoryMenu(true)}}>{t('stButton')} ↗</button>
-          <button onClick={()=>goMode('journey')}>{t('modeJourney')} ↗</button>
-          <button data-testid="open-contacts" onClick={()=>open('contacts')}>{t('contactTitle')} ↗</button>
-          <button data-testid="open-worldview"  onClick={()=>goMode('worldview')}>{t('modeWorldview')} ↗</button>
-          <button data-testid="open-gallery" onClick={()=>{setPanel(null);setGallery(true)}}>{t('gallery')} ↗</button>
-          <button data-testid="open-wm" onClick={()=>{setPanel(null);patch({worldMapId:atlas.worldMapIndex?.[0]?.id??null,worldMapAnn:null})}}>{t('wmButton')} ↗</button>
-          <button data-testid="open-scenarios" onClick={()=>open('roles')}>{panelTitle.roles} ↗</button>
-          <button data-testid="open-chains" onClick={()=>{setPanel(null);patch({chain:atlas.chainIndex?.[0]?.id??'tupaia-to-endeavour',chainStage:0})}}>{t('kcButton')} ↗</button>
-          <button onClick={()=>goMode('transmission')}>{t('modeTransmission')} ↗</button>
-        </div></>}
+<div className="editorial"><small>{t('p6HistoricalQuestion')}</small><h3>{t('p6HowFarNorthDidThe')}</h3><button onClick={askThule}>{t('p6ExploreThule')} →</button></div>
+                  </>}
         {panel==='contacts'&&<ContactReader lang={lang} t={t} settlement={data.settlement} visit={(figure,year,role,target)=>{
           goMode('known'); setProjection('world'); setGlobe(false); setCam(home); setModernScale(false)
           patch({...DEFAULT_STATE,figure,role,year,yearB:year,featureId:areaFeatureId(target)})

@@ -174,10 +174,13 @@ export default function App() {
     setToast(t('webglFallback'))
   }, [noWebGL, projection, s.mode, globe, t])
   const patch = useCallback((p: Partial<AppState>) => setS((o) => ({ ...o, ...p })), [])
-  const setYear = useCallback((y: number) => setS((o) => {
-    const yy = Math.max(MIN_YEAR, Math.min(MAX_YEAR, y))
-    return { ...o, year: yy, ...(o.mode === 'journey' ? { journeyT: yy } : {}), ...(o.linkDates ? { yearB: yy } : {}) }
-  }), [])
+  const setYear = useCallback((y: number) => {
+    if (intro) { setIntro(false); preferences.setItem('wtte-intro','1') }
+    setS((o) => {
+      const yy = Math.max(MIN_YEAR, Math.min(MAX_YEAR, y))
+      return { ...o, year: yy, ...(o.mode === 'journey' ? { journeyT: yy } : {}), ...(o.linkDates ? { yearB: yy } : {}) }
+    })
+  }, [intro])
   // Journey time is fractional; the knowledge year is its integer part.
   const setJT = useCallback((t: number) => setS((o) => ({ ...o, journeyT: t, year: Math.floor(t), ...(o.linkDates ? { yearB: Math.floor(t) } : {}) })), [])
 
@@ -546,13 +549,14 @@ export default function App() {
     dismissIntro()
     setPlaying(false)
     closeInfo()
+    if (!placing && intro) setCam(home)
     setPlacing(v=>!v)
   }
   return (
     <div className={`app phase6 edition no-sidebar${showInfo?' with-detail':''}${quiet?' quiet':''}${compare?' is-compare':''}${s.mode==='journey'?' is-journey':''}`} data-view={s.mode} data-theme={theme}>
       <a className="skip" href="#main-map" onClick={e=>{e.preventDefault();document.getElementById('main-map')?.focus()}}>{t('p6SkipToMap')}</a>
       <header className="mast">
-        <h1 className="wordmark"><img src="./eye.svg" width="44" height="34" alt=""/><span>World Through Their Eyes</span></h1>
+        <h1 className="wordmark" aria-label="World Through Their Eyes"><img src="./eye.svg" width="44" height="34" alt=""/><span>World Through Their Eyes</span></h1>
         <nav aria-label={t('p6MainNavigation')}>
           <div className="head-tools">
             <button aria-label="Atlas" aria-current={s.mode==='known'?'page':undefined} onClick={()=>goMode('known')}><Icon name="atlas"/>Atlas</button>
@@ -571,7 +575,7 @@ export default function App() {
           <button className="icon-btn" aria-label={panelTitle.settings} data-testid="open-settings" onClick={()=>open('settings')}><Icon name="menu"/></button>
         </div>
       </header>
-      {bannerOpen && <div className="banner" role="note"><span title={t('draftBanner')}>{t('atlasDraft')}</span><button className="banner-x" aria-label={t('bannerClose')} onClick={() => { preferences.setItem('wtte-banner', 'closed'); setBannerOpen(false) }}>×</button></div>}
+      {bannerOpen && <div className="banner" role="region" aria-label={t('draftBanner')}><span title={t('draftBanner')}>{t('atlasDraft')}</span><button className="banner-x" aria-label={t('bannerClose')} onClick={() => { preferences.setItem('wtte-banner', 'closed'); setBannerOpen(false) }}>×</button></div>}
       <main className="main">
         {worldview ? <section className="worldview-stage" id="main-map" tabIndex={-1}>
           <div className="worldview-tools">
@@ -597,7 +601,9 @@ export default function App() {
           {compare ? <CompareHeader t={t} s={s} patch={patch} data={data} lang={lang} a={perspective} b={perspB}
             pause={() => setPlaying(false)} openA={() => open('persp')} time={() => open('time')} layers={() => open('layers')}
             editSide={editSide} placing={placing ? placeSide : null} place={beginPlacement} exit={() => goMode('known')} />
-          : s.mode==='known' ? !quiet && <AtlasPanel t={t} lang={lang} intro={intro} dismiss={dismissIntro} start={startObserver}
+          : s.mode==='known' ? quiet ?
+              <button className="focus-perspective" data-testid="choose-perspective" onClick={()=>open('persp')}>{perspective.shortName} ⌄</button>
+            : <AtlasPanel t={t} lang={lang} intro={intro} dismiss={dismissIntro} start={startObserver}
               perspective={perspective.shortName} change={()=>open('persp')} role={s.role}
               setRole={role=>{dismissIntro(); patch({role})}} placing={placing} place={togglePlacement} pin={s.figure}
               res={resA} names={names} attested={s.evidence==='attested'} index={()=>{dismissIntro();info()}}
@@ -658,7 +664,7 @@ export default function App() {
             fit={() => world ? setCam(home) : setFit(n => n + 1)} cite={cite} share={share} pause={() => setPlaying(false)}>
             <CompareKey t={t} theme={theme} overlay={!!overlay} nameA={perspective.shortName} nameB={perspB.shortName} yearA={displayYear(s.year)} yearB={displayYear(yearB)} entries={cmp} resA={resA} resB={resB} stylesA={stylesA} stylesB={stylesB} />
           </CompareDock>}
-          {s.mode==='known' && !quiet && <button className="compact-index" aria-label={t('atlasPlaces')} onClick={()=>{dismissIntro();info()}}><Icon name="list"/>{resA.features.size}</button>}
+          {s.mode==='known' && !quiet && <button className="compact-index" aria-label={t('atlasPlaces')+' · '+resA.features.size} onClick={()=>{dismissIntro();info()}}><Icon name="list"/>{resA.features.size}</button>}
           {s.mode==='known' && !quiet && <button className="view-menu" data-testid="open-layers" onClick={()=>open('layers')}><Icon name="stack"/>{t('atlasLayers')}</button>}
           {!compare && <div className="map-tools">
             {!world&&<button onClick={() => setFit((n) => n + 1)}>{s.mode==='journey'?t('fitRoute'):t('fitKnown')}</button>}
@@ -683,7 +689,8 @@ export default function App() {
           {toast && <div className="toast" role="status">{toast}</div>}
           {undoMove && <div className="toast toast-undo" role="status" data-testid="move-toast">{undoMove.msg} <button className="linkish" data-testid="move-undo" onClick={() => { setS((o) => ({ ...o, figure: undoMove.from, figureLock: null })); setUndoMove(null) }}>{t('fgUndo')}</button></div>}
           {placing && <div className="figure-hint" role="status" data-testid="figure-hint">{compare && placeSide + ' · '}{t('fgPlacing')}</div>}
-          <div className="map-key"><div className="keyline">{s.mode==='known'&&<span><i style={{background:'var(--land)'}}/>{t('atlasGrey')}</span>}{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key&&f.status!=='reconstructed')).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}{s.mode==='known'&&!!sideA.obs?.horizon?.areas.length&&<span data-testid="keyline-horizon"><i style={{background:PALETTE[theme].horizon}}/>{t('horizonLabel')}</span>}{s.mode==='known'&&[...resA.features.values()].some(f=>f.status==='reconstructed'&&!isHorizon(f.featureId))&&<span data-testid="keyline-estimate"><i style={{background:PALETTE[theme].recon,opacity:.6,outline:'1px dashed '+PALETTE[theme].recon}}/>{t('legendRecon').replace(/:.*/,'')}</span>}</div>{s.mode!=='known'&&<div className="mapnote"><span>{modeHint}</span><button onClick={info}>{s.mode==='journey'?t('itinerary'):<>{t('p6Index')} ({resA.features.size})</>} →</button></div>}</div>
+          <div className="map-key">
+            <div className="keyline" tabIndex={s.mode==='known'?0:undefined} role="group" aria-label={t('legend')}>{s.mode==='known'&&<span><i style={{background:'var(--land)'}}/>{t('atlasGrey')}</span>}{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key&&f.status!=='reconstructed')).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}{s.mode==='known'&&!!sideA.obs?.horizon?.areas.length&&<span data-testid="keyline-horizon"><i style={{background:PALETTE[theme].horizon}}/>{t('horizonLabel')}</span>}{s.mode==='known'&&[...resA.features.values()].some(f=>f.status==='reconstructed'&&!isHorizon(f.featureId))&&<span data-testid="keyline-estimate"><i style={{background:PALETTE[theme].recon,opacity:.6,outline:'1px dashed '+PALETTE[theme].recon}}/>{t('atlasEstimate')}</span>}</div>{s.mode!=='known'&&<div className="mapnote"><span>{modeHint}</span><button onClick={info}>{s.mode==='journey'?t('itinerary'):<>{t('p6Index')} ({resA.features.size})</>} →</button></div>}</div>
         </section>
 
         {showInfo&&<aside className={`infopanel dossier snap-${snap}${s.mode === 'journey' || sheet === 'info' || (selected && !detailHidden) ? ' open' : ''}`} aria-label={t('p6HistoricalEvidence')}>
@@ -720,23 +727,25 @@ export default function App() {
       {panel&&<Folio title={panelTitle[panel]} closeLabel={t('close')} onClose={()=>setPanel(null)}>
         {panel==='persp'&&<PerspectivePanel t={t} atlas={atlas} year={s.year} selected={lockDoc ?? s.perspectiveId} onSelect={id=>goTo(id)} includeCommunity={s.includeCommunity} includePossible={s.includePossible} onCommunity={v=>patch({includeCommunity:v})} onPossible={v=>patch({includePossible:v})}/>}
         {panel==='layers'&&<div className="modes" role="group" aria-label={panelTitle.layers}>{MODES.map(m=><button key={m.id} data-mode={m.id} className={s.mode===m.id?'on':''} aria-pressed={s.mode===m.id} onClick={()=>goMode(m.id)}>{t(m.key)}<small>{t(m.hint)}</small></button>)}</div>}
-        {panel==='discover'&&<><div className="library-links"><h3>{t('atlasJourneys')}</h3>
+        {panel==='discover'&&<>
+          <div className="library-links"><h3>{t('atlasJourneys')}</h3>
           <button onClick={()=>open('persp')}>{t('perspectives')}</button>
           <button data-testid="open-stories" onClick={()=>{setPanel(null);setStoryMenu(true)}}>{t('stButton')}</button>
           <button onClick={()=>goMode('journey')}>{t('modeJourney')}</button>
           <button data-testid="open-contacts" onClick={()=>open('contacts')}>{t('contactTitle')}</button>
           <button data-testid="open-scenarios" onClick={()=>open('roles')}>{panelTitle.roles}</button>
           <h3>{t('atlasCollection')}</h3>
-          <button data-testid="open-worldview"   onClick={()=>goMode('worldview')}>{t('modeWorldview')}</button>
+          <button data-testid="open-worldview" onClick={()=>goMode('worldview')}>{t('modeWorldview')}</button>
           <button data-testid="open-gallery" onClick={()=>{setPanel(null);setGallery(true)}}>{t('gallery')}</button>
           <button data-testid="open-wm" onClick={()=>{setPanel(null);patch({worldMapId:atlas.worldMapIndex?.[0]?.id??null,worldMapAnn:null})}}>{t('wmButton')}</button>
           <button data-testid="open-chains" onClick={()=>{setPanel(null);patch({chain:atlas.chainIndex?.[0]?.id??'tupaia-to-endeavour',chainStage:0})}}>{t('kcButton')}</button>
           <button onClick={()=>goMode('transmission')}>{t('modeTransmission')}</button>
-</div><section className="first-visit" data-testid="first-visit" aria-labelledby="fv-title"><h3 id="fv-title">{t('fvTitle')}</h3><p>{t('fvLead')}</p><ObserverExamples lang={lang} visit={startObserver} />
+          </div>
+          <section className="first-visit" data-testid="first-visit" aria-labelledby="fv-title"><h3 id="fv-title">{t('fvTitle')}</h3><p>{t('fvLead')}</p><ObserverExamples lang={lang} visit={startObserver} />
             <div className="fv-actions"><button data-testid="fv-compare" onClick={askRomeChina}>{t('fvCompare')} →</button><button data-testid="fv-journey" onClick={askPolo}>{t('fvJourney')} →</button></div>
             <p className="note">{t('fvEvidence')}</p><p className="note">{t('fvStatus')}</p></section>
-<div className="editorial"><small>{t('p6HistoricalQuestion')}</small><h3>{t('p6HowFarNorthDidThe')}</h3><button onClick={askThule}>{t('p6ExploreThule')} →</button></div>
-                  </>}
+          <div className="editorial"><small>{t('p6HistoricalQuestion')}</small><h3>{t('p6HowFarNorthDidThe')}</h3><button onClick={askThule}>{t('p6ExploreThule')} →</button></div>
+        </>}
         {panel==='contacts'&&<ContactReader lang={lang} t={t} settlement={data.settlement} visit={(figure,year,role,target)=>{
           goMode('known'); setProjection('world'); setGlobe(false); setCam(home); setModernScale(false)
           patch({...DEFAULT_STATE,figure,role,year,yearB:year,featureId:areaFeatureId(target)})

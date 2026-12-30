@@ -205,6 +205,12 @@ function Study(props: Props & Selection & { layer: Layer; match?: Witness }) {
     </div>
     <aside className="wv-notes" aria-label={prompt}>
       <div className="wv-heading">
+        <p className="drawing-method">{{
+          scheme: cs ? 'Schematická rekonstrukce' : 'Schematic reconstruction',
+          synthesis: cs ? 'Syntéza více podkladů' : 'Synthesis of sources',
+          experiment: cs ? 'Výpočetní experiment' : 'Computational experiment',
+          text: cs ? 'Rekonstrukce podle textu' : 'Reconstructed from a text',
+        }[work.method]}{detail.drawing==='speculation' && (cs?' · Hypotetická kresba':' · Conjectural drawing')}</p>
         <h2>{work.title[lang]}</h2>
         <p>{work.context[lang]}</p>
       </div>

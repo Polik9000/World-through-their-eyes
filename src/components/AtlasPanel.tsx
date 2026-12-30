@@ -3,8 +3,8 @@ import type {Lang, T} from '../i18n'
 import type {Resolution} from '../lib/resolve'
 import type {RoleId} from '../lib/roles'
 import {ROLES} from '../lib/roles'
-import {ObserverExamples, type Example} from './ObserverExamples'
-import {isHorizon} from '../lib/modern'
+import {examples, ObserverExamples, type Example} from './ObserverExamples'
+import {knowledgeProfile} from '../lib/knowledgeProfile'
 
 const paths = {
   atlas: 'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16',
@@ -33,11 +33,13 @@ type Props = {
 
 export function AtlasPanel(p:Props) {
   const {t,lang,pin}=p
+  const example=examples.find(e=>e.lon===pin?.lon && e.lat===pin.lat && e.year===p.res.year && e.role===p.role)
   const rows=[...p.res.features.values()]
   const estimate=rows.filter(f=>f.status==='reconstructed').length
   return <aside className="observer" aria-label={t('fgFigure')}>
     {p.intro && <section className="invitation" aria-label={t('introTitle')} data-testid="intro">
       <button className="q-close" aria-label={t('close')} data-testid="intro-skip" onClick={p.dismiss}>×</button>
+      {example && <small className="live-example">{example[lang]} · {example.year}</small>}
       <h2>{t('atlasQuestion')}</h2>
       <p>{t('atlasTry')}</p>
       <small>{t('otherExample')}</small>
@@ -66,7 +68,7 @@ export function AtlasPanel(p:Props) {
       <ul>{rows.slice(0,4).map(f=><li key={f.featureId}>
         <button onClick={()=>p.inspect(f.featureId)}>
           <span>{p.names.get(f.featureId) ?? f.primary.claim.historicalName}</span>
-          <small>{isHorizon(f.featureId)?t('horizonLabel'):f.status==='reconstructed'?t('atlasEstimate'):t(`cls_${f.cls}` as Parameters<T>[0])}</small>
+          <small>{t(`support${knowledgeProfile(f).support}`)}</small>
         </button>
       </li>)}</ul>
       <p>{t('p6GreyLandNoRelevantEvidence')}</p>

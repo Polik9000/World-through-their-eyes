@@ -45,6 +45,12 @@ export default function FigurePanel({ onInspect, onWorldview, t, atlas, settleme
     const target=c.targets.find(id=>obs?.resolution.features.has('area-'+id))
     return c.site && target && obs && informationTier(c,role,obs.access) ? [{c,target}] : []
   }).slice(0,2)
+  const inspect = (id:string) => {
+    setOpen(false)
+    onInspect('area-'+id)
+  }
+  const outside = obs?.pos ? [...new Set([...obs.withheldIds,...obs.individualIds])]
+    .filter(id=>!obs.resolution.features.has(id)) : []
   const trans = loc.status === 'ok' ? loc.transition : undefined
   return (
     <aside className={`figure-panel${open ? '' : ' collapsed'}`} role="region" aria-label={t('fgFigure')} data-testid="figure-panel">
@@ -77,14 +83,14 @@ export default function FigurePanel({ onInspect, onWorldview, t, atlas, settleme
               const label=item?t(item.tier==='probable'?'fgTierProbable':'fgTierHypothetical'):lang==='cs'?'Bez odhadu':'No estimate'
               return <button key={id} type="button" data-tier={item?.tier ?? 'none'}
                 title={gap ? txt(gap.reason,lang) : label} aria-label={txt(name,lang)+' · '+label}
-                onClick={()=>onInspect('area-'+id)}>
-                <span aria-hidden="true">{item ? item.tier==='probable'?'●':'◐' : '–'}</span> {txt(name,lang)}
+                onClick={()=>inspect(id)}>
+                <span aria-hidden="true">{item ? item.tier==='probable'?'●':'○' : '–'}</span> {txt(name,lang)}
               </button>
             })}
           </div>
-          <small>{lang==='cs'?'● pravděpodobné · ◐ možné · – bez odhadu':'● probable · ◐ possible · – no estimate'}</small>
+          <small>{lang==='cs'?'● pravděpodobné · ○ možné · – bez odhadu':'● probable · ○ possible · – no estimate'}</small>
         </>}
-        {reportsHere.map(({c,target})=><button key={c.id} className="fig-report" onClick={()=>onInspect('area-'+target)}>
+        {evidence==='reconstruction' && reportsHere.map(({c,target})=><button key={c.id} className="fig-report" onClick={()=>inspect(target)}>
           {txt(c.name,lang)} → {aname(target)}
         </button>)}
       </div>}
@@ -123,6 +129,11 @@ export default function FigurePanel({ onInspect, onWorldview, t, atlas, settleme
         {evidence === 'attested' && obs.counts.documented === 0 && <p className="note" data-testid="figure-attested-empty">{t('fgAttestedEmpty')}</p>}
         {obs.counts.individualOnly > 0 && <p className="note" data-testid="figure-individual-only">{t('fgIndividualNote').replace('{n}', String(obs.counts.individualOnly))}</p>}
         {obs.counts.withheld > 0 && <p className="note" data-testid="figure-withheld">{t('fgWithheld').replace('{n}', String(obs.counts.withheld))}</p>}
+        {outside.length>0 && <details data-testid="figure-outside">
+          <summary>{lang==='cs'?'Co víme jen o jiných lidech':'Evidence for others'} ({outside.length})</summary>
+          <p className="note">{lang==='cs'?'Tyto zprávy známe od jiných lidí nebo skupin. Chybí podklad, že se dostaly i k vybranému člověku.':'We have reports from other people or groups. We lack evidence that the news reached this observer.'}</p>
+          <ul>{outside.map(id=><li key={id}>{atlas.features.find(f=>f.id===id)?.modernName ?? id}</li>)}</ul>
+        </details>}
         {depth && <details data-testid="geographic-depth">
           <summary>{t('depthTitle')}</summary>
           {diffusion && obs.year >= 1870 && <p className="note" data-testid="depth-region">

@@ -69,7 +69,11 @@ describe('A correction or a documented loss is not turned back by memory', () =>
   it('neither a personal itinerary nor a withheld professional record creates a collective memory', () => {
     for (const attribution of ['personally_documented','personally_experienced','unsupported_assumption'] as const) {
       const w = told({ attribution, persistence:'attested_period', lastAttestedYear:200 })
-      expect(w.at('a',200,'commoner').resolution.features.get('area-c')?.tier).toBe('hypothetical')
+      const local = w.at('a',200,'commoner')
+      expect([...local.individualIds,...local.withheldIds]).toContain('area-c')
+      expect(local.resolution.features.has('area-c')).toBe(false)
+      const group = buildObserver(w.ctx,w.S.zones[0],200,'commoner','reconstruction','en')
+      expect(group.resolution.features.get('area-c')?.tier).toBe('hypothetical')
       expect(w.at('a',201,'commoner').resolution.features.has('area-c')).toBe(false)
     }
   })

@@ -49,7 +49,7 @@ Při prvním roce každého záznamu porovnáme přesnou polohu s týmž výpoč
 
 Všech 62 přípustných scénářů v každém režimu aktivovalo svůj podklad. Ve všech 175 srovnáních na režim zůstala ID doložených tvrzení shodná. U omezeného přístupu a nepovolených rolí se nezměnila síla žádného kontrolovaného cíle. Nově vzniklé cíle byly nejvýše hypotetické. Toto měření záměrně vybírá přesná místa a data nových záznamů, takže neměří globální pokrytí.
 
-Oddělená kontrola v commitu `0da9c90` vybrala před rozšířením 15 jiných kombinací míst a let a jeden bod v otevřeném oceánu. V každém režimu prošlo 80 z 80 zkoušek přítomnosti pozorovatele a vyloučení nepodložených vzdálených cílů. Po prvním běhu se kontrola rozšířila také na pojmenovaná místa uvnitř těchto oblastí se stejným výsledkem. Jde o kontrolu nežádoucích přenosů. Nemůže potvrdit historickou správnost doplněných hypotéz.
+Oddělená kontrola v commitu `0074441` vybrala před rozšířením 15 jiných kombinací míst a let a jeden bod v otevřeném oceánu. V každém režimu prošlo 80 z 80 zkoušek přítomnosti pozorovatele a vyloučení nepodložených vzdálených cílů. Po prvním běhu se kontrola rozšířila také na pojmenovaná místa uvnitř těchto oblastí se stejným výsledkem. Jde o kontrolu nežádoucích přenosů. Nemůže potvrdit historickou správnost doplněných hypotéz.
 
 ```sh
 npm run data:build

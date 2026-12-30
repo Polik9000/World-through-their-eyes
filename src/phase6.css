@@ -461,3 +461,8 @@
   .phase6 .figure-bar[data-has=false] button[aria-pressed=true] {color:var(--accent-ink)}
   .phase6 .try-place .primary {padding-inline:9px;font-size:14px}
 }
+
+@media (max-width:600px) and (min-height:780px) {
+  .phase6 .stage[data-observer=true]>.figure-panel:not(.collapsed) {max-height:min(34%,190px)}
+  .phase6 .figure-panel .fig-readout {margin-block:6px}
+}

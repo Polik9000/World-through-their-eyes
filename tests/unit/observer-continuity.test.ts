@@ -54,3 +54,18 @@ it('does not silently inherit the higher estimate at a disputed statistical edge
   expect(Math.max(...counts)).toBeLessThan(6)
   expect(pin(14.42,50.08,2026).horizon?.areas).toHaveLength(7)
 })
+
+it('separates other people’s reports from the selected local audience',()=>{
+  for (const classic of [true,false]){
+    const resident=pin(14.42,50.08,1400,'commoner',classic)
+    const scholar=pin(14.42,50.08,1400,'scholar',classic)
+    const vinland='northeast-north-america'
+    expect(resident.withheldIds).toContain(vinland)
+    expect(resident.resolution.features.has(vinland)).toBe(false)
+    expect(scholar.resolution.features.get(vinland)?.primary.claim.id).toBe('latin-neamerica-mentioned-adam')
+    for(const id of resident.individualIds) {
+      expect(resident.resolution.features.get(id)?.primary.claim.recon?.ring).not.toBe('individual')
+    }
+    expect(resident.resolution.features.has('italy')).toBe(true)
+  }
+})

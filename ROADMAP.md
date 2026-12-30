@@ -1,6 +1,6 @@
 # Roadmap
 
-Development branch snapshot, **26 December 2026**. The public beta follows the last deployment of the main branch.
+Development branch snapshot, **30 December 2026**. The public beta follows the last deployment of the main branch.
 
 The atlas is deployed and suitable for exploratory use. Software readiness and historical verification are separate: no claim has received qualified human expert review. The beta is a starting point for feedback, not a declaration that all historical data are correct or complete.
 
@@ -15,6 +15,16 @@ The atlas is deployed and suitable for exploratory use. Software readiness and h
 | 5 — Research features | Five role scenarios, three knowledge chains, expert-review workflow, design handoff and licensing decision. [Report](docs/audits/PHASE_5_REPORT.md) |
 | 6 — UX integration | Approved interactive design adapted into production; Equal Earth overview, contextual navigation, progressive evidence and mobile improvements. PRs #5–7 merged. [Report](docs/audits/PHASE_6_REPORT.md) |
 | 7 — Beta preparation | Figure on the map, shared roles, Czech dataset overlay and usability fixes in PRs #8–11. Initial simulated-user and browser testing completed; real-user feedback and further validation remain open. [Audit](docs/audits/PERSONA_USABILITY_2026-12.md) |
+
+## Observer atlas · under review
+
+[Results, scripts and limitations](docs/audits/OBSERVER_ATLAS.md) · [Worldview selection](docs/WORLDVIEW_CONTEXT.md) · [Local audiences](docs/LOCAL_REPORTS.md)
+
+- The branch adds twelve entry points into the live map, six interpretive drawings, local reports, and a separate list of evidence for other people. The statistical model stays opt-in.
+- Prioritise local school records in West Africa, Belarus and Ethiopia. Review switches between national series, pressure-test finer changes away from the border and measure exclusions alongside improvements.
+- Seek records after 1800 for Cape and Andean audiences. Track losses annually through the end of the proposed generation. Do not extend an interval solely to lower a discontinuity count.
+- Check professional access to Latin sources, including Vinland, against actual circulation. Review the reach of printed works across Algeria and Iran. Seek community and specialist input for the Marshall Islands, Catawba and Bamum drawings.
+- Repeat the test on new rural and coastal samples, with independent human assessment of historical plausibility. The current controls now form part of the regression suite.
 
 ## Current beta priorities
 

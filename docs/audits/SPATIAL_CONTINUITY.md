@@ -1,5 +1,7 @@
 # Spatial Continuity · hraniční audit
 
+> Archiv experimentu PR #30. Původní doporučení se týká revize `fb14c70`. [Nová kontrola včetně přesunů mimo hranici](OBSERVER_ATLAS.md).
+
 **Doporučení pro tuto větev je zatím neslučovat.** Na původních modelových hranicích zmizelo 163 velkých rozdílů v čistém součtu. V nezávisle zvolených polohách u podobných hranic ubylo 165. Další zkouška odhalila 729 nových velkých rozdílů na dnešních statistických hranicích uvnitř jedné zóny. Výběry mají odlišné jmenovatele a nereprezentují četnost pohybu uživatelů. Celosvětové zlepšení tím prokázáno není. Nový výběr země patří pouze do experimentu.
 
 [Metoda](../GLOBALIZATION.md#poloha-a-prostorová-nejistota) · [Všech 145 dvojic v roce 1949](SPATIAL_1949.csv) · [Licence](../LICENSING.md#spatial-continuity)

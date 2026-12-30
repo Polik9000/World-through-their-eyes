@@ -38,7 +38,7 @@ V experimentální betě může po skončení období místní dostupnosti ješt
 
 ## Kontrola po jednotlivých letech
 
-Porovnání výchozí rekonstrukce proti PR #30 (`fb14c70`), výpočet v revizi `cdd9c34`. Stejné dvojice souřadnic a pět rolí z Globalization 2.0. Započítáváme každou vnější oblast, která se v dalším roce přestala zobrazovat. Přesun do domácích oblastí se za ztrátu nepovažuje. Jde o počty výskytů u rolí a míst, ne o počty osob nebo podíl populace. Kontrolní vzorek byl oddělen už dříve, jeho výsledky z předchozích PR jsou známé. Neměří historickou přesnost.
+Porovnání výchozí rekonstrukce proti PR #30 (`fb14c70`), výpočet po doplnění místních vazeb zahrnutých v revizi `f764620`. Stejné dvojice souřadnic a pět rolí z Globalization 2.0. Započítáváme každou vnější oblast, která se v dalším roce přestala zobrazovat. Přesun do domácích oblastí se za ztrátu nepovažuje. Jde o počty výskytů u rolí a míst, ne o počty osob nebo podíl populace. Kontrolní vzorek byl oddělen už dříve, jeho výsledky z předchozích PR jsou známé. Neměří historickou přesnost.
 
 | Metrika | Studie, 310 platných dvojic za rok | Kontrola, 125 dvojic za rok |
 |---|---:|---:|

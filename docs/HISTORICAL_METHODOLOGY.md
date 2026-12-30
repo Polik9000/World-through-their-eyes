@@ -1,5 +1,7 @@
 # Historical methodology
 
+> For the point-specific rules, limits and experiments see [Observer atlas](audits/OBSERVER_ATLAS.md), [audiences](LOCAL_REPORTS.md) and [living memory](LOCAL_CONTINUITY.md). A pin excludes unauthorised professional and personal leads from the map unless a separate pathway supports the destination. An aggregate society can still show those leads as hypotheses.
+
 1. **Knowledge is not geography.** The atlas records what a perspective *documented*, with the type of knowledge and the evidence for it. The modern outline is a reference layer only.
 2. **Absence of evidence ≠ ignorance.** Unmarked land is "no surviving evidence". "Documented unknown" is a separate, explicit class.
 3. **Claims, not regions.** Every statement is a dated claim with a citation and locator; the map is computed from claims at the chosen year.

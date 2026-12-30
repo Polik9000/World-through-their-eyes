@@ -581,7 +581,7 @@ export default function App() {
             onCoordinates={pos => { placeFigure(pos, editor); setEditor(null); setCam(home); setFit(n => n + 1) }}
             select={setEditor} close={() => setEditor(null)} place={() => beginPlacement(editor)} share={share} />}
           {!compare && figNotice && <div className="fig-notice" role="status" data-testid="figure-notice" data-kind={!observerView ? 'mode' : 'locked'}>{figNotice}</div>}
-          {!compare && s.figure && figureRes && !quiet && <FigurePanel onWorldview={()=>goMode('worldview')} onInspect={id=>onSelect(id)} t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
+          {!compare && s.figure && figureRes && !quiet && <FigurePanel onWorldview={()=>goMode('worldview')} onInspect={id=>{setPlaying(false); onSelect(id); setSnap('half')}} t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
             onFollow={(id) => goTo(id)} onPick={(zoneId) => patch({ figureLock: localIdOf(zoneId) })} onAuto={() => patch({ figureLock: null })} onEvidence={(e) => patch({ evidence: e })} onRemove={() => patch({ figure: null, figureLock: null })}
             diffusion={!!s.diffusion} onDiffusion={diffusion => patch({diffusion})}
             onAccess={(access) => patch({access})} onNearest={moveToNearest}

@@ -428,8 +428,10 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
       } else if (adj) put(a, adj, 'adjacent')
     }
     if (h) for (const a of homeAreas) put(a, positional && extentKm(areaOf(S, a)!.bbox) > R * VAST_FACTOR ? lowerTier(h) : h, 'home', { distanceKm: positional ? 0 : undefined })
-    // Documented knowledge of the society that this role is not assumed to hold, and what is recorded for one named person only, is offered as a hypothesis, labelled as such.
-    for (const [ids, ring] of [[withheldIds, 'society'], [individualIds, 'individual']] as const)
+    // Aggregate views also inventory leads from the wider society. For a pin
+    // these stay in the context list. Only an independent route, readership
+    // or other eligible estimate may put the same place on the local map.
+    if (!pos) for (const [ids, ring] of [[withheldIds, 'society'], [individualIds, 'individual']] as const)
       for (const fid of ids) if (!features.has(fid)) features.set(fid, synthFeature(synthClaim(zone, pid, fid, 'hypothetical', ring, role, year), 'hypothetical', pid))
   }
   return { epoch, reachKm: R, channels, horizon, homeAreas, adjacentAreas, bands, networks, networkContacts, features, withheldIds, individualIds, documentedFrom, documented, inferred }

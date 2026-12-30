@@ -1,5 +1,7 @@
 # Globalization 2.0 · Jak se šířily názvy světadílů
 
+> Tento text popisuje verzi z PR #29. Pro novější model u přesných poloh viz [měření a metodiku](audits/OBSERVER_ATLAS.md).
+
 **Experimentální přenos znalostí, 1800–2026.** [Grafy a úplné tabulky](audits/GLOBAL_RESULTS.md) · [registr zdrojů](../data/knowledge/sources.json) · [licence](LICENSING.md#globalization-20)
 
 ![Oddělená kontrolní sada](audits/global-kontrola.svg)

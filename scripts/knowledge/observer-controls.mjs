@@ -22,13 +22,19 @@ const controls = [
 ]
 const e = await openEngine()
 try {
+  const { anythingAbout } = await e.use('/tests/fixtures/atlas-world.ts')
   for (const classic of [true,false]) {
-    const failures = []
+    const failures = [], otherEvidence = []
     for (const [site,lon,lat,year,excluded] of controls) for (const role of ROLES) {
       const o = e.observe({lon,lat},year,role,{ctx:{...e.ctx,classic}})
       const reasons = known(o).map(([id])=>id).filter(id=>excluded?.includes(id.slice(5)) && id.startsWith('area-'))
+      if (o && excluded) {
+        const all = anythingAbout(o,excluded)
+        if (all.length) otherEvidence.push({site,role,all})
+      }
       if (!!o !== !!excluded || reasons.length) failures.push({site,role,observer:!!o,reasons})
     }
-    console.log(JSON.stringify({classic,total:controls.length*ROLES.length,failures}))
+    console.log(JSON.stringify({classic,total:controls.length*ROLES.length,failures,otherEvidence}))
+    if (failures.length || otherEvidence.length) process.exitCode = 1
   }
 } finally { await e.close() }

@@ -18,8 +18,8 @@ try {
     const root = page.getByTestId('worldview')
     const select = page.getByTestId('wv-select')
     await select.waitFor()
-    const works = await select.locator('option').evaluateAll(options=>options.map(o=>o.value))
-    assert.equal(works.length,10)
+    const works = await select.locator('option:not([value="relations"])').evaluateAll(options=>options.map(o=>o.value))
+    assert.equal(works.length,16)
     for (const id of works) {
       await select.selectOption(id)
       if (id==='behaim') await page.getByTestId('wv-probe').click()
@@ -50,7 +50,7 @@ try {
   const visitor = await browser.newPage({viewport:{width:1366,height:800}})
   await visitor.addInitScript(()=>localStorage.setItem('wtte-lang','cs'))
   const get = id=>visitor.getByTestId(id)
-  const sites = [['med',150],['idrisi',1154],['ptolemy',1482],['behaim',1492],['mendoza',1541],['tupaia',1769]]
+  const sites = [['med',150],['idrisi',1154],['ptolemy',1482],['behaim',1492],['mendoza',1541],['tupaia',1769],['catawba',1721],['bamum',1916],['mattang',1958]]
   for (const [id,year] of sites) {
     await visitor.goto(server.resolvedUrls.local[0]+'#m=worldview&wv='+id+'&y=100&kd=1&p=rome')
     await get('wv-context').locator('summary').click()
@@ -80,7 +80,7 @@ try {
     }
   }
   await visitor.close()
-  console.log('PASS six visits and five roles at each site')
+  console.log('PASS nine visits and five roles at each site')
 
   const page = await browser.newPage({viewport:{width:1440,height:900}})
   await page.goto(href+'&fg=11.08,49.45&y=1492&p=latin-europe')

@@ -41,7 +41,7 @@ function Tripartite({cs, variant}: Options) {
     {label(449,431,cs ? 'Afrika' : 'Africa')}
     {label(104,327,'Don',true)}
     {label(527,327,cs ? 'Nil' : 'Nile',true)}
-    <text transform="translate(320 378) rotate(-90)" y="8" className="wv-water-label">
+    <text transform="translate(320 370) rotate(-90)" y="8" className="wv-water-label">
       {cs ? 'Moře' : 'Sea'}</text>
   </g>
 }

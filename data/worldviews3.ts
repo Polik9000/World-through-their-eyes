@@ -115,7 +115,7 @@ export const catawba: Witness = {
   orientation:t('North to the right','Sever vpravo'),size:[800,490],method:'scheme',
   description:t('A large circle for Nasaw connects to smaller circles. Straight-edged English places flank the network.',
     'Velký kruh Nasaw je spojen s menšími kruhy. Po stranách jsou hranaté značky anglických sídel.'),
-  contextKey:{years:[1721,1721],site:[-79.94,32.79],name:t('Charleston','Charleston')},
+  contextKey:{years:[1721,1721],site:[-79.97,32.81],name:t('Near Charleston','Okolí Charlestonu')},
   sources:[
     {title:'Library of Congress · The Catawba Deerskin Map', locator:'Worlds Revealed, 2016 · orientation, copies and the English path',
       url:'https://blogs.loc.gov/maps/2016/11/celebrating-native-american-cartography-the-catawba-deerskin-map/'},

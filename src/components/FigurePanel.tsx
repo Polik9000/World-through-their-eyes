@@ -3,10 +3,10 @@ import { useState } from 'react'
 import type { Atlas } from '../lib/types'
 import type { FigurePos, FigureResult, RoleId } from '../lib/figure'
 import { geographicDepth } from '../lib/knowledgeProfile'
-import { horizons } from '../lib/modern'
+import { horizons, schoolGap } from '../lib/modern'
 import { formatPos } from '../lib/figure'
 import type { Key, T } from '../i18n'
-import { baseIdOf } from '../lib/coverage'
+import { examples } from './ObserverExamples'
 import { areaOf, txt, type Settlement, type Pos } from '../lib/settlement'
 import { informationTier, isLocalId, type Evidence } from '../lib/local'
 import { formatYear } from '../lib/years'
@@ -14,7 +14,8 @@ import { hearsayKm, roundReach } from '../lib/reach'
 
 /** "Who am I here and now": the local person the figure stands for, what that person probably knew, and how far that can be trusted.
  *  The facts come from three separate layers (who lived here, what is documented, what is estimated); this card keeps them apart. */
-export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role, evidence, result, lang, mode, manual, onAuto, onPick, onFollow, onEvidence, diffusion, onDiffusion, onAccess, onNearest, onScenario, onRemove }: {
+export default function FigurePanel({ onInspect, onWorldview, t, atlas, settlement, pos, yearLabel, role, evidence, result, lang, mode, manual, onAuto, onPick, onFollow, onEvidence, diffusion, onDiffusion, onAccess, onNearest, onScenario, onRemove }: {
+  onInspect: (id:string)=>void; onWorldview: ()=>void
   t: T; atlas: Atlas; settlement: Settlement; pos: FigurePos; yearLabel: string; role: RoleId; evidence: Evidence; result: FigureResult; lang: string; mode: string
   /** A hand-made choice: a local society (`local:<zone>`) or a documented perspective id; null = automatic. */
   manual: string | null
@@ -23,8 +24,10 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
   onAccess?: (access: import('../lib/local').AccessScenario) => void
   onScenario: (id: string) => void; onRemove: () => void
 }) {
-  // coverage variants such as `italy~coastal` are drawn shapes, never names; map them to their feature and drop anything unnamed
-  const names = [...new Set(result.here.map((id) => atlas.features.find((f) => f.id === baseIdOf(id))?.modernName).filter((n): n is string => !!n))]
+  // The historical polygons under the pointer can be vast and a point
+  // feature can be 300 km away. Neither is a reliable name for this pin.
+  const example=examples.find(e=>e.lon===pos.lon && e.lat===pos.lat && e.year===result.observer?.year)
+  const pin=example?.[lang==='cs'?'cs':'en'].split(' · ')[0] ?? formatPos(pos)
   // The map stays unobstructed until the visitor explicitly asks for details, on desktop as well as mobile.
   const [open, setOpen] = useState(false)
   const obs = result.observer, loc = result.located
@@ -38,13 +41,53 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
   const others = result.candidates.filter((z) => z.id !== result.zone?.id)
   const forebears = obs?.lineage?.people.filter((f) => f.link !== 'own') ?? []
   const sources = [...new Set([...(obs?.epoch?.refs ?? []), ...(obs?.horizon?.refs ?? []), ...(obs?.channels.flatMap(c=>c.refs) ?? [])])]
+  const reportsHere = (obs?.channels ?? []).flatMap(c=>{
+    const target=c.targets.find(id=>obs?.resolution.features.has('area-'+id))
+    return c.site && target && obs && informationTier(c,role,obs.access) ? [{c,target}] : []
+  }).slice(0,2)
   const trans = loc.status === 'ok' ? loc.transition : undefined
   return (
     <aside className={`figure-panel${open ? '' : ' collapsed'}`} role="region" aria-label={t('fgFigure')} data-testid="figure-panel">
       <header>{loc.status !== 'ok' && !manualDoc ? <span className="fig-no-perspective" role="status" data-testid="no-perspective">
         <strong title={txt(loc.reason,lang)}>{t(loc.status === 'ocean' ? 'fgOcean' : loc.status === 'uninhabited' ? 'fgUnsettled' : 'fgNoPerspTitle')}</strong>
         {result.nearest && <button className="fig-move" data-testid="figure-nearest" title={t('fgGoNearest').replace('{km}', String(result.nearest.km))} onClick={() => onNearest(result.nearest!)}>{t('fgNearestShort')} {result.nearest.km} km</button>}
-      </span> : <strong>{names.length ? t('fgAtPlace').replace('{name}', names[0]).replace('{year}', yearLabel) : t('fgAt').replace('{pos}', formatPos(pos)).replace('{year}', yearLabel)}</strong>}<span className="fig-actions"><button className="linkish fig-toggle" data-testid="figure-details-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{diffusion && evidence === 'reconstruction' && <b className="fig-beta" data-testid="diffusion-badge">β </b>}{open ? t('figCollapse') : t('figExpand')}</button><button className="linkish" onClick={onRemove} data-testid="figure-remove">{t('fgRemove')}</button></span></header>
+      </span> : <strong title={formatPos(pos)}>{pin}</strong>}
+        <span className="fig-actions">
+          {obs && !manualDoc && mode==='known' && <button className="linkish fig-world" onClick={onWorldview} title={t('modeWorldview')} data-testid="figure-worldview">
+            {lang==='cs'?'Představa světa':'Worldview'} ↗
+          </button>}
+          <button className="linkish fig-toggle" data-testid="figure-details-toggle" aria-expanded={open} onClick={() => setOpen(v=>!v)}>
+            {diffusion && evidence === 'reconstruction' && <b className="fig-beta" data-testid="diffusion-badge">β </b>}{open ? t('figCollapse') : t('figExpand')}
+          </button>
+          <button className="linkish fig-remove" onClick={onRemove} data-testid="figure-remove" aria-label={t('fgRemove')} title={t('fgRemove')}>×</button>
+        </span>
+      </header>
+      <div className="fig-evidence" role="group" aria-label={t('fgEvidenceMode')}>
+        <button data-testid="evidence-reconstruction" aria-pressed={evidence === 'reconstruction'} onClick={() => onEvidence('reconstruction')} title={t('fgEvReconHint')}>{t('fgEvRecon')}</button>
+        <button data-testid="evidence-attested" aria-pressed={evidence === 'attested'} onClick={() => onEvidence('attested')} title={t('fgEvAttestedHint')}>{t('fgEvAttested')}</button>
+      </div>
+      {obs && !manualDoc && mode==='known' && <div className="fig-readout">
+        {obs.access==='restricted' && evidence==='reconstruction' && <p>{t('fgRestricted')} · {t('fgInfoLimit')}</p>}
+        {depth && obs.year>=1870 && obs.access!=='restricted' && <>
+          <span>{t('scopeAwareness')} · {depth.names.length}/{horizons.length}</span>
+          <div className="fig-continents" data-testid="figure-continents">
+            {horizons.map(({id,name})=>{
+              const item=obs.horizon?.areas.find(a=>a.id===id)
+              const gap=!item && open && diffusion && schoolGap(obs.zone,obs.year,role,obs.access==='connected',id,undefined,pos,settlement)
+              const label=item?t(item.tier==='probable'?'fgTierProbable':'fgTierHypothetical'):lang==='cs'?'Bez odhadu':'No estimate'
+              return <button key={id} type="button" data-tier={item?.tier ?? 'none'}
+                title={gap ? txt(gap.reason,lang) : label} aria-label={txt(name,lang)+' · '+label}
+                onClick={()=>onInspect('area-'+id)}>
+                <span aria-hidden="true">{item ? item.tier==='probable'?'●':'◐' : '–'}</span> {txt(name,lang)}
+              </button>
+            })}
+          </div>
+          <small>{lang==='cs'?'● pravděpodobné · ◐ možné · – bez odhadu':'● probable · ◐ possible · – no estimate'}</small>
+        </>}
+        {reportsHere.map(({c,target})=><button key={c.id} className="fig-report" onClick={()=>onInspect('area-'+target)}>
+          {txt(c.name,lang)} → {aname(target)}
+        </button>)}
+      </div>}
       {evidence === 'reconstruction' && !manualDoc && obs && <div className="fig-diffusion">
         <label><input type="checkbox" data-testid="diffusion-mode" checked={diffusion}
           aria-describedby="diffusion-info" onChange={e=>onDiffusion(e.target.checked)} /> {t('fgDiffusion')}</label>
@@ -57,7 +100,7 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
         </> : obs ? <>
           <p className="fig-who" data-testid="figure-who"><strong>{t('fgYouAre').replace('{role}', t(`fgRoleIn_${role}` as Key)).replace('{society}', obs.perspective.name)}</strong>
             {' '}<span className={`fig-badge ${manual ? 'manual' : 'auto'}`} data-testid={manual ? 'figure-manual-badge' : 'figure-auto-badge'}>{manual ? t('fgManual') : t('fgAutoBadge')}</span></p>
-          <p className="note">{t('fgWhereWhen').replace('{place}', names[0] ?? formatPos(pos)).replace('{year}', yearLabel)}{obs.zone.generic ? ' ' + t('fgGenericNote') : ''}</p>
+          <p className="note">{t('fgWhereWhen').replace('{place}', formatPos(pos)).replace('{year}', yearLabel)}{obs.zone.generic ? ' ' + t('fgGenericNote') : ''}</p>
           {obs.pos && obs.year>=1801 && evidence==="reconstruction" && obs.access!=="restricted" && <p className="note" data-testid="spatial-note">{txt(spatialNote(obs.zone.areaIds[0],obs.year,obs.pos,diffusion),lang)}</p>}
           {trans && <p className="note" data-testid="figure-transition">{(trans.kind === 'to' ? t('fgTransTo') : t('fgTransFrom')).replace('{name}', txt(trans.zone.name, lang))}</p>}
           {manual && <p className="note"><button className="linkish" data-testid="figure-auto" onClick={onAuto}>{t('fgAuto')}</button></p>}
@@ -138,10 +181,6 @@ export default function FigurePanel({ t, atlas, settlement, pos, yearLabel, role
             <ul>{obs.backgroundRefs.map((id) => <li key={id}><cite>{atlas.sources.find((x) => x.id === id)?.title ?? id}</cite></li>)}</ul></details>}
         </details>
       </section>}
-      <div className="fig-evidence" role="group" aria-label={t('fgEvidenceMode')}>
-        <button data-testid="evidence-reconstruction" aria-pressed={evidence === 'reconstruction'} onClick={() => onEvidence('reconstruction')} title={t('fgEvReconHint')}>{t('fgEvRecon')}</button>
-        <button data-testid="evidence-attested" aria-pressed={evidence === 'attested'} onClick={() => onEvidence('attested')} title={t('fgEvAttestedHint')}>{t('fgEvAttested')}</button>
-      </div>
       {(result.ambiguous || others.length > 0) && !manualDoc && obs && <details className="fig-others fig-details" open={result.ambiguous} data-testid={result.ambiguous ? 'figure-ambiguous' : 'figure-others'}>
         <summary>{result.ambiguous ? t('fgAmbiguousTitle') : `${t('fgAlsoHere')} (${others.length})`}</summary>
         {result.ambiguous && <p className="note">{t('fgAmbiguous')}</p>}

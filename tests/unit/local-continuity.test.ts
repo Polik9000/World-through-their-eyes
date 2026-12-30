@@ -48,3 +48,21 @@ it('checks the actual holder, role and area before carrying a sustained report',
   expect(here({ lon: -79.38, lat: 43.65 }, 1801, 'official').remembered.size).toBe(0)
   expect(here(PLACES.Delhi, 1801, 'merchant').remembered.size).toBe(0)
 })
+
+it('uses dated, local evidence to cross the calendar boundary without extending trade networks', () => {
+  const pos = { lon: 106.83, lat: -6.18 }
+  for (const context of [classic, ctx]) {
+    const view = (p: Pos, year: number, role: RoleId) => here(p, year, role, 'reconstruction', context)
+    for (const year of [1800, 1801]) {
+      const o = view(pos, year, 'merchant')
+      expect(o.channels.some(c => c.id === 'batavia-arrivals')).toBe(true)
+      expect(lifeOf(context, o, 'area-south-china').flatMap(f => f.refs)).toContain('kn-shimada-batavia')
+    }
+    const after = view(pos, 1801, 'merchant')
+    expect(after.networks.some(n => n.id === 'indian-ocean')).toBe(false)
+    expect(after.horizon).toBeNull()
+    expect(view(pos, 1801, 'commoner').resolution.features.has('area-south-china')).toBe(false)
+    expect(view({ ...pos, lon: 107.1 }, 1801, 'merchant').channels.some(c => c.id === 'batavia-arrivals')).toBe(false)
+    expect(view(pos, 1821, 'merchant').channels.some(c => c.id === 'batavia-arrivals')).toBe(false)
+  }
+})

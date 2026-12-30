@@ -1,3 +1,4 @@
+import { atlasInk } from '../lib/styles'
 import { CLASS_KEYS, PALETTE, fillOpacity, type Theme } from '../lib/palette'
 import type { Mode } from '../lib/urlstate'
 import type { KnowledgeClass } from '../lib/types'
@@ -12,13 +13,21 @@ export function Swatch({ cls, theme }: { cls: KnowledgeClass | 'possible' | 'fog
   return <span className="swatch" style={{ background: `${pat === 'none' ? '' : pat + ','}${color}`, opacity: op, borderStyle: cls === 'possible' ? 'dashed' : 'solid', borderColor: cls === 'fog' ? pal.border : color, ['--pat' as string]: pal.pattern }} aria-hidden />
 }
 
-export default function Legend({ t, theme, mode, open, onToggle, layout, estimates }: { t: T; theme: Theme; mode: Mode; open: boolean; onToggle: () => void; layout: 'side' | 'overlay'; estimates?: { broad?: boolean; probable: boolean; hypothetical: boolean } }) {
+export default function Legend({ t, theme, mode, open, onToggle, layout, estimates, simple }: { simple?: boolean; t: T; theme: Theme; mode: Mode; open: boolean; onToggle: () => void; layout: 'side' | 'overlay'; estimates?: { broad?: boolean; probable: boolean; hypothetical: boolean } }) {
   const compareOverlay = mode === 'compare' && layout === 'overlay'
   return (
     <aside className="legend" aria-label={t('legend')}>
       <button className="legend-toggle" aria-expanded={open} onClick={onToggle}>{open ? t('hideLegend') : t('legend')}</button>
       {open && (
         <div className="legend-body">
+          {simple ? <>
+            <ul>
+              <li><span className="swatch" aria-hidden style={{background:atlasInk[theme]}}/>{t('basicStrongNote')}</li>
+              <li><span className="swatch" aria-hidden style={{background:atlasInk[theme],opacity:.48}}/>{t('basicWeakNote')}</li>
+            </ul>
+            <p>{t('basicOutline')}</p>
+            <p>{t('basicSelect')}</p>
+          </> : <>
           {mode === 'actual' && <p className="legend-note">{t('modeActualHint')}</p>}
           {mode === 'transmission' && (
             <ul>
@@ -49,6 +58,7 @@ export default function Legend({ t, theme, mode, open, onToggle, layout, estimat
           {(estimates?.probable || estimates?.hypothetical) && <p className="legend-note" data-testid="legend-recon-note">{t('legendReconNote')}</p>}
           {mode !== 'actual' && <p className="legend-note">{t('clsHint_no_evidence')}</p>}
           {mode !== 'actual' && <p className="legend-note">{t('gqHint_approximate_region')} · {t('gqHint_modern_reference')}</p>}
+          </>}
         </div>
       )}
     </aside>

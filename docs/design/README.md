@@ -1,4 +1,26 @@
 # World Through Their Eyes · atlas pozorovatele
+## Redesign 2.0 · výchozí podoba PR #32
+
+![Jednoduchý atlas](v2-desktop.jpg)
+
+| Pohled | Desktop | Telefon |
+|---|---|---|
+| První návštěva | [Samarkand](v2-desktop.jpg) | [Samarkand](v2-mobile.jpg) |
+| Jižní Amerika, 1950 | [Základní](v2-desktop-basic.jpg) | [Základní](v2-mobile-basic.jpg) |
+| Stejné místo a rok | [PRO](v2-desktop-pro.jpg) | [PRO](v2-mobile-pro.jpg) |
+
+Základní atlas používá odstíny zelené. Rozlišuje doklady, odhad nebo nejistý rozsah a obecné povědomí o světadílu. Výslovnou neznalost, neurčený rozsah, pověsti a omyly nevybarvuje jako známé území. Šedá značí chybějící podklady. Tmavá kontura ukazuje aktuální výběr. Hranice a překryvy oblastí jsou orientační. Podrobnosti a prameny jsou po výběru dostupné v obou režimech.
+
+[Zobrazení](v2-display.jpg) vpravo nahoře nahrazuje spodní lištu mapy. Při automatickém přiblížení přechází atlas mezi přehledem a detailem s odstupem mezi prahy, aby soustavně nepřepínal. Ruční výběr přehledu, detailu nebo glóbu má přednost. Bez WebGL zůstává dostupná přehledová mapa. V detailu a na glóbu lze skrýt okolní pevninu. V režimu celé mapy zůstává viditelný návrat.
+
+Volba PRO je v Zobrazení i v nastavení. Ukládá se na zařízení a nemění sdílený odkaz, rozsah znalostí ani stav přepínače Pouze doložené. V PRO se vracejí podrobné barvy, čárkování a šrafy. Porovnání A/B, cesty a specializované vrstvy mají vlastní legendy. Historické předlohy zůstávají beze změny.
+
+Na telefonu 390 × 844 po zavření úvodu vzrostla výška mapy z 391 na 435 px. Otevírání i zavírání legendy, zachování PRO po obnovení, změnu vzhledu v SVG a WebGL i návrat po oddálení prověřuje sada `tests/e2e/product.mjs`.
+
+---
+
+## První iterace redesignu · výchozí studie a srovnání s PR #31
+
 
 Výchozí stav je main po PR #31, revize `9ca1b4c`. Úvodní otázka „Kam až sahal jejich svět?“ má na první obrazovce konkrétní odpověď. Postava stojí v Samarkandu roku 660. Šrafované oblasti jsou odhady. Přetažením postavy, změnou role nebo času lze odpověď změnit. Výběr oblasti vede k podkladům a mezím odhadu.
 

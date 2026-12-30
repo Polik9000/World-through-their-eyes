@@ -5,6 +5,24 @@ import { drawTarget, type GeoCatalog } from './coverage'
 import { isHorizon } from './modern'
 import type { Coverage, Feature } from './types'
 
+// Only the single-observer atlas uses the simplified key. Do not recalculate
+// membership, stretch a local claim over its parent, or tint negative evidence.
+export const atlasInk = { light: '#007267', dark: '#68dbbd' }
+export function simpleAtlas(styles: Map<string, FeatureStyle>, res: Resolution, theme: Theme) {
+  const ink = atlasInk[theme], result = new Map<string, FeatureStyle>()
+  for (const [id, style] of styles) {
+    const f = res.features.get(style.base)!
+    const outline = style.unresolved || ['documented_unknown', 'misconception', 'legendary'].includes(f.cls)
+    const broad = isHorizon(style.base)
+    const weak = f.status !== 'documented' || style.dashed || f.cls === 'mentioned'
+    const opacity = outline ? 0 : broad ? .25 : weak ? .48 : .86
+    result.set(id, { ...style, color: outline ? 'transparent' : ink, opacity,
+      line: outline ? PALETTE[theme].landLine : 'transparent', dashed: false, pattern: '',
+      tone: outline ? 'outline' : broad ? 'broad' : weak ? 'weak' : 'strong' })
+  }
+  return result
+}
+
 /** Partial coverage is drawn lighter AND with a dashed outline, so it never reads as a solid region of full knowledge. */
 const COVER_FACTOR: Record<Coverage, number> = { full: 1, partial: 0.6, coastal: 0.7, point: 1, local: 0.7 }
 

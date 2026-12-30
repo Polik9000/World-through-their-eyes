@@ -18,8 +18,10 @@ try {
       assert.ok(await get('figure-panel').evaluate(e=>e.scrollWidth<=e.clientWidth+1))
       const map=await page.locator('.world > svg').boundingBox()
       assert.ok(map && map.height >= (height < 660 ? 100 : 120), 'Map squeezed by the open panel')
-      const toolbar=await page.locator('.map-tools').boundingBox()
-      assert.ok(toolbar && toolbar.y >= map.y + map.height - 1, 'Toolbar overlaps map')
+      const toolbar=await get('open-layers').boundingBox()
+      assert.ok(toolbar && toolbar.y >= map.y && toolbar.y < map.y+16 && toolbar.x >= map.x+map.width-toolbar.width-16, 'Display stays at top right')
+      assert.equal(await page.locator('.map-tools').count(),0)
+      assert.ok(toolbar.x >= (await page.locator('.world-nav').boundingBox()).width+6, 'Zoom and display do not overlap')
       assert.ok(await page.locator('.head-tools button').evaluateAll(buttons =>
         buttons.length === 3 && buttons.every(b => b.getAttribute('aria-label') &&
           b.getBoundingClientRect().right <= innerWidth && b.getBoundingClientRect().width >= 40)))

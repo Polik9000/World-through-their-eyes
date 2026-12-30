@@ -101,16 +101,13 @@
 .gazetteer li {border-top:1px solid var(--line)}
 .edition .world {background:var(--bg)}
 .edition .map-callout text {fill:var(--text);stroke:var(--halo);stroke-width:3px;stroke-linejoin:round;font-weight:550}
-.edition .world-nav,.edition .map-tools,.edition .legend,.edition .view-menu {
+.edition .world-nav,.edition .legend,.edition .view-menu {
   background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)
 }
 .edition .world-nav {left:16px;top:16px}
 .edition .world-nav button {background:none}
 .edition .world-nav button:last-child {border:0}
 .edition .view-menu {position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:6px;min-height:44px;font:600 14px var(--sans);z-index:5}
-.edition[data-view=known]:not(.quiet) .map-tools {right:16px;bottom:62px;gap:0;max-width:calc(100% - var(--rail) - 145px)}
-.edition .map-tools button {border:none;min-height:42px;font:550 13px var(--sans)}
-.edition .map-tools button[aria-pressed=true] {color:var(--accent-ink);background:var(--accent);outline:0}
 .edition[data-view=known]:not(.quiet) .stage .legend {left:calc(var(--rail) + 16px);bottom:62px}
 .edition .legend-toggle {min-height:42px;font:650 14px var(--sans)}
 .edition[data-view=known] .stage .map-key {
@@ -197,7 +194,7 @@
   .edition .utility button {min-width:40px;padding:4px}
   .edition .lang-switch {display:none}
   .edition[data-view=known]:not(.quiet) .stage {
-    grid-template:"maps maps" minmax(0,1fr) "tools layers" auto "key key" auto "observer observer" auto / minmax(0,1fr) auto
+    grid-template:"maps" minmax(0,1fr) "key" auto "observer" auto / minmax(0,1fr)
   }
   .edition .observer {max-height:clamp(144px,30dvh,230px);border:0;border-top:1px solid var(--line)}
   .edition .observer:has(.invitation) {max-height:min(34dvh,240px)}
@@ -215,18 +212,12 @@
   .edition .observer:has(.figure-panel:not(.collapsed)) .identity {display:none}
   .edition .gazetteer {padding:0 12px 12px}
   .edition .observer:has(.figure-panel) .gazetteer {display:none}
-  .edition[data-view=known] .stage .view-menu {position:static;grid-area:layers;font-size:13px;border:0;border-radius:0;box-shadow:none;padding-inline:7px}
-  .edition[data-view=known]:not(.quiet) .stage .map-tools {
-    grid-area:tools;position:static;max-width:100%;padding:0 3px;border:0;box-shadow:none;justify-content:safe start;border-radius:0;
-    overflow-x:auto;flex-wrap:nowrap;background:var(--panel)
-  }
-  .edition[data-view=known] .stage .map-tools button {flex:none;font-size:13px;padding:0 8px;min-height:44px}
   .edition[data-view=known]:not(.quiet) .stage .map-key {min-height:44px;padding:0 50px 0 88px;position:relative}
   .edition[data-view=known]:not(.quiet) .stage .keyline {font-size:12px;gap:8px;scrollbar-width:thin}
   .edition[data-view=known]:not(.quiet) .stage .legend {
-    position:relative;grid-area:key;justify-self:start;align-self:start;inset:auto;max-height:none;box-shadow:none;border:0
+    position:relative;grid-area:key;justify-self:start;align-self:start;inset:auto;max-height:none;box-shadow:none;border:0;overflow:visible
   }
-  .edition[data-view=known] .legend .legend-body {position:fixed;left:8px;bottom:calc(var(--tl-h) + 60px);width:min(310px,95vw);max-height:48dvh;overflow:auto;background:var(--panel);padding:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .edition[data-view=known] .legend .legend-body {position:absolute;left:6px;bottom:100%;width:min(310px,95vw);max-height:min(42dvh,310px);overflow:auto;background:var(--panel);padding:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
   .edition .legend-toggle {font-size:13px}
   .edition[data-view=known] .stage .world-nav {left:6px;top:6px}
   .edition[data-view=known] .stage .world-nav button {min-height:40px}
@@ -269,7 +260,6 @@
 @media(max-width:385px) {
   .edition .mast .utility .mast-share,.edition .view-menu .glyph {display:none}
   .edition .mast nav button {font-size:12px;padding-inline:3px}
-  .edition[data-view=known] .stage .map-tools button {font-size:12px;padding-inline:5px}
   .edition:not(.is-compare) .clock .year-input {width:2.5em;font-size:23px}
   .edition .clock .icon-btn {min-width:32px;width:34px}
   .edition .time-access {min-width:34px}
@@ -279,12 +269,11 @@
   .edition .mast .wordmark span,.edition .banner,.edition .mast .utility .mast-share {display:none}
   .edition .mast nav {flex:1}
   .edition[data-view=known]:not(.quiet) .stage {
-    grid-template:"observer maps maps" minmax(0,1fr) "observer tools layers" auto / 36% minmax(0,1fr) auto
+    grid-template:"observer maps" minmax(0,1fr) / 36% minmax(0,1fr)
   }
   .edition[data-view=known] .observer,.edition .observer:has(.invitation) {max-height:none}
   .edition[data-view=known]:not(.quiet) .stage .map-key {display:none}
   .edition[data-view=known]:not(.quiet) .stage .legend {position:absolute;bottom:0;left:36%;max-width:86px}
-  .edition[data-view=known]:not(.quiet) .stage .map-tools {padding-left:84px}
   .edition:not(.is-compare) .clock .timeline {display:grid}
   .edition:not(.is-compare) .clock .tl-row {margin:0}
   .edition .time-access {position:static}
@@ -350,7 +339,6 @@
 }
 @media(max-width:385px) {
   .edition[data-view=known] .stage .view-menu {font-size:12px;padding:3px 4px}
-  .edition[data-view=known] .stage .map-tools button {padding:0 4px;min-width:32px}
   .edition .invitation h2 {font-size:20px}
   .edition .invitation p {font-size:13px}
   .edition .invitation .try-place {margin-block:0}
@@ -358,11 +346,8 @@
 @media(max-height:700px) and (max-width:710px) {
   .edition .mast {grid-template-rows:40px 40px}
   .edition .mast nav button {min-height:40px}
-  .edition .observer:has(.invitation) {max-height:clamp(144px,27dvh,190px)}
+  .edition .observer:has(.invitation) {max-height:clamp(150px,31dvh,201px)}
   .edition .invitation .own-place {min-height:32px}
-  .edition[data-view=known] .stage .world-nav {max-width:44px;flex-direction:column;gap:0}
-  .edition[data-view=known] .stage .world-nav button {min-height:34px;padding:2px;min-width:42px}
-  .edition[data-view=known] .stage .world-nav button:last-child {position:absolute;left:46px;top:-1px;white-space:nowrap;background:var(--panel);border-radius:6px;padding:4px 8px}
 }
 @media(max-height:520px) and (orientation:landscape) {
   .edition .observer:has(.invitation) {max-height:none}
@@ -371,7 +356,7 @@
 /* On phones that shrink the viewport during input keep the date and map in view. */
 @media(max-height:560px) and (max-width:710px) {
   .edition:has(.clock .year-input:focus) .mast {display:flex;height:40px}
-  .edition:has(.clock .year-input:focus) :is(.mast nav,.mast .utility,.banner,.observer,.view-menu,.legend,.compact-index,.map-key,.map-tools) {display:none!important}
+  .edition:has(.clock .year-input:focus) :is(.mast nav,.mast .utility,.banner,.observer,.view-menu,.legend,.compact-index,.map-key) {display:none!important}
   .edition[data-view=known]:has(.clock .year-input:focus) .stage {display:flex}
 }
 .edition .map-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
@@ -391,4 +376,39 @@
 }
 @media(max-width:710px) {
   .edition.quiet .focus-perspective {top:65px;max-width:65%}
+}
+/* A single entry point stays in the same corner on the atlas and globe. */
+.edition[data-view=known] .stage .view-menu {padding:0 12px;white-space:nowrap;z-index:6}
+.edition[data-view=known] .stage .world-nav button {padding:0;min-width:42px}
+.edition[data-view=known] .world-nav button:last-child {font-size:18px}
+.edition[data-view=known] .maplibregl-ctrl-top-right {left:4px;right:auto}
+.edition[data-view=known] .maplibregl-ctrl-top-right .maplibregl-ctrl {float:left;display:flex;margin:8px 0 0 4px}
+.edition[data-view=known] .maplibregl-ctrl-group button {width:42px;height:42px}
+.edition .exit-focus {position:absolute;bottom:24px;right:12px;z-index:7;background:var(--panel);box-shadow:var(--shadow);min-height:44px}
+.edition .display-options {display:grid;gap:12px;margin-bottom:12px}
+.edition .display-options small,.edition .map-option small {display:block;color:var(--muted);font:400 14px/1.45 var(--sans)}
+.edition .map-choice {display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.edition .map-choice button,.edition .view-actions button,.edition .display-options>button {font:600 14px var(--sans);min-height:44px;padding:4px 8px;white-space:normal}
+.edition .display-options button[aria-pressed=true] {background:var(--text);color:var(--panel);border-color:var(--text)}
+.edition .view-actions {display:flex;flex-wrap:wrap;gap:6px}
+.edition .display-options h3 {margin:8px 0 0;font:550 22px var(--serif)}
+.edition .folio .map-option {display:flex;gap:12px;align-items:center;padding:10px 0;cursor:pointer;border-block:1px solid var(--line);min-height:48px}
+.edition .map-option + .map-option {margin-top:-13px}
+.edition .folio .map-option input {flex:none;width:20px;height:20px;accent-color:var(--accent);margin:0}
+.edition .map-option strong {font-weight:650}
+.edition[data-map-style=simple] .legend-body {font-size:14px;line-height:1.45}
+.edition[data-map-style=simple] .legend-body li {align-items:baseline;font-size:14px}
+.edition[data-map-style=simple] .legend-body p {margin:8px 0 4px}
+@media(max-width:899px){
+  .edition[data-view=known] .stage .view-menu {top:6px;right:6px;font-size:13px;min-height:44px;padding:0 9px}
+  .edition .map-choice {grid-template-columns:1fr 1fr}
+  .edition .stage .keyline {padding-block:3px}
+  .edition[data-view=known]:not(.quiet) .stage .legend:has(.legend-body) {overflow:visible}
+  .edition[data-view=known] .stage .legend-toggle {min-width:80px;padding-inline:8px}
+  .edition[data-view=known] .stage .legend-body {overscroll-behavior:contain}
+  .edition[data-view=known] .stage .legend-toggle[aria-expanded=true] {font-size:0}
+  .edition[data-view=known] .stage .legend-toggle[aria-expanded=true]::after {content:"×";font-size:24px}
+}
+@media(max-width:370px){
+  .edition[data-view=known] .stage .world-nav button {min-width:40px}
 }

@@ -38,6 +38,31 @@ try {
     }
     await audit()
     await get('intro-skip').click()
+    const legend = page.locator('.legend-toggle')
+    if (await legend.isVisible()) {
+      await legend.click()
+      await page.locator('.legend-body').waitFor()
+      await legend.click()
+      assert.equal(await page.locator('.legend-body').count(),0)
+    }
+    const marks = page.locator('.territory > path:first-of-type')
+    assert.ok(await marks.count()>0)
+    assert.equal(await page.locator('.territory path[stroke-dasharray]').count(),0)
+    assert.equal(await marks.evaluateAll(paths=>new Set(paths.map(p=>p.getAttribute('fill'))).size),1)
+    if(width===390) {
+      const current = await position()
+      await get('open-settings').click()
+      await get('map-pro').check()
+      await page.keyboard.press('Escape')
+      await page.reload()
+      await page.locator('.territory path[stroke-dasharray]').first().waitFor()
+      assert.deepEqual(await position(),current)
+      await get('open-layers').click()
+      assert.equal(await get('map-pro').isChecked(),true)
+      await get('map-pro').uncheck()
+      await page.keyboard.press('Escape')
+      assert.equal(await page.locator('.territory path[stroke-dasharray]').count(),0)
+    }
     await page.locator('.tl-range').press('ArrowRight')
     await page.waitForURL(/y=661/)
     const before = await position()
@@ -72,5 +97,48 @@ try {
     console.log('PASS product',width,height,lang,theme)
     await page.close()
   }
+  // End-to-end zoom across renderers, including the distinction between an
+  // explicit detail preference and the temporary automatic detail view.
+  const gpu = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,
+    args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']})
+  try {
+    const page = await gpu.newPage({viewport:{width:1250,height:800},reducedMotion:'reduce'})
+    page.on('pageerror', e=>errors.push(e.message))
+    await page.goto(server.resolvedUrls.local[0]+'#p=rome&y=660&m=known&fg=66.97,39.65&rl=merchant')
+    const get = name=>page.getByTestId(name)
+    await get('figure-pawn').waitFor()
+    const svg = page.locator('.world > svg')
+    await svg.press('Home')
+    for(let i=0;i<6;i++) await svg.press('+')
+    const ready = ()=>page.waitForFunction(()=>window.__maps?.[0]?.loaded())
+    await ready()
+    const styles = ()=>page.evaluate(()=>{
+      const m=window.__maps[0]
+      return m.getSource('geo').serialize().data.features.map(f=>m.getFeatureState({source:'geo',id:f.properties.id}))
+    })
+    assert.ok((await styles()).some(s=>s.on && s.opacity>0))
+    assert.ok((await styles()).every(s=>!s.pattern && !s.dashed))
+    await get('open-layers').click()
+    await get('map-pro').check()
+    await page.keyboard.press('Escape')
+    await page.waitForFunction(()=>{
+      const m=window.__maps[0]
+      return m.getSource('geo').serialize().data.features.some(f=>m.getFeatureState({source:'geo',id:f.properties.id}).dashed)
+    })
+    await page.evaluate(()=>window.__maps[0].zoomTo(1,{duration:0}))
+    await svg.waitFor()
+    const params = new URLSearchParams(new URL(page.url()).hash.slice(1))
+    assert.equal(params.get('fg'),'66.97,39.65')
+    assert.equal(params.get('rl'),'merchant')
+    assert.equal(params.get('y'),'660')
+    await get('open-layers').click()
+    await get('projection-detail').click()
+    await ready()
+    await page.evaluate(()=>window.__maps[0].zoomTo(1,{duration:0}))
+    await page.waitForTimeout(500)
+    await page.locator('.maplibregl-canvas').waitFor()
+    assert.deepEqual(errors,[])
+    console.log('PASS automatic and manual zoom, PRO in WebGL, return with same observer')
+  } finally { await gpu.close() }
   assert.deepEqual(errors,[])
 } finally { await browser.close(); await server.close() }

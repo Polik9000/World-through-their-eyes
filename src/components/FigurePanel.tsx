@@ -54,7 +54,7 @@ export default function FigurePanel({ onInspect, onWorldview, t, atlas, settleme
       </span> : <strong title={formatPos(pos)}>{pin}</strong>}
         <span className="fig-actions">
           {obs && !manualDoc && mode==='known' && <button className="linkish fig-world" onClick={onWorldview} title={t('modeWorldview')} data-testid="figure-worldview">
-            {lang==='cs'?'Představa světa':'Worldview'} ↗
+            {lang==='cs'?'Představa světa':'Worldview'} →
           </button>}
           <button className="linkish fig-toggle" data-testid="figure-details-toggle" aria-expanded={open} onClick={() => setOpen(v=>!v)}>
             {diffusion && evidence === 'reconstruction' && <b className="fig-beta" data-testid="diffusion-badge">β </b>}{open ? t('figCollapse') : t('figExpand')}

@@ -1,4 +1,4 @@
-import { ObserverExamples, type examples } from './components/ObserverExamples'
+import { ObserverExamples, type Example } from './components/ObserverExamples'
 import ContactReader from './components/ContactReader'
 import Coordinates from './components/Coordinates'
 import World, { home, detailCamera, overviewCamera, type WorldCamera } from './components/World'
@@ -502,7 +502,7 @@ export default function App() {
   const primary = current?.primary.claim
   const showInfo = (s.mode === 'journey' && !detailHidden) || !!txSel || (!detailHidden && (!!selected || sheet === 'info'))
   const panelTitle = {contacts:t('contactTitle'),persp:t('perspectives'),discover:t('p6Discover'),layers:t('p6MapLayers'),settings:t('p6AtlasTools'),time:t('p6TimeEvidence'),roles:t('p6ThroughYourEyes'),help:t('p6ReadingTheAtlas')}
-  const startObserver = ({lon,lat,year,role}: typeof examples[number]) => {
+  const startObserver = ({lon,lat,year,role}: Example) => {
     dismissIntro(); setPanel(null); setSheet('none'); setQuiet(false); setDetailHidden(false)
     setCam(home); setPlaying(false); setProjection('world'); setGlobe(false)
     setModernScale(year>=1800); setTxSel(null); setPlacing(false); setEditor(null)

@@ -26,7 +26,8 @@ it('keeps transport events local, directional and audience-bound',()=>{
     expect(pin(-95.94,41.26,1869,'traveller',classic).resolution.features.get(west)?.tier).toBe('hypothetical')
     expect(pin(-157.86,21.31,1935,'official',classic).resolution.features.has(west)).toBe(true)
     const school=pin(-75.16,39.95,1839,'scholar',classic)
-    expect(school.horizon?.areas.find(t=>t.id==='horizon-africa')?.refs).toContain('kn-school-philadelphia')
+    expect(school.channels.some(c=>c.refs.includes('kn-school-philadelphia') && c.targets.includes('horizon-africa'))).toBe(true)
+    expect(school.horizon?.areas.some(t=>t.id==='horizon-africa')).toBe(true)
     expect(school.resolution.features.has('area-horizon-antarctica')).toBe(false)
   }
 })
@@ -38,7 +39,9 @@ it('steps through a new school opportunity without backdating, with matching gap
   expect(rows(1950).length).toBeLessThan(5)
   expect(rows(1950).length).toBeGreaterThan(0)
   expect(rows(1960).length).toBeGreaterThan(rows(1950).length)
-  expect(schoolGap(zone,1950,'commoner',false,'horizon-south-america',undefined,pos,ctx.S)?.reason.en).toContain('several years')
+  expect(schoolGap(zone,1950,'commoner',false,'horizon-south-america',undefined,pos,ctx.S)?.reason.en).toContain('regional scenario')
+  const london=pin(-.12,51.51,1900)
+  expect(schoolGap(london.zone,1900,'commoner',false,'horizon-north-america',undefined,london.pos,ctx.S)?.reason.en).toContain('several years')
   for(let y=1950;y<=2026;y++){
     if(rows(y).map(a=>a.id+a.tier).join()!==rows(y-1).map(a=>a.id+a.tier).join()) expect(years).toContain(y)
   }

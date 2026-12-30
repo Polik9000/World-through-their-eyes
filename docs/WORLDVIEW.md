@@ -1,10 +1,10 @@
-# Historical Worldview 2.0 · experimental beta
+# Historical Worldview · experimental beta
 
-What changed when a mapmaker put Japan on the other side of a much smaller ocean? Could a text give us a geography even if it supplied no coastline? Explore ten individual works through thirty questions. The earlier five diagrams remain available. [Český průvodce, výsledky a snímky](audits/WORLDVIEW_2.md)
+What changed when a mapmaker put Japan on the other side of a much smaller ocean? Could a text give us a geography even if it supplied no coastline? Explore sixteen works and traditions through forty-eight questions. [Observer selection, six new drawings, evidence diagrams and examples](WORLDVIEW_CONTEXT.md). [Český průvodce, výsledky a snímky](audits/WORLDVIEW_2.md)
 
 ## Try the instruments
 
-Open **Map layers → Historical Worldview 2.0 · Beta**. Pick a work, then choose **Historical**, **Compare** or **Today**. The map gallery remains available separately for reproductions. All the drawings here run locally, without WebGL or remote image requests.
+Open **Map layers → Historical Worldview · Beta**. Pick a work, then choose **Historical**, **Compare** or **Today**. The map gallery remains available separately for reproductions. All the drawings here run locally, without WebGL or remote image requests.
 
 1. Select **Behaim → Land or water?** Both globes turn as you drag either one horizontally. Nudge the slider right by nine arrow-key steps. One crosshair passes onto our drawing of Cipangu while the other moves out over water. Try **Back to pins → Cipangu**. Use **On far side** if a marker has turned out of sight. Read the caveat before drawing a conclusion about distance.
 2. Select **Ptolemy · Mediterranean → Compare**. Choose each interval in turn. The two strips share a western anchor, vertical scale and pixels per degree. Compare the large change west of Sardinia with the small change across Sicily.
@@ -28,7 +28,7 @@ The drawing can be an original schematic, a reconstruction from a text or multip
 
 ## Source register and limits
 
-The [catalogue](../data/worldviews.ts) and its [five additions](../data/worldviews2.ts) give each detail local reference numbers, titles, URLs and locators. The following register distinguishes a work’s date from the version used to draw it. The readings are research notes with no expert sign-off.
+The [catalogue](../data/worldviews.ts), [second series](../data/worldviews2.ts) and [observer series](../data/worldviews3.ts) give each detail local reference numbers, titles, URLs and locators. The following register distinguishes a work’s date from the version used to draw it. The readings are research notes with no expert sign-off.
 
 | Work and witness | What informs the display | What remains uncertain or deliberately omitted |
 |---|---|---|
@@ -70,13 +70,13 @@ Within each strip the [projection](../src/lib/worldviewGeometry.ts) finds the fr
 
 ### Diagrams and textual worlds
 
-The other eight [drawings](../src/components/WorldviewPlates.tsx) use their own coordinate systems. The comparison uses north-up Equal Earth, centred on the Pacific for Tupaia and on the Americas for the Codex Mendoza. The modern comparison can deliberately have no pin.
+The eight earlier [drawings](../src/components/WorldviewPlates.tsx) use their own coordinate systems. The comparison uses north-up Equal Earth, centred on the Pacific for Tupaia and on the Americas for the Codex Mendoza. The modern comparison can deliberately have no pin.
 
 For the Purāṇa, start with seven ordered pairs. Assign a land and its sea equal radial widths. In the overview each pair has the same width for legibility. The alternative gives each member of pair *i* width 2ᶦ, starting at *i* = 0, and scales the result into a fixed disc. The first land uses its radius as a unit. Treating all widths as radial is a conjectural convention. Taylor uses Śālma in II.2.5 and Śālmala in II.4.21–34. The selector follows the latter form.
 
 ## Relation to the observer
 
-The atlas retains its year, figure, role, access and evidence settings when browsing. A document pinned by a link has priority. On a new visit we look for a matching year and a named perspective, or, when the figure drives the atlas, a site within 40 km. This radius is a convenience for map clicks. It says nothing about a historical audience or travel distance. A pinned author takes precedence over a figure. We never fill a gap with the nearest older or newer work.
+The atlas retains its year, figure, role, access and evidence settings when browsing. A document pinned by a link has priority. On a new visit we look for a matching year and a named perspective, or, when the figure drives the atlas, a site within 40 km. This radius is a convenience for map clicks. It says nothing about a historical audience or travel distance. A pinned author takes precedence over a figure. When no catalogue record fits, the atlas checks a short, explicit list of analogies described in [the context guide](WORLDVIEW_CONTEXT.md).
 
 | Catalogue site | Date key | Optional named match | Meaning |
 |---|---|---|---|
@@ -86,8 +86,11 @@ The atlas retains its year, figure, role, access and evidence settings when brow
 | Nuremberg | 1492–94 | — | Commission and production |
 | Mexico City | 1541–42 | — | Subject of the founding narrative in a colonial codex |
 | Tahiti | 1769–70 | Tupaia | Featured island, no claim of a fixed place of production |
+| Charleston area | c. 1721 | — | Colonial recipient, approximate nearby land point |
+| Foumban | 1916 | — | Centre of the Bamum diplomatic map |
+| Ebon Atoll | c. 1958 | — | Provenance of a teaching object with uncertain date |
 
-Without a match the interface labels the selected work as a separate example. The initial example is Behaim. The four works without search keys remain selectable. A match does not establish access to a document. The expandable context shows the existing observer’s counts if available. The five roles can change those counts. The diffusion model cannot place an island. Only an explicit **Move figure to atlas** changes site and year, using the first year of the catalogue key. An explicit role change also persists on return.
+Without a suitable match or analogy, the atlas offers a [relationship diagram](WORLDVIEW_CONTEXT.md) or an explicit gap. You can still browse the entire catalogue. Choosing a separate work or changing a role cannot alter that work’s geometry. An explicit site visit moves the figure and sets the year. Submitting a year in the context controls repeats the search at the current position. Changes to the year and role persist on return to the atlas.
 
 ## Sharing, implementation and tests
 

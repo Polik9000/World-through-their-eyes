@@ -4,7 +4,7 @@ import type { RoleId } from '../lib/roles'
 
 // These are camera/observer presets. No special-case results or attribution
 // of today's city limits to the historical observer.
-type Example = { lon:number; lat:number; year:number; role:RoleId; en:string; cs:string; diffusion?:boolean }
+export type Example = { lon:number; lat:number; year:number; role:RoleId; en:string; cs:string }
 export const examples: Example[] = [
   {lon:12.5,lat:41.9,year:100,role:'commoner',cs:'Řím · obyvatel',en:'Rome · resident'},
   {lon:112.45,lat:34.62,year:100,role:'merchant',cs:'Luo-jang · obchodník',en:'Luoyang · merchant'},

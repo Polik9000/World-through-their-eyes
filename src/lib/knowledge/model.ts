@@ -8,6 +8,7 @@ import audiences from '../../../data/knowledge/audiences.json'
 import legs from '../../../data/knowledge/legs.json'
 import apart from '../../../data/knowledge/apart.json'
 import hubs from '../../../data/knowledge/hubs.json'
+import continuity from '../../../data/knowledge/continuity.json'
 import lineages from '../../../data/knowledge/lineages.json'
 import communities from '../../../data/knowledge/communities.json'
 import carriers from '../../../data/knowledge/carriers.json'
@@ -84,7 +85,7 @@ export interface AccessRow {
   basis?: 'literacy' | 'mixed'; incompleteSchool?: boolean
   asOf?: number; missing?: number; borrowed?: boolean
 }
-export interface AreaAccess { countries: string[]; partial?: boolean; from?: number; series: AccessRow[] }
+export interface AreaAccess { statCode?: string; countries: string[]; partial?: boolean; from?: number; series: AccessRow[] }
 
 export interface Params {
   witnessYears: number; livingMemoryYears: number; recordYears: number; relayLagYears: number; maxLegs: number
@@ -110,11 +111,11 @@ export function paramsWith(name?: keyof Params, side: 'low' | 'high' = 'low'): P
 }
 
 export const MODEL: KnowledgeModel = {
-  audiences: audiences as Audience[], params: paramsWith(), legs: legs as Record<string, NetworkLegs>, apart, hubs: hubs as unknown as Channel[], lineages: lineages as unknown as Lineages,
+  audiences: audiences as Audience[], params: paramsWith(), legs: legs as Record<string, NetworkLegs>, apart, hubs: [...hubs, ...continuity.hubs] as unknown as Channel[], lineages: lineages as unknown as Lineages,
   communities: communities as Record<string, Community>, carriers: carriers as unknown as Carrier[], losses: losses as unknown as Loss[],
   access: access.areas as unknown as Record<string, AreaAccess>,
 }
 
 /** References of the model, in the same shape as the bibliography of the settlement data. */
-export const knowledgeSources = sources as Record<string, { title: string; url: string }>
+export const knowledgeSources = { ...sources, ...continuity.sources } as Record<string, { title: string; url: string }>
 export const withKnowledgeSources = (S: Settlement): Settlement => ({ ...S, bibliography: { ...knowledgeSources, ...S.bibliography } })

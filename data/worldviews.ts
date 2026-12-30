@@ -7,6 +7,8 @@ import type { Witness } from '../src/lib/worldview'
 
 import { med, purana, behaim, mendoza, cheonhado } from './worldviews2'
 
+import { strabo, tripartite, yuji, catawba, bamum, mattang } from './worldviews3'
+
 const t = (en: string, cs: string) => ({ en, cs })
 export const witnesses: Witness[] = [
   {
@@ -47,7 +49,7 @@ export const witnesses: Witness[] = [
       },
     ],
   },
-  med, purana,
+  strabo, med, purana, tripartite, yuji,
   {
     id: 'idrisi', method: 'scheme', orderYear: 1154, date: t('1154', '1154'), name: t('Al-Idrīsī · Sicily', 'Al-Idrísí · Sicílie'),
     contextKey: { years: [1154, 1154], site: [13.36, 38.12], name: t('Palermo', 'Palermo'), author: 'al-idrisi' },
@@ -174,7 +176,7 @@ export const witnesses: Witness[] = [
       },
     ],
   },
-  behaim, mendoza,
+  behaim, mendoza, catawba,
   {
     id: 'tupaia', method: 'scheme', orderYear: 1769, date: t('1769–70', '1769–70'), name: t('Tupaia · Pacific', 'Tupaia · Tichomoří'),
     contextKey: { years: [1769, 1770], site: [-149.4, -17.7], name: t('Tahiti', 'Tahiti'), author: 'tupaia' },
@@ -219,5 +221,5 @@ export const witnesses: Witness[] = [
       },
     ],
   },
-  cheonhado,
+  cheonhado, bamum, mattang,
 ]

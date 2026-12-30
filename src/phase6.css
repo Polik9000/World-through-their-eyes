@@ -402,7 +402,7 @@
 
 /* Short portrait screens need space for both the figure controls and the map.
    Use the three labelled icons on the title row while a figure is present. */
-@media (max-width:600px) and (max-height:760px) and (orientation:portrait) {
+@media (max-width:600px) and (orientation:portrait) {
   .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .chart-head { grid-template-columns:minmax(0,1fr) auto auto; gap:3px 4px }
   .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .perspective-title button { font-size:16px }
   .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .head-tools { grid-column:3; grid-row:1; gap:2px }
@@ -411,4 +411,58 @@
   /* Reserve the 99px header, 100px footer, map navigation and about 120px of map. */
   .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .figure-panel:not(.collapsed) { height:clamp(96px, 100% - 364px, 154px) }
   .phase6:not(.is-compare, .is-journey) .stage:has(.figure-panel) .fig-diffusion .note { margin-block:3px }
+}
+
+/* Observer presets are ordinary, shareable map positions. */
+.try-place {display:flex;align-items:stretch;width:100%;gap:8px;margin-block:6px}
+.try-place select {min-width:0;flex:1;min-height:44px;background:var(--bg);color:var(--text);padding-inline:7px;font-size:14px}
+.try-place .primary {background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600;white-space:nowrap}
+.phase6 .welcome-actions {gap:4px}
+.phase6 .figure-panel header {align-items:center}
+.phase6 .figure-panel header>strong {color:var(--text);font-variant-numeric:tabular-nums}
+.phase6 .fig-actions {max-width:none;flex-wrap:nowrap;align-items:center;gap:8px}
+.phase6 .fig-actions button {min-height:38px;white-space:nowrap;padding-inline:3px;text-decoration:none}
+.phase6 .fig-actions button:hover,.fig-report:hover {text-decoration:underline}
+.phase6 .fig-actions .fig-remove {font-size:21px;color:var(--muted);min-width:34px}
+.fig-readout {margin-block:12px}
+.fig-readout small {color:var(--muted);font-size:12px}
+.fig-continents {display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.fig-continents button {font-size:12px;padding:4px 7px;min-height:34px}
+.fig-continents [data-tier=none] {color:var(--muted);border-style:dashed}
+.fig-continents button:not([data-tier=none]) span {color:var(--ok)}
+.fig-report {display:block;text-align:left;width:100%;margin-top:8px;border-left:3px solid var(--accent);padding:8px;background:var(--panel2);color:var(--text)}
+@media (min-width:1060px) and (min-height:620px) {
+  /* Use the spare width alongside the oval map instead of taking away its height. */
+  .phase6 .stage[data-observer=true]:has(>.figure-panel:not(.collapsed)) {
+    display:grid;grid-template-columns:clamp(340px,27vw,400px) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto;
+  }
+  .stage[data-observer=true]:has(>.figure-panel:not(.collapsed))>.chart-head,
+  .stage[data-observer=true]:has(>.figure-panel:not(.collapsed))>.map-key {grid-column:1/-1}
+  .phase6 .stage[data-observer=true]>.figure-panel:not(.collapsed) {
+    max-height:none;height:auto;min-width:0;min-height:0;border-width:1px 1px 0 0;
+    padding:0 16px 24px;font-size:14px;overflow-wrap:anywhere;scroll-padding-top:52px
+  }
+  .stage[data-observer=true]>.figure-panel:not(.collapsed) header {
+    position:sticky;top:0;z-index:1;background:var(--panel);border-bottom:1px solid var(--line)
+  }
+  .stage[data-observer=true]:has(>.figure-panel:not(.collapsed))>.legend {left:calc(clamp(340px,27vw,400px) + 10px)}
+  .stage[data-observer=true]>.figure-panel .fig-evidence button {min-height:38px}
+  .stage[data-observer=true]>.figure-panel .fig-diffusion p {margin-top:3px}
+  .stage[data-observer=true]>.figure-panel summary {padding-block:6px;cursor:pointer}
+}
+@media (max-width:600px) {
+  .phase6 .figure-panel header {grid-template-columns:minmax(0,1fr) auto}
+  .phase6 .figure-panel.collapsed {padding-inline:8px}
+  .phase6 .fig-actions {gap:4px}
+  .phase6 .fig-actions button {font-size:12px;min-height:42px}
+  .phase6 .fig-actions .fig-remove {min-width:32px}
+  .phase6 .figure-bar[data-has=false] button {width:100%;border-color:var(--accent);color:var(--accent)}
+  .phase6 .figure-bar[data-has=false] button[aria-pressed=true] {color:var(--accent-ink)}
+  .phase6 .try-place .primary {padding-inline:9px;font-size:14px}
+}
+
+@media (max-width:600px) and (min-height:780px) {
+  .phase6 .stage[data-observer=true]>.figure-panel:not(.collapsed) {max-height:min(34%,190px)}
+  .phase6 .figure-panel .fig-readout {margin-block:6px}
 }

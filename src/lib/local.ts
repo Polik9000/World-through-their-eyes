@@ -17,6 +17,7 @@ import { MODEL, type KnowledgeModel } from './knowledge/model'
 import { networkEnds, networkReach, networkStarts, reachedTier, type Reached } from './knowledge/graph'
 import { neighboursOf, overSea, withinReach } from './knowledge/neighbours'
 import { lineage, type Forebear, type Lineage } from './knowledge/lineage'
+import { localWitnesses, witnessTransition } from './knowledge/witness'
 import { remember, type Retained, type Suppressed } from './knowledge/memory'
 import { atSite, checkedPassage, endsAfter, held, heldFeatures, membershipsOf, recordChangeYears, recordEnds, type HeldFeature } from './knowledge/records'
 import type { Lang } from '../i18n'
@@ -314,8 +315,8 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
     reached.push({ n, list })
   }
   // Continental awareness is terminal. It never grants access to a network, a society or a record.
-  const horizon = strict ? null : ctx.classic ? classic.modernHorizon(zone,year,role,access,channels)
-    : modernHorizon(zone,year,role,access,channels,model)
+  const horizon = strict ? null : ctx.classic ? classic.modernHorizon(zone,year,role,access,channels,pos,S)
+    : modernHorizon(zone,year,role,access,channels,model,pos,S)
   const trade = role === 'merchant' ? tradeRegions(ctx, year, homeAreas, a => (positional ? dist.has(a) && bandOf(dist.get(a)!, R) === 'near' : homeAreas.includes(a))) : []
   const nearRings = [...new Set([...around, ...trade])].map((a) => areaOf(S, a)!.polygon)
   const features = new Map<string, ResolvedFeature>()
@@ -427,8 +428,10 @@ function firstHand(ctx: LocalCtx, zone: Zone, year: number, role: RoleId, eviden
       } else if (adj) put(a, adj, 'adjacent')
     }
     if (h) for (const a of homeAreas) put(a, positional && extentKm(areaOf(S, a)!.bbox) > R * VAST_FACTOR ? lowerTier(h) : h, 'home', { distanceKm: positional ? 0 : undefined })
-    // Documented knowledge of the society that this role is not assumed to hold, and what is recorded for one named person only, is offered as a hypothesis, labelled as such.
-    for (const [ids, ring] of [[withheldIds, 'society'], [individualIds, 'individual']] as const)
+    // Aggregate views also inventory leads from the wider society. For a pin
+    // these stay in the context list. Only an independent route, readership
+    // or other eligible estimate may put the same place on the local map.
+    if (!pos) for (const [ids, ring] of [[withheldIds, 'society'], [individualIds, 'individual']] as const)
       for (const fid of ids) if (!features.has(fid)) features.set(fid, synthFeature(synthClaim(zone, pid, fid, 'hypothetical', ring, role, year), 'hypothetical', pid))
   }
   return { epoch, reachKm: R, channels, horizon, homeAreas, adjacentAreas, bands, networks, networkContacts, features, withheldIds, individualIds, documentedFrom, documented, inferred }
@@ -500,6 +503,11 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
   const now = evidence === 'attested' ? firstHand(ctx, zone, year, role, evidence, pos) : firstHandAt(ctx, zone, year, role, pos)
   const features = new Map(now.features)
   let ancestry: Lineage | null = null, remembered = new Map<string, Retained>(), recorded = new Map<string, HeldFeature>(), suppressed: Suppressed[] = [], horizon = now.horizon
+  if (evidence === 'reconstruction' && ctx.classic && pos && access !== 'restricted') {
+    const witnesses = localWitnesses(S, model, zone, pos, year, role, now.homeAreas,
+      id => !features.has(id), (previous, last) => firstHandAt(ctx, previous, last, role, pos))
+    if (witnesses) { remembered = witnesses.kept; suppressed = witnesses.suppressed }
+  }
   if (evidence === 'reconstruction' && !ctx.classic) {
     // 4. Living memory of what these people, or the society they continue, knew within the last few generations.
     ancestry = lineage(S, model, zone, year, model.params.livingMemoryYears, pos, role)
@@ -508,11 +516,13 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
       ends: (f, from, to) => { let all = ends.get(f); if (!all) ends.set(f, all = endsOf(ctx, f.zone, role, pos)); return [...new Set([...all, ...(f.link === 'own' ? [] : [f.to])])].filter(y => y >= from && y <= to) },
       view: (f, y) => lastKnown(ctx, f, y, role, pos) })
     remembered = memory.kept; suppressed = memory.suppressed
-    for (const [fid, m] of remembered) {
-      const claim = m.held.primary.claim, basis = claim.recon
-      features.set(fid, synthFeature(synthClaim(zone, pid, fid, m.tier, 'memory', role, year, { networkId: basis?.networkId, path: basis?.path, contextClaim: basis ? basis.contextClaim : claim.id,
-        memory: { lastYear: m.lastYear, state: m.state, ring: basis?.ring ?? 'documented', zoneId: m.holder.zone.id, networkId: basis?.networkId } }, claim), m.tier, pid))
-    }
+  }
+  for (const [fid, m] of remembered) {
+    const claim = m.held.primary.claim, basis = claim.recon
+    features.set(fid, synthFeature(synthClaim(zone, pid, fid, m.tier, 'memory', role, year, { networkId: basis?.networkId, path: basis?.path, contextClaim: basis ? basis.contextClaim : claim.id,
+      memory: { lastYear: m.lastYear, state: m.state, ring: basis?.ring ?? 'documented', zoneId: m.holder.zone.id, networkId: basis?.networkId } }, claim), m.tier, pid))
+  }
+  if (evidence === 'reconstruction' && !ctx.classic) {
     // 5. Texts, maps, archives and traditions these people could read or were told. A record explains a tie better than fading memory or one traveller's own experience.
     if (access !== 'restricted') for (const [fid, r] of heldFeatures(index, S, model, held(S, model, zone, year, role, access === 'connected', now.homeAreas, pos))) {
       const cur = features.get(fid)
@@ -565,13 +575,17 @@ export function observerChangeYears(ctx: LocalCtx, zone: Zone, pos?: Pos, role?:
   if (evidence === 'reconstruction') {
     const { witnessYears, livingMemoryYears } = model.params
     for (const e of S.epochs) ys.add(e.from)
-    for (const y of ctx.classic ? classic.modernChangeYears(zone, role, access) : modernChangeYears(zone, role, access, model)) ys.add(y)
+    for (const y of ctx.classic ? classic.modernChangeYears(zone, role, access, pos, S) : modernChangeYears(zone, role, access, model, pos, S)) ys.add(y)
     if (access !== 'restricted') for (const c of allChannels(ctx)) if (inContactRange(c, pos) && concerns(c, zone) && (!role || informationTier(c, role, access))) ys.add(c.from)
     for (const n of networksNear(ctx, zone, pos, role)) for (const y of networkStarts(S, model, n)) ys.add(y)
     for (const id of new Set(zone.areaIds.flatMap(a => [...neighboursOf(S, model).get(a) ?? []]))) for (const ph of areaOf(S, id)!.phases) ys.add(ph.from)
     // Whatever ends, for these people or for the ones they descend from, fades in two steps. Where the walk back stops, it starts again for those who lived here earlier.
     if (ctx.classic) {
       for (const e of endsOf(ctx,zone,role,pos)) ys.add(nextYear(e))
+      if (pos && access !== 'restricted' && witnessTransition(S, zone)) {
+        ys.add(addYears(zone.from, witnessYears))
+        for (const l of model.losses) { ys.add(l.from); if (l.to != null) ys.add(nextYear(l.to)) }
+      }
     } else for (let y = nextYear(zone.to); y > zone.from;) {
       const { people, stop } = lineage(S, model, zone, y, yearsBetween(zone.from, y) + livingMemoryYears, pos, role)
       for (const f of people) for (const e of [...endsOf(ctx, f.zone, role, pos), f.to]) if (e <= f.to)

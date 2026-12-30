@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { Lang } from '../i18n'
 import type { PlateId } from '../lib/worldview'
+import { sketches } from './WorldviewSketches'
 import { rings } from '../lib/worldviewGeometry'
 
 // All paths use the plate's private page coordinates. These editorial diagrams
@@ -256,7 +257,7 @@ function Purana({ variant, step }: Options) {
   </>
 }
 
-const plates = { babylon: Babylon, idrisi: Idrisi, ptolemy: Ulm, kangnido: Kangnido, tupaia: Tupaia,
+const plates = { ...sketches, babylon: Babylon, idrisi: Idrisi, ptolemy: Ulm, kangnido: Kangnido, tupaia: Tupaia,
   purana: Purana, mendoza: Mendoza, cheonhado: Cheonhado }
 export function HistoricalPlate({ id, lang, variant, step }: {
   id: Exclude<PlateId, 'behaim' | 'med'>; lang: Lang; variant: boolean; step: number

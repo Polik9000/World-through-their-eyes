@@ -330,6 +330,22 @@
   }
  },
  {
+  "id": "ebon",
+  "areaId": "micronesia",
+  "name": {
+   "en": "Ebon Atoll (Marshall Islands)",
+   "cs": "Atol Ebon (Marshallovy ostrovy)"
+  },
+  "lon": 168.72,
+  "lat": 4.63,
+  "radiusKm": 9,
+  "settledFrom": -50,
+  "note": {
+   "en": "Approximate reef and lagoon with click tolerance. The date rounds a regional archaeological estimate of about 2,000 years before 1950. It is not a recorded year of arrival on Ebon.",
+   "cs": "Přibližný obrys útesu a laguny s tolerancí pro kliknutí. Datum zaokrouhluje archeologický odhad osídlení oblasti zhruba 2 000 let před rokem 1950. Přesný rok příchodu na Ebon neznáme."
+  }
+ },
+ {
   "id": "kwajalein",
   "areaId": "micronesia",
   "name": {

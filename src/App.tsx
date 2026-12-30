@@ -1,3 +1,4 @@
+import { ObserverExamples, type Example } from './components/ObserverExamples'
 import ContactReader from './components/ContactReader'
 import Coordinates from './components/Coordinates'
 import World, { home, detailCamera, overviewCamera, type WorldCamera } from './components/World'
@@ -501,10 +502,11 @@ export default function App() {
   const primary = current?.primary.claim
   const showInfo = (s.mode === 'journey' && !detailHidden) || !!txSel || (!detailHidden && (!!selected || sheet === 'info'))
   const panelTitle = {contacts:t('contactTitle'),persp:t('perspectives'),discover:t('p6Discover'),layers:t('p6MapLayers'),settings:t('p6AtlasTools'),time:t('p6TimeEvidence'),roles:t('p6ThroughYourEyes'),help:t('p6ReadingTheAtlas')}
-  const startObserver = () => {
+  const startObserver = ({lon,lat,year,role}: Example) => {
     dismissIntro(); setPanel(null); setSheet('none'); setQuiet(false); setDetailHidden(false)
     setCam(home); setPlaying(false); setProjection('world'); setGlobe(false)
-    patch({ ...DEFAULT_STATE, mode:'known', perspectiveId:'rome', year:100, yearB:100, figure:{lon:12.5,lat:41.9} })
+    setModernScale(year>=1800); setTxSel(null); setPlacing(false); setEditor(null)
+    setS({ ...DEFAULT_STATE, mode:'known', perspectiveId:'rome', year, yearB:year, role, figure:{lon,lat} })
   }
   const askThule = () => {dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet('info');setCam(home);setPlaying(false);patch({figure:null,figureLock:null,perspectiveId:'greek',year:-300,mode:'known',featureId:'thule',...(s.linkDates?{yearB:-300}:{})})}
   const closeInfo = () => {setDetailHidden(true);setSheet('none');setTxSel(null)}
@@ -548,6 +550,7 @@ export default function App() {
           <div className="worldview-body">
             <Suspense fallback={<p role="status">{t('loading')}</p>}>
               <Worldview data={data} lang={lang} state={s} onChange={patch}
+                onInspect={(featureId:string)=>{setPlaying(false); patch({mode:'known'}); onSelect(featureId)}}
                 author={figureDrives ? null : pidA} name={perspective.shortName} observer={figureRes?.observer ?? null}
                 onVisit={(figure,year)=>{
                   setPlaying(false); setModernScale(false); setProjection('world'); setGlobe(false); setCam(home)
@@ -557,7 +560,7 @@ export default function App() {
           </div>
           {toast && <div className="toast" role="status">{toast}</div>}
         </section> : <>
-        <section className={`stage${placing ? ' placing' : ''}`} data-reliability={sideA.obs?.reliability ?? ''} id="main-map" tabIndex={-1}>
+        <section data-observer={s.mode==='known' && !!sideA.obs && !figNotice && !showInfo} className={`stage${placing ? ' placing' : ''}`} data-reliability={sideA.obs?.reliability ?? ''} id="main-map" tabIndex={-1}>
           {compare ? <CompareHeader t={t} s={s} patch={patch} data={data} lang={lang} a={perspective} b={perspB}
             pause={() => setPlaying(false)} openA={() => open('persp')} time={() => open('time')} layers={() => open('layers')}
             editSide={editSide} placing={placing ? placeSide : null} place={beginPlacement} exit={() => goMode('known')} />
@@ -578,7 +581,7 @@ export default function App() {
             onCoordinates={pos => { placeFigure(pos, editor); setEditor(null); setCam(home); setFit(n => n + 1) }}
             select={setEditor} close={() => setEditor(null)} place={() => beginPlacement(editor)} share={share} />}
           {!compare && figNotice && <div className="fig-notice" role="status" data-testid="figure-notice" data-kind={!observerView ? 'mode' : 'locked'}>{figNotice}</div>}
-          {!compare && s.figure && figureRes && !quiet && <FigurePanel t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
+          {!compare && s.figure && figureRes && !quiet && <FigurePanel onWorldview={()=>goMode('worldview')} onInspect={id=>{setPlaying(false); onSelect(id); setSnap('half')}} t={t} atlas={atlas} settlement={data.settlement} pos={s.figure} yearLabel={displayYear(s.year)} role={s.role} evidence={s.evidence} result={figureRes} lang={lang} mode={s.mode} manual={lock}
             onFollow={(id) => goTo(id)} onPick={(zoneId) => patch({ figureLock: localIdOf(zoneId) })} onAuto={() => patch({ figureLock: null })} onEvidence={(e) => patch({ evidence: e })} onRemove={() => patch({ figure: null, figureLock: null })}
             diffusion={!!s.diffusion} onDiffusion={diffusion => patch({diffusion})}
             onAccess={(access) => patch({access})} onNearest={moveToNearest}
@@ -686,13 +689,13 @@ export default function App() {
           <h2>{t('introHeading')}</h2>
           <p>{t('introLead')}</p>
           <ol><li>{t('introStep1')}</li><li>{t('introStep2')}</li><li>{t('introStep3')}</li></ol>
-          <div className="welcome-actions"><button className="primary" data-testid="start-observer" onClick={startObserver}>{t('introTry')} →</button><button className="textlink" onClick={dismissIntro}>{t('introExplore')}</button></div>
+          <div className="welcome-actions"><ObserverExamples lang={lang} visit={startObserver} /><button className="textlink" onClick={dismissIntro}>{t('introExplore')}</button></div>
         </aside></>)}
       {panel&&<Folio title={panelTitle[panel]} closeLabel={t('close')} onClose={()=>setPanel(null)}>
         {panel==='persp'&&<PerspectivePanel t={t} atlas={atlas} year={s.year} selected={lockDoc ?? s.perspectiveId} onSelect={id=>goTo(id)} includeCommunity={s.includeCommunity} includePossible={s.includePossible} onCommunity={v=>patch({includeCommunity:v})} onPossible={v=>patch({includePossible:v})}/>}
         {panel==='layers'&&<div className="modes" role="group" aria-label={panelTitle.layers}>{MODES.map(m=><button key={m.id} data-mode={m.id} className={s.mode===m.id?'on':''} aria-pressed={s.mode===m.id} onClick={()=>goMode(m.id)}>{t(m.key)}<small>{t(m.hint)}</small></button>)}</div>}
         {panel==='discover'&&<><div className="editorial"><small>{t('p6HistoricalQuestion')}</small><h3>{t('p6HowFarNorthDidThe')}</h3><button onClick={askThule}>{t('p6ExploreThule')} →</button></div>
-          <section className="first-visit" data-testid="first-visit" aria-labelledby="fv-title"><h3 id="fv-title">{t('fvTitle')}</h3><p>{t('fvLead')}</p>
+          <section className="first-visit" data-testid="first-visit" aria-labelledby="fv-title"><h3 id="fv-title">{t('fvTitle')}</h3><p>{t('fvLead')}</p><ObserverExamples lang={lang} visit={startObserver} />
             <div className="fv-actions"><button data-testid="fv-compare" onClick={askRomeChina}>{t('fvCompare')} →</button><button data-testid="fv-journey" onClick={askPolo}>{t('fvJourney')} →</button></div>
             <p className="note">{t('fvEvidence')}</p><p className="note">{t('fvStatus')}</p></section>
           <div className="contents">

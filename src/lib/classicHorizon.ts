@@ -4,7 +4,8 @@ import type { AccessScenario } from './local'
 import { haversineKm } from './reach'
 import type { ReconTier } from './resolve'
 import type { RoleId } from './roles'
-import type { Channel, Text, Zone } from './settlement'
+import { neighbourhood, RADIUS, STEP } from './knowledge/neighbourhood'
+import type { Channel, Text, Zone, Pos, Settlement } from './settlement'
 import { MAX_YEAR } from './years'
 
 import type { ModernHorizon } from './modern'
@@ -48,6 +49,24 @@ export function windowFor(zone: Zone, target: Region, role: RoleId, connected: b
   // estimate. Late 20th-century schooling and broadcasting reduce the lag.
   const probable = Math.max(possible + 20, period.probable + lag - Math.round(lead/2))
   return {possible, probable, local}
+}
+
+// A later neighbouring scenario reduces precision as the pin approaches
+// the edge. Neither a neighbour's earlier contacts nor its statistics can
+// bring an estimate forward. Stagger dates to avoid a new cutoff at 84 km.
+export function pointWindow(zone: Zone, target: Region, role: RoleId, connected: boolean, pos?:Pos, S?:Settlement) {
+  const local=windowFor(zone,target,role,connected)
+  const field=neighbourhood(zone,pos,S)
+  if(!field) return local
+  let {possible,probable}=local
+  for(const probe of field.probes) {
+    if(probe.zone===zone) continue
+    const alt=windowFor(probe.zone,target,role,connected)
+    const weight=(RADIUS-probe.km)/(RADIUS-STEP)
+    possible=Math.max(possible,Math.round(local.possible+weight*(alt.possible-local.possible)))
+    probable=Math.max(probable,Math.round(local.probable+weight*(alt.probable-local.probable)))
+  }
+  return {possible,probable,local:local.local}
 }
 
 function context(year:number): { summary: Text; refs: string[] } {
@@ -112,13 +131,13 @@ function explain(zone:Zone, target:Region, year:number, local:boolean, channel?:
   }
 }
 
-export function modernHorizon(zone:Zone, year:number, role:RoleId, access:AccessScenario, channels: Channel[] = []): ModernHorizon | null {
+export function modernHorizon(zone:Zone, year:number, role:RoleId, access:AccessScenario, channels: Channel[] = [], pos?:Pos, S?:Settlement): ModernHorizon | null {
   if (year < 1801 || year > MAX_YEAR || year < zone.from || year > zone.to || access === 'restricted') return null
   const { summary, refs: contextRefs } = context(year)
   const refs = [...contextRefs, 'mh-attainment']
   const areas: ModernHorizon['areas'] = []
   for (const target of definitions) {
-    const {possible,probable,local} = windowFor(zone,target,role,access === 'connected')
+    const {possible,probable,local} = pointWindow(zone,target,role,access === 'connected',pos,S)
     // Channels are already filtered by the caller for place, society and year.
     // A dated report can add its own target, never a further relay or a
     // stronger tier. A temporary report can disappear when its evidence ends.
@@ -136,7 +155,7 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
 
 // Only include the selected audience's thresholds. A caller without a role
 // can inspect the union. Channel opening and closing dates are added separately.
-export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessScenario): number[] {
+export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessScenario, pos?:Pos, S?:Settlement): number[] {
   if (zone.to < 1801 || access === 'restricted') return []
   const years = new Set([1947,1950,1956,1964,1972,1998,2000,2026])
   if (zone.areaIds.includes('british-isles')) years.add(1866)
@@ -144,7 +163,7 @@ export function modernChangeYears(zone:Zone, selected?:RoleId, access?:AccessSce
   if (intersects(zone,['southeast-australia','northern-australia'])) years.add(1872)
   const scenarios = access ? [access === 'connected'] : [false,true]
   for (const target of definitions) for (const role of selected ? [selected] : roles) for (const connected of scenarios) {
-    const {possible, probable} = windowFor(zone,target,role,connected)
+    const {possible, probable} = pointWindow(zone,target,role,connected,pos,S)
     years.add(possible); years.add(probable)
   }
   return [...years].filter(y => y >= zone.from && y <= zone.to && y <= MAX_YEAR).sort((a,b)=>a-b)

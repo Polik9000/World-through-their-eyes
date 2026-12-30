@@ -8,6 +8,19 @@ World Through Their Eyes is an interactive historical atlas of documented geogra
 
 > **Public beta — research dataset in progress.** The atlas is available to explore, but it is not an authoritative historical reference. Every claim has a source and locator; the quality and extent of verification vary. No claim has been reviewed by a qualified human expert. Feedback and corrections are welcome.
 
+## Start with a person
+
+Choose a place, year and role on the welcome screen or under **Discover**. Try the merchant in Samarkand in 660. Open **Details**, follow the report towards Chang’an and see how a court official’s view differs. Change the year or drag the figure. **Worldview** can suggest a dated work, an analogy or a diagram of the reports available to that observer.
+
+**Vítej v atlasu.** V nabídce **Objevovat** zkus Prahu roku 1900. Otevři **Podrobnosti**, vyber světadíl a prozkoumej jeho podklady. Pak vyber zprávu o Amazonii. Člověk mohl znát název světadílu a přitom nevědět, kde leží konkrétní město. V režimu **Pouze doložené** uvidíš, kolik toho zbude bez odhadů.
+
+[Výsledky, ukázky a meze modelu](docs/audits/OBSERVER_ATLAS.md) · [Local reports](docs/LOCAL_REPORTS.md) · [Living memory](docs/LOCAL_CONTINUITY.md) · [Worldview contexts](docs/WORLDVIEW_CONTEXT.md)
+
+<p>
+  <img src="docs/audits/observer-atlas/prague.jpg" alt="The docked observer panel in Prague, 1900, with six continents and an Amazon report" width="640">
+  <img src="docs/audits/observer-atlas/samarkand.jpg" alt="Mobile view of Samarkand and a possible report of Chang’an" width="190">
+</p>
+
 ## Preview
 
 Rome and Han China compared in the same year (100 CE). Coloured areas show kinds of documented evidence; grey means the dataset holds no relevant evidence, not that people did not know the place. A second preview shows Marco Polo's documented journey on a phone.
@@ -26,18 +39,18 @@ In the atlas, open **Discover → Start here** for a ready-made Rome and Han Chi
 - **Trace a report.** Open *Discover → How news travelled*. Compare Seville in 1493 with northern Hispaniola in 1494. The figure’s details offer **Knowledge diffusion · experimental beta**. With it enabled, try an official in Bangkok (100.5° E, 13.75° N) in 1833, 1834 and 1836. A treaty, a possible memory and an exchange of ratifications give three different explanations. Share the selection with `kd=1` in the URL fragment. [How to interpret this experiment](docs/KNOWLEDGE_DIFFUSION.md).
 - **Compare two perspectives.** Use the figure buttons to place A and B. Select **A** or **B** to type coordinates, change the year, role, access, evidence and diffusion, or copy and swap observers. Link just the settings you want to share. Both figures use the local model. A regional selection without a figure omits site-specific contacts. You can also compare two source records. [Compare 2.0 examples and screenshots](docs/audits/COMPARE_2.md).
 - **Follow a journey.** Play Marco Polo, Ibn Battuta, Faxian, Xuanzang or James Cook. Compare movement with the claims attributed to that traveller. The itinerary gives another way to reach crowded stops.
-- **Turn two globes.** Choose [Historical Worldview 2.0 · Beta](docs/WORLDVIEW.md), select Behaim and try *Land or water?* Turn towards Cipangu and watch both crosshairs. Try the six intervals in Ptolemy’s text next. Each date selects one work. The atlas cannot infer a population’s beliefs from it.
-- **Choose a map view.** The Equal Earth overview, detailed MapLibre map and globe have different strengths. The overview and all ten illustrated works run without WebGL.
+- **Turn two globes.** Choose [Historical Worldview · Beta](docs/WORLDVIEW.md), select Behaim and try *Land or water?* Turn towards Cipangu and watch both crosshairs. Try the six intervals in Ptolemy’s text next. Each date selects one work. The atlas cannot infer a population’s beliefs from it.
+- **Choose a map view.** The Equal Earth overview, detailed MapLibre map and globe have different strengths. The overview and all sixteen illustrated works run without WebGL.
 
 **Porovnat** otevře dvě mapy. Ikonami panáčka vyber místo pro A a B. Klepnutím na písmeno otevřeš přesné souřadnice, roli i další volby. Zkus zkopírovat A do B, odpojit roky a změnit jen období. [Příklady a výsledky](docs/audits/COMPARE_2.md).
 
-V nabídce **Zobrazení mapy** vyber **Historická představa světa 2.0 · Beta**. U Behaimova glóbu zapni **Země, či voda?** a posuň jezdec o kousek doprava. Pak porovnej pohled přes oceán s tím, co o svém městě vyprávěli tvůrci Mendozova kodexu. [Český průvodce, výsledky a snímky](docs/audits/WORLDVIEW_2.md).
+V nabídce **Zobrazení mapy** vyber **Historická představa světa · Beta**. U Behaimova glóbu zapni **Země, či voda?** a posuň jezdec o kousek doprava. Pak porovnej pohled přes oceán s tím, co o svém městě vyprávěli tvůrci Mendozova kodexu. [Český průvodce, výsledky a snímky](docs/audits/WORLDVIEW_2.md).
 
 ### What changes after 1800?
 
 The default view uses regional calendars. The optional beta uses [school and indirect exposure scenarios from 1870](docs/GLOBALIZATION.md), decade estimates from 1950 and dated internet context from 2000. It can miss real connections. In a [locked comparison](docs/audits/PR24_HISTORICAL_REVISION.md) the beta reproduced the intended region, confidence band and type of transmission in **7 of 17** positive probes, unchanged from the audited branch. The [earlier audit](docs/audits/PR24_INDEPENDENT_AUDIT.md) records the starting point.
 
-**Globalization 2.0** · [Grafy a kontrolní sada](docs/audits/GLOBAL_RESULTS.md). V detailu panáčka rozbalte „Jak podrobná mohla být znalost?“. Zkuste Prahu v letech 1949 a 1950 s přenosem znalostí. Časový skok se zmenšil, rozdíly těsně u hranic modelových regionů se zvětšily. [Metoda, zdroje a omezení](docs/GLOBALIZATION.md).
+**Globalization 2.0** · [Grafy a kontrolní sada](docs/audits/GLOBAL_RESULTS.md). V detailu panáčka rozbalte „Jak podrobná mohla být znalost?“. Zkuste Prahu v letech 1949 a 1950 s přenosem znalostí. Nová [kontrola na hranicích](docs/audits/OBSERVER_ATLAS.md) ukazuje úbytek velkých skoků i cenu za něj v počtu zobrazených odhadů. [Metoda, zdroje a omezení](docs/GLOBALIZATION.md).
 
 Place the figure in Rome at 12.5° E, 41.9° N. Try 1900, 1950 and 2000. Cyan means that a source of general information could introduce the existence of a continent. Knowledge of specific places requires a separate explanation. Open the figure details and change access to news to test that assumption. Read about the [regional information model](docs/MODERN.md), [local perspective](docs/LOCAL_PERSPECTIVE.md) and [how knowledge travels, lasts and ends](docs/KNOWLEDGE_DIFFUSION.md).
 
@@ -53,7 +66,7 @@ V detailu panáčka lze zapnout **Přenos znalostí · experimentální beta**. 
 | Transmission | Evidence and uncertainty about how information moved. |
 | Compare | Two perspectives or periods, side by side or overlaid. |
 | Journey | Attested, inferred or reported places and schematic connectors. |
-| Historical Worldview 2.0 · Beta | Ten works, thirty details, paired globes, a longitude experiment and interactive diagrams. |
+| Historical Worldview · Beta | Sixteen works, forty-eight questions, paired globes, a longitude experiment and interactive diagrams. |
 
 **Grey does not mean ignorance.** It means the selected dataset has no relevant evidence for that place and perspective at that time. The coloured areas show different kinds of evidence, not territory controlled by a civilization or a precise boundary of what everyone knew. Approximate, coastal and local geometries are distinguished where the evidence allows.
 
@@ -61,7 +74,7 @@ A text may document a vague rumour very well. The detail panel therefore separat
 
 ## Dataset at a glance
 
-Development branch snapshot, 28 December 2026. The public link follows the last deployment of the main branch.
+Development branch snapshot, 30 December 2026. The public link follows the last deployment of the main branch.
 
 | Content | Count |
 |---|---:|
@@ -70,13 +83,13 @@ Development branch snapshot, 28 December 2026. The public link follows the last 
 | Geographical features | 405 |
 | Atlas sources | 174 |
 | Settlement areas / settlement information channels | 95 / 111 |
-| Additional model channels / named audience rules | 66 / 9 |
+| Additional model channels / named audience rules | 150 / 21 |
 | Network legs with their own references / all | 81 / 200 |
 | Society links with their own references / all | 15 / 107 |
-| References in the separate knowledge bibliography | 250 |
+| References in the separate knowledge bibliography | 340 |
 | Local contact events / directions within those channels | 43 / 73 |
 | Contact / modern reference entries (separate bibliographies) | 54 / 16 |
-| Historical Worldview works / annotated details | 10 / 30 |
+| Historical Worldview works / annotated details | 16 / 48 |
 | Historical events | 33 |
 | Transmission records | 14 |
 | Historical map gallery entries / annotated viewer maps | 8 / 5 |

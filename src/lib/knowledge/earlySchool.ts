@@ -1,3 +1,4 @@
+import { nationalBands } from "./spatial"
 import gates from '../../../data/knowledge/global-school.json'
 import type { KnowledgeModel } from './model'
 import type { RoleId } from '../roles'
@@ -28,17 +29,17 @@ export function schoolProxy(model:KnowledgeModel, area:string, role:RoleId, year
 // A weaker channel than direct use of a school map. A name could also
 // circulate through readers. No access to specific publications is implied.
 const schedules: Record<string,number[][]> = gates
-export const exposureYears = (area:string) => (schedules[area] ?? []).map(([y])=>y)
+export const exposureYears = (area:string, code?:string) => ((code ? nationalBands[code] : schedules[area]) ?? []).map(([y])=>y)
 export function nameExposure(model:KnowledgeModel, area:string, role:RoleId, year:number, connected:boolean) {
   const data = model.access[area]
   if (!data || data.partial || !data.countries.length || year < (data.from ?? 1875) || year >= 1950) return null
   const required = connected || role === 'scholar' || role === 'official' ? 1 : role === 'commoner' ? 3 : 2
-  const band = schedules[area]?.filter(([y])=>y<=year).at(-1)?.[1] ?? 0
+  const band = (data.statCode ? nationalBands[data.statCode] : schedules[area])?.filter(([y])=>y<=year).at(-1)?.[1] ?? 0
   if (band < required) return null
   const threshold = String([0,0.5,1,2][required])
   const end = Math.floor(year/5)*5
   const dates = data.countries.join('/')+' ('+(end-5)+', '+end+'). '
-  return {refs:['kn-global-school',...(area==='central-europe'?['kn-kozenn']:[])],reason:{
+  return {refs:['kn-global-school',...(area==="central-europe" && (!data.statCode || data.statCode==="AUT")?['kn-kozenn']:[])],reason:{
     en: dates+'Estimated mean schooling (ages 15–64) reached the scenario threshold of '+threshold+' years in each country. The name might have circulated by word of mouth. Local access and ability to locate it remain unknown.',
     cs: dates+'Odhad průměrné délky vzdělání ve věku 15–64 let dosáhl ve všech zemích prahu scénáře ('+threshold.replace(".",",")+' roku). Název se mohl šířit i ústně. Místní přístup ani schopnost určit polohu neznáme.'
   }}

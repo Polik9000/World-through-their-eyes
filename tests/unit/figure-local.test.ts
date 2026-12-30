@@ -143,7 +143,7 @@ describe('figure in the URL', () => {
 describe('figure panel states', () => {
   const panel = (lang: 'en' | 'cs', o: { pos?: any; year?: number; manual?: string | null; mode?: string; ev?: Evidence }) => {
     const year = o.year ?? 100, pos = o.pos ?? ROME, ev = o.ev ?? 'reconstruction'
-    return renderToStaticMarkup(createElement(FigurePanel, { diffusion: true, onDiffusion: () => {}, t: makeT(lang), atlas, settlement: S, pos, yearLabel: String(year), role: 'commoner', evidence: ev, result: figureAt(ctx, land, pos, year, 'commoner', ev, lang), lang, mode: o.mode ?? 'known', manual: o.manual ?? null,
+    return renderToStaticMarkup(createElement(FigurePanel, { onWorldview: () => {}, onInspect: () => {}, diffusion: true, onDiffusion: () => {}, t: makeT(lang), atlas, settlement: S, pos, yearLabel: String(year), role: 'commoner', evidence: ev, result: figureAt(ctx, land, pos, year, 'commoner', ev, lang), lang, mode: o.mode ?? 'known', manual: o.manual ?? null,
       onAuto: () => {}, onPick: () => {}, onFollow: () => {}, onEvidence: () => {}, onNearest: () => {}, onScenario: () => {}, onRemove: () => {} }))
   }
   it('shows who the figure is, marks it automatic, and states what is documented vs estimated and how reliable', () => {

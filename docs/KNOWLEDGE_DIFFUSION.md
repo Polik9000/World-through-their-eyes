@@ -8,7 +8,7 @@ English first, [česky níže](#česky). See the [current evaluation](audits/PR2
 
 ## English
 
-**Opt in at the figure.** This chapter describes the experimental reconstruction (`kd=1` in the URL fragment). Without that flag the interface uses one current leg, no inherited or stored knowledge layer, and the regional calendar in `classicHorizon.ts`. Both versions share the corrected direct graph, labelled events, place and role filters, and the same strict documentary mode. The default therefore differs from the earlier main branch. Research scripts request the full model unless they set `LocalCtx.classic`. See [measurements and limitations](audits/PR24_HISTORICAL_REVISION.md).
+**Opt in at the figure.** This chapter describes the experimental reconstruction (`kd=1` in the URL fragment). Without that flag the interface uses one current leg, [limited local recollection at a change of period](LOCAL_CONTINUITY.md), and the calendar in `classicHorizon.ts`. The extra layer of preserved records is exclusive to the experiment. Both versions share the corrected direct graph, labelled events, place and role filters, and the same strict documentary mode. The default therefore differs from the earlier main branch. Research scripts request the full model unless they set `LocalCtx.classic`. See [measurements and limitations](audits/PR24_HISTORICAL_REVISION.md).
 
 ### What the model answers
 
@@ -147,7 +147,7 @@ Use `npm test` for regression tests, `npm run knowledge:compare -- origin/main` 
 
 ## Česky
 
-**Zapnutí v detailu panáčka.** Tato kapitola popisuje experimentální rekonstrukci (`kd=1` ve fragmentu odkazu). Výchozí režim pracuje s jedním právě aktivním úsekem a regionálním kalendářem v `classicHorizon.ts`. Nezapočítává živou paměť ani dodatečnou vrstvu uchovaných záznamů. Zpřesněné přímé vazby, místní události, kontrolu rolí a režim Pouze doložené mají obě verze společné. Výchozí stav proto není totožný s dřívějším mainem. [Měření a meze](audits/PR24_HISTORICAL_REVISION.md).
+**Zapnutí v detailu panáčka.** Tato kapitola popisuje experimentální rekonstrukci (`kd=1` ve fragmentu odkazu). Výchozí režim pracuje s jedním právě aktivním úsekem a regionálním kalendářem v `classicHorizon.ts`. Při změně období připouští [omezenou místní vzpomínku](LOCAL_CONTINUITY.md). Dodatečná vrstva uchovaných záznamů zůstává součástí experimentu. Zpřesněné přímé vazby, místní události, kontrolu rolí a režim Pouze doložené mají obě verze společné. Výchozí stav proto není totožný s dřívějším mainem. [Měření a meze](audits/PR24_HISTORICAL_REVISION.md).
 
 ### Na co model odpovídá
 

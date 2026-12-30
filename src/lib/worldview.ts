@@ -5,7 +5,7 @@ import type { Lang } from '../i18n'
  * A plate belongs to a specific document or copy. Its coordinates are drawing
  * units only. No path, pin, date or line here is fed to the knowledge resolver.
  */
-export type PlateId = 'med' | 'purana' | 'behaim' | 'mendoza' | 'cheonhado' | 'babylon' | 'idrisi' | 'kangnido' | 'ptolemy' | 'tupaia'
+export type PlateId = 'strabo' | 'tripartite' | 'yuji' | 'catawba' | 'bamum' | 'mattang' | 'med' | 'purana' | 'behaim' | 'mendoza' | 'cheonhado' | 'babylon' | 'idrisi' | 'kangnido' | 'ptolemy' | 'tupaia'
 export type Text = Record<Lang, string>
 export type Point = [number, number]
 export interface Detail {
@@ -57,7 +57,7 @@ export function pickWitness(works: Witness[], id: string | null) {
 export const REFERENCE_SIZE: Point = [960, 540]
 export function referenceProjection(id: PlateId) {
   // Keep the Pacific together for Tupaia. North is always up on this side.
-  return geoEqualEarth().rotate([id === 'tupaia' ? 155 : id === 'mendoza' ? 95 : -45, 0])
+  return geoEqualEarth().rotate([id === 'tupaia' || id === 'mattang' ? 155 : id === 'mendoza' || id === 'catawba' ? 95 : -45, 0])
     .fitExtent([[16, 16], [REFERENCE_SIZE[0] - 16, REFERENCE_SIZE[1] - 16]], { type: 'Sphere' })
 }
 export function modernPoint(detail: Detail, features: GeoJSON.FeatureCollection): Point | null {

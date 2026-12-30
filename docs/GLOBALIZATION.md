@@ -1,5 +1,7 @@
 # Globalization 2.0 · Jak se šířily názvy světadílů
 
+> Tento text popisuje verzi z PR #29. Pro novější model u přesných poloh viz [měření a metodiku](audits/OBSERVER_ATLAS.md).
+
 **Experimentální přenos znalostí, 1800–2026.** [Grafy a úplné tabulky](audits/GLOBAL_RESULTS.md) · [registr zdrojů](../data/knowledge/sources.json) · [licence](LICENSING.md#globalization-20)
 
 ![Oddělená kontrolní sada](audits/global-kontrola.svg)
@@ -77,3 +79,13 @@ python3 scripts/knowledge/global-report.py ../global-base/before.jsonl /tmp/afte
 npm run check
 npm run e2e
 ```
+
+## Poloha a prostorová nejistota
+
+[Spatial Continuity · měření, omezení a reprodukce](audits/SPATIAL_CONTINUITY.md) aktualizuje pokusnou vrstvu pro panáčka. Výše uvedené výsledky zachycují původní verzi PR #29. Pro společnost bez souřadnic platí nadále regionální pravidla.
+
+U panáčka se v experimentu podle polohy hledá jediný polygon Natural Earth 1:110m. Dnešní kód vybírá statistickou řadu. Neurčuje dobový stát, jazyk, společnost ani členství v síti. Při neurčité poloze v této hrubé mapě zůstává regionální výpočet a panel upozorní na nejistotu. Při určeném kódu a chybějících číslech se nevybírá jiná země. Mezery, nesplněný práh a nepřímé pokrytí rozlišujeme. Další zdroje, například doložená publikace, mohou působit samostatně.
+
+Práh OECD nebo dvojici odhadů Lee a Lee posuzujeme pro daný kód. Po roce 1949 se stejně vybírají hodnoty pro dospělé. Vyšší jistota vyžaduje současně dosavadní regionální strop a splnění místně vybrané statistiky. Kalendář zóny, její počáteční rok a omezení neúplných oblastí zůstávají. Kanadskou část obálky Grónska posuzujeme stejně opatrně jako ostatní arktickou Kanadu. Raná statistika tu nestačí ani pro učence. Pouze doložené, omezený přístup a běžný režim tento statistický postup nepoužívají.
+
+Panel upozorní na další dnešní statistickou jednotku ve vzdálenosti přibližně do 15 km, tedy zhruba do délky nejdelší úsečky původního testu. Vzdálenost je jen pomůcka pro zobrazení varování. Přes hranici se nepřenáší žádná znalost, nejde o odhad dosahu školy. Obecné varování připomíná i vliv hrubých modelových zón. Při pohybu je důležité sledovat, zda se změnil statistický kód, samotná zóna nebo místní pramen.

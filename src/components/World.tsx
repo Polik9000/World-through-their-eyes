@@ -52,7 +52,14 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  const zoom=(factor:number)=>{const k=clamp(cam.k*factor,1,12);if(k===1)onCam(home);else set(cam.x,cam.y,k)}
  const drawOrder=(id:string)=>isHorizon(id)?0:shapes.get(id)!.type==='Point'?3:id.startsWith('area-')?1:2
  const rows=[...styles].filter(([id])=>shapes.has(id)).sort(([a],[b])=>drawOrder(a)-drawOrder(b))
- const fitEvidence=()=>{const p=rows.map(([id])=>shapes.get(id)!.xy);if(!p.length)return;const xs=p.map(x=>x[0]),ys=p.map(x=>x[1]),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);set((a+b)/2,(c+d)/2,Math.min(8,(size.width-54)/base/Math.max(1,b-a),(size.height-100)/base/Math.max(1,d-c)))}
+ const fitEvidence=()=>{
+   const p=rows.map(([id])=>shapes.get(id)!.xy)
+   for(const pin of [figure,partner?.figure]){
+     const xy=pin && projection([pin.lon,pin.lat])
+     if(xy) p.push(xy)
+   }
+   if(!p.length)return
+   const xs=p.map(x=>x[0]),ys=p.map(x=>x[1]),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);set((a+b)/2,(c+d)/2,Math.min(8,(size.width-54)/base/Math.max(1,b-a),(size.height-100)/base/Math.max(1,d-c)))}
  useEffect(()=>{const el=ref.current!;const measure=()=>{const r=el.getBoundingClientRect();setSize({width:r.width,height:r.height})};measure();const ro=new ResizeObserver(measure);ro.observe(el);return()=>ro.disconnect()},[])
  useEffect(()=>{if(!size.width||!size.height||framed.current===frameKey)return;framed.current=frameKey;if(frameKey!=='compare'&&!figure&&size.width<600)fitEvidence()},[frameKey,size.width,size.height])
  useEffect(()=>{const el=ref.current!;const wheel=(e:WheelEvent)=>{e.preventDefault();if(fig.current)return;zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-450,450)*.002))};el.addEventListener('wheel',wheel,{passive:false});return()=>el.removeEventListener('wheel',wheel)},[cam])

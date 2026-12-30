@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url)
 const server = await preview({ preview: { host:'127.0.0.1', port:4199 } })
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH, args:['--disable-webgl']})
 const errors = []
-const works = ['babylon','med','purana','idrisi','kangnido','ptolemy','behaim','mendoza','tupaia','cheonhado']
+const works = ['babylon','strabo','med','purana','tripartite','yuji','idrisi','kangnido','ptolemy','behaim','mendoza','catawba','tupaia','cheonhado','bamum','mattang']
 try {
   for (const [width,height,lang] of [[1440,900,'en'],[360,800,'cs']]) {
     const phone = width < 600
@@ -159,7 +159,7 @@ try {
         }
       }
       await page.setViewportSize({width,height})
-      await root.locator('.wv-time button').nth(3).click()
+      await root.locator('.wv-time button').nth(works.indexOf('idrisi')).click()
       assert.equal(await active(),'idrisi')
       await get('modern').click()
       await get('related').click()
@@ -183,8 +183,40 @@ try {
     await get('visit').click()
     await page.waitForURL(/y=1541&m=known/)
     await page.getByTestId('figure-pawn').waitFor()
+    // A later codex is a retrospective analogy. No unrelated globe is
+    // substituted on an unsupported date, or for an ocean placement.
+    const visit = query=>page.goto(server.resolvedUrls.local[0]+'#m=worldview&'+query)
+    await visit('fg=-99.13,19.43&y=1492')
+    await get('fit').waitFor()
+    assert.equal(await active(),'mendoza')
+    assert.equal(await get('fit').getAttribute('data-kind'),'analogy')
+    await get('show-relations').click()
+    await get('place').first().waitFor()
+    await get('year').fill('0')
+    await get('year').press('Enter')
+    assert.equal(await get('year').getAttribute('aria-invalid'),'true')
+    await get('year').fill('1541')
+    await get('year').press('Enter')
+    await get('fit').waitFor()
+    assert.equal(await get('fit').getAttribute('data-kind'),'work')
+    await visit('fg=0,0&y=1492')
+    await get('absence').waitFor()
+    assert.equal(await get('map').count(),0)
+    await visit('fg=108.94,34.26&y=100&rl=scholar')
+    await get('next-places').waitFor()
+    await axe()
+    const first = await get('place').first().getAttribute('data-feature')
+    await get('next-places').click()
+    assert.notEqual(await get('place').first().getAttribute('data-feature'),first)
+    await get('role').selectOption('merchant')
+    await page.waitForURL(/rl=merchant/)
+    await get('place').nth(1).click()
+    const selected = await get('place').nth(1).getAttribute('data-feature')
+    await get('inspect').click()
+    await page.waitForURL(/m=known/)
+    assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('f'),selected)
     await page.close()
-    console.log('PASS Worldview',width,lang,'10 works, shared rotation, controls, context, links, layout and axe')
+    console.log('PASS Worldview',width,lang,'16 works, shared rotation, controls, context, links, layout and axe')
   }
   assert.deepEqual(errors,[])
 } finally { await browser.close(); await server.close() }

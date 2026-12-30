@@ -213,7 +213,8 @@ export const CASES: [title: string, rows: Row[]][] = [
     ['Kabul', [1900], 'cmt', 'horizon-africa', 'no', 'legacy calibration at a410e3c'],
     ['Kabul', [2020], 'c', 'horizon-africa', 'hypothetical', 'legacy calibration at a410e3c'],
     ['Addis Ababa', [1950], 'cm', 'horizon-asia', 'no', 'legacy calibration at a410e3c'],
-    ['Addis Ababa', [1980], 'cm', 'horizon-asia', 'no', 'legacy calibration at a410e3c'],
+    ['Addis Ababa', [1980], 'c', 'horizon-asia', 'no', 'ETH 12.3943% below 20%. Do not use SOM 26.1404%.'],
+    ['Addis Ababa', [1980], 'm', 'horizon-asia', 'hypothetical information', 'ETH above merchant threshold of 10%'],
     ['Addis Ababa', [2000], 'c', 'horizon-asia', 'hypothetical information', 'legacy calibration at a410e3c'],
     ['Kongo', [1900], ALL, 'horizon-asia', 'no', 'legacy calibration at a410e3c'],
     ['London', [1840], ALL, 'horizon-antarctica', 'no', 'legacy calibration at a410e3c'],
@@ -276,10 +277,9 @@ export const releaseCases: typeof CASES = CASES.map(([title, rows]) => [title, r
   return years.map((y): Row => {
     if ((y === 1950 && ['London','Rome','Kyoto'].includes(place)) || (place === 'Cusco' && y === 1970))
       return [place,[y],roles,targets,'hypothetical information','schooling alone precedes the stronger regional window']
-    if (place === 'Rome' && y === 1930) return [place,[y],roles,targets,'hypothetical information','Lee & Lee name exposure, independently of WIC']
+    if ((place === 'Rome' && y === 1930) || (place === 'London' && y === 1900) || (place === 'Moscow' && y === 1940)) return [place,[y],roles,targets,'hypothetical information','Lee & Lee name exposure, independently of WIC']
     if (y < 1950) return [place,[y],roles,targets,'no','no statistical backdating before the open series']
     if (place === 'Timbuktu' && y === 1950) return [place,[y],roles,targets,'no','schooling below the threshold']
-    if (place === 'Addis Ababa' && y === 1980) return [place,[y],roles,targets,'hypothetical information','WIC now covers this decade']
     return [place,[y],roles,targets,expected,'open series, current decade']
   })
 })])

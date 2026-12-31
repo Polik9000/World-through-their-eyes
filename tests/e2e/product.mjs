@@ -41,7 +41,16 @@ try {
     const legend = page.locator('.legend-toggle')
     if (await legend.isVisible()) {
       await legend.click()
-      await page.locator('.legend-body').waitFor()
+      const body = page.locator('.legend-body')
+      await body.waitFor()
+      await audit()
+      await legend.focus()
+      await page.keyboard.press('Tab')
+      assert.ok(await body.evaluate(el=>document.activeElement===el))
+      if (phone) {
+        const panel = await body.boundingBox(), stage = await page.locator('.stage').boundingBox()
+        assert.ok(panel.y >= stage.y && panel.x>=0 && panel.x+panel.width<=width,'Legend fits the map')
+      }
       await legend.click()
       assert.equal(await page.locator('.legend-body').count(),0)
     }

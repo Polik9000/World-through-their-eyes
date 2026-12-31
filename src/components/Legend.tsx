@@ -20,7 +20,7 @@ export default function Legend({ t, theme, mode, open, onToggle, layout, estimat
     <aside className="legend" aria-label={t('legend')}>
       <button className="legend-toggle" aria-expanded={open} onClick={onToggle}>{open ? t('hideLegend') : t('legend')}</button>
       {open && (
-        <div className="legend-body">
+        <div className="legend-body" tabIndex={0} role="group" aria-label={t('legend')}>
           {simple ? <>
             <ul>
               <li><span className="swatch" aria-hidden style={{background:atlasInk[theme],opacity:localInk}}/>{t('basicStrongNote')}</li>

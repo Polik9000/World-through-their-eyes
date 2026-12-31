@@ -405,7 +405,17 @@
   .edition .stage .keyline {padding-block:3px}
   .edition[data-view=known]:not(.quiet) .stage .legend:has(.legend-body) {overflow:visible}
   .edition[data-view=known] .stage .legend-toggle {min-width:80px;padding-inline:8px}
+  /* The stage excludes the header and timeline. Reserve the key and the
+     maximum height of the observer sheet before sizing the scroll area. */
+  .edition[data-view=known]:not(.quiet) .stage {container-type:size}
   .edition[data-view=known] .stage .legend-body {overscroll-behavior:contain}
+  .edition[data-view=known]:not(.quiet) .stage .legend-body {
+    max-height:min(310px, 100cqh - min(34dvh, 240px) - 52px)
+  }
+  @media(max-height:520px) and (orientation:landscape) {
+    .edition[data-view=known]:not(.quiet) .stage .legend {display:block}
+    .edition[data-view=known]:not(.quiet) .stage .legend-body {max-height:calc(100cqh - 52px);width:min(310px,60vw)}
+  }
   .edition[data-view=known] .stage .legend-toggle[aria-expanded=true] {font-size:0}
   .edition[data-view=known] .stage .legend-toggle[aria-expanded=true]::after {content:"×";font-size:24px}
 }

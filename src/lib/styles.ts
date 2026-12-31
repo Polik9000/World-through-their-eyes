@@ -2,14 +2,14 @@ import type { Resolution, CompareEntry, ResolvedFeature } from './resolve'
 import { compareResolutions } from './resolve'
 import { fillOpacity, PALETTE, type FeatureStyle, type Theme } from './palette'
 import { drawTarget, type GeoCatalog } from './coverage'
-import { localInk, continentInk } from './atlasWash'
+import { atlasOpacity } from './atlasWash'
 import { yearsBetween } from './years'
 import { isHorizon } from './modern'
 import type { Coverage, Feature } from './types'
 
 // Only the single-observer atlas uses the simplified key. Do not recalculate
 // membership, stretch a local claim over its parent, or tint negative evidence.
-export const atlasInk = { light: '#007267', dark: '#68dbbd' }
+export const atlasInk = { light: '#00665f', dark: '#68dbbd' }
 // Only the default model supplies this endpoint. Fade the ink as support
 // runs out. Keep the final year selectable and preserve the original tier.
 function witnessInk(f: ResolvedFeature, year: number) {
@@ -26,7 +26,7 @@ export function simpleAtlas(styles: Map<string, FeatureStyle>, res: Resolution, 
     const outline = style.unresolved || ['documented_unknown', 'misconception', 'legendary'].includes(f.cls)
     const broad = isHorizon(style.base)
     const weak = f.status !== 'documented' || style.dashed || f.cls === 'mentioned'
-    const opacity = outline ? 0 : broad ? continentInk : localInk * witnessInk(f, res.year)
+    const opacity = outline ? 0 : atlasOpacity * witnessInk(f, res.year)
     result.set(id, { ...style, color: outline ? 'transparent' : ink, opacity,
       line: outline ? PALETTE[theme].landLine : 'transparent', dashed: false, pattern: '',
       tone: outline ? 'outline' : broad ? 'broad' : weak ? 'weak' : 'strong' })

@@ -1,4 +1,4 @@
-import { localInk, continentInk } from '../lib/atlasWash'
+import { atlasOpacity } from '../lib/atlasWash'
 import { atlasInk } from '../lib/styles'
 import { CLASS_KEYS, PALETTE, fillOpacity, type Theme } from '../lib/palette'
 import type { Mode } from '../lib/urlstate'
@@ -23,9 +23,9 @@ export default function Legend({ t, theme, mode, open, onToggle, layout, estimat
         <div className="legend-body" tabIndex={0} role="group" aria-label={t('legend')}>
           {simple ? <>
             <ul>
-              <li><span className="swatch" aria-hidden style={{background:atlasInk[theme],opacity:localInk}}/>{t('basicStrongNote')}</li>
-              <li><span className="swatch" aria-hidden style={{background:atlasInk[theme],opacity:continentInk}}/>{t('basicWeakNote')}</li>
+              <li><span className="swatch" aria-hidden style={{background:atlasInk[theme],opacity:atlasOpacity}}/>{t('basicStrongNote')}</li>
             </ul>
+            {estimates?.broad && <p>{t('basicBroad')}</p>}
             <p>{t('basicEdge')}</p>
             <p>{t('basicOutline')}</p>
             <p>{t('basicSelect')}</p>

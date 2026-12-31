@@ -10,7 +10,13 @@
 | Před sjednocením překryvů | [Základní](v2-desktop-basic.jpg) | [Základní](v2-mobile-basic.jpg) |
 | Stejné místo a rok | [PRO](v2-desktop-pro.jpg) | [PRO](v2-mobile-pro.jpg) |
 
-V základním atlasu tvoří místní znalosti jednu zelenou plochu. Tam, kde se překrývá několik oblastí, se použije nejsytější z jejich výplní. Počet překryvů nemá vliv na sytost. Světlejší plocha přes celý světadíl vyjadřuje jen obecné povědomí. Zůstává i postupné blednutí vzpomínek při konci jejich odhadovaného trvání.
+### Jedna barva povědomí
+
+[Severní Itálie, 2026 před úpravou](milan-before-light.jpg) · [Nová mapa](milan-after-light.jpg) · [Tmavý motiv](milan-after-dark.jpg)
+
+Obchodník na 45,4° s. š. a 9,7° v. d. má ve výchozím modelu pravděpodobné povědomí o Africe. Samostatná hypotéza pro Maghreb a pobřeží Libye vychází z kontaktů a migrace. Dříve se tato méně jistá hypotéza jevila tmavší, protože výplň regionů měla krytí 48 % a světadílů 25 %.
+
+V základním atlasu má nyní celá plocha stejné krytí 74 %. Počet překryvů ani druh odhadu sytost nemění. Zůstává postupné blednutí vzpomínek při konci jejich odhadovaného trvání. Barva zahrnuje i pouhé povědomí o názvu světadílu. Podrobnější znalost konkrétních míst lze zkoumat v detailu a v režimu PRO.
 
 Okraj se zesvětluje dovnitř plochy. Připomíná, že hranice je přibližná. Z jeho šířky nelze vyčíst vzdálenost v kilometrech ani pravděpodobnost. V přehledu se změkčuje spojená maska SVG, v detailu a na glóbu se stejný princip používá na místně vykreslených dlaždicích s přesahem. Kliknutí a výběr klávesnicí stále pracují s původními oblastmi. Doklady od odhadů rozlišíte v detailu oblasti nebo v režimu PRO.
 

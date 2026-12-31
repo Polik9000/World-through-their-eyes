@@ -260,9 +260,24 @@ try {
   { const g = await drawn(d)
     const american = g.filter((x) => x.bbox[0] > -90 && x.bbox[2] < -30 && x.bbox[3] < 15 && x.bbox[1] > -60)
     check('Ancient Greece 300 BCE: nothing in the Americas is drawn (no French Guiana)', american.length === 0, american.map((x) => x.id).join(','))
-    const gaul = g.find((x) => x.id.startsWith('gaul')), mas = g.find((x) => x.id === 'massalia')
-    check('Gaul and Massalia: Massalia is drawn as its own point, Gaul is not coloured as visited', !!mas && (!gaul || gaul.dashed || gaul.opacity <= 0.5), JSON.stringify({ gaul, mas: !!mas }))
-    check('Gaul / Massalia: no Gaul geometry reaches an overseas department', !g.some((x) => x.id.startsWith('gaul') && x.bbox[0] < -20), '') }
+    check('Gaul / Massalia: no Gaul geometry reaches an overseas department', !g.some((x) => x.id.startsWith('gaul') && x.bbox[0] < -20), '')
+    // The basic map has one colour for awareness. Verify the separate
+    // "visited" encoding on the map that actually displays it.
+    check('Gaul and Massalia: basic atlas keeps both geometries under one wash',
+      g.some(x=>x.id==='massalia') && g.some(x=>x.id.startsWith('gaul')) &&
+      await d.evaluate(()=>!!window.__maps.at(-1).getLayer('atlas-wash')))
+    await d.getByTestId('open-layers').click()
+    await d.getByTestId('map-pro').check()
+    await d.keyboard.press('Escape')
+    await d.waitForFunction(()=>!window.__maps.at(-1).getLayer('atlas-wash'))
+    const detailed = await drawn(d)
+    const gaul = detailed.find(x=>x.id.startsWith('gaul')), mas = detailed.find(x=>x.id==='massalia')
+    check('Gaul and Massalia: PRO draws Massalia separately and does not colour Gaul as visited', !!mas && !!gaul && (gaul.dashed || gaul.opacity <= 0.5), JSON.stringify({ gaul, mas: !!mas }))
+    await d.getByTestId('open-layers').click()
+    await d.getByTestId('map-pro').uncheck()
+    await d.keyboard.press('Escape')
+    await d.waitForFunction(()=>!!window.__maps.at(-1).getLayer('atlas-wash'))
+  }
   await d.screenshot({ path: `${SHOTS}/greece-300bce.png` })
   await d.goto(URL + '#p=greek&y=-440&m=recon'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2500)
   { const dia = d.locator('[data-testid="cosmology-diagram"]')

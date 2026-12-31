@@ -1,6 +1,6 @@
 import { useEffect,useId,useMemo,useRef,useState } from 'react'
 import { geoArea,geoCircle,geoEqualEarth,geoGraticule10,geoPath } from 'd3-geo'
-import { edgeFloor, feather, inkRGB, localInk, maskColor, maskLevel, washAreas } from '../lib/atlasWash'
+import { edgeFloor, feather, inkRGB, atlasOpacity, maskColor, maskLevel, washAreas } from '../lib/atlasWash'
 import { isHorizon } from '../lib/modern'
 import { makeT,type Lang } from '../i18n'
 import type { Loaded } from '../lib/data'
@@ -127,9 +127,9 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
        <feGaussianBlur stdDeviation={blur} result="soft"/>
        <feBlend in="SourceGraphic" in2="soft" mode="darken" result="inside"/>
        <feComposite in="inside" in2="SourceGraphic" operator="arithmetic" k2="2" k3="-1" result="edge"/>
-       <feColorMatrix in="SourceGraphic" values={`${edgeFloor} 0 0 0 0 0 ${edgeFloor} 0 0 0 0 0 0 0 0 0 0 0 1 0`} result="floor"/>
+       <feColorMatrix in="SourceGraphic" values={`${edgeFloor} 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0`} result="floor"/>
        <feBlend in="edge" in2="floor" mode="lighten"/>
-       <feColorMatrix type="matrix" values={`0 0 0 0 ${rgb[0]} 0 0 0 0 ${rgb[1]} 0 0 0 0 ${rgb[2]} ${localInk} ${localInk} 0 0 0`}/>
+       <feColorMatrix type="matrix" values={`0 0 0 0 ${rgb[0]} 0 0 0 0 ${rgb[1]} 0 0 0 0 ${rgb[2]} ${atlasOpacity} 0 0 0 0`}/>
      </filter>
    </defs>
    <g aria-hidden="true" pointerEvents="none" data-testid="atlas-wash" filter={`url(#${uid}wash)`}>

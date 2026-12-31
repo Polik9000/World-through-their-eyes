@@ -78,7 +78,7 @@ try {
         filter.setAttribute('width','320')
         filter.setAttribute('height','160')
         const ink = layer.cloneNode(false)
-        ink.innerHTML = '<rect width="320" height="160" fill="black"/><rect x="80" width="240" height="160" fill="rgb(133,0,0)"/><rect x="30" y="20" width="160" height="120" fill="rgb(133,122,0)"/><rect x="130" y="20" width="160" height="120" fill="rgb(133,122,0)"/>'
+        ink.innerHTML = '<rect width="320" height="160" fill="black"/><rect x="80" width="240" height="160" fill="red"/><rect x="30" y="20" width="160" height="120" fill="red"/><rect x="130" y="20" width="160" height="120" fill="red"/>'
         svg.append(filter,ink)
         const image = new Image()
         image.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))
@@ -91,9 +91,10 @@ try {
         return [[27,80],[32,80],[90,80],[160,80],[306,80],[289,21]].map(([x,y])=>ctx.getImageData(x,y,1,1).data[3])
       })
       assert.equal(outside,0)
-      assert.ok(edge>0 && edge<single && single>100)
+      assert.ok(edge>0 && edge<single && single>165)
       assert.equal(single,overlap)
-      assert.ok(broad>0 && corner>=broad && corner<single)
+      assert.equal(broad,single)
+      assert.equal(corner,single)
     }
     const marks = page.locator('.territory > path:first-of-type')
     assert.ok(await marks.count()>0)

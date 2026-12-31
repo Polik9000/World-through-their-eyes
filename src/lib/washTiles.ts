@@ -1,6 +1,6 @@
 import maplibregl from 'maplibre-gl'
 import type { FeatureStyle } from './palette'
-import { edgeFloor, feather, inkRGB, localInk, maskColor, maskLevel, washAreas } from './atlasWash'
+import { edgeFloor, feather, inkRGB, atlasOpacity, maskColor, maskLevel, washAreas } from './atlasWash'
 
 // A local raster source lets MapLibre drape the same mask on the globe and
 // the flat map. It makes no network requests. Keep the original features in
@@ -58,29 +58,22 @@ function tile(patches: Patch[], rgb: number[], z: number, x: number, y: number) 
     const image = context.getImageData(0, 0, width, width)
     const pixels = image.data, step = width + 1
     const sum = new Uint32Array(step * step)
-    // Red and green hold the two ink levels. Accumulate in the unused blue channel.
-    for (const channel of [0, 1]) {
-      for (let row = 0; row < width; row++) {
-        let total = 0
-        for (let col = 0; col < width; col++) {
-          const i = 4 * (row * width + col)
-          total += Math.round(pixels[i+channel] * pixels[i+3] / 255)
-          sum[(row+1) * step + col+1] = sum[row * step + col+1] + total
-        }
-      }
-      const span = 2 * padding + 1
-      for (let row = 0; row < size; row++) for (let col = 0; col < size; col++) {
-        const i = 4 * ((row + padding) * width + col + padding)
-        if (!pixels[i+3]) continue
-        const a = row * step + col, c = a + span * step
-        const mean = (sum[c+span] - sum[c] - sum[a+span] + sum[a]) / (span * span)
-        const ink = pixels[i+channel]
-        pixels[i+2] += Math.max(edgeFloor * ink, Math.min(ink, 2 * mean - ink))
+    for (let row = 0; row < width; row++) {
+      let total = 0
+      for (let col = 0; col < width; col++) {
+        const i = 4 * (row * width + col)
+        total += Math.round(pixels[i] * pixels[i+3] / 255)
+        sum[(row+1) * step + col+1] = sum[row * step + col+1] + total
       }
     }
-    const [r, g, b] = rgb
-    for (let i = 0; i < pixels.length; i += 4) {
-      pixels[i+3] *= localInk * pixels[i+2] / 255
+    const span = 2 * padding + 1, [r, g, b] = rgb
+    for (let row = 0; row < size; row++) for (let col = 0; col < size; col++) {
+      const i = 4 * ((row + padding) * width + col + padding)
+      if (!pixels[i+3]) continue
+      const a = row * step + col, c = a + span * step
+      const mean = (sum[c+span] - sum[c] - sum[a+span] + sum[a]) / (span * span)
+      const ink = pixels[i]
+      pixels[i+3] *= atlasOpacity * Math.max(edgeFloor * ink, Math.min(ink, 2 * mean - ink)) / 255
       pixels[i] = r; pixels[i+1] = g; pixels[i+2] = b
     }
     context.putImageData(image, 0, 0)

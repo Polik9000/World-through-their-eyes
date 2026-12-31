@@ -264,7 +264,11 @@ export default function MapView(p: Props) {
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready) return
-    try { map.setProjection({ type: p.globe ? 'globe' : 'mercator' }) } catch { /* older GPUs: stay on the flat map */ }
+    try {
+      map.setProjection({ type: p.globe ? 'globe' : 'mercator' })
+      // Changing projection alone does not necessarily emit moveend.
+      map.once('idle', declutter)
+    } catch { /* older GPUs: stay on the flat map */ }
   }, [p.globe, ready])
 
   // ---- knowledge styles via feature-state ----
@@ -305,7 +309,7 @@ export default function MapView(p: Props) {
       let m = markers.current.get(id)
       if (!m) {
         const el = document.createElement('div'); el.className = 'map-label'
-        m = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(info.label).addTo(map); el.removeAttribute('role'); el.removeAttribute('aria-label'); el.setAttribute('aria-hidden', 'true'); markers.current.set(id, m)
+        m = new maplibregl.Marker({ element: el, anchor: 'center', opacityWhenCovered: 0 }).setLngLat(info.label).addTo(map); el.removeAttribute('role'); el.removeAttribute('aria-label'); el.setAttribute('aria-hidden', 'true'); markers.current.set(id, m)
       }
       const el = m.getElement()
       el.textContent = p.journey?.showRoute ? text.split(' — ')[0].split(' (')[0] : text
@@ -332,7 +336,13 @@ export default function MapView(p: Props) {
     }
     const order = [...markers.current.entries()].sort((a, b) => (b[0] === live.current.selectedId ? 1 : 0) - (a[0] === live.current.selectedId ? 1 : 0) || (meta.get(b[0])?.area ?? 0) - (meta.get(a[0])?.area ?? 0))
     for (const [id, m] of order) {
-      const el = m.getElement(); const pt = map.project(m.getLngLat())
+      const el = m.getElement()
+      // A far-side caption must not displace a visible label on the globe.
+      if (map.transform.isLocationOccluded(m.getLngLat())) {
+        el.style.visibility = 'hidden'
+        continue
+      }
+      const pt = map.project(m.getLngLat())
       // A caption centred over its stop obscures both. Keep map coordinates
       // intact and lift only the label, checking its new bounds for collisions.
       const dy = route?.showRoute ? -21 : 0

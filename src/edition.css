@@ -260,7 +260,7 @@
 @media(max-width:385px) {
   .edition .mast .utility .mast-share,.edition .view-menu .glyph {display:none}
   .edition .mast nav button {font-size:12px;padding-inline:3px}
-  .edition:not(.is-compare) .clock .year-input {width:2.5em;font-size:23px}
+  .edition:not(.is-compare) .clock .year-input {width:3.1em;padding-inline:2px;font-size:clamp(20px,6.4vw,23px);flex:none}
   .edition .clock .icon-btn {min-width:32px;width:34px}
   .edition .time-access {min-width:34px}
 }

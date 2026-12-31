@@ -2,7 +2,47 @@
 
 **Přechod k oblastnímu modelu může ukončit odhad i tam, kde se obyvatelstvo nezměnilo.** Na pozadí zůstává řada mezer v pramenech. Ztráty v roce 1801 se podařilo zmírnit jen částečně. Část se přesunula na konec období živé paměti. [English summary](#english-summary)
 
-## Tři příklady v atlasu
+## Madagaskar a hranice obchodních sítí
+
+[Obchodník na Madagaskaru, 1801](https://polik9000.github.io/World-through-their-eyes/#m=known&fg=47.51,-18.88&rl=merchant&f=area-swahili-coast&y=1801) mohl slyšet o některém přístavu na svahilském pobřeží. V původní verzi po roce 1800 současně skončila pojmenovaná zóna a síť Indického oceánu. Prodloužení samotné zóny v kontrolní kopii dat výsledek nezměnilo. Rozhodující bylo ukončení sítě.
+
+[Gwyn Campbell, tab. 1 a rozbor obchodu Antalaotra](https://doi.org/10.1080/01440398808574968) popisuje mimo jiné nucené přesuny zotročených lidí z východní Afriky na Madagaskar. [Tasha K. Rijke-Epstein, pozn. 434–436](https://deepblue.lib.umich.edu/bitstream/2027.42/138627/3/trijke_1.pdf#page=146) uvádí plavby z Mahajangy na Zanzibar v období 1832–1844. Druhá práce také vychází z Campbella. Nejde o dvě nezávislá potvrzení četnosti plaveb.
+
+- V letech 1800–1861 obě rekonstrukce připouštějí zprávu o pobřeží. Hranice odpovídají rozsahu Campbellovy studie. Předpoklad přístupu obchodníka, úředníka či učence i dosah do vnitrozemí jsou hypotetické. Prameny nepopisují povědomí jednotlivců po celém ostrově. Vzdálenost od přístavů zatím tento odhad neodstupňuje.
+- Příznak `nameOnly` omezuje zprávu na vyjmenované role a názvy oblastí. Ani dobrý přístup k informacím nerozšíří okruh příjemců. Povědomí o názvu neotevře celou Afriku, průjezd sítí ani další destinace.
+- V základní rekonstrukci zůstane při stejném umístění po roce 1861 už jen hypotéza o pamětnících. Do roku 1891 výplň bledne. V roce 1892 končí redakční okno, nikoli historicky zjištěná doba znalosti. Doložené ztráty i současné informace mají přednost. Přepnutí na Pouze doložené oba odhady vyloučí.
+
+### Pravidlo pro jiné oblasti
+
+Při konci sítě uvnitř jedné souvislé místní perspektivy nebo při přechodu na regionální model v roce 1801 může přetrvat jméno přímého partnera. Musí už být zobrazené stejnému pozorovateli v posledním roce. Vyžaduje se společná domácí oblast, jediný přímý úsek k hlavnímu členu sítě, vlastní odkaz na pramen u tohoto úseku a dřívější začátek vazby. Samotné nálezy předmětů nestačí. Jednotlivé doklady mohou být výrazně starší než poslední rok **modelované** aktivity. Ani setrvání vazby až do tohoto roku nelze považovat za historicky ověřené.
+
+Zachování názvu v rámci stejné perspektivy platí také pro víceleté regionální zprávy s příznakem `nameOnly`. Při výpočtu se používá původní pohled bez vzpomínek. Vzpomínku nelze řetězit ani použít k obnovení původní sítě. V jednoduchém zobrazení klesá krytí výplně lineárně až na čtvrtinu původní intenzity. Jde o vizuální vyjádření zbývající doby odhadu, nikoli o číselnou pravděpodobnost.
+
+### Kontrola oproti verzi 1f07fec
+
+204 různých poloh včetně sedmi záměrně zvolených bodů Madagaskaru a jednoho bodu z oblastního vzorku, pět rolí, běžný přístup. Pro každý přechod jde o 1 020 dvojic pohledů. Počítáme každý zmizelý identifikátor zvlášť, i když zároveň přibyl jiný. Vzorek obsahuje různé hustoty pokrytí a nepředstavuje populaci světa.
+
+| Přechod | Všechny zmizelé položky před úpravou | Po úpravě | Madagaskar → svahilské pobřeží před / po |
+|---|---:|---:|---:|
+| 1500 → 1501 | 177 | 139 | 0 / 0 |
+| 1530 → 1531 | 0 | 38 | 0 / 0 |
+| 1532 → 1533 | 199 | 196 | 0 / 0 |
+| 1800 → 1801 | 701 | 266 | 24 / 0 |
+| 1830 → 1831 | 113 | 530 | 0 / 0 |
+| 1861 → 1862 | 0 | 0 | 0 / 0 |
+| 1891 → 1892 | 0 | 24 | 0 / 24 |
+
+V roce 1801 klesl počet dvojic s úbytkem alespoň jedné položky z 295 na 157. Ubylo 253 síťových odhadů oproti původním 688. Na kontrolovaných hranicích let 1520, 1550, 1562, 1580, 1600 a 1630 se počty nezměnily. **Část úbytků se přesunula na konec generace.** Plynulejší barva nemění diskrétní počty. Další zlepšení vyžaduje časově přesnější prameny pro jednotlivé kontakty. Plošné prodlužování sítí by dalo pozorovatelům i nepodložené kontakty.
+
+Reprodukce v checkoutu s historií PR. Poslední řádek každého běhu obsahuje otisk všech kontrolovaných zón a položek v režimu Pouze doložené.
+
+```sh
+npm run data:build
+node scripts/knowledge/network-boundaries.mjs 1f07fec
+node scripts/knowledge/network-boundaries.mjs
+```
+
+## Tři další příklady v atlasu
 
 - [Montréal 1764, obyvatel](https://polik9000.github.io/World-through-their-eyes/#m=known&fg=-73.57,45.5&rl=commoner&y=1764&f=area-gaul-france). Při změně správy mohlo v místních rodinách přetrvat jméno Francie. Model ho touto cestou nepředává britskému úředníkovi. Přejdi na rok 1794 a zkontroluj konec tohoto důvodu.
 - [Kapské Město 1801, obyvatel](https://polik9000.github.io/World-through-their-eyes/#m=known&fg=18.5,-33.95&rl=commoner&y=1801&f=area-madagascar). U Madagaskaru se předpokládá možnost vyslechnout vyprávění lidí násilně odvlečených na jih Afriky. Skutečné zkušenosti zotročených lidí ani rozdělení znalostí mezi domácnosti atlas nezná. Zkus roky 1800, 1830 a 1831.
@@ -14,8 +54,8 @@ Odkazy popisují stav této větve. Na veřejném webu se projeví po případn�
 
 [Pravidlo pro místní paměť](../src/lib/knowledge/witness.ts) používá přesnou polohu, stejnou roli a možnost přístupu. Uživatel nemusí projet předchozí roky. Otevření sdíleného odkazu přepočte předchozí přímý pohled bez odvozených vzpomínek. Režim Pouze doložené, omezený přístup a srovnání bez polohy tuto vrstvu nepoužívají.
 
-1. Předchozí pojmenovaná komunita v daném bodě musí končit bezprostředně před změnou a sdílet alespoň jednu oblast s následující perspektivou. Nejednoznačná volba mezi dvěma stejně prioritními předchůdci odhad zastaví. Platí také kontroly návaznosti a výjimek pro konkrétní role z [modelu přenosu](KNOWLEDGE_DIFFUSION.md).
-2. Když začíná první novodobé období atlasu, připouštíme na témže místě vzpomínku na dřívější domovinu nebo zprávu z víceleté, zdrojované vazby této společnosti s výslovně uvedenou rolí. Odvození přes dalšího prostředníka, jednorázové události, automaticky zpřístupněné profese, statistiky, síťové odhady a celé kontinenty se vyloučí. Přímý současný důvod má vždy přednost.
+1. Pro domoviny a zprávy při změně správy platí následující pravidlo. Předchozí pojmenovaná komunita v daném bodě musí končit bezprostředně před změnou a sdílet alespoň jednu oblast s následující perspektivou. Nejednoznačná volba mezi dvěma stejně prioritními předchůdci odhad zastaví. Platí také kontroly návaznosti a výjimek pro konkrétní role z [modelu přenosu](KNOWLEDGE_DIFFUSION.md).
+2. Když začíná první novodobé období atlasu, připouštíme na témže místě vzpomínku na dřívější domovinu nebo zprávu z víceleté, zdrojované vazby této společnosti s výslovně uvedenou rolí. Odvození přes dalšího prostředníka, jednorázové události, automaticky zpřístupněné profese, statistiky, síťové odhady bez výše popsané přímé vazby a celé kontinenty se vyloučí. Přímý současný důvod má vždy přednost.
 3. Mezi dvěma pojmenovanými společnostmi se navíc vyžaduje samostatný záznam pro konkrétní dvojici, původ a role. První takový případ spojuje Novou Francii s osadami u sv. Vavřince pod britskou správou. [Canadian Museum of History](https://www.historymuseum.ca/virtual-museum-of-new-france/heritage/) popisuje přetrvání rodin a jazyka i změny po roce 1763. Samotné zachování osobního povědomí zůstává hypotézou.
 4. Výsledek vyjadřuje výhradně **možné povědomí o názvu**. Nemůže oživit trasu, založit další přenos ani přepsat současný záznam. Doložená ztráta může jeho zobrazení zablokovat. Končí po jedné redakčně stanovené generaci, nyní 30 letech. [Assmann, s. 112–113](https://usosapps.uw.edu.pl/apps/f/sbd8Dtsp/Assmann_Communicative_and_cultural_memory_2008.pdf) je podkladem k pojmu komunikační paměti. Přesná délka tohoto okna zůstává volbou modelu. Po uplynutí intervalu neumíme doložit další přenos.
 
@@ -36,7 +76,7 @@ Odkazy popisují stav této větve. Na veřejném webu se projeví po případn�
 
 V experimentální betě může po skončení období místní dostupnosti ještě následovat zapamatování zprávy. Například u Batávie tak může původní odhad oběhu zprávy podpořit další odhad živé paměti. Jde o vršení nejistot, které by měl před širším použitím posoudit historik. Všechny tyto záznamy vznikly rešerší s AI. Žádné tvrzení v ověřovacím katalogu tím nezískalo vyšší hodnocení. V repozitáři jsou původní shrnutí, bibliografické údaje a odkazy. Software zůstává pod MIT a nové původní údaje a texty pod CC BY 4.0. Práva k odkazovaným dílům, obrázkům a digitalizátům zůstávají jejich držitelům. Žádné jejich kopie se nepřibalují.
 
-## Kontrola po jednotlivých letech
+## Starší kontrola po jednotlivých letech
 
 Porovnání výchozí rekonstrukce proti PR #30 (`fb14c70`), výpočet po doplnění místních vazeb zahrnutých v revizi `f764620`. Stejné dvojice souřadnic a pět rolí z Globalization 2.0. Započítáváme každou vnější oblast, která se v dalším roce přestala zobrazovat. Přesun do domácích oblastí se za ztrátu nepovažuje. Jde o počty výskytů u rolí a míst, ne o počty osob nebo podíl populace. Kontrolní vzorek byl oddělen už dříve, jeho výsledky z předchozích PR jsou známé. Neměří historickou přesnost.
 
@@ -60,6 +100,8 @@ node scripts/knowledge/local-period.mjs fb14c70
 ```
 
 ## English summary
+
+The Madagascar report covers possible awareness of a coastal name during the period studied by Campbell (1800–1861). Audiences and inland reach are hypotheses. No continent is inferred from this report. A pin can retain a fading name for one generation after a multi-year regional name report or a directly sourced network link expires. The date of the last model estimate is not necessarily the date of the historical source. The 204-site comparison above includes delayed disappearances and counts all feature IDs. The earlier study below concerns the original local continuity rules.
 
 The default pin view allows a short, hypothetical recollection of a former homeland or sustained personal channel at the editorial switch to regional coverage. An explicit, sourced link is required for a transition between two named societies. The first example concerns families in the St Lawrence settlements in 1764. The estimate requires the same coordinates and role, a matching prior audience and a missing current explanation. It expires after the witness interval, never enables trade relays, and leaves strict evidence untouched. Twelve additional site reports in both modes draw on printed maps, correspondence, commercial records and diplomacy. The experimental mode can add memory after a period of presumed local availability, compounding uncertainty.
 

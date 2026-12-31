@@ -2,12 +2,22 @@ import type { Resolution, CompareEntry, ResolvedFeature } from './resolve'
 import { compareResolutions } from './resolve'
 import { fillOpacity, PALETTE, type FeatureStyle, type Theme } from './palette'
 import { drawTarget, type GeoCatalog } from './coverage'
+import { yearsBetween } from './years'
 import { isHorizon } from './modern'
 import type { Coverage, Feature } from './types'
 
 // Only the single-observer atlas uses the simplified key. Do not recalculate
 // membership, stretch a local claim over its parent, or tint negative evidence.
 export const atlasInk = { light: '#007267', dark: '#68dbbd' }
+// Only the default model supplies this endpoint. Fade the ink as support
+// runs out. Keep the final year selectable and preserve the original tier.
+function witnessInk(f: ResolvedFeature, year: number) {
+  const m = f.primary.claim.recon?.memory
+  if (m?.witnessUntil == null) return 1
+  const remaining = yearsBetween(year, m.witnessUntil)
+  return .25 + .75 * remaining / Math.max(1, yearsBetween(m.lastYear, m.witnessUntil))
+}
+
 export function simpleAtlas(styles: Map<string, FeatureStyle>, res: Resolution, theme: Theme) {
   const ink = atlasInk[theme], result = new Map<string, FeatureStyle>()
   for (const [id, style] of styles) {
@@ -15,7 +25,7 @@ export function simpleAtlas(styles: Map<string, FeatureStyle>, res: Resolution, 
     const outline = style.unresolved || ['documented_unknown', 'misconception', 'legendary'].includes(f.cls)
     const broad = isHorizon(style.base)
     const weak = f.status !== 'documented' || style.dashed || f.cls === 'mentioned'
-    const opacity = outline ? 0 : broad ? .25 : weak ? .48 : .86
+    const opacity = outline ? 0 : broad ? .25 : weak ? .48 * witnessInk(f, res.year) : .86
     result.set(id, { ...style, color: outline ? 'transparent' : ink, opacity,
       line: outline ? PALETTE[theme].landLine : 'transparent', dashed: false, pattern: '',
       tone: outline ? 'outline' : broad ? 'broad' : weak ? 'weak' : 'strong' })
@@ -48,7 +58,7 @@ export function styleResolution(res: Resolution, theme: Theme, features: Map<str
           opacity: probable ? 0.6 : 0.36, pattern: '', dashed: false })
         continue
       }
-      out.set(t.id, { base: id, coverage: cov, unresolved: false, color: pal.recon, line: pal.recon, opacity: probable ? 0.34 : 0.2, pattern: probable ? '' : 'recon', dashed: true })
+      out.set(t.id, { base: id, coverage: cov, unresolved: false, color: pal.recon, line: pal.recon, opacity: (probable ? 0.34 : 0.2) * witnessInk(f, res.year), pattern: probable ? '' : 'recon', dashed: true })
       continue
     }
     out.set(t.id, {

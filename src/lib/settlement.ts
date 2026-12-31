@@ -28,6 +28,8 @@ export interface Channel extends InformationPeriod {
   evidenceYear?: number
   /** A particular audience, never enlarged by the connected scenario. */
   event?: 'diplomacy' | 'encounter' | 'commemoration' | 'letter' | 'press' | 'cable' | 'broadcast' | 'transport' | 'digital'
+  /** Regional report limited to the named audience and destination. */
+  nameOnly?: boolean
   relay?: string
   context?: Text
   international?: boolean

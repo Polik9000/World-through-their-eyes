@@ -191,7 +191,7 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       assert.equal(await get('estimate-gap').count(),y === 1464 ? 1 : 0)
       assert.equal(await page.locator('.world [data-geo=area-south-china]').count(),y === 1464 ? 0 : 1)
-      if (y === 1464) assert.match(await line.textContent(),phone ? /Zdroj skončil v roce 1433.*jedinou generaci \(30 let\)/ : /source ended in 1433.*one generation \(30 years\)/)
+      if (y === 1464) assert.match(await line.textContent(),phone ? /Po roce 1433.*30 let možné vzpomínky/ : /After 1433.*30 years for a possible recollection/)
     }
     await get('open-discover').click()
     await get('open-contacts').click()
@@ -219,6 +219,32 @@ try {
     await page.goto(pair+'&fgp=rome')
     await get('compare-scope').getByText(phone ? /A · prameny/ : /A · source records/).waitFor()
     assert.equal(await get('equal-earth').first().locator(iberia).count(),0)
+    // A shared link must work without having visited the earlier period.
+    const island = server.resolvedUrls.local[0]+'#m=known&fg=47.51,-18.88&rl=merchant&f=area-swahili-coast&y='
+    const coast = page.locator('.world [data-geo=area-swahili-coast]')
+    await page.goto(island+1801)
+    await get('evidence-channel').first().waitFor({state:'attached'})
+    assert.match(await get('evidence-channel').first().textContent(), /Mahajang/)
+    assert.equal(await continents.count(), 0)
+    await coast.waitFor({state:'attached'})
+    await page.evaluate(() => document.fonts.ready)
+    assert.ok(await year.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'All four digits fit')
+    for (const y of [1800, 1799, 1801, 1831, 1861]) {
+      await go(y)
+      assert.equal(await coast.count(), 1)
+    }
+    await go(1862)
+    await get('witness-window').waitFor({state:'attached'})
+    assert.match(await get('witness-window').textContent(), /1861.*1891/)
+    const ink = async () => Number(await coast.locator('path').first().getAttribute('fill-opacity'))
+    const start = await ink()
+    await go(1891)
+    assert.ok(await ink() > 0 && await ink() < start)
+    await go(1892)
+    await coast.waitFor({state:'detached'})
+    await go(1801)
+    await coast.waitFor({state:'attached'})
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await page.close()
   }
   assert.deepEqual(errors,[])

@@ -1,4 +1,5 @@
 import type { FigureProps } from './World'
+import { mountWash } from '../lib/washTiles'
 import { msg } from '../lib/messages'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { isHorizon } from '../lib/modern'
@@ -62,6 +63,7 @@ export default function MapView(p: Props) {
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
   const [ready, setReady] = useState(false)
+  const wash = useRef<ReturnType<typeof mountWash> | null>(null)
   const sourceKey = useRef('')
   const applied = useRef(new Set<string>())
   const markers = useRef(new Map<string, maplibregl.Marker>())
@@ -158,7 +160,7 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'land-line', type: 'line', source: 'land', paint: { 'line-color': pl.landLine, 'line-width': 0.8 } })
       map.addLayer({ id: 'borders', type: 'line', source: 'borders', layout: { visibility: 'none' }, paint: { 'line-color': pl.border, 'line-width': 0.6 } })
       map.addLayer({ id: 'geo-hit', type: 'fill', source: 'gazetteer', paint: { 'fill-color': pl.land, 'fill-opacity': 0 } })
-      map.addLayer({ id: 'geo-fill', type: 'fill', source: SRC, paint: { 'fill-color': fs('color', 'rgba(0,0,0,0)'), 'fill-opacity': fs('opacity', 0) } })
+      map.addLayer({ id: 'geo-fill', type: 'fill', source: SRC, paint: { 'fill-color': fs('color', 'rgba(0,0,0,0)'), 'fill-opacity': fs('fill', 0) } })
       for (const k of ['hatch', 'dots', 'cross', 'recon'] as const)
         map.addLayer({ id: `geo-pat-${k}`, type: 'fill', source: SRC, filter:['==',['get','texture'],k], paint: { 'fill-pattern': `pat-${k}`, 'fill-opacity': ['case', ['==', ['feature-state', 'pattern'], k], 0.85, 0] } })
       map.addLayer({ id: 'geo-line', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': fs('line', 'rgba(0,0,0,0)'), 'line-width': 1.3, 'line-opacity': ['case', ['==', ['feature-state', 'dashed'], true], 0, 0.95] } })
@@ -184,6 +186,7 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'jroute-doc', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'documented'], paint: { 'line-color': jc, 'line-width': jw, 'line-opacity': jop, 'line-dasharray': [4, 1.5] } })
       map.addLayer({ id: 'jroute-inf', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'inferred'], paint: { 'line-color': jc, 'line-width': jw, 'line-opacity': jop, 'line-dasharray': [1.6, 1.6] } })
       map.addLayer({ id: 'jroute-ill', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'illustrative'], paint: { 'line-color': jc, 'line-width': ['case', ['==', ['get', 'sel'], true], 4, 2], 'line-opacity': jop, 'line-dasharray': [0.4, 2.2] } })
+      wash.current = mountWash(map, L.data.geometry)
       setReady(true)
     })
     map.on('click', (e) => {
@@ -212,7 +215,7 @@ export default function MapView(p: Props) {
     host.__maps = [...(host.__maps ?? []), map]
     return () => {
       host.__maps = host.__maps?.filter(active => active !== map)
-      sourceKey.current = ''; map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarkers.current = []; applied.current.clear() }
+      sourceKey.current = ''; map.remove(); wash.current?.remove(); wash.current = null; mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarkers.current = []; applied.current.clear() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -268,11 +271,12 @@ export default function MapView(p: Props) {
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready) return
+    wash.current?.update(p.styles)
     const seen = new Set<string>()
     // Styles are keyed by the DRAWN geometry id (see lib/styles.ts); an unresolved claim has opacity 0 and is an outline only.
     for (const [id, s] of p.styles) {
       seen.add(id)
-      map.setFeatureState({ source: SRC, id }, { color: s.color, line: s.line, opacity: s.opacity, pattern: s.pattern, dashed: s.dashed, on: true, selected: s.base === p.selectedId })
+      map.setFeatureState({ source: SRC, id }, { color: s.color, line: s.line, opacity: s.opacity, fill: s.tone ? 0 : s.opacity, pattern: s.pattern, dashed: s.dashed, on: true, selected: s.base === p.selectedId })
     }
     for (const id of applied.current) if (!seen.has(id)) map.removeFeatureState({ source: SRC, id })
     if (p.selectedId && ![...p.styles.values()].some((x) => x.base === p.selectedId) && !p.styles.has(p.selectedId)) { map.setFeatureState({ source: SRC, id: p.selectedId }, { selected: true }); seen.add(p.selectedId) }

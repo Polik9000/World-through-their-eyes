@@ -38,6 +38,7 @@ import { loadAll, loadJourneysRaw, type Loaded } from './lib/data'
 import { knownStopIds, reachedStopIds, stepFrom } from './lib/journey'
 import { isEarthReferenced, type Journey } from './lib/types'
 import { buildIndex, changeYears, compareResolutions, resolveKnowledge, type Resolution } from './lib/resolve'
+import { localInk, continentInk } from './lib/atlasWash'
 import { simpleAtlas, atlasInk, styleCompare, styleResolution, labelFor, labelsForStyles } from './lib/styles'
 import CosmologyDiagram from './components/CosmologyDiagram'
 import { catalogOf } from './lib/coverage'
@@ -727,9 +728,8 @@ export default function App() {
           <div className="map-key">
             <div className="keyline" tabIndex={s.mode==='known'?0:undefined} role="group" aria-label={t('legend')}>
               {tones ? <>
-                {tones.has('strong') && <span><i style={{background:atlasInk[theme],opacity:.86}}/>{t('basicKnown')}</span>}
-                {tones.has('weak') && <span data-testid="keyline-estimate"><i style={{background:atlasInk[theme],opacity:.48}}/>{t('basicWeak')}</span>}
-                {tones.has('broad') && <span data-testid="keyline-horizon"><i style={{background:atlasInk[theme],opacity:.25}}/>{t('basicBroad')}</span>}
+                {(tones.has('strong')||tones.has('weak')) && <span data-testid={tones.has('weak')?'keyline-estimate':undefined}><i style={{background:atlasInk[theme],opacity:localInk}}/>{tones.has('weak')?t(tones.has('strong')?'basicMixed':'basicWeak'):t('basicKnown')}</span>}
+                {tones.has('broad') && <span data-testid="keyline-horizon"><i style={{background:atlasInk[theme],opacity:continentInk}}/>{t('basicBroad')}</span>}
                 <span><i style={{background:'var(--land)'}}/>{t('atlasGrey')}</span>
               </> : <>{s.mode==='known'&&<span><i style={{background:'var(--land)'}}/>{t('atlasGrey')}</span>}{s.mode==='known'&&CLASS_KEYS.filter(key=>[...resA.features.values()].some(f=>f.cls===key&&f.status!=='reconstructed')).map(key=><span key={key}><i style={{background:PALETTE[theme][key]}}/>{t(('cls_'+key) as Key)}</span>)}{s.mode==='known'&&!!sideA.obs?.horizon?.areas.length&&<span data-testid="keyline-horizon"><i style={{background:PALETTE[theme].horizon}}/>{t('horizonLabel')}</span>}{s.mode==='known'&&[...resA.features.values()].some(f=>f.status==='reconstructed'&&!isHorizon(f.featureId))&&<span data-testid="keyline-estimate"><i style={{background:PALETTE[theme].recon,opacity:.6,outline:'1px dashed '+PALETTE[theme].recon}}/>{t('atlasEstimate')}</span>}</>}
             </div>{s.mode!=='known'&&<div className="mapnote"><span>{modeHint}</span><button onClick={info}>{s.mode==='journey'?t('itinerary'):<>{t('p6Index')} ({resA.features.size})</>} →</button></div>}</div>

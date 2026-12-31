@@ -52,6 +52,40 @@ try {
       await page.locator('.exit-focus').tap()
       await get('open-layers').waitFor()
     }
+    const wash = get('atlas-wash')
+    assert.equal(await wash.count(),1)
+    assert.equal(await wash.getAttribute('pointer-events'),'none')
+    if(width===1440) {
+      // Render two overlapping rectangles using the actual production filter.
+      // Compare alpha, not screenshot colour (the basemap and grid vary).
+      const [outside, edge, single, overlap, broad, corner] = await wash.evaluate(async layer => {
+        const ns = 'http://www.w3.org/2000/svg'
+        const svg = document.createElementNS(ns,'svg')
+        svg.setAttribute('width','320')
+        svg.setAttribute('height','160')
+        const filter = layer.previousElementSibling.querySelector('filter').cloneNode(true)
+        filter.setAttribute('x','0')
+        filter.setAttribute('y','0')
+        filter.setAttribute('width','320')
+        filter.setAttribute('height','160')
+        const ink = layer.cloneNode(false)
+        ink.innerHTML = '<rect width="320" height="160" fill="black"/><rect x="80" width="240" height="160" fill="rgb(133,0,0)"/><rect x="30" y="20" width="160" height="120" fill="rgb(133,122,0)"/><rect x="130" y="20" width="160" height="120" fill="rgb(133,122,0)"/>'
+        svg.append(filter,ink)
+        const image = new Image()
+        image.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))
+        await image.decode()
+        const canvas = document.createElement('canvas')
+        canvas.width=320
+        canvas.height=160
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(image,0,0)
+        return [[27,80],[32,80],[90,80],[160,80],[306,80],[289,21]].map(([x,y])=>ctx.getImageData(x,y,1,1).data[3])
+      })
+      assert.equal(outside,0)
+      assert.ok(edge>0 && edge<single && single>100)
+      assert.equal(single,overlap)
+      assert.ok(broad>0 && corner>=broad && corner<single)
+    }
     const marks = page.locator('.territory > path:first-of-type')
     assert.ok(await marks.count()>0)
     assert.equal(await page.locator('.territory path[stroke-dasharray]').count(),0)
@@ -61,12 +95,14 @@ try {
       await get('open-settings').click()
       await get('map-pro').check()
       await page.keyboard.press('Escape')
+      assert.equal(await wash.count(),0)
       await page.reload()
       await page.locator('.territory path[stroke-dasharray]').first().waitFor()
       assert.deepEqual(await position(),current)
       await get('open-layers').click()
       assert.equal(await get('map-pro').isChecked(),true)
       await get('map-pro').uncheck()
+      await wash.waitFor({state:'attached'})
       await page.keyboard.press('Escape')
       assert.equal(await page.locator('.territory path[stroke-dasharray]').count(),0)
     }
@@ -123,7 +159,8 @@ try {
       const m=window.__maps[0]
       return m.getSource('geo').serialize().data.features.map(f=>m.getFeatureState({source:'geo',id:f.properties.id}))
     })
-    assert.ok((await styles()).some(s=>s.on && s.opacity>0))
+    assert.ok(await page.evaluate(()=>!!window.__maps[0].getLayer('atlas-wash')))
+    assert.ok((await styles()).some(s=>s.on && s.opacity>0 && s.fill===0))
     assert.ok((await styles()).every(s=>!s.pattern && !s.dashed))
     await get('open-layers').click()
     await get('map-pro').check()
@@ -132,6 +169,8 @@ try {
       const m=window.__maps[0]
       return m.getSource('geo').serialize().data.features.some(f=>m.getFeatureState({source:'geo',id:f.properties.id}).dashed)
     })
+    assert.ok(await page.evaluate(()=>!window.__maps[0].getLayer('atlas-wash')))
+    assert.ok((await styles()).some(s=>s.on && s.fill>0))
     await page.evaluate(()=>window.__maps[0].zoomTo(1,{duration:0}))
     await svg.waitFor()
     const params = new URLSearchParams(new URL(page.url()).hash.slice(1))

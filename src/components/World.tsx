@@ -1,5 +1,6 @@
 import { useEffect,useId,useMemo,useRef,useState } from 'react'
 import { geoArea,geoCircle,geoEqualEarth,geoGraticule10,geoPath } from 'd3-geo'
+import { edgeFloor, feather, inkRGB, localInk, maskColor, maskLevel, washAreas } from '../lib/atlasWash'
 import { isHorizon } from '../lib/modern'
 import { makeT,type Lang } from '../i18n'
 import type { Loaded } from '../lib/data'
@@ -56,6 +57,10 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  const zoom=(factor:number)=>{const k=clamp(cam.k*factor,1,12);if(k===1)onCam(home);else set(cam.x,cam.y,k)}
  const drawOrder=(id:string)=>isHorizon(id)?0:shapes.get(id)!.type==='Point'?3:id.startsWith('area-')?1:2
  const rows=[...styles].filter(([id])=>shapes.has(id)).sort(([a],[b])=>drawOrder(a)-drawOrder(b))
+ const wash=useMemo(()=>washAreas(styles,id=>shapes.get(id)?.type),[styles,shapes])
+ const rgb=wash.length?inkRGB(wash[0][1].color).map(v=>v/255):[]
+ const blur=Math.min(6,feather/scale)
+ const washW=Math.max(1100/cam.k,size.width/scale),washH=Math.max(535/cam.k,size.height/scale)
  const fitEvidence=()=>{
    const p=rows.map(([id])=>shapes.get(id)!.xy)
    for(const pin of [figure,partner?.figure]){
@@ -112,7 +117,27 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  onPointerUp={e=>{points.current.delete(e.pointerId);drag.current=points.current.size?{...metrics(),c:cam}:null}} onPointerCancel={()=>{points.current.clear();drag.current=null}} onPointerLeave={e=>{if(e.buttons===0){points.current.clear();drag.current=null}}}>
  <defs>{['hatch','dots','cross','recon'].map(k=><pattern key={k} id={uid+k} width={6/cam.k} height={6/cam.k} patternUnits="userSpaceOnUse">{k==='dots'?<circle cx={2/cam.k} cy={2/cam.k} r={1/cam.k} fill="var(--text)"/>:<path d={`M0 0l${6/cam.k} ${6/cam.k}`+(k==='cross'?`M0 ${6/cam.k}l${6/cam.k} -${6/cam.k}`:'')} stroke="var(--text)" strokeWidth={.75/cam.k}/>}</pattern>)}</defs>
  <path d={path({type:'Sphere'})??''} fill="var(--ocean)" stroke="var(--map-line)"/><path d={land??''} fill="var(--land)" stroke="var(--coast)" strokeWidth=".65" vectorEffect="non-scaling-stroke"/><path d={grid??''} fill="none" stroke="var(--map-line)" opacity=".55" strokeWidth=".7" vectorEffect="non-scaling-stroke"/>
- {rows.map(([id,s])=>{const g=shapes.get(id)!,point=g.type==='Point',hot=selected===s.base;return <g className="territory" data-tone={s.tone} key={id} data-geo={id} tabIndex={0} role="button" aria-label={labels.get(id)||s.base} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!placing)onSelect(s.base)}}} onClick={()=>{if(!moved.current&&!placing)onSelect(s.base)}}><title>{labels.get(id)||s.base}</title>{point?<><circle cx={g.xy[0]} cy={g.xy[1]} r={20/scale} fill="transparent"/><circle cx={g.xy[0]} cy={g.xy[1]} r={(hot?5:3.6)/scale} stroke="var(--text)" strokeWidth={1/scale} fill={s.color} fillOpacity={s.tone?s.opacity:1}/></>:<><path d={g.d} fill={g.type.includes('Line')?'none':s.color} fillOpacity={s.unresolved?0:s.opacity*.83} stroke={hot?'var(--text)':s.line} strokeWidth={hot?2:1.1} strokeDasharray={s.dashed?'3 2':undefined} vectorEffect="non-scaling-stroke"/>{s.pattern&&!s.unresolved&&!g.type.includes('Line')&&<path d={g.d} opacity=".7" fill={`url(#${uid+s.pattern})`}/>}</>}</g>})}
+ {/* Blur the merged mask once. The original mask caps the result, so the
+     transition stays inside the estimate. The real paths remain hit targets. */}
+ {wash.length>0&&<>
+   <defs>
+     <filter id={uid+'wash'} colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse"
+       x={cam.x-washW/2-4*blur} y={cam.y-washH/2-4*blur}
+       width={washW+8*blur} height={washH+8*blur}>
+       <feGaussianBlur stdDeviation={blur} result="soft"/>
+       <feBlend in="SourceGraphic" in2="soft" mode="darken" result="inside"/>
+       <feComposite in="inside" in2="SourceGraphic" operator="arithmetic" k2="2" k3="-1" result="edge"/>
+       <feColorMatrix in="SourceGraphic" values={`${edgeFloor} 0 0 0 0 0 ${edgeFloor} 0 0 0 0 0 0 0 0 0 0 0 1 0`} result="floor"/>
+       <feBlend in="edge" in2="floor" mode="lighten"/>
+       <feColorMatrix type="matrix" values={`0 0 0 0 ${rgb[0]} 0 0 0 0 ${rgb[1]} 0 0 0 0 ${rgb[2]} ${localInk} ${localInk} 0 0 0`}/>
+     </filter>
+   </defs>
+   <g aria-hidden="true" pointerEvents="none" data-testid="atlas-wash" filter={`url(#${uid}wash)`}>
+     <rect x="-32" y="-32" width="1164" height="599" fill="black"/>
+     {wash.map(([id,s])=><path key={id} d={shapes.get(id)!.d} fill={maskColor(maskLevel(s.opacity))}/>)}
+   </g>
+ </>}
+ {rows.map(([id,s])=>{const g=shapes.get(id)!,point=g.type==='Point',hot=selected===s.base;return <g className="territory" data-tone={s.tone} key={id} data-geo={id} tabIndex={0} role="button" aria-label={labels.get(id)||s.base} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!placing)onSelect(s.base)}}} onClick={()=>{if(!moved.current&&!placing)onSelect(s.base)}}><title>{labels.get(id)||s.base}</title>{point?<><circle cx={g.xy[0]} cy={g.xy[1]} r={20/scale} fill="transparent"/><circle cx={g.xy[0]} cy={g.xy[1]} r={(hot?5:3.6)/scale} stroke="var(--text)" strokeWidth={1/scale} fill={s.color} fillOpacity={s.tone?s.opacity:1}/></>:<><path d={g.d} fill={g.type.includes('Line')?'none':s.tone&&g.type.endsWith('Polygon')?'transparent':s.color} fillOpacity={s.unresolved?0:s.opacity*.83} stroke={hot?'var(--text)':s.line} strokeWidth={hot?2:1.1} strokeDasharray={s.dashed?'3 2':undefined} vectorEffect="non-scaling-stroke"/>{s.pattern&&!s.unresolved&&!g.type.includes('Line')&&<path d={g.d} opacity=".7" fill={`url(#${uid+s.pattern})`}/>}</>}</g>})}
  {reachD&&<path data-testid="reach-circle" d={reachD} fill="var(--text)" fillOpacity=".05" stroke="var(--text)" strokeOpacity=".75" strokeDasharray="2 4" strokeWidth="1.6" vectorEffect="non-scaling-stroke" pointerEvents="none"/>}
  {callouts.map(l=><g key={l.id} className="map-callout" data-label={l.id} pointerEvents="none">{!isHorizon(l.id)&&<path d={`M${l.ax} ${l.ay}L${l.x} ${l.y}`} stroke="var(--muted)" strokeWidth={.65/scale}/>}<text x={l.x} y={l.y} fontSize={(size.width<500?14:16)/scale}>{l.text}</text></g>)}
  {pins.map(pin=>{

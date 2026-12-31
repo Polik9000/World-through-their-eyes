@@ -1,15 +1,20 @@
 # World Through Their Eyes · atlas pozorovatele
 ## Redesign 2.0 · výchozí podoba PR #32
 
-![Jednoduchý atlas](v2-desktop.jpg)
+![Jednoduchý atlas](ink-start-desktop.jpg)
 
 | Pohled | Desktop | Telefon |
 |---|---|---|
-| První návštěva | [Samarkand](v2-desktop.jpg) | [Samarkand](v2-mobile.jpg) |
-| Jižní Amerika, 1950 | [Základní](v2-desktop-basic.jpg) | [Základní](v2-mobile-basic.jpg) |
+| První návštěva | [Samarkand](ink-start-desktop.jpg) | [Samarkand](ink-start-phone.jpg) |
+| Jižní Amerika, 1950 | [Spojená plocha](ink-desktop.jpg) | [Spojená plocha](ink-phone.jpg) |
+| Před sjednocením překryvů | [Základní](v2-desktop-basic.jpg) | [Základní](v2-mobile-basic.jpg) |
 | Stejné místo a rok | [PRO](v2-desktop-pro.jpg) | [PRO](v2-mobile-pro.jpg) |
 
-Základní atlas používá odstíny zelené. Rozlišuje doklady, odhad nebo nejistý rozsah a obecné povědomí o světadílu. Výslovnou neznalost, neurčený rozsah, pověsti a omyly nevybarvuje jako známé území. Šedá značí chybějící podklady. Tmavá kontura ukazuje aktuální výběr. Hranice a překryvy oblastí jsou orientační. Podrobnosti a prameny jsou po výběru dostupné v obou režimech.
+V základním atlasu tvoří místní znalosti jednu zelenou plochu. Tam, kde se překrývá několik oblastí, se použije nejsytější z jejich výplní. Počet překryvů nemá vliv na sytost. Světlejší plocha přes celý světadíl vyjadřuje jen obecné povědomí. Zůstává i postupné blednutí vzpomínek při konci jejich odhadovaného trvání.
+
+Okraj se zesvětluje dovnitř plochy. Připomíná, že hranice je přibližná. Z jeho šířky nelze vyčíst vzdálenost v kilometrech ani pravděpodobnost. V přehledu se změkčuje spojená maska SVG, v detailu a na glóbu se stejný princip používá na místně vykreslených dlaždicích s přesahem. Kliknutí a výběr klávesnicí stále pracují s původními oblastmi. Doklady od odhadů rozlišíte v detailu oblasti nebo v režimu PRO.
+
+Atlas výslovnou neznalost, neurčený rozsah, pověsti a omyly nevybarvuje jako známé území. Šedá značí chybějící podklady. Tmavá kontura ukazuje aktuální výběr. Hranice a překryvy oblastí jsou orientační. Podrobnosti a prameny jsou po výběru dostupné v obou režimech.
 
 [Zobrazení](v2-display.jpg) vpravo nahoře nahrazuje spodní lištu mapy. Při automatickém přiblížení přechází atlas mezi přehledem a detailem s odstupem mezi prahy, aby soustavně nepřepínal. Ruční výběr přehledu, detailu nebo glóbu má přednost. Bez WebGL zůstává dostupná přehledová mapa. V detailu a na glóbu lze skrýt okolní pevninu. V režimu celé mapy zůstává viditelný návrat.
 

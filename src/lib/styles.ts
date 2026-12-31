@@ -2,6 +2,7 @@ import type { Resolution, CompareEntry, ResolvedFeature } from './resolve'
 import { compareResolutions } from './resolve'
 import { fillOpacity, PALETTE, type FeatureStyle, type Theme } from './palette'
 import { drawTarget, type GeoCatalog } from './coverage'
+import { localInk, continentInk } from './atlasWash'
 import { yearsBetween } from './years'
 import { isHorizon } from './modern'
 import type { Coverage, Feature } from './types'
@@ -25,7 +26,7 @@ export function simpleAtlas(styles: Map<string, FeatureStyle>, res: Resolution, 
     const outline = style.unresolved || ['documented_unknown', 'misconception', 'legendary'].includes(f.cls)
     const broad = isHorizon(style.base)
     const weak = f.status !== 'documented' || style.dashed || f.cls === 'mentioned'
-    const opacity = outline ? 0 : broad ? .25 : weak ? .48 * witnessInk(f, res.year) : .86
+    const opacity = outline ? 0 : broad ? continentInk : localInk * witnessInk(f, res.year)
     result.set(id, { ...style, color: outline ? 'transparent' : ink, opacity,
       line: outline ? PALETTE[theme].landLine : 'transparent', dashed: false, pattern: '',
       tone: outline ? 'outline' : broad ? 'broad' : weak ? 'weak' : 'strong' })

@@ -10,6 +10,16 @@
 | Před sjednocením překryvů | [Základní](v2-desktop-basic.jpg) | [Základní](v2-mobile-basic.jpg) |
 | Stejné místo a rok | [PRO](v2-desktop-pro.jpg) | [PRO](v2-mobile-pro.jpg) |
 
+### Pobřeží a hranice odhadu
+
+[Hormuzský průliv před opravou](gulf-before.jpg) · [Po opravě](gulf-after.jpg)
+
+V roce 660 má obchodník na 49,2° s. š. a 36,9° v. d. mezi 15 položkami hypotézu o Íránské plošině. Pro Arabský poloostrov v tomto výběru odhad chybí. Obdélník vymezující Íránskou plošinu původně přesahoval přes průliv. Filtr navíc zesvětloval výplň u moře stejně jako u hranice s oblastí bez podkladů. Vznikl tak tmavý trojúhelník uprostřed výběžku.
+
+Pro kresbu a výběr oblastí se oba břehy oddělují linií vedenou zálivem a průlivem. Jde o kartografickou pomůcku. Hranice států ani místa kontaktů z ní nelze vyvozovat. V přehledu, detailu i na glóbu nyní ke změkčení okraje přispívá jen okolní nevybarvená souš. Moře samo o sobě výplň nezesvětluje.
+
+Původní obrysy pro výpočet vzdálenosti zůstávají u obou oblastí v poli `modelRings`. Kontrola proti revizi `33dd3f4` zahrnula 217 bodů pevniny v mřížce po 2° (30–66° v. d., 10–40° s. š.) a výše uvedený bod, roky 660, 1500, 1850 a 2026 a dvě role (obyvatel a obchodník). Ve výchozím modelu se shodly množiny položek a stupně jistoty ve všech 1 744 rekonstrukcích i 1 744 výběrech pouze doložených znalostí. Samotné modelové obrysy zůstávají hrubé.
+
 ### Jedna barva povědomí
 
 [Severní Itálie, 2026 před úpravou](milan-before-light.jpg) · [Nová mapa](milan-after-light.jpg) · [Tmavý motiv](milan-after-dark.jpg)
@@ -18,7 +28,7 @@ Obchodník na 45,4° s. š. a 9,7° v. d. má ve výchozím modelu pravděpodobn
 
 V základním atlasu má nyní celá plocha stejné krytí 74 %. Počet překryvů ani druh odhadu sytost nemění. Zůstává postupné blednutí vzpomínek při konci jejich odhadovaného trvání. Barva zahrnuje i pouhé povědomí o názvu světadílu. Podrobnější znalost konkrétních míst lze zkoumat v detailu a v režimu PRO.
 
-Okraj se zesvětluje dovnitř plochy. Připomíná, že hranice je přibližná. Z jeho šířky nelze vyčíst vzdálenost v kilometrech ani pravděpodobnost. V přehledu se změkčuje spojená maska SVG, v detailu a na glóbu se stejný princip používá na místně vykreslených dlaždicích s přesahem. Kliknutí a výběr klávesnicí stále pracují s původními oblastmi. Doklady od odhadů rozlišíte v detailu oblasti nebo v režimu PRO.
+Na souši se okraj zesvětluje dovnitř plochy. Připomíná, že hranice je přibližná. Z jeho šířky nelze vyčíst vzdálenost v kilometrech ani pravděpodobnost. V přehledu se změkčuje spojená maska SVG, v detailu a na glóbu se stejný princip používá na místně vykreslených dlaždicích s přesahem. Kliknutí a výběr klávesnicí stále pracují s původními oblastmi. Doklady od odhadů rozlišíte v detailu oblasti nebo v režimu PRO.
 
 Atlas výslovnou neznalost, neurčený rozsah, pověsti a omyly nevybarvuje jako známé území. Šedá značí chybějící podklady. Tmavá kontura ukazuje aktuální výběr. Hranice a překryvy oblastí jsou orientační. Podrobnosti a prameny jsou po výběru dostupné v obou režimech.
 

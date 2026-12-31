@@ -186,7 +186,7 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'jroute-doc', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'documented'], paint: { 'line-color': jc, 'line-width': jw, 'line-opacity': jop, 'line-dasharray': [4, 1.5] } })
       map.addLayer({ id: 'jroute-inf', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'inferred'], paint: { 'line-color': jc, 'line-width': jw, 'line-opacity': jop, 'line-dasharray': [1.6, 1.6] } })
       map.addLayer({ id: 'jroute-ill', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'illustrative'], paint: { 'line-color': jc, 'line-width': ['case', ['==', ['get', 'sel'], true], 4, 2], 'line-opacity': jop, 'line-dasharray': [0.4, 2.2] } })
-      wash.current = mountWash(map, L.data.geometry)
+      wash.current = mountWash(map, L.data.geometry, L.data.land.geometry)
       setReady(true)
     })
     map.on('click', (e) => {

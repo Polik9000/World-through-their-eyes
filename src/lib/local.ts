@@ -210,11 +210,14 @@ function landRings(fc: GeoJSON.FeatureCollection, areaId: string): Ring[] {
   if (!m) shapes.set(fc, m = new Map(fc.features.flatMap(f => {
     const id = String(f.id ?? f.properties?.id ?? ''), g = f.geometry
     if (!isAreaFeature(id) || (g?.type !== 'Polygon' && g?.type !== 'MultiPolygon')) return []
-    return [[id.slice('area-'.length), (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(p => p[0] as Ring)] as const]
+    // A cartographic correction must not silently change the distance model.
+    const rings = (f as GeoJSON.Feature & {modelRings?: Ring[]}).modelRings
+      ?? (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(p => p[0] as Ring)
+    return [[id.slice('area-'.length), rings] as const]
   })))
   return m.get(areaId) ?? []
 }
-/** Distance to the land of an area as the map draws it. The rough outline also covers sea: that of New Guinea comes within sight of Arnhem Land. */
+/** Distance to the land of the model area before display-only clipping. The rough outline also covers sea: that of New Guinea comes within sight of Arnhem Land. */
 function landKm(ctx: LocalCtx, pos: Pos, areaId: string): number {
   const { outline, land } = distancesAt(ctx.S, pos), rough = outline.get(areaId)!
   if (!rough) return 0

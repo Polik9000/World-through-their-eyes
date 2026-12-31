@@ -117,16 +117,16 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  onPointerUp={e=>{points.current.delete(e.pointerId);drag.current=points.current.size?{...metrics(),c:cam}:null}} onPointerCancel={()=>{points.current.clear();drag.current=null}} onPointerLeave={e=>{if(e.buttons===0){points.current.clear();drag.current=null}}}>
  <defs>{['hatch','dots','cross','recon'].map(k=><pattern key={k} id={uid+k} width={6/cam.k} height={6/cam.k} patternUnits="userSpaceOnUse">{k==='dots'?<circle cx={2/cam.k} cy={2/cam.k} r={1/cam.k} fill="var(--text)"/>:<path d={`M0 0l${6/cam.k} ${6/cam.k}`+(k==='cross'?`M0 ${6/cam.k}l${6/cam.k} -${6/cam.k}`:'')} stroke="var(--text)" strokeWidth={.75/cam.k}/>}</pattern>)}</defs>
  <path d={path({type:'Sphere'})??''} fill="var(--ocean)" stroke="var(--map-line)"/><path d={land??''} fill="var(--land)" stroke="var(--coast)" strokeWidth=".65" vectorEffect="non-scaling-stroke"/><path d={grid??''} fill="none" stroke="var(--map-line)" opacity=".55" strokeWidth=".7" vectorEffect="non-scaling-stroke"/>
- {/* Blur the merged mask once. The original mask caps the result, so the
-     transition stays inside the estimate. The real paths remain hit targets. */}
+ {/* Red holds the original ink. Only uncovered land (green) softens it.
+     Water contributes no uncertainty, even around a small island. */}
  {wash.length>0&&<>
    <defs>
      <filter id={uid+'wash'} colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse"
        x={cam.x-washW/2-4*blur} y={cam.y-washH/2-4*blur}
        width={washW+8*blur} height={washH+8*blur}>
-       <feGaussianBlur stdDeviation={blur} result="soft"/>
-       <feBlend in="SourceGraphic" in2="soft" mode="darken" result="inside"/>
-       <feComposite in="inside" in2="SourceGraphic" operator="arithmetic" k2="2" k3="-1" result="edge"/>
+       <feGaussianBlur stdDeviation={blur}/>
+       <feColorMatrix values="0 -2 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="attenuation"/>
+       <feComposite in="SourceGraphic" in2="attenuation" operator="arithmetic" k1="1" result="edge"/>
        <feColorMatrix in="SourceGraphic" values={`${edgeFloor} 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0`} result="floor"/>
        <feBlend in="edge" in2="floor" mode="lighten"/>
        <feColorMatrix type="matrix" values={`0 0 0 0 ${rgb[0]} 0 0 0 0 ${rgb[1]} 0 0 0 0 ${rgb[2]} ${atlasOpacity} 0 0 0 0`}/>
@@ -134,6 +134,7 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
    </defs>
    <g aria-hidden="true" pointerEvents="none" data-testid="atlas-wash" filter={`url(#${uid}wash)`}>
      <rect x="-32" y="-32" width="1164" height="599" fill="black"/>
+     <path d={land??''} fill="#00ff00"/>
      {wash.map(([id,s])=><path key={id} d={shapes.get(id)!.d} fill={maskColor(maskLevel(s.opacity))}/>)}
    </g>
  </>}

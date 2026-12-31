@@ -67,7 +67,7 @@ try {
     if(width===1440) {
       // Render two overlapping rectangles using the actual production filter.
       // Compare alpha, not screenshot colour (the basemap and grid vary).
-      const [outside, edge, single, overlap, broad, corner] = await wash.evaluate(async layer => {
+      const [outside, edge, single, overlap, broad, corner, coast, water, island] = await wash.evaluate(async layer => {
         const ns = 'http://www.w3.org/2000/svg'
         const svg = document.createElementNS(ns,'svg')
         svg.setAttribute('width','320')
@@ -78,7 +78,14 @@ try {
         filter.setAttribute('width','320')
         filter.setAttribute('height','160')
         const ink = layer.cloneNode(false)
-        ink.innerHTML = '<rect width="320" height="160" fill="black"/><rect x="80" width="240" height="160" fill="red"/><rect x="30" y="20" width="160" height="120" fill="red"/><rect x="130" y="20" width="160" height="120" fill="red"/>'
+        // A land boundary at x=30, open water above y=20, and a tiny island.
+        const landFill = layer.querySelector('path').getAttribute('fill')
+        ink.innerHTML = `<rect width="320" height="160" fill="black"/>
+          <rect y="20" width="320" height="120" fill="${landFill}"/>
+          <rect x="80" y="20" width="240" height="120" fill="red"/>
+          <rect x="30" y="20" width="160" height="120" fill="red"/>
+          <rect x="130" y="20" width="160" height="120" fill="red"/>
+          <rect x="190" y="3" width="4" height="4" fill="red"/>`
         svg.append(filter,ink)
         const image = new Image()
         image.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))
@@ -88,13 +95,16 @@ try {
         canvas.height=160
         const ctx = canvas.getContext('2d')
         ctx.drawImage(image,0,0)
-        return [[27,80],[32,80],[90,80],[160,80],[306,80],[289,21]].map(([x,y])=>ctx.getImageData(x,y,1,1).data[3])
+        return [[27,80],[32,80],[90,80],[160,80],[306,80],[289,21],[100,20],[100,19],[192,5]].map(([x,y])=>ctx.getImageData(x,y,1,1).data[3])
       })
       assert.equal(outside,0)
       assert.ok(edge>0 && edge<single && single>165)
       assert.equal(single,overlap)
       assert.equal(broad,single)
       assert.equal(corner,single)
+      assert.equal(coast,single)
+      assert.equal(water,0)
+      assert.equal(island,single)
     }
     const marks = page.locator('.territory > path:first-of-type')
     assert.ok(await marks.count()>0)

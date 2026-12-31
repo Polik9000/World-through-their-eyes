@@ -40,16 +40,23 @@ type Patch = { shape: Shape; value: number }
 
 // Sample a margin on all four sides BEFORE cropping. An integral image
 // keeps the cost linear and prevents seams along tile boundaries.
-function tile(patches: Patch[], rgb: number[], z: number, x: number, y: number) {
+function tile(patches: Patch[], rgb: number[], z: number, x: number, y: number, land: Shape[]) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = width
   const context = canvas.getContext('2d', { willReadFrequently: true })!
   const scale = size * 2 ** z, tx = padding - x * size, ty = padding - y * size
   context.setTransform(scale, 0, 0, scale, tx, ty)
+  const touches = (shape: Shape) => shape.left * scale + tx < width && shape.right * scale + tx > 0 &&
+    shape.top * scale + ty < width && shape.bottom * scale + ty > 0
   let painted = false
   for (const { shape, value } of patches) {
-    if (shape.left * scale + tx >= width || shape.right * scale + tx <= 0 ||
-        shape.top * scale + ty >= width || shape.bottom * scale + ty <= 0) continue
+    if (!touches(shape)) continue
+    if (!painted) {
+      // Only uncovered land (green) contributes to the fade. Water and
+      // known places are both zero in this channel, as in the SVG filter.
+      context.fillStyle = '#00ff00'
+      for (const part of land) if (touches(part)) context.fill(part.path, 'evenodd')
+    }
     context.fillStyle = maskColor(value)
     context.fill(shape.path, 'evenodd')
     painted = true
@@ -62,7 +69,7 @@ function tile(patches: Patch[], rgb: number[], z: number, x: number, y: number) 
       let total = 0
       for (let col = 0; col < width; col++) {
         const i = 4 * (row * width + col)
-        total += Math.round(pixels[i] * pixels[i+3] / 255)
+        total += Math.round(pixels[i+1] * pixels[i+3] / 255)
         sum[(row+1) * step + col+1] = sum[row * step + col+1] + total
       }
     }
@@ -70,10 +77,11 @@ function tile(patches: Patch[], rgb: number[], z: number, x: number, y: number) 
     for (let row = 0; row < size; row++) for (let col = 0; col < size; col++) {
       const i = 4 * ((row + padding) * width + col + padding)
       if (!pixels[i+3]) continue
+      if (!pixels[i]) { pixels[i+3] = 0; continue }
       const a = row * step + col, c = a + span * step
       const mean = (sum[c+span] - sum[c] - sum[a+span] + sum[a]) / (span * span)
       const ink = pixels[i]
-      pixels[i+3] *= atlasOpacity * Math.max(edgeFloor * ink, Math.min(ink, 2 * mean - ink)) / 255
+      pixels[i+3] *= atlasOpacity * ink * Math.max(edgeFloor, 1 - 2 * mean / 255) / 255
       pixels[i] = r; pixels[i+1] = g; pixels[i+2] = b
     }
     context.putImageData(image, 0, 0)
@@ -81,13 +89,16 @@ function tile(patches: Patch[], rgb: number[], z: number, x: number, y: number) 
   return createImageBitmap(canvas, padding, padding, size, size)
 }
 
-export function mountWash(map: maplibregl.Map, geometry: GeoJSON.FeatureCollection) {
+export function mountWash(map: maplibregl.Map, geometry: GeoJSON.FeatureCollection, landGeometry: GeoJSON.Geometry) {
+  const land = landGeometry.type === 'MultiPolygon'
+    ? landGeometry.coordinates.map(coordinates => projected({type:'Polygon',coordinates}))
+    : [projected(landGeometry)]
   const byId = new Map(geometry.features.map(f => [String(f.properties?.id ?? f.id), f.geometry]))
   const protocol = 'atlasink' + (++counter)
   let patches: Patch[] = [], rgb: number[] = [], signature = '', revision = 0
   maplibregl.addProtocol(protocol, async ({ url }, controller) => {
     const [z,x,y] = url.split('/').slice(-3).map(Number)
-    const bitmap = await tile(patches, rgb, z, x, y)
+    const bitmap = await tile(patches, rgb, z, x, y, land)
     if (controller.signal.aborted) {
       bitmap.close()
       throw new DOMException('Aborted', 'AbortError')

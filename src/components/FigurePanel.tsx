@@ -14,8 +14,8 @@ import { hearsayKm, roundReach } from '../lib/reach'
 
 /** "Who am I here and now": the local person the figure stands for, what that person probably knew, and how far that can be trusted.
  *  The facts come from three separate layers (who lived here, what is documented, what is estimated); this card keeps them apart. */
-export default function FigurePanel({ onInspect, onWorldview, t, atlas, settlement, pos, yearLabel, role, evidence, result, lang, mode, manual, onAuto, onPick, onFollow, onEvidence, diffusion, onDiffusion, onAccess, onNearest, onScenario, onRemove }: {
-  onInspect: (id:string)=>void; onWorldview: ()=>void
+export default function FigurePanel({ onInspect, t, atlas, settlement, pos, yearLabel, role, evidence, result, lang, mode, manual, onAuto, onPick, onFollow, onEvidence, diffusion, onDiffusion, onAccess, onNearest, onScenario, onRemove }: {
+  onInspect: (id:string)=>void
   t: T; atlas: Atlas; settlement: Settlement; pos: FigurePos; yearLabel: string; role: RoleId; evidence: Evidence; result: FigureResult; lang: string; mode: string
   /** A hand-made choice: a local society (`local:<zone>`) or a documented perspective id; null = automatic. */
   manual: string | null
@@ -59,9 +59,6 @@ export default function FigurePanel({ onInspect, onWorldview, t, atlas, settleme
         {result.nearest && <button className="fig-move" data-testid="figure-nearest" title={t('fgGoNearest').replace('{km}', String(result.nearest.km))} onClick={() => onNearest(result.nearest!)}>{t('fgNearestShort')} {result.nearest.km} km</button>}
       </span> : <strong title={formatPos(pos)}>{pin}</strong>}
         <span className="fig-actions">
-          {obs && !manualDoc && mode==='known' && <button className="linkish fig-world" onClick={onWorldview} title={t('modeWorldview')} data-testid="figure-worldview">
-            {lang==='cs'?'Představa světa':'Worldview'} →
-          </button>}
           <button className="linkish fig-toggle" data-testid="figure-details-toggle" aria-expanded={open} onClick={() => setOpen(v=>!v)}>
             {diffusion && evidence === 'reconstruction' && <b className="fig-beta" data-testid="diffusion-badge">β </b>}{open ? t('figCollapse') : t('figExpand')}
           </button>

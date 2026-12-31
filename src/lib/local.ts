@@ -17,7 +17,7 @@ import { MODEL, type KnowledgeModel } from './knowledge/model'
 import { networkEnds, networkReach, networkStarts, reachedTier, type Reached } from './knowledge/graph'
 import { neighboursOf, overSea, withinReach } from './knowledge/neighbours'
 import { lineage, type Forebear, type Lineage } from './knowledge/lineage'
-import { localWitnesses, witnessTransition } from './knowledge/witness'
+import { localWitnesses, recentReports, reportEnds, witnessTransition } from './knowledge/witness'
 import { remember, type Retained, type Suppressed } from './knowledge/memory'
 import { atSite, checkedPassage, endsAfter, held, heldFeatures, membershipsOf, recordChangeYears, recordEnds, type HeldFeature } from './knowledge/records'
 import type { Lang } from '../i18n'
@@ -38,7 +38,7 @@ export const isAreaFeature = (id: string) => id.startsWith('area-')
 export type AccessScenario = 'baseline' | 'restricted' | 'connected'
 export function informationTier(c: Settlement['channels'][number], role: RoleId, access: AccessScenario): ReconTier | null {
   if (access === 'restricted') return null
-  return c.roles[role] ?? (!c.event && access === 'connected' ? 'hypothetical' : null)
+  return c.roles[role] ?? (!c.event && !c.nameOnly && access === 'connected' ? 'hypothetical' : null)
 }
 export interface LocalCtx {
   /** The UI sets this for all links without kd=1. Research clients evaluate diffusion by default. */
@@ -210,11 +210,14 @@ function landRings(fc: GeoJSON.FeatureCollection, areaId: string): Ring[] {
   if (!m) shapes.set(fc, m = new Map(fc.features.flatMap(f => {
     const id = String(f.id ?? f.properties?.id ?? ''), g = f.geometry
     if (!isAreaFeature(id) || (g?.type !== 'Polygon' && g?.type !== 'MultiPolygon')) return []
-    return [[id.slice('area-'.length), (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(p => p[0] as Ring)] as const]
+    // A cartographic correction must not silently change the distance model.
+    const rings = (f as GeoJSON.Feature & {modelRings?: Ring[]}).modelRings
+      ?? (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(p => p[0] as Ring)
+    return [[id.slice('area-'.length), rings] as const]
   })))
   return m.get(areaId) ?? []
 }
-/** Distance to the land of an area as the map draws it. The rough outline also covers sea: that of New Guinea comes within sight of Arnhem Land. */
+/** Distance to the land of the model area before display-only clipping. The rough outline also covers sea: that of New Guinea comes within sight of Arnhem Land. */
 function landKm(ctx: LocalCtx, pos: Pos, areaId: string): number {
   const { outline, land } = distancesAt(ctx.S, pos), rough = outline.get(areaId)!
   if (!rough) return 0
@@ -504,9 +507,14 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
   const features = new Map(now.features)
   let ancestry: Lineage | null = null, remembered = new Map<string, Retained>(), recorded = new Map<string, HeldFeature>(), suppressed: Suppressed[] = [], horizon = now.horizon
   if (evidence === 'reconstruction' && ctx.classic && pos && access !== 'restricted') {
-    const witnesses = localWitnesses(S, model, zone, pos, year, role, now.homeAreas,
-      id => !features.has(id), (previous, last) => firstHandAt(ctx, previous, last, role, pos))
-    if (witnesses) { remembered = witnesses.kept; suppressed = witnesses.suppressed }
+    const missing = (id: string) => !features.has(id) && !remembered.has(id)
+    const prior = (previous: Zone, last: number) => firstHandAt(ctx, previous, last, role, pos)
+    for (const read of [recentReports, localWitnesses]) {
+      const result = read(S, model, zone, pos, year, role, now.homeAreas, missing, prior)
+      if (!result) continue
+      for (const [id, m] of result.kept) remembered.set(id, m)
+      suppressed.push(...result.suppressed)
+    }
   }
   if (evidence === 'reconstruction' && !ctx.classic) {
     // 4. Living memory of what these people, or the society they continue, knew within the last few generations.
@@ -520,7 +528,8 @@ export function buildObserver(ctx: LocalCtx, zone: Zone, year: number, role: Rol
   for (const [fid, m] of remembered) {
     const claim = m.held.primary.claim, basis = claim.recon
     features.set(fid, synthFeature(synthClaim(zone, pid, fid, m.tier, 'memory', role, year, { networkId: basis?.networkId, path: basis?.path, contextClaim: basis ? basis.contextClaim : claim.id,
-      memory: { lastYear: m.lastYear, state: m.state, ring: basis?.ring ?? 'documented', zoneId: m.holder.zone.id, networkId: basis?.networkId } }, claim), m.tier, pid))
+      memory: { lastYear: m.lastYear, witnessUntil: ctx.classic ? addYears(m.lastYear, model.params.witnessYears) : undefined,
+        state: m.state, ring: basis?.ring ?? 'documented', zoneId: m.holder.zone.id, networkId: basis?.networkId } }, claim), m.tier, pid))
   }
   if (evidence === 'reconstruction' && !ctx.classic) {
     // 5. Texts, maps, archives and traditions these people could read or were told. A record explains a tie better than fading memory or one traveller's own experience.
@@ -582,9 +591,11 @@ export function observerChangeYears(ctx: LocalCtx, zone: Zone, pos?: Pos, role?:
     // Whatever ends, for these people or for the ones they descend from, fades in two steps. Where the walk back stops, it starts again for those who lived here earlier.
     if (ctx.classic) {
       for (const e of endsOf(ctx,zone,role,pos)) ys.add(nextYear(e))
-      if (pos && access !== 'restricted' && witnessTransition(S, zone)) {
-        ys.add(addYears(zone.from, witnessYears))
-        for (const l of model.losses) { ys.add(l.from); if (l.to != null) ys.add(nextYear(l.to)) }
+      if (pos && access !== 'restricted') {
+        const ends = reportEnds(S, model, zone, role)
+        for (const end of ends) ys.add(addYears(end, witnessYears + 1))
+        if (witnessTransition(S, zone)) ys.add(addYears(zone.from, witnessYears))
+        if (ends.length || witnessTransition(S, zone)) for (const l of model.losses) { ys.add(l.from); if (l.to != null) ys.add(nextYear(l.to)) }
       }
     } else for (let y = nextYear(zone.to); y > zone.from;) {
       const { people, stop } = lineage(S, model, zone, y, yearsBetween(zone.from, y) + livingMemoryYears, pos, role)

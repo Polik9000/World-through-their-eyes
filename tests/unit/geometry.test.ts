@@ -8,7 +8,7 @@ import { buildIndex, resolveKnowledge } from '../../src/lib/resolve'
 import { validateAtlas, specHash, scriptHash } from '../../scripts/lib/checks.mjs'
 import { isEarthReferenced } from '../../src/lib/types'
 import { catalogOf, drawTarget } from '../../src/lib/coverage'
-import { styleCompare, styleResolution } from '../../src/lib/styles'
+import { simpleAtlas, styleCompare, styleResolution } from '../../src/lib/styles'
 import { compareResolutions } from '../../src/lib/resolve'
 import { claim, syntheticAtlas } from '../fixtures/synthetic'
 
@@ -77,11 +77,21 @@ describe('claim coverage selects a matching geometry', () => {
   it('every production claim resolves to a drawn target that matches its coverage', () => {
     for (const c of data.claims) { const t = drawTarget(c.featureId, c.coverage, cat); if (t.narrowed) expect(cat.have.has(t.id), c.id).toBe(true) }
   })
+  it.each(['documented_unknown','legendary','misconception'] as const)('simple atlas never fills %s as known', knowledgeType => {
+    const atlas = syntheticAtlas([claim({ id:'c1', perspectiveId:'synthetic-empire', featureId:'synthetic-a', knowledgeType, firstDocumentedYear:10, coverage:'full' })])
+    const r = resolveKnowledge(buildIndex(atlas), 'synthetic-empire', 50)
+    const full = styleResolution(r, 'light', undefined, cat)
+    const simple = simpleAtlas(full, r, 'light')
+    expect(simple.get('synthetic-a')).toMatchObject({opacity:0, tone:'outline', dashed:false, pattern:''})
+    expect(full.get('synthetic-a')!.pattern).not.toBe('')
+    expect([...simple.keys()]).toEqual([...full.keys()])
+  })
   it('an unresolved claim is drawn as an unfilled dashed outline, not a full-colour polygon', () => {
     const atlas = syntheticAtlas([claim({ id: 'c1', perspectiveId: 'synthetic-empire', featureId: 'synthetic-a', knowledgeType: 'visited', firstDocumentedYear: 0 + 10, coverage: 'local' })])
     const r = resolveKnowledge(buildIndex(atlas), 'synthetic-empire', 50)
     const catA = catalogOf({ features: [{ id: 'synthetic-a', geometry: { type: 'Polygon' } }] })
     const st = styleResolution(r, 'dark', undefined, catA).get('synthetic-a')!
+    expect(simpleAtlas(new Map([['synthetic-a', st]]), r, 'dark').get('synthetic-a')).toMatchObject({opacity:0, tone:'outline'})
     expect(st.opacity).toBe(0); expect(st.dashed).toBe(true); expect(st.unresolved).toBe(true)
   })
 })

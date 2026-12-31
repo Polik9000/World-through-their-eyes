@@ -34,6 +34,9 @@ function Estimate({ current, observer, ctx, land, names, pick, playing, lang, t,
   const context = atlas.claims.find(c => c.id === basis.contextClaim)
   return <>
     <p className="lead">{audience ? txt(audience.reason, lang) : broad ? txt(broad.reason, lang) : t(('reconRing_'+basis.ring) as Key)}</p>
+    {basis.memory?.witnessUntil != null && <p className="note" data-testid="witness-window">
+      {t('witnessWindow').replace('{last}', formatYear(basis.memory.lastYear)).replace('{until}', formatYear(basis.memory.witnessUntil))}
+    </p>}
     {broad && <p>{t('horizonLegend')}</p>}
     {basis.distanceKm != null && basis.distanceKm > 0 && <p>{t('reconDistance').replace('{km}', String(basis.distanceKm))}</p>}
     {channels.map((c,i) => <div key={c.id ?? i} className="contact-source" data-testid="evidence-channel">

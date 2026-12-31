@@ -32,7 +32,7 @@ async function audit(p) {
 async function drag(p,phone,mode) {
   const world = mode==='world'
   if(!world) {
-    if(mode==='globe') await p.getByTestId('toggle-globe').click()
+    if(mode==='globe') { await p.getByTestId('open-layers').click(); await p.getByTestId('toggle-globe').click() }
     await p.evaluate(()=>window.__maps.at(-1).jumpTo({center:[47.51,-18.88],zoom:3}))
     await p.waitForFunction(globe=>window.__maps.at(-1).getProjection().type===(globe?'globe':'mercator'),mode==='globe')
   }

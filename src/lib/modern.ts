@@ -201,7 +201,7 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
     const current = statistics && eligible && (!polar || year >= from) ? statistics : null
     const firm = !!(current && probable && ceiling && !limit && (!dated || year >= timing.probable) && (!polar || year >= firmFrom))
     const publication = active.find(c => c.targets.includes(target.id) && c.site && c.context)
-    const channel = active.find(c => !c.event && c.targets.some(id => regionByArea.get(id) === target))
+    const channel = active.find(c => !c.nameOnly && !c.event && c.targets.some(id => regionByArea.get(id) === target))
     const report = publication ?? channel
     // Keep the existing regional and distance delays. A local publication
     // outranks this proxy, which cannot create a report or polar knowledge.

@@ -12,7 +12,7 @@
     "data:validate": "node scripts/validate.mjs",
     "data:build": "node scripts/build-data.mjs",
     "test": "npm run data:build && vitest run",
-    "e2e": "node tests/e2e/run.mjs && node tests/e2e/figure.mjs && node tests/e2e/return-view.mjs && node tests/e2e/compare.mjs && node tests/e2e/horizons.mjs && node tests/e2e/journey-layout.mjs && node tests/e2e/contacts.mjs && node tests/e2e/diffusion.mjs && node tests/e2e/worldview.mjs && node tests/e2e/observers.mjs && node tests/e2e/observer-examples.mjs",
+    "e2e": "node tests/e2e/run.mjs && node tests/e2e/figure.mjs && node tests/e2e/return-view.mjs && node tests/e2e/compare.mjs && node tests/e2e/horizons.mjs && node tests/e2e/journey-layout.mjs && node tests/e2e/contacts.mjs && node tests/e2e/diffusion.mjs && node tests/e2e/worldview.mjs && node tests/e2e/observers.mjs && node tests/e2e/observer-examples.mjs && node tests/e2e/product.mjs",
     "research:queue": "node scripts/research/queue.mjs",
     "research:report": "node scripts/research/report.mjs",
     "research:observers": "node scripts/research/observer-matrix.mjs",
@@ -27,6 +27,8 @@
     "check": "npm run data:validate && npm run test:unit && npm run build"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
     "d3-geo": "3.1.1",
     "maplibre-gl": "^5.0.0",
     "react": "^18.3.1",

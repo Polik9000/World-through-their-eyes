@@ -129,12 +129,13 @@ try {
   await d.screenshot({ path: `${SHOTS}/coverage.png` }); await d.keyboard.press('Escape'); await d.waitForTimeout(200)
   check('Escape closes coverage panel', (await d.locator('[data-testid="coverage-panel"]').count()) === 0)
   // fog + globe toggles do not break rendering
-  await d.click('[data-testid="toggle-fog"]'); await d.waitForTimeout(300); check('fog toggles', (await d.locator('[data-testid="toggle-fog"][aria-pressed="true"]').count()) === 1)
+  await d.getByTestId('open-layers').click()
+  await d.click('[data-testid="toggle-fog"]'); await d.waitForTimeout(300); check('fog toggles', await d.getByTestId('toggle-fog').isChecked())
   await d.click('[data-testid="toggle-fog"]')
   await d.click('[data-testid="toggle-globe"]'); await d.waitForTimeout(1500)
   const proj = await d.evaluate(() => window.__maps?.[0]?.getProjection?.()?.type)
   check('globe projection can be enabled', proj === 'globe', String(proj)); await d.screenshot({ path: `${SHOTS}/globe.png` })
-  await d.click('[data-testid="toggle-globe"]'); await d.waitForTimeout(500)
+  await d.getByTestId('open-layers').click(); await d.getByTestId('projection-detail').click(); await d.waitForTimeout(500)
   await d.goto(URL + '#p=ptolemy&y=150&m=known'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(1500)
   // axe
   await d.addScriptTag({ path: require.resolve('axe-core') })
@@ -259,9 +260,24 @@ try {
   { const g = await drawn(d)
     const american = g.filter((x) => x.bbox[0] > -90 && x.bbox[2] < -30 && x.bbox[3] < 15 && x.bbox[1] > -60)
     check('Ancient Greece 300 BCE: nothing in the Americas is drawn (no French Guiana)', american.length === 0, american.map((x) => x.id).join(','))
-    const gaul = g.find((x) => x.id.startsWith('gaul')), mas = g.find((x) => x.id === 'massalia')
-    check('Gaul and Massalia: Massalia is drawn as its own point, Gaul is not coloured as visited', !!mas && (!gaul || gaul.dashed || gaul.opacity <= 0.5), JSON.stringify({ gaul, mas: !!mas }))
-    check('Gaul / Massalia: no Gaul geometry reaches an overseas department', !g.some((x) => x.id.startsWith('gaul') && x.bbox[0] < -20), '') }
+    check('Gaul / Massalia: no Gaul geometry reaches an overseas department', !g.some((x) => x.id.startsWith('gaul') && x.bbox[0] < -20), '')
+    // The basic map has one colour for awareness. Verify the separate
+    // "visited" encoding on the map that actually displays it.
+    check('Gaul and Massalia: basic atlas keeps both geometries under one wash',
+      g.some(x=>x.id==='massalia') && g.some(x=>x.id.startsWith('gaul')) &&
+      await d.evaluate(()=>!!window.__maps.at(-1).getLayer('atlas-wash')))
+    await d.getByTestId('open-layers').click()
+    await d.getByTestId('map-pro').check()
+    await d.keyboard.press('Escape')
+    await d.waitForFunction(()=>!window.__maps.at(-1).getLayer('atlas-wash'))
+    const detailed = await drawn(d)
+    const gaul = detailed.find(x=>x.id.startsWith('gaul')), mas = detailed.find(x=>x.id==='massalia')
+    check('Gaul and Massalia: PRO draws Massalia separately and does not colour Gaul as visited', !!mas && !!gaul && (gaul.dashed || gaul.opacity <= 0.5), JSON.stringify({ gaul, mas: !!mas }))
+    await d.getByTestId('open-layers').click()
+    await d.getByTestId('map-pro').uncheck()
+    await d.keyboard.press('Escape')
+    await d.waitForFunction(()=>!!window.__maps.at(-1).getLayer('atlas-wash'))
+  }
   await d.screenshot({ path: `${SHOTS}/greece-300bce.png` })
   await d.goto(URL + '#p=greek&y=-440&m=recon'); await d.reload(); await d.waitForSelector('.maplibregl-canvas'); await d.waitForTimeout(2500)
   { const dia = d.locator('[data-testid="cosmology-diagram"]')
@@ -282,9 +298,9 @@ try {
   { const leg = await cookLeg()
     check("Cook: the Pacific leg is two pieces that meet exactly on the antimeridian", !!leg && leg.type === 'MultiLineString' && leg.parts.length === 2 && leg.parts[0][1][0] === -180 && leg.parts[1][0][0] === 180, JSON.stringify(leg))
     const tr = await d.locator('.jtraveller').getAttribute('data-t'); check('Cook: the traveller marker exists mid-crossing', !!tr)
-    await d.click('[data-testid="toggle-globe"]'); await d.waitForTimeout(1500)
+    await d.getByTestId('open-layers').click(); await d.click('[data-testid="toggle-globe"]'); await d.waitForTimeout(1500)
     const legG = await cookLeg(); check('Cook: the same connected route is present in globe mode', JSON.stringify(legG) === JSON.stringify(leg))
-    await d.screenshot({ path: `${SHOTS}/cook-globe.png` }); await d.click('[data-testid="toggle-globe"]') }
+    await d.screenshot({ path: `${SHOTS}/cook-globe.png` }); await d.getByTestId('open-layers').click(); await d.click('[data-testid="toggle-globe"]') }
   await d.click('[data-seg="raiatea-poverty-bay"]'); await d.waitForTimeout(500)
   check('Cook: the documented leg says its line is only a placeholder', (await d.locator('[data-testid="seg-connector-note"]').count()) === 1)
   await d.screenshot({ path: `${SHOTS}/cook-pacific.png` })
@@ -361,9 +377,9 @@ try {
   check('overview selection opens progressive evidence', (await w.evaluate(()=>location.hash)).includes('f=massalia'))
   await w.click('[data-testid="evidence-level-2"]')
   check('progressive evidence retains full historical sources',await w.locator('.infopanel .srcs li').count()>0)
-  await w.click('[data-testid="projection-detail"]');await w.waitForSelector('.maplibregl-canvas')
+  await w.getByTestId('open-layers').click(); await w.click('[data-testid="projection-detail"]');await w.waitForSelector('.maplibregl-canvas')
   check('overview to MapLibre preserves feature selection',(await w.evaluate(()=>location.hash)).includes('f=massalia'))
-  await w.click('[data-testid="projection-world"]');await w.waitForSelector('[data-testid="equal-earth"]')
+  await w.getByTestId('open-layers').click(); await w.click('[data-testid="projection-world"]');await w.waitForSelector('[data-testid="equal-earth"]')
   check('MapLibre to overview preserves feature selection',(await w.evaluate(()=>location.hash)).includes('f=massalia'))
   await w.click('.dossier .sheet-close');await w.click('[data-testid="choose-perspective"]')
   await w.locator('.persp-item').filter({hasText:'Roman'}).first().click();await w.waitForTimeout(300)
@@ -518,6 +534,7 @@ try {
   await pq.waitForTimeout(800)
   check('phone: figure card is collapsed; the header shows the local perspective, not Han China', (await pq.locator('[data-testid="figure-panel"].collapsed').count()) === 1 && !/Han/.test(await title(pq)) && await pq.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await pq.screenshot({ path: SHOTS + '/figure-mobile.png' })
+  await pq.getByTestId("open-layers").click()
   await pq.locator('[data-testid="focus-map"]').click(); await pq.waitForTimeout(500)
   check('quiet mode: the map stays and the title is still the local perspective', !/Han/.test(await title(pq)))
   const pt = await open({ width: 390, height: 844 }, '#p=greek&y=1400&m=known', 'detail')

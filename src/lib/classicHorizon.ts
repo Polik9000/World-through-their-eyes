@@ -143,7 +143,7 @@ export function modernHorizon(zone:Zone, year:number, role:RoleId, access:Access
     // stronger tier. A temporary report can disappear when its evidence ends.
     const publication = channels.find(c=>c.targets.includes(target.id) && c.site && c.context &&
       c.from<=year && year<=c.to && ((access==='connected' && !c.event) || !!c.roles[role]))
-    const channel = channels.find(c => !c.event && c.from <= year && year <= c.to && (access === 'connected' || !!c.roles[role]) &&
+    const channel = channels.find(c => !c.nameOnly && !c.event && c.from <= year && year <= c.to && (access === 'connected' || !!c.roles[role]) &&
       c.targets.some(id => regionByArea.get(id) === target))
     if (year < possible && !channel && !publication) continue
     const basis = publication?.context ? {reason:publication.context,refs:publication.refs}

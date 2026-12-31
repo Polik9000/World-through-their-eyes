@@ -76,6 +76,18 @@ export function buildSettlement(raw) {
   return { range: MODEL_RANGE, channels: raw.channels, epochs: raw.epochs, bibliography: raw.bibliography, areas: areas.map(({ phases, ...a }) => ({ ...a, phases })), zones: full, networks: raw.networks.map(normaliseNetwork), islands: (raw.islands ?? []).map((i) => ({ ...i, bbox: discBox(i) })), uninhabited: raw.uninhabited.map((u) => ({ ...u, bbox: bboxOf([u.polygon]) })) }
 }
 
+// The overlapping rectangles are inputs to settlement and adjacency, not
+// coastlines. Split the drawing copies down the Gulf and through Hormuz so
+// clipping to land cannot pick up the opposite shore. These waypoints only
+// allocate land to map features, not historical or political boundaries.
+const gulf = [[44,30],[48.5,30],[50.5,27.8],[52.4,26.6],[54.8,26.05],
+  [55.6,26.27],[56.42,26.5],[57.5,24.85],[60,24.5]]
+const shoreMasks = new Map([
+  ['iran-plateau', [...gulf,[62,24.5],[62,40],[44,40],gulf[0]]],
+  // Continue along the Red Sea and Gulf of Aden, as in the continental split.
+  ['arabia', [...gulf,[60,12],[52,14],[43.3,12.5],[38.8,21.5],[34.3,27.8],[34.3,30],gulf[0]]],
+])
+
 /** Area polygons clipped to land: map shapes with ids `area-<id>`. Island regions are drawn as their islands (land outline + island masks), never as the whole rectangle. */
 export function areaFeatures(settlement, landFeature) {
   const landCoords = landFeature?.geometry?.coordinates
@@ -83,10 +95,19 @@ export function areaFeatures(settlement, landFeature) {
   const sz = (poly) => Math.abs(poly[0].reduce((t, c, i, r) => (i + 1 < r.length ? t + c[0] * r[i + 1][1] - r[i + 1][0] * c[1] : t), 0))
   return settlement.areas.map((a) => {
     const isles = (settlement.islands ?? []).filter((i) => i.areaId === a.id)
-    let coords = []
+    let coords = [], modelRings
     const [w,s,e,n] = a.bbox
     const nearby = parts?.filter(({box:b}) => b[0]<=e && b[2]>=w && b[1]<=n && b[3]>=s).map(p=>p.poly)
-    if (nearby?.length) coords = polygonClipping.intersection([a.polygon], nearby)
+    if (nearby?.length) {
+      const shore = shoreMasks.get(a.id)
+      coords = polygonClipping.intersection([a.polygon], nearby)
+      if (shore) {
+        // Preserve the established distance inputs independently of the
+        // new drawing. Only the two split areas need this extra member.
+        modelRings = coords.map(poly => poly[0])
+        coords = polygonClipping.intersection(coords, [shore])
+      }
+    }
     // Island regions are mostly sea: the shape is the islands (coarse land inside the region, plus the island masks the land outline lacks), never the whole rectangle.
     if (isles.length) { try { coords = polygonClipping.union(coords, ...isles.map((i) => [discRing(i)])) } catch { coords = [...coords, ...isles.map((i) => [discRing(i)])] } }
     if (!landCoords && !a.island) coords = [[a.polygon]]
@@ -94,7 +115,7 @@ export function areaFeatures(settlement, landFeature) {
     const geometry = coords.length ? { type: 'MultiPolygon', coordinates: [...coords].sort((x, y) => sz(y) - sz(x)) } : null
     if (!geometry) throw new Error(`area "${a.id}" has no land shape: add its islands to data/settlement/islands.json`)
     const props = inlineProps({ id: `area-${a.id}`, modernName: a.name.en, kind: 'region' }, geometry)
-    return { type: 'Feature', id: `area-${a.id}`, properties: { ...props, kind: 'area', approximate: true }, geometry }
+    return { type: 'Feature', id: `area-${a.id}`, ...(modelRings && {modelRings}), properties: { ...props, kind: 'area', approximate: true }, geometry }
   })
 }
 export function writeSettlement(root = ROOT, raw = loadSettlementRaw(path.join(root, 'data'))) {

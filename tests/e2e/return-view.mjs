@@ -45,13 +45,14 @@ try {
     await page.setViewportSize({ width, height })
     const bounds = await page.evaluate(() => {
       const rect = selector => document.querySelector(selector).getBoundingClientRect()
-      const svg = rect('.world svg'), tools = rect('.map-tools')
-      return [document.documentElement.scrollWidth <= innerWidth, svg.height > 120, tools.top >= svg.bottom - 1,
+      const svg = rect('.world svg'), tools = rect('.view-menu')
+      return [document.documentElement.scrollWidth <= innerWidth, svg.height > 120, tools.top >= svg.top && tools.top <= svg.top+16, tools.left >= rect('.world-nav').right,
         tools.bottom <= innerHeight, rect('.legend').bottom <= tools.top || rect('.legend').top >= tools.bottom - 1]
     })
     console.log(width, bounds)
     assert.ok(bounds.every(Boolean))
   }
+  await page.getByTestId('open-layers').click()
   await page.getByTestId('projection-detail').click()
   await page.getByText(/WebGL/).waitFor()
   await world.waitFor()

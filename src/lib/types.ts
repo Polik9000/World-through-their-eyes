@@ -42,7 +42,7 @@ export interface ReconBasis { tier: 'probable' | 'hypothetical'; ring: ReconRing
   /** Exchange network: the areas on the way, from the observer's side, and the last year the intermediary could have heard, when their own dealings had ended. */
   path?: string[]; legIndices?: number[]; legs?: number; recalledFrom?: number
   /** Ring "memory": when people here last had it at first hand, how, and which society that was. */
-  memory?: { lastYear: number; state: 'witnesses' | 'handed_down'; ring: ReconRing | 'documented'; zoneId: string; networkId?: string }
+  memory?: { lastYear: number; witnessUntil?: number; state: 'witnesses' | 'handed_down'; ring: ReconRing | 'documented'; zoneId: string; networkId?: string }
   /** Ring "record": the text, map, archive or tradition, and the copy these people could use. */
   record?: { carrierId: string; copyId: string; state: 'dated' | 'assumed' } }
 export interface Perspective {

@@ -1,4 +1,5 @@
 import type { FigureProps } from './World'
+import { mountWash } from '../lib/washTiles'
 import { msg } from '../lib/messages'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { isHorizon } from '../lib/modern'
@@ -62,6 +63,7 @@ export default function MapView(p: Props) {
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<maplibregl.Map | null>(null)
   const [ready, setReady] = useState(false)
+  const wash = useRef<ReturnType<typeof mountWash> | null>(null)
   const sourceKey = useRef('')
   const applied = useRef(new Set<string>())
   const markers = useRef(new Map<string, maplibregl.Marker>())
@@ -83,7 +85,7 @@ export default function MapView(p: Props) {
         el.className = 'figure-marker'
         el.dataset.testid = 'figure-pawn'
         el.setAttribute('role', 'img')
-        el.innerHTML = '<svg viewBox="-12 -26 24 32" width="28" height="36" aria-hidden="true"><circle cx="0" cy="-17" r="5.5"/><path d="M0 -11 C-8 -11 -9 -2 -7 5 L7 5 C9 -2 8 -11 0 -11Z"/></svg>'
+        el.innerHTML = '<svg viewBox="-21 -42 42 43" width="42" height="43" aria-hidden="true"><path d="M0 0C-3-5-15-13-15-23A15 15 0 1 1 15-23C15-13 3-5 0 0Z" fill="var(--pin)" stroke="#fff" stroke-width="2"/><circle cy="-27" r="4" fill="white" stroke="none"/><path d="M-7-16a7 6 0 0 1 14 0Z" fill="white" stroke="none"/></svg>'
         const m = new maplibregl.Marker({ element: el, anchor: 'bottom', draggable: true }).setLngLat([pin.figure.lon, pin.figure.lat]).addTo(map)
         m.on('dragend', () => {
           const ll = m.getLngLat()
@@ -158,7 +160,7 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'land-line', type: 'line', source: 'land', paint: { 'line-color': pl.landLine, 'line-width': 0.8 } })
       map.addLayer({ id: 'borders', type: 'line', source: 'borders', layout: { visibility: 'none' }, paint: { 'line-color': pl.border, 'line-width': 0.6 } })
       map.addLayer({ id: 'geo-hit', type: 'fill', source: 'gazetteer', paint: { 'fill-color': pl.land, 'fill-opacity': 0 } })
-      map.addLayer({ id: 'geo-fill', type: 'fill', source: SRC, paint: { 'fill-color': fs('color', 'rgba(0,0,0,0)'), 'fill-opacity': fs('opacity', 0) } })
+      map.addLayer({ id: 'geo-fill', type: 'fill', source: SRC, paint: { 'fill-color': fs('color', 'rgba(0,0,0,0)'), 'fill-opacity': fs('fill', 0) } })
       for (const k of ['hatch', 'dots', 'cross', 'recon'] as const)
         map.addLayer({ id: `geo-pat-${k}`, type: 'fill', source: SRC, filter:['==',['get','texture'],k], paint: { 'fill-pattern': `pat-${k}`, 'fill-opacity': ['case', ['==', ['feature-state', 'pattern'], k], 0.85, 0] } })
       map.addLayer({ id: 'geo-line', type: 'line', source: SRC, filter: ['!=', ['geometry-type'], 'Point'], paint: { 'line-color': fs('line', 'rgba(0,0,0,0)'), 'line-width': 1.3, 'line-opacity': ['case', ['==', ['feature-state', 'dashed'], true], 0, 0.95] } })
@@ -184,6 +186,7 @@ export default function MapView(p: Props) {
       map.addLayer({ id: 'jroute-doc', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'documented'], paint: { 'line-color': jc, 'line-width': jw, 'line-opacity': jop, 'line-dasharray': [4, 1.5] } })
       map.addLayer({ id: 'jroute-inf', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'inferred'], paint: { 'line-color': jc, 'line-width': jw, 'line-opacity': jop, 'line-dasharray': [1.6, 1.6] } })
       map.addLayer({ id: 'jroute-ill', type: 'line', source: 'jroute', filter: ['==', ['get', 'certainty'], 'illustrative'], paint: { 'line-color': jc, 'line-width': ['case', ['==', ['get', 'sel'], true], 4, 2], 'line-opacity': jop, 'line-dasharray': [0.4, 2.2] } })
+      wash.current = mountWash(map, L.data.geometry, L.data.land.geometry)
       setReady(true)
     })
     map.on('click', (e) => {
@@ -212,7 +215,7 @@ export default function MapView(p: Props) {
     host.__maps = [...(host.__maps ?? []), map]
     return () => {
       host.__maps = host.__maps?.filter(active => active !== map)
-      sourceKey.current = ''; map.remove(); mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarkers.current = []; applied.current.clear() }
+      sourceKey.current = ''; map.remove(); wash.current?.remove(); wash.current = null; mapRef.current = null; markers.current.clear(); histMarkers.current = []; stopMarkers.current.clear(); travellerMarker.current = null; figureMarkers.current = []; applied.current.clear() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -261,18 +264,23 @@ export default function MapView(p: Props) {
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready) return
-    try { map.setProjection({ type: p.globe ? 'globe' : 'mercator' }) } catch { /* older GPUs: stay on the flat map */ }
+    try {
+      map.setProjection({ type: p.globe ? 'globe' : 'mercator' })
+      // Changing projection alone does not necessarily emit moveend.
+      map.once('idle', declutter)
+    } catch { /* older GPUs: stay on the flat map */ }
   }, [p.globe, ready])
 
   // ---- knowledge styles via feature-state ----
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready) return
+    wash.current?.update(p.styles)
     const seen = new Set<string>()
     // Styles are keyed by the DRAWN geometry id (see lib/styles.ts); an unresolved claim has opacity 0 and is an outline only.
     for (const [id, s] of p.styles) {
       seen.add(id)
-      map.setFeatureState({ source: SRC, id }, { color: s.color, line: s.line, opacity: s.opacity, pattern: s.pattern, dashed: s.dashed, on: true, selected: s.base === p.selectedId })
+      map.setFeatureState({ source: SRC, id }, { color: s.color, line: s.line, opacity: s.opacity, fill: s.tone ? 0 : s.opacity, pattern: s.pattern, dashed: s.dashed, on: true, selected: s.base === p.selectedId })
     }
     for (const id of applied.current) if (!seen.has(id)) map.removeFeatureState({ source: SRC, id })
     if (p.selectedId && ![...p.styles.values()].some((x) => x.base === p.selectedId) && !p.styles.has(p.selectedId)) { map.setFeatureState({ source: SRC, id: p.selectedId }, { selected: true }); seen.add(p.selectedId) }
@@ -301,7 +309,7 @@ export default function MapView(p: Props) {
       let m = markers.current.get(id)
       if (!m) {
         const el = document.createElement('div'); el.className = 'map-label'
-        m = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(info.label).addTo(map); el.removeAttribute('role'); el.removeAttribute('aria-label'); el.setAttribute('aria-hidden', 'true'); markers.current.set(id, m)
+        m = new maplibregl.Marker({ element: el, anchor: 'center', opacityWhenCovered: 0 }).setLngLat(info.label).addTo(map); el.removeAttribute('role'); el.removeAttribute('aria-label'); el.setAttribute('aria-hidden', 'true'); markers.current.set(id, m)
       }
       const el = m.getElement()
       el.textContent = p.journey?.showRoute ? text.split(' — ')[0].split(' (')[0] : text
@@ -328,7 +336,13 @@ export default function MapView(p: Props) {
     }
     const order = [...markers.current.entries()].sort((a, b) => (b[0] === live.current.selectedId ? 1 : 0) - (a[0] === live.current.selectedId ? 1 : 0) || (meta.get(b[0])?.area ?? 0) - (meta.get(a[0])?.area ?? 0))
     for (const [id, m] of order) {
-      const el = m.getElement(); const pt = map.project(m.getLngLat())
+      const el = m.getElement()
+      // A far-side caption must not displace a visible label on the globe.
+      if (map.transform.isLocationOccluded(m.getLngLat())) {
+        el.style.visibility = 'hidden'
+        continue
+      }
+      const pt = map.project(m.getLngLat())
       // A caption centred over its stop obscures both. Keep map coordinates
       // intact and lift only the label, checking its new bounds for collisions.
       const dy = route?.showRoute ? -21 : 0

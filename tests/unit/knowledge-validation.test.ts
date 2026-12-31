@@ -39,6 +39,7 @@ describe('Knowledge data', () => {
     // Centres.
     'a centre for an unknown society': [r => { r.hubs[0] = { ...r.hubs[0], zones: ['atlantis'], areas: undefined } }, /needs either known societies or known areas/],
     'a centre that leads nowhere': [r => { r.hubs[0].targets = [] }, /needs roles and targets/],
+    'regional report without a bounded audience': [r => { r.hubs.find((h: any) => h.nameOnly).roles.commoner = 'probable' }, /regional name/],
     // Lineages.
     'newcomers who inherit': [r => { r.lineages.links.new_rule.push('algonquian-northeast>british-american-colonies') }, /newcomers cannot inherit/],
     'an heir who died first': [r => { r.lineages.links.new_rule.push('muscovy>kievan-rus') }, /the heir must outlive its forebear/],

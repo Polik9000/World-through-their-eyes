@@ -685,6 +685,7 @@ export const en = {
   fgRoleIn_traveller: "a traveller",
   fgRoleIn_official: "an official",
   fgRoleIn_scholar: "a scholar or reader",
+  abAnalytics: 'On GitHub Pages we use GoatCounter to count atlas page views. Observer coordinates and map settings are excluded. We respect Do Not Track and Global Privacy Control.',
   abIntro: "This atlas does not show the world as it was. It shows what people at a given time and place documented about the world, and how much we actually know about that.",
   abReadTitle: "How to read the map",
   abColourT: "Shades of green",

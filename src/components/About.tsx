@@ -27,6 +27,7 @@ export default function About({ t, atlas, onClose }: { t: T; atlas: Atlas; onClo
           </span>)}
           <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
         </p>
+        {import.meta.env.PROD && import.meta.env.VITE_GOATCOUNTER_SITE && <p className="note">{t('abAnalytics')}</p>}
         <p className="note">{t('shortcuts')}</p>
       </div>
     </div>

@@ -684,6 +684,7 @@ export const cs: Partial<Record<Key, string>> = {
   fgRoleIn_traveller: "cestovatel",
   fgRoleIn_official: "úředník",
   fgRoleIn_scholar: "učenec nebo čtenář",
+  abAnalytics: 'Na GitHub Pages počítáme otevření atlasu pomocí GoatCounteru. Poloha pozorovatele ani nastavení mapy se do statistik neposílají. Respektujeme volby Do Not Track a Global Privacy Control.',
   abIntro: "Tento atlas neukazuje svět takový, jaký byl. Ukazuje, co o světě lidé v dané době a na daném místě doložili a kolik o tom doopravdy víme.",
   abReadTitle: "Jak mapu číst",
   abColourT: "Odstíny zelené",

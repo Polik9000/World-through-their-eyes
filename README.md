@@ -21,6 +21,8 @@ Choose a place, year and role on the welcome screen or under **Discover**. Try t
   <img src="docs/audits/observer-atlas/samarkand.jpg" alt="Mobile view of Samarkand and a possible report of Chang’an" width="190">
 </p>
 
+[Optional analytics and privacy settings](docs/ANALYTICS.md) · Change your choice under **Menu → Privacy**.
+
 ## Preview
 
 Rome and Han China compared in the same year (100 CE). Coloured areas show kinds of documented evidence; grey means the dataset holds no relevant evidence, not that people did not know the place. A second preview shows Marco Polo's documented journey on a phone.

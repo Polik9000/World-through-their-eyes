@@ -1,3 +1,5 @@
+import { analytics } from './lib/analytics'
+import { Privacy, PrivacyPrompt, useConsent } from './components/Privacy'
 import { AtlasPanel, Icon } from './components/AtlasPanel'
 import { examples, ObserverExamples, type Example } from './components/ObserverExamples'
 import ContactReader from './components/ContactReader'
@@ -64,6 +66,8 @@ const NO_LAYERS: never[] = []
 const fade = (m: Map<string, FeatureStyle>, k: number) => new Map([...m].map(([id, s]) => [id, { ...s, opacity: s.opacity * k }]))
 
 export default function App() {
+  const consent = useConsent()
+  const [privacy, setPrivacy] = useState(false)
   const [dataRaw, setData] = useState<Loaded | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [s, setS] = useState<AppState>(() => bare(location.hash) ? firstView : { ...DEFAULT_STATE, ...decodeState(location.hash) })
@@ -182,7 +186,8 @@ export default function App() {
     setToast(t('webglFallback'))
   }, [noWebGL, projection, s.mode, globe, t])
   const patch = useCallback((p: Partial<AppState>) => setS((o) => ({ ...o, ...p })), [])
-  const setYear = useCallback((y: number) => {
+  const setYear = useCallback((y: number, playback = false) => {
+    if (!playback) analytics.year(y)
     if (intro) { setIntro(false); preferences.setItem('wtte-intro','1') }
     setS((o) => {
       const yy = Math.max(MIN_YEAR, Math.min(MAX_YEAR, y))
@@ -231,20 +236,22 @@ export default function App() {
   const noPerspective = figureDrives && !figureRes?.observer
   // Placing or moving the figure hands control back to the observer: any manual choice is cleared, and the other side is preserved unless explicitly linked.
   const placeFigure = useCallback((p: FigurePos, side: Side = 'A') => {
+    if (dataRaw) analytics.place(dataRaw, p)
     setIntro(false); preferences.setItem('wtte-intro','1')
     setPlacing(false); setPlaying(false); setPanel(null); setTxSel(null); setSheet('none')
     setS(o => o.mode === 'compare'
       ? editViewer({ ...o, featureId: null, comparisonSide: side }, side, { figure: p, figureLock: null })
       : { ...o, figure: p, figureLock: null, featureId: null, comparisonSide: 'A' })
-  }, [])
+  }, [dataRaw])
   // A place where nobody lived (open sea, ice sheet) keeps the figure where the person put it, so that such places can be explored; the move to the nearest inhabited place is offered, never forced.
   const [undoMove, setUndoMove] = useState<{ from: FigurePos; msg: string } | null>(null)
   useEffect(() => { if (!undoMove) return; const id = setTimeout(() => setUndoMove(null), 9000); return () => clearTimeout(id) }, [undoMove])
   const moveToNearest = useCallback((n: FigurePos & { km: number }) => {
     const from = s.figure; if (!from) return
+    if (dataRaw) analytics.place(dataRaw, n)
     setUndoMove({ from, msg: t('fgMoved').replace('{from}', formatPos(from)).replace('{to}', formatPos(n)).replace('{km}', String(n.km)) })
     setS((o) => ({ ...o, figure: { lon: n.lon, lat: n.lat }, figureLock: null }))
-  }, [s.figure, t])
+  }, [s.figure, t, dataRaw])
   // Knowledge areas of the reconstruction layer are map features too: they get a name (in the interface language) and an approximate-region record.
   const names = useMemo(() => new Map<string, string>([...(data?.atlas.features ?? []).map((f) => [f.id, f.modernName] as [string, string]), ...[...(data?.settlement.areas ?? []), ...horizons].map((a) => [areaFeatureId(a.id), txt(a.name, lang)] as [string, string])]), [data, lang])
   const featureMap = useMemo(() => {
@@ -342,6 +349,7 @@ export default function App() {
       .map((x) => ({ x, n: resolveKnowledge(index, x.id, y, opts).features.size })).sort((a, b) => b.n - a.n)[0]
     if (!best) { setYear(y); return }
     setToast(t('yearSwitched').replace('{year}', displayYear(y)).replace('{from}', p.shortName).replace('{to}', best.x.shortName))
+    analytics.year(y)
     goTo(best.x.id, y, true)
   }, [s.mode, data, index, pidA, figureDrives, opts, setYear, goTo, t, lang]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -380,8 +388,8 @@ export default function App() {
     const tick = (now: number) => {
       acc += speed * ((now - last) / 1000); last = now
       const y = fromAstronomical(Math.floor(acc))
-      if (y >= hi) { setYear(hi); setPlaying(false); return }
-      if (y !== shown) { shown = y; setYear(y) }
+      if (y >= hi) { setYear(hi, true); setPlaying(false); return }
+      if (y !== shown) { shown = y; setYear(y, true) }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
@@ -460,6 +468,7 @@ export default function App() {
     setPanel(null); setQuiet(false); setDetailHidden(false); setTxSel(null); patch({ featureId: id, comparisonSide: bOnly ? 'B' : side }); if (id) { setSheet('info'); setSnap('half') } }
   const onSelectTx = (id: string) => { setTxSel(id); setSheet('info') }
   const changeMode = (m: Mode) => {
+    if (m !== s.mode && (m === 'compare' || m === 'worldview' || m === 'journey')) analytics.feature(m)
     if (m === 'compare') {
       setPlaying(false); setTxSel(null); setDetailHidden(false); setSheet('none'); setQuiet(false)
       setS(o => comparisonView({ ...o, mode: m, featureId: null, comparisonSide: 'A' }, data, o.mode === 'compare'))
@@ -504,14 +513,17 @@ export default function App() {
     const url = new URL(location.href)
     url.hash = encodeState(s)
     setPlaying(false)
-    try { await navigator.clipboard.writeText(url.href); setToast(t('copied')) } catch { setToast(url.href) }
+    try { await navigator.clipboard.writeText(url.href); analytics.copied(); setToast(t('copied')) } catch { setToast(url.href) }
   }
   const reasonText = (r: Resolution, p: typeof perspective) => (r.reason ? t('notModelledFor').replace('{name}', p.shortName).replace('{from}', displayYear(p.existsFrom)).replace('{to}', displayYear(p.existsTo)) : '')
   const perspB = sideB?.persp ?? perspective
 
   const dismissIntro = () => {setIntro(false);preferences.setItem('wtte-intro','1')}
   const open = (next: typeof panel) => {dismissIntro();setPlaying(false);setPanel(next)}
-  const quickStart = (p: Partial<AppState>) => {dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet(p.mode==='compare'?'none':'info');setCam(home);setPlaying(false);patch({comparisonSide:'A',featureId:null,figure:null,figureLock:null,...p})}
+  const quickStart = (p: Partial<AppState>) => {
+    if (p.mode === 'compare' || p.mode === 'journey') analytics.feature(p.mode)
+    if (p.year) analytics.year(p.year)
+    dismissIntro();setPanel(null);setQuiet(false);setDetailHidden(false);setSheet(p.mode==='compare'?'none':'info');setCam(home);setPlaying(false);patch({comparisonSide:'A',featureId:null,figure:null,figureLock:null,...p})}
   const askRomeChina = () => quickStart({observerB:null,links:[],perspectiveId:'han-china',year:100,mode:'compare',compareB:'rome',yearB:100,linkDates:true,layout:'overlay'})
   const askPolo = () => quickStart({perspectiveId:'marco-polo',year:1280,mode:'journey',journeyId:'marco-polo-1271-1295',journeyT:1280})
   const goMode = (mode: Mode) => {setPanel(null);setQuiet(false);setPlacing(false);dismissIntro();setDetailHidden(false);changeMode(mode)}
@@ -520,6 +532,7 @@ export default function App() {
     const size = {width: pane?.width ?? 1000, height: pane?.height ?? 600}
     if (next === 'world' && projection !== 'world' && view) setCam(overviewCamera(view,size))
     if (next !== 'world' && projection === 'world') {setView(detailCamera(cam,size));setFit(0)}
+    if (next === 'globe') analytics.feature('globe')
     setGlobe(next === 'globe');setProjection(next)
   }
   const pickProjection = (next: typeof projection | 'auto') => {
@@ -554,12 +567,18 @@ export default function App() {
     return [side, v.persp?.shortName, displayYear(who.year), ...(v.obs ? [t(`fgRole_${who.role}`),
       who.evidence === 'attested' ? t('fgEvAttested') : who.diffusion ? 'β' : ''] : [])].filter(Boolean).join(' · ')
   }
-  const setBYear = (yearB: number) => patch({ linkDates: false, yearB })
+  const setBYear = (yearB: number) => { analytics.year(yearB); patch({ linkDates: false, yearB }) }
+  const chooseRole = (role: RoleId) => { analytics.role(role); dismissIntro(); patch({role}) }
+  const openGallery = () => { analytics.feature('gallery'); setGallery(true) }
+  const toggleGlobe = () => { if (!globe) analytics.feature('globe'); setGlobe(!globe) }
   const current = record.res.features.get(s.featureId ?? ''), selected = featureMap.get(s.featureId ?? '')
   const primary = current?.primary.claim
   const showInfo = (s.mode === 'journey' && !detailHidden) || !!txSel || (!detailHidden && (!!selected || sheet === 'info'))
   const panelTitle = {contacts:t('contactTitle'),persp:t('perspectives'),discover:t('p6Discover'),layers:t('p6MapLayers'),settings:t('p6AtlasTools'),time:t('p6TimeEvidence'),roles:t('p6ThroughYourEyes'),help:t('p6ReadingTheAtlas')}
   const startObserver = ({lon,lat,year,role}: Example) => {
+    analytics.place(data, {lon,lat})
+    analytics.year(year)
+    analytics.role(role)
     dismissIntro(); setPanel(null); setSheet('none'); setQuiet(false); setDetailHidden(false)
     setCam(year<1800 ? portraitCamera(lon,lat) : home); setPlaying(false); setProjection('world'); setGlobe(false)
     setModernScale(year>=1800); setTxSel(null); setPlacing(false); setEditor(null)
@@ -618,7 +637,11 @@ export default function App() {
           <button className="icon-btn" aria-label={panelTitle.settings} data-testid="open-settings" onClick={()=>open('settings')}><Icon name="menu"/></button>
         </div>
       </header>
-      {bannerOpen && <div className="banner" role="region" aria-label={t('draftBanner')}><span title={t('draftBanner')}>{t('atlasDraft')}</span><button className="banner-x" aria-label={t('bannerClose')} onClick={() => { preferences.setItem('wtte-banner', 'closed'); setBannerOpen(false) }}>×</button></div>}
+      <div className="atlas-notices">
+        {bannerOpen && <div className="banner" role="region" aria-label={t('draftBanner')}><span title={t('draftBanner')}>{t('atlasDraft')}</span><button className="banner-x" aria-label={t('bannerClose')} onClick={() => { preferences.setItem('wtte-banner', 'closed'); setBannerOpen(false) }}>×</button></div>}
+        {consent.status === 'pending' && !privacy && <PrivacyPrompt {...consent} t={t} open={()=>{setPlaying(false);setPrivacy(true)}}/>}
+      </div>
+      {privacy && <Privacy {...consent} t={t} close={()=>setPrivacy(false)}/>}
       <main className="main">
         {worldview ? <section className="worldview-stage" id="main-map" tabIndex={-1}>
           <div className="worldview-tools">
@@ -633,6 +656,7 @@ export default function App() {
                 onInspect={(featureId:string)=>{setPlaying(false); patch({mode:'known'}); onSelect(featureId)}}
                 author={figureDrives ? null : pidA} name={perspective.shortName} observer={figureRes?.observer ?? null}
                 onVisit={(figure,year)=>{
+                  analytics.place(data, figure); analytics.year(year)
                   setPlaying(false); setModernScale(false); setProjection('world'); setGlobe(false); setCam(home)
                   patch({ mode:'known', figure, figureLock:null, year, ...(s.linkDates ? { yearB:year } : {}), featureId:null })
                 }} />
@@ -648,14 +672,14 @@ export default function App() {
               <button className="focus-perspective" data-testid="choose-perspective" onClick={()=>open('persp')}>{perspective.shortName} ⌄</button>
             : <AtlasPanel t={t} lang={lang} intro={intro} dismiss={dismissIntro} start={startObserver}
               perspective={perspective.shortName} change={()=>open('persp')} role={s.role}
-              setRole={role=>{dismissIntro(); patch({role})}} placing={placing} place={togglePlacement} pin={s.figure}
+              setRole={chooseRole} placing={placing} place={togglePlacement} pin={s.figure}
               res={resA} names={names} attested={s.evidence==='attested'} index={()=>{dismissIntro();info()}}
               inspect={id=>{dismissIntro();setPlaying(false);onSelect(id);setSnap('half')}}>
               {pinDetails}
             </AtlasPanel>
           : <div className="chart-head">
             <div className="figure-bar" data-has={!!s.figure} role="group" aria-label={t('fgFigure')}>
-              <label><small>{t('fgRole')}</small><select data-testid="role-select" value={s.role} title={t('fgRoleHint')} onChange={(e) => patch({ role: e.target.value as RoleId })}>{ROLES.map((r) => <option key={r} value={r}>{t(`fgRole_${r}` as Key)}</option>)}</select></label>
+              <label><small>{t('fgRole')}</small><select data-testid="role-select" value={s.role} title={t('fgRoleHint')} onChange={e => chooseRole(e.target.value as RoleId)}>{ROLES.map((r) => <option key={r} value={r}>{t(`fgRole_${r}` as Key)}</option>)}</select></label>
               <button data-testid="figure-place" aria-pressed={placing} onClick={() => { dismissIntro(); setPlaying(false); if (s.mode === 'actual' || s.mode === 'journey') changeMode('known'); setPlacing(!placing) }}>{placing ? '✕' : <svg width="16" height="19" viewBox="0 0 16 19" aria-hidden="true" style={{verticalAlign:'middle'}} fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8" cy="4.3" r="3.1"/><path d="M2 17v-2a6 6 0 0 1 12 0v2Z"/></svg>} {s.figure ? t('fgMove') : t('fgPlace')}</button>
             </div>
             <div className="perspective-title"><small>{t('p6HistoricalPerspective')}</small><button data-testid="choose-perspective" onClick={()=>open('persp')}>{perspective.shortName} <span>⌄</span></button></div>
@@ -703,7 +727,7 @@ export default function App() {
           </div>
           {compare && cmp && <CompareDock editSide={editSide} index={info} t={t} s={s} patch={patch} entries={cmp} names={names} onSelect={onSelect}
             single={!resA.features.size || !resB?.features.size} fog={fog} globe={globe} quiet={quiet} svg={world}
-            onQuiet={() => setQuiet(v => !v)} onFog={() => setFog(v => !v)} onGlobe={() => setGlobe(v => !v)}
+            onQuiet={() => setQuiet(v => !v)} onFog={() => setFog(v => !v)} onGlobe={toggleGlobe}
             fit={() => world ? setCam(home) : setFit(n => n + 1)} cite={cite} share={share} pause={() => setPlaying(false)}>
             <CompareKey t={t} theme={theme} overlay={!!overlay} nameA={perspective.shortName} nameB={perspB.shortName} yearA={displayYear(s.year)} yearB={displayYear(yearB)} entries={cmp} resA={resA} resB={resB} stylesA={stylesA} stylesB={stylesB} />
           </CompareDock>}
@@ -719,7 +743,7 @@ export default function App() {
                 <div key={h.id} className="recon-item" data-space={h.coordinateSpace}><strong>{h.title}</strong> <span className="badge">{t(`hg_${h.kind}` as Key)}</span>{h.diagram && <CosmologyDiagram t={t} d={h.diagram} title={h.title} />}<p>{h.basis}</p><p className="note warn">{h.caveat}</p></div>
               ))}
               <button className="linkish" onClick={() => goMode('worldview')}>{t('modeWorldview')} →</button>
-              <button className="linkish" onClick={() => setGallery(true)}>{t('gallery')} →</button>
+              <button className="linkish" onClick={openGallery}>{t('gallery')} →</button>
             </div>
           )}
           {toast && <div className="toast" role="status">{toast}</div>}
@@ -782,7 +806,7 @@ export default function App() {
               </div>
               <small>{noWebGL ? t('webglFallback') : automatic ? t('mapAutoHelp') : t('mapManualHelp')}</small>
               {proSwitch}
-            </> : <button data-testid="toggle-globe" aria-pressed={globe} onClick={()=>{setGlobe(!globe);setPanel(null)}}>{t('globe')}</button>}
+            </> : <button data-testid="toggle-globe" aria-pressed={globe} onClick={()=>{toggleGlobe();setPanel(null)}}>{t('globe')}</button>}
             {!world && <label className="map-option">
               <input type="checkbox" role="switch" data-testid="toggle-fog" checked={fog} onChange={e=>setFog(e.target.checked)}/>
               <span>{s.mode==='journey'?t('routeFog'):t('mapFog')}<small>{t('fogHint')}</small></span>
@@ -803,7 +827,7 @@ export default function App() {
           <button data-testid="open-scenarios" onClick={()=>open('roles')}>{panelTitle.roles}</button>
           <h3>{t('atlasCollection')}</h3>
           <button data-testid="open-worldview" onClick={()=>goMode('worldview')}>{t('modeWorldview')}</button>
-          <button data-testid="open-gallery" onClick={()=>{setPanel(null);setGallery(true)}}>{t('gallery')}</button>
+          <button data-testid="open-gallery" onClick={()=>{setPanel(null);openGallery()}}>{t('gallery')}</button>
           <button data-testid="open-wm" onClick={()=>{setPanel(null);patch({worldMapId:atlas.worldMapIndex?.[0]?.id??null,worldMapAnn:null})}}>{t('wmButton')}</button>
           <button data-testid="open-chains" onClick={()=>{setPanel(null);patch({chain:atlas.chainIndex?.[0]?.id??'tupaia-to-endeavour',chainStage:0})}}>{t('kcButton')}</button>
           <button onClick={()=>goMode('transmission')}>{t('modeTransmission')}</button>
@@ -820,7 +844,9 @@ export default function App() {
         }}/>}
         {panel==='roles'&&<><p>{t('p6ChooseARoleToExplore')}</p><div className="contents">{atlas.scenarioIndex?.map(r=><button key={r.id} data-testid={`role-${r.id}`} onClick={()=>{const years:Record<string,number>={'roman-reader-pliny':80,'red-sea-merchant-mariner':80,'florentine-factor-bardi':1340,'song-trade-inspector':1225,'mexica-pochteca':1500};setPanel(null);patch({scenario:'t~'+r.id+'~'+(years[r.id]??Math.round((r.validFrom+r.validTo)/2))+'~'+(r.id==='roman-reader-pliny'?'literate':'unspecified')+'~*~',scenarioB:null})}}>{r.title}<small>{displayYear(r.validFrom)} – {displayYear(r.validTo)}</small></button>)}
           <button data-testid="open-persona" onClick={()=>{setPanel(null);patch({persona:'medieval-peasants,1361,0,'})}}>{t('p6EarlierPersonalEvidenceIndex')}</button></div></>}
-        {panel==='settings'&&<div className="contents">{proSwitch}{!worldview && <SearchBox t={t} atlas={atlas} perspectiveId={s.perspectiveId} onPick={onSelect}/>}
+        {panel==='settings'&&<div className="contents">
+          <button data-testid="open-privacy" onClick={()=>{setPanel(null);setPrivacy(true)}}>{t('privacyTitle')}<small>{t('privacyStats')}</small></button>
+          {proSwitch}{!worldview && <SearchBox t={t} atlas={atlas} perspectiveId={s.perspectiveId} onPick={onSelect}/>}
           <Coordinates t={t} pos={s.figure} onPlace={point=>{
             if (!compare) { goMode('known'); setProjection('world'); setGlobe(false); setCam(home) }
             placeFigure(point)

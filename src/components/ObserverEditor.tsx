@@ -1,3 +1,4 @@
+import { analytics } from '../lib/analytics'
 import { useState } from 'react'
 import type { FigurePos } from '../lib/figure'
 import type { Lang, T } from '../i18n'
@@ -56,6 +57,7 @@ export default function ObserverEditor({ s, t, lang, data, side, resolved, updat
           {n && n.km <= 8 && v.figure && <button data-testid="move-nearby" onClick={() => {
             const to = { lat:n.lat, lon:n.lon }
             setMove({ side, from:v.figure!, to })
+            analytics.place(data, to)
             change({ figure: to, figureLock:null })
           }}>
             {t('fgGoNearest').replace('{km}', String(n.km))} · {n.lat.toFixed(4)}, {n.lon.toFixed(4)}
@@ -78,12 +80,12 @@ export default function ObserverEditor({ s, t, lang, data, side, resolved, updat
         </label>
         {v.figure && <small>{t('cmpChooseHint')}</small>}
         <div className="viewer-actions">
-          <YearField t={t} id="observer-year" year={v.year} onYear={year => change({year})} />
+          <YearField t={t} id="observer-year" year={v.year} onYear={year => { analytics.year(year); change({year}) }} />
           <label><input type="checkbox" checked={s.linkDates} onChange={() => update(old => ({
             ...old, linkDates: !old.linkDates, year: viewer(old,side).year, yearB: viewer(old,side).year,
           }))} />{t('linkDates')}</label>
         </div>
-        <label>{t('fgRole')}<select data-testid="observer-role" value={v.role} onChange={e => change({ role: e.target.value as RoleId })}>
+        <label>{t('fgRole')}<select data-testid="observer-role" value={v.role} onChange={e => { analytics.role(e.target.value); change({ role: e.target.value as RoleId }) }}>
           {ROLES.map(r => <option key={r} value={r}>{t(`fgRole_${r}`)}</option>)}
         </select></label>
         <label>{t('fgAccess')}<select data-testid="observer-access" value={v.access} onChange={e => change({ access: e.target.value as Viewer['access'] })}>

@@ -1,3 +1,4 @@
+import { analytics } from '../lib/analytics'
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Key, Lang, T } from '../i18n'
 import type { Loaded } from '../lib/data'
@@ -59,7 +60,7 @@ export function ComparePartner({ t, s, data, lang, b, patch, pause, editSide }: 
   const active = groups.local.filter(p => dated(p, year))
   const otherPeriods = [...groups.docs, ...groups.local.filter(p => p.id === s.compareB)].filter(p => !dated(p, year))
   const option = (p: Perspective) => <option value={p.id} key={p.id}>{p.shortName}</option>
-  const setB = (yearB: number) => patch({ linkDates: false, yearB })
+  const setB = (yearB: number) => { analytics.year(yearB); patch({ linkDates: false, yearB }) }
   return <>
     <div className="cmp-pick">
       <button className="observer-tab" data-testid="edit-B" aria-haspopup="dialog" aria-label={'B · '+t('cmpObservers')} onClick={() => editSide('B')}>B</button>

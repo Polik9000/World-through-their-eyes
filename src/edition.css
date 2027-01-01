@@ -422,3 +422,53 @@
 @media(max-width:370px){
   .edition[data-view=known] .stage .world-nav button {min-width:40px}
 }
+
+/* A non-modal choice in the notice row leaves map gestures and the clock available. */
+.edition .atlas-notices {grid-row:2;min-width:0;background:var(--panel2)}
+.edition.quiet .atlas-notices {display:none}
+.edition .privacy-prompt,.privacy-prompt>div,.privacy-choices {display:flex;align-items:center;justify-content:center;gap:8px}
+.edition .privacy-prompt {padding:3px 10px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
+.edition .privacy-prompt>div {flex:none}
+.edition .privacy-link {border:none;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--accent);padding:4px 6px}
+.edition .privacy-choices button {flex:1;min-width:96px;font-weight:600;background:var(--panel);color:var(--text);border:1px solid var(--muted)}
+.edition .privacy-choices button:hover {background:var(--text);color:var(--panel)}
+.edition :is(.privacy-choices,.privacy-prompt) button {min-height:44px;font-size:14px}
+.privacy-policy {max-width:62ch;line-height:1.55}
+.privacy-policy p {margin:8px 0 12px}
+.privacy-policy h3:first-child {margin-top:0}
+.privacy-policy [role=status] {font-weight:650;color:var(--ok)}
+.privacy-policy .privacy-choices {justify-content:start}
+.privacy-policy .privacy-choices button {max-width:220px}
+.privacy-policy a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:740px) {
+  .edition .privacy-prompt {flex-direction:column;gap:2px;font-size:13px;text-align:center;padding:5px 4px}
+  .edition .privacy-prompt :is(button,.privacy-link) {padding:4px 8px;font-size:13px;min-width:0}
+  .edition .privacy-prompt .privacy-choices button {min-width:83px}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .edition .privacy-prompt {flex-direction:row;font-size:12px;padding:2px 6px}
+  .edition .privacy-prompt button {min-height:36px}
+}
+@media (max-height:560px) {
+  .edition:has(.year-input:focus) .privacy-prompt {display:none}
+}
+.edition .privacy-link span {display:none}
+@media(min-width:1050px) {
+  .edition .atlas-notices:has(.privacy-prompt) {display:flex;align-items:center;justify-content:space-between;padding-inline:16px;border-bottom:1px solid var(--line)}
+  .edition .atlas-notices:has(.privacy-prompt) :is(.privacy-prompt,.banner) {border:none}
+}
+@media(max-width:710px) and (max-height:740px) {
+  .edition .privacy-prompt>span {display:none}
+  .edition .privacy-prompt {padding:3px 4px}
+  .edition .privacy-prompt .privacy-link {text-align:left;text-decoration:none}
+  .edition .privacy-link span {display:block;color:var(--text);font-weight:550}
+}
+@media(max-width:710px) and (orientation:portrait) and (max-height:710px) {
+  .edition:has(.privacy-prompt) .observer {max-height:clamp(86px,100cqh - 215px,196px)}
+  .edition:has(.privacy-prompt) .stage .legend-body {max-height:calc(100cqh - clamp(86px,100cqh - 215px,196px) - 52px)}
+  .edition:has(.privacy-prompt) .invitation {padding-block:7px}
+}
+@media(max-width:380px) and (max-height:740px) {
+  .edition:has(.privacy-prompt) .stage .world-nav {display:grid;grid-template-columns:repeat(2,40px)}
+  .edition:has(.privacy-prompt) .stage .world-nav button {border:none}
+}

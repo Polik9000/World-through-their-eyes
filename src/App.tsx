@@ -1,3 +1,6 @@
+import ItinerImport from './components/ItinerImport'
+import RouteCatalogue from './components/RouteCatalogue'
+import { loadDatedRoads, roadsAtYear, networks, surveys, surveyView, type Network, type Route } from './lib/roads'
 import { analytics } from './lib/analytics'
 import { Privacy, PrivacyPrompt, useConsent } from './components/Privacy'
 import { AtlasPanel, Icon } from './components/AtlasPanel'
@@ -427,10 +430,54 @@ export default function App() {
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
   }, [stepEvent, s.mode])
 
+  const [roadIds, setRoadIds] = useState<string[]>([])
+  const [dated,setDated] = useState<Route[]>()
+  const [roadError,setRoadError] = useState(false)
+  const [roadLimit,setRoadLimit] = useState(20)
+  const [imported,setImported] = useState<Network>()
+  const survey = s.mode==='known' && s.roads ? imported ?? surveys.find(n=>n.id===s.network) : undefined
+  const filteredSurvey = useMemo(()=>survey && surveyView(survey,s.evidence==='attested'),[survey,s.evidence])
+  const annual = !!s.roads && s.mode==='known' && !survey
+  const needsData = annual && s.evidence!=='attested' && s.year>=-300 && s.year<=400
+  useEffect(()=>{
+    if (!needsData || dated) return
+    let current=true
+    setRoadError(false)
+    loadDatedRoads().then(rows=>{if(current)setDated(rows)}).catch(()=>{if(current)setRoadError(true)})
+    return ()=>{current=false}
+  },[needsData,dated])
+  const network = useMemo(()=>filteredSurvey ?? (annual ? roadsAtYear(s.year,s.evidence==='attested',dated??[]) : undefined),
+    [filteredSurvey,annual,s.year,s.evidence,dated])
+  const selectRoads = (id?:string,local?:Network) => {
+    setImported(local)
+    patch({roads:true,network:id})
+  }
+  const activeNetwork = network
+  const roadLang = lang === 'cs' ? 0 : 1
+  const focusRoads = () => {
+    if (!activeNetwork?.routes.length) return
+    let west=180,east=-180,south=90,north=-90
+    for (const r of activeNetwork.routes) for (const [x,y] of r.path) {
+      west=Math.min(west,x); east=Math.max(east,x); south=Math.min(south,y); north=Math.max(north,y)
+    }
+    const pane = document.querySelector('.maps .pane')?.getBoundingClientRect()
+    const scale = Math.min((pane?.width || window.innerWidth)*0.68/(east-west),
+      (pane?.height || window.innerHeight)*0.45/(north-south))
+    setProjection('detail')
+    setFit(0)
+    setView({center:[(west+east)/2,(south+north)/2], zoom:Math.min(8,Math.log2(scale*360/512))})
+    setPanel(null)
+  }
+  useEffect(() => {
+    setRoadIds([])
+    setRoadLimit(20)
+  }, [network])
+  useEffect(()=>{ if (survey && !noWebGL) focusRoads() },[survey,noWebGL])
+
   // Two thresholds prevent switching back and forth near the boundary.
   // Wait for a pause in zooming and never replace the canvas during a drag.
   useEffect(() => {
-    if (!automatic || s.mode !== 'known' || noWebGL || projection === 'globe' || placing || panel) return
+    if (survey || !automatic || s.mode !== 'known' || noWebGL || projection === 'globe' || placing || panel) return
     if (projection === 'world' && cam.k < 9) return
     if (projection === 'detail' && !view) return
     const id = window.setTimeout(() => {
@@ -447,7 +494,7 @@ export default function App() {
       }
     }, 260)
     return () => clearTimeout(id)
-  }, [automatic, s.mode, noWebGL, globe, placing, panel, projection, cam, view])
+  }, [survey, automatic, s.mode, noWebGL, globe, placing, panel, projection, cam, view])
 
   if (error) return <div className="splash" role="alert"><p>{t('loadError')}</p><button onClick={() => location.reload()}>{t('retry')}</button></div>
   if (data && index && resA && !perspective) return <div className="splash" role="alert"><p>{t('unknownPerspective')}</p><button onClick={() => { location.hash = ''; location.reload() }}>{t('resetView')}</button></div>
@@ -506,7 +553,10 @@ export default function App() {
     onFigure: placeFigure, figureLabel: (compare ? 'A · ' : '') + t('fgFigure') }
   const primaryProps = !overlay ? aProps : placing && placeSide === 'B'
     ? { ...bProps, partner: aProps } : { ...aProps, partner: bProps }
-  const mapProps = { onWebGLUnavailable, ...primaryProps, fog, globe: s.mode === 'known' ? projection === 'globe' : globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.length ? hist.filter(isEarthReferenced) : NO_LAYERS, tx: tx.length ? tx : NO_LAYERS, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
+  const mapProps = { network: activeNetwork, onRoad: activeNetwork ? (ids: string[]) => {
+    setRoadIds(ids)
+    setPanel('layers')
+  } : undefined, onWebGLUnavailable, ...primaryProps, fog, globe: s.mode === 'known' ? projection === 'globe' : globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.length ? hist.filter(isEarthReferenced) : NO_LAYERS, tx: tx.length ? tx : NO_LAYERS, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
   const modeHint = t(MODES.find((m) => m.id === s.mode)!.hint)
   const jumpYear = (() => { const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return s.year < perspective.existsFrom ? cy[0] ?? perspective.existsFrom : cy[cy.length - 1] ?? perspective.existsTo })()
   const share = async () => {
@@ -696,7 +746,7 @@ export default function App() {
           <div className={`maps${compare && !overlay ? ' two' : ''}`}>
             <div className="pane">
               {compare && !overlay && <div className="pane-title">{caption('A', sideA)}</div>}
-              {world ? <World {...primaryProps} data={data} styles={stylesA} labels={labelsA} selected={s.featureId} onSelect={onSelect} cam={cam} onCam={setCam} lang={lang} title={perspective.name} frameKey={compare ? 'compare' : s.figure ? 'figure' : perspective.id} /> : <MapView key={lang} {...mapProps} fitPoints={compare ? [s.figure, bViewer.figure] : undefined} fitIds={compare ? [...stylesA.keys(), ...stylesB.keys()] : undefined} actual={s.mode === 'actual'} styles={stylesA} labels={labelsA} ariaLabel={t('p6MapAria').replace('{name}', perspective.name).replace('{year}', formatYear(s.year))} testId="map-a" />}
+              {world ? <World network={activeNetwork} onRoad={mapProps.onRoad} {...primaryProps} data={data} styles={stylesA} labels={labelsA} selected={s.featureId} onSelect={onSelect} cam={cam} onCam={setCam} lang={lang} title={perspective.name} frameKey={compare ? 'compare' : s.figure ? 'figure' : perspective.id} /> : <MapView key={lang} {...mapProps} fitPoints={compare ? [s.figure, bViewer.figure] : undefined} fitIds={compare ? [...stylesA.keys(), ...stylesB.keys()] : undefined} actual={s.mode === 'actual'} styles={stylesA} labels={labelsA} ariaLabel={t('p6MapAria').replace('{name}', perspective.name).replace('{year}', formatYear(s.year))} testId="map-a" />}
               {compare && <CompareGap t={t} side="A" missing={missing(sideA)} res={resA} perspective={perspective} jump={resA.exists || figureDrives ? null : jumpYear} onYear={setYear} />}
               {overlay && <CompareGap t={t} side="B" missing={missing(sideB)} res={resB} perspective={perspB} onYear={setBYear} />}
               {!compare && !resA.exists && s.mode !== 'actual' && (
@@ -798,6 +848,43 @@ export default function App() {
         {panel==='layers'&&<>
           {!compare && !worldview && <div className="display-options">
             {s.mode === 'known' ? <>
+              <label className="map-option">
+                <input type="checkbox" data-testid="toggle-roads" checked={!!s.roads}
+                  onChange={e => {setImported(undefined);patch({roads:e.target.checked,network:undefined})}}/>
+                <span><strong>{lang === 'cs' ? 'Historické cesty a plavby' : 'Historical roads and sea routes'}</strong>
+                  <small>{survey?.title[roadLang] ?? (lang === 'cs' ? 'Všechny oblasti podle roku' : 'All regions by year')}</small>
+                </span>
+              </label>
+              {needsData && !dated && <small role="status">{roadError ? (lang==='cs'?'Římské cesty se nepodařilo načíst.':'Roman roads failed to load.') : (lang==='cs'?'Načítám cesty…':'Loading roads…')}</small>}
+              {survey && <button onClick={()=>selectRoads()}>{lang==='cs'?'Zpět k roku':'Return to year'} {formatYear(s.year)}</button>}
+              {s.roads && (!network ? <div className="road-details">
+                <small>{lang === 'cs' ? 'Pro tento rok zatím nemáme trasy.' : 'No routes available for this year.'}</small>
+                {networks.map(n => <p key={n.id}>{n.title[roadLang]} · {formatYear(n.years[0])} – {formatYear(n.years[1])}</p>)}
+              </div> :
+                <div className="road-details" data-network={network.id} data-points={network.routes.every(r=>r.pointsOnly)}>
+                  <strong>{network.routes.filter(r=>!r.pointsOnly).length} {lang==='cs'?'úseků':'segments'} · {network.routes.filter(r=>r.pointsOnly).length} {lang==='cs'?'záznamů míst':'place records'}</strong>
+                  {needsData && <small>{lang==='cs'?'U římských cest odhadujeme trvání od konce období výstavby do hranice modelu v roce 400. Provoz v konkrétním roce není ověřen.':'Roman roads are assumed to persist from the end of their construction period to the model cutoff in 400 CE. Use in any particular year is unverified.'}</small>}
+                  {!noWebGL && <button onClick={focusRoads}>{lang === 'cs' ? 'Přiblížit trasy' : 'Zoom to routes'}</button>}
+                  <p>{!survey && <>{formatYear(network.years[0])} – {formatYear(network.years[1])} · </>}{network.purpose[roadLang]}</p>
+                  {network.routes.some(r=>r.credit) && <small>{lang==='cs'?'Zelená plná čára označuje geometrii hodnocenou Itiner-e jako jistou. Výběr a převod WTTE, 2. 1. 2027.':'Solid green marks geometry rated Certain by Itiner-e. WTTE selection and conversion, 2027-01-02.'} <a href="https://itiner-e.org/about" target="_blank" rel="noopener noreferrer">Itiner-e © 2024 Brughmans, Pažout, de Soto &amp; Bjerregaard Vahlstrup</a></small>}
+                  {!network.routes.length && <small>{lang==='cs'?'V tomto režimu nejsou dostupné žádné úseky.':'No segments available in this mode.'}</small>}
+                  <small>{lang === 'cs'
+                    ? 'Jde o historické souvislosti, nikoli osobní znalosti. Body jsou orientační. Přerušované čáry jsou rekonstrukce. Roky vymezují ukázku, nikoli dobu provozu.'
+                    : 'Historical context only. Personal knowledge is unknown. Points are approximate and dashed lines are reconstructions. Dates delimit examples, not operation.'}</small>
+                  {!!roadIds.length && <button onClick={()=>setRoadIds([])}>{lang==='cs'?'Všechny záznamy':'All records'}</button>}
+                  {network.routes.filter(r=>!roadIds.length || roadIds.includes(r.id)).slice(0,roadLimit).map(r => <details key={r.id} open={roadIds.length>0 || network.routes.length<5}>
+                    <summary>{r.name}{r.years && ` (${formatYear(r.years[0])} – ${formatYear(r.years[1])})`} · {r.certain ? 'Certain' : r.pointsOnly ? (lang === 'cs'?'jen body':'points only') : (lang === 'cs'?'odhad':'estimate')}</summary>
+                    <a target="_blank" rel="noopener noreferrer" href={r.url}>{r.source} ↗</a>
+                    {r.credit && <small>{r.credit} · {r.bibliography} {r.related?.join(', ')} {r.license?.startsWith('CC BY') ? <a href={'https://creativecommons.org/licenses/by/'+r.license.slice(6)+'/'}>{r.license}</a> : r.license}</small>}
+                  </details>)}
+                  {!roadIds.length && roadLimit<network.routes.length && <button onClick={()=>setRoadLimit(v=>v+30)}>{lang==='cs'?'Další záznamy':'More records'}</button>}
+                </div>)}
+              {s.roads && <details><summary>{lang==='cs'?'Nedatované vrstvy a katalog':'Undated layers and catalogue'}</summary>
+              <div className="map-choice">
+                {surveys.map(n=><button key={n.id} aria-pressed={survey===n} onClick={()=>selectRoads(n.id)}>{n.title[roadLang]}</button>)}
+              </div>
+              <ItinerImport cs={lang==='cs'} onView={n=>selectRoads(undefined,n)}/>
+              <RouteCatalogue cs={lang === 'cs'}/></details>}
               <div className="map-choice" role="group" aria-label={t('mapAppearance')}>
                 <button aria-pressed={automatic && !noWebGL} data-testid="projection-auto" disabled={noWebGL} onClick={()=>pickProjection('auto')}>{t('mapAuto')}</button>
                 <button aria-pressed={world && (!automatic || noWebGL)} data-testid="projection-world" onClick={()=>pickProjection('world')}>{t('mapWorld')}</button>

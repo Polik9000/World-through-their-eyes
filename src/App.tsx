@@ -1,4 +1,4 @@
-import { localRoads, roads } from './lib/roads'
+import { localNetworks, networks } from './lib/roads'
 import { analytics } from './lib/analytics'
 import { Privacy, PrivacyPrompt, useConsent } from './components/Privacy'
 import { AtlasPanel, Icon } from './components/AtlasPanel'
@@ -429,18 +429,27 @@ export default function App() {
   }, [stepEvent, s.mode])
 
   const [roadIndex, setRoadIndex] = useState(-1)
-  const roadsAvailable = localRoads(s)
-  const showRoads = !!s.roads && roadsAvailable && !noWebGL
+  const available = localNetworks(s)
+  const network = available.find(n => n.id === s.network) ?? available[0]
+  const activeNetwork = s.roads && !noWebGL ? network : undefined
+  const roadLang = lang === 'cs' ? 0 : 1
   const focusRoads = () => {
+    if (!activeNetwork) return
+    const points = activeNetwork.routes.flatMap(r => r.path)
+    const xs = points.map(p => p[0]), ys = points.map(p => p[1])
+    const west = Math.min(...xs), east = Math.max(...xs), south = Math.min(...ys), north = Math.max(...ys)
+    const pane = document.querySelector('.maps .pane')?.getBoundingClientRect()
+    const scale = Math.min((pane?.width || window.innerWidth)*0.68/(east-west),
+      (pane?.height || window.innerHeight)*0.45/(north-south))
     setProjection('detail')
     setFit(0)
-    setView({center:[-72.064,-13.532], zoom:8})
+    setView({center:[(west+east)/2,(south+north)/2], zoom:Math.min(8,Math.log2(scale*360/512))})
     setPanel(null)
   }
   useEffect(() => {
     setRoadIndex(-1)
-    if (showRoads) focusRoads()
-  }, [showRoads])
+    if (activeNetwork) focusRoads()
+  }, [activeNetwork])
 
   // Two thresholds prevent switching back and forth near the boundary.
   // Wait for a pause in zooming and never replace the canvas during a drag.
@@ -521,7 +530,7 @@ export default function App() {
     onFigure: placeFigure, figureLabel: (compare ? 'A · ' : '') + t('fgFigure') }
   const primaryProps = !overlay ? aProps : placing && placeSide === 'B'
     ? { ...bProps, partner: aProps } : { ...aProps, partner: bProps }
-  const mapProps = { onRoad: showRoads ? (index: number) => {
+  const mapProps = { network: activeNetwork, onRoad: activeNetwork ? (index: number) => {
     setRoadIndex(index)
     setPanel('layers')
   } : undefined, onWebGLUnavailable, ...primaryProps, fog, globe: s.mode === 'known' ? projection === 'globe' : globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.length ? hist.filter(isEarthReferenced) : NO_LAYERS, tx: tx.length ? tx : NO_LAYERS, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
@@ -819,23 +828,25 @@ export default function App() {
               <label className="map-option">
                 <input type="checkbox" data-testid="toggle-roads" checked={!!s.roads}
                   onChange={e => patch({roads:e.target.checked})}/>
-                <span><strong>Qhapaq Ñan · {lang === 'cs' ? 'Incké cesty' : 'Inca roads'}</strong>
-                  <small>{lang === 'cs' ? 'Okolí Cusca · 1450–1532 · detail mapy' : 'Around Cusco · 1450–1532 · detail map'}</small>
+                <span><strong>{lang === 'cs' ? 'Historické cesty a plavby' : 'Historical roads and sea routes'}</strong>
+                  <small>{network?.title[roadLang] ?? (lang === 'cs' ? 'Podle místa a roku' : 'By place and year')}</small>
                 </span>
               </label>
-              {s.roads && (!roadsAvailable ? <small>{lang === 'cs'
-                ? 'Umísti pozorovatele poblíž Cusca nebo vyber Inky bez postavičky a nastav rok 1450–1532.'
-                : 'Place the observer near Cusco or select the Inca without a pin and choose 1450–1532.'}</small> :
-                <div className="road-details">
-                  {!noWebGL && <button onClick={focusRoads}>{lang === 'cs' ? 'Přiblížit cesty' : 'Zoom to roads'}</button>}
-                  <p>{lang === 'cs'
-                    ? 'Přerušovaná čára značí přibližný koridor, body dnešní orientační místa. Cesty sloužily správě říše a přepravě. Období 1450–1532 je odhad pro zobrazení. Prameny nedokládají přesnou trasu v daném roce ani znalosti pozorovatele.'
-                    : 'Dashes mark approximate corridors, dots modern reference places. Roads supported administration and transport. The 1450–1532 display window is an estimate. Sources establish neither the exact alignment that year nor observer knowledge.'}</p>
-                  {roads.map((r,i) => <details key={r.record} open={roadIndex === i || roadIndex === -1}>
-                    <summary>Cusco – {r.via} – {r.to}</summary>
-                    <a target="_blank" rel="noopener noreferrer" href={'https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha='+r.record}>
-                      {lang === 'cs' ? 'Popis úseku' : 'Segment description'} · MINCETUR {r.record} ↗
-                    </a>
+              {s.roads && (!network ? <div className="road-details">
+                <small>{lang === 'cs' ? 'Pro tuto polohu a rok zatím chybí trasy. Vyzkoušej některou z oblastí.' : 'No routes for this location and year. Try one of these regions.'}</small>
+                {networks.map(n => <p key={n.id}>{n.title[roadLang]} · {formatYear(n.years[0])} – {formatYear(n.years[1])}</p>)}
+              </div> :
+                <div className="road-details" data-network={network.id}>
+                  {available.length > 1 && <div className="map-choice">{available.map(n =>
+                    <button key={n.id} aria-pressed={network === n} onClick={() => patch({network:n.id})}>{n.title[roadLang]}</button>)}</div>}
+                  {!noWebGL && <button onClick={focusRoads}>{lang === 'cs' ? 'Přiblížit trasy' : 'Zoom to routes'}</button>}
+                  <p>{formatYear(network.years[0])} – {formatYear(network.years[1])} · {network.purpose[roadLang]}</p>
+                  <small>{lang === 'cs'
+                    ? 'Přerušovaná čára značí přibližný koridor, body jeho konce. Období je odhad pro zobrazení. Přesná trasa v daném roce ani znalost pozorovatele nejsou doloženy.'
+                    : 'Dashes mark approximate corridors, dots their endpoints. Dates are display estimates. Neither exact alignments that year nor observer knowledge are established.'}</small>
+                  {network.routes.map((r,i) => <details key={r.name} open={roadIndex === i || roadIndex === -1}>
+                    <summary>{r.name}</summary>
+                    <a target="_blank" rel="noopener noreferrer" href={r.url}>{r.source} ↗</a>
                   </details>)}
                 </div>)}
               <div className="map-choice" role="group" aria-label={t('mapAppearance')}>

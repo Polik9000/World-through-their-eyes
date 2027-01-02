@@ -1,4 +1,4 @@
-import { roadFeatures } from '../lib/roads'
+import { roadFeatures, type Network } from '../lib/roads'
 import type { FigureProps } from './World'
 import { mountWash } from '../lib/washTiles'
 import { msg } from '../lib/messages'
@@ -21,6 +21,7 @@ export interface JourneyMapView {
   stopLabel: (presence: string, disputed: boolean) => string; travellerLabel: string
 }
 interface Props {
+  network?: Network
   onRoad?: (index: number) => void
   onWebGLUnavailable: () => void
   data: Loaded; theme: Theme; actual: boolean; fog?: boolean; globe?: boolean
@@ -403,22 +404,22 @@ export default function MapView(p: Props) {
     ;(map.getSource('txpts') as maplibregl.GeoJSONSource).setData({ type: 'FeatureCollection', features: pts })
   }, [p.tx, ready])
 
-  const showRoads = !!p.onRoad
+  const network = p.network
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !ready || !showRoads) return
-    map.addSource('roads', {type:'geojson', data:roadFeatures, tolerance:0})
+    if (!map || !ready || !network) return
+    map.addSource('roads', {type:'geojson', data:roadFeatures(network), tolerance:0})
     map.addLayer({id:'roads-hit', source:'roads', type:'line', paint:{'line-width':20,'line-opacity':0}})
     map.addLayer({id:'roads-line', source:'roads', type:'line', paint:{
-      'line-width':3, 'line-color':'#bd411a', 'line-dasharray':[2,1.3]}})
+      'line-width':3, 'line-color':network.id === 'sea' ? '#006d91' : '#bd411a', 'line-dasharray':[2,1.3]}})
     map.addLayer({id:'roads-nodes', source:'roads', type:'circle', paint:{
-      'circle-radius':5, 'circle-color':'#bd411a', 'circle-stroke-width':2, 'circle-stroke-color':'white'}})
+      'circle-radius':5, 'circle-color':network.id === 'sea' ? '#006d91' : '#bd411a', 'circle-stroke-width':2, 'circle-stroke-color':'white'}})
     return () => {
       if (mapRef.current !== map) return
       for (const id of ['roads-nodes','roads-line','roads-hit']) map.removeLayer(id)
       map.removeSource('roads')
     }
-  }, [ready, showRoads])
+  }, [ready, network])
 
   // ---- journey: route legs (geometry), place markers and traveller (DOM, keyboard-focusable) ----
   useEffect(() => {

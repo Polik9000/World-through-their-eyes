@@ -1,3 +1,4 @@
+import { networks } from './roads'
 import { linkable, viewer, type Lens, type Link } from './comparison'
 import { isValidYear, MIN_YEAR, MAX_YEAR } from './years'
 import { encodePos, parsePos, type FigurePos } from './figure'
@@ -25,6 +26,7 @@ export interface AppState {
   figureLock: string | null
   /** `reconstruction` (default): documented + modelled estimates, clearly distinguished. `attested`: only documented knowledge (strict research mode). */
   roads?: boolean
+  network?: string
   diffusion?: boolean
   evidence: Evidence
   access: import('./local').AccessScenario
@@ -73,7 +75,7 @@ export function encodeState(s: AppState): string {
   if (s.scenario) { p.set('sc', s.scenario); if (s.scenarioB) p.set('scb', s.scenarioB) }
   if (s.chain) { p.set('ch', s.chain); if (s.chainStage > 0) p.set('chs', String(s.chainStage)) }
   if (s.story) { p.set('st', s.story); if (s.storyStep) p.set('ss', String(s.storyStep)) }
-  if (s.roads) p.set('roads','1')
+  if (s.roads) p.set('roads',s.network || '1')
   if (s.diffusion) p.set('kd','1')
   if (s.access && s.access !== 'baseline') p.set('access',s.access)
   if (s.evidence !== DEFAULT_EVIDENCE) p.set('ev', s.evidence)
@@ -126,7 +128,9 @@ export function decodeState(hash: string): Partial<AppState> {
     const role = p.get('rl')
     if (isRole(role)) out.role = role
   }
-  if (p.get('roads') === '1') out.roads = true
+  const network = networks.find(n => n.id === p.get('roads'))
+  if (network) out.network = network.id
+  if (network || p.get('roads') === '1') out.roads = true
   if (p.get('kd') === '1') out.diffusion = true
   const access = p.get('access')
   if (access === 'connected' || access === 'restricted') out.access = access

@@ -1,3 +1,4 @@
+import { localRoads, roads } from './lib/roads'
 import { analytics } from './lib/analytics'
 import { Privacy, PrivacyPrompt, useConsent } from './components/Privacy'
 import { AtlasPanel, Icon } from './components/AtlasPanel'
@@ -427,6 +428,20 @@ export default function App() {
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
   }, [stepEvent, s.mode])
 
+  const [roadIndex, setRoadIndex] = useState(-1)
+  const roadsAvailable = localRoads(s)
+  const showRoads = !!s.roads && roadsAvailable && !noWebGL
+  const focusRoads = () => {
+    setProjection('detail')
+    setFit(0)
+    setView({center:[-72.064,-13.532], zoom:8})
+    setPanel(null)
+  }
+  useEffect(() => {
+    setRoadIndex(-1)
+    if (showRoads) focusRoads()
+  }, [showRoads])
+
   // Two thresholds prevent switching back and forth near the boundary.
   // Wait for a pause in zooming and never replace the canvas during a drag.
   useEffect(() => {
@@ -506,7 +521,10 @@ export default function App() {
     onFigure: placeFigure, figureLabel: (compare ? 'A · ' : '') + t('fgFigure') }
   const primaryProps = !overlay ? aProps : placing && placeSide === 'B'
     ? { ...bProps, partner: aProps } : { ...aProps, partner: bProps }
-  const mapProps = { onWebGLUnavailable, ...primaryProps, fog, globe: s.mode === 'known' ? projection === 'globe' : globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.length ? hist.filter(isEarthReferenced) : NO_LAYERS, tx: tx.length ? tx : NO_LAYERS, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
+  const mapProps = { onRoad: showRoads ? (index: number) => {
+    setRoadIndex(index)
+    setPanel('layers')
+  } : undefined, onWebGLUnavailable, ...primaryProps, fog, globe: s.mode === 'known' ? projection === 'globe' : globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.length ? hist.filter(isEarthReferenced) : NO_LAYERS, tx: tx.length ? tx : NO_LAYERS, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
   const modeHint = t(MODES.find((m) => m.id === s.mode)!.hint)
   const jumpYear = (() => { const cy = changeYears(index, perspective.id).filter((c) => c >= perspective.existsFrom && c <= perspective.existsTo); return s.year < perspective.existsFrom ? cy[0] ?? perspective.existsFrom : cy[cy.length - 1] ?? perspective.existsTo })()
   const share = async () => {
@@ -798,6 +816,28 @@ export default function App() {
         {panel==='layers'&&<>
           {!compare && !worldview && <div className="display-options">
             {s.mode === 'known' ? <>
+              <label className="map-option">
+                <input type="checkbox" data-testid="toggle-roads" checked={!!s.roads}
+                  onChange={e => patch({roads:e.target.checked})}/>
+                <span><strong>Qhapaq Ñan · {lang === 'cs' ? 'Incké cesty' : 'Inca roads'}</strong>
+                  <small>{lang === 'cs' ? 'Okolí Cusca · 1450–1532 · detail mapy' : 'Around Cusco · 1450–1532 · detail map'}</small>
+                </span>
+              </label>
+              {s.roads && (!roadsAvailable ? <small>{lang === 'cs'
+                ? 'Umísti pozorovatele poblíž Cusca nebo vyber Inky bez postavičky a nastav rok 1450–1532.'
+                : 'Place the observer near Cusco or select the Inca without a pin and choose 1450–1532.'}</small> :
+                <div className="road-details">
+                  {!noWebGL && <button onClick={focusRoads}>{lang === 'cs' ? 'Přiblížit cesty' : 'Zoom to roads'}</button>}
+                  <p>{lang === 'cs'
+                    ? 'Přerušovaná čára značí přibližný koridor, body dnešní orientační místa. Cesty sloužily správě říše a přepravě. Období 1450–1532 je odhad pro zobrazení. Prameny nedokládají přesnou trasu v daném roce ani znalosti pozorovatele.'
+                    : 'Dashes mark approximate corridors, dots modern reference places. Roads supported administration and transport. The 1450–1532 display window is an estimate. Sources establish neither the exact alignment that year nor observer knowledge.'}</p>
+                  {roads.map((r,i) => <details key={r.record} open={roadIndex === i || roadIndex === -1}>
+                    <summary>Cusco – {r.via} – {r.to}</summary>
+                    <a target="_blank" rel="noopener noreferrer" href={'https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha='+r.record}>
+                      {lang === 'cs' ? 'Popis úseku' : 'Segment description'} · MINCETUR {r.record} ↗
+                    </a>
+                  </details>)}
+                </div>)}
               <div className="map-choice" role="group" aria-label={t('mapAppearance')}>
                 <button aria-pressed={automatic && !noWebGL} data-testid="projection-auto" disabled={noWebGL} onClick={()=>pickProjection('auto')}>{t('mapAuto')}</button>
                 <button aria-pressed={world && (!automatic || noWebGL)} data-testid="projection-world" onClick={()=>pickProjection('world')}>{t('mapWorld')}</button>

@@ -1,3 +1,4 @@
+import { roadFeatures } from '../lib/roads'
 import type { FigureProps } from './World'
 import { mountWash } from '../lib/washTiles'
 import { msg } from '../lib/messages'
@@ -20,6 +21,7 @@ export interface JourneyMapView {
   stopLabel: (presence: string, disputed: boolean) => string; travellerLabel: string
 }
 interface Props {
+  onRoad?: (index: number) => void
   onWebGLUnavailable: () => void
   data: Loaded; theme: Theme; actual: boolean; fog?: boolean; globe?: boolean
   styles: Map<string, FeatureStyle>; labels: Map<string, string>
@@ -192,6 +194,10 @@ export default function MapView(p: Props) {
     map.on('click', (e) => {
       const L = live.current
       if (L.placing && L.onFigure) { L.onFigure({ lon: e.lngLat.wrap().lng, lat: Math.max(-85, Math.min(85, e.lngLat.lat)) }); return }
+      if (L.onRoad && map.getLayer('roads-hit')) {
+        const [road] = map.queryRenderedFeatures(e.point, {layers:['roads-nodes','roads-hit']})
+        if (road) { L.onRoad(Number(road.properties.index)); return }
+      }
       const tx = map.queryRenderedFeatures(e.point, { layers: ['tx-hit'] })
       if (tx.length) { L.onSelectTx(String(tx[0].properties!.id)); return }
       const jr = map.queryRenderedFeatures(e.point, { layers: ['jroute-hit'] })
@@ -396,6 +402,23 @@ export default function MapView(p: Props) {
     ;(map.getSource('tx') as maplibregl.GeoJSONSource).setData({ type: 'FeatureCollection', features: lines })
     ;(map.getSource('txpts') as maplibregl.GeoJSONSource).setData({ type: 'FeatureCollection', features: pts })
   }, [p.tx, ready])
+
+  const showRoads = !!p.onRoad
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready || !showRoads) return
+    map.addSource('roads', {type:'geojson', data:roadFeatures, tolerance:0})
+    map.addLayer({id:'roads-hit', source:'roads', type:'line', paint:{'line-width':20,'line-opacity':0}})
+    map.addLayer({id:'roads-line', source:'roads', type:'line', paint:{
+      'line-width':3, 'line-color':'#bd411a', 'line-dasharray':[2,1.3]}})
+    map.addLayer({id:'roads-nodes', source:'roads', type:'circle', paint:{
+      'circle-radius':5, 'circle-color':'#bd411a', 'circle-stroke-width':2, 'circle-stroke-color':'white'}})
+    return () => {
+      if (mapRef.current !== map) return
+      for (const id of ['roads-nodes','roads-line','roads-hit']) map.removeLayer(id)
+      map.removeSource('roads')
+    }
+  }, [ready, showRoads])
 
   // ---- journey: route legs (geometry), place markers and traveller (DOM, keyboard-focusable) ----
   useEffect(() => {

@@ -472,3 +472,8 @@
   .edition:has(.privacy-prompt) .stage .world-nav {display:grid;grid-template-columns:repeat(2,40px)}
   .edition:has(.privacy-prompt) .stage .world-nav button {border:none}
 }
+
+.road-details { font-size: .9rem; line-height: 1.45; }
+.road-details summary { cursor: pointer; padding: .5rem 0; font-weight: 600; }
+.road-details a { color: inherit; text-decoration: underline; }
+.road-details p::before { content: ''; display: inline-block; width: 2rem; margin: 0 .4rem .2rem 0; border-top: 3px dashed #bd411a; }

@@ -1,0 +1,595 @@
+{
+  "sources": {
+    "AND12": "https://whc.unesco.org/en/list/1459/maps/",
+    "IB": "https://zadborda.com/wp-content/uploads/2023/11/Itinerarium-Burd.pdf#page=1",
+    "PM": "https://en.wikisource.org/wiki/Periplus_of_the_Erythraean_Sea",
+    "SIL2": "https://depts.washington.edu/silkroad/texts/hhshu/notes2.html",
+    "SIL3": "https://peachv.org/images/Steppe/SteppeSogdianDiasporaSkaff.pdf"
+  },
+  "entries": [
+    {
+      "id": "inca-1459-001",
+      "group": "inca",
+      "name": "Quebrada Grande – Las Escaleras",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-001"
+    },
+    {
+      "id": "inca-1459-004",
+      "group": "inca",
+      "name": "Las Peras – Sauzalito",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-004"
+    },
+    {
+      "id": "inca-1459-008",
+      "group": "inca",
+      "name": "Los Corrales – Las Pircas",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-008"
+    },
+    {
+      "id": "inca-1459-009",
+      "group": "inca",
+      "name": "Angualasto – Colangüil",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-009"
+    },
+    {
+      "id": "inca-1459-011",
+      "group": "inca",
+      "name": "Ciénaga de Yalguaraz – San Alberto",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-011"
+    },
+    {
+      "id": "inca-1459-016",
+      "group": "inca",
+      "name": "Kallamarka – Apacheta",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-016"
+    },
+    {
+      "id": "inca-1459-018",
+      "group": "inca",
+      "name": "Socoroma – Tantalcollo",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-018"
+    },
+    {
+      "id": "inca-1459-019",
+      "group": "inca",
+      "name": "Tantalcollo – Zapahuira",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-019"
+    },
+    {
+      "id": "inca-1459-021",
+      "group": "inca",
+      "name": "Tambo Incahuasi – Incahuasi Norte",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-021"
+    },
+    {
+      "id": "inca-1459-022",
+      "group": "inca",
+      "name": "Incahuasi Norte – Lasana Norte",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-022"
+    },
+    {
+      "id": "inca-1459-023",
+      "group": "inca",
+      "name": "Lasana Norte – Los Chorros",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-023"
+    },
+    {
+      "id": "inca-1459-024",
+      "group": "inca",
+      "name": "Los Chorros – Bajada Lasana",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-024"
+    },
+    {
+      "id": "inca-1459-025",
+      "group": "inca",
+      "name": "Bajada Lasana – Lasana",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-025"
+    },
+    {
+      "id": "inca-1459-026",
+      "group": "inca",
+      "name": "Cupo – Topain",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-026"
+    },
+    {
+      "id": "inca-1459-029",
+      "group": "inca",
+      "name": "Tambo de Camar – Llano Camar",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-029"
+    },
+    {
+      "id": "inca-1459-030",
+      "group": "inca",
+      "name": "Llano Camar – Camar Sur",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-030"
+    },
+    {
+      "id": "inca-1459-031",
+      "group": "inca",
+      "name": "Camar Sur – Pampa Algarrobilla",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-031"
+    },
+    {
+      "id": "inca-1459-032",
+      "group": "inca",
+      "name": "Pampa Algarrobilla – Peine Norte",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-032"
+    },
+    {
+      "id": "inca-1459-033",
+      "group": "inca",
+      "name": "Peine Norte – Tambillo Verde",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-033"
+    },
+    {
+      "id": "inca-1459-035",
+      "group": "inca",
+      "name": "Portal del Inca – Llano San Juan",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-035"
+    },
+    {
+      "id": "inca-1459-036",
+      "group": "inca",
+      "name": "Llano San Juan – Llanada San Juan",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-036"
+    },
+    {
+      "id": "inca-1459-037",
+      "group": "inca",
+      "name": "Llanada San Juan – Quebrada La Sal",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-037"
+    },
+    {
+      "id": "inca-1459-038",
+      "group": "inca",
+      "name": "Quebrada La Sal – Tambo La Sal",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-038"
+    },
+    {
+      "id": "inca-1459-047",
+      "group": "inca",
+      "name": "Cerro Vicuña – Quebrada La Tuna",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-047"
+    },
+    {
+      "id": "inca-1459-050",
+      "group": "inca",
+      "name": "Casa de Domeyko – Finca Chañaral",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-050"
+    },
+    {
+      "id": "inca-1459-063",
+      "group": "inca",
+      "name": "Mariscal Sucre – El Tambo",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-063"
+    },
+    {
+      "id": "inca-1459-064",
+      "group": "inca",
+      "name": "La Paz – Quebrada Tupala",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-064"
+    },
+    {
+      "id": "inca-1459-065",
+      "group": "inca",
+      "name": "Loma Virgen – Chiquito",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-065"
+    },
+    {
+      "id": "inca-1459-066",
+      "group": "inca",
+      "name": "Juan Montalvo – Cabuyal",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-066"
+    },
+    {
+      "id": "inca-1459-067",
+      "group": "inca",
+      "name": "Pimán – Caranqui",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-067"
+    },
+    {
+      "id": "inca-1459-068",
+      "group": "inca",
+      "name": "Campana Pucará – Quitoloma",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-068"
+    },
+    {
+      "id": "inca-1459-069",
+      "group": "inca",
+      "name": "Achupallas – Ingapirca",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-069"
+    },
+    {
+      "id": "inca-1459-071",
+      "group": "inca",
+      "name": "El Tambo – Honorato Vásquez",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-071"
+    },
+    {
+      "id": "inca-1459-072",
+      "group": "inca",
+      "name": "Cerro de Cojitambo (Loma Curiquinga) – Rumiurco",
+      "year": null,
+      "source": "AND12",
+      "locator": "1459-072"
+    },
+    {
+      "id": "sil-add-1",
+      "group": "silk",
+      "name": "Tingzhou – Turfan",
+      "year": 648,
+      "source": "SIL3",
+      "locator": "508 · 84–85"
+    },
+    {
+      "id": "sil-add-2",
+      "group": "silk",
+      "name": "Luntai – Turfan",
+      "year": 733,
+      "source": "SIL3",
+      "locator": "508 · 84–85"
+    },
+    {
+      "id": "sil-add-3",
+      "group": "silk",
+      "name": "Kashgar – Ferghana",
+      "year": null,
+      "source": "SIL2",
+      "locator": "Kangju · Kashgar – Merv"
+    },
+    {
+      "id": "sil-add-4",
+      "group": "silk",
+      "name": "Ferghana – Samarkand",
+      "year": null,
+      "source": "SIL2",
+      "locator": "Kangju · Kashgar – Merv"
+    },
+    {
+      "id": "sil-add-5",
+      "group": "silk",
+      "name": "Samarkand – Bukhara",
+      "year": null,
+      "source": "SIL2",
+      "locator": "Kangju · Kashgar – Merv"
+    },
+    {
+      "id": "sil-add-6",
+      "group": "silk",
+      "name": "Bukhara – Merv",
+      "year": null,
+      "source": "SIL2",
+      "locator": "Kangju · Kashgar – Merv"
+    },
+    {
+      "id": "roman-itinerary-41",
+      "group": "roman-itinerary",
+      "name": "Burdigala – Stomatas – Sirione – Vasatas",
+      "year": 333,
+      "source": "IB",
+      "locator": "549–550"
+    },
+    {
+      "id": "roman-itinerary-42",
+      "group": "roman-itinerary",
+      "name": "Vasatas – Tres Arbores – Oscineio – Scittio – Elusa",
+      "year": 333,
+      "source": "IB",
+      "locator": "550"
+    },
+    {
+      "id": "roman-itinerary-43",
+      "group": "roman-itinerary",
+      "name": "Elusa – Vanesia – Auscius",
+      "year": 333,
+      "source": "IB",
+      "locator": "550"
+    },
+    {
+      "id": "roman-itinerary-44",
+      "group": "roman-itinerary",
+      "name": "Auscius – Ad Sextum – Hungunuerro – Bucconis – Ad Iouem – Tholosa",
+      "year": 333,
+      "source": "IB",
+      "locator": "550–551"
+    },
+    {
+      "id": "roman-itinerary-45",
+      "group": "roman-itinerary",
+      "name": "Tholosa – Ad Nonum – Ad Vicesimum – Elusione – Sostomago – Hebromago – Cedros – Carcassone",
+      "year": 333,
+      "source": "IB",
+      "locator": "551"
+    },
+    {
+      "id": "roman-itinerary-46",
+      "group": "roman-itinerary",
+      "name": "Carcassone – Tricensimum – Hosuerbas – Narbone",
+      "year": 333,
+      "source": "IB",
+      "locator": "551–552"
+    },
+    {
+      "id": "roman-itinerary-47",
+      "group": "roman-itinerary",
+      "name": "Narbone – Beterris",
+      "year": 333,
+      "source": "IB",
+      "locator": "552"
+    },
+    {
+      "id": "roman-itinerary-48",
+      "group": "roman-itinerary",
+      "name": "Beterris – Cessarone – Foro Domiti – Sostantione – Ambrosi – Nemauso",
+      "year": 333,
+      "source": "IB",
+      "locator": "552"
+    },
+    {
+      "id": "roman-itinerary-49",
+      "group": "roman-itinerary",
+      "name": "Nemauso – Ponte Aerarium – Arelate",
+      "year": 333,
+      "source": "IB",
+      "locator": "552–553"
+    },
+    {
+      "id": "roman-itinerary-50",
+      "group": "roman-itinerary",
+      "name": "Arelate – Arnagine – Bellinto – Auenione",
+      "year": 333,
+      "source": "IB",
+      "locator": "553"
+    },
+    {
+      "id": "roman-itinerary-51",
+      "group": "roman-itinerary",
+      "name": "Auenione – Cypresseta – Arausione",
+      "year": 333,
+      "source": "IB",
+      "locator": "553"
+    },
+    {
+      "id": "roman-itinerary-52",
+      "group": "roman-itinerary",
+      "name": "Arausione – Ad Letoce – Nouem Craris – Acuno – Bantianis – Vmbenno – Valentia",
+      "year": 333,
+      "source": "IB",
+      "locator": "553–554"
+    },
+    {
+      "id": "roman-itinerary-53",
+      "group": "roman-itinerary",
+      "name": "Valentia – Cerebelliaca – Augusta – Darentiaca – Dea Vocontiorum",
+      "year": 333,
+      "source": "IB",
+      "locator": "554"
+    },
+    {
+      "id": "roman-itinerary-54",
+      "group": "roman-itinerary",
+      "name": "Dea Vocontiorum – Luco – Vologatis – Gaura Mons – Cambono – Monte Seleuci – Dauiano – Ad Finem – Vappinco",
+      "year": 333,
+      "source": "IB",
+      "locator": "554–555"
+    },
+    {
+      "id": "roman-itinerary-55",
+      "group": "roman-itinerary",
+      "name": "Vappinco – Catorigas – Ebreduno",
+      "year": 333,
+      "source": "IB",
+      "locator": "555"
+    },
+    {
+      "id": "roman-itinerary-56",
+      "group": "roman-itinerary",
+      "name": "Ebreduno – Ramae – Byrigante",
+      "year": 333,
+      "source": "IB",
+      "locator": "555"
+    },
+    {
+      "id": "roman-itinerary-57",
+      "group": "roman-itinerary",
+      "name": "Byrigante – Matrona – Gesdaone – Ad Marte – Segussione",
+      "year": 333,
+      "source": "IB",
+      "locator": "556"
+    },
+    {
+      "id": "roman-itinerary-58",
+      "group": "roman-itinerary",
+      "name": "Segussione – Ad Duodecimum – Ad Fines – Ad Octauum – Taurinis",
+      "year": 333,
+      "source": "IB",
+      "locator": "556"
+    },
+    {
+      "id": "roman-itinerary-59",
+      "group": "roman-itinerary",
+      "name": "Taurinis – Ad Decimum – Quadratis – Ceste – Rigomago – Ad Medias – Ad Cottias – Laumello – Duriis – Ticino",
+      "year": 333,
+      "source": "IB",
+      "locator": "556–557"
+    },
+    {
+      "id": "roman-itinerary-60",
+      "group": "roman-itinerary",
+      "name": "Ticino – Ad Decimum – Mediolanum",
+      "year": 333,
+      "source": "IB",
+      "locator": "557–558"
+    },
+    {
+      "id": "sea-61",
+      "group": "sea",
+      "name": "Myos Hormos – Berenike",
+      "year": null,
+      "source": "PM",
+      "locator": "§1"
+    },
+    {
+      "id": "sea-62",
+      "group": "sea",
+      "name": "Berenike – Ptolemais Theron",
+      "year": null,
+      "source": "PM",
+      "locator": "§2–3"
+    },
+    {
+      "id": "sea-63",
+      "group": "sea",
+      "name": "Ptolemais Theron – Adulis",
+      "year": null,
+      "source": "PM",
+      "locator": "§4"
+    },
+    {
+      "id": "sea-64",
+      "group": "sea",
+      "name": "Avalites – Malao",
+      "year": null,
+      "source": "PM",
+      "locator": "§8"
+    },
+    {
+      "id": "sea-65",
+      "group": "sea",
+      "name": "Malao – Mundus",
+      "year": null,
+      "source": "PM",
+      "locator": "§9"
+    },
+    {
+      "id": "sea-66",
+      "group": "sea",
+      "name": "Mundus – Mosyllum",
+      "year": null,
+      "source": "PM",
+      "locator": "§10"
+    },
+    {
+      "id": "sea-67",
+      "group": "sea",
+      "name": "Tabae – Pano",
+      "year": null,
+      "source": "PM",
+      "locator": "§13"
+    },
+    {
+      "id": "sea-68",
+      "group": "sea",
+      "name": "Pano – Opone",
+      "year": null,
+      "source": "PM",
+      "locator": "§13"
+    },
+    {
+      "id": "sea-69",
+      "group": "sea",
+      "name": "Myos Hormos – Leuke Kome",
+      "year": null,
+      "source": "PM",
+      "locator": "§19"
+    },
+    {
+      "id": "sea-70",
+      "group": "sea",
+      "name": "Barygaza – Ommana",
+      "year": null,
+      "source": "PM",
+      "locator": "§36"
+    },
+    {
+      "id": "sea-71",
+      "group": "sea",
+      "name": "Kanê – Ommana",
+      "year": null,
+      "source": "PM",
+      "locator": "§36"
+    },
+    {
+      "id": "sea-72",
+      "group": "sea",
+      "name": "Tyndis – Muziris",
+      "year": null,
+      "source": "PM",
+      "locator": "§54"
+    },
+    {
+      "id": "sea-73",
+      "group": "sea",
+      "name": "Muziris – Nelkynda",
+      "year": null,
+      "source": "PM",
+      "locator": "§54"
+    }
+  ]
+}

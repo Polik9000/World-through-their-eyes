@@ -22,7 +22,7 @@ export interface JourneyMapView {
 }
 interface Props {
   network?: Network
-  onRoad?: (index: number) => void
+  onRoad?: (ids: string[]) => void
   onWebGLUnavailable: () => void
   data: Loaded; theme: Theme; actual: boolean; fog?: boolean; globe?: boolean
   styles: Map<string, FeatureStyle>; labels: Map<string, string>
@@ -196,8 +196,9 @@ export default function MapView(p: Props) {
       const L = live.current
       if (L.placing && L.onFigure) { L.onFigure({ lon: e.lngLat.wrap().lng, lat: Math.max(-85, Math.min(85, e.lngLat.lat)) }); return }
       if (L.onRoad && map.getLayer('roads-hit')) {
-        const [road] = map.queryRenderedFeatures(e.point, {layers:['roads-nodes','roads-hit']})
-        if (road) { L.onRoad(Number(road.properties.index)); return }
+        const [road] = map.queryRenderedFeatures(e.point, {layers:['roads-nodes']})
+          .concat(map.queryRenderedFeatures(e.point, {layers:['roads-hit']}))
+        if (road) { L.onRoad(String(road.properties.ids).split(',')); return }
       }
       const tx = map.queryRenderedFeatures(e.point, { layers: ['tx-hit'] })
       if (tx.length) { L.onSelectTx(String(tx[0].properties!.id)); return }
@@ -409,7 +410,7 @@ export default function MapView(p: Props) {
     const map = mapRef.current
     if (!map || !ready || !network) return
     map.addSource('roads', {type:'geojson', data:roadFeatures(network), tolerance:0})
-    map.addLayer({id:'roads-hit', source:'roads', type:'line', paint:{'line-width':20,'line-opacity':0}})
+    map.addLayer({id:'roads-hit', source:'roads', type:'line', paint:{'line-width':12,'line-opacity':0}})
     map.addLayer({id:'roads-line', source:'roads', type:'line', paint:{
       'line-width':3, 'line-color':network.id === 'sea' ? '#006d91' : '#bd411a', 'line-dasharray':[2,1.3]}})
     map.addLayer({id:'roads-nodes', source:'roads', type:'circle', paint:{

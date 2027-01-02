@@ -479,3 +479,7 @@
 .road-details p::before { content: ''; display: inline-block; width: 2rem; margin: 0 .4rem .2rem 0; border-top: 3px dashed #bd411a; }
 .road-details[data-network="sea"] p::before { border-color: #006d91; }
 .road-details:not([data-network]) p::before { display:none; }
+.road-details article { margin-block: .8rem; overflow-wrap: anywhere; }
+.road-details input { margin-block: .5rem; max-width: 100%; padding: .5rem; font-size: 16px; }
+.road-details[data-points="true"] p::before { width: .55rem; height: .55rem; border: 0; border-radius: 50%; background: #bd411a; }
+.road-details[data-network="sea"] p::before { background: #006d91; }

@@ -1,3 +1,4 @@
+import RouteCatalogue from './components/RouteCatalogue'
 import { localNetworks, networks } from './lib/roads'
 import { analytics } from './lib/analytics'
 import { Privacy, PrivacyPrompt, useConsent } from './components/Privacy'
@@ -428,8 +429,8 @@ export default function App() {
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
   }, [stepEvent, s.mode])
 
-  const [roadIndex, setRoadIndex] = useState(-1)
-  const available = localNetworks(s)
+  const [roadIds, setRoadIds] = useState<string[]>([])
+  const available = useMemo(() => localNetworks(s), [s.mode,s.year,s.figure?.lon,s.figure?.lat,s.perspectiveId,s.evidence])
   const network = available.find(n => n.id === s.network) ?? available[0]
   const activeNetwork = s.roads && !noWebGL ? network : undefined
   const roadLang = lang === 'cs' ? 0 : 1
@@ -446,10 +447,11 @@ export default function App() {
     setView({center:[(west+east)/2,(south+north)/2], zoom:Math.min(8,Math.log2(scale*360/512))})
     setPanel(null)
   }
+  const routeKeyForCamera = activeNetwork?.routes.map(r => r.id).join(',')
   useEffect(() => {
-    setRoadIndex(-1)
+    setRoadIds([])
     if (activeNetwork) focusRoads()
-  }, [activeNetwork])
+  }, [routeKeyForCamera])
 
   // Two thresholds prevent switching back and forth near the boundary.
   // Wait for a pause in zooming and never replace the canvas during a drag.
@@ -530,8 +532,8 @@ export default function App() {
     onFigure: placeFigure, figureLabel: (compare ? 'A · ' : '') + t('fgFigure') }
   const primaryProps = !overlay ? aProps : placing && placeSide === 'B'
     ? { ...bProps, partner: aProps } : { ...aProps, partner: bProps }
-  const mapProps = { network: activeNetwork, onRoad: activeNetwork ? (index: number) => {
-    setRoadIndex(index)
+  const mapProps = { network: activeNetwork, onRoad: activeNetwork ? (ids: string[]) => {
+    setRoadIds(ids)
     setPanel('layers')
   } : undefined, onWebGLUnavailable, ...primaryProps, fog, globe: s.mode === 'known' ? projection === 'globe' : globe, data, theme, selectedId: s.featureId, onSelect, onSelectTx, hist: hist.length ? hist.filter(isEarthReferenced) : NO_LAYERS, tx: tx.length ? tx : NO_LAYERS, view, onView: setView, fitToken: fit, journey: jmv, onJourneySeg, onJourneyStop }
   const modeHint = t(MODES.find((m) => m.id === s.mode)!.hint)
@@ -836,19 +838,20 @@ export default function App() {
                 <small>{lang === 'cs' ? 'Pro tuto polohu a rok zatím chybí trasy. Vyzkoušej některou z oblastí.' : 'No routes for this location and year. Try one of these regions.'}</small>
                 {networks.map(n => <p key={n.id}>{n.title[roadLang]} · {formatYear(n.years[0])} – {formatYear(n.years[1])}</p>)}
               </div> :
-                <div className="road-details" data-network={network.id}>
+                <div className="road-details" data-network={network.id} data-points={network.routes.every(r=>r.pointsOnly)}>
                   {available.length > 1 && <div className="map-choice">{available.map(n =>
                     <button key={n.id} aria-pressed={network === n} onClick={() => patch({network:n.id})}>{n.title[roadLang]}</button>)}</div>}
                   {!noWebGL && <button onClick={focusRoads}>{lang === 'cs' ? 'Přiblížit trasy' : 'Zoom to routes'}</button>}
                   <p>{formatYear(network.years[0])} – {formatYear(network.years[1])} · {network.purpose[roadLang]}</p>
                   <small>{lang === 'cs'
-                    ? 'Přerušovaná čára značí přibližný koridor, body jeho konce. Období je odhad pro zobrazení. Přesná trasa v daném roce ani znalost pozorovatele nejsou doloženy.'
-                    : 'Dashes mark approximate corridors, dots their endpoints. Dates are display estimates. Neither exact alignments that year nor observer knowledge are established.'}</small>
-                  {network.routes.map((r,i) => <details key={r.name} open={roadIndex === i || roadIndex === -1}>
-                    <summary>{r.name}</summary>
+                    ? 'Jde o historické souvislosti, nikoli osobní znalosti. Body jsou orientační. Přerušované čáry jsou rekonstrukce. Roky vymezují ukázku, nikoli dobu provozu.'
+                    : 'Historical context only. Personal knowledge is unknown. Points are approximate and dashed lines are reconstructions. Dates delimit examples, not operation.'}</small>
+                  {network.routes.map(r => <details key={r.id} open={!roadIds.length || roadIds.includes(r.id)}>
+                    <summary>{r.name}{r.years && ` (${formatYear(r.years[0])} – ${formatYear(r.years[1])})`} · {r.pointsOnly ? (lang === 'cs'?'jen body':'points only') : (lang === 'cs'?'odhad':'estimate')}</summary>
                     <a target="_blank" rel="noopener noreferrer" href={r.url}>{r.source} ↗</a>
                   </details>)}
                 </div>)}
+              <RouteCatalogue cs={lang === 'cs'}/>
               <div className="map-choice" role="group" aria-label={t('mapAppearance')}>
                 <button aria-pressed={automatic && !noWebGL} data-testid="projection-auto" disabled={noWebGL} onClick={()=>pickProjection('auto')}>{t('mapAuto')}</button>
                 <button aria-pressed={world && (!automatic || noWebGL)} data-testid="projection-world" onClick={()=>pickProjection('world')}>{t('mapWorld')}</button>

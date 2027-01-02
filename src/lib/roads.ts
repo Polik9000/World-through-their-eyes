@@ -1,7 +1,8 @@
+import screened from './screenedRoads.json'
 import type { AppState } from './urlstate'
 
 type Point = [number, number]
-type Route = { id: string; years?: [number,number]; pointsOnly?: boolean; stops?: number[]; name: string; path: Point[]; source: string; url: string }
+export type Route = { certain?: boolean; credit?: string; license?: string; bibliography?: string; related?: string[]; id: string; years?: [number,number]; pointsOnly?: boolean; stops?: number[]; name: string; path: Point[]; source: string; url: string }
 export interface Network {
   id: string
   title: [string,string]
@@ -25,9 +26,9 @@ export const networks: Network[] = [
     id:'inca', title:['Qhapaq Ñan','Qhapaq Ñan'], years:[1450,1532], perspectives:['inca'], radiusKm:60,
     purpose:['Místní směry s nejistou datací. Pikillaqta je archeologická lokalita, nikoli aktivní město Wari.','Local directions with uncertain dates. Pikillaqta marks an archaeological site, not a functioning Wari city.'],
     routes:[
-      { id:'poroy', stops:[0,2,4], name:'Cusco – Poroy – Izcuchaca', source:'MINCETUR 13336', url:peru+'13336',
+      { id:'poroy',pointsOnly:true, stops:[0,2,4], name:'Cusco – Poroy – Izcuchaca', source:'MINCETUR 13336', url:peru+'13336',
         path:[cusco,[-72.01,-13.503],[-72.043,-13.494],[-72.08,-13.478],[-72.149,-13.479]] },
-      { id:'pukin', stops:[0,1,4], name:'Cusco – Pukín – Ccorca', source:'MINCETUR 13720', url:peru+'13720',
+      { id:'pukin',pointsOnly:true, stops:[0,1,4], name:'Cusco – Pukín – Ccorca', source:'MINCETUR 13720', url:peru+'13720',
         path:[cusco,[-71.993,-13.533],[-72.035,-13.56],[-72.06,-13.571],[-72.059,-13.585]] },
       { id:'wari-site', pointsOnly:true, name:'Cusco · Pikillaqta (Wari)', source:'Cultura Cusco · Revista Qhapaq Ñan 5, p. 150',
         url:'https://www.culturacusco.gob.pe/dmdocuments/ddc-publicaciones/1778865637_e49e6eb269b85c8d.pdf#page=150',
@@ -38,7 +39,7 @@ export const networks: Network[] = [
     id:'appia', title:['Via Appia','Via Appia'], years:[-300,537], perspectives:['rome'], radiusKm:120,
     purpose:['Přesun římských vojsk na jih Itálie. Body označují místa na cestě, nikoli stanice státní pošty. Rok 476 neznamená zánik cesty.','Roman troop movements into southern Italy. Points are reference places, not official postal stations. The road did not end in 476.'],
     routes:[
-      {id:'latium',name:'Roma – Forum Appii – Tarracina', source:'Turismo Roma · Via Appia',
+      {id:'latium',pointsOnly:true,name:'Roma – Forum Appii – Tarracina', source:'Turismo Roma · Via Appia',
         url:'https://www.turismoroma.it/en/places/appian-way', stops:[0,2,3],
         path:[[12.49,41.89],[12.65,41.73],[13.0,41.46],[13.25,41.29]]},
       {id:'campania',name:'Tarracina · Formiae · Minturnae · Capua', pointsOnly:true,
@@ -53,7 +54,7 @@ export const networks: Network[] = [
     id:'silk', title:['Hedvábné stezky','Silk Roads'], years:[618,907], perspectives:['xuanzang'], radiusKm:220,
     purpose:['Obchod a poutě mezi oázami za dynastie Tchang. Jde o souhrn větví z různých období.','Trade and pilgrimage between oases under the Tang. A composite of branches used at different times.'],
     routes:[
-      {...silk,id:'gobi',stops:[0,2],name:'Dunhuang – Hami',path:[dunhuang,[93.86,40.35],[93.51,42.82]]},
+      {...silk,id:'gobi',pointsOnly:true,stops:[0,2],name:'Dunhuang – Hami',path:[dunhuang,[93.86,40.35],[93.51,42.82]]},
       {...silk,id:'turfan',name:'Hami · Turfan',pointsOnly:true,path:[[93.51,42.82],[89.19,42.94]]},
       {...silk,id:'kuqa',name:'Korla · Kuqa · Kashgar',pointsOnly:true,path:[[86.14,41.73],[82.96,41.72],kashgar]},
       {id:'miran',years:[650,850],name:'Miran',source:'International Dunhuang Programme · Miran',
@@ -72,6 +73,26 @@ export const networks: Network[] = [
     ],
   },
 ]
+
+export function screenedNetwork(group:string): Network {
+  const dated = group === 'roman-itinerary'
+  return {
+    id:dated ? group : 'survey-'+group, perspectives:dated ? ['rome'] : [], radiusKm:70,
+    title:dated ? ['Poutnický itinerář · 333','Pilgrim itinerary · 333'] :
+      group === 'appia' ? ['Via Appia · GIS','Via Appia · GIS'] : ['Přístavy · GIS','Ports · GIS'],
+    purpose:dated ? ['Výběr z itineráře z Bordeaux. Chybějící úseky zůstávají prázdné.','Bordeaux itinerary selection. Missing stretches are left blank.'] :
+      ['Nedatovaný průzkum nezávislý na roce a poloze postavy.','Undated survey independent of year and observer position.'],
+    years:dated ? [333,333] : [0,0],
+    routes:screened.filter(r=>r.group===group).map(r=>({...r,path:r.path as Point[]})),
+  }
+}
+
+networks.push(screenedNetwork('roman-itinerary'))
+export const surveys = [screenedNetwork('appia'),screenedNetwork('sea')]
+
+export function surveyView(n:Network,attested:boolean) {
+  return attested ? {...n,routes:n.routes.filter(r=>r.pointsOnly || r.certain)} : n
+}
 
 // Distance to the nearest point on a segment in a local equirectangular projection.
 function nearby(path: Point[], lon: number, lat: number, km: number) {
@@ -92,6 +113,7 @@ export function localNetworks(s: Pick<AppState,'mode'|'year'|'figure'|'perspecti
     if (!pin && !n.perspectives.includes(s.perspectiveId)) return []
     const routes = n.routes.filter(r => {
       const [from,to] = r.years ?? n.years
+      if (s.evidence === 'attested' && r.credit && !r.pointsOnly) return false
       if (s.year < from || s.year > to) return false
       if (!pin) return true
       return r.pointsOnly || s.evidence === 'attested'
@@ -118,7 +140,7 @@ export function roadFeatures(n: Network) {
   return {
     type:'FeatureCollection' as const,
     features:[
-      ...n.routes.filter(r=>!r.pointsOnly).map(r => ({type:'Feature' as const, properties:{ids:r.id},
+      ...n.routes.filter(r=>!r.pointsOnly).map(r => ({type:'Feature' as const, properties:{ids:r.id,certain:!!r.certain},
         geometry:{type:'LineString' as const, coordinates:r.path}})),
       ...Array.from(nodes.values(),({coordinates,ids}) => ({type:'Feature' as const,properties:{ids:ids.join(',')},
         geometry:{type:'Point' as const,coordinates}})),

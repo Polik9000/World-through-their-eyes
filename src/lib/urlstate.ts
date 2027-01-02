@@ -1,4 +1,4 @@
-import { networks } from './roads'
+import { networks, surveys } from './roads'
 import { linkable, viewer, type Lens, type Link } from './comparison'
 import { isValidYear, MIN_YEAR, MAX_YEAR } from './years'
 import { encodePos, parsePos, type FigurePos } from './figure'
@@ -128,7 +128,7 @@ export function decodeState(hash: string): Partial<AppState> {
     const role = p.get('rl')
     if (isRole(role)) out.role = role
   }
-  const network = networks.find(n => n.id === p.get('roads'))
+  const network = [...networks,...surveys].find(n => n.id === p.get('roads'))
   if (network) out.network = network.id
   if (network || p.get('roads') === '1') out.roads = true
   if (p.get('kd') === '1') out.diffusion = true

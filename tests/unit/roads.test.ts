@@ -31,7 +31,7 @@ it('shares network selection and deduplicates common endpoints', () => {
     expect(decodeState(encodeState({...cusco,roads:true,network:n.id})).network).toBe(n.id)
     const features = roadFeatures(n).features
     expect(features.filter(f=>f.geometry.type==='LineString')).toHaveLength(n.routes.filter(r=>!r.pointsOnly).length)
-    if (n.routes.length>1) expect(features.some(f=>f.properties.ids.includes(','))).toBe(true)
+    if (n.id !== 'roman-itinerary' && n.routes.length>1) expect(features.some(f=>f.properties.ids.includes(','))).toBe(true)
   }
 })
 
@@ -65,4 +65,24 @@ it('keeps audit candidates separate and traceable', () => {
     expect(e.locator).toBeTruthy()
     expect(e).not.toHaveProperty('path')
   }
+})
+
+import { surveys, surveyView } from '../../src/lib/roads'
+it('limits the pilgrimage evidence to 333 without joining gaps',()=>{
+  const at=(year:number,evidence:'attested'|'reconstruction'='reconstruction') =>
+    localNetworks({...DEFAULT_STATE,year,evidence,perspectiveId:'rome'}).find(n=>n.id==='roman-itinerary')
+  expect(at(332)).toBeUndefined()
+  expect(at(334)).toBeUndefined()
+  expect(roadFeatures(at(333)!).features).toHaveLength(84)
+  expect(at(333,'attested')!.routes).toHaveLength(52)
+})
+it('keeps surveys opt-in and deduplicates screened geometries',()=>{
+  const all=[...surveys,networks.find(n=>n.id==='roman-itinerary')!].flatMap(n=>n.routes)
+  expect(new Set(all.map(r=>r.id)).size).toBe(136)
+  expect(all.filter(r=>r.certain)).toHaveLength(5)
+  expect(all.filter(r=>r.pointsOnly)).toHaveLength(74)
+  expect(all.every(r=>r.credit && r.license && r.url.startsWith('https://'))).toBe(true)
+  expect(surveyView(surveys[0],true).routes).toHaveLength(22)
+  expect(decodeState(encodeState({...DEFAULT_STATE,roads:true,network:'survey-appia'})).network).toBe('survey-appia')
+  expect(all.some(r=>['it-28985','it-31576','it-31777'].includes(r.id))).toBe(false)
 })

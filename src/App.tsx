@@ -1,5 +1,6 @@
+import ItinerImport from './components/ItinerImport'
 import RouteCatalogue from './components/RouteCatalogue'
-import { localNetworks, networks } from './lib/roads'
+import { localNetworks, networks, surveys, surveyView, type Network } from './lib/roads'
 import { analytics } from './lib/analytics'
 import { Privacy, PrivacyPrompt, useConsent } from './components/Privacy'
 import { AtlasPanel, Icon } from './components/AtlasPanel'
@@ -431,14 +432,22 @@ export default function App() {
 
   const [roadIds, setRoadIds] = useState<string[]>([])
   const available = useMemo(() => localNetworks(s), [s.mode,s.year,s.figure?.lon,s.figure?.lat,s.perspectiveId,s.evidence])
-  const network = available.find(n => n.id === s.network) ?? available[0]
+  const [imported,setImported] = useState<Network>()
+  const survey = s.mode==='known' && s.roads ? imported ?? surveys.find(n=>n.id===s.network) : undefined
+  const filteredSurvey = useMemo(()=>survey && surveyView(survey,s.evidence==='attested'),[survey,s.evidence])
+  const network = filteredSurvey ?? available.find(n => n.id === s.network) ?? available[0]
+  const selectRoads = (id?:string,local?:Network) => {
+    setImported(local)
+    patch({roads:true,network:id})
+  }
   const activeNetwork = s.roads && !noWebGL ? network : undefined
   const roadLang = lang === 'cs' ? 0 : 1
   const focusRoads = () => {
-    if (!activeNetwork) return
-    const points = activeNetwork.routes.flatMap(r => r.path)
-    const xs = points.map(p => p[0]), ys = points.map(p => p[1])
-    const west = Math.min(...xs), east = Math.max(...xs), south = Math.min(...ys), north = Math.max(...ys)
+    if (!activeNetwork?.routes.length) return
+    let west=180,east=-180,south=90,north=-90
+    for (const r of activeNetwork.routes) for (const [x,y] of r.path) {
+      west=Math.min(west,x); east=Math.max(east,x); south=Math.min(south,y); north=Math.max(north,y)
+    }
     const pane = document.querySelector('.maps .pane')?.getBoundingClientRect()
     const scale = Math.min((pane?.width || window.innerWidth)*0.68/(east-west),
       (pane?.height || window.innerHeight)*0.45/(north-south))
@@ -456,7 +465,7 @@ export default function App() {
   // Two thresholds prevent switching back and forth near the boundary.
   // Wait for a pause in zooming and never replace the canvas during a drag.
   useEffect(() => {
-    if (!automatic || s.mode !== 'known' || noWebGL || projection === 'globe' || placing || panel) return
+    if (activeNetwork || !automatic || s.mode !== 'known' || noWebGL || projection === 'globe' || placing || panel) return
     if (projection === 'world' && cam.k < 9) return
     if (projection === 'detail' && !view) return
     const id = window.setTimeout(() => {
@@ -473,7 +482,7 @@ export default function App() {
       }
     }, 260)
     return () => clearTimeout(id)
-  }, [automatic, s.mode, noWebGL, globe, placing, panel, projection, cam, view])
+  }, [activeNetwork, automatic, s.mode, noWebGL, globe, placing, panel, projection, cam, view])
 
   if (error) return <div className="splash" role="alert"><p>{t('loadError')}</p><button onClick={() => location.reload()}>{t('retry')}</button></div>
   if (data && index && resA && !perspective) return <div className="splash" role="alert"><p>{t('unknownPerspective')}</p><button onClick={() => { location.hash = ''; location.reload() }}>{t('resetView')}</button></div>
@@ -829,26 +838,35 @@ export default function App() {
             {s.mode === 'known' ? <>
               <label className="map-option">
                 <input type="checkbox" data-testid="toggle-roads" checked={!!s.roads}
-                  onChange={e => patch({roads:e.target.checked})}/>
+                  onChange={e => {setImported(undefined);patch({roads:e.target.checked})}}/>
                 <span><strong>{lang === 'cs' ? 'Historické cesty a plavby' : 'Historical roads and sea routes'}</strong>
                   <small>{network?.title[roadLang] ?? (lang === 'cs' ? 'Podle místa a roku' : 'By place and year')}</small>
                 </span>
               </label>
+              <div className="map-choice">
+                {survey && <button onClick={()=>selectRoads()}>{lang==='cs'?'Zpět k roku':'Return to year'} {formatYear(s.year)}</button>}
+                {surveys.map(n=><button key={n.id} aria-pressed={survey===n} onClick={()=>selectRoads(n.id)}>{n.title[roadLang]}</button>)}
+              </div>
+              <ItinerImport cs={lang==='cs'} onView={n=>selectRoads(undefined,n)}/>
               {s.roads && (!network ? <div className="road-details">
                 <small>{lang === 'cs' ? 'Pro tuto polohu a rok zatím chybí trasy. Vyzkoušej některou z oblastí.' : 'No routes for this location and year. Try one of these regions.'}</small>
                 {networks.map(n => <p key={n.id}>{n.title[roadLang]} · {formatYear(n.years[0])} – {formatYear(n.years[1])}</p>)}
               </div> :
                 <div className="road-details" data-network={network.id} data-points={network.routes.every(r=>r.pointsOnly)}>
-                  {available.length > 1 && <div className="map-choice">{available.map(n =>
-                    <button key={n.id} aria-pressed={network === n} onClick={() => patch({network:n.id})}>{n.title[roadLang]}</button>)}</div>}
+                  {!survey && available.length > 1 && <div className="map-choice">{available.map(n =>
+                    <button key={n.id} aria-pressed={network === n} onClick={() => selectRoads(n.id)}>{n.title[roadLang]}</button>)}</div>}
                   {!noWebGL && <button onClick={focusRoads}>{lang === 'cs' ? 'Přiblížit trasy' : 'Zoom to routes'}</button>}
-                  <p>{formatYear(network.years[0])} – {formatYear(network.years[1])} · {network.purpose[roadLang]}</p>
+                  <p>{!survey && <>{formatYear(network.years[0])} – {formatYear(network.years[1])} · </>}{network.purpose[roadLang]}</p>
+                  {network.routes.some(r=>r.credit) && <small>{lang==='cs'?'Zelená plná čára označuje geometrii hodnocenou Itiner-e jako jistou. Výběr a převod WTTE, 2. 1. 2027.':'Solid green marks geometry rated Certain by Itiner-e. WTTE selection and conversion, 2027-01-02.'} <a href="https://itiner-e.org/about" target="_blank" rel="noopener noreferrer">Itiner-e © 2024 Brughmans, Pažout, de Soto &amp; Bjerregaard Vahlstrup</a></small>}
+                  {!network.routes.length && <small>{lang==='cs'?'V tomto režimu nejsou dostupné žádné úseky.':'No segments available in this mode.'}</small>}
                   <small>{lang === 'cs'
                     ? 'Jde o historické souvislosti, nikoli osobní znalosti. Body jsou orientační. Přerušované čáry jsou rekonstrukce. Roky vymezují ukázku, nikoli dobu provozu.'
                     : 'Historical context only. Personal knowledge is unknown. Points are approximate and dashed lines are reconstructions. Dates delimit examples, not operation.'}</small>
-                  {network.routes.map(r => <details key={r.id} open={!roadIds.length || roadIds.includes(r.id)}>
-                    <summary>{r.name}{r.years && ` (${formatYear(r.years[0])} – ${formatYear(r.years[1])})`} · {r.pointsOnly ? (lang === 'cs'?'jen body':'points only') : (lang === 'cs'?'odhad':'estimate')}</summary>
+                  {!!roadIds.length && <button onClick={()=>setRoadIds([])}>{lang==='cs'?'Všechny záznamy':'All records'}</button>}
+                  {network.routes.filter(r=>!roadIds.length || roadIds.includes(r.id)).map(r => <details key={r.id} open={roadIds.length>0 || network.routes.length<5}>
+                    <summary>{r.name}{r.years && ` (${formatYear(r.years[0])} – ${formatYear(r.years[1])})`} · {r.certain ? 'Certain' : r.pointsOnly ? (lang === 'cs'?'jen body':'points only') : (lang === 'cs'?'odhad':'estimate')}</summary>
                     <a target="_blank" rel="noopener noreferrer" href={r.url}>{r.source} ↗</a>
+                    {r.credit && <small>{r.credit} · {r.bibliography} {r.related?.join(', ')} {r.license?.startsWith('CC BY') ? <a href={'https://creativecommons.org/licenses/by/'+r.license.slice(6)+'/'}>{r.license}</a> : r.license}</small>}
                   </details>)}
                 </div>)}
               <RouteCatalogue cs={lang === 'cs'}/>

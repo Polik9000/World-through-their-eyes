@@ -411,13 +411,15 @@ export default function MapView(p: Props) {
     if (!map || !ready || !network) return
     map.addSource('roads', {type:'geojson', data:roadFeatures(network), tolerance:0})
     map.addLayer({id:'roads-hit', source:'roads', type:'line', paint:{'line-width':12,'line-opacity':0}})
-    map.addLayer({id:'roads-line', source:'roads', type:'line', paint:{
+    map.addLayer({id:'roads-certain', source:'roads', type:'line', filter:['==','certain',true],
+      paint:{'line-width':3,'line-color':'#006e63'}})
+    map.addLayer({id:'roads-line', source:'roads', type:'line', filter:['!=','certain',true], paint:{
       'line-width':3, 'line-color':network.id === 'sea' ? '#006d91' : '#bd411a', 'line-dasharray':[2,1.3]}})
     map.addLayer({id:'roads-nodes', source:'roads', type:'circle', paint:{
       'circle-radius':5, 'circle-color':network.id === 'sea' ? '#006d91' : '#bd411a', 'circle-stroke-width':2, 'circle-stroke-color':'white'}})
     return () => {
       if (mapRef.current !== map) return
-      for (const id of ['roads-nodes','roads-line','roads-hit']) map.removeLayer(id)
+      for (const id of ['roads-nodes','roads-line','roads-certain','roads-hit']) map.removeLayer(id)
       map.removeSource('roads')
     }
   }, [ready, network])

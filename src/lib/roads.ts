@@ -147,3 +147,26 @@ export function roadFeatures(n: Network) {
     ],
   }
 }
+
+// Physical context is global. The pin and perspective never grant or suppress roads.
+export function roadsAtYear(year:number, attested:boolean, dated:Route[]):Network | undefined {
+  const selected = new Map<string,Route>()
+  for (const n of networks) for (const r of n.routes) {
+    const years = r.years ?? n.years
+    if (year < years[0] || year > years[1] || (attested && !r.pointsOnly)) continue
+    selected.set(r.id,{...r,years})
+  }
+  if (!attested) for (const r of dated) {
+    if (r.years && year>=r.years[0] && year<=r.years[1] && !selected.has(r.id)) selected.set(r.id,r)
+  }
+  if (!selected.size) return
+  return {id:'year',years:[year,year],radiusKm:0,perspectives:[],routes:[...selected.values()],
+    title:['Všechny oblasti','All regions'],
+    purpose:['Přehled podle roku.','Overview by year.']}
+}
+
+export async function loadDatedRoads():Promise<Route[]> {
+  const response = await fetch(import.meta.env.BASE_URL+'dated-roads-v1.bin')
+  if (!response.ok || !response.body) throw Error('roads')
+  return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json()
+}

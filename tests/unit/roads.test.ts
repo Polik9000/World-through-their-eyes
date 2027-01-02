@@ -86,3 +86,27 @@ it('keeps surveys opt-in and deduplicates screened geometries',()=>{
   expect(decodeState(encodeState({...DEFAULT_STATE,roads:true,network:'survey-appia'})).network).toBe('survey-appia')
   expect(all.some(r=>['it-28985','it-31576','it-31777'].includes(r.id))).toBe(false)
 })
+
+import { roadsAtYear, type Route } from '../../src/lib/roads'
+// @ts-expect-error Node built-ins are available in Vitest but excluded from the browser tsconfig
+import { readFileSync } from 'node:fs'
+// @ts-expect-error Node built-ins are available in Vitest but excluded from the browser tsconfig
+import { gunzipSync } from 'node:zlib'
+const dated:Route[]=JSON.parse(gunzipSync(readFileSync('public/dated-roads-v1.bin')).toString())
+it('combines networks globally with no pin or network selection',()=>{
+  const ids = roadsAtYear(70,false,dated)!.routes.map(r=>r.id)
+  expect(ids).toEqual(expect.arrayContaining(['red-sea','latium']))
+  expect(ids.length).toBeGreaterThan(500)
+  expect(new Set(ids).size).toBe(ids.length)
+  expect(roadsAtYear(70,true,dated)!.routes.every(r=>r.pointsOnly)).toBe(true)
+})
+it('uses the last construction year and limits extrapolation',()=>{
+  expect(dated).toHaveLength(3203)
+  const claudian = dated.find(r=>r.source.includes('Claudius (46 CE)'))!
+  const has=(year:number)=>roadsAtYear(year,false,dated)?.routes.some(r=>r.id===claudian.id)
+  expect(has(45)).toBe(false)
+  expect(has(46)).toBe(true)
+  expect(has(401)).toBe(false)
+  expect(roadsAtYear(333,false,dated)!.routes.some(r=>r.related?.some(id=>id.startsWith('roman-itinerary')))).toBe(true)
+  expect(roadsAtYear(1450,false,dated)!.routes.every(r=>r.pointsOnly)).toBe(true)
+})

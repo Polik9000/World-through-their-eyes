@@ -1,3 +1,4 @@
+import { roadFeatures, type Network } from '../lib/roads'
 import { useEffect,useId,useMemo,useRef,useState } from 'react'
 import { geoArea,geoCircle,geoEqualEarth,geoGraticule10,geoPath } from 'd3-geo'
 import { edgeFloor, feather, inkRGB, atlasOpacity, maskColor, maskLevel, washAreas } from '../lib/atlasWash'
@@ -47,8 +48,8 @@ export function worldShapes(data:Loaded){
  return out
 }
 export type FigureProps={side?:'A'|'B';reach?:{lon:number;lat:number;km:number}|null;figure:{lon:number;lat:number}|null;placing:boolean;onFigure:(p:{lon:number;lat:number})=>void;figureLabel:string}
-type Props=Partial<FigureProps>&{partner?:FigureProps;data:Loaded;styles:Map<string,FeatureStyle>;labels:Map<string,string>;selected:string|null;onSelect:(id:string)=>void;cam:WorldCamera;onCam:(c:WorldCamera)=>void;lang:string;title:string;frameKey:string}
-export default function World({data,styles,labels,selected,onSelect,cam,onCam,lang,title,frameKey,partner,side,figure,placing,onFigure,figureLabel,reach}:Props){
+type Props=Partial<FigureProps>&{network?:Network;onRoad?:(ids:string[])=>void;partner?:FigureProps;data:Loaded;styles:Map<string,FeatureStyle>;labels:Map<string,string>;selected:string|null;onSelect:(id:string)=>void;cam:WorldCamera;onCam:(c:WorldCamera)=>void;lang:string;title:string;frameKey:string}
+export default function World({network,onRoad,data,styles,labels,selected,onSelect,cam,onCam,lang,title,frameKey,partner,side,figure,placing,onFigure,figureLabel,reach}:Props){
  const uid=useId().replace(/:/g,''),ref=useRef<SVGSVGElement>(null),drag=useRef<{x:number;y:number;c:WorldCamera;dist:number}|null>(null),moved=useRef(false),points=useRef(new Map<number,[number,number]>()),framed=useRef(''),[size,setSize]=useState<Size>({width:0,height:0})
  const shapes=useMemo(()=>worldShapes(data),[data]),land=useMemo(()=>path(forProjection(data.land.geometry)),[data]),grid=useMemo(()=>path(geoGraticule10()),[])
  const uncertain=useMemo(()=>new Set(data.atlas.features.filter(f=>f.disputed).map(f=>f.id)),[data])
@@ -74,6 +75,12 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  useEffect(()=>{const el=ref.current!;const wheel=(e:WheelEvent)=>{e.preventDefault();if(fig.current)return;zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-450,450)*.002))};el.addEventListener('wheel',wheel,{passive:false});return()=>el.removeEventListener('wheel',wheel)},[cam])
  const metrics=()=>{const p=[...points.current.values()];return {x:p.reduce((a,v)=>a+v[0],0)/p.length,y:p.reduce((a,v)=>a+v[1],0)/p.length,dist:p.length>1?Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]):0}}
  const pins=[{figure,onFigure,figureLabel,side},partner]
+ const routes=useMemo(()=>network && roadFeatures(network).features.map(f=>({
+   ids:f.properties.ids,
+   point:f.geometry.type==='Point'?projection(f.geometry.coordinates as [number,number]):null,
+   d:f.geometry.type==='LineString'?path(f.geometry):null,
+   certain:'certain' in f.properties && f.properties.certain,
+ })),[network])
  const markers=pins.map(pin=>pin?.figure?projection([pin.figure.lon,pin.figure.lat]):null)
  const boxes:{x:number;y:number;w:number}[]=[],callouts:{id:string;text:string;x:number;y:number;ax:number;ay:number}[]=[]
  const rank=(id:string)=>{const s=styles.get(id)!;return (s.base===selected?1000:0)+(shapes.get(id)!.type==='Point'?30:0)+(s.unresolved?0:10)+s.opacity}
@@ -141,6 +148,13 @@ export default function World({data,styles,labels,selected,onSelect,cam,onCam,la
  {rows.map(([id,s])=>{const g=shapes.get(id)!,point=g.type==='Point',hot=selected===s.base;return <g className="territory" data-tone={s.tone} key={id} data-geo={id} tabIndex={0} role="button" aria-label={labels.get(id)||s.base} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!placing)onSelect(s.base)}}} onClick={()=>{if(!moved.current&&!placing)onSelect(s.base)}}><title>{labels.get(id)||s.base}</title>{point?<><circle cx={g.xy[0]} cy={g.xy[1]} r={20/scale} fill="transparent"/><circle cx={g.xy[0]} cy={g.xy[1]} r={(hot?5:3.6)/scale} stroke="var(--text)" strokeWidth={1/scale} fill={s.color} fillOpacity={s.tone?s.opacity:1}/></>:<><path d={g.d} fill={g.type.includes('Line')?'none':s.tone&&g.type.endsWith('Polygon')?'transparent':s.color} fillOpacity={s.unresolved?0:s.opacity*.83} stroke={hot?'var(--text)':s.line} strokeWidth={hot?2:1.1} strokeDasharray={s.dashed?'3 2':undefined} vectorEffect="non-scaling-stroke"/>{s.pattern&&!s.unresolved&&!g.type.includes('Line')&&<path d={g.d} opacity=".7" fill={`url(#${uid+s.pattern})`}/>}</>}</g>})}
  {reachD&&<path data-testid="reach-circle" d={reachD} fill="var(--text)" fillOpacity=".05" stroke="var(--text)" strokeOpacity=".75" strokeDasharray="2 4" strokeWidth="1.6" vectorEffect="non-scaling-stroke" pointerEvents="none"/>}
  {callouts.map(l=><g key={l.id} className="map-callout" data-label={l.id} pointerEvents="none">{!isHorizon(l.id)&&<path d={`M${l.ax} ${l.ay}L${l.x} ${l.y}`} stroke="var(--muted)" strokeWidth={.65/scale}/>}<text x={l.x} y={l.y} fontSize={(size.width<500?14:16)/scale}>{l.text}</text></g>)}
+ {routes && <g data-testid="world-roads" pointerEvents={placing?'none':'visiblePainted'} onClick={e=>{
+   const ids=(e.target as SVGElement).dataset.ids
+   if(ids && !placing && !moved.current){e.stopPropagation();onRoad?.(ids.split(','))}
+ }}>
+ {routes.map(r=>r.point?<circle key={'p'+r.point.join(',')} data-ids={r.ids} cx={r.point[0]} cy={r.point[1]} r={3/scale} fill="#bd411a" stroke="white" strokeWidth={1/scale}/>:
+ <path key={'l'+r.ids} data-ids={r.ids} d={r.d??''} fill="none" stroke={r.certain?'#006e63':'#bd411a'} strokeWidth={1.6/scale} strokeDasharray={r.certain?undefined:`${4/scale} ${2/scale}`}/>)}
+ </g>}
  {pins.map(pin=>{
    if(!pin?.figure)return null
    const {figure,onFigure,figureLabel,side}=pin

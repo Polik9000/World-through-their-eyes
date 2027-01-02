@@ -160,7 +160,7 @@ export default function App() {
       const opened = openView(location.hash, known), restored = dataRaw ? existingView(opened, dataRaw) : opened
       if (restored !== opened) setToast(t('linkUnknown'))
       const next = dataRaw ? comparisonView(restored, dataRaw, !!decodeState(location.hash).compareB) : restored
-      setEditor(null); lastRoute.current = routeKey(next); setPlaying(false); setQuiet(false); setPlacing(false); setTxSel(null); setIntro(false); setPanel(null); setDetailHidden(false); setSheet(next.featureId ? 'info' : 'none'); setS(next) }
+      setImported(undefined); setEditor(null); lastRoute.current = routeKey(next); setPlaying(false); setQuiet(false); setPlacing(false); setTxSel(null); setIntro(false); setPanel(null); setDetailHidden(false); setSheet(next.featureId ? 'info' : 'none'); setS(next) }
     window.addEventListener('popstate',restore); window.addEventListener('hashchange',restore)
     return () => {window.removeEventListener('popstate',restore);window.removeEventListener('hashchange',restore)}
   },[known, dataRaw, t])
@@ -202,7 +202,16 @@ export default function App() {
 
   const index = useMemo(() => (data ? buildIndex(data.atlas) : null), [data])
   const claimsById = useMemo(() => new Map((data?.atlas.claims ?? []).map((c) => [c.id, c])), [data])
-  useEffect(() => { if (s.mode === 'journey' && !journeys) loadJourneysRaw().then(setJourneys).catch((e) => setError(String(e))) }, [s.mode, journeys])
+  useEffect(() => {
+    if (s.mode !== 'journey' || journeys) return
+    let current = true
+    loadJourneysRaw().then(rows => { if (current) setJourneys(rows) }).catch(() => {
+      if (!current) return
+      setToast(t('loadError'))
+      setS(prev => prev.mode === 'journey' ? { ...prev, mode: 'known', journeyId: null } : prev)
+    })
+    return () => { current = false }
+  }, [s.mode, journeys, t])
   const journey = useMemo(() => (s.mode === 'journey' && journeys ? journeys.find((j) => j.id === s.journeyId) ?? null : null), [s.mode, journeys, s.journeyId])
   useEffect(() => { if (journey) setFit((n) => n + 1) }, [journey?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   // Entering Journey mode (or opening a link to it) picks the traveller of the current perspective, else the first journey.
@@ -432,6 +441,7 @@ export default function App() {
 
   const [roadIds, setRoadIds] = useState<string[]>([])
   const [dated,setDated] = useState<Route[]>()
+  const [roadAttempt, retryRoads] = useState(0)
   const [roadError,setRoadError] = useState(false)
   const [roadLimit,setRoadLimit] = useState(20)
   const [imported,setImported] = useState<Network>()
@@ -445,7 +455,7 @@ export default function App() {
     setRoadError(false)
     loadDatedRoads().then(rows=>{if(current)setDated(rows)}).catch(()=>{if(current)setRoadError(true)})
     return ()=>{current=false}
-  },[needsData,dated])
+  },[needsData,dated,roadAttempt])
   const network = useMemo(()=>filteredSurvey ?? (annual ? roadsAtYear(s.year,s.evidence==='attested',dated??[]) : undefined),
     [filteredSurvey,annual,s.year,s.evidence,dated])
   const selectRoads = (id?:string,local?:Network) => {
@@ -856,13 +866,20 @@ export default function App() {
                 </span>
               </label>
               {needsData && !dated && <small role="status">{roadError ? (lang==='cs'?'Římské cesty se nepodařilo načíst.':'Roman roads failed to load.') : (lang==='cs'?'Načítám cesty…':'Loading roads…')}</small>}
+              {needsData && !dated && roadError && <button onClick={() => retryRoads(n => n + 1)}>{t('retry')}</button>}
+              {annual && s.year > 400 && s.year <= 537 && <small role="status">{lang === 'cs'
+                ? 'Model římských cest končí rokem 400. Úseky mohly sloužit i později.'
+                : 'The Roman road model ends in 400 CE. Roads may have remained in use later.'}</small>}
               {survey && <button onClick={()=>selectRoads()}>{lang==='cs'?'Zpět k roku':'Return to year'} {formatYear(s.year)}</button>}
               {s.roads && (!network ? <div className="road-details">
-                <small>{lang === 'cs' ? 'Pro tento rok zatím nemáme trasy.' : 'No routes available for this year.'}</small>
+                <small>{lang === 'cs' ? 'Pro tento rok nemáme údaje o trasách. Cesty mohly existovat.' : 'We lack route data for this year. Roads may still have existed.'}</small>
                 {networks.map(n => <p key={n.id}>{n.title[roadLang]} · {formatYear(n.years[0])} – {formatYear(n.years[1])}</p>)}
               </div> :
                 <div className="road-details" data-network={network.id} data-points={network.routes.every(r=>r.pointsOnly)}>
                   <strong>{network.routes.filter(r=>!r.pointsOnly).length} {lang==='cs'?'úseků':'segments'} · {network.routes.filter(r=>r.pointsOnly).length} {lang==='cs'?'záznamů míst':'place records'}</strong>
+                  {annual && (!needsData || dated) && network.routes.every(r => r.pointsOnly) && <small>{lang === 'cs'
+                    ? 'Zobrazujeme pouze místa. Pro tento výběr nemáme doložený průběh cest.'
+                    : 'Only places are shown. The course of these routes is undocumented in this selection.'}</small>}
                   {needsData && <small>{lang==='cs'?'U římských cest odhadujeme trvání od konce období výstavby do hranice modelu v roce 400. Provoz v konkrétním roce není ověřen.':'Roman roads are assumed to persist from the end of their construction period to the model cutoff in 400 CE. Use in any particular year is unverified.'}</small>}
                   {!noWebGL && <button onClick={focusRoads}>{lang === 'cs' ? 'Přiblížit trasy' : 'Zoom to routes'}</button>}
                   <p>{!survey && <>{formatYear(network.years[0])} – {formatYear(network.years[1])} · </>}{network.purpose[roadLang]}</p>
